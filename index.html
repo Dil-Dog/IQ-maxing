@@ -4269,7 +4269,7 @@ function genSudoku(clues) {
 G({
   id: "sudoku", name: "Sudoku", cat: "logic", dir: "lo",
   blurb: "Fill the grid so every row, column and 3×3 box holds 1 to 9 exactly once.",
-  how: "Pick a cell, then a number. Use Notes for pencil marks. Keyboard: arrows, digits, Backspace, N for notes, U to undo.",
+  how: "Pick a cell, then a number. Use Notes for pencil marks. Each hint adds 30 seconds to your time. Keyboard: arrows, digits, Backspace, N for notes, U to undo.",
   modes: [{ k: "easy", label: "Easy" }, { k: "medium", label: "Medium" }, { k: "hard", label: "Hard" }],
   fmt: fmtTime, statLabel: "Best time",
   mount(stage, ctx) {
@@ -4319,7 +4319,7 @@ G({
       if (fin.size) FX.wave([...fin].map(j => sg.children[j]), cell, 34, FX.tint(FX.GOOD, 0.32));
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done((performance.now() - start) / 1000, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"}` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done((performance.now() - start) / 1000 + hints * 30, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {
@@ -4588,7 +4588,7 @@ G({
     }
     ua.addEventListener("input", e => { mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; $("#usl", stage).onclick = uFocus;
-    ul.onclick = e => { const t = e.target.closest("span"); if (!t || t.classList.contains("used")) return; ua.value += t.textContent; SFX.p("anagram.tile", ua.value.length); mark(); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
+    ul.onclick = e => { const t = e.target.closest("span"); if (uSkip || !t || t.classList.contains("used")) return; ua.value += t.textContent; SFX.p("anagram.tile", ua.value.length); mark(); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
     $("#ub", stage).onclick = () => { SFX.p("anagram.back"); ua.value = ua.value.slice(0, -1); mark(); uFocus(); };
     $("#uh", stage).onclick = () => { SFX.p("anagram.hint"); hint = Math.min(cur.length - 1, hint + 1); ua.value = cur.slice(0, hint); combo.miss(); mark(); uFocus(); };
     function next() {
@@ -4599,9 +4599,9 @@ G({
     function uWin() {
       SFX.p("anagram.ok", cur.length);
       if (!FX.ok()) { next(); return; }
-      ul.innerHTML = cur.split("").map(c => `<span class="win">${c}</span>`).join(""); ua.value = "";
+      uSkip = true; ul.innerHTML = cur.split("").map(c => `<span class="win">${c}</span>`).join(""); ua.value = "";
       $$("span", ul).forEach((s, k) => FX.a(s, [{ transform: "none" }, { transform: "translateY(-16px)", offset: 0.45 }, { transform: "none" }], { duration: 360, delay: k * 40 }));
-      ctx.t(next, 280 + cur.length * 40);
+      ctx.t(() => { uSkip = false; next(); }, 280 + cur.length * 40);
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
@@ -6012,7 +6012,7 @@ const App = {
       const tb = e.target.closest("[data-tab]"); if (tb) { e.preventDefault(); location.hash = tb.dataset.tab; return; }
       const b = e.target.closest("[data-g]"); if (b) { go(b.dataset.g, b); return; }
       if (e.target.id === "reset") { $("#rs").innerHTML = `Erase every score? <button class="linkbtn" id="reset-yes">Yes, erase</button> · <button class="linkbtn" id="reset-no">Keep</button>`; return; }
-      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.levels = {}; Store.commit(); this.render(); }
+      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.levels = {}; d.trials = {}; Store.commit(); this.render(); }
       if (e.target.id === "reset-no") this.render();
     };
   },
@@ -7321,7 +7321,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 85;
+window.IQM_VERSION = 86;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
