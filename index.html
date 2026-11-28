@@ -3383,7 +3383,7 @@ G({
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { game.undo(); fens.pop(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; game.undo(); fens.pop(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); draw(); botTurn();
                 };
                 return;
@@ -3439,7 +3439,7 @@ G({
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           for (let i = 0; i < n; i++) { game.undo(); fens.pop(); }
-          G0.takebacks++; last = null; arrows = []; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; last = null; arrows = []; pending = false; locked = false; save(); draw(); say(G0.takebacks === 1 ? "Move taken back. This game won't change your rating now." : "Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
@@ -3478,8 +3478,8 @@ G({
         const sc = res === "win" ? 1 : res === "draw" ? 0.5 : 0;
         const oppR = bot.id === "mirror" ? G0.botR + (G0.adj || 0) / 2 : G0.botR;
         const exp = 1 / (1 + Math.pow(10, (oppR - C.rating) / 400));
-        const K = (C.rated || 0) < 10 ? 40 : 24, old = C.rating;
-        C.rating = Math.max(100, C.rating + K * (sc - exp)); C.rated = (C.rated || 0) + 1;
+        const K = (C.rated || 0) < 10 ? 40 : 24, old = C.rating, helped = (G0.hints || 0) + (G0.takebacks || 0) > 0;
+        if (!helped) { C.rating = Math.max(100, C.rating + K * (sc - exp)); C.rated = (C.rated || 0) + 1; }
         C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
         const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(C.rating), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
         C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30;
@@ -3489,7 +3489,7 @@ G({
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {
           if (!live()) return;
-          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Rating</span><b>${Math.round(C.rating)}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div><div class="pctl ccpct">${bellSvg(NORMS.coach, Math.round(C.rating))}<b>${ordinal(normPct(NORMS.coach, C.rating))} percentile</b><span>vs players in the Lichess rapid pool. Estimate: Coach ratings run closer to FIDE, so this probably reads a little low.</span></div><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
+          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>${helped ? "Unrated: takebacks or hints used" : "Rating"}</span><b>${Math.round(C.rating)}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div><div class="pctl ccpct">${bellSvg(NORMS.coach, Math.round(C.rating))}<b>${ordinal(normPct(NORMS.coach, C.rating))} percentile</b><span>vs players in the Lichess rapid pool. Estimate: Coach ratings run closer to FIDE, so this probably reads a little low.</span></div><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
           $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "again") newGame(); if (o === "lobby") lobby(); };
         }, res === "win" && game.in_checkmate() ? 1100 : 500);
       }
@@ -7322,7 +7322,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 89;
+window.IQM_VERSION = 90;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
