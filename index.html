@@ -2955,6 +2955,90 @@ function ccRkMake(id, name, r, preset, tag, extra) {
   const pr = CC_RK_PRESETS[preset], k = Object.assign({}, pr.k, extra || {}, { open: pr.open });
   return Object.assign(ccRkParams(r), { id, name, r, tag, k, style: "", preset, styleName: pr.n, rk: true });
 }
+/* v93 human-like bot clocks. Numbers measured from 40,000 rated 10+0 Lichess games (June 2024), by 200-point band:
+   [opening med s, moves 9-20 med, 21-35 med, 35+ med, forced med, recapture med, in-check med, log-sd, clock used med s, q25, q75, fraction of remaining spent at <30s/<60s/<120s/<300s/300s+]
+   Source and script: app-src/pacing/ (parse.py, lichess-10min.json). */
+const CC_PACE = {
+  600: [5, 8, 6, 3, 4, 3, 4, 1.13, 235, 142, 367, [.154, .083, .053, .026, .012]],
+  800: [5, 7, 6, 3, 3, 3, 4, 1.10, 233, 142, 359, [.143, .069, .049, .026, .012]],
+  1000: [4, 7, 6, 3, 3, 2, 4, 1.11, 231, 141, 353, [.154, .067, .046, .023, .010]],
+  1200: [3, 7, 6, 3, 3, 2, 3, 1.13, 242, 147, 367, [.143, .067, .046, .023, .010]],
+  1400: [3, 6, 6, 3, 2, 2, 3, 1.15, 250, 151, 379, [.125, .063, .047, .023, .010]],
+  1600: [2, 6, 7, 3, 2, 2, 3, 1.17, 261, 155, 393, [.125, .059, .044, .023, .009]],
+  1800: [2, 6, 7, 3, 2, 2, 3, 1.20, 283, 172, 427, [.111, .056, .044, .023, .009]],
+  2000: [2, 6, 7, 3, 2, 2, 3, 1.24, 304, 185, 457, [.100, .054, .041, .024, .009]],
+  2200: [2, 6, 7, 3, 2, 2, 2, 1.35, 349, 207, 511, [.077, .050, .040, .027, .009]],
+  2400: [2, 5, 7, 3, 2, 2, 2, 1.43, 370, 188, 510, [.060, .030, .033, .025, .008]],
+};
+// per-band stretch of the slow tail so a bot's whole-game clock use matches the measured median (tuned by replaying 200 real games per band, fix93/sim)
+const CC_PACE_K = { 600: .9, 800: .87, 1000: .88, 1200: 1.15, 1400: 1.03, 1600: 1.05, 1800: .95, 2000: 1.05, 2200: 1.35, 2400: 1.4 };
+function ccPaceRow(r) { // blend the two nearest bands
+  const x = Math.max(600, Math.min(2400, r)), lo = Math.min(2200, Math.floor(x / 200) * 200), t = (x - lo) / 200, A = CC_PACE[lo], B = CC_PACE[lo + 200];
+  const m = (a, b) => a + (b - a) * t;
+  return { ph: [0, 1, 2, 3].map(i => m(A[i], B[i])), forced: m(A[4], B[4]), recap: m(A[5], B[5]), check: m(A[6], B[6]), lsd: m(A[7], B[7]), fr: A[11].map((v, i) => m(v, B[11][i])), k: m(CC_PACE_K[lo], CC_PACE_K[lo + 200]) };
+}
+// each bot's own tempo, seeded like its name and style. Pace spread matches how much real players at one rating differ.
+const CC_TEMPO_HEAD = { // named bots: hand-picked to fit their personalities [pace z, shape, extra]
+  Tess: [-1, "front"], Moss: [-.8, "even"], Kip: [-1.2, "even"], Hollis: [-.6, "front", "trouble"], Bexley: [0, "even"], Ines: [-.3, "saver"],
+  Corvin: [.9, "even"], Sable: [.2, "front"], Tamsin: [.3, "saver"], Orrin: [.8, "saver"], Vesper: [.9, "even"], Halden: [.6, "saver"],
+  Kestrel: [0, "even"], Monolith: [.9, "saver"], Apex: [.7, "saver", "instantbook"],
+};
+function ccTempo(b) {
+  if (b._tempo) return b._tempo;
+  let z, shape, extra = "";
+  const h = b.head && CC_TEMPO_HEAD[b.name];
+  if (h) [z, shape, extra = ""] = h;
+  else {
+    const rnd = ccRkRng(String(b.id).split("").reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7)), g = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    z = Math.max(-2, Math.min(2, g())); const s = rnd(); shape = s < .25 ? "front" : s < .75 ? "even" : "saver";
+    if (shape === "front" && b.r < 1600 && rnd() < .5) extra = "trouble";
+  }
+  const st = b.preset || "";
+  const T = {
+    pace: Math.exp(.45 * z),
+    ph: shape === "front" ? [1.5, 1.15, .9, .75] : shape === "saver" ? [.7, .9, 1.1, 1.35] : [1, 1, 1, 1],
+    crit: st === "tactician" || st === "attacker" ? 1.35 : st === "turtle" || st === "grinder" ? .8 : 1,
+    vary: st === "turtle" || st === "grinder" ? .8 : st === "tactician" ? 1.15 : 1,
+    book: st === "gambiteer" || extra === "instantbook" ? .45 : 1,
+    trouble: extra === "trouble",
+    label: z < -.55 ? "Quick mover" : z > .55 ? "Deep thinker" : "Steady pace",
+  };
+  return b._tempo = T;
+}
+// how long (ms) the bot takes over this move. Only the wait before the move shows: the search and the move are unchanged.
+// ctx: { game (before the move), u, res (engine result or null if from book), rem (bot clock ms), last (opponent's last move), st (per-game state) }
+function ccRkPace(b, ctx) {
+  const R = ccPaceRow(b.r), T = ccTempo(b), g = ctx.game, ply = g.history().length, rem = ctx.rem / 1000, st = ctx.st;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const pi = ply < 16 ? 0 : ply < 40 ? 1 : ply < 70 ? 2 : 3;
+  const legal = g.moves({ verbose: true }), mv = legal.find(m => ccUci(m) === ctx.u) || {};
+  let base, kind = "quiet";
+  if (legal.length === 1) { base = R.forced; kind = "forced"; }
+  else if (mv.captured && ctx.last && ctx.last.captured && ctx.last.to === mv.to) { base = R.recap; kind = "recap"; }
+  else if (g.in_check()) { base = R.check; kind = "check"; }
+  else if (!ctx.res) { base = R.ph[0] * T.book; kind = "book"; }
+  else base = R.ph[pi] * T.ph[pi];
+  // how hard the position is: several moves close to the best, or the score just swung, means a longer think
+  let crit = 1;
+  if (kind === "quiet" && ctx.res && ctx.res.moves && ctx.res.moves.length > 1) {
+    const mv0 = ctx.res.moves, best = mv0[0].score, close = mv0.filter(m => best - m.score <= 40).length, gap = best - mv0[1].score;
+    crit = gap > 250 ? .55 : .7 + .25 * Math.min(4, close);
+    if (st.lastScore != null && Math.abs(ccCp(best) - ccCp(st.lastScore)) > 150) crit *= 1.5;
+    crit = Math.pow(crit, T.crit);
+  }
+  if (ctx.res) st.lastScore = ctx.res.moves ? ctx.res.moves[0].score : ctx.res.score;
+  const z = gauss(); let t = base * crit * T.pace * Math.exp(z * R.lsd * T.vary * (z > 0 ? .85 * R.k : .85)); // R.k stretches only the slow tail, so typical moves keep the measured medians
+  if (kind === "forced" || kind === "recap") t = base * Math.exp(gauss() * .5); // easy moves: quick whatever the tempo
+  else if (kind === "book") t = base * T.pace * Math.exp(z * .6); // known opening moves: rarely a long think
+  // streaks: real move times are correlated, so carry a little of the last move's mood
+  const mood = st.mood || 0; t *= Math.exp(.3 * mood); st.mood = .5 * mood + .5 * Math.log(Math.max(.2, t / Math.max(.5, base)));
+  // clock: spend about what real players spend at this much time left, never dip into a 10 s reserve
+  if (rem > 0) {
+    const fb = rem < 30 ? 0 : rem < 60 ? 1 : rem < 120 ? 2 : rem < 300 ? 3 : 4, cap = rem * Math.min(.3, R.fr[fb] * (T.trouble && rem > 60 ? 12 : 8)); // fr is the median share, so 8x leaves room for the long thinks real players take
+    t = Math.min(t, cap, rem > 12 ? rem - 10 : rem * .03);
+  }
+  return Math.round(Math.max(rem > 0 && rem < 12 ? .1 : .35, t) * 1000);
+}
 function ccRkBot(id) {
   if (CC_RK_CACHE.has(id)) return CC_RK_CACHE.get(id);
   let b = null;
@@ -3187,7 +3271,7 @@ G({
     function rkPts(R, b) { const E = ccRkExp(R.elo, b.r), K = ccRkK(R.n); return [Math.round(K * (1 - E)), Math.round(K * (0.5 - E)), Math.round(K * -E)]; }
     function rkRow(R, b, on) {
       const [w, , l] = rkPts(R, b);
-      return `<button class="rkopp" data-rk="${b.id}" aria-pressed="${on}">${avatar(b, "sm")}<span class="nm"><b>${esc(b.name)}</b><em>${b.r} · ${esc(b.styleName)}</em><span class="tg">${esc(b.tag)}</span></span><span class="pts"><b class="up">+${w}</b><b class="dn">${l}</b></span></button>`;
+      return `<button class="rkopp" data-rk="${b.id}" aria-pressed="${on}">${avatar(b, "sm")}<span class="nm"><b>${esc(b.name)}</b><em>${b.r} · ${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`}</em><span class="tg">${esc(b.tag)}</span></span><span class="pts"><b class="up">+${w}</b><b class="dn">${l}</b></span></button>`;
     }
     function lobbyR() {
       const R = rkState(); meta(); const cur = C.cur && C.cur.ranked ? C.cur : null;
@@ -3197,7 +3281,7 @@ G({
       let body = "";
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
-        const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
+        const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
         body = `<div class="ccard rklist"><span class="eyebrow">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were measured in 944 games against Stockfish 16, typically to within 100 to 150 points. Below 1320 they're chained from bot-vs-bot games, so they're a little looser there.</p><button class="btn" data-rv="main">Back</button>`;
       } else if (rkView === "hist") {
         const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review ↗" : h.after}</em></span></button>`; }).join("");
@@ -3208,9 +3292,9 @@ G({
       } else {
         const sel = ccBot(R.sel), set = C.set;
         body = `<div class="ccard rkpick"><div class="rkph"><span class="eyebrow">Opponents near your rating</span><button class="rkre" data-a="reroll">New opponents</button></div>${R.opp.map(id => rkRow(R, ccBot(id), id === R.sel)).join("")}</div>
-          <div class="ccard lbopts"><div class="lbrow"><span class="eyebrow">Play as</span><div class="ccseg" role="group" data-seg="color">${[["w", "White"], ["r", "Random"], ["b", "Black"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set.color) === v}">${l}</button>`).join("")}</div></div></div>
+          <div class="ccard lbopts"><div class="lbrow"><span class="eyebrow">Play as</span><div class="ccseg" role="group" data-seg="color">${[["w", "White"], ["r", "Random"], ["b", "Black"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set.color) === v}">${l}</button>`).join("")}</div></div><div class="lbrow"><span class="eyebrow">Bot pace</span><div class="ccseg" role="group" data-seg="rkpace">${[["human", "Human"], ["fast", "Fast"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${(set.rkpace === "fast" ? "fast" : "human") === v}">${l}</button>`).join("")}</div></div></div>
           <button class="btnC ccgo" data-a="rkplay"><span id="rkgo">Play ${esc(sel.name)}</span><i>→</i></button>
-          <p class="rknote">No undo, hints or warnings. The coach reviews the game after.</p>
+          <p class="rknote">${set.rkpace === "fast" ? "Bots move right away." : "Bots take their time like people at their rating do."} No undo, hints or warnings. The coach reviews the game after.</p>
           <div class="row rklinks"><button class="btn" data-rv="ladder">Ladder</button><button class="btn" data-rv="hist">History${R.n ? ` · ${R.n}` : ""}</button></div>`;
       }
       stage.innerHTML = `<div class="cc cc-lobby lb2 rk">${modeSw()}${head}${body}</div>`;
@@ -3221,6 +3305,7 @@ G({
         const o = e.target.closest("[data-rk]");
         if (o) { R.sel = o.dataset.rk; Store.saveLocal(); $$(".rkopp", stage).forEach(x => x.setAttribute("aria-pressed", String(x === o))); $("#rkgo", stage).textContent = `Play ${ccBot(R.sel).name}`; SFX.p("mate.select"); return; }
         const sg = e.target.closest("[data-seg] [data-v]");
+        if (sg && sg.parentNode.dataset.seg === "rkpace") { C.set.rkpace = sg.dataset.v; Store.saveLocal(); SFX.p("mate.select"); lobbyR(); return; }
         if (sg) { C.set.color = sg.dataset.v; Store.saveLocal(); $$("[data-v]", sg.parentNode).forEach(x => x.setAttribute("aria-pressed", String(x === sg))); return; }
         const a = e.target.closest("[data-a]")?.dataset.a;
         if (a === "reroll") { R.opp = ccRkMatch(R.elo, R.recent.concat(R.opp)); R.sel = R.opp[1]; Store.saveLocal(); SFX.p("mate.select"); lobbyR(); }
@@ -3232,7 +3317,7 @@ G({
     function newGameR(id) {
       const b = ccBot(id); if (!b) return;
       const set = C.set, color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
-      C.cur = { id: Date.now(), ranked: true, bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
+      C.cur = { id: Date.now(), ranked: true, pace: set.rkpace === "fast" ? "fast" : "human", bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
       Store.commit(); play(C.cur);
     }
     function finishR(G0, bot, game, res, why, you) {
@@ -3264,7 +3349,7 @@ G({
       const bot = ccBot(G0.bot), you = G0.color, them = you === "w" ? "b" : "w";
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
-      let sel = null, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock;
+      let sel = null, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
@@ -3419,7 +3504,9 @@ G({
           u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
           if (res && bot.id === "mirror") { const s = res.moves ? res.moves[0].score : res.score; if (s > 350) G0.adj = Math.max((G0.adj || 0) - 80, -350); else if (s < -350) G0.adj = Math.min((G0.adj || 0) + 80, 350); }
         }
-        const wait = Math.max(0, 450 + Math.random() * 500 - (Date.now() - t0));
+        let wait = 450 + Math.random() * 500;
+        if (G0.ranked && G0.pace !== "fast" && clockOn && bot.rk) try { wait = ccRkPace(bot, { game, u, res, rem: G0.clock[them] + (Date.now() - t0), last, st: pst }); } catch (e) {}
+        wait = Math.max(0, wait - (Date.now() - t0));
         ctx.t(() => {
           if (over || game.fen() !== fen) return;
           const m = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) return;
@@ -7330,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 92;
+window.IQM_VERSION = 93;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
