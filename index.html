@@ -4663,27 +4663,35 @@ G({
 G({
   id: "sequence", name: "Echo Grid", cat: "memory", dir: "hi",
   blurb: "Watch the squares flash, then repeat the sequence. It grows by one each round until you slip.",
-  how: "Watch, then tap the squares in the same order. Each game starts a little below your last level, and the grid grows to 4×4 once you reach 7 steps.",
+  how: "Watch, then tap the squares in the same order. Every game starts at level 1, and the grid grows to 4×4 once you reach 7 steps.",
   fmt: s => s + " steps", statLabel: "Longest",
   mount(stage, ctx) {
-    const LV = S().levels || (S().levels = {}), startLen = LV.sequence || 1, n = startLen >= 7 ? 4 : 3, seq = []; let pos = 0, input = false;
-    for (let k = 1; k < startLen; k++) seq.push(rnd(0, n * n - 1));
-    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(${n},1fr)">${Array.from({ length: n * n }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
-    const cells = $$("#qg button", stage), qs = $("#qs", stage);
+    const seq = []; let n = 3, pos = 0, input = false;
+    const tiles = m => Array.from({ length: m * m }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("");
+    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${tiles(3)}</div>`;
+    const qg = $("#qg", stage), qs = $("#qs", stage); let cells = $$("button", qg);
     function round() {
+      let w = 500;
+      if (n === 3 && seq.length + 1 >= 7) { // the grid grows to 4x4 at level 7; earlier squares keep their spots
+        for (let j = 0; j < seq.length; j++) seq[j] = Math.floor(seq[j] / 3) * 4 + seq[j] % 3;
+        n = 4; qg.style.gridTemplateColumns = "repeat(4,1fr)"; qg.innerHTML = tiles(4); cells = $$("button", qg); w = 1500;
+      }
       seq.push(rnd(0, n * n - 1)); pos = 0; input = false;
-      qs.textContent = `Level ${seq.length} · watch`; qs.className = "status";
+      qs.textContent = w > 500 ? `Level ${seq.length} · the grid grows to 4×4` : `Level ${seq.length} · watch`; qs.className = "status";
       const on = Math.max(260, 520 - seq.length * 15), gap = 180;
-      seq.forEach((k, j) => { ctx.t(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.RED, 0.16), { duration: 380 }); }, 500 + j * (on + gap)); ctx.t(() => cells[k].classList.remove("lit"), 500 + j * (on + gap) + on); });
-      ctx.t(() => { input = true; qs.textContent = `Level ${seq.length} · your turn`; }, 500 + seq.length * (on + gap));
+      seq.forEach((k, j) => { ctx.t(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.RED, 0.16), { duration: 380 }); }, w + j * (on + gap)); ctx.t(() => cells[k].classList.remove("lit"), w + j * (on + gap) + on); });
+      ctx.t(() => { input = true; qs.textContent = `Level ${seq.length} · your turn`; }, w + seq.length * (on + gap));
     }
-    $("#qg", stage).onclick = e => {
+    qg.onclick = e => {
       const b = e.target.closest("[data-k]"); if (!b || !input) return; const k = +b.dataset.k;
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => b.classList.remove("lit"), 180);
-      if (k !== seq[pos]) { input = false; SFX.p("sequence.no"); FX.shake($("#qg", stage)); b.classList.add("bad"); qs.textContent = "Wrong square. Here's the pattern"; qs.className = "status bad"; LV.sequence = Math.max(1, seq.length - 3);
+      if (k !== seq[pos]) { input = false; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad"); qs.textContent = "Wrong square. Here's the pattern"; qs.className = "status bad";
         const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 500);
-        seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; c.classList.add("lit"); if (j === pos) c.classList.add("miss"); const t = document.createElement("span"); t.className = "eno" + (j === pos ? " m" : ""); t.textContent = j + 1; c.appendChild(t); SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 700 + j * gap));
-        ctx.t(() => ctx.done(seq.length - 1, `Next game starts at level ${LV.sequence}` + (LV.sequence >= 7 ? " on a 4×4 grid" : "")), 700 + seq.length * gap + 1500); return; }
+        seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; c.classList.add("lit"); if (j === pos) c.classList.add("miss");
+          let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }
+          const i = document.createElement("i"); i.textContent = j + 1; if (j === pos) i.className = "m"; t.appendChild(i); t.dataset.n = t.children.length;
+          SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 700 + j * gap));
+        ctx.t(() => ctx.done(seq.length - 1, `Slipped at level ${seq.length}`), 700 + seq.length * gap + 1500); return; }
       pos++; if (pos === seq.length) { input = false; qs.textContent = "Correct"; qs.className = "status good"; ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45)); ctx.t(round, 700); }
     };
     window.IQ_test = { seq };
@@ -4695,11 +4703,11 @@ G({
 G({
   id: "span", name: "Digit Span", cat: "memory", dir: "hi",
   blurb: "Digits appear one at a time. Type them back. Backward mode makes you reverse them.",
-  how: "Each correct answer adds a digit. You get two misses. Each game starts just below your last level.",
+  how: "Each correct answer adds a digit. You get two misses. Every game starts at 3 digits.",
   modes: [{ k: "fwd", label: "Forward" }, { k: "back", label: "Backward" }],
   fmt: s => s + " digits", statLabel: "Longest span",
   mount(stage, ctx) {
-    const back = ctx.mode === "back", LV = S().levels || (S().levels = {}), lk = "span." + ctx.mode; let len = Math.max(3, LV[lk] || 3), lives = 2, best = 0, cur = "";
+    const back = ctx.mode === "back", LV = S().levels || (S().levels = {}), lk = "span." + ctx.mode; let len = 3, lives = 2, best = 0, cur = "";
     stage.innerHTML = `<div class="status" id="ds"></div><div class="digit plate" id="dd"></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form><div class="explain" id="de"></div>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     function round() {
@@ -4719,7 +4727,7 @@ G({
         de.innerHTML = `<div class="dcmp"><span class="dl">Answer</span><div>${[...want].map(d => `<i>${d}</i>`).join("")}</div><span class="dl">You</span><div>${Array.from({ length: n }, (_, k) => `<i class="${you[k] === want[k] ? "y" : "n"}">${you[k] || "·"}</i>`).join("")}</div></div>`;
         const rows = $$(".dcmp div", de); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
         extra = n * st + 1500; }
-      if (lives <= 0) { LV[lk] = Math.max(3, (best || len - 1) - 1); ctx.t(() => ctx.done(best, `Next game starts at ${LV[lk]} digits`), 1200 + extra); return; }
+      if (lives <= 0) { ctx.t(() => ctx.done(best, `Two misses at ${len} digits`), 1200 + extra); return; }
       ctx.t(() => { de.textContent = ""; round(); }, 1300 + extra);
     };
     window.IQ_test = { get cur() { return cur; } };
@@ -5437,15 +5445,15 @@ G({
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
-    let tier = Math.min(3, Math.max(1, LV[lk] || 1)), run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
+    let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
     const used = new Set(S().vbSeen || []);
     stage.innerHTML = `<div class="status" id="vs"></div><div class="vq" id="vq"></div><div class="vopts${odd ? " odd" : ""}" id="vo"></div><div class="explain" id="ve"></div>`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
     const pips = () => `<span class="tiers" aria-label="Tier ${tier} of 3">${[1, 2, 3].map(k => `<i class="${k <= tier ? "on" : ""}"></i>`).join("")}</span>`;
     function next() {
       if (qi >= 12) {
-        LV[lk] = tier; S().vbSeen = [...used].slice(-120);
-        ctx.done(pts, `${right} of 12 correct · reached tier ${peak} · next game starts at tier ${tier}`); return;
+        S().vbSeen = [...used].slice(-120);
+        ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1]; }
@@ -5525,7 +5533,7 @@ G({
   how: "Tap the option that matches the shape on the left after turning it. The others are mirror images or slightly different shapes. 60 seconds; three right in a row moves you up a level.",
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
-    const LV = LVL(); let lvl = Math.min(6, Math.max(1, LV.rotate || 1)), peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
+    const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
     stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg"></div><div class="ropts" id="ro"></div></div>`;
     const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
     const stat = () => rs2.innerHTML = `${got} pts · level ${lvl}`;
@@ -5579,7 +5587,7 @@ G({
     }
     ro.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
     ctx.key(e => { if (/^[1-4]$/.test(e.key)) answer(+e.key - 1); });
-    ctx.iv(() => { if (paused) return; left--; $("#rt2", stage).style.width = (left / 60 * 100) + "%"; if (left <= 0) { LV.rotate = Math.max(1, peak - 1); ctx.done(got, `${solved} solved · reached level ${peak} · next game starts at level ${LV.rotate}`); } }, 1000);
+    ctx.iv(() => { if (paused) return; left--; $("#rt2", stage).style.width = (left / 60 * 100) + "%"; if (left <= 0) { ctx.done(got, `${solved} solved · reached level ${peak}`); } }, 1000);
     window.IQ_test = { get cur() { return cur; }, get lvl() { return lvl; }, answer };
     stat(); make();
   }
@@ -5684,12 +5692,12 @@ G({
   how: "Look at the net, then tap the only cube it can fold into. Faces opposite each other on the cube can never be seen together. 10 puzzles; two right in a row moves you up a level, and higher levels score more.",
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
-    const LV = LVL(); let lvl = Math.min(4, Math.max(1, LV.fold || 1)), peak = lvl, run = 0, qi = 0, pts = 0, right = 0, cur, locked = false;
+    const LV = LVL(); let lvl = 1, peak = lvl, run = 0, qi = 0, pts = 0, right = 0, cur, locked = false;
     stage.innerHTML = `<div class="status" id="fs"></div><div class="fnet" id="fn"></div><div class="fopts" id="fo"></div><div class="explain" id="fe"></div>`;
     const fs = $("#fs", stage), fn = $("#fn", stage), fo = $("#fo", stage), fe = $("#fe", stage);
     const pips = () => `<span class="tiers" aria-label="Level ${lvl} of 4">${[1, 2, 3, 4].map(k => `<i class="${k <= lvl ? "on" : ""}"></i>`).join("")}</span>`;
     function next() {
-      if (qi >= 10) { LV.fold = lvl; ctx.done(pts, `${right} of 10 correct · reached level ${peak} · next game starts at level ${lvl}`); return; }
+      if (qi >= 10) { ctx.done(pts, `${right} of 10 correct · reached level ${peak}`); return; }
       cur = makeFold(lvl); locked = false; fe.textContent = "";
       fs.innerHTML = `Puzzle ${qi + 1} of 10 · ${pts} pts ${pips()}`; fs.className = "status";
       fn.innerHTML = netSVG(cur.cells, cur.model);
@@ -7313,7 +7321,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 84;
+window.IQM_VERSION = 85;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7339,6 +7347,15 @@ window.IQM_VERSION = 84;
   };
 })();
 </script>
+<style>
+/* v85: Echo Grid replay, a square used twice reads "2,5" */
+.pgrid .eno{flex-wrap:wrap;align-content:center;padding:4px;line-height:1.1;text-align:center}
+.pgrid .eno i{font-style:normal}
+.pgrid .eno i:not(:last-child)::after{content:","}
+.pgrid .eno i.m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pgrid .eno[data-n="2"]{font-size:clamp(14px,4vw,20px)}
+.pgrid .eno[data-n="3"],.pgrid .eno[data-n="4"],.pgrid .eno[data-n="5"],.pgrid .eno[data-n="6"]{font-size:clamp(11px,3.2vw,15px)}
+</style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
