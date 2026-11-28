@@ -1,5 +1,5 @@
 /* IQ Maxing offline worker. Version changes whenever any file changes, so the phone picks up updates on the next launch. */
-const V = "iqm-44756c51fc";
+const V = "iqm-43349879b8";
 const CORE = ["./", "chess.js", "fonts/Archivo-400.woff2", "fonts/IBMPlexMono-400.woff2", "fonts/IBMPlexMono-500.woff2", "fonts/IBMPlexMono-600.woff2", "fonts/IBMPlexMono-700.woff2", "fonts/fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "sf/stockfish.wasm", "sf/stockfish.wasm.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

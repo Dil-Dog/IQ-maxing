@@ -6452,8 +6452,8 @@ Store.connect();
   };
   const release = () => {
     y0 = null; if (!d) return;
-    const w = wrap(); const back = () => { if (w) { w.classList.remove("pulling"); w.classList.add("snap"); } set(0); egg.classList.remove("on"); fired = false; setTimeout(() => w && w.classList.remove("snap"), 600); };
-    if (fired) { set(Math.max(d, TRIG + 10)); clearTimeout(hold); hold = setTimeout(back, 1400); } else back();
+    const w = wrap(); const back = () => { if (w) { w.classList.remove("pulling"); w.classList.add("snap"); } egg.classList.add("snap"); set(0); fired = false; setTimeout(() => { if (w) w.classList.remove("snap"); egg.classList.remove("snap", "on"); }, 600); };
+    clearTimeout(hold); back();
   };
   const ok = () => !App.current && document.documentElement.dataset.scr === "home" && !reduced;
   addEventListener("touchstart", e => { if (ok() && atEnd() && e.touches.length === 1) y0 = e.touches[0].clientY; }, { passive: true });
@@ -7302,10 +7302,56 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
   check();
 })();
 </script>
+<style>
+/* v83 version row */
+#sheet #ver .verln{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#sheet #ver .verln b{font-family:var(--f-mono);font-size:15px;font-weight:600;color:var(--ink)}
+#sheet #ver .verln button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:600;color:var(--ink);background:var(--panel2);border-radius:999px;padding:8px 14px}
+#sheet #ver .verln button:disabled{opacity:.5}
+#sheet #ver .vermsg:empty{display:none}
+/* v83: the jar sinks back with the page */
+#egg.snap{transition:clip-path .55s var(--spring)}
+</style>
+<script>
+window.IQM_VERSION = 83;
+/* v83: version row at the end of Settings, with an update check in the Home Screen app */
+(() => {
+  const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
+  const row = () => `<div class="srow" id="ver"><span>Version</span><div class="verln"><b>${V}</b><small>${HOME ? "Home Screen app" : "Updates by itself"}</small>${HOME ? '<button type="button" data-ver="check">Check for update</button>' : ""}</div><small class="vermsg" aria-live="polite"></small></div>`;
+  const orig = Chrome.openSheet;
+  Chrome.openSheet = function () {
+    const r = orig.apply(this, arguments);
+    try {
+      const sh = this.els.sheet; if (sh.querySelector("#ver")) return r;
+      const rows = sh.querySelectorAll(".srow"); const last = rows[rows.length - 1]; if (!last) return r;
+      last.insertAdjacentHTML("afterend", row());
+      const b = sh.querySelector('[data-ver="check"]');
+      if (b) b.addEventListener("click", () => {
+        const m = sh.querySelector("#ver .vermsg"); m.textContent = "Checking…"; b.disabled = true;
+        const t = setTimeout(() => { m.textContent = "Couldn't check. Are you offline?"; b.disabled = false; }, 8000);
+        (window.IQM_checkUpdate ? IQM_checkUpdate() : Promise.resolve(false)).then(found => {
+          clearTimeout(t); b.disabled = false;
+          m.textContent = found ? "New version found. Updating…" : "You're up to date.";
+        }).catch(() => { clearTimeout(t); b.disabled = false; m.textContent = "Couldn't check. Are you offline?"; });
+      });
+    } catch (e) {}
+    return r;
+  };
+})();
+</script>
 <script>
 /* Home Screen copy: offline worker, persistent storage, status bar follows the app's light/dark theme */
 (() => {
-  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  /* updates: check whenever the app comes back to the front; when a new version takes over, reload on Today (never mid-game) */
+  if ("serviceWorker" in navigator) {
+    let reg = null, had = !!navigator.serviceWorker.controller, want = false;
+    const go = () => { if (!want) return; const h = location.hash.slice(1); if ((window.App && App.current) || (typeof GAMES !== "undefined" && GAMES.some(g => g.id === h))) return; want = false; location.reload(); };
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { want = true; go(); } had = true; });
+    addEventListener("hashchange", () => setTimeout(go, 50));
+    window.IQM_checkUpdate = () => reg ? reg.update().then(() => !!(reg.installing || reg.waiting)) : Promise.resolve(false);
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => { reg = r; }).catch(() => {}));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
+  }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   const m = document.querySelector('meta[name="theme-color"]');
   const sync = () => { try { m.content = document.documentElement.dataset.theme === "dark" ? "#0E0E11" : "#F4F4F5"; } catch (e) {} };
