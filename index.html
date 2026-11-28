@@ -7322,7 +7322,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 88;
+window.IQM_VERSION = 89;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7361,6 +7361,11 @@ window.IQM_VERSION = 88;
 /* v87 level strip */
 .lvstrip{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .lvstrip .tiers{margin-left:0}
+</style>
+<style>
+/* v89: Symbol Code number pad grows to fill the space under the symbols */
+html body .stage .cpad{flex:1 1 auto;width:min(92vw,440px);grid-auto-rows:1fr;margin-top:8px!important;margin-bottom:0!important;max-height:460px;align-self:center}
+html body .cpad button{height:auto!important;min-height:54px;font-size:28px}
 </style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
