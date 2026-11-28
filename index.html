@@ -4626,7 +4626,7 @@ const lvStrip = (n, of) => `<div class="lvstrip" aria-label="Level ${n} of ${of}
 G({
   id: "nback", name: "N-Back", cat: "memory", dir: "hi",
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
-  how: "Press Match (or the Space bar) when the position repeats from N steps back. The level adjusts itself: score 80% or more to move up, under 50% to step down.",
+  how: "Press Match (or the Space bar) when the position repeats from N steps back. A square every 3 seconds, as in the research version. Fewer than 3 mistakes moves you up a level, more than 5 moves you down (misses and false alarms both count).",
   fmt: s => `${Math.floor(s)}-back · ${Math.round((s % 1) * 101)}%`, statLabel: "Best level",
   mount(stage, ctx) {
     const LV = S().levels || (S().levels = {}); const N = LV.nback || +(S().modes.nback || 1), T = 20 + N;
@@ -4648,13 +4648,13 @@ G({
     }
     function trial() {
       score(); i++;
-      if (i >= T) { const acc = Math.round((hits + cr) / (T - N) * 100); const nx = acc >= 80 ? Math.min(8, N + 1) : acc < 50 ? Math.max(1, N - 1) : N; LV.nback = nx; ctx.done(N + acc / 101, `${acc}% at ${N}-back · ${hits} hits, ${miss} missed, ${fa} false alarm${fa === 1 ? "" : "s"} · ` + (nx > N ? `Level up: next round is ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
+      if (i >= T) { const acc = Math.round((hits + cr) / (T - N) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LV.nback = nx; ctx.done(N + acc / 101, `${acc}% at ${N}-back · ${hits} hits, ${miss} missed, ${fa} false alarm${fa === 1 ? "" : "s"} · ` + (nx > N ? `Level up: next round is ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
       resp = false; ns.textContent = i < N ? "Memorize…" : "Same spot as " + N + " back?"; ns.className = "status";
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).textContent = `Trial ${i + 1} of ${T}` + (missedLast ? " · you missed the last match" : "");
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
-      ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 900);
+      ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
       if (i >= N && seq[i] === seq[i - N]) { const me = i; ctx.t(() => { if (resp || i !== me) return; ns.textContent = "Missed a match"; ns.className = "status bad"; nbTag(seq[i], `Same as ${N} back`, "mis"); SFX.p("nback.no"); }, 1650); }
-      ctx.t(trial, 2500);
+      ctx.t(trial, 3000);
     }
     ctx.t(trial, 1200);
   }
@@ -5804,15 +5804,15 @@ const CODE_GL = [
 const codeSVG = k => `<svg viewBox="0 0 40 40" aria-hidden="true">${CODE_GL[k]}</svg>`;
 G({
   id: "coding", name: "Symbol Code", cat: "speed", dir: "hi",
-  blurb: "Translate symbols into digits with the key as fast as you can. Higher levels use more symbols, shuffle the key and then hide it.",
-  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. 90 seconds. Fast and accurate rounds move you up a level.",
-  fmt: s => s + " pts", statLabel: "Best score",
+  blurb: "Translate symbols into digits with the key as fast as you can. Works like the Symbol Digit Modalities Test: 9 symbols, 90 seconds.",
+  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. 90 seconds; your score is how many you get right.",
+  fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
-    const LV = LVL(), lvl = Math.min(5, Math.max(1, LV.coding || 1)), N = lvl === 1 ? 6 : 9;
+    const lvl = 1, N = 9; { const d = S(); if (!d.sdmt) { if (d.stats.coding) { d.stats.codingPts = d.stats.coding; delete d.stats.coding; } d.sdmt = 1; Store.commit(); } }
     let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [];
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
-    stage.innerHTML = lvStrip(lvl, 5) + `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
-    const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = makeCombo(cs2);
+    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
+    const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
     cp.innerHTML = [...Array(N).keys()].map(d => `<button data-d="${d + 1}">${d + 1}</button>`).join("");
     // map[digit-1] = glyph slot shown above that digit
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g])}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
@@ -5822,7 +5822,7 @@ G({
       if (slide) $$(".cs", cq).forEach((el, i) => FX.a(el, [{ transform: `translateX(${i ? 56 : 70}px)`, opacity: i ? 0.2 : 0.4 }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }));
       shownAt = performance.now();
     };
-    const stat = () => cs2.innerHTML = `${got} pts · level ${lvl}`;
+    const stat = () => cs2.innerHTML = `${ok} correct`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
       if (left <= 0 || d < 1 || d > N) return;
@@ -5851,8 +5851,8 @@ G({
       if (lvl >= 4 && t === 15) { hidden = true; ck.classList.add("hid"); SFX.p("coding.hide"); ce.textContent = "The key is hidden now. A mistake shows it briefly."; ctx.t(() => ce.textContent = "", 2600); }
       if (left <= 0) {
         const acc = ok / Math.max(1, ok + bad), avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0;
-        let nx = lvl; if (ok >= 40 && acc >= 0.9) nx = Math.min(5, lvl + 1); else if (acc < 0.75 || ok < 20) nx = Math.max(1, lvl - 1); LV.coding = nx;
-        ctx.done(got, `${ok} right, ${bad} wrong · ${avg} ms each · ${nx > lvl ? "level up! " : nx < lvl ? "back a level. " : ""}Next game: level ${nx}`, { raw: ok, lvl });
+        
+        ctx.done(ok, `${ok} right, ${bad} wrong · ${avg} ms each`, { raw: ok });
       }
     }, 1000);
     queue = [newSym(), newSym(), newSym(), newSym()]; drawKey(); drawQ(false); stat();
@@ -5883,7 +5883,7 @@ const NORMS = {
   schulte: { mean: 22.93, sd: 6.87, lo: true, src: "tombaugh", test: "Trail Making Test A (1 to 25 in order)", unit: "s", note: "Estimate: the published test draws a pencil line between scattered circles, and tapping a grid is usually faster. Ages 18–24." },
   coach: { mean: 1363, sd: 390, cur: () => S().coach && S().coach.rating, src: "lichess", test: "Lichess rapid rating pool", note: "Estimate: your Coach rating comes from bots tuned to engine Elo, which runs closer to FIDE than Lichess, so this percentile probably reads a little low." },
   mate: { mean: 1760, sd: 416, cur: () => S().chess && S().chess.rating, src: "lsample", test: "Lichess puzzle ratings (own sample)", note: "Estimate from a sample of real Lichess players taken for this app, not a published norm. Mate Finder only shows mates, which tend to be easier for their rating." },
-  coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster.", raw: true, maxLvl: 2 },
+  coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster.", raw: true },
 };
 const NO_NORM = {
   mate: "Puzzle Rush has no published norms. Your Rated puzzle rating has a percentile on the Progress page.",
@@ -7322,7 +7322,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 87;
+window.IQM_VERSION = 88;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
