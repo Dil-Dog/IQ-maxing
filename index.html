@@ -4621,6 +4621,7 @@ G({
   }
 });
 
+const lvStrip = (n, of) => `<div class="lvstrip" aria-label="Level ${n} of ${of}"><span>Level ${n} of ${of}</span><span class="tiers">${Array.from({ length: of }, (_, k) => `<i class="${k < n ? "on" : ""}"></i>`).join("")}</span></div>`;
 /* ---------- N-Back ---------- */
 G({
   id: "nback", name: "N-Back", cat: "memory", dir: "hi",
@@ -4631,7 +4632,7 @@ G({
     const LV = S().levels || (S().levels = {}); const N = LV.nback || +(S().modes.nback || 1), T = 20 + N;
     const seq = []; for (let i = 0; i < T; i++) { if (i >= N && Math.random() < 0.3) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
-    stage.innerHTML = `<div class="status" id="ns">Level ${N}: ${N}-back. Get ready…</div><div class="nbar"><i></i></div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" style="min-width:200px;padding:14px">Match</button></div><div class="explain" id="ne">Trial 0 of ${T}</div>`;
+    stage.innerHTML = lvStrip(N, 8) + `<div class="status" id="ns">Level ${N}: ${N}-back. Get ready…</div><div class="nbar"><i></i></div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" style="min-width:200px;padding:14px">Match</button></div><div class="explain" id="ne">Trial 0 of ${T}</div>`;
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage);
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
@@ -5810,7 +5811,7 @@ G({
     const LV = LVL(), lvl = Math.min(5, Math.max(1, LV.coding || 1)), N = lvl === 1 ? 6 : 9;
     let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [];
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
-    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
+    stage.innerHTML = lvStrip(lvl, 5) + `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = makeCombo(cs2);
     cp.innerHTML = [...Array(N).keys()].map(d => `<button data-d="${d + 1}">${d + 1}</button>`).join("");
     // map[digit-1] = glyph slot shown above that digit
@@ -7321,7 +7322,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 86;
+window.IQM_VERSION = 87;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7355,6 +7356,11 @@ window.IQM_VERSION = 86;
 .pgrid .eno i.m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .pgrid .eno[data-n="2"]{font-size:clamp(14px,4vw,20px)}
 .pgrid .eno[data-n="3"],.pgrid .eno[data-n="4"],.pgrid .eno[data-n="5"],.pgrid .eno[data-n="6"]{font-size:clamp(11px,3.2vw,15px)}
+</style>
+<style>
+/* v87 level strip */
+.lvstrip{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lvstrip .tiers{margin-left:0}
 </style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
