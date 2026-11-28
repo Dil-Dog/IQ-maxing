@@ -3327,7 +3327,7 @@ G({
       R.recent = [bot.id].concat(R.recent.filter(x => x !== bot.id)).slice(0, 10); R.opp = null;
       const rec = { id: G0.id, t: Date.now(), rk: true, bot: bot.id, botR: G0.botR, color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(R.elo), hints: 0, takebacks: 0, saves: 0 };
       R.hist.unshift({ id: rec.id, t: rec.t, bot: bot.id, botR: G0.botR, res, why, before: rec.before, after: rec.after }); if (R.hist.length > 200) R.hist.length = 200;
-      C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30;
+      C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
       C.cur = null; record("coach", Math.round(C.rating), "hi"); meta();
       return rec;
     }
@@ -3363,7 +3363,7 @@ G({
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
       const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); if (co) co.classList.toggle("alert", alert); };
       const hist = () => fens.slice(0, -1);
-      const save = () => { G0.moves = game.history({ verbose: true }).map(ccUci); G0.ts = Date.now(); Store.saveLocal(); };
+      const save = () => { G0.moves = game.history({ verbose: true }).map(ccUci); const mt = G0.mt || (G0.mt = []); if (mt.length > G0.moves.length) mt.length = G0.moves.length; while (mt.length < G0.moves.length) mt.push(Date.now()); G0.ts = Date.now(); Store.saveLocal(); };
       const turn = () => game.turn();
       const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
       function kingSq(c) { const b = game.board(); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = b[r][f]; if (p && p.type === "k" && p.color === c) return "abcdefgh"[f] + (8 - r); } }
@@ -3577,7 +3577,7 @@ G({
         if (!helped) { C.rating = Math.max(100, C.rating + K * (sc - exp)); C.rated = (C.rated || 0) + 1; }
         C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
         const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(C.rating), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
-        C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30;
+        C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
         C.cur = null; record("coach", Math.round(C.rating), "hi"); meta();
         const d = Math.round(C.rating) - Math.round(old);
         if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
@@ -6145,12 +6145,12 @@ const App = {
         const prev = S().stats[key].hist.slice(0, -1).map(h => h[1]);
         const show = () => { if (!stage.isConnected) return; stage.classList.remove("out");
         const burst = r.isBest && !r.first ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
-        stage.innerHTML = `<div class="panel result"><div class="eyebrow">Round complete · ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === m).label : ""}</div><div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="54" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="score big" id="scoreN">${g.fmt(score)}</div></div>${note ? `<p style="margin:0;color:var(--muted)">${note}</p>` : ""}${normBlock(g, m, score, extra, prev)}${r.isBest && !r.first ? `<span class="badge">New personal best</span>` : r.first ? `<span class="badge">First score logged</span>` : `<p style="margin:0;color:var(--muted)">Personal best: <b class="mono">${g.fmt(r.best)}</b></p>`}${prev.length ? `<p style="margin:0;color:var(--muted);font-size:13px">Last ${Math.min(5, prev.length)}: <span class="mono">${prev.slice(-5).map(g.fmt).join(" · ")}</span></p>` : ""}<div class="row"><button class="btn pri" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
+        stage.innerHTML = `<div class="panel result"><div class="eyebrow">Round complete​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌ · ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === m).label : ""}</div><div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="54" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="score big" id="scoreN">${g.fmt(score)}</div></div>${note ? `<p style="margin:0;color:var(--muted)">${note}</p>` : ""}${normBlock(g, m, score, extra, prev)}${r.isBest && !r.first ? `<span class="badge">New personal best</span>` : r.first ? `<span class="badge">First score logged</span>` : `<p style="margin:0;color:var(--muted)">Personal best: <b class="mono">${g.fmt(r.best)}</b></p>`}${prev.length ? `<p style="margin:0;color:var(--muted);font-size:13px">Last ${Math.min(5, prev.length)}: <span class="mono">${prev.slice(-5).map(g.fmt).join(" · ")}</span></p>` : ""}<div class="olb" data-olb></div><div class="row"><button class="btn pri" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
         const nl = stage.querySelector("[data-norms]"); if (nl) nl.onclick = () => { pendingNorms = true; };
         $("#again").onclick = () => this.start(g); $("#home").onclick = e => go("", e.currentTarget);
         $("#again").focus({ preventScroll: true });
         Sound.play(r.isBest && !r.first ? "win" : "end");
-        countUp($("#scoreN"), score, g.fmt);
+        countUp($("#scoreN"), score, g.fmt); if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
         };
         if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
       },
@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 93;
+window.IQM_VERSION = 94;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7521,6 +7521,254 @@ html body .stage .plate{position:relative}
   const orig = App.start;
   App.start = function () { const r = orig.apply(this, arguments); hook(); [0, 350, 900, 1800].forEach(t => setTimeout(soon, t)); return r; };
   addEventListener("resize", () => setTimeout(soon, 100));
+})();
+</script>
+<style>
+/* ===== v94: online leaderboards ===== */
+.olb:empty{display:none}
+.olline{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:13px}
+.olline b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
+.olline>b:last-child{color:var(--red);font-family:inherit;font-size:13px}
+.olline:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.olsheet{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.32)}
+.olp{box-sizing:border-box;width:min(520px,100%);max-height:min(86dvh,720px);display:flex;flex-direction:column;gap:12px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--bg);border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0}
+@media (min-width:700px){.olsheet{align-items:center}.olp{border-radius:18px;border-bottom:1px solid var(--line)}}
+.olh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.olh>div{display:grid;gap:4px;min-width:0}
+.olsel{font:600 17px/1.2 var(--f-body,inherit);color:var(--ink);background:none;border:0;padding:0;max-width:100%;-webkit-appearance:none;appearance:none;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.olx{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--muted);border-radius:999px;flex:none}
+.olseg{display:flex;gap:6px}
+.olseg button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.olseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ollist{overflow-y:auto;min-height:120px}
+.olrows{list-style:none;margin:0;padding:0}
+.olrows li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);font-size:15px}
+.olrows .rk{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.olrows .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.olrows .bs{font-family:var(--f-mono);font-weight:600}
+.olrows li.me .nm,.olrows li.me .bs,.olrows li.me .rk{color:var(--red)}
+.olfoot,.olmsg{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.olfoot b{color:var(--ink);font-family:var(--f-mono)}
+#olrow .olset{display:grid;gap:10px}
+#olrow p{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+#olrow .olid{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+#olrow .olid span{font-size:13px;color:var(--muted)}
+#olrow code{font-family:var(--f-mono);color:var(--ink);font-weight:600;letter-spacing:.04em}
+#olrow .olbtns{display:flex;flex-wrap:wrap;gap:8px}
+#olrow button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600}
+#olrow button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#olrow .olform{display:flex;gap:8px}
+#olrow .olform input{flex:1;min-width:0;box-sizing:border-box;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px var(--f-mono)}
+#olrow .olform input:focus{outline:none;border-color:var(--ink)}
+#olrow .olform button{background:var(--red);border-color:var(--red);color:#fff}
+#olrow .olfr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#olrow .olfr:empty{display:none}
+#olrow .olchip{padding:4px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+#olrow .olm{font-size:12px;color:var(--muted)}
+#olrow .olm:empty{display:none}
+</style>
+<script>
+/* IQ Maxing · original work by Dil-Dog · all rights reserved · iqm-7f3c-dd-20261128 */
+(() => { try { Object.defineProperty(window, "__iqm7f3c", { value: "iqm-7f3c-dd-20261128", enumerable: false }); document.documentElement.dataset.k7f3c = "dd26"; document.documentElement.style.setProperty("--k7f3c", "0"); } catch (e) {} })();
+/* v94: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/).
+   Identity = random id + secret key made on this device (kept in iqmax.online, so it is in every backup), plus a unique name. */
+(() => {
+  const API = "https://iqmaxing-api.iqmaxing.workers.dev";
+  const K_ME = "iqmax.online", K_Q = "iqmax.oq";
+  const ls = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+  const me = () => ls.get(K_ME);
+  const gameOf = key => { try { return gameById(String(key).split(".")[0]); } catch (e) { return null; } };
+  const isLo = key => { const g = gameOf(key); return !!(g && g.dir === "lo"); };
+  const label = key => { const g = gameOf(key); if (!g) return key; const m = key.split(".")[1], md = m && g.modes ? g.modes.find(x => x.k === m) : null; return g.name + (md ? " · " + md.label : ""); };
+  const fmt = (key, v) => { const g = gameOf(key); try { return g && g.fmt ? g.fmt(v) : String(v); } catch (e) { return String(v); } };
+
+  async function call(path, body) {
+    const r = await fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || "http " + r.status); e.status = r.status; throw e; }
+    return j;
+  }
+  let up = null; // can this view reach the server at all? (the claude.ai artifact frame may block it)
+  const ping = () => call("/health").then(() => { up = true; }, () => { if (up !== true) up = false; });
+  ping();
+  const signed = (path, o) => { const m = me(); return call(path, Object.assign({ id: m.id, key: m.key }, o)); };
+
+  /* ---- outbox: anything that couldn't be sent waits here (chess games wait even before joining) ---- */
+  const queue = () => ls.get(K_Q) || [];
+  function enqueue(item) { const q = queue(); q.push(item); if (q.length > 300) q.splice(0, q.length - 300); ls.set(K_Q, q); }
+  let flushing = false;
+  async function flush() {
+    if (flushing || !me()) return; flushing = true;
+    try {
+      let q = queue();
+      while (q.length) {
+        try { await signed(q[0].p, q[0].b); } catch (e) { if (!e.status || e.status >= 500) break; } // 4xx: drop that item
+        q = queue(); q.shift(); ls.set(K_Q, q);
+      }
+    } finally { flushing = false; }
+  }
+
+  /* ---- scores ---- */
+  const pend = {};
+  function post(key, score, meta) {
+    const body = { game: key, score, lo: isLo(key), meta };
+    if (!me()) return null;
+    const p = signed("/score", body).catch(e => { if (!e.status || e.status >= 500) enqueue({ p: "/score", b: body }); throw e; });
+    pend[key] = p; p.catch(() => {});
+    flush();
+    return p;
+  }
+  const origRecord = record;
+  record = function (key, score, dir) {
+    const r = origRecord.apply(this, arguments);
+    try { if (typeof score === "number" && isFinite(score)) post(key, score); } catch (e) {}
+    return r;
+  };
+
+  /* ---- chess games, kept for future player-style bots ---- */
+  function chess(rec, G0) {
+    try {
+      const moves = String(rec.moves || "").split(" ").filter(Boolean);
+      if (!moves.length) return;
+      const mt = (G0 && G0.mt) || [], t0 = (G0 && G0.t) || rec.t, times = mt.slice(0, moves.length).map((t, i) => Math.max(0, t - (i ? mt[i - 1] : t0)));
+      const body = {
+        mode: rec.rk ? "ranked" : "coach", opponent: rec.bot, color: rec.color,
+        result: rec.res === "draw" ? "1/2-1/2" : (rec.res === "win") === (rec.color === "w") ? "1-0" : "0-1",
+        rating: rec.before, oppRating: rec.botR, moves, times: times.length === moves.length ? times : null,
+        meta: { why: rec.why, after: rec.after, hints: rec.hints || 0, takebacks: rec.takebacks || 0, clock: G0 && G0.clock ? G0.clock.k : null, pace: G0 && G0.pace || null, gid: rec.id },
+      };
+      enqueue({ p: "/chess", b: body }); flush();
+    } catch (e) {}
+  }
+
+  /* ---- joining ---- */
+  async function join(name) {
+    let m = me();
+    const id = m ? m.id : rnd(20), key = m ? m.key : rnd(32);
+    const r = await call("/join", { id, key, name });
+    const first = !m;
+    m = { id, key, name: r.name, code: r.code, t: m ? m.t : Date.now() };
+    ls.set(K_ME, m);
+    if (first) { // your existing personal bests count from day one
+      Object.entries(S().stats || {}).forEach(([k, st]) => { if (st && st.best != null && isFinite(st.best)) enqueue({ p: "/score", b: { game: k, score: st.best, lo: isLo(k), meta: { backfill: 1, plays: st.plays } } }); });
+    }
+    flush();
+    return m;
+  }
+
+  /* ---- the board sheet ---- */
+  let sheet = null;
+  function close() { if (sheet) { sheet.remove(); sheet = null; document.removeEventListener("keydown", onKey); } }
+  const onKey = e => { if (e.key === "Escape") close(); };
+  function keysPlayed() { return Object.keys(S().stats || {}).filter(k => S().stats[k] && S().stats[k].best != null).sort((a, b) => label(a).localeCompare(label(b))); }
+  function openBoard(key, tab) {
+    close();
+    const keys = keysPlayed(); if (key && !keys.includes(key)) keys.unshift(key); if (!key) key = keys[0];
+    sheet = document.createElement("div"); sheet.className = "olsheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", "Leaderboard");
+    document.body.appendChild(sheet); document.addEventListener("keydown", onKey);
+    sheet.addEventListener("click", e => { if (e.target === sheet || e.target.closest("[data-olx]")) close(); });
+    const st = { key, tab: tab || "all" };
+    const paint = async () => {
+      const m = me();
+      sheet.innerHTML = `<div class="olp"><div class="olh"><div><span class="eyebrow">Leaderboard</span>${keys.length ? `<select class="olsel" aria-label="Game">${keys.map(k => `<option value="${esc(k)}"${k === st.key ? " selected" : ""}>${esc(label(k))}</option>`).join("")}</select>` : ""}</div><button type="button" class="olx" data-olx aria-label="Close">×</button></div>
+        <div class="olseg" role="group"><button data-t="all" aria-pressed="${st.tab === "all"}">Everyone</button><button data-t="fr" aria-pressed="${st.tab === "fr"}">Friends</button></div>
+        <div class="ollist" aria-live="polite"><p class="olmsg">Loading…</p></div></div>`;
+      const sel = sheet.querySelector(".olsel"); if (sel) sel.onchange = () => { st.key = sel.value; paint(); };
+      sheet.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { st.tab = b.dataset.t; paint(); });
+      const box = sheet.querySelector(".ollist");
+      if (!st.key) { box.innerHTML = `<p class="olmsg">Finish a round of any game to get on a board.</p>`; return; }
+      try {
+        const k0 = st.key, t0 = st.tab;
+        const b = await call(`/board?game=${encodeURIComponent(k0)}${m ? "&me=" + m.id : ""}${t0 === "fr" ? "&friends=1" : ""}`);
+        if (!sheet || st.key !== k0 || st.tab !== t0) return;
+        if (!b.top.length) { box.innerHTML = `<p class="olmsg">${t0 === "fr" ? "No friends on this board yet. Add one with their code in Settings." : "Nobody has played this one online yet."}</p>`; return; }
+        const rows = b.top.slice(); if (b.me && !rows.some(r => r.me)) rows.push(b.me);
+        box.innerHTML = `<ol class="olrows">${rows.map(r => `<li class="${r.me ? "me" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>
+          <p class="olfoot">${b.players} player${b.players === 1 ? "" : "s"}${b.pct != null ? ` · you're ahead of <b>${b.pct}%</b>` : ""} · best round each</p>`;
+      } catch (e) { if (sheet) box.innerHTML = `<p class="olmsg">Can't reach the leaderboard right now.</p>`; }
+    };
+    paint();
+  }
+
+  /* ---- line under each result ---- */
+  async function result(el, key) {
+    if (!el || up === false) return;
+    const m = me();
+    if (!m) {
+      el.innerHTML = `<button type="button" class="olline" data-olj>Compare with other players <b>Join</b></button>`;
+      el.querySelector("[data-olj]").onclick = () => openSettings();
+      return;
+    }
+    try {
+      const b = await (pend[key] || call(`/board?game=${encodeURIComponent(key)}&me=${m.id}`));
+      if (!el.isConnected || !b || !b.me) return;
+      el.innerHTML = `<button type="button" class="olline">${b.players > 1 ? `<span><b>#${b.me.rank}</b> of ${b.players} players${b.pct != null ? ` · ahead of ${b.pct}%` : ""}</span>` : `<span>You're the first player on this board</span>`}<b>Board</b></button>`;
+      el.querySelector("button").onclick = () => openBoard(key);
+    } catch (e) {}
+  }
+
+  /* ---- Settings row ---- */
+  const ui = { msg: "", busy: false };
+  function openSettings() { try { Chrome.openSheet(); setTimeout(() => { const r = document.querySelector("#olrow"); if (r) { r.scrollIntoView({ block: "center" }); const i = r.querySelector("input"); if (i) i.focus(); } }, 350); } catch (e) {} }
+  function rowHtml() {
+    const m = me();
+    if (up === false) return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><p>${window.IQM_HOME ? "Can't reach the leaderboards. Are you offline?" : "Leaderboards and friends work in the Home Screen app."}</p></div></div>`;
+    if (!m) return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><p>Pick a name to join the leaderboards. No email or account. Your best scores so far go on the boards too.</p>
+      <form class="olform" data-olf="join"><input name="n" maxlength="20" autocomplete="nickname" placeholder="Your name" aria-label="Your name"><button>Join</button></form><small class="olm" aria-live="polite">${esc(ui.msg)}</small></div></div>`;
+    return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><div class="olid"><b>${esc(m.name)}</b><span>Friend code <code>${esc(m.code)}</code></span></div>
+      <div class="olbtns"><button type="button" data-ol="board">Leaderboards</button><button type="button" data-ol="copy">Copy my code</button></div>
+      <form class="olform" data-olf="friend"><input name="c" maxlength="8" autocapitalize="characters" placeholder="Friend's code" aria-label="Friend's code"><button>Add</button></form>
+      <div class="olfr"></div><small class="olm" aria-live="polite">${esc(ui.msg)}</small></div></div>`;
+  }
+  async function loadFriends(box) {
+    const m = me(); if (!m || !box) return;
+    try {
+      const r = await call("/me?me=" + m.id);
+      if (r.name !== m.name || r.code !== m.code) ls.set(K_ME, Object.assign(m, { name: r.name, code: r.code }));
+      box.innerHTML = r.friends.length ? `<span class="eyebrow">Friends</span> ${r.friends.map(f => `<span class="olchip">${esc(f.name)}</span>`).join("")}` : "";
+    } catch (e) {}
+  }
+  function mountRow(sh) {
+    const old = sh.querySelector("#olrow"); const html = rowHtml();
+    if (old) old.outerHTML = html; else { const v = sh.querySelector("#ver"); if (v) v.insertAdjacentHTML("beforebegin", html); else { const rows = sh.querySelectorAll(".srow"); const last = rows[rows.length - 1]; if (!last) return; last.insertAdjacentHTML("afterend", html); } }
+    const row = sh.querySelector("#olrow"); if (up === false) { ping().then(() => { if (up && row.isConnected) mountRow(sh); }); return; }
+    const say = t => { ui.msg = t; const s = row.querySelector(".olm"); if (s) s.textContent = t; };
+    row.querySelectorAll("form").forEach(f => f.onsubmit = async e => {
+      e.preventDefault(); if (ui.busy) return; ui.busy = true;
+      try {
+        if (f.dataset.olf === "join") {
+          const n = f.n.value.trim(); if (n.length < 2) { say("Use at least 2 letters."); return; }
+          say("Joining…"); await join(n); ui.msg = ""; mountRow(sh);
+        } else {
+          const c = f.c.value.trim(); if (!c) return;
+          say("Adding…"); const r = await signed("/friend", { code: c }); f.c.value = ""; say(r.name + " added. You're on each other's Friends board."); loadFriends(row.querySelector(".olfr"));
+        }
+      } catch (err) {
+        say(err.status === 409 ? "That name is taken. Try another." : err.status === 404 ? "No player has that code." : err.status ? String(err.message).replace(/^./, c => c.toUpperCase()) + "." : "Can't reach the leaderboard. Are you offline?");
+      } finally { ui.busy = false; }
+    });
+    row.querySelectorAll("[data-ol]").forEach(b => b.onclick = async () => {
+      if (b.dataset.ol === "board") { openBoard(null); return; }
+      try { await navigator.clipboard.writeText(me().code); say("Code copied. Send it to a friend."); } catch (e) { say("Your code is " + me().code); }
+    });
+    loadFriends(row.querySelector(".olfr"));
+  }
+  const origOpen = Chrome.openSheet;
+  Chrome.openSheet = function () {
+    const r = origOpen.apply(this, arguments);
+    try { ui.msg = ""; mountRow(this.els.sheet); } catch (e) {}
+    return r;
+  };
+
+  window.Online = { result, chess, openBoard, flush, me };
+  window.addEventListener("online", flush);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+  setTimeout(flush, 3000);
 })();
 </script>
 <style>
