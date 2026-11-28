@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-title" content="IQ Maxing"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F4F4F5">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<script>window.IQM_HOME = true;</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<script>window.IQM_HOME = true;</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 /* v77 Ranked */
 .rkmode{align-self:stretch}
 .rkcard{padding:12px 16px}
@@ -6413,7 +6413,7 @@ function hero2() {
   const sk = streak();
   const inst = `<div class="bigst"><b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br>streak</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div></div>`;
   window.__glNew = false
-  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span></div>
+  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span><button type="button" class="hset" aria-label="Settings" title="Settings">${LICO.gear}</button></span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
     <div class="h2main"><span class="eyebrow">001 / Today's workout · ${date}</span><h2 class="mega">${megaHead(doneN)}</h2>
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true">↗</i></button><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div><button class="stat seeprog" data-prog="1"><b>↗</b><span>your progress</span></button></div>
@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 94;
+window.IQM_VERSION = 95;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7570,7 +7570,7 @@ html body .stage .plate{position:relative}
 <script>
 /* IQ Maxing · original work by Dil-Dog · all rights reserved · iqm-7f3c-dd-20261128 */
 (() => { try { Object.defineProperty(window, "__iqm7f3c", { value: "iqm-7f3c-dd-20261128", enumerable: false }); document.documentElement.dataset.k7f3c = "dd26"; document.documentElement.style.setProperty("--k7f3c", "0"); } catch (e) {} })();
-/* v94: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/).
+/* v94-v95: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/). v95: boards + joining live on the Leaderboard tab (#boards), not in Settings.
    Identity = random id + secret key made on this device (kept in iqmax.online, so it is in every backup), plus a unique name. */
 (() => {
   const API = "https://iqmaxing-api.iqmaxing.workers.dev";
@@ -7595,7 +7595,7 @@ html body .stage .plate{position:relative}
   }
   let up = null; // can this view reach the server at all? (the claude.ai artifact frame may block it)
   const ping = () => call("/health").then(() => { up = true; }, () => { if (up !== true) up = false; });
-  ping();
+  let pingP = ping();
   const signed = (path, o) => { const m = me(); return call(path, Object.assign({ id: m.id, key: m.key }, o)); };
 
   /* ---- outbox: anything that couldn't be sent waits here (chess games wait even before joining) ---- */
@@ -7661,39 +7661,106 @@ html body .stage .plate{position:relative}
     return m;
   }
 
-  /* ---- the board sheet ---- */
-  let sheet = null;
-  function close() { if (sheet) { sheet.remove(); sheet = null; document.removeEventListener("keydown", onKey); } }
-  const onKey = e => { if (e.key === "Escape") close(); };
-  function keysPlayed() { return Object.keys(S().stats || {}).filter(k => S().stats[k] && S().stats[k].best != null).sort((a, b) => label(a).localeCompare(label(b))); }
-  function openBoard(key, tab) {
-    close();
-    const keys = keysPlayed(); if (key && !keys.includes(key)) keys.unshift(key); if (!key) key = keys[0];
-    sheet = document.createElement("div"); sheet.className = "olsheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", "Leaderboard");
-    document.body.appendChild(sheet); document.addEventListener("keydown", onKey);
-    sheet.addEventListener("click", e => { if (e.target === sheet || e.target.closest("[data-olx]")) close(); });
-    const st = { key, tab: tab || "all" };
-    const paint = async () => {
-      const m = me();
-      sheet.innerHTML = `<div class="olp"><div class="olh"><div><span class="eyebrow">Leaderboard</span>${keys.length ? `<select class="olsel" aria-label="Game">${keys.map(k => `<option value="${esc(k)}"${k === st.key ? " selected" : ""}>${esc(label(k))}</option>`).join("")}</select>` : ""}</div><button type="button" class="olx" data-olx aria-label="Close">×</button></div>
-        <div class="olseg" role="group"><button data-t="all" aria-pressed="${st.tab === "all"}">Everyone</button><button data-t="fr" aria-pressed="${st.tab === "fr"}">Friends</button></div>
-        <div class="ollist" aria-live="polite"><p class="olmsg">Loading…</p></div></div>`;
-      const sel = sheet.querySelector(".olsel"); if (sel) sel.onchange = () => { st.key = sel.value; paint(); };
-      sheet.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { st.tab = b.dataset.t; paint(); });
-      const box = sheet.querySelector(".ollist");
-      if (!st.key) { box.innerHTML = `<p class="olmsg">Finish a round of any game to get on a board.</p>`; return; }
-      try {
-        const k0 = st.key, t0 = st.tab;
-        const b = await call(`/board?game=${encodeURIComponent(k0)}${m ? "&me=" + m.id : ""}${t0 === "fr" ? "&friends=1" : ""}`);
-        if (!sheet || st.key !== k0 || st.tab !== t0) return;
-        if (!b.top.length) { box.innerHTML = `<p class="olmsg">${t0 === "fr" ? "No friends on this board yet. Add one with their code in Settings." : "Nobody has played this one online yet."}</p>`; return; }
-        const rows = b.top.slice(); if (b.me && !rows.some(r => r.me)) rows.push(b.me);
-        box.innerHTML = `<ol class="olrows">${rows.map(r => `<li class="${r.me ? "me" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>
-          <p class="olfoot">${b.players} player${b.players === 1 ? "" : "s"}${b.pct != null ? ` · you're ahead of <b>${b.pct}%</b>` : ""} · best round each</p>`;
-      } catch (e) { if (sheet) box.innerHTML = `<p class="olmsg">Can't reach the leaderboard right now.</p>`; }
-    };
-    paint();
+  /* ---- v95: the Leaderboard tab (#boards) ---- */
+  const PODIUM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19M9 20.5V10h6v10.5M3.5 20.5V14H9M15 20.5V12.5h5.5v8"/><path d="M12 3.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 5.3l2-.3z" fill="currentColor" stroke-width="1"/></svg>`;
+  const HOME_URL = "https://dil-dog.github.io/IQ-maxing/";
+  const B = { key: null, tab: "all", msg: "", busy: false };
+  function keysAll() {
+    const st = S().stats || {}, played = Object.keys(st).filter(k => st[k] && st[k].best != null && gameOf(k));
+    const rest = GAMES.map(g => statKey(g.id, modeOf(g))).filter(k => !played.includes(k));
+    const by = (a, b) => label(a).localeCompare(label(b));
+    return { played: played.sort(by), rest: rest.sort(by) };
   }
+  const here = () => document.documentElement.dataset.scr === "boards";
+
+  function offHtml() {
+    if (window.IQM_HOME) return `<div class="lbc lbnote"><h3>Can't reach the leaderboards</h3><p>Check your connection, then try again. Your scores wait on this phone and go up when you're back online.</p><div class="lbrow"><button type="button" class="lbbtn" data-lb="retry">Try again</button></div></div>`;
+    return `<div class="lbc lbnote"><h3>Leaderboards live in the Home Screen app</h3><p>This copy runs inside Claude, which can't reach the leaderboard server. Open the app in Safari and add it to your Home Screen to join, see the boards and add friends.</p><div class="lbrow"><a class="lbbtn pri" href="${HOME_URL}" target="_blank" rel="noopener">Open the app ↗</a></div></div>`;
+  }
+  function youHtml() {
+    const m = me();
+    if (!m) return `<div class="lbc" id="lbyou"><h3>Join the boards</h3><p>Pick a name. No email or account. Your best scores so far go on the boards too.</p>
+      <form class="lbform" data-lbf="join"><input name="n" maxlength="20" autocomplete="nickname" autocapitalize="words" placeholder="Your name" aria-label="Your name"><button class="lbbtn pri">Join</button></form><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div>`;
+    return `<div class="lbc lbme" id="lbyou"><div class="lbid"><span class="eyebrow">Playing as</span><b>${esc(m.name)}</b></div><button type="button" class="lbcode" data-lb="copy" aria-label="Copy my friend code ${esc(m.code)}"><span class="eyebrow">Friend code</span><code>${esc(m.code)}</code></button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div>`;
+  }
+  function boardHtml() {
+    const { played, rest } = keysAll();
+    if (!B.key || !(played.includes(B.key) || rest.includes(B.key))) B.key = played[0] || rest[0];
+    const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
+    return `<div class="lbc" id="lbboard"><div class="lbhd"><label class="lbsel"><span class="eyebrow">Game</span><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>
+      <div class="lbseg" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div></div>
+      <div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
+  }
+  function friendsHtml() {
+    if (!me()) return "";
+    return `<div class="lbc" id="lbfr"><h3>Friends</h3><div class="lbchips"></div>
+      <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form>
+      <small class="lbm" aria-live="polite"></small><p class="lbfine">Send them your code and add theirs. Friends show up on each other's Friends board.</p></div>`;
+  }
+  async function paintList() {
+    const box = document.querySelector("#lbboard .lblist"); if (!box) return;
+    const m = me(), k0 = B.key, t0 = B.tab;
+    if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
+    box.innerHTML = `<p class="lbmsg">Loading…</p>`;
+    try {
+      const b = await call(`/board?game=${encodeURIComponent(k0)}${m ? "&me=" + m.id : ""}${t0 === "fr" ? "&friends=1" : ""}`);
+      if (!box.isConnected || B.key !== k0 || B.tab !== t0) return;
+      if (!b.top.length) { box.innerHTML = `<p class="lbmsg">${t0 === "fr" ? "No friends on this board yet." : "Nobody has played this one online yet. Be the first."}</p>`; return; }
+      const rows = b.top.slice(); if (b.me && !rows.some(r => r.me)) rows.push(Object.assign({ gap: 1 }, b.me));
+      box.innerHTML = `<ol class="lbrows">${rows.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>
+        <p class="lbmsg">${b.players} player${b.players === 1 ? "" : "s"} · best round each${b.pct != null && b.players > 1 ? ` · you're ahead of <b>${b.pct}%</b>` : ""}</p>`;
+    } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
+  }
+  async function paintFriends() {
+    const box = document.querySelector("#lbfr .lbchips"), m = me(); if (!box || !m) return;
+    try {
+      const r = await call("/me?me=" + m.id);
+      if (r.name !== m.name || r.code !== m.code) ls.set(K_ME, Object.assign(m, { name: r.name, code: r.code }));
+      if (!box.isConnected) return;
+      box.innerHTML = r.friends.length ? r.friends.map(f => `<span class="lbchip">${esc(f.name)}</span>`).join("") : `<p class="lbmsg">No friends yet.</p>`;
+    } catch (e) {}
+  }
+  function renderBoards() {
+    const app = $("#app");
+    let body;
+    if (up === false) body = offHtml();
+    else if (up == null) body = `<div class="lbc"><p class="lbmsg">Connecting…</p></div>`;
+    else body = youHtml() + boardHtml() + friendsHtml();
+    app.innerHTML = App.header() + `<div class="gbar"><h2>Leaderboard</h2></div><section class="lbp">${body}</section>`;
+    applyTheme(); try { enter(); } catch (e) {}
+    if (up == null) { pingP.then(() => { if (here()) renderBoards(); }); return; }
+    if (up === false) return;
+    paintList(); paintFriends();
+    const sel = app.querySelector("#lbboard select"); if (sel) sel.onchange = () => { B.key = sel.value; paintList(); };
+    app.querySelectorAll("form[data-lbf]").forEach(f => f.onsubmit = async e => {
+      e.preventDefault(); if (B.busy) return;
+      const say = t => { const s = f.parentNode.querySelector(".lbm"); if (s) s.textContent = t; };
+      B.busy = true;
+      try {
+        if (f.dataset.lbf === "join") {
+          const n = f.n.value.trim(); if (n.length < 2) { say("Use at least 2 letters."); return; }
+          f.n.blur(); say("Joining…"); await join(n); B.msg = ""; renderBoards();
+        } else {
+          const c = f.c.value.trim(); if (!c) return;
+          say("Adding…"); const r = await signed("/friend", { code: c }); f.c.value = ""; f.c.blur(); say(r.name + " added. You're on each other's Friends board."); paintFriends(); if (B.tab === "fr") paintList();
+        }
+      } catch (err) {
+        say(err.status === 409 ? "That name is taken. Try another." : err.status === 404 ? "No player has that code." : err.status ? String(err.message).replace(/^./, c => c.toUpperCase()) + "." : "Can't reach the leaderboard. Are you offline?");
+      } finally { B.busy = false; }
+    });
+  }
+  /* clicks on the page (set once; renderBoards replaces #app.onclick-less content) */
+  document.addEventListener("click", async e => {
+    if (!here()) return;
+    const t = e.target.closest("#lbboard [data-t]"); if (t) { B.tab = t.dataset.t; document.querySelectorAll("#lbboard [data-t]").forEach(b => b.setAttribute("aria-pressed", b === t)); paintList(); return; }
+    const a = e.target.closest("[data-lb]"); if (!a) return;
+    if (a.dataset.lb === "retry") { a.textContent = "Trying…"; up = null; pingP = ping(); await pingP; if (here()) renderBoards(); return; }
+    if (a.dataset.lb === "copy") {
+      const s = document.querySelector("#lbyou .lbm"), say = x => { if (s) s.textContent = x; };
+      try { await navigator.clipboard.writeText(me().code); say("Copied. Send it to a friend."); } catch (err) { say("Your code is " + me().code); }
+    }
+  });
+  function openBoard(key) { if (key) B.key = key; B.tab = "all"; if (location.hash === "#boards") App.route(); else location.hash = "boards"; }
 
   /* ---- line under each result ---- */
   async function result(el, key) {
@@ -7701,7 +7768,7 @@ html body .stage .plate{position:relative}
     const m = me();
     if (!m) {
       el.innerHTML = `<button type="button" class="olline" data-olj>Compare with other players <b>Join</b></button>`;
-      el.querySelector("[data-olj]").onclick = () => openSettings();
+      el.querySelector("[data-olj]").onclick = () => openBoard(key);
       return;
     }
     try {
@@ -7712,63 +7779,127 @@ html body .stage .plate{position:relative}
     } catch (e) {}
   }
 
-  /* ---- Settings row ---- */
-  const ui = { msg: "", busy: false };
-  function openSettings() { try { Chrome.openSheet(); setTimeout(() => { const r = document.querySelector("#olrow"); if (r) { r.scrollIntoView({ block: "center" }); const i = r.querySelector("input"); if (i) i.focus(); } }, 350); } catch (e) {} }
-  function rowHtml() {
-    const m = me();
-    if (up === false) return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><p>${window.IQM_HOME ? "Can't reach the leaderboards. Are you offline?" : "Leaderboards and friends work in the Home Screen app."}</p></div></div>`;
-    if (!m) return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><p>Pick a name to join the leaderboards. No email or account. Your best scores so far go on the boards too.</p>
-      <form class="olform" data-olf="join"><input name="n" maxlength="20" autocomplete="nickname" placeholder="Your name" aria-label="Your name"><button>Join</button></form><small class="olm" aria-live="polite">${esc(ui.msg)}</small></div></div>`;
-    return `<div class="srow" id="olrow"><span>Players</span><div class="olset"><div class="olid"><b>${esc(m.name)}</b><span>Friend code <code>${esc(m.code)}</code></span></div>
-      <div class="olbtns"><button type="button" data-ol="board">Leaderboards</button><button type="button" data-ol="copy">Copy my code</button></div>
-      <form class="olform" data-olf="friend"><input name="c" maxlength="8" autocapitalize="characters" placeholder="Friend's code" aria-label="Friend's code"><button>Add</button></form>
-      <div class="olfr"></div><small class="olm" aria-live="polite">${esc(ui.msg)}</small></div></div>`;
-  }
-  async function loadFriends(box) {
-    const m = me(); if (!m || !box) return;
-    try {
-      const r = await call("/me?me=" + m.id);
-      if (r.name !== m.name || r.code !== m.code) ls.set(K_ME, Object.assign(m, { name: r.name, code: r.code }));
-      box.innerHTML = r.friends.length ? `<span class="eyebrow">Friends</span> ${r.friends.map(f => `<span class="olchip">${esc(f.name)}</span>`).join("")}` : "";
-    } catch (e) {}
-  }
-  function mountRow(sh) {
-    const old = sh.querySelector("#olrow"); const html = rowHtml();
-    if (old) old.outerHTML = html; else { const v = sh.querySelector("#ver"); if (v) v.insertAdjacentHTML("beforebegin", html); else { const rows = sh.querySelectorAll(".srow"); const last = rows[rows.length - 1]; if (!last) return; last.insertAdjacentHTML("afterend", html); } }
-    const row = sh.querySelector("#olrow"); if (up === false) { ping().then(() => { if (up && row.isConnected) mountRow(sh); }); return; }
-    const say = t => { ui.msg = t; const s = row.querySelector(".olm"); if (s) s.textContent = t; };
-    row.querySelectorAll("form").forEach(f => f.onsubmit = async e => {
-      e.preventDefault(); if (ui.busy) return; ui.busy = true;
-      try {
-        if (f.dataset.olf === "join") {
-          const n = f.n.value.trim(); if (n.length < 2) { say("Use at least 2 letters."); return; }
-          say("Joining…"); await join(n); ui.msg = ""; mountRow(sh);
-        } else {
-          const c = f.c.value.trim(); if (!c) return;
-          say("Adding…"); const r = await signed("/friend", { code: c }); f.c.value = ""; say(r.name + " added. You're on each other's Friends board."); loadFriends(row.querySelector(".olfr"));
-        }
-      } catch (err) {
-        say(err.status === 409 ? "That name is taken. Try another." : err.status === 404 ? "No player has that code." : err.status ? String(err.message).replace(/^./, c => c.toUpperCase()) + "." : "Can't reach the leaderboard. Are you offline?");
-      } finally { ui.busy = false; }
-    });
-    row.querySelectorAll("[data-ol]").forEach(b => b.onclick = async () => {
-      if (b.dataset.ol === "board") { openBoard(null); return; }
-      try { await navigator.clipboard.writeText(me().code); say("Code copied. Send it to a friend."); } catch (e) { say("Your code is " + me().code); }
-    });
-    loadFriends(row.querySelector(".olfr"));
-  }
-  const origOpen = Chrome.openSheet;
-  Chrome.openSheet = function () {
-    const r = origOpen.apply(this, arguments);
-    try { ui.msg = ""; mountRow(this.els.sheet); } catch (e) {}
-    return r;
+  /* ---- routing + tab bar: the Settings tab becomes Leaderboard (Settings is a gear on Today) ---- */
+  const Hd = document.documentElement;
+  const route0 = App.route;
+  App.route = function () {
+    if (location.hash !== "#boards") return route0.apply(this, arguments);
+    this.skip = null; this.clean(); this.current = null; this.backTo = "";
+    Hd.classList.remove("help", "sheet-open"); Hd.dataset.scr = "boards";
+    renderBoards(); window.scrollTo(0, 0); Chrome.paint();
+    $("#app").onclick = e => { navClick(e); };
   };
+  const paint0 = Chrome.paint;
+  Chrome.paint = function () {
+    paint0.apply(this, arguments);
+    if (!this.els) return;
+    const on = Hd.dataset.scr === "boards";
+    const s = this.els.tab.querySelector("[data-settings]");
+    if (s) s.outerHTML = `<button data-tab="boards" class="${on ? "on" : ""}" aria-label="Leaderboard"${on ? ' aria-current="page"' : ""}>${PODIUM}Leaderboard</button>`;
+    const anchor = this.els.side.querySelector('[data-tab="trials"]') || this.els.side.querySelector('[data-tab="progress"]');
+    if (anchor && !this.els.side.querySelector('[data-tab="boards"]')) anchor.insertAdjacentHTML("afterend", `<button class="it${on ? " on" : ""}" data-tab="boards">${PODIUM}Leaderboard</button>`);
+  };
+  // Settings gear on Today
+  document.addEventListener("click", e => { if (e.target.closest(".hset")) { e.preventDefault(); Chrome.openSheet(); } });
 
   window.Online = { result, chess, openBoard, flush, me };
   window.addEventListener("online", flush);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
   setTimeout(flush, 3000);
+  if (location.hash === "#boards") App.route(); else Chrome.paint();
+})();
+</script>
+<style>
+/* ===== v95: Leaderboard tab, Settings gear on Today, no zoom ===== */
+:where(html,body,body *){touch-action:manipulation}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em)}
+.h2head .hright{display:flex;align-items:center;gap:8px}
+.hset{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;border-radius:999px;color:var(--muted);-webkit-tap-highlight-color:transparent;transition:color .15s,background .15s}
+.hset svg{width:22px;height:22px}
+.hset:active{color:var(--ink);background:var(--panel2)}
+.hset:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+@media (hover:hover){.hset:hover{color:var(--ink)}}
+.lbp{display:grid;gap:16px;max-width:640px;padding-bottom:24px}
+.lbc{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
+.lbc h3{margin:0;font-size:17px;line-height:1.25;color:var(--ink)}
+.lbc p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.lbc .eyebrow{display:block}
+.lbme{grid-template-columns:1fr auto;align-items:center}
+.lbme .lbm{grid-column:1/-1}
+.lbid{display:grid;gap:4px;min-width:0}
+.lbid b{font-size:20px;line-height:1.2;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbcode{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;justify-items:end;min-height:44px;padding:4px 0 4px 12px;-webkit-tap-highlight-color:transparent}
+.lbcode code{font:600 20px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--red)}
+.lbcode:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:8px}
+.lbhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.lbsel{display:grid;gap:4px;min-width:0;flex:1 1 160px}
+.lbsel select{font:600 17px/1.25 var(--f-body,inherit);color:var(--ink);background:none;border:0;padding:0 20px 0 0;margin:0;min-height:32px;max-width:100%;-webkit-appearance:none;appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:5px 5px,5px 5px;background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-repeat:no-repeat}
+.lbsel select:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.lbseg{display:flex;padding:3px;border-radius:999px;background:var(--panel2);flex:none}
+.lbseg button{all:unset;cursor:pointer;min-height:36px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.lbseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lbseg button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.lblist{min-height:88px}
+.lbrows{list-style:none;margin:0 0 12px;padding:0}
+.lbrows li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.lbrows li:first-child{border-top:1px solid var(--line)}
+.lbrows li.gap{border-top:1px dashed var(--line)}
+.lbrows .rk{font:500 13px var(--f-mono);color:var(--muted)}
+.lbrows li:nth-child(-n+3):not(.gap) .rk{color:var(--ink);font-weight:700}
+.lbrows .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrows .nm em{font:500 11px var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-left:4px}
+.lbrows .bs{font:600 15px var(--f-mono)}
+.lbrows li.me .rk,.lbrows li.me .bs{color:var(--red)}
+.lbc .lbmsg{font-size:13px}
+.lbmsg b{color:var(--ink);font-family:var(--f-mono)}
+.lbform{display:flex;gap:8px}
+.lbform input{flex:1;min-width:0;box-sizing:border-box;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--f-mono)}
+.lbform input:focus{outline:none;border-color:var(--ink)}
+.lbbtn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.lbbtn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.lbbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.lbrow{display:flex;gap:8px;flex-wrap:wrap}
+.lbm{font-size:13px;color:var(--muted)}
+.lbm:empty{display:none}
+.lbchips{display:flex;flex-wrap:wrap;gap:8px}
+.lbchip{padding:6px 12px;border-radius:999px;background:var(--panel2);font-size:14px;color:var(--ink)}
+.lbc .lbfine{font-size:13px}
+</style>
+<script>
+/* v95: no zooming (iOS ignores user-scalable=no, so block pinch gestures here; double-tap zoom is off via touch-action) */
+(() => {
+  const no = e => e.preventDefault();
+  ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, no, { passive: false }));
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1 || (e.scale !== undefined && e.scale !== 1)) e.preventDefault(); }, { passive: false });
+})();
+/* v95: Today tile titles always fit (Dylan 2026-11-28: "Mate Finder" ran under the red arrow, "Unscramble" off the tile).
+   Words never split; a word too wide for its tile shrinks the title (down to 60%); the up-next title keeps clear of the arrow. */
+(() => {
+  function fit() {
+    document.querySelectorAll(".h2x .picks .pk").forEach(pk => {
+      const b = pk.querySelector("b"); if (!b) return;
+      const st = pk.querySelector(".pst");
+      b.style.removeProperty("font-size"); b.style.paddingRight = ""; if (st) st.style.paddingRight = "";
+      if (pk.classList.contains("nx")) {
+        const a = getComputedStyle(pk, "::after");
+        if (a.content && a.content !== "none" && a.position === "absolute") {
+          const need = parseFloat(a.width) + parseFloat(a.right) - (parseFloat(getComputedStyle(pk).paddingRight) || 0) + 8;
+          if (need > 0) { b.style.boxSizing = "border-box"; b.style.paddingRight = need + "px"; if (st) { st.style.boxSizing = "border-box"; st.style.paddingRight = need + "px"; } }
+        }
+      }
+      let fs = parseFloat(getComputedStyle(b).fontSize); const min = fs * 0.6;
+      const cs = getComputedStyle(b), room = () => b.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      const widest = () => { const r = document.createRange(); r.selectNodeContents(b); return Math.max(0, ...[...r.getClientRects()].map(x => x.width)); };
+      while (widest() > room() + 0.5 && fs > min) { fs -= 0.5; b.style.setProperty("font-size", fs + "px", "important"); }
+    });
+  }
+  window.__fitPk = fit;
+  const app = document.getElementById("app");
+  let q = 0; const soon = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; fit(); }); };
+  if (app) new MutationObserver(soon).observe(app, { childList: true });
+  addEventListener("resize", soon);
+  try { document.fonts.ready.then(soon); document.fonts.addEventListener("loadingdone", soon); } catch (e) {}
+  soon();
 })();
 </script>
 <style>
