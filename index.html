@@ -69,7 +69,13 @@ html:not([data-skin="greek"]) #tabbar .startk.tap b svg{animation:tbHop .4s .05s
 @keyframes tbPress{0%{transform:scale(1)}35%{transform:scale(.86)}100%{transform:scale(1)}}
 @keyframes tbHop{0%,100%{transform:none}45%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){#tabbar .tap,#tabbar .tap *{animation:none!important}}
-</style><style>/* v114 */.plyi{width:10px;height:10px;margin-right:6px;vertical-align:-1px;color:var(--red);flex:none}.btn.pri .plyi{color:inherit}</style></head><body>
+</style><style>/* v114 */.plyi{width:10px;height:10px;margin-right:6px;vertical-align:-1px;color:var(--red);flex:none}.btn.pri .plyi{color:inherit}</style><style>/* v116 drawn glyphs, no highlighting */
+.arw{width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}
+.plyi.t{margin:0 1px;color:inherit;width:.8em;height:.8em;vertical-align:-.02em}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none}
+</style></head><body>
 
 
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -1698,7 +1704,7 @@ html.lay-d .h2x .picks{grid-auto-rows:minmax(104px,auto)}
 html.lay-d .h2x .pk svg.gico{position:static!important;transform:none!important;width:34px!important;height:34px!important;margin:2px 0 auto!important;flex:none}
 html.lay-d .h2x .pk.nx svg.gico{width:56px!important;height:56px!important}
 html.lay-d .h2x .pk{justify-content:flex-start!important}
-html.lay-d .h2x .pk.nx::after{content:"↗";position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+html.lay-d .h2x .pk.nx::after{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")!important;background-position:center!important;background-size:20px!important;background-repeat:no-repeat!important;position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
 html .eyebrow{font-size:11px!important}
 html .skt span,html .skt em{font-size:11.5px!important}
 /* 44px tap targets */
@@ -3296,7 +3302,7 @@ G({
       const botCard = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
       const seg = (k, opts) => `<div class="ccseg" role="group" data-seg="${k}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set[k]) === String(v)}">${l}</button>`).join("")}</div>`;
       const bot = ccBot(set.bot);
-      const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review ↗</em>`}</span></button>`; }).join("");
+      const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}</span></button>`; }).join("");
       const drills = C.drills.length;
       const gr = C.rated || C.games.length;
       const shortMsg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}.`
@@ -3362,7 +3368,7 @@ G({
         const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
         body = `<div class="ccard rklist"><span class="eyebrow">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were measured in 1,528 games against Stockfish 16 and between bots, typically to within 35 to 60 points up to 1900 and 50 to 90 above. Below 1320 they are chained from bot-vs-bot games, so they are a little looser there.</p><button class="btn" data-rv="main">Back</button>`;
       } else if (rkView === "hist") {
-        const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review ↗" : h.after}</em></span></button>`; }).join("");
+        const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg>" : h.after}</em></span></button>`; }).join("");
         body = `<div class="ccgames">${rows || `<p class="rknote">No ranked games yet.</p>`}</div><button class="btn" data-rv="main">Back</button>`;
       } else if (cur) {
         const b = ccBot(cur.bot);
@@ -3725,7 +3731,7 @@ G({
         const me = you, op = you === "w" ? "b" : "w";
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
-        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.</span><i>↗</i></button>`).join("");
+        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
@@ -3795,8 +3801,8 @@ G({
         if (anim && uci && !back) { const mm = { from: uci.slice(0, 2), to: uci.slice(2, 4), captured: /x/.test(sans[at]) }; ccMoveFx(bd, mm, ctx, gpos); }
         $(".ccevbar i", stage).style.height = ccWin(ccCp(you === "w" ? ev : -ev)) + "%";
         const rv = $("#ccrv", stage); rv.style.setProperty("--mc", c ? c.c : "var(--line)"); rv.classList.toggle("quick", !!quick);
-        if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap ▶ and I'll play straight to the first one.` : "Tap ▶ to go through the game."}</p></div>`;
-        else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap ▶ to skip ahead.</p></div>`;
+        if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> and I'll play straight to the first one.` : "Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to go through the game."}</p></div>`;
+        else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to skip ahead.</p></div>`;
         else rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span><span class="ev">${ccEvTxt(ev)}</span></p><p>${R.text[at]}</p>${bestDiff && R.line[at] ? `<p class="ln"><span class="eyebrow">Best line</span> ${R.line[at]}</p>` : ""}<div class="row" id="ccact"></div></div>`;
         if (!quick) { rv.classList.remove("in"); void rv.offsetWidth; rv.classList.add("in"); }
         const mine = at >= 0 && who[at] === you;
@@ -6804,12 +6810,12 @@ function hero2() {
   return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span><button type="button" class="hset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
     <div class="h2main"><span class="eyebrow">001 / Today's workout · ${date}</span><h2 class="mega">${megaHead(doneN)}</h2>
-      <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true">↗</i></button><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div><button class="stat seeprog" data-prog="1"><b>↗</b><span>your progress</span></button></div>
+      <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div><button class="stat seeprog" data-prog="1"><b><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></b><span>your progress</span></button></div>
       ${meters()}
       <div class="h2sub"><h3>Today's six</h3><span>${doneN} of ${picks.length} done</span></div>
       <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true">✓</span>` : ""}<span class="pcat">${nx ? "Up next · " : ""}${c.name}</span><b>${g.name}</b><span class="pst">${tileStat(g)}</span></button>`; }).join("")}</div>
       <div id="savewarn">${saveWarn()}</div>
-      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>Browse all ${GAMES.length} games</b><span>${CATS.length} skills</span></span><span class="ar" aria-hidden="true">↗</span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}</button></div>
+      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>Browse all ${GAMES.length} games</b><span>${CATS.length} skills</span></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}</button></div>
     </div></section>`;
 }
 const catIco = k => ICON[k].replace(/stroke="#EDEDED"/g, 'stroke="currentColor"').replace("<svg ", '<svg class="cico" aria-hidden="true" ');
@@ -6861,7 +6867,7 @@ const Chrome = {
       + `<span class="grp">Skills</span>` + CATS.map(c => it(`data-cat="${c.k}"`, catIco(c.k), c.name, cur === c.k, GAMES.filter(g => g.cat === c.k).length)).join("")
       + `<div class="sbot"><button class="tgl" data-snd="1" aria-label="${Sound.on() ? "Mute sound" : "Turn sound on"}">${Sound.on() ? LICO.sndOn : LICO.sndOff}</button><button class="tgl" data-tgl="1" aria-label="${themeNow() === "dark" ? "Switch to light mode" : "Switch to dark mode"}">${themeNow() === "dark" ? SUN : MOON}</button><button class="tgl" data-settings="1" aria-label="Settings">${LICO.gear}</button><span class="chip">Streak <b>${streak()}</b></span></div>`;
     const date = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-    this.els.stat.innerHTML = `<span class="eyebrow">Status · ${date}</span>${ringGlobe(frac, 200)}<div class="readout"><b>SKILL READOUT · 7 DAYS</b><div class="bars">${CATS.map(c => { const n = weekPlays(id => (gameById(id) || {}).cat === c.k); return `<span>${c.name}</span><i style="--w:${Math.min(100, n / 7 * 100)}%"></i><em>${n}/7</em>`; }).join("")}</div></div><div class="three"><div class="stat"><b>${streak()}</b><span>streak</span></div><div class="stat"><b>${weekPlays(() => true)}</b><span>this week</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess</span></div></div><button class="btnC" data-g="${next.id}">${doneN === picks.length ? "PLAY AGAIN" : "START NEXT"} <i aria-hidden="true">↗</i></button>`;
+    this.els.stat.innerHTML = `<span class="eyebrow">Status · ${date}</span>${ringGlobe(frac, 200)}<div class="readout"><b>SKILL READOUT · 7 DAYS</b><div class="bars">${CATS.map(c => { const n = weekPlays(id => (gameById(id) || {}).cat === c.k); return `<span>${c.name}</span><i style="--w:${Math.min(100, n / 7 * 100)}%"></i><em>${n}/7</em>`; }).join("")}</div></div><div class="three"><div class="stat"><b>${streak()}</b><span>streak</span></div><div class="stat"><b>${weekPlays(() => true)}</b><span>this week</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess</span></div></div><button class="btnC" data-g="${next.id}">${doneN === picks.length ? "PLAY AGAIN" : "START NEXT"} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
     this.els.mini.innerHTML = `${ringGlobe(frac, 34)}<b>${doneN}/${picks.length}<small>today</small></b>${miniMeters()}`;
   }
 };
@@ -6886,7 +6892,7 @@ function gameRow(g) {
   const m = modeOf(g), st = rowStat(g, S().stats[statKey(g.id, m)]);
   const plays = Object.entries(S().stats).filter(([k]) => k === g.id || k.startsWith(g.id + ".")).reduce((a, [, v]) => a + v.plays, 0);
   const best = g.id === "mate" ? `Rating ${Math.round(S().chess.rating)}` : g.id === "coach" && S().coach && S().coach.rating ? `Rating ${Math.round(S().coach.rating)}` : st && st.best != null ? `${g.statLabel} ${g.fmt(st.best)}` : "Not played yet";
-  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${rowSpark(g, st)}<i class="ga" aria-hidden="true">↗</i></button>`;
+  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${rowSpark(g, st)}<i class="ga" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 function gamesView(view) {
@@ -7816,7 +7822,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 115;
+window.IQM_VERSION = 116;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -8098,7 +8104,7 @@ html body .stage .plate{position:relative}
 
   function offHtml() {
     if (window.IQM_HOME) return `<div class="lbc lbnote"><h3>Can't reach the leaderboards</h3><p>Check your connection, then try again. Your scores wait on this phone and go up when you're back online.</p><div class="lbrow"><button type="button" class="lbbtn" data-lb="retry">Try again</button></div></div>`;
-    return `<div class="lbc lbnote"><h3>Leaderboards live in the Home Screen app</h3><p>This copy runs inside Claude, which can't reach the leaderboard server. Open the app in Safari and add it to your Home Screen to join, see the boards and add friends.</p><div class="lbrow"><a class="lbbtn pri" href="${HOME_URL}" target="_blank" rel="noopener">Open the app ↗</a></div></div>`;
+    return `<div class="lbc lbnote"><h3>Leaderboards live in the Home Screen app</h3><p>This copy runs inside Claude, which can't reach the leaderboard server. Open the app in Safari and add it to your Home Screen to join, see the boards and add friends.</p><div class="lbrow"><a class="lbbtn pri" href="${HOME_URL}" target="_blank" rel="noopener">Open the app <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></a></div></div>`;
   }
   function youHtml() {
     const m = me();
