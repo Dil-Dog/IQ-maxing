@@ -2057,10 +2057,13 @@ function streak() {
   for (let i = days.length - 1; i > 0; i--) { if (dayDiff(days[i - 1], days[i]) === 1) n++; else break; }
   return n;
 }
+const dayKeyOk = (id, k) => id === "mate" ? k === "mate.rush" : k === id || k.startsWith(id + ".");
 function playedToday(id) {
   const t = todayKey();
-  return Object.entries(S().stats).some(([k, v]) => (k === id || k.startsWith(id + ".")) && v.hist.some(h => todayKey(new Date(h[0])) === t));
+  return Object.entries(S().stats).some(([k, v]) => dayKeyOk(id, k) && v.hist.some(h => todayKey(new Date(h[0])) === t));
 }
+// a daily Mate Finder always opens in Puzzle Rush
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest('.pk[data-g="mate"],.btnC[data-g="mate"],.startk[data-g="mate"]')) { S().modes = S().modes || {}; S().modes.mate = "rush"; } }, true);
 
 /* ---------- shapes ---------- */
 function shape(kind, x, y, r, color, solid) {
@@ -6418,7 +6421,7 @@ function spark(hist, dir, color, all) {
 }
 function dailyPicks() {
   const t = todayKey(); let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return CATS.map((c, i) => { const gs = GAMES.filter(g => g.cat === c.k); return gs[(h + i * 7) % gs.length]; });
+  return CATS.map((c, i) => { const gs = GAMES.filter(g => g.cat === c.k && g.id !== "coach"); return gs[(h + i * 7) % gs.length]; });
 }
 
 const ICON = {
@@ -7790,7 +7793,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 111;
+window.IQM_VERSION = 112;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -8018,7 +8021,7 @@ html body .stage .plate{position:relative}
     ls.set("iqmax.dayfill", t);
     try {
       dailyPicks().forEach(g => Object.entries(S().stats || {}).forEach(([k, st]) => {
-        if (k !== g.id && !k.startsWith(g.id + ".")) return;
+        if (!dayKeyOk(g.id, k)) return;
         const hs = (st.hist || []).filter(h => todayKey(new Date(h[0])) === t).map(h => h[1]); if (!hs.length) return;
         const best = isLo(k) ? Math.min(...hs) : Math.max(...hs);
         enqueue({ p: "/score", b: { game: k, score: best, lo: isLo(k), day: t, meta: { dayfill: 1 } } });
@@ -8118,7 +8121,7 @@ html body .stage .plate{position:relative}
       const P = {};
       d.rows.forEach(r => {
         const p = P[r.name] || (P[r.name] = { name: r.name, me: r.me, fr: r.fr, g: {} });
-        const gi = picks.findIndex(g => r.game === g.id || r.game.startsWith(g.id + ".")); if (gi < 0) return;
+        const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return;
         const c = p.g[gi]; if (!c || r.place < c.place || (r.place === c.place && r.n > c.n)) p.g[gi] = r;
       });
       if (t0 === "fr" && m) { // friends with no scores today still get a plate (all dashes)
