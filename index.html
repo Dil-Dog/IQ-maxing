@@ -2002,12 +2002,49 @@ const Store = {
 const S = () => Store.data;
 
 function statKey(id, mode) { return mode ? id + "." + mode : id; }
+/* v110 history compaction (Dylan 2026-11-29). A game's saved rounds stay under 200 entries forever:
+   entry 0 = the very first round, exact; the newest 100 rounds, exact; everything between = blocks
+   [tEnd, average, n, best, tStart] of 10 rounds, and when space runs out the oldest same-size blocks merge (10 -> 20 -> 40 ...).
+   best and plays live on the stat itself, so merging never loses a personal best. */
+const HIST_KEEP = 100, HIST_MAX = 200;
+const histN = e => e[2] || 1, histBest = e => e[2] ? e[3] : e[1];
+function histBlock(es, dir) {
+  const n = es.reduce((a, e) => a + histN(e), 0), sum = es.reduce((a, e) => a + e[1] * histN(e), 0);
+  const bs = es.map(histBest), best = dir === "lo" ? Math.min(...bs) : Math.max(...bs);
+  return [es[es.length - 1][0], sum / n, n, best, es[0][4] || es[0][0]];
+}
+function compactHist(h, dir) {
+  if (h.length <= HIST_MAX) return h;
+  const head = h[0], tail = h.slice(-HIST_KEEP), mid = h.slice(1, -HIST_KEEP), out = [];
+  let raw = [];
+  for (const e of mid) {
+    if (e[2]) { out.push(...raw); raw = []; out.push(e); continue; }
+    raw.push(e); if (raw.length === 10) { out.push(histBlock(raw, dir)); raw = []; }
+  }
+  out.push(...raw);
+  while (1 + out.length + tail.length > HIST_MAX) {
+    let pick = -1, size = Infinity;
+    for (let i = 0; i + 1 < out.length; i++) if (out[i][2] && out[i][2] === out[i + 1][2] && out[i][2] < size) { size = out[i][2]; pick = i; }
+    if (pick < 0) pick = 0;
+    out.splice(pick, 2, histBlock([out[pick], out[pick + 1]], dir));
+  }
+  return [head, ...out, ...tail];
+}
+/* rounds per day for the Progress activity grid; kept separately so compaction never thins it */
+function actMap() {
+  const d = S();
+  if (!d.act) { d.act = {}; Object.values(d.stats).forEach(s => (s.hist || []).forEach(e => { const k = todayKey(new Date(e[0])); d.act[k] = (d.act[k] || 0) + histN(e); })); }
+  return d.act;
+}
+/* x position of each entry by game number, so a 40-round block takes 40 rounds of width */
+function histPos(h) { let c = 0; return h.map(e => { const n = histN(e), p = c + (n - 1) / 2; c += n; return p; }); }
+
 function record(key, score, dir) {
   const d = S(); const st = d.stats[key] || (d.stats[key] = { plays: 0, best: null, hist: [] });
   st.plays++;
   const isBest = st.best == null || (dir === "lo" ? score < st.best : score > st.best);
   if (isBest) st.best = score;
-  st.hist.push([Date.now(), score]); if (st.hist.length > 200) st.hist.shift();
+  actMap(); st.hist.push([Date.now(), score]); st.hist = compactHist(st.hist, dir); { const tk = todayKey(); d.act[tk] = (d.act[tk] || 0) + 1; }
   const t = todayKey(); if (!d.days.includes(t)) { d.days.push(t); if (d.days.length > 400) d.days.shift(); }
   Store.commit();
   return { isBest, best: st.best, first: st.plays === 1 };
@@ -5526,11 +5563,11 @@ function progChart(el, s, dir) {
   const v = h.map(x => x[1]); let lo = Math.min(...v), hi = Math.max(...v);
   if (hi === lo) { hi += 1; lo -= 1; }
   const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
-  const X = i => h.length === 1 ? W / 2 : L + i * (W - L - R) / (h.length - 1);
+  const HP = histPos(h), HT = HP[HP.length - 1] || 1; const X = i => h.length === 1 ? W / 2 : L + HP[i] * (W - L - R) / HT;
   const Y = x => dir === "lo" ? T + (x - lo) / (hi - lo) * (H - T - B) : H - B - (x - lo) / (hi - lo) * (H - T - B);
   const pts = h.map((x, i) => [X(i), Y(x[1])]);
   const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-  const bi = v.indexOf(s.best);
+  let bi = v.indexOf(s.best); if (bi < 0) bi = h.findIndex(e => histBest(e) === s.best);
   const day = t => PROG_DAY.format(t);
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${h.length} rounds from ${s.fmt(v[0])} to ${s.fmt(v[v.length - 1])}, best ${s.fmt(s.best)}">
     <line class="gl" x1="0" x2="${W}" y1="${T}" y2="${T}"/><line class="gl" x1="0" x2="${W}" y1="${(T + H - B) / 2}" y2="${(T + H - B) / 2}"/><line class="ax" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/>
@@ -5583,7 +5620,7 @@ function renderProgress() {
   const d = S(), stats = d.stats;
   const total = Object.values(stats).reduce((a, s) => a + s.plays, 0);
   // plays per day for the activity grid, from every saved round
-  const per = {}; Object.values(stats).forEach(s => (s.hist || []).forEach(([t]) => { const k = todayKey(new Date(t)); per[k] = (per[k] || 0) + 1; }));
+  const per = Object.assign({}, actMap());
   d.days.forEach(k => { if (!per[k]) per[k] = 1; });
   const WEEKS = (() => { const el = document.querySelector('#app') || document.body, w = Math.min(el.clientWidth || window.innerWidth, 1200); const card = window.innerWidth >= 900 ? Math.min(w, 900) : w; return Math.max(15, Math.min(53, Math.floor((card - 40) / 14))); })(), today = new Date(); today.setHours(0, 0, 0, 0);
   const startD = new Date(today); startD.setDate(startD.getDate() - today.getDay() - (WEEKS - 1) * 7);
@@ -6369,7 +6406,8 @@ function spark(hist, dir, color, all) {
   if (all && v.length > 20) { const w = Math.round(v.length / 12); v = v.map((_, i) => { const s = v.slice(Math.max(0, i - w + 1), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; }); } if (v.length < 2) return "";
   const lo = Math.min(...v), hi = Math.max(...v), W = 84, H = 26, p = 3;
   const y = x => hi === lo ? H / 2 : dir === "lo" ? p + (x - lo) / (hi - lo) * (H - 2 * p) : H - p - (x - lo) / (hi - lo) * (H - 2 * p);
-  const pts = v.map((x, i) => [p + i * (W - 2 * p) / (v.length - 1), y(x)]);
+  const SP = all && hist.length === v.length ? histPos(hist) : v.map((_, i) => i), ST = SP[SP.length - 1] || 1;
+  const pts = v.map((x, i) => [p + SP[i] * (W - 2 * p) / ST, y(x)]);
   const d = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
   const last = pts[pts.length - 1];
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d} L${last[0]} ${H} L${p} ${H}Z" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${color}"/></svg>`;
@@ -7748,7 +7786,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 109;
+window.IQM_VERSION = 110;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
