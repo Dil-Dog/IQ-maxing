@@ -6802,11 +6802,22 @@ function applyLay() {
   h.classList.remove("help", "sheet-open", "mini");
 }
 /* ---------- organization: one-screen Today, skill tiles, slim rows ---------- */
+function rowStat(g, st) {
+  if (st && st.hist && st.hist.length) return st;
+  const all = Object.entries(S().stats).filter(([k, v]) => (k === g.id || k.startsWith(g.id + ".")) && v && v.hist && v.hist.length);
+  all.sort((a, b) => b[1].hist[b[1].hist.length - 1][0] - a[1].hist[a[1].hist.length - 1][0]);
+  return all.length ? all[0][1] : st;
+}
+function rowSpark(g, st) {
+  const hist = st && st.hist && st.hist.length ? st.hist : null;
+  if (!hist) return `<svg class="spark sp0" viewBox="0 0 84 26" aria-hidden="true"><path d="M3 23 H81" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/></svg>`;
+  return spark(hist.length === 1 ? [hist[0], hist[0]] : hist, g.dir, "var(--red)");
+}
 function gameRow(g) {
-  const m = modeOf(g), st = S().stats[statKey(g.id, m)];
+  const m = modeOf(g), st = rowStat(g, S().stats[statKey(g.id, m)]);
   const plays = Object.entries(S().stats).filter(([k]) => k === g.id || k.startsWith(g.id + ".")).reduce((a, [, v]) => a + v.plays, 0);
   const best = g.id === "mate" ? `Rating ${Math.round(S().chess.rating)}` : g.id === "coach" && S().coach && S().coach.rating ? `Rating ${Math.round(S().coach.rating)}` : st && st.best != null ? `${g.statLabel} ${g.fmt(st.best)}` : "Not played yet";
-  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${st ? spark(st.hist, g.dir, "var(--red)") : ""}<i class="ga" aria-hidden="true">↗</i></button>`;
+  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${rowSpark(g, st)}<i class="ga" aria-hidden="true">↗</i></button>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 function gamesView(view) {
@@ -7736,7 +7747,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 107;
+window.IQM_VERSION = 108;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
