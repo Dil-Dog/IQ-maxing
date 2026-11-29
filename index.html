@@ -5544,19 +5544,23 @@ function progSeries(g) {
     else if (m && g.modes) label = (g.modes.find(x => x.k === m) || { label: m }).label;
     else if (m) { label = "Older " + m + " rounds"; fmt = s => String(Math.round(s)); }
     else label = "All rounds";
-    out.push({ key: k, label, fmt, hist: h, plays: st[k].plays, best: st[k].best, legacy: !!(m && !g.modes && g.id !== "mate") });
+    out.push({ key: k, label, fmt, hist: h, plays: st[k].plays, best: st[k].best, legacy: !!(m && !g.modes && g.id !== "mate"), rating: g.id === "coach" || (g.id === "mate" && m !== "rush") });
   }
   return out.sort((a, b) => (a.legacy - b.legacy) || b.hist.length - a.hist.length);
 }
 // how much better the recent rounds are than the early ones, as a signed percentage (positive = improving)
-function progTrend(hist, dir) {
-  const v = hist.map(h => h[1]); if (v.length < 4) return null;
-  const k = Math.min(5, Math.floor(v.length / 2)), avg = a => a.reduce((x, y) => x + y, 0) / a.length;
-  const a = avg(v.slice(0, k)), b = avg(v.slice(-k)); if (!a) return null;
+function progTrend(hist, dir, pts) {
+  // first k rounds vs last k rounds (k up to 10), weighted by game count so merged history blocks count properly
+  const N = hist.reduce((a, e) => a + histN(e), 0); if (N < 4) return null;
+  const k = Math.min(10, Math.floor(N / 2));
+  const take = es => { let left = k, s = 0; for (const e of es) { const t = Math.min(left, histN(e)); s += e[1] * t; left -= t; if (!left) break; } return s / k; };
+  const a = take(hist), b = take(hist.slice().reverse());
+  if (pts) return Math.round(b - a);
+  if (!a) return null;
   const pct = (b - a) / Math.abs(a) * 100;
   return Math.round(dir === "lo" ? -pct : pct);
 }
-const trendTxt = t => t == null ? `<span class="tr nil">Play 4+ rounds for a trend</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? "▲ " + t + "% better" : t < 0 ? "▼ " + (-t) + "% lower" : "Holding steady"}</span><span class="tr-sub"> recent vs first rounds</span>`;
+const trendTxt = (t, pts) => t == null ? `<span class="tr nil">Play 4+ rounds for a trend</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? "▲ " + t + (pts ? " points" : "% better") : t < 0 ? "▼ " + (-t) + (pts ? " points" : "% lower") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last 10 vs first 10 ${pts ? "games" : "rounds"}</span>`;
 const PROG_DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
 function progChart(el, s, dir) {
   const h = s.hist, W = Math.max(220, el.clientWidth), H = 150, L = 8, R = 8, T = 16, B = 22;
@@ -5599,7 +5603,7 @@ function weekRecap(total) {
     const ch = [];
     GAMES.filter(g => g.cat === c.k).forEach(g => progSeries(g).forEach(s => {
       s.hist.forEach(([t]) => { if (t < first) first = t; if (t >= wk) inWeek++; });
-      if (s.legacy) return;
+      if (s.legacy || s.rating) return;
       const pre = s.hist.filter(h => h[0] < wk).slice(-5).map(h => h[1]), cur = s.hist.filter(h => h[0] >= wk).map(h => h[1]);
       if (!pre.length || !cur.length) return;
       const a = avg(pre), b = avg(cur); if (!a) return;
@@ -5633,7 +5637,7 @@ function renderProgress() {
   }
   const skills = CATS.map(c => {
     const games = GAMES.filter(g => g.cat === c.k).map(g => ({ g, ser: progSeries(g) }));
-    const tr = games.map(({ g, ser }) => ser.length && !ser[0].legacy ? progTrend(ser[0].hist, PROG_DIR(g)) : null).filter(x => x != null);
+    const tr = games.map(({ g, ser }) => { const ts = ser.filter(s => !s.legacy && !s.rating).map(s => progTrend(s.hist, PROG_DIR(g))).filter(x => x != null); return ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null; }).filter(x => x != null);
     const plays = games.reduce((a, x) => a + x.ser.reduce((b, s) => b + s.plays, 0), 0);
     return { c, games, plays, trend: tr.length ? Math.round(tr.reduce((a, b) => a + b, 0) / tr.length) : null };
   });
@@ -5659,7 +5663,7 @@ function renderProgress() {
   const draw = card => {
     const g = gameById(card.dataset.g2), ser = progSeries(g), i = +(card.dataset.si || 0), s = ser[i], dir = PROG_DIR(g);
     const last = s.hist[s.hist.length - 1][1];
-    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(s.hist, dir))}</p>`;
+    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(s.hist, dir, s.rating), s.rating)}</p>`;
     progChart(card.querySelector(".pch"), s, dir);
   };
   const cards = $$(".pg[data-g2]");
@@ -7786,7 +7790,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 110;
+window.IQM_VERSION = 111;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
