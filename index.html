@@ -3664,7 +3664,7 @@ G({
         const me = you, op = you === "w" ? "b" : "w";
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
-        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}.</span><i>↗</i></button>`).join("");
+        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.</span><i>↗</i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
@@ -4018,6 +4018,21 @@ function cxWho(color, you, opp) {
   return { mine, poss: mine ? "your" : `${side}'s`, oppPoss: mine ? `${opp || other}'s` : "your", Opp: mine ? (opp || other) : "You", side, other, oppName: mine ? (opp || other) : "you" };
 }
 
+
+// short reason for a best move, for the key-move cards: "wins the knight on f6", "forces mate in 3"
+function ccBrief(fen, u, pv, score) {
+  if (!u) return "";
+  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : `forces mate in ${k}`; }
+  const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxWins(L, "the");
+  if (!M) return "";
+  if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "a fork that " : M.pin && L.best && M.pin.sq === L.best.sq ? "a pin that " : M.skewer && L.best && M.skewer.back === L.best.p ? "a skewer that " : ""; return kind ? `is ${kind}${w}` : w; }
+  const g = new Chess(fen), B0 = cxGrid(g), me = g.turn(), m = M.m;
+  if (Object.keys(B0).some(q => q === m.from && B0[q].type !== "p" && cxLoose(B0, q))) return `saves the ${CC_PN[m.piece]}`;
+  if (m.flags.includes("k") || m.flags.includes("q")) return "castles to safety";
+  if (M.hits && M.hits.length) return `attacks the ${CC_PN[M.hits[0].p]}`;
+  const nx = L.moves[2]; if (nx && !nx.captured && !(L.moves[1] && L.moves[1].captured)) return `prepares ${nx.san}`;
+  return "";
+}
 /* ---- why a move is good. fen = before, u = the move, pv starts with u, score = mover's side ---- */
 function ccGood(fen, u, pv, score, o = {}) {
   const poss = o.poss || "your", opp = o.oppPoss || "the";
@@ -4230,8 +4245,8 @@ function ccGraph(ev, you, at, cls) {
   return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg></div>`;
 }
 // review cache in this browser only (full text is cheap to rebuild)
-function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 6 ? all[id] : null; } catch (e) { return null; } }
-function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 6; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
+function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 7 ? all[id] : null; } catch (e) { return null; } }
+function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 7; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
 
 // full game analysis
 async function ccAnalyse(fens, movs, you, prog, live) {
@@ -4254,7 +4269,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   // evals from White's side
   const ev = sc.map((s, i) => new Chess(fens[i]).turn() === "w" ? s : -s);
   const bm = ccBookMap();
-  const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [], badTag = [], ex = {};
+  const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [], badTag = [], ex = {}, brief = [];
   let opening = "", inBook = true;
   // motifs for every played move and every best move (fast)
   const moP = [], boP = [], reP = [];
@@ -4308,12 +4323,18 @@ async function ccAnalyse(fens, movs, you, prog, live) {
     const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSan(fens[i], best[i]) : "";
     const WH = cxWho(c, you, null);
     let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
-    why.push(good);
+    why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i]) : "");
     line.push(best[i] ? ccLineSan(fens[i], pv[i], 5).join(" ") : "");
     let t = "";
     const P = mine ? "You" : (c === "w" ? "White" : "Black");
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
-    else if (k === "brilliant") t = `A real sacrifice, and it works. ${ccGood(fens[i], movs[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss })} Giving up material for something better is hard to see.`;
+    else if (k === "brilliant") {
+      const bg = ccGood(fens[i], movs[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss });
+      const deep = /^(It's a check|It's the most|The engine's plan|The idea|It prepares|It sets up|It trades|It keeps|It attacks|It develops|It claims|It puts|It brings|It pushes)/.test(bg);
+      const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10), lt = cxLineTxt(fens[i], pv[i] || [movs[i]], Math.min(7, L.moves.length));
+      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to a forced mate." : L.net >= 1 ? `It ends up ahead: the line ${cxWins(L, WH.oppPoss)}.` : "The material isn't won back right away, but the attack is worth more.";
+      t = `A real sacrifice, and it works. ${deep ? `${pay} The point: ${lt}.` : bg} Giving up material for something better is hard to see.`;
+    }
     else if (k === "only") t = `Great move. It's the only one that works here, and every other move loses ground. ${good}`;
     else if (k === "best") t = `The best move. ${good}`;
     else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], { poss: WH.poss, oppPoss: WH.oppPoss })}` : `A good move, but ${bestSan} was a little stronger. ${good}`;
@@ -4345,7 +4366,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   const key = mineIdx.filter(i => ["blunder", "mistake", "miss"].includes(cls[i])).sort((a, b) => loss[b] - loss[a]).slice(0, 3).sort((a, b) => a - b);
   // story
   const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
-  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex };
+  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex, brief };
 }
 function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text, ex }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
@@ -7715,7 +7736,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 105;
+window.IQM_VERSION = 106;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
