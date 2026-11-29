@@ -2935,7 +2935,7 @@ const CC_RK_N = 1000;
 function ccRkRng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // the strength dial: rating -> engine settings. Ratings are provisional until the dial is measured (phase 2).
 // measured: [dial setting, Elo it played at] (Stockfish 16 anchored; flat stretches merged to their middle)
-const CC_RK_CAL = [[100, -696], [250, -559], [400, -368], [600, -178], [800, 293], [1000, 763], [1200, 1157], [1337, 1473], [1424, 1583], [1500, 1601], [1600, 1732], [1647, 1771], [1787, 2120], [1900, 2162], [2193, 2250], [2400, 2268], [2484, 2496], [2602, 2763], [2691, 2789], [2800, 3252], [3000, 3570]];
+const CC_RK_CAL = [[100, -554], [250, -417], [400, -226], [600, -36], [700, 266], [800, 468], [900, 648], [1000, 765], [1100, 1103], [1200, 1316], [1300, 1437], [1400, 1492], [1500, 1595], [1600, 1707], [1700, 1959], [1800, 2106], [2019, 2267], [2400, 2268], [2435, 2327], [2449, 2451], [2484, 2496], [2526, 2639], [2602, 2763], [2692, 2914], [2735, 2971], [2741, 3014], [2800, 3252], [3000, 3570]];
 function ccRkDialFor(R) {
   const T = CC_RK_CAL; if (R <= T[0][1]) return T[0][0];
   for (let i = 1; i < T.length; i++) if (R <= T[i][1]) { const [d0, e0] = T[i - 1], [d1, e1] = T[i]; return d0 + (d1 - d0) * (R - e0) / (e1 - e0); }
@@ -2945,7 +2945,7 @@ function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); return Object.ass
 function ccRkDial(R) {
   R = Math.max(100, Math.min(3000, R));
   if (R < 400) { const t = (R - 100) / 300; return { r: R, d: 1, ms: 100 + 50 * t, noise: 420 - 160 * t, blunder: .5 - .2 * t, cap: 5000 - 2000 * t, book: .1 + .1 * t }; }
-  if (R <= 2200) { const p = ccParams(R); return { r: R, d: p.d, ms: p.ms, noise: p.noise, blunder: p.blunder, cap: p.cap, book: p.book }; }
+  if (R <= 2200) { const p = ccParams(R), L = CC_BOTS; let d = p.d; if (R > L[0].r && R < L[L.length - 2].r) { let i = 0; while (L[i + 1].r < R) i++; d = L[i].d + (L[i + 1].d - L[i].d) * (R - L[i].r) / (L[i + 1].r - L[i].r); } return { r: R, d, ms: p.ms, noise: p.noise, blunder: p.blunder, cap: p.cap, book: p.book }; }
   if (R < 2350) return { r: R, d: 64, ms: 2200, noise: 0, blunder: 0, cap: 0, book: 1 };
   const t = (R - 2350) / 650;
   return { r: R, d: 64, sf: true, sfDepth: Math.round(6 + 10 * t), ms: 600 + 1900 * t, noise: 40 * (1 - t), blunder: 0, cap: 0, book: 1 };
@@ -3282,7 +3282,7 @@ G({
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
         const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
-        body = `<div class="ccard rklist"><span class="eyebrow">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were measured in 944 games against Stockfish 16, typically to within 100 to 150 points. Below 1320 they're chained from bot-vs-bot games, so they're a little looser there.</p><button class="btn" data-rv="main">Back</button>`;
+        body = `<div class="ccard rklist"><span class="eyebrow">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were measured in 1,528 games against Stockfish 16 and between bots, typically to within 35 to 60 points up to 1900 and 50 to 90 above. Below 1320 they are chained from bot-vs-bot games, so they are a little looser there.</p><button class="btn" data-rv="main">Back</button>`;
       } else if (rkView === "hist") {
         const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review ↗" : h.after}</em></span></button>`; }).join("");
         body = `<div class="ccgames">${rows || `<p class="rknote">No ranked games yet.</p>`}</div><button class="btn" data-rv="main">Back</button>`;
@@ -3499,7 +3499,7 @@ G({
           const useSF = (P.sf || P.r >= CC_SF_BOTS) && await Promise.race([SFE.init(), new Promise(r => setTimeout(() => r(false), 3000))]);
           if (!live() || over || game.fen() !== fen) return;
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
-          try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : { op: "think", fen, hist: hist(), ms: Math.max(80, ms), depth: P.d, all: P.noise > 0 || !!P.k }, 0); } catch (e) { res = null; }
+          try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : { op: "think", fen, hist: hist(), ms: Math.max(80, ms), depth: Math.floor(P.d) + (Math.random() < P.d % 1 ? 1 : 0), all: P.noise > 0 || !!P.k }, 0); } catch (e) { res = null; }
           if (!live() || over || game.fen() !== fen) return;
           u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
           if (res && bot.id === "mirror") { const s = res.moves ? res.moves[0].score : res.score; if (s > 350) G0.adj = Math.max((G0.adj || 0) - 80, -350); else if (s < -350) G0.adj = Math.min((G0.adj || 0) + 80, 350); }
@@ -7459,7 +7459,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 101;
+window.IQM_VERSION = 102;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
