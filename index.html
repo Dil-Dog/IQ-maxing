@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 95;
+window.IQM_VERSION = 96;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7570,7 +7570,7 @@ html body .stage .plate{position:relative}
 <script>
 /* IQ Maxing · original work by Dil-Dog · all rights reserved · iqm-7f3c-dd-20261128 */
 (() => { try { Object.defineProperty(window, "__iqm7f3c", { value: "iqm-7f3c-dd-20261128", enumerable: false }); document.documentElement.dataset.k7f3c = "dd26"; document.documentElement.style.setProperty("--k7f3c", "0"); } catch (e) {} })();
-/* v94-v95: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/). v95: boards + joining live on the Leaderboard tab (#boards), not in Settings.
+/* v94-v96: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/). v95: boards + joining live on the Leaderboard tab (#boards), not in Settings.
    Identity = random id + secret key made on this device (kept in iqmax.online, so it is in every backup), plus a unique name. */
 (() => {
   const API = "https://iqmaxing-api.iqmaxing.workers.dev";
@@ -7616,7 +7616,7 @@ html body .stage .plate{position:relative}
   /* ---- scores ---- */
   const pend = {};
   function post(key, score, meta) {
-    const body = { game: key, score, lo: isLo(key), meta };
+    const body = { game: key, score, lo: isLo(key), meta, day: todayKey() };
     if (!me()) return null;
     const p = signed("/score", body).catch(e => { if (!e.status || e.status >= 500) enqueue({ p: "/score", b: body }); throw e; });
     pend[key] = p; p.catch(() => {});
@@ -7627,8 +7627,32 @@ html body .stage .plate{position:relative}
   record = function (key, score, dir) {
     const r = origRecord.apply(this, arguments);
     try { if (typeof score === "number" && isFinite(score)) post(key, score); } catch (e) {}
+    try { profileSoon(); } catch (e) {}
     return r;
   };
+
+  /* ---- v96: profile summary (only friends can open it) ---- */
+  function profileData() {
+    const d = S(), stats = {};
+    Object.entries(d.stats || {}).forEach(([k, st]) => { if (st && st.plays) stats[k] = { plays: st.plays, best: st.best, hist: (st.hist || []).slice(-30) }; });
+    const days = (d.days || []).slice().sort();
+    return { v: 1, stats, days: days.length, last: days[days.length - 1] || null, first: days[0] || null, streak: (() => { try { return streak(); } catch (e) { return 0; } })() };
+  }
+  let profT = null;
+  function profileSoon() { if (!me()) return; clearTimeout(profT); profT = setTimeout(() => { signed("/profile", { data: profileData() }).catch(() => {}); }, 4000); }
+  function dayFill() {
+    const m = me(), t = todayKey(); if (!m || ls.get("iqmax.dayfill") === t) return;
+    ls.set("iqmax.dayfill", t);
+    try {
+      dailyPicks().forEach(g => Object.entries(S().stats || {}).forEach(([k, st]) => {
+        if (k !== g.id && !k.startsWith(g.id + ".")) return;
+        const hs = (st.hist || []).filter(h => todayKey(new Date(h[0])) === t).map(h => h[1]); if (!hs.length) return;
+        const best = isLo(k) ? Math.min(...hs) : Math.max(...hs);
+        enqueue({ p: "/score", b: { game: k, score: best, lo: isLo(k), day: t, meta: { dayfill: 1 } } });
+      }));
+    } catch (e) {}
+    flush();
+  }
 
   /* ---- chess games, kept for future player-style bots ---- */
   function chess(rec, G0) {
@@ -7657,14 +7681,14 @@ html body .stage .plate{position:relative}
     if (first) { // your existing personal bests count from day one
       Object.entries(S().stats || {}).forEach(([k, st]) => { if (st && st.best != null && isFinite(st.best)) enqueue({ p: "/score", b: { game: k, score: st.best, lo: isLo(k), meta: { backfill: 1, plays: st.plays } } }); });
     }
-    flush();
+    flush(); profileSoon(); dayFill();
     return m;
   }
 
   /* ---- v95: the Leaderboard tab (#boards) ---- */
   const PODIUM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19M9 20.5V10h6v10.5M3.5 20.5V14H9M15 20.5V12.5h5.5v8"/><path d="M12 3.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 5.3l2-.3z" fill="currentColor" stroke-width="1"/></svg>`;
   const HOME_URL = "https://dil-dog.github.io/IQ-maxing/";
-  const B = { key: null, tab: "all", msg: "", busy: false };
+  const B = { key: null, tab: "all", view: "today", msg: "", busy: false };
   function keysAll() {
     const st = S().stats || {}, played = Object.keys(st).filter(k => st[k] && st[k].best != null && gameOf(k));
     const rest = GAMES.map(g => statKey(g.id, modeOf(g))).filter(k => !played.includes(k));
@@ -7687,7 +7711,10 @@ html body .stage .plate{position:relative}
     const { played, rest } = keysAll();
     if (!B.key || !(played.includes(B.key) || rest.includes(B.key))) B.key = played[0] || rest[0];
     const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
-    return `<div class="lbc" id="lbboard"><div class="lbhd"><label class="lbsel"><span class="eyebrow">Game</span><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>
+    const views = `<div class="lbseg lbview" role="group" aria-label="View"><button type="button" data-v="today" aria-pressed="${B.view === "today"}">Today's Six</button><button type="button" data-v="game" aria-pressed="${B.view === "game"}">Every game</button></div>`;
+    const seg = `<div class="lbseg" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div>`;
+    if (B.view === "today") return `<div class="lbc" id="lbboard"><div class="lbhd">${views}${seg}</div><div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
+    return `<div class="lbc" id="lbboard"><div class="lbhd">${views}</div><div class="lbhd"><label class="lbsel"><span class="eyebrow">Game</span><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>
       <div class="lbseg" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div></div>
       <div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
   }
@@ -7697,8 +7724,75 @@ html body .stage .plate{position:relative}
       <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form>
       <small class="lbm" aria-live="polite"></small><p class="lbfine">Send them your code and add theirs. Friends show up on each other's Friends board.</p></div>`;
   }
+  const short = g => g.name.replace(/^The /, "");
+  async function paintToday(box) {
+    const m = me(), t0 = B.tab, picks = dailyPicks(), day = todayKey();
+    if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
+    box.innerHTML = `<p class="lbmsg">Loading…</p>`;
+    try {
+      const d = await call(`/day?day=${day}&ids=${picks.map(g => g.id).join(",")}${m ? "&me=" + m.id : ""}${t0 === "fr" ? "&friends=1" : ""}`);
+      if (!box.isConnected || B.view !== "today" || B.tab !== t0) return;
+      // S3 score plates (Dylan 2026-11-28): real score big, place under it (among-player percentile once a game key has 10+ players today);
+      // ranked by average place over the six, a skipped game counts as last place (number of players on this board)
+      const byKey = {}; d.rows.forEach(r => (byKey[r.game] = byKey[r.game] || []).push(r));
+      Object.values(byKey).forEach(rs => rs.forEach(r => {
+        const n = rs.length, better = rs.filter(o => r.lo ? o.best < r.best : o.best > r.best).length;
+        const worse = rs.filter(o => r.lo ? o.best > r.best : o.best < r.best).length, tie = n - 1 - better - worse;
+        r.n = n; r.place = better + 1;
+        r.pct = n > 1 ? Math.round(100 * (worse + tie / 2) / (n - 1)) : 100;
+        r.meter = n >= 10 ? r.pct : n > 1 ? Math.round(100 * (n - r.place) / (n - 1)) : 100;
+      }));
+      const P = {};
+      d.rows.forEach(r => {
+        const p = P[r.name] || (P[r.name] = { name: r.name, me: r.me, fr: r.fr, g: {} });
+        const gi = picks.findIndex(g => r.game === g.id || r.game.startsWith(g.id + ".")); if (gi < 0) return;
+        const c = p.g[gi]; if (!c || r.place < c.place || (r.place === c.place && r.n > c.n)) p.g[gi] = r;
+      });
+      const list = Object.values(P), N = list.length;
+      list.forEach(p => { p.done = Object.keys(p.g).length; p.ap = picks.reduce((a, g, i) => a + (p.g[i] ? p.g[i].place : N), 0) / picks.length; p.apS = p.ap.toFixed(1); });
+      list.sort((a, b) => a.ap - b.ap || b.done - a.done || a.name.localeCompare(b.name));
+      let rk = 0; list.forEach((p, i) => { if (!i || p.apS !== list[i - 1].apS) rk = i + 1; p.rank = rk; });
+      const ico = g => (typeof gameIco === "function" ? gameIco(g.id, "tdico") : "") || `<span class="tdab">${esc(short(g)).slice(0, 4)}</span>`;
+      const num = c => { const s = String(fmt(c.game, c.best)), m = s.match(/-?\d[\d.,:]*/); return m ? m[0] : s; }; // just the number: units sit in the profile
+      const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+      const cell = (g, c) => c ? `<span class="tdc" title="${esc(g.name)}">${ico(g)}<b>${esc(num(c))}</b><i style="--p:${c.meter}"></i><em>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em></span>`
+        : `<span class="tdc no" title="${esc(g.name)}: not played">${ico(g)}<b>–</b><i style="--p:0"></i><em>&nbsp;</em></span>`;
+      if (!list.length) { box.innerHTML = `<div class="tdplate tdempty"><div class="tdg">${picks.map(g => cell(g, null)).join("")}</div></div><p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p>`; return; }
+      box.innerHTML = `<ol class="tdrows">${list.map(p => `<li class="tdplate${p.me ? " me" : ""}"><button type="button" class="tdp" data-pl="${esc(p.name)}" data-ok="${p.me || p.fr ? 1 : 0}"><span class="nm">${p.rank} · ${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><span class="av">avg place <b>${p.apS}</b></span></button>
+        <div class="tdg">${picks.map((g, i) => cell(g, p.g[i])).join("")}</div></li>`).join("")}</ol>
+        <p class="lbmsg">Big number is the score, small is the place in that game today (a percentile once 10 or more people play it). Ranked by average place; a game not played counts as last. Tap a friend to see their profile.</p><small class="lbm tdmsg" aria-live="polite"></small>`;
+    } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
+  }
+
+  /* friend profile sheet */
+  let sheet = null;
+  const closeSheet = () => { if (sheet) { sheet.remove(); sheet = null; } };
+  async function openProfile(name) {
+    closeSheet();
+    sheet = document.createElement("div"); sheet.className = "olsheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", name + "'s profile");
+    sheet.innerHTML = `<div class="olp"><div class="olh"><div><span class="eyebrow">Profile</span><b class="pfn">${esc(name)}</b></div><button type="button" class="olx" data-olx aria-label="Close">×</button></div><div class="pfb"><p class="olmsg">Loading…</p></div></div>`;
+    document.body.appendChild(sheet);
+    sheet.addEventListener("click", e => { if (e.target === sheet || e.target.closest("[data-olx]")) closeSheet(); });
+    const box = sheet.querySelector(".pfb");
+    try {
+      const r = await signed("/player", { name });
+      if (!box.isConnected) return;
+      const D = r.data;
+      if (!D) { box.innerHTML = `<p class="olmsg">${esc(r.name)} hasn't synced a profile yet. It fills in after their next round.</p>`; return; }
+      const fd = t => t ? new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "–";
+      const keys = Object.keys(D.stats || {}).filter(k => gameOf(k)).sort((a, b) => label(a).localeCompare(label(b)));
+      const pct = (k, v) => { try { const N = NORMS[k]; return N && !N.raw && !N.cur && v != null ? normPct(N, v) : null; } catch (e) { return null; } };
+      box.innerHTML = `<div class="pfstats"><span><b>${D.days || 0}</b>days played</span><span><b>${D.streak || 0}</b>day streak</span><span><b>${keys.reduce((a, k) => a + (D.stats[k].plays || 0), 0)}</b>rounds</span></div>
+        <p class="olmsg">Joined ${fd(r.joined)} · last played ${D.last ? fd(D.last + "T12:00") : "–"}</p>
+        <ol class="pfrows">${keys.map(k => { const st = D.stats[k], p = pct(k, st.best); return `<li><span class="nm">${esc(label(k))}</span><span class="bs">${esc(fmt(k, st.best))}</span><span class="ex">${p != null ? p + " pct · " : ""}${st.plays} round${st.plays === 1 ? "" : "s"}</span></li>`; }).join("")}</ol>`;
+    } catch (e) {
+      if (box.isConnected) box.innerHTML = `<p class="olmsg">${e.status === 403 ? `Profiles are friends only. Add ${esc(name)} with their friend code to see theirs.` : "Can't load this profile right now."}</p>`;
+    }
+  }
+
   async function paintList() {
     const box = document.querySelector("#lbboard .lblist"); if (!box) return;
+    if (B.view === "today") return paintToday(box);
     const m = me(), k0 = B.key, t0 = B.tab;
     if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
     box.innerHTML = `<p class="lbmsg">Loading…</p>`;
@@ -7752,6 +7846,12 @@ html body .stage .plate{position:relative}
   /* clicks on the page (set once; renderBoards replaces #app.onclick-less content) */
   document.addEventListener("click", async e => {
     if (!here()) return;
+    const v = e.target.closest("#lbboard [data-v]"); if (v) { if (B.view !== v.dataset.v) { B.view = v.dataset.v; renderBoards(); } return; }
+    const pl = e.target.closest("#lbboard [data-pl]"); if (pl) {
+      if (pl.dataset.ok === "1") openProfile(pl.dataset.pl);
+      else { const s = document.querySelector("#lbboard .tdmsg"); if (s) s.textContent = `Profiles are friends only. Ask ${pl.dataset.pl} for their friend code.`; }
+      return;
+    }
     const t = e.target.closest("#lbboard [data-t]"); if (t) { B.tab = t.dataset.t; document.querySelectorAll("#lbboard [data-t]").forEach(b => b.setAttribute("aria-pressed", b === t)); paintList(); return; }
     const a = e.target.closest("[data-lb]"); if (!a) return;
     if (a.dataset.lb === "retry") { a.textContent = "Trying…"; up = null; pingP = ping(); await pingP; if (here()) renderBoards(); return; }
@@ -7760,7 +7860,7 @@ html body .stage .plate{position:relative}
       try { await navigator.clipboard.writeText(me().code); say("Copied. Send it to a friend."); } catch (err) { say("Your code is " + me().code); }
     }
   });
-  function openBoard(key) { if (key) B.key = key; B.tab = "all"; if (location.hash === "#boards") App.route(); else location.hash = "boards"; }
+  function openBoard(key) { if (key) { B.key = key; B.view = "game"; } B.tab = "all"; if (location.hash === "#boards") App.route(); else location.hash = "boards"; }
 
   /* ---- line under each result ---- */
   async function result(el, key) {
@@ -7805,7 +7905,7 @@ html body .stage .plate{position:relative}
   window.Online = { result, chess, openBoard, flush, me };
   window.addEventListener("online", flush);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
-  setTimeout(flush, 3000);
+  setTimeout(() => { flush(); dayFill(); if (me()) profileSoon(); }, 3000);
   if (location.hash === "#boards") App.route(); else Chrome.paint();
 })();
 </script>
@@ -7902,6 +8002,40 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
   soon();
 })();
 </script>
+<style>
+/* ===== v96: Today's Six board (S3 score plates, Dylan 2026-11-28) + friend profiles ===== */
+.lbview{flex:1 1 auto}
+.tdrows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.tdplate{background:linear-gradient(170deg,var(--plate1,#2A2A31),var(--plate2,#18181D));color:var(--plate-ink,#F4F4F6);border-radius:14px;padding:12px;display:grid;gap:10px;--pm:rgba(244,244,246,.55)}
+.tdplate.me{box-shadow:inset 0 0 0 2px var(--red)}
+.tdp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px;-webkit-tap-highlight-color:transparent}
+.tdp:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.tdp .nm{font-weight:700;font-size:14px;text-transform:uppercase;font-variation-settings:"wdth" 115;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tdp .nm em{font:500 11px var(--f-mono);font-style:normal;letter-spacing:.06em;color:var(--red);margin-left:4px}
+.tdp .av{flex:none;font:500 12px var(--f-mono);color:var(--pm)}
+.tdp .av b{font:700 17px var(--f-mono);color:var(--plate-ink,#F4F4F6);margin-left:4px}
+.tdg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tdc{display:grid;gap:4px;justify-items:center;min-width:0}
+.tdico{width:24px;height:24px;display:block;color:var(--plate-ink,#F4F4F6)}
+.tdab{font:500 9px var(--f-mono);text-transform:uppercase;color:var(--pm);height:24px;line-height:24px}
+.tdc b{font:700 16px/1 var(--f-mono);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdc i{width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+.tdc i::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p) * 1%);background:var(--red)}
+.tdc em{font:500 11px var(--f-mono);font-style:normal;color:var(--pm);white-space:nowrap}
+.tdc.no b{color:var(--pm);font-weight:400}
+.tdempty{margin-bottom:8px}
+.tdmsg{display:block}
+.pfn{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+.pfb{overflow-y:auto;display:grid;gap:12px;align-content:start}
+.pfstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pfstats span{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--panel2);font-size:12px;color:var(--muted)}
+.pfstats b{font:700 20px/1 var(--f-mono);color:var(--ink)}
+.pfrows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pfrows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pfrows .nm{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfrows .bs{font:600 14px var(--f-mono);color:var(--ink);text-align:right}
+.pfrows .ex{grid-column:1/-1;font-size:12px;color:var(--muted)}
+</style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
