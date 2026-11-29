@@ -3136,11 +3136,11 @@ Object.defineProperty(CC_CLS, "interesting", { value: CC_CLS.inacc, enumerable: 
 const CC_ORDER = ["brilliant", "only", "best", "strong", "fine", "book", "inacc", "mistake", "miss", "blunder"];
 const CC_BAD = ["inacc", "mistake", "miss", "blunder"];
 const CC_FOCUS = {
-  hang: { n: "Keeping pieces safe", tips: ["Before every move, ask what your opponent's last move attacks.", "After you pick a move, check that the piece you moved is still defended.", "Count attackers and defenders on any piece in front of the enemy pawns."] },
-  tactic: { n: "Spotting tactics", tips: ["Look at every check, capture and threat first. Forcing moves are where tactics hide.", "When your opponent's king and queen line up, look for forks and pins.", "If a piece of theirs is undefended, look for a way to attack it twice."] },
-  king: { n: "King safety", tips: ["Castle early, usually by move 10.", "Don't push the pawns in front of your castled king unless you have to.", "When their queen joins the attack, count how many pieces defend your king."] },
+  hang: { n: "Keeping pieces safe", tips: ["Before you let go of a piece, ask: what can take it, and what defends it?", "When your opponent moves, ask what the move attacks before you make your plan.", "Before every move, ask what your opponent's last move attacks.", "After you pick a move, check that the piece you moved is still defended.", "Count attackers and defenders on any piece in front of the enemy pawns."] },
+  tactic: { n: "Spotting tactics", tips: ["Undefended pieces are targets. Spot every loose piece on the board, theirs and yours.", "A king and a rook or queen on the same line is a skewer waiting to happen.", "Look at every check, capture and threat first. Forcing moves are where tactics hide.", "When your opponent's king and queen line up, look for forks and pins.", "If a piece of theirs is undefended, look for a way to attack it twice."] },
+  king: { n: "King safety", tips: ["Once you've castled, make sure your back rank has an escape square, like h3 or g3.", "Count the attackers near your king. Three or more pieces aiming at it means it's time to defend.", "Castle early, usually by move 10.", "Don't push the pawns in front of your castled king unless you have to.", "When their queen joins the attack, count how many pieces defend your king."] },
   opening: { n: "Opening play", tips: ["Control the center with pawns, then bring out knights before bishops.", "Try not to move the same piece twice in the opening.", "Bring your queen out after your minor pieces, not before."] },
-  endgame: { n: "Endgames", tips: ["In the endgame your king is a fighting piece. March it to the center.", "Passed pawns must be pushed. Get rooks behind them.", "When you're ahead, trade pieces, not pawns."] },
+  endgame: { n: "Endgames", tips: ["Rooks belong behind passed pawns, yours or theirs.", "With few pawns left, a single passed pawn often decides the game. Create one.", "In the endgame your king is a fighting piece. March it to the center.", "Passed pawns must be pushed. Get rooks behind them.", "When you're ahead, trade pieces, not pawns."] },
   calc: { n: "Calculation", tips: ["Before you move, picture your opponent's best reply.", "Check one move deeper than feels necessary in sharp positions.", "When the position is quiet, improve your worst piece."] },
 };
 const CC_PN = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
@@ -3207,7 +3207,9 @@ G({
     function focus() {
       const tally = {}; C.games.slice(0, 8).forEach(g => Object.entries(g.tags || {}).forEach(([k, v]) => tally[k] = (tally[k] || 0) + v));
       const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
-      return top && top[1] >= 2 ? { k: top[0], n: top[1], ...CC_FOCUS[top[0]] } : null;
+      if (!(top && top[1] >= 2)) return null;
+      const eg = C.games.slice(0, 8).find(g => g.ex && g.ex[top[0]]), e = eg && eg.ex[top[0]];
+      return { k: top[0], n: top[1], ...CC_FOCUS[top[0]], ex: e ? ` In your game against ${esc(ccBot(eg.bot).name)}, ${e.mv}: ${e.t.replace(/^It /, "it ").replace(/^This /, "this ")}` : "" };
     }
     const tipFor = k => { const f = CC_FOCUS[k] || CC_FOCUS.calc; return f.tips[(C.games.length + new Date().getDate()) % f.tips.length]; };
 
@@ -3228,7 +3230,7 @@ G({
       const f = focus(), set = C.set, cur = C.cur;
       const recId = (() => { let best = CC_BOTS[0]; for (const b of CC_BOTS) if (Math.abs(b.r - C.rating) < Math.abs(best.r - C.rating)) best = b; return best.id; })();
       const msg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}. Pick up where you left off?`
-        : f ? `Your focus right now is <b>${f.n.toLowerCase()}</b>: it came up ${f.n} times in your recent games. ${tipFor(f.k)}`
+        : f ? `Your focus right now is <b>${f.n.toLowerCase()}</b>. It came up ${f.n} times in your recent games.${f.ex} ${tipFor(f.k)}`
         : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll watch your games, warn you before big mistakes if you want, and review every game with you afterwards.`;
       const botCard = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
       const seg = (k, opts) => `<div class="ccseg" role="group" data-seg="${k}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set[k]) === String(v)}">${l}</button>`).join("")}</div>`;
@@ -3237,7 +3239,7 @@ G({
       const drills = C.drills.length;
       const gr = C.rated || C.games.length;
       const shortMsg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}.`
-        : f ? `Focus: <b>${f.n.toLowerCase()}</b>. ${tipFor(f.k)}`
+        : f ? `Focus: <b>${f.n.toLowerCase()}</b>.${f.ex} ${tipFor(f.k)}`
         : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll warn you before big mistakes and review every game with you.`;
       const hero = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `${avatar(b)}<div><div class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</div><p>${b.tag}</p></div>`; };
       const chip = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="lbchip" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${b.name}, ${r}">${avatar(b, "sm")}<em>${r}</em>${b.id === recId ? `<i class="dot" aria-hidden="true"></i>` : ""}</button>`; };
@@ -3444,7 +3446,16 @@ G({
         if (!G0.watch) return;
         const r = await preP; if (!r || !live() || over) return;
         if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
-          say(`${bot.name}'s last move was a mistake. There's something good for you here. Look for checks, captures and threats.`);
+          const ch = ccChance(r.fen, r), B = esc(bot.name), f = r.fen;
+          G0.nudged = r.fen;
+          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. There's something good for you here. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
+            : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `There's a forced mate on the board. Start with the checks.`)
+            : ch.k === "fork" ? cxPick(f, [`${B}'s last move allows a fork. One of your pieces can hit two targets at once.`, `There's a double attack here. Look for a square where one piece attacks two things.`])
+            : ch.k === "pin" ? `${B}'s pieces are lined up. Look for a pin.`
+            : ch.k === "skewer" ? `Two of ${B}'s pieces sit on the same line. Look for a skewer.`
+            : ch.k === "disc" ? `Moving one of your pieces can uncover an attack from another. Look for it.`
+            : ch.k === "loose" ? cxPick(f, [`${B} left a ${CC_PN[ch.p]} without enough protection.`, `${B}'s ${CC_PN[ch.p]} is loose. Can you take it safely?`])
+            : `${B}'s last move was a mistake. You can win material here. Look at checks, captures and threats.`);
         }
       }
       // ---------- your move ----------
@@ -3466,7 +3477,7 @@ G({
       }
       async function userMove(from, to, pr) {
         const before = game.fen(), m = game.move({ from, to, promotion: pr || "q" }); if (!m) return;
-        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen());
+        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = "";
         if (clockOn && G0.moves.length) G0.clock[you] += G0.clock.inc; save(); draw();
         if (checkEnd()) return;
         locked = true;
@@ -3483,7 +3494,7 @@ G({
               const after = -r2.score, drop = ccWin(ccCp(p0.score)) - ccWin(ccCp(after));
               lastEval = after; evbar(after);
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
-                const why = await ccWhy(game.fen(), r2, them);
+                const why = await ccWhy(before, u, r2, p0, bot.name);
                 if (!live()) return;
                 pending = true; G0.saves = (G0.saves || 0) + 1;
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
@@ -3497,9 +3508,13 @@ G({
                 return;
               }
             }
-          } else if (p0 && u === p0.best) { lastEval = p0.score; }
+          } else if (p0 && u === p0.best) {
+            lastEval = p0.score;
+            const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
+            if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
+          }
         }
-        say(""); botTurn();
+        say(praise); botTurn();
       }
       // ---------- bot ----------
       async function botTurn() {
@@ -3541,7 +3556,8 @@ G({
         if (a === "hint") {
           if (turn() !== you || locked) return;
           const r = await preP; if (!r || !live()) return;
-          if (!hintStage) { hintStage = 1; G0.hints++; draw(); say(`Look at your ${CC_PN[game.get(r.best.slice(0, 2)).type]} on ${r.best.slice(0, 2)}.`); SFX.p("mate.hint"); }
+          if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
+            say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can pin something." : ch.k === "skewer" ? "It can skewer two pieces on one line." : ch.k === "disc" ? "Moving it uncovers an attack." : ch.k === "danger" ? "It's under attack." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
           else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r)}`); }
         }
         if (a === "back") {
@@ -3625,7 +3641,7 @@ G({
         if (!R || !live()) return;
         ccRevSave(rec.id, R);
         // fold results into the game record + habits + drills
-        rec.acc = R.acc[you]; rec.oppAcc = R.acc[you === "w" ? "b" : "w"]; rec.tags = R.tags; rec.counts = R.counts[you];
+        rec.acc = R.acc[you]; rec.oppAcc = R.acc[you === "w" ? "b" : "w"]; rec.tags = R.tags; rec.counts = R.counts[you]; rec.ex = R.ex;
         R.drills.forEach(d => { if (!C.drills.some(x => x.fen === d.fen)) C.drills.unshift(Object.assign({ gid: rec.id }, d)); });
         if (C.drills.length > 40) C.drills.length = 40;
         Store.commit();
@@ -3773,14 +3789,14 @@ G({
           let ok = ccUci(m) === d.best;
           if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: g.fen(), ms: 500, depth: 12 }); ok = ccWin(ccCp(d.sc)) - ccWin(ccCp(-r.score)) < 5; }
           if (!live()) return;
-          if (ok) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = `${m.san}. That's it.`; done(true); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">${C.drills.length ? "Next position" : "Done"}</button><button class="btn" data-d="lobby">Lobby</button>`; }
+          if (ok) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = `${m.san}. That's it. ${ccUci(m) === d.best && d.w ? d.w : ""}`.trim(); done(true); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">${C.drills.length ? "Next position" : "Done"}</button><button class="btn" data-d="lobby">Lobby</button>`; }
           else { SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = `${m.san} isn't it. Try again.`; ctx.t(() => { g.undo(); redraw(); }, 650); }
           return; } }
         selq = p && p.color === you ? (selq === sq ? null : sq) : null; redraw();
       };
       $("#ccdb", stage).onclick = e => {
         const a = e.target.closest("[data-d]")?.dataset.d; if (!a) return;
-        if (a === "show") { selq = null; redraw([{ f: d.best.slice(0, 2), t: d.best.slice(2, 4), c: "var(--good)" }]); st.className = "status"; st.textContent = `Best was ${ccSan(d.fen, d.best)}.`; done(false); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">Next position</button><button class="btn" data-d="lobby">Lobby</button>`; }
+        if (a === "show") { selq = null; redraw([{ f: d.best.slice(0, 2), t: d.best.slice(2, 4), c: "var(--good)" }]); st.className = "status"; st.textContent = `Best was ${ccSan(d.fen, d.best)}. ${d.w || ""}`.trim(); done(false); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">Next position</button><button class="btn" data-d="lobby">Lobby</button>`; }
         if (a === "skip") { done(false); drill(); }
         if (a === "next") drill(); if (a === "lobby") lobby();
       };
@@ -3896,46 +3912,275 @@ function ccChoose(res, P, game) {
   for (const m of mv) { const s = ccCp(m.score) + bias(m) + gauss() * P.noise * (P.k ? ccRkTilt(P.k, game) : 1); if (s > bs) { bs = s; bu = m.uci; } }
   return bu;
 }
-// why a move is bad: r = engine result for the position after it (opponent to move); victim = your color
-async function ccWhy(fen, r, opp) {
-  const reply = r.pv[0], san = ccSan(fen, reply), O = opp === "w" ? "White" : "Black";
-  if (ccMate(r.score) && r.score > 0) { const k = ccMateIn(r.score); return k <= 1 ? `${O} has checkmate with ${san}.` : `${O} can force checkmate in ${k}, starting with ${san}.`; }
-  let mo = null; try { mo = await Eng.run({ op: "motifs", fen, move: reply }); } catch (e) {}
-  if (mo && mo.fork && mo.fork.filter(x => x[0] !== "p").length < 2) mo.fork = null;
-  const gain = ccLineGain(fen, r.pv, 4), w = ccWinWord(gain, "your");
-  if (mo && mo.fork && w) return `${O} plays ${san}, a fork that ${w}.`;
-  if (w) return `${O} answers ${san} and ${w}.`;
-  if (mo && mo.fork) return `${O} has ${san}, attacking two of your pieces at once.`;
-  if (mo && mo.check) return `${O} has ${san} with a strong attack on your king.`;
-  return `It lets ${O} take over after ${san}.`;
+/* ---------- Coach explanations (v105): every sentence is read off the board and the Stockfish line ---------- */
+const CX_F = "abcdefgh", CX_V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+const CX_DIR = { b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]] };
+CX_DIR.q = CX_DIR.b.concat(CX_DIR.r);
+const CX_JN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]], CX_JK = CX_DIR.q;
+const cxS = (f, r) => f >= 0 && f < 8 && r >= 0 && r < 8 ? CX_F[f] + (r + 1) : null;
+const cxFR = s => [s.charCodeAt(0) - 97, +s[1] - 1];
+const cxOpp = c => c === "w" ? "b" : "w";
+const cxPick = (seed, arr) => { let h = 0; for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) | 0; return arr[Math.abs(h) % arr.length]; };
+// board as {sq: {type,color}}
+function cxGrid(g) { const B = {}; g.board().forEach((row, ri) => row.forEach((p, fi) => { if (p) B[CX_F[fi] + (8 - ri)] = p; })); return B; }
+// squares the piece on s attacks (the first piece on each line included)
+function cxAtt(B, s) {
+  const p = B[s]; if (!p) return []; const [f, r] = cxFR(s), out = [];
+  if (p.type === "p") { const d = p.color === "w" ? 1 : -1; for (const x of [-1, 1]) { const t = cxS(f + x, r + d); if (t) out.push(t); } return out; }
+  if (p.type === "n" || p.type === "k") { for (const [a, b] of p.type === "n" ? CX_JN : CX_JK) { const t = cxS(f + a, r + b); if (t) out.push(t); } return out; }
+  for (const [a, b] of CX_DIR[p.type]) for (let k = 1; k < 8; k++) { const t = cxS(f + a * k, r + b * k); if (!t) break; out.push(t); if (B[t]) break; }
+  return out;
 }
-// why a move is good: r has best + pv, position fen, side to move = you
-async function ccWhyGood(fen, r) {
-  const u = r.best; let mo = null; try { mo = await Eng.run({ op: "motifs", fen, move: u }); } catch (e) {}
-  return ccGoodText(fen, u, r.pv, r.score, mo);
+function cxAttackers(B, s, c) { const out = []; for (const q in B) if (B[q].color === c && q !== s && cxAtt(B, q).includes(s)) out.push(q); return out; }
+// a piece that can be taken for profit: attacked and undefended, or attacked by something cheaper
+function cxLoose(B, s) {
+  const p = B[s]; if (!p || p.type === "k") return false;
+  const at = cxAttackers(B, s, cxOpp(p.color)); if (!at.length) return false;
+  if (!cxAttackers(B, s, p.color).length) return true;
+  return Math.min(...at.map(q => CX_V[B[q].type])) < CX_V[p.type];
 }
-function ccGoodText(fen, u, pv, score, mo, opts = {}) {
-  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "It's checkmate." : `It forces checkmate in ${k}.`; }
-  const gain = ccLineGain(fen, pv && pv[0] === u ? pv : [u], 4), w = ccWinWord(gain, "");
-  const g = new Chess(fen), m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
-  if (!m) return "";
-  if (mo && mo.fork) { const f = mo.fork.filter(x => x[0] !== "p"); mo = Object.assign({}, mo, { fork: f.length >= 2 ? f : null }); }
-  if (mo && mo.fork && w) return `It forks the ${mo.fork.map(x => CC_PN[x[0]]).join(" and ")}, and ${w}.`;
-  if (mo && mo.fork) return `It attacks the ${mo.fork.map(x => CC_PN[x[0]]).join(" and ")} at once.`;
-  if (w && m.captured && mo && mo.hangBefore && mo.hangBefore.length === 0) return `It ${w}.`;
-  if (w) return `It ${w}.`;
+function cxPlay(g, u) { return g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); }
+const cxNm = (p, s) => `${CC_PN[p]} on ${s}`;
+const cxList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+
+// what a move does on the board: fork, pin, skewer, discovered attack, check, captures
+function cxMotifs(fen, u) {
+  const g = new Chess(fen), B0 = cxGrid(g), me = g.turn(), them = cxOpp(me);
+  const m = cxPlay(g, u); if (!m) return null;
+  const B = cxGrid(g), t = m.to, mover = B[t], out = { m, san: m.san, check: g.in_check(), mate: g.in_checkmate(), piece: m.piece, to: t };
+  if (m.captured && !m.flags.includes("e")) out.took = { p: m.captured, sq: t, loose: cxLoose(B0, t) };
+  // targets of the moved piece
+  const tg = cxAtt(B, t).filter(q => B[q] && B[q].color === them);
+  const worth = q => B[q].type === "k" || CX_V[B[q].type] > CX_V[mover.type] || cxLoose(B, q);
+  const big = tg.filter(q => worth(q) && B[q].type !== "p");
+  if (big.length >= 2) out.fork = big.map(q => ({ p: B[q].type, sq: q }));
+  out.hits = big.filter(q => B[q].type !== "k").map(q => ({ p: B[q].type, sq: q }));
+  // pins and skewers along the moved piece's lines
+  if ("brq".includes(mover.type)) {
+    const [f, r] = cxFR(t);
+    for (const [a, b] of CX_DIR[mover.type]) {
+      let first = null, second = null;
+      for (let k = 1; k < 8; k++) { const q = cxS(f + a * k, r + b * k); if (!q) break; if (B[q]) { if (!first) first = q; else { second = q; break; } } }
+      if (!first || !second || B[first].color !== them || B[second].color !== them) continue;
+      const A = B[first], Z = B[second];
+      if (A.type !== "k" && A.type !== "p" && "kqr".includes(Z.type) && CX_V[Z.type] > CX_V[A.type]) { if (!out.pin) out.pin = { p: A.type, sq: first, to: Z.type, toSq: second }; }
+      else if ((A.type === "k" || CX_V[A.type] > CX_V[Z.type]) && Z.type !== "p" && CX_V[Z.type] >= 3) { if (!out.skewer) out.skewer = { p: A.type, sq: first, back: Z.type, backSq: second }; }
+    }
+  }
+  // discovered attack: a line piece of ours that the move uncovered
+  for (const q in B) {
+    if (q === t || B[q].color !== me || !"brq".includes(B[q].type)) continue;
+    const before = new Set(cxAtt(B0, q)), now = cxAtt(B, q).filter(x => !before.has(x) && B[x] && B[x].color === them && (B[x].type === "k" || CX_V[B[x].type] >= 5 || cxLoose(B, x) && B[x].type !== "p"));
+    if (now.length && before.has(m.from)) { out.disc = { by: B[q].type, bySq: q, p: B[now[0]].type, sq: now[0] }; break; }
+  }
+  return out;
+}
+// run the engine line and see who wins what
+function cxLine(fen, pv, plies = 6) {
+  const g = new Chess(fen), me = g.turn(), took = [], lost = [], moves = [];
+  // play the line, and keep going while captures or checks are still being answered
+  for (let i = 0; i < pv.length; i++) { if (i >= plies && !(moves[i - 1] && (moves[i - 1].captured || moves[i - 1].san.includes("+")) && i < plies + 4)) break; const m = cxPlay(g, pv[i]); if (!m) break; moves.push(m); if (m.captured) (m.color === me ? took : lost).push({ p: m.captured, sq: m.to, i }); if (m.promotion) (m.color === me ? took : lost).push({ promo: m.promotion, i, sq: m.to }); }
+  const v = a => a.reduce((s, x) => s + (x.promo ? CX_V[x.promo] - 1 : CX_V[x.p]), 0);
+  // cancel even trades, so "wins" names what is left over
+  const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = rest.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest.splice(j, 1); }
+  const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = rest2.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest2.splice(j, 1); }
+  const net = v(took) - v(lost), best = rest.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0], worst = rest2.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
+  return { net, took, lost, moves, best, worst, promo: took.find(x => x.promo), mateEnd: g.in_checkmate() ? g : null };
+}
+function cxWins(L, poss) { // "wins the knight on e5"
+  if (L.promo && L.net >= 3) return "gets a pawn through to promote";
+  if (!L.best || L.net < 1) return "";
+  const lostBig = L.lost.filter(x => !x.promo).sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
+  if (L.best.p === "r" && lostBig && "nb".includes(lostBig.p) && L.net < 3) return "wins the exchange";
+  if (CX_V[L.best.p] >= 3 && L.net >= CX_V[L.best.p] - 1) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)}`;
+  const give = L.worst || L.lost.filter(x => !x.promo && x.p !== "p").sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
+  if (CX_V[L.best.p] >= 5 && L.net >= 2 && give) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)} for a ${CC_PN[give.p]}`;
+  if (L.net >= 2) return `wins ${["", "", "two", "three", "four", "five"][L.net] || L.net} pawns`;
+  const pw = L.took.filter(x => x.p === "p" && !L.lost.some(y => y.p === "p"));
+  return pw.length === 1 ? `wins ${poss} pawn on ${pw[0].sq}` : "wins a pawn";
+}
+// mate pattern words
+function cxMateWord(L) {
+  const g = L.mateEnd; if (!g) return "";
+  const B = cxGrid(g), c = g.turn(); let ks = null; for (const q in B) if (B[q].type === "k" && B[q].color === c) ks = q;
+  const last = L.moves[L.moves.length - 1]; if (!ks || !last) return "";
+  const [f, r] = cxFR(ks), home = c === "w" ? 0 : 7, fwd = c === "w" ? 1 : -1;
+  if (r === home && "rq".includes(last.piece) && last.to[1] === ks[1]) { const box = [-1, 0, 1].map(x => cxS(f + x, r + fwd)).filter(Boolean); if (box.every(q => B[q] && B[q].color === c)) return "back-rank"; }
+  if (last.piece === "n" && [-1, 0, 1].every(x => [-1, 0, 1].every(y => { const q = cxS(f + x, r + y); return !q || q === ks || B[q] && B[q].color === c; }))) return "smothered";
+  return "";
+}
+// "Black wins" / "you win"
+const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
+const cxLineTxt = (fen, pv, n) => ccLineSan(fen, pv, n).join(" ");
+// who's who in the sentences
+function cxWho(color, you, opp) {
+  const mine = color === you, side = color === "w" ? "White" : "Black", other = color === "w" ? "Black" : "White";
+  return { mine, poss: mine ? "your" : `${side}'s`, oppPoss: mine ? `${opp || other}'s` : "your", Opp: mine ? (opp || other) : "You", side, other, oppName: mine ? (opp || other) : "you" };
+}
+
+/* ---- why a move is good. fen = before, u = the move, pv starts with u, score = mover's side ---- */
+function ccGood(fen, u, pv, score, o = {}) {
+  const poss = o.poss || "your", opp = o.oppPoss || "the";
+  if (!u) return "";
+  if (ccMate(score) && score > 0) {
+    const k = ccMateIn(score), L = cxLine(fen, pv || [u], 2 * k), w = cxMateWord(L);
+    if (k <= 1) return w === "back-rank" ? "It's a back-rank mate. The king is boxed in by its own pawns." : w === "smothered" ? "It's a smothered mate." : "It's checkmate.";
+    return `It forces mate in ${k}${k <= 3 && pv && pv.length >= 2 * k - 1 ? `: ${cxLineTxt(fen, pv, 2 * k - 1)}` : ""}.${w === "back-rank" ? " It ends on the back rank." : ""}`;
+  }
+  const line = pv && pv[0] === u ? pv : [u], M = cxMotifs(fen, u); if (!M) return "";
+  const L = cxLine(fen, line, 6), win = cxWins(L, opp), m = M.m;
+  const g0 = new Chess(fen), B0 = cxGrid(g0), me = g0.turn();
+  const after = new Chess(fen); cxPlay(after, u); const B1 = cxGrid(after);
+  // tactics first, named only when the engine line really wins the piece the tactic hits
+  const vs = L.best && L.best.sq, vp = L.best && L.best.p, hit = p => L.net >= CX_V[p] - 1;
+  if (M.fork && win && M.fork.some(x => x.p === vp && hit(x.p))) return `It forks the ${cxList(M.fork.map(x => CC_PN[x.p]))}, and ${win}.`;
+  if (M.skewer && win && vp === M.skewer.back && hit(vp)) return `It skewers the ${CC_PN[M.skewer.p]} and the ${CC_PN[M.skewer.back]} behind it, and ${win}.`;
+  if (M.pin && win && (vs === M.pin.sq || vp === M.pin.p) && hit(M.pin.p)) return `It pins the ${cxNm(M.pin.p, M.pin.sq)} to the ${CC_PN[M.pin.to]}, and ${win}.`;
+  if (M.disc && win && (M.disc.p === "k" || vs === M.disc.sq) && vp !== "p") return `It uncovers an attack from the ${cxNm(M.disc.by, M.disc.bySq)}${M.disc.p === "k" ? " with check" : ` on the ${CC_PN[M.disc.p]}`}, and ${win}.`;
+  if (M.took && win) {
+    if (M.took.loose && L.best && L.best.sq === M.took.sq) return `It takes the ${cxNm(M.took.p, M.took.sq)}. Nothing defended it well enough.`;
+    if (L.best && L.best.sq !== M.took.sq && L.net >= 2) return `It starts a sequence that ${win}: ${cxLineTxt(fen, line, Math.min(9, L.moves.length))}.`;
+    return `It ${win}.`;
+  }
+  if (win && L.moves.length >= 3) {
+    const nxt = L.moves[2]; // our follow-up
+    if (nxt && nxt.captured && !L.moves[1].captured) return `It threatens ${nxt.san}, and there's no good defence. The line ${win}: ${cxLineTxt(fen, line, Math.min(9, L.moves.length))}.`;
+    return `It ${win} by force: ${cxLineTxt(fen, line, Math.min(9, L.moves.length))}.`;
+  }
+  if (win) return `It ${win}.`;
+  if (M.fork) return `It attacks the ${cxList(M.fork.map(x => CC_PN[x.p]))} at once.`;
+  if (M.pin) return `It pins the ${cxNm(M.pin.p, M.pin.sq)} to the ${CC_PN[M.pin.to]}.`;
   if (m.promotion) return `It promotes to a ${CC_PN[m.promotion]}.`;
-  if (m.flags.includes("k") || m.flags.includes("q")) return "It castles your king to safety.";
-  if (mo && mo.hangBefore && mo.hangBefore.includes(m.from) && !(mo.newHang || []).some(h => h.sq === m.to) && m.piece !== "p") return "It gets your piece out of danger.";
-  const ply = g.history().length, mvn = new Chess(fen).history().length;
-  if ((m.piece === "n" || m.piece === "b") && /[18]/.test(m.from[1])) return `It develops your ${CC_PN[m.piece]} toward the center.`;
-  if (m.piece === "p" && /[de][45]/.test(m.to)) return "It grabs space in the center.";
-  if (m.san.includes("+")) return "It's a check that keeps the initiative.";
-  if (m.captured) return "It trades and keeps things under control.";
-  if (m.piece === "r" && /[1278]/.test(m.to[1]) === false) return "It activates your rook.";
-  if (m.piece === "k" && opts.endgame) return "It brings your king into the game.";
-  return opts.sideWord ? `It keeps ${opts.sideWord} position in good shape.` : "It improves your position.";
+  // defence: rescue or protect something that was loose
+  const looseBefore = Object.keys(B0).filter(q => B0[q].color === me && B0[q].type !== "p" && cxLoose(B0, q));
+  if (looseBefore.includes(m.from) && !cxLoose(B1, m.to)) return `It gets ${poss} ${cxNm(m.piece, m.from)} out of danger.`;
+  const saved = looseBefore.filter(q => q !== m.from && B1[q] && !cxLoose(B1, q));
+  if (saved.length) return m.captured ? `It takes the attacker and saves ${poss} ${cxNm(B0[saved[0]].type, saved[0])}.` : `It protects ${poss} ${cxNm(B0[saved[0]].type, saved[0])}, which was under attack.`;
+  if (m.flags.includes("k") || m.flags.includes("q")) return "It castles. The king is safe and a rook joins the game.";
+  if (M.hits.length === 1 && !M.check) return `It attacks the ${cxNm(M.hits[0].p, M.hits[0].sq)}${m.piece === "p" || CX_V[M.hits[0].p] > CX_V[m.piece] ? " and gains time" : ""}.`;
+  // plans
+  const nonP = Object.values(B1).filter(p => p.type !== "p" && p.type !== "k").reduce((s, p) => s + CX_V[p.type], 0), endgame = nonP <= 26 || !Object.values(B1).some(p => p.type === "q");
+  const ply = g0.history().length + (fen.split(" ")[5] ? (+fen.split(" ")[5] - 1) * 2 : 0);
+  const [tf, tr] = cxFR(m.to);
+  if (m.piece === "p") {
+    const passed = !Object.keys(B1).some(q => B1[q].type === "p" && B1[q].color !== me && Math.abs(cxFR(q)[0] - tf) <= 1 && (me === "w" ? cxFR(q)[1] > tr : cxFR(q)[1] < tr));
+    if (passed && !m.captured && (endgame ? (me === "w" ? tr >= 4 : tr <= 3) : (me === "w" ? tr >= 5 : tr <= 2))) return "It pushes the passed pawn closer to promotion. Nothing can block it with a pawn.";
+    if (ply < 20 && /[cde][45]|f4|f5/.test(m.to) && "cdef".includes(m.to[0])) return `It claims the center with the pawn to ${m.to}.`;
+  }
+  if (m.piece === "r") {
+    const file = Object.keys(B1).filter(q => q[0] === m.to[0] && B1[q].type === "p"), own = file.some(q => B1[q].color === me);
+    if (!file.length && !m.captured) return `It puts the rook on the open ${m.to[0]}-file.`;
+    if (!own && file.length) return `It puts the rook on the half-open ${m.to[0]}-file, aiming at the pawn there.`;
+    if ((me === "w" ? tr === 6 : tr === 1)) return "It puts the rook on the seventh rank, behind the enemy pawns.";
+  }
+  if (m.piece === "k" && endgame && !M.check) { const c = (a, b) => Math.abs(3.5 - a) + Math.abs(3.5 - b), [ff, fr] = cxFR(m.from); if (c(tf, tr) < c(ff, fr)) return "It brings the king toward the center. In the endgame the king is a fighter."; }
+  if ((m.piece === "n" || m.piece === "b") && /[18]/.test(m.from[1]) && ply < 24 && tf >= 2 && tf <= 5) return `It develops the ${CC_PN[m.piece]} to ${m.to}, toward the center.`;
+  if (m.piece === "n" && "ah".includes(m.to[0]) && line.length >= 3) { /* rim knight with a purpose: fall through to the plan line */ }
+  if (m.captured && L.net === 0) {
+    const mat = Object.values(B0).reduce((s, p) => s + (p.type === "k" ? 0 : (p.color === me ? 1 : -1) * CX_V[p.type]), 0);
+    if (mat >= 2) return "It trades pieces. When you're ahead, every trade brings the win closer.";
+    return `It trades and keeps the balance.`;
+  }
+  if (M.check) return "It's a check that keeps the initiative.";
+  // engine plan: what this move prepares
+  if (L.moves.length >= 3) { const nxt = L.moves[2]; if (nxt && !nxt.captured && !(L.moves[1] && L.moves[1].captured)) return cxPick(fen, [`The idea is ${nxt.san} next.`, `It prepares ${nxt.san}.`, `It sets up ${nxt.san} on the next move.`]); }
+  if (line.length >= 3) return `The engine's plan: ${cxLineTxt(fen, line, 4)}.`;
+  return "It's the most accurate move here.";
 }
+
+/* ---- why a move is bad. fen = before, u = the move played, R = engine after it ({pv, score} for the opponent), best = {u, pv, score} ---- */
+function ccBad(fen, u, R, best, o = {}) {
+  const g0 = new Chess(fen), me = g0.turn(), B0 = cxGrid(g0);
+  const poss = o.poss || "your", Opp = o.Opp || (me === "w" ? "Black" : "White"), oppPoss = o.oppPoss || "their";
+  const g1 = new Chess(fen), m = cxPlay(g1, u); if (!m) return { t: "", tag: "calc" };
+  const fen1 = g1.fen(), B1 = cxGrid(g1), pv = (R && R.pv) || [], rs = pv[0] ? ccSan(fen1, pv[0]) : "";
+  const res = (t, tag) => ({ t: t && t[0].toUpperCase() + t.slice(1), tag });
+  // 1. walks into mate
+  if (R && ccMate(R.score) && R.score > 0) {
+    const k = ccMateIn(R.score), L = cxLine(fen1, pv, 2 * k), w = cxMateWord(L);
+    const shown = k <= 3 && pv.length >= 2 * k - 1 ? cxLineTxt(fen1, pv, 2 * k - 1) : rs;
+    if (w === "back-rank") return res(k <= 1 ? `It allows ${rs}, a back-rank mate. The king has no escape square behind its pawns.` : `It allows a back-rank mate in ${k}: ${shown}. The king has no escape square.`, "king");
+    return res(k <= 1 ? `It allows checkmate with ${rs}.` : k <= 3 ? `It allows mate in ${k}: ${shown}.` : `It allows a forced mate in ${k}, starting with ${rs}.`, "king");
+  }
+  // 2. had mate, didn't play it
+  if (best && best.u && ccMate(best.score) && best.score > 0 && !(R && ccMate(R.score) && R.score < 0)) {
+    const k = ccMateIn(best.score), bs = ccSan(fen, best.u);
+    return res(k <= 1 ? `${bs} was checkmate.` : `There was a forced mate in ${k}, starting with ${bs}.`, "tactic");
+  }
+  const LM = pv.length ? cxLine(fen, [u].concat(pv), 7) : null; // from your side, your move first
+  if (LM && LM.net <= -1 && LM.moves[1]) {
+    const r0 = LM.moves[1], RM = cxMotifs(fen1, pv[0]) || {}, vic = LM.worst;
+    const lostW = cxWins({ net: -LM.net, best: vic, worst: LM.best, took: LM.lost, lost: LM.took, promo: LM.lost.find(x => x.promo) }, poss);
+    const lineTxt = LM.moves.length >= 4 ? ` The line: ${cxLineTxt(fen1, pv, Math.min(9, LM.moves.length - 1))}.` : "";
+    const vs = vic && vic.sq, vp = vic && vic.p, hit = p => -LM.net >= CX_V[p] - 1;
+    // a capture that doesn't work
+    if (m.captured && r0.captured && r0.to === m.to) return res(`Taking on ${m.to} doesn't work. After ${rs}, ${cxSV(Opp, lostW.split(" ")[0])} ${lostW.split(" ").slice(1).join(" ")}.${lineTxt}`, "calc");
+    // the moved piece itself is simply taken
+    if (r0.captured && r0.to === m.to && m.piece !== "p" && vs === m.to) {
+      const def = cxAttackers(B1, m.to, me).length, cheap = CX_V[r0.piece] < CX_V[m.piece];
+      return res(def ? (cheap ? `The ${cxNm(m.piece, m.to)} can be taken by a cheaper piece: ${rs}.` : `The ${cxNm(m.piece, m.to)} isn't defended enough there. ${rs} wins it.`) : `The ${cxNm(m.piece, m.to)} isn't protected there, and ${rs} just takes it.`, "hang");
+    }
+    // a piece was already attacked and the move ignored it
+    if (r0.captured && r0.to !== m.to && B0[r0.to] && B0[r0.to].color === me && cxLoose(B0, r0.to) && B0[r0.to].type !== "p" && vs === r0.to)
+      return res(`${poss[0].toUpperCase() + poss.slice(1)} ${cxNm(B0[r0.to].type, r0.to)} was already under attack, and this move doesn't deal with it. ${rs} takes it.`, "hang");
+    // the move walked away from a defence
+    if (r0.captured && B0[r0.to] && B0[r0.to].color === me && cxAtt(B0, m.from).includes(r0.to) && !cxLoose(B0, r0.to) && cxLoose(B1, r0.to) && vs === r0.to)
+      return res(`Moving the ${CC_PN[m.piece]} off ${m.from} leaves the ${cxNm(B0[r0.to].type, r0.to)} without a defender. ${rs} takes it.`, "hang");
+    // a tactic in reply, named only if it wins the piece it hits
+    if (RM.fork && RM.fork.some(x => x.p === vp && hit(x.p))) return res(`${cxSV(Opp, "has")} ${rs}, forking ${poss} ${cxList(RM.fork.map(x => CC_PN[x.p]))}. That ${lostW}.`, "tactic");
+    if (RM.skewer && vp === RM.skewer.back && hit(vp)) return res(`${cxSV(Opp, "has")} ${rs}, skewering the ${CC_PN[RM.skewer.p]} and the ${CC_PN[RM.skewer.back]} behind it. That ${lostW}.`, "tactic");
+    if (RM.pin && (vs === RM.pin.sq || vp === RM.pin.p) && hit(RM.pin.p)) return res(`${cxSV(Opp, "has")} ${rs}, pinning the ${cxNm(RM.pin.p, RM.pin.sq)} to the ${CC_PN[RM.pin.to]}. That ${lostW}.`, "tactic");
+    if (RM.disc && (RM.disc.p === "k" || vs === RM.disc.sq) && vp !== "p") return res(`${cxSV(Opp, "has")} ${rs}, uncovering the ${cxNm(RM.disc.by, RM.disc.bySq)} onto the ${CC_PN[RM.disc.p]}. That ${lostW}.`, "tactic");
+    if (LM.lost.some(x => x.promo) && -LM.net >= 3) return res(`It lets ${Opp === "You" ? "your" : Opp + "'s"} pawn run through to promote.${lineTxt}`, "endgame");
+    const first = LM.moves.findIndex((x, j) => j > 0 && x.captured && x.color !== me);
+    if (lostW && first >= 4) return res(`${cxSV(Opp, "gets")} the upper hand with ${rs}, and the line ${lostW}.${lineTxt}`, "calc");
+    if (lostW) return res(`After ${rs}, ${cxSV(Opp, lostW.split(" ")[0])} ${lostW.split(" ").slice(1).join(" ")}.${lineTxt}`, "calc");
+  }
+  // 3. missed a material win
+  if (best && best.u && best.pv) {
+    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSan(fen, best.u);
+    if (bw && LB.net >= 2) { const BM = cxMotifs(fen, best.u) || {}; const how = BM.fork ? "the fork " : BM.pin ? "the pin " : BM.skewer ? "the skewer " : BM.disc ? "the discovered attack " : ""; return res(`This misses ${how}${bs}, which ${bw}.`, BM.fork || BM.pin || BM.skewer || BM.disc ? "tactic" : "calc"); }
+  }
+  // 4. positional: say what the opponent gets
+  if (pv[0]) {
+    const RM = cxMotifs(fen1, pv[0]) || {};
+    const kingMoved = m.piece === "k" && !m.flags.includes("k") && !m.flags.includes("q") && /K|Q/i.test((fen.split(" ")[2] || "").replace(me === "w" ? /[kq]/g : /[KQ]/g, ""));
+    if (kingMoved) return res(`Moving the king gives up castling, and ${cxSV(Opp, "gets")} play with ${rs}.`, "king");
+    let ks = null; for (const q in B0) if (B0[q].type === "k" && B0[q].color === me) ks = q;
+    if (ks && m.piece === "p" && Math.abs(cxFR(ks)[0] - cxFR(m.from)[0]) <= 1 && "abcfgh".includes(ks[0]) && (me === "w" ? ks[1] === "1" : ks[1] === "8")) return res(`It loosens the pawns in front of ${poss} king. ${rs} takes advantage.`, "king");
+    if (RM.fork) return res(`It allows ${rs}, attacking the ${cxList(RM.fork.map(x => CC_PN[x.p]))} at once.`, "tactic");
+    if (RM.check && R && ccWin(ccCp(R.score)) > 70 && Object.values(B1).some(p => p.type === "q" && p.color === me)) return res(`It lets ${Opp === "You" ? "you" : Opp} start an attack with ${rs}.`, "king");
+    const ply = (+(fen.split(" ")[5] || 1) - 1) * 2 + (me === "b" ? 1 : 0);
+    if (ply < 20 && m.piece === "q" && !m.captured && cxAtt(cxGrid((() => { const x = new Chess(fen1); cxPlay(x, pv[0]); return x; })()), pv[0].slice(2, 4)).includes(m.to)) return res(`The queen comes out early, and ${Opp === "You" ? "you" : Opp} can gain time attacking it with ${rs}.`, "opening");
+    if (ply < 20 && m.piece === "n" && "ah".includes(m.to[0])) return res(`A knight on the rim does little here, and ${cxSV(Opp, "gets")} the better game with ${rs}.`, "opening");
+    const good = ccGood(fen1, pv[0], pv, R ? R.score : 0, { poss: oppPoss, oppPoss: poss }), tg = "pos";
+    const plan = /^(The idea|The engine|It prepares|It sets up|It develops|It claims|It keeps|It's the|It trades|It pushes|It brings|It puts|It gets|It protects|It takes the attacker)/.test(good);
+    if (good && !plan) return res(`It allows ${rs}, which ${good.replace(/^It /, "").replace(/^It's /, "is ")}`, tg);
+    const drop = best && R ? ccWin(ccCp(best.score)) - ccWin(ccCp(-R.score)) : 0, ln = cxLineTxt(fen1, pv, 3);
+    if (drop >= 20) return res(`It hands ${Opp === "You" ? "you" : Opp} a big advantage. The engine's line: ${ln}.`, tg);
+    if (drop >= 9) return res(`It lets ${Opp === "You" ? "you" : Opp} take over after ${rs}. The engine's line: ${ln}.`, tg);
+    return res(cxPick(fen, [`Not a disaster, but ${cxSV(Opp, "gets")} the easier position after ${rs}.`, `A small slip. ${Opp === "You" ? "Your" : Opp + "'s"} best answer is ${rs}.`]), tg);
+  }
+  return res("", "calc");
+}
+// what kind of chance is on the board (for nudges and first hints, without giving the move away)
+function ccChance(fen, r) {
+  if (!r || !r.best) return null;
+  if (ccMate(r.score) && r.score > 0) return { k: "mate", n: ccMateIn(r.score) };
+  const M = cxMotifs(fen, r.best), L = cxLine(fen, r.pv && r.pv[0] === r.best ? r.pv : [r.best], 6);
+  if (!M) return null;
+  if (L.net < 1) { const B = cxGrid(new Chess(fen)), me = new Chess(fen).turn(); const lo = Object.keys(B).filter(q => B[q].color === me && B[q].type !== "p" && cxLoose(B, q)); if (lo.includes(M.m.from)) return { k: "danger", p: B[M.m.from].type, sq: M.m.from }; return null; }
+  if (M.fork) return { k: "fork", piece: M.piece };
+  if (M.pin) return { k: "pin" };
+  if (M.skewer) return { k: "skewer" };
+  if (M.disc) return { k: "disc" };
+  if (M.took && M.took.loose) return { k: "loose", p: M.took.p };
+  return { k: "win", net: L.net };
+}
+
+// live helpers
+async function ccWhy(before, u, r, p0, opp) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s" }).t; }
+async function ccWhyGood(fen, r) { return ccGood(fen, r.best, r.pv, r.score); }
 const ccEvTxt = s => { if (ccMate(s)) { const k = ccMateIn(s); return (s > 0 ? "White" : "Black") + " mates in " + k; } const v = s / 100; return (v > 0 ? "+" : "") + v.toFixed(1); };
 // draw a static board (review, drills)
 function ccBoard(bd, game, flip, last, arrows, badge, selq) {
@@ -3985,8 +4230,8 @@ function ccGraph(ev, you, at, cls) {
   return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg></div>`;
 }
 // review cache in this browser only (full text is cheap to rebuild)
-function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 5 ? all[id] : null; } catch (e) { return null; } }
-function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 5; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
+function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 6 ? all[id] : null; } catch (e) { return null; } }
+function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 6; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
 
 // full game analysis
 async function ccAnalyse(fens, movs, you, prog, live) {
@@ -4009,7 +4254,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   // evals from White's side
   const ev = sc.map((s, i) => new Chess(fens[i]).turn() === "w" ? s : -s);
   const bm = ccBookMap();
-  const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [];
+  const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [], badTag = [], ex = {};
   let opening = "", inBook = true;
   // motifs for every played move and every best move (fast)
   const moP = [], boP = [], reP = [];
@@ -4061,42 +4306,34 @@ async function ccAnalyse(fens, movs, you, prog, live) {
     accs[c].push(k === "book" ? 100 : ccAcc(L));
     // coach text
     const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSan(fens[i], best[i]) : "";
-    let good = best[i] ? ccGoodText(fens[i], best[i], pv[i], sc[i], BO[i] || MO[i]) : "";
-    if (!mine) good = good.replace(/\byour\b/g, "their");
+    const WH = cxWho(c, you, null);
+    let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
     why.push(good);
     line.push(best[i] ? ccLineSan(fens[i], pv[i], 5).join(" ") : "");
     let t = "";
     const P = mine ? "You" : (c === "w" ? "White" : "Black");
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
-    else if (k === "brilliant") t = `A real sacrifice, and it works. ${ccGoodText(fens[i], movs[i], pv[i], sc[i], MO[i]).replace(/^It /, "It ")} Giving up material for something better is hard to see.`;
+    else if (k === "brilliant") t = `A real sacrifice, and it works. ${ccGood(fens[i], movs[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss })} Giving up material for something better is hard to see.`;
     else if (k === "only") t = `Great move. It's the only one that works here, and every other move loses ground. ${good}`;
     else if (k === "best") t = `The best move. ${good}`;
-    else if (k === "strong" || k === "fine") t = `${k === "strong" ? "Excellent. One of the top choices." : "A good move, but there was something better."} ${bestSan ? `The top choice was ${bestSan}. ${good}` : ""}`;
+    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], { poss: WH.poss, oppPoss: WH.oppPoss })}` : `A good move, but ${bestSan} was a little stronger. ${good}`;
     else {
-      // what goes wrong
-      const r = { pv: pv[i + 1] || [], score: sc[i + 1] };
-      let bad = "";
-      if (ccMate(r.score) && r.score > 0) { const m = ccMateIn(r.score), rs = r.pv[0] ? ccSan(fens[i + 1], r.pv[0]) : ""; bad = m <= 1 ? `It allows checkmate with ${rs}.` : `It allows a forced checkmate in ${m}, starting with ${rs}.`; }
-      else if (r.pv.length) {
-        const gain = ccLineGain(fens[i + 1], r.pv, 4), w = ccWinWord(gain, mine ? "your" : "the"), rs = ccSan(fens[i + 1], r.pv[0]), re = RE[i] && RE[i].fork && RE[i].fork.filter(x => x[0] !== "p").length >= 2 ? RE[i] : null;
-        if (re && re.fork && w) bad = `${Oname} replies ${rs}, a fork that ${w}.`;
-        else if (w) bad = `${Oname} can answer ${rs}, which ${w}.`;
-        else if (MO[i] && MO[i].newHang && MO[i].newHang.length && MO[i].newHang[0].piece !== "p") bad = `It leaves the ${CC_PN[MO[i].newHang[0].piece]} on ${MO[i].newHang[0].sq} unprotected.`;
-                else bad = wB - wA >= 20 ? `It hands ${Oname} the advantage.` : `It gives ${Oname} an easier position.`;
-      }
-      if (k === "miss") bad = `${Oname === "White" || Oname === "Black" ? Oname : "They"} just made a mistake, and this move doesn't punish it. ${bad}`.replace(/\. $/, ".");
-      t = `${bad} ${bestSan ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
+      // what goes wrong, read off the board and the engine line
+      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss });
+      let bad = BAD.t;
+      if (k === "miss") bad = `${mine ? Oname : "You"} just made a mistake, and this move doesn't punish it. ${/^This misses|^There was|was checkmate/.test(bad) ? "" : bad}`.trim();
+      const said = /^This misses|^There was a forced|was checkmate\.$/.test(bad);
+      t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
+      badTag[i] = BAD.tag;
       if (mine) {
         // habit tags
         const np = nonPawnMat(fens[i]);
-        let tag = "calc";
-        if (ccMate(sc[i + 1]) && sc[i + 1] > 0) tag = "king";
-        else if (MO[i] && MO[i].newHang && MO[i].newHang.some(h => h.piece !== "p" && h.gain >= 300)) tag = "hang";
-        else if (k === "miss" || (BO[i] && (BO[i].fork || BO[i].mate)) || ccMate(sc[i])) tag = "tactic";
-        else if (i < 24) tag = "opening";
-        else if (np.s <= 14 || !np.q) tag = "endgame";
-        if (k !== "inacc") tags[tag] = (tags[tag] || 0) + 1;
-        if (["mistake", "blunder", "miss"].includes(k) && best[i]) drills.push({ fen: fens[i], best: best[i], san, cls: k, sc: sc[i] });
+        let tag = badTag[i] || "calc";
+        if (k === "miss") tag = "tactic";
+        if (tag === "pos") tag = i < 24 ? "opening" : np.s <= 14 || !np.q ? "endgame" : "calc";
+        else if (tag === "calc" && (np.s <= 14 || !np.q)) tag = "endgame";
+        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: bad.split(/(?<=\.) /)[0], l: Math.round(loss[i]) }; }
+        if (["mistake", "blunder", "miss"].includes(k) && best[i]) drills.push({ fen: fens[i], best: best[i], san, cls: k, sc: sc[i], w: good });
       }
     }
     text.push(t.trim());
@@ -4107,11 +4344,12 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   const mineIdx = [...Array(n).keys()].filter(i => new Chess(fens[i]).turn() === you);
   const key = mineIdx.filter(i => ["blunder", "mistake", "miss"].includes(cls[i])).sort((a, b) => loss[b] - loss[a]).slice(0, 3).sort((a, b) => a - b);
   // story
-  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags });
-  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story };
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
+  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags }) {
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text, ex }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
+  const first = s => { s = (s || "").split(/(?<=\.) /)[0]; return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
   const parts = [];
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
@@ -4122,12 +4360,15 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags }) {
   else if (end < -250) parts.push("Your opponent got on top and stayed there.");
   else parts.push("It stayed close for most of the game.");
   const bl = mineIdx.filter(i => cls[i] === "blunder"), br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only");
-  if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a brilliant sacrifice" : ", the only move that held"}.`);
-  if (bl.length) parts.push(`The turning point was ${mv(bl[0])}.`);
-  else if (key.length) parts.push(`Your costliest move was ${mv(key[0])}.`);
+  const miss = mineIdx.filter(i => cls[i] === "miss");
+  if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
+  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : key[0];
+  if (worst != null && text && text[worst]) parts.push(`The turning point was ${mv(worst)}: ${first(text[worst])}`);
+  else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
   else parts.push("No big mistakes from you in this one.");
+  if (miss.length >= 2) parts.push(`Your opponent slipped ${miss.length} times without being punished. After every enemy move, check whether something just came loose.`);
   const top = Object.entries(tags).sort((a, b) => b[1] - a[1])[0];
-  if (top) parts.push(`Next time, focus on ${CC_FOCUS[top[0]].n.toLowerCase()}. ${CC_FOCUS[top[0]].tips[0]}`);
+  if (top) { const F = CC_FOCUS[top[0]]; parts.push(`Next time, work on ${F.n.toLowerCase()}. ${F.tips[(n + mineIdx.length) % F.tips.length]}`); }
   return parts.join(" ");
 }
 
@@ -7474,7 +7715,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 104;
+window.IQM_VERSION = 105;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
