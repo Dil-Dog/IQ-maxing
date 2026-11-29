@@ -6455,7 +6455,7 @@ function hero2() {
   const sk = streak();
   const inst = `<div class="bigst"><b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br>streak</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div></div>`;
   window.__glNew = false
-  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span><button type="button" class="hset" aria-label="Settings" title="Settings">${LICO.gear}</button></span></div>
+  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span><button type="button" class="hset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
     <div class="h2main"><span class="eyebrow">001 / Today's workout · ${date}</span><h2 class="mega">${megaHead(doneN)}</h2>
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true">↗</i></button><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>chess rating</span></div><button class="stat seeprog" data-prog="1"><b>↗</b><span>your progress</span></button></div>
@@ -7459,7 +7459,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 100;
+window.IQM_VERSION = 101;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
