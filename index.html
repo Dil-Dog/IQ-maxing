@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 97;
+window.IQM_VERSION = 98;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7748,6 +7748,11 @@ html body .stage .plate{position:relative}
         const gi = picks.findIndex(g => r.game === g.id || r.game.startsWith(g.id + ".")); if (gi < 0) return;
         const c = p.g[gi]; if (!c || r.place < c.place || (r.place === c.place && r.n > c.n)) p.g[gi] = r;
       });
+      if (t0 === "fr" && m) { // friends with no scores today still get a plate (all dashes)
+        try { const f = await call("/me?me=" + m.id); if (!box.isConnected || B.view !== "today" || B.tab !== t0) return;
+          [{ name: f.name, me: true }].concat(f.friends.map(x => ({ name: x.name, fr: true }))).forEach(x => { if (!P[x.name]) P[x.name] = { name: x.name, me: !!x.me, fr: !!x.fr, g: {} }; });
+        } catch (e) {}
+      }
       const list = Object.values(P), N = list.length;
       list.forEach(p => { p.done = Object.keys(p.g).length; p.ap = picks.reduce((a, g, i) => a + (p.g[i] ? p.g[i].place : N), 0) / picks.length; p.apS = p.ap.toFixed(1); });
       list.sort((a, b) => a.ap - b.ap || b.done - a.done || a.name.localeCompare(b.name));
