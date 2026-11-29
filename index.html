@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 96;
+window.IQM_VERSION = 97;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7722,7 +7722,7 @@ html body .stage .plate{position:relative}
     if (!me()) return "";
     return `<div class="lbc" id="lbfr"><h3>Friends</h3><div class="lbchips"></div>
       <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form>
-      <small class="lbm" aria-live="polite"></small><p class="lbfine">Send them your code and add theirs. Friends show up on each other's Friends board.</p></div>`;
+      <small class="lbm" aria-live="polite"></small><p class="lbfine">Send them your code and add theirs. Tap a friend to see their progress.</p></div>`;
   }
   const short = g => g.name.replace(/^The /, "");
   async function paintToday(box) {
@@ -7811,7 +7811,7 @@ html body .stage .plate{position:relative}
       const r = await call("/me?me=" + m.id);
       if (r.name !== m.name || r.code !== m.code) ls.set(K_ME, Object.assign(m, { name: r.name, code: r.code }));
       if (!box.isConnected) return;
-      box.innerHTML = r.friends.length ? r.friends.map(f => `<span class="lbchip">${esc(f.name)}</span>`).join("") : `<p class="lbmsg">No friends yet.</p>`;
+      box.innerHTML = r.friends.length ? r.friends.map(f => `<button type="button" class="lbchip lbchipb" data-fp="${esc(f.name)}" aria-label="See ${esc(f.name)}'s progress">${esc(f.name)}<i aria-hidden="true">›</i></button>`).join("") : `<p class="lbmsg">No friends yet.</p>`;
     } catch (e) {}
   }
   function renderBoards() {
@@ -7847,6 +7847,7 @@ html body .stage .plate{position:relative}
   document.addEventListener("click", async e => {
     if (!here()) return;
     const v = e.target.closest("#lbboard [data-v]"); if (v) { if (B.view !== v.dataset.v) { B.view = v.dataset.v; renderBoards(); } return; }
+    const fp = e.target.closest("#lbfr [data-fp]"); if (fp) { openProfile(fp.dataset.fp); return; }
     const pl = e.target.closest("#lbboard [data-pl]"); if (pl) {
       if (pl.dataset.ok === "1") openProfile(pl.dataset.pl);
       else { const s = document.querySelector("#lbboard .tdmsg"); if (s) s.textContent = `Profiles are friends only. Ask ${pl.dataset.pl} for their friend code.`; }
@@ -8035,6 +8036,12 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .pfrows .nm{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfrows .bs{font:600 14px var(--f-mono);color:var(--ink);text-align:right}
 .pfrows .ex{grid-column:1/-1;font-size:12px;color:var(--muted)}
+</style>
+<style>
+.lbchipb{border:0;font:inherit;font-size:14px;box-sizing:border-box;cursor:pointer;display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:36px;-webkit-tap-highlight-color:transparent}
+.lbchipb i{font-style:normal;color:var(--muted)}
+.lbchipb:active{transform:scale(.96)}
+.lbchipb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
