@@ -6364,8 +6364,9 @@ const catOf = k => CATS.find(c => c.k === k);
 const gameById = id => GAMES.find(g => g.id === id);
 const modeOf = g => g.modes ? (S().modes[g.id] && g.modes.some(m => m.k === S().modes[g.id]) ? S().modes[g.id] : g.modes[0].k) : null;
 
-function spark(hist, dir, color) {
-  const v = hist.slice(-12).map(h => h[1]); if (v.length < 2) return "";
+function spark(hist, dir, color, all) {
+  let v = (all ? hist : hist.slice(-12)).map(h => h[1]);
+  if (all && v.length > 20) { const w = Math.round(v.length / 12); v = v.map((_, i) => { const s = v.slice(Math.max(0, i - w + 1), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; }); } if (v.length < 2) return "";
   const lo = Math.min(...v), hi = Math.max(...v), W = 84, H = 26, p = 3;
   const y = x => hi === lo ? H / 2 : dir === "lo" ? p + (x - lo) / (hi - lo) * (H - 2 * p) : H - p - (x - lo) / (hi - lo) * (H - 2 * p);
   const pts = v.map((x, i) => [p + i * (W - 2 * p) / (v.length - 1), y(x)]);
@@ -6811,7 +6812,7 @@ function rowStat(g, st) {
 function rowSpark(g, st) {
   const hist = st && st.hist && st.hist.length ? st.hist : null;
   if (!hist) return `<svg class="spark sp0" viewBox="0 0 84 26" aria-hidden="true"><path d="M3 23 H81" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/></svg>`;
-  return spark(hist.length === 1 ? [hist[0], hist[0]] : hist, g.dir, "var(--red)");
+  return spark(hist.length === 1 ? [hist[0], hist[0]] : hist, g.dir, "var(--red)", true);
 }
 function gameRow(g) {
   const m = modeOf(g), st = rowStat(g, S().stats[statKey(g.id, m)]);
@@ -7747,7 +7748,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 108;
+window.IQM_VERSION = 109;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
