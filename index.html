@@ -48,7 +48,7 @@
 .cc-play.rk .ccbwrap>.board{grid-column:1/-1}
 .cc-play.rk .ccbar.me .nm em::after{content:" ranked";font-family:var(--f-label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-left:4px}
 </style>
-</head><body>
+<style>/* v107 quiet rows */.grow .ga{display:none!important}</style></head><body>
 
 
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -6813,7 +6813,7 @@ function gamesView(view) {
   const k = view.startsWith("skill-") ? view.slice(6) : null;
   if (!k) return `<section class="gtitle"><span class="eyebrow">${GAMES.length} games · ${CATS.length} skills</span><h2>All games</h2></section>
     <div class="sktiles">${CATS.map((c, i) => { const n = skillWeek(c.k); return `<button class="skt" data-skill="${c.k}" style="--i:${i}"><span class="ski">${ICON[c.k]}</span><b>${c.name}</b><span>${GAMES.filter(g => g.cat === c.k).length} games</span><em>${n ? `${n} this week` : "0 this week"}</em></button>`; }).join("")}</div>
-    ${CATS.map((c, ci) => `<section class="cat" id="cat-${c.k}"><div class="cathead" style="--ci:${ci}"><span class="n">0${ci + 1}</span>${catIco(c.k)}<h3>${c.name}</h3><button class="more" data-skill="${c.k}">Open ↗</button></div><div class="rows">${GAMES.filter(g => g.cat === c.k).map(gameRow).join("")}</div></section>`).join("")}`;
+    ${CATS.map((c, ci) => `<section class="cat" id="cat-${c.k}"><div class="cathead" style="--ci:${ci}"><span class="n">0${ci + 1}</span>${catIco(c.k)}<h3>${c.name}</h3><button class="more" data-skill="${c.k}">Open</button></div><div class="rows">${GAMES.filter(g => g.cat === c.k).map(gameRow).join("")}</div></section>`).join("")}`;
   const c = catOf(k), ci = CATS.indexOf(c), n = skillWeek(k), gs = GAMES.filter(g => g.cat === k);
   return `<section class="skhead"><button class="back" data-tab="games" aria-label="All games">←</button><span class="ski">${ICON[k]}</span><div><span class="eyebrow">Skill 0${ci + 1} · ${gs.length} games</span><h2>${c.name}</h2><p>${c.sub}</p></div></section>
     <div class="chips2 skchips">${CATS.map(x => `<button data-skill="${x.k}" class="${x.k === k ? "on" : ""}">${catIco(x.k)}${x.name}</button>`).join("")}</div>
@@ -7736,7 +7736,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 106;
+window.IQM_VERSION = 107;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
