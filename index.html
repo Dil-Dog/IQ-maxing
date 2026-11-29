@@ -48,7 +48,28 @@
 .cc-play.rk .ccbwrap>.board{grid-column:1/-1}
 .cc-play.rk .ccbar.me .nm em::after{content:" ranked";font-family:var(--f-label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-left:4px}
 </style>
-<style>/* v107 quiet rows */.grow .ga{display:none!important}</style></head><body>
+<style>/* v107 quiet rows */.grow .ga{display:none!important}</style><style>/* v113 tab bar tap animations, Lab theme: quick mechanical moves, nothing loops */
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect{transform-box:fill-box;transform-origin:center;animation:tbKey .34s cubic-bezier(.3,1.5,.5,1) both}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(2){animation-delay:.05s}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(3){animation-delay:.1s}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(4){animation-delay:.15s}
+@keyframes tbKey{0%{transform:scale(1)}40%{transform:scale(.55)}100%{transform:scale(1)}}
+html:not([data-skin="greek"]) #tabbar [data-tab="trials"].tap svg{animation:tbWreath .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tbWreath{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-14deg) scale(.86)}100%{transform:rotate(0) scale(1)}}
+html:not([data-skin="greek"]) #tabbar [data-tab="trials"].tap svg path:nth-child(2){transform-box:fill-box;transform-origin:center;animation:tbLeaf .5s ease-out}
+@keyframes tbLeaf{0%{transform:scale(.7);opacity:.3}100%{transform:none;opacity:1}}
+html:not([data-skin="greek"]) #tabbar [data-tab="progress"].tap svg path:nth-child(2){stroke-dasharray:1;animation:tbDraw .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes tbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html:not([data-skin="greek"]) #tabbar [data-tab="boards"].tap svg path:nth-child(1){transform-box:fill-box;transform-origin:50% 100%;animation:tbRise .38s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tbRise{from{transform:scaleY(.35)}to{transform:none}}
+html:not([data-skin="greek"]) #tabbar [data-tab="boards"].tap svg path:nth-child(2){transform-box:fill-box;transform-origin:center;animation:tbStar .5s .12s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes tbStar{from{transform:translateY(5px) rotate(-72deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+html:not([data-skin="greek"]) #tabbar .startk.tap b{animation:tbPress .36s cubic-bezier(.3,1.5,.5,1)}
+html:not([data-skin="greek"]) #tabbar .startk.tap b svg{animation:tbHop .4s .05s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tbPress{0%{transform:scale(1)}35%{transform:scale(.86)}100%{transform:scale(1)}}
+@keyframes tbHop{0%,100%{transform:none}45%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#tabbar .tap,#tabbar .tap *{animation:none!important}}
+</style></head><body>
 
 
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -7793,7 +7814,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 112;
+window.IQM_VERSION = 113;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -8459,7 +8480,25 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .cmpsum{margin:0;font-size:13px;color:var(--muted)}
 .cmpsum b{font:700 15px var(--f-mono);color:var(--ink)}
 </style>
-<style>
+<script>/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
+   The bar is rebuilt on every route, so the tapped tab is re-marked after Chrome.paint. */
+(() => {
+  let last = null;
+  const mark = () => {
+    if (!last || Date.now() - last.t > 900) return;
+    const b = document.querySelector(`#tabbar [data-tab="${last.k}"]`);
+    if (!b || b.classList.contains("tap")) return;
+    b.querySelectorAll("svg path").forEach(p => p.setAttribute("pathLength", "1"));
+    b.classList.add("tap"); setTimeout(() => b.classList.remove("tap"), 750);
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("#tabbar [data-tab]"); if (!b) return;
+    last = { k: b.dataset.tab, t: Date.now() }; mark();
+  }, true);
+  const p0 = Chrome.paint;
+  Chrome.paint = function () { const r = p0.apply(this, arguments); try { mark(); } catch (e) {} return r; };
+})();
+</script><style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
 #upd .ut{display:flex;justify-content:space-between;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
