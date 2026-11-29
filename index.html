@@ -3078,6 +3078,21 @@ function ccRkMatch(elo, recent) {
 }
 const ccRkExp = (me, opp) => 1 / (1 + Math.pow(10, (opp - me) / 400));
 const ccRkK = n => n < 20 ? 40 : 20;
+// v104 Glicko rating for ranked (like chess.com): a rating deviation (RD) says how sure the app is of your rating.
+// New players start at RD 350 so early results move the rating a lot; each game lowers RD toward 50 (about +-8 a game).
+// RD drifts back up while you don't play ranked (50 -> 350 over about two years).
+const CC_GL = { q: Math.LN10 / 400, max: 350, min: 50, bot: 50, c2: (350 * 350 - 50 * 50) / 730, prov: 110 };
+const ccGlG = rd => 1 / Math.sqrt(1 + 3 * CC_GL.q * CC_GL.q * rd * rd / (Math.PI * Math.PI));
+function ccGlRd(R, now) { // RD now, after any idle time
+  if (R.rd == null) R.rd = Math.max(CC_GL.min, Math.min(CC_GL.max, 1 / Math.sqrt(1 / (CC_GL.max * CC_GL.max) + (R.n || 0) * 8.2e-6)));
+  const days = R.lt ? Math.max(0, ((now || Date.now()) - R.lt) / 864e5) : 0;
+  return Math.min(CC_GL.max, Math.sqrt(R.rd * R.rd + CC_GL.c2 * days));
+}
+function ccGlUpd(r, rd, oppR, s) { // one game against a bot
+  const g = ccGlG(CC_GL.bot), E = 1 / (1 + Math.pow(10, -g * (r - oppR) / 400)), d2 = 1 / (CC_GL.q * CC_GL.q * g * g * E * (1 - E)), v = 1 / (1 / (rd * rd) + 1 / d2);
+  return { r: r + CC_GL.q * v * g * (s - E), rd: Math.max(CC_GL.min, Math.sqrt(v)) };
+}
+const ccGlLeft = rd => rd <= CC_GL.prov ? 0 : Math.ceil((1 / (CC_GL.prov * CC_GL.prov) - 1 / (rd * rd)) / 8.2e-6);
 // style bonus (centipawns) for one candidate move; capped by the bot's budget so style never buys much strength
 function ccRkKing(game, c) { const b = game.board(); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = b[r][f]; if (p && p.type === "k" && p.color === c) return [f, 7 - r]; } return [4, 0]; }
 function ccRkBias(k, v, game, early) {
@@ -3268,7 +3283,7 @@ G({
       const d = pts.map((v, i) => `${i ? "L" : "M"}${(i * W / (pts.length - 1)).toFixed(1)} ${(H - 3 - (v - lo) / sp * (H - 6)).toFixed(1)}`).join(" ");
       return `<svg class="rkspark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`;
     }
-    function rkPts(R, b) { const E = ccRkExp(R.elo, b.r), K = ccRkK(R.n); return [Math.round(K * (1 - E)), Math.round(K * (0.5 - E)), Math.round(K * -E)]; }
+    function rkPts(R, b) { const rd = ccGlRd(R); return [1, .5, 0].map(s => Math.round(Math.max(100, ccGlUpd(R.elo, rd, b.r, s).r) - R.elo)); }
     function rkRow(R, b, on) {
       const [w, , l] = rkPts(R, b);
       return `<button class="rkopp" data-rk="${b.id}" aria-pressed="${on}">${avatar(b, "sm")}<span class="nm"><b>${esc(b.name)}</b><em>${b.r} · ${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`}</em><span class="tg">${esc(b.tag)}</span></span><span class="pts"><b class="up">+${w}</b><b class="dn">${l}</b></span></button>`;
@@ -3277,7 +3292,7 @@ G({
       const R = rkState(); meta(); const cur = C.cur && C.cur.ranked ? C.cur : null;
       if (!R.opp || R.opp.length !== 3 || R.opp.some(id => !ccRkBot(id))) { R.opp = ccRkMatch(R.elo, R.recent); Store.saveLocal(); }
       if (!R.sel || !R.opp.includes(R.sel)) R.sel = R.opp[1];
-      const head = `<div class="ccard rkcard"><div class="rkhead"><div><span class="eyebrow">Ranked · 10 min</span><div class="rkelo"><b>${Math.round(R.elo)}</b>${R.n < 20 ? `<em>Provisional · ${20 - R.n} games to settle</em>` : `<em>${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L</em>`}</div></div>${rkSpark(R.hist)}</div></div>`;
+      const head = `<div class="ccard rkcard"><div class="rkhead"><div><span class="eyebrow">Ranked · 10 min</span><div class="rkelo"><b>${Math.round(R.elo)}</b>${ccGlLeft(ccGlRd(R)) ? `<em>Provisional · about ${ccGlLeft(ccGlRd(R))} game${ccGlLeft(ccGlRd(R)) === 1 ? "" : "s"} to settle</em>` : `<em>${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L</em>`}</div></div>${rkSpark(R.hist)}</div></div>`;
       let body = "";
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
@@ -3322,7 +3337,7 @@ G({
     }
     function finishR(G0, bot, game, res, why, you) {
       const R = rkState(), sc = res === "win" ? 1 : res === "draw" ? 0.5 : 0, old = R.elo;
-      R.elo = Math.max(100, R.elo + ccRkK(R.n) * (sc - ccRkExp(R.elo, G0.botR))); R.n++;
+      const gl = ccGlUpd(R.elo, ccGlRd(R), G0.botR, sc); R.elo = Math.max(100, gl.r); R.rd = gl.rd; R.lt = Date.now(); R.n++;
       R.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
       R.recent = [bot.id].concat(R.recent.filter(x => x !== bot.id)).slice(0, 10); R.opp = null;
       const rec = { id: G0.id, t: Date.now(), rk: true, bot: bot.id, botR: G0.botR, color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(R.elo), hints: 0, takebacks: 0, saves: 0 };
@@ -3333,7 +3348,7 @@ G({
     }
     function overR(rec, bot, why, title) {
       const d = rec.after - rec.before, R = rkState();
-      return `<div class="ccover"><div class="panel result"><span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div>${R.n <= 20 ? `<p class="rknote">Provisional: your first 20 ranked games move your rating faster.</p>` : ""}<p>The coach watched the whole game. Go through it now.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
+      return `<div class="ccover"><div class="panel result"><span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div>${ccGlLeft(R.rd) ? `<p class="rknote">Provisional: while the app is still learning your level, each game moves your rating more. The swings shrink as you play.</p>` : ""}<p>The coach watched the whole game. Go through it now.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
     }
 
     /* ================= PLAY ================= */
@@ -7459,7 +7474,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 102;
+window.IQM_VERSION = 104;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
