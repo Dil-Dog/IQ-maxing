@@ -7417,7 +7417,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 98;
+window.IQM_VERSION = 99;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7785,11 +7785,27 @@ html body .stage .plate{position:relative}
       const D = r.data;
       if (!D) { box.innerHTML = `<p class="olmsg">${esc(r.name)} hasn't synced a profile yet. It fills in after their next round.</p>`; return; }
       const fd = t => t ? new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "–";
-      const keys = Object.keys(D.stats || {}).filter(k => gameOf(k)).sort((a, b) => label(a).localeCompare(label(b)));
+      // v99 (Dylan 2026-11-28): a friend's whole progress side by side with yours
+      const self = me() && r.name.toLowerCase() === me().name.toLowerCase();
+      const Y = self ? null : profileData(), them = r.name;
       const pct = (k, v) => { try { const N = NORMS[k]; return N && !N.raw && !N.cur && v != null ? normPct(N, v) : null; } catch (e) { return null; } };
-      box.innerHTML = `<div class="pfstats"><span><b>${D.days || 0}</b>days played</span><span><b>${D.streak || 0}</b>day streak</span><span><b>${keys.reduce((a, k) => a + (D.stats[k].plays || 0), 0)}</b>rounds</span></div>
-        <p class="olmsg">Joined ${fd(r.joined)} · last played ${D.last ? fd(D.last + "T12:00") : "–"}</p>
-        <ol class="pfrows">${keys.map(k => { const st = D.stats[k], p = pct(k, st.best); return `<li><span class="nm">${esc(label(k))}</span><span class="bs">${esc(fmt(k, st.best))}</span><span class="ex">${p != null ? p + " pct · " : ""}${st.plays} round${st.plays === 1 ? "" : "s"}</span></li>`; }).join("")}</ol>`;
+      const rounds = X => Object.values(X.stats || {}).reduce((a, s) => a + (s.plays || 0), 0);
+      const keys = [...new Set(Object.keys(D.stats || {}).concat(Y ? Object.keys(Y.stats) : []))].filter(k => gameOf(k)).sort((a, b) => label(a).localeCompare(label(b)));
+      const win = (k, a, b) => a == null ? (b == null ? 0 : -1) : b == null ? 1 : a === b ? 0 : (isLo(k) ? a < b : a > b) ? 1 : -1;
+      const cell = (k, s, w) => s && s.plays ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${s.plays}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
+      if (!Y) {
+        box.innerHTML = `<p class="olmsg">This is how your profile looks to friends.</p><ol class="cmp">${keys.map(k => { const a = D.stats[k]; return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, 0)}</li>`; }).join("")}</ol>`;
+        return;
+      }
+      let lead = 0, trail = 0;
+      const rows = keys.map(k => { const a = Y.stats[k], b = D.stats[k], w = win(k, a && a.plays ? a.best : null, b && b.plays ? b.best : null); if (w > 0) lead++; if (w < 0) trail++;
+        return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, w)}${cell(k, b, -w)}</li>`; }).join("");
+      const sr = (l, a, b) => `<li><span class="cg">${l}</span><span class="cv${a > b ? " w" : ""}"><b>${a}</b></span><span class="cv${b > a ? " w" : ""}"><b>${b}</b></span></li>`;
+      box.innerHTML = `<div class="cmphd"><span></span><span>You</span><span>${esc(them)}</span></div>
+        <ol class="cmp cmps">${sr("Days played", Y.days || 0, D.days || 0)}${sr("Day streak", Y.streak || 0, D.streak || 0)}${sr("Rounds", rounds(Y), rounds(D))}</ol>
+        <p class="cmpsum"><b>${lead}</b> game${lead === 1 ? "" : "s"} you lead · <b>${trail}</b> ${esc(them)} leads</p>
+        <ol class="cmp">${rows}</ol>
+        <p class="olmsg">Best score in each game, all time. ${esc(them)} last played ${D.last ? fd(D.last + "T12:00") : "–"}.</p>`;
     } catch (e) {
       if (box.isConnected) box.innerHTML = `<p class="olmsg">${e.status === 403 ? `Profiles are friends only. Add ${esc(name)} with their friend code to see theirs.` : "Can't load this profile right now."}</p>`;
     }
@@ -8047,6 +8063,25 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .lbchipb i{font-style:normal;color:var(--muted)}
 .lbchipb:active{transform:scale(.96)}
 .lbchipb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+<style>
+/* v99 friend comparison */
+.cmphd,.cmp li{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;gap:8px;align-items:center}
+.cmphd{position:sticky;top:0;padding:4px 0 6px;z-index:1;background:var(--bg)}
+.cmphd span{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmphd span:nth-child(2){color:var(--red)}
+.cmp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cmp li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cmp .cg{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv{display:grid;justify-items:end;gap:1px;min-width:0}
+.cv b{font:500 13px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cv i{font:500 10px var(--f-mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.cv.w b{color:var(--ink);font-weight:700}
+.cv.w b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:2px}
+.cv.no b{font-weight:400}
+.cmps .cv b{font-size:16px}
+.cmpsum{margin:0;font-size:13px;color:var(--muted)}
+.cmpsum b{font:700 15px var(--f-mono);color:var(--ink)}
 </style>
 <style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
