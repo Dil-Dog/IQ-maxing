@@ -134,3 +134,5 @@
 @media (max-width:420px){.ccnav .btn{padding:8px 11px}.ccbot{width:124px}}
 @media (prefers-reduced-motion:reduce){.ccbadge,.ccover{animation:none}.ccface .eyes,.ccface .glow{animation:none}}
 
+/* pre-move squares: hatched so they read differently from the last move */
+.cc .sq.pre::before{content:"";position:absolute;inset:0;opacity:1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 42%,transparent) 0 5px,color-mix(in srgb,var(--red) 20%,transparent) 5px 10px)}
