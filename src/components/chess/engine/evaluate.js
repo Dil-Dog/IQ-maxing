@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The chess engine, part 2: how good a position is. This file continues the code from the file listed just before it in src/app.html.
+   Chess engine: scoring a position. Part of engine.js: it shares that file's variables, so engine.js lists it instead of app.html.
 */
   /* ---------- evaluation (score from side to move) ---------- */
   const pawnFiles = [new Int8Array(10), new Int8Array(10)];

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The chess engine, part 4: facts for the coach (hanging pieces, exchanges, motifs). This file continues the code from the file listed just before it in src/app.html.
+   Chess engine: facts for the coach (attackers, exchanges, hanging pieces, motifs). Part of engine.js: it shares that file's variables, so engine.js lists it instead of app.html.
 */
   /* ---------- coaching helpers ---------- */
   // attackers of square by color (squares), on the current board
@@ -67,7 +67,4 @@
     return { piece: " pnbrqk"[piece], captured: capPiece ? " pnbrqk"[capPiece] : null, check, mate, fork, sac: sacGain >= 200 && sacGain > (capPiece ? VAL[capPiece] : 0) ? sacGain : 0, newHang, castled, promo: mPromo(m) ? " pnbrqk"[mPromo(m)] : null, hangBefore };
   }
   function material() { const m = [0, 0]; for (let s = 0; s < 128; s++) { if (s & 0x88) { s += 7; continue; } const p = board[s]; if (p && typeOf(p) !== K) m[colorOf(p)] += VAL[typeOf(p)]; } return m; }
-
-  return { setFen, setHistory, fen, think, perft, legalMoves: () => legalMoves().map(uci), motifs, hanging: c => hanging(c === "w" ? 0 : 1), material, evaluate, inCheck, see: (s, by) => see(parseSq(s), by === "w" ? 0 : 1), clearTT: () => { ttLock.fill(0); } };
-}
 

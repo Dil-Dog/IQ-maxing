@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach: the after-game review. This file continues the code from the file listed just before it in src/app.html.
+   Chess Coach: the after-game review. Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= REVIEW ================= */
     async function review(rec) {

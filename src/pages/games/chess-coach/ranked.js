@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach Ranked: lobby, results and rating changes. This file continues the code from the file listed just before it in src/app.html.
+   Chess Coach Ranked: lobby, results and rating changes. Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= RANKED (v77) ================= */
     function rkState() { const R = C.rk || (C.rk = {}); if (R.elo == null) R.elo = Math.round(C.rating || 800); R.n = R.n || 0; R.wdl = R.wdl || [0, 0, 0]; R.hist = R.hist || []; R.recent = R.recent || []; return R; }

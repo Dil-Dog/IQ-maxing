@@ -1,11 +1,6 @@
 /* ABOUT THIS FILE
-   Online leaderboards: connection to the IQ Maxing server.
+   Online: the server address, your player id and key, and sending requests. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
-/* IQ Maxing · original work by Dil-Dog · all rights reserved · iqm-7f3c-dd-20261128 */
-(() => { try { Object.defineProperty(window, "__iqm7f3c", { value: "iqm-7f3c-dd-20261128", enumerable: false }); document.documentElement.dataset.k7f3c = "dd26"; document.documentElement.style.setProperty("--k7f3c", "0"); } catch (e) {} })();
-/* v94-v96: online leaderboards, friends and chess-game recording (Cloudflare Worker + D1, see app-src/cloud/). v95: boards + joining live on the Leaderboard tab (#boards), not in Settings.
-   Identity = random id + secret key made on this device (kept in iqmax.online, so it is in every backup), plus a unique name. */
-(() => {
   const API = "https://iqmaxing-api.iqmaxing.workers.dev";
   const K_ME = "iqmax.online", K_Q = "iqmax.oq";
   const ls = {

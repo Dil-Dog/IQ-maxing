@@ -58,10 +58,7 @@
 @include pages/games/mate-finder/puzzles.js
 @include pages/games/mate-finder/puzzles-more.js
 @include pages/games/mate-finder/mate-finder.js
-@include components/chess/engine-board.js
-@include components/chess/engine-eval.js
-@include components/chess/engine-search.js
-@include components/chess/engine-coaching.js
+@include components/chess/engine.js
 @include components/chess/engine-worker.js
 @include pages/games/chess-coach/opening-book.js
 @include components/chess/engines.js
@@ -72,11 +69,6 @@
 @include pages/games/chess-coach/bot-style.js
 @include pages/games/chess-coach/move-classes.js
 @include pages/games/chess-coach/coach.js
-@include pages/games/chess-coach/lobby.js
-@include pages/games/chess-coach/ranked.js
-@include pages/games/chess-coach/play.js
-@include pages/games/chess-coach/review.js
-@include pages/games/chess-coach/drills.js
 @include pages/games/chess-coach/board-helpers.js
 @include pages/games/chess-coach/explain-tactics.js
 @include pages/games/chess-coach/explain-good.js
@@ -151,6 +143,7 @@
 @include pages/progress/hierarchy.css
 </style>
 <script>
+@include components/unit-words.js
 @include components/volume.js
 @include components/ui-sounds.js
 @include pages/settings/volume-slider.js
@@ -199,15 +192,7 @@
 @include pages/leaderboard/leaderboard.css
 </style>
 <script>
-@include data/cloud/cloud.js
-@include data/cloud/outbox.js
-@include data/cloud/scores.js
-@include data/cloud/profiles.js
-@include data/cloud/chess-games.js
-@include data/cloud/joining.js
-@include pages/leaderboard/leaderboard.js
-@include pages/leaderboard/result-line.js
-@include pages/leaderboard/tab-routing.js
+@include data/cloud/online.js
 </script>
 <style>
 @include pages/leaderboard/leaderboard-tab.css
@@ -225,7 +210,7 @@
 <style>
 @include pages/leaderboard/friend-compare.css
 </style>
-<script>/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
+<script>
 @include components/tab-bar/tap.js
 </script><style>
 @include themes/greek/fonts.css

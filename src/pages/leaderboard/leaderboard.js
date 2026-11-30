@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The Leaderboard tab. This file continues the code from the file listed just before it in src/app.html.
+   The Leaderboard tab. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- v95: the Leaderboard tab (#boards) ---- */
   const PODIUM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5h19M9 20.5V10h6v10.5M3.5 20.5V14H9M15 20.5V12.5h5.5v8"/><path d="M12 3.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 5.3l2-.3z" fill="currentColor" stroke-width="1"/></svg>`;

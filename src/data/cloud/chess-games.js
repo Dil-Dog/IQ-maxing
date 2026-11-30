@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Saving chess games online. This file continues the code from the file listed just before it in src/app.html.
+   Online: saving chess games. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- chess games, kept for future player-style bots ---- */
   function chess(rec, G0) {

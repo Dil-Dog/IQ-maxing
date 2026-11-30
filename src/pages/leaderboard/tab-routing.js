@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Routing: the Leaderboard tab, Settings is a gear on Today. This file continues the code from the file listed just before it in src/app.html.
+   Routing: the Leaderboard tab, Settings is a gear on Today. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- routing + tab bar: the Settings tab becomes Leaderboard (Settings is a gear on Today) ---- */
   const Hd = document.documentElement;
@@ -29,4 +29,3 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
   setTimeout(() => { flush(); dayFill(); if (me()) profileSoon(); }, 3000);
   if (location.hash === "#boards") App.route(); else Chrome.paint();
-})();

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The chess engine, part 3: searching ahead for the best move. This file continues the code from the file listed just before it in src/app.html.
+   Chess engine: searching ahead for the best move. Part of engine.js: it shares that file's variables, so engine.js lists it instead of app.html.
 */
   /* ---------- search ---------- */
   const TTBITS = 20, TTSIZE = 1 << TTBITS, TTMASK = TTSIZE - 1;

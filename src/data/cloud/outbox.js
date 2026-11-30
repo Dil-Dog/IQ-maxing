@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Outbox: anything that could not be sent waits here. This file continues the code from the file listed just before it in src/app.html.
+   Online: anything that could not be sent waits here and is retried. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- outbox: anything that couldn't be sent waits here (chess games wait even before joining) ---- */
   const queue = () => ls.get(K_Q) || [];

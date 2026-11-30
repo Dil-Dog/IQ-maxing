@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach lobby: pick a bot and settings. This file continues the code from the file listed just before it in src/app.html.
+   Chess Coach lobby: pick a bot and settings. Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= LOBBY ================= */
     function lobby() {

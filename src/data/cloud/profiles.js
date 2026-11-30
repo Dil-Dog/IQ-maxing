@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Profile summaries (only friends can open them). This file continues the code from the file listed just before it in src/app.html.
+   Online: profile summaries (only friends can open them). Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- v96: profile summary (only friends can open it) ---- */
   function profileData() {
