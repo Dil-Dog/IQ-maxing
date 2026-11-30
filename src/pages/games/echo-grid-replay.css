@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   Echo Grid replay labels.
+*/
+/* v85: Echo Grid replay, a square used twice reads "2,5" */
+.pgrid .eno{flex-wrap:wrap;align-content:center;padding:4px;line-height:1.1;text-align:center}
+.pgrid .eno i{font-style:normal}
+.pgrid .eno i:not(:last-child)::after{content:","}
+.pgrid .eno i.m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pgrid .eno[data-n="2"]{font-size:clamp(14px,4vw,20px)}
+.pgrid .eno[data-n="3"],.pgrid .eno[data-n="4"],.pgrid .eno[data-n="5"],.pgrid .eno[data-n="6"]{font-size:clamp(11px,3.2vw,15px)}

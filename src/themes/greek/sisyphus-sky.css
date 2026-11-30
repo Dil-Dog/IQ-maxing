@@ -1,0 +1,8 @@
+/* ABOUT THIS FILE
+   Greek theme: the sky behind Sisyphus follows the clock.
+*/
+/* round 14: a sky behind Sisyphus that follows the same clock */
+html[data-skin]:not(#x) .sisy .art{background:url("data:image/svg+xml,{{svg-url assets/greek/sis-sky-day.svg}}") center/cover no-repeat;border-radius:12px;overflow:hidden}
+html[data-skin][data-gktod="dawn"]:not(#x) .sisy .art{background-image:url("data:image/svg+xml,{{svg-url assets/greek/sis-sky-dawn.svg}}")}
+html[data-skin][data-gktod="dusk"]:not(#x) .sisy .art{background-image:url("data:image/svg+xml,{{svg-url assets/greek/sis-sky-dusk.svg}}")}
+html[data-skin][data-gktod="night"]:not(#x) .sisy .art{background-image:url("data:image/svg+xml,{{svg-url assets/greek/sis-sky-night.svg}}")}

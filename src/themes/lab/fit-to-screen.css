@@ -1,0 +1,6 @@
+/* ABOUT THIS FILE
+   Games fit the phone screen.
+*/
+/* v91 fit to screen */
+html body .kpad.fitk button,html body .cpad.fitk button{height:var(--fitk)!important;min-height:0!important}
+html body .stage .plate{position:relative}

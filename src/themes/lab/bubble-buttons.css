@@ -1,0 +1,13 @@
+/* ABOUT THIS FILE
+   Secondary buttons are rounded pills.
+*/
+/* ===== v62: secondary buttons are bubbles again (Dylan) ===== */
+html .stage .btn:not(.pri){background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;text-decoration:none!important;border-radius:999px!important;min-height:44px;padding:0 20px!important;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s var(--ease),background .15s}
+html .stage .btn:not(.pri):hover{background:var(--track)!important}
+html .stage .btn:not(.pri):active{transform:scale(.96)}
+html .stage .btn:not(.pri):disabled{opacity:.45}
+html .stage .btn.pri{border-radius:999px!important}
+html .stage .tools button{border-radius:999px!important;background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;font-weight:600;min-height:44px}
+html .stage .tools button[aria-pressed="true"],html .stage .tools button.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+
+

@@ -1,0 +1,116 @@
+/* ABOUT THIS FILE
+   Sudoku.
+*/
+/* ---------- Sudoku ---------- */
+function sdSolve(g, limit, random) {
+  const cells = g.slice(), R = new Array(9).fill(0), C = new Array(9).fill(0), X = new Array(9).fill(0);
+  const bx = i => Math.floor(Math.floor(i / 9) / 3) * 3 + Math.floor((i % 9) / 3);
+  for (let i = 0; i < 81; i++) if (cells[i]) { const b = 1 << cells[i]; R[Math.floor(i / 9)] |= b; C[i % 9] |= b; X[bx(i)] |= b; }
+  let count = 0, sol = null;
+  const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  (function rec() {
+    let best = -1, bm = 0, bc = 10;
+    for (let i = 0; i < 81; i++) if (!cells[i]) {
+      const m = ~(R[Math.floor(i / 9)] | C[i % 9] | X[bx(i)]) & 0x3FE;
+      let k = 0, t = m; while (t) { t &= t - 1; k++; }
+      if (k < bc) { bc = k; best = i; bm = m; if (!k) return false; }
+    }
+    if (best < 0) { count++; if (!sol) sol = cells.slice(); return count >= limit; }
+    const r = Math.floor(best / 9), c = best % 9, x = bx(best);
+    for (const d of random ? shuffle(digits.slice()) : digits) if (bm & (1 << d)) {
+      const b = 1 << d; cells[best] = d; R[r] |= b; C[c] |= b; X[x] |= b;
+      if (rec()) return true;
+      cells[best] = 0; R[r] &= ~b; C[c] &= ~b; X[x] &= ~b;
+    }
+    return false;
+  })();
+  return { count, sol };
+}
+const SD_CLUES = { easy: 40, medium: 32, hard: 25 }, SD_CACHE = {};
+const idle = f => (window.requestIdleCallback || (g => setTimeout(g, 400)))(f);
+function sdPrep(m) { if (!SD_CACHE[m]) idle(() => { if (!SD_CACHE[m]) SD_CACHE[m] = genSudoku(SD_CLUES[m]); }); }
+function genSudoku(clues) {
+  const full = sdSolve(new Array(81).fill(0), 1, true).sol;
+  const g = full.slice(); let n = 81;
+  for (const i of shuffle([...Array(81).keys()])) {
+    if (n <= clues) break;
+    const v = g[i]; g[i] = 0;
+    if (sdSolve(g, 2).count !== 1) g[i] = v; else n--;
+  }
+  return { puzzle: g, sol: full };
+}
+G({
+  id: "sudoku", name: "Sudoku", cat: "logic", dir: "lo",
+  blurb: "Fill the grid so every row, column and 3×3 box holds 1 to 9 exactly once.",
+  how: "Pick a cell, then a number. Use Notes for pencil marks. Each hint adds 30 seconds to your time. Keyboard: arrows, digits, Backspace, N for notes, U to undo.",
+  modes: [{ k: "easy", label: "Easy" }, { k: "medium", label: "Medium" }, { k: "hard", label: "Hard" }],
+  fmt: fmtTime, statLabel: "Best time",
+  mount(stage, ctx) {
+    const { puzzle, sol } = SD_CACHE[ctx.mode] || genSudoku(SD_CLUES[ctx.mode]); SD_CACHE[ctx.mode] = null; ctx.t(() => sdPrep(ctx.mode), 1500);
+    const val = puzzle.slice(), notes = Array.from({ length: 81 }, () => new Set());
+    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, done = false;
+    const start = performance.now();
+    stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
+    const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
+    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button data-u="1">Undo</button><button data-d="0">Erase</button><button data-n="1" id="nb">Notes</button><button data-h="1">Hint</button></div>`;
+    const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
+    const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
+    let fullPrev = new Set(), justDone = new Set();
+    const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
+    function draw() {
+      const full = new Set(); for (let d = 1; d <= 9; d++) if (val.filter((v, i) => v === d && sol[i] === d).length === 9) full.add(d);
+      justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
+      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) b.dataset.left = Math.max(0, 9 - val.filter(v => v === +b.dataset.d).length); });
+      const isPeer = sel >= 0 ? peers(sel) : () => false, sv = sel >= 0 ? val[sel] : 0;
+      sg.innerHTML = val.map((v, i) => {
+        const c = i % 9, r = Math.floor(i / 9);
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === sel ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
+        const inner = v ? v : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
+        return `<div class="${cls}" data-i="${i}">${inner}</div>`;
+      }).join("");
+      $("#nb", sp).classList.toggle("on", noteMode);
+      const left = val.filter(v => !v).length;
+      if (!done) ss.textContent = `${left} cells left · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
+    }
+    function input(d) {
+      if (done || sel < 0 || puzzle[sel]) return;
+      if (noteMode && d) { if (val[sel]) return; snap(); SFX.p("sudoku.note"); notes[sel].has(d) ? notes[sel].delete(d) : notes[sel].add(d); draw(); return; }
+      if (val[sel] === d && !d) return;
+      snap();
+      if (d && d !== sol[sel] && val[sel] !== d) mistakes++;
+      val[sel] = d; if (d) { notes[sel].clear(); const p = peers(sel); if (d === sol[sel]) notes.forEach((s, j) => p(j) && s.delete(d)); }
+      draw(); sdFx(sel, d); complete();
+    }
+    function sdFx(i, d, hint) {
+      const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
+      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); const p = peers(i); [...sg.children].forEach((el, j) => { if (j !== i && p(j) && val[j] === d) { FX.a(el, FX.tint(FX.RED, 0.55), { duration: 900, delay: 120 }); FX.ring(el, "var(--red)", 1.5, 560); } }); return; }
+      FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
+      const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
+      const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
+      const fin = new Set(); units.forEach(u => { if (u.every(j => val[j] === sol[j])) u.forEach(j => fin.add(j)); });
+      SFX.p(fin.size ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
+      if (fin.size) FX.wave([...fin].map(j => sg.children[j]), cell, 34, FX.tint(FX.GOOD, 0.32));
+    }
+    function complete() {
+      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done((performance.now() - start) / 1000 + hints * 30, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+    }
+    sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
+    sp.onclick = e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.u) { if (hist.length && !done) SFX.p("sudoku.undo"); undo(); return; }
+      if (b.dataset.n) { noteMode = !noteMode; draw(); return; }
+      if (b.dataset.h) { if (done) return; const empt = val.map((v, i) => v !== sol[i] ? i : -1).filter(i => i >= 0); if (!empt.length) return; if (sel < 0 || val[sel] === sol[sel]) sel = pick(empt); snap(); val[sel] = sol[sel]; notes[sel].clear(); hints++; draw(); sdFx(sel, sol[sel], true); complete(); return; }
+      input(+b.dataset.d);
+    };
+    ctx.key(e => {
+      if (/^[1-9]$/.test(e.key)) input(+e.key);
+      else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") input(0);
+      else if (e.key === "n" || e.key === "N") { noteMode = !noteMode; draw(); }
+      else if (e.key === "u" || e.key === "U" || ((e.ctrlKey || e.metaKey) && e.key === "z")) { e.preventDefault(); undo(); }
+      else if (e.key.startsWith("Arrow")) { e.preventDefault(); if (sel < 0) sel = 0; const r = Math.floor(sel / 9), c = sel % 9; const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; sel = ((r + d[0] + 9) % 9) * 9 + (c + d[1] + 9) % 9; draw(); }
+    });
+    window.IQ_test = { sol, input, setSel: i => sel = i };
+    draw();
+  }
+});
+

@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   The streak number's split-flap count-up.
+*/
+/* ===== v64: streak split-flap count-up ===== */
+.bigst b.sflip{display:inline-block;position:relative;perspective:400px}
+.bigst b.sflip i{font:inherit;font-style:normal;display:block;backface-visibility:hidden;transform-origin:50% 100%}
+.bigst b.sflip .o{position:absolute;inset:0;animation:x64out calc(var(--fd,120ms) * .7) cubic-bezier(.5,0,.75,0) forwards}
+.bigst b.sflip .n{animation:x64in var(--fd,120ms) calc(var(--fd,120ms) * .45) cubic-bezier(.2,1.25,.4,1) both}
+@keyframes x64out{to{transform:rotateX(90deg);opacity:0}}
+@keyframes x64in{from{transform:rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+/* two- and three-digit streaks shrink so the stats beside them still fit */
+html .bigst[data-d="2"] b{font-size:clamp(60px,17vw,96px)}
+html .bigst[data-d="3"] b{font-size:clamp(44px,12.5vw,72px)}
+
+

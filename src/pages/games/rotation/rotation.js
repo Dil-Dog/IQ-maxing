@@ -1,0 +1,104 @@
+/* ABOUT THIS FILE
+   Rotation: mental rotation of shapes.
+*/
+/* ---------- Rotation (mental rotation) ---------- */
+const PDIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const polyNorm = cs => { const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1])); return cs.map(c => [c[0] - mx, c[1] - my]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(c => c.join(",")).join(";"); };
+const polyRot = cs => cs.map(([x, y]) => [-y, x]);
+const polyMir = cs => cs.map(([x, y]) => [-x, y]);
+const polyForms = cs => { const o = []; let c = cs; for (let i = 0; i < 4; i++) { o.push(polyNorm(c)); c = polyRot(c); } return o; };
+const polyConn = cs => { const k = new Set(cs.map(c => c.join(","))), seen = new Set([cs[0].join(",")]), st = [cs[0]]; while (st.length) { const [x, y] = st.pop(); for (const [dx, dy] of PDIR) { const s = (x + dx) + "," + (y + dy); if (k.has(s) && !seen.has(s)) { seen.add(s); st.push([x + dx, y + dy]); } } } return seen.size === cs.length; };
+function polyGen(k) {
+  for (;;) {
+    const cs = [[0, 0]], has = (x, y) => cs.some(c => c[0] === x && c[1] === y);
+    while (cs.length < k) { const [x, y] = pick(cs), [dx, dy] = pick(PDIR); if (!has(x + dx, y + dy)) cs.push([x + dx, y + dy]); }
+    const w = Math.max(...cs.map(c => c[0])) - Math.min(...cs.map(c => c[0])), h = Math.max(...cs.map(c => c[1])) - Math.min(...cs.map(c => c[1]));
+    if (w > 4 || h > 4) continue; // keep it compact enough to read
+    if (polyForms(cs).includes(polyNorm(polyMir(cs)))) continue; // must differ from its mirror image
+    return cs;
+  }
+}
+// same size, one square moved: not the shape, and not its mirror image either
+function polyNear(cs) {
+  const bad = new Set([...polyForms(cs), ...polyForms(polyMir(cs))]);
+  for (let t = 0; t < 200; t++) {
+    const i = rnd(0, cs.length - 1), rest = cs.filter((_, j) => j !== i); if (!polyConn(rest)) continue;
+    const [x, y] = pick(rest), [dx, dy] = pick(PDIR), nx = [x + dx, y + dy];
+    if (cs.some(c => c[0] === nx[0] && c[1] === nx[1])) continue;
+    const out = [...rest, nx]; if (bad.has(polyNorm(out))) continue;
+    if (polyForms(out).includes(polyNorm(polyMir(out)))) continue;
+    return out;
+  }
+  return null;
+}
+function polySVG(cs, scale) {
+  const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5, s = scale;
+  return `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cs.map(([x, y]) => `<rect x="${((x - cx) * s).toFixed(1)}" y="${((y - cy) * s).toFixed(1)}" width="${s}" height="${s}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
+}
+const polyScale = cs => { const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5; let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
+G({
+  id: "rotate", name: "Rotation", cat: "spatial", dir: "hi",
+  blurb: "Turn shapes in your head. Find the one that is the same shape rotated, not flipped. Shapes grow and angles get stranger as you level up.",
+  how: "Tap the option that matches the shape on the left after turning it. The others are mirror images or slightly different shapes. 60 seconds; three right in a row moves you up a level.",
+  fmt: s => s + " pts", statLabel: "Best score",
+  mount(stage, ctx) {
+    const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
+    stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg"></div><div class="ropts" id="ro"></div></div>`;
+    const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
+    const stat = () => rs2.innerHTML = `${got} pts · level ${lvl}`;
+    function make() {
+      const k = [5, 6, 7, 7, 8, 9][lvl - 1], step = lvl <= 2 ? 90 : lvl === 3 ? 45 : 15;
+      const cs = polyGen(k), sc = polyScale(cs), mir = polyMir(cs);
+      const ang = () => { let a; do a = rnd(1, 360 / step - 1) * step; while (lvl >= 4 && a % 90 === 0); return a; };
+      const items = [{ cs, ok: true }];
+      const nNear = lvl >= 6 ? 2 : lvl >= 5 ? 1 : 0;
+      for (let i = 0; i < nNear; i++) { const nr = polyNear(i ? mir : cs); if (nr) items.push({ cs: nr, near: true }); }
+      while (items.length < 4) items.push({ cs: mir });
+      cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: ang() })) };
+      cur.ans = cur.opts.findIndex(o => o.ok);
+      rg.innerHTML = polySVG(cs, sc);
+      ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs))}</div></button>`).join("");
+      locked = false; SFX.p("rotate.deal");
+      FX.a($("svg", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+      $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
+    }
+    // show the answer: the target turns into the right option's angle, with the angle named; a wrong pick is labelled
+    function reveal(i, ok) {
+      const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, svg = $("svg", rg), good = ro.children[cur.ans];
+      const tag = (btn, txt, cls) => { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = txt; btn.appendChild(t); };
+      const deg = document.createElement("span"); deg.className = "rdeg"; deg.innerHTML = `${d > 0 ? "↻" : "↺"} ${Math.abs(d)}°`; rg.appendChild(deg);
+      const dur = ok ? 520 : 1000, wait = ok ? 0 : 280;
+      if (svg) FX.a(svg, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+      FX.a(deg, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: wait, fill: "backwards" });
+      if (!ok) {
+        good.classList.add("ok", "pulse");
+        tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
+        tag(good, "Answer", "okt");
+        ctx.t(() => { FX.ring(good, "#1FAA69", 1.25, 520); FX.ring(rg, "#1FAA69", 1.12, 520); }, wait + dur);
+      } else tag(good, `${Math.abs(d)}° ${d > 0 ? "right" : "left"}`, "okt");
+    }
+    function answer(i) {
+      if (locked || !cur || i < 0 || i > 3) return; locked = true;
+      const b = ro.children[i], ok = i === cur.ans, sp = $(".spin", b), a = cur.opts[i].a;
+      if (ok) {
+        got += combo.hit(b, lvl); solved++; run++; miss = 0; SFX.p("rotate.ok", lvl); b.classList.add("ok");
+        reveal(i, true);
+        ctx.t(() => FX.ring(b, "#1FAA69", 1.2, 420), 360);
+        if (run >= 3 && lvl < 6) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("rotate.up"), 300); }
+        stat(); ctx.t(make, 1050);
+      } else {
+        combo.miss(); run = 0; miss++; SFX.p("rotate.no"); b.classList.add("no"); FX.shake(b);
+        if (!cur.opts[i].near) FX.a(sp, [{ transform: `rotate(${a}deg) scaleX(1)` }, { transform: `rotate(${a}deg) scaleX(-1)`, offset: 0.5 }, { transform: `rotate(${a}deg) scaleX(1)` }], { duration: 700, delay: 200 });
+        reveal(i, false); paused = true;
+        if (miss >= 2 && lvl > 1) { lvl--; miss = 0; }
+        stat(); ctx.t(() => { paused = false; make(); }, 2500);
+      }
+    }
+    ro.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
+    ctx.key(e => { if (/^[1-4]$/.test(e.key)) answer(+e.key - 1); });
+    ctx.iv(() => { if (paused) return; left--; $("#rt2", stage).style.width = (left / 60 * 100) + "%"; if (left <= 0) { ctx.done(got, `${solved} solved · reached level ${peak}`); } }, 1000);
+    window.IQ_test = { get cur() { return cur; }, get lvl() { return lvl; }, answer };
+    stat(); make();
+  }
+});
+

@@ -1,0 +1,54 @@
+/* ABOUT THIS FILE
+   Hardware-style Settings: slide switches and the accent dial.
+*/
+/* v123 hardware Settings */
+
+/* seven accents (red, navy, violet already exist) */
+:root[data-accent="orange"]{--red:#CF4F0B;--red-rgb:207,79,11;--red-hi:#FF7A3D;--tint:#22170F}
+:root[data-theme="dark"][data-accent="orange"]{--red:#F26A24;--red-rgb:242,106,36;--red-hi:#FF9461}
+:root[data-accent="green"]{--red:#16794A;--red-rgb:22,121,74;--red-hi:#2FB872;--tint:#0F1D16}
+:root[data-theme="dark"][data-accent="green"]{--red:#26A866;--red-rgb:38,168,102;--red-hi:#4CCB89}
+:root[data-accent="teal"]{--red:#0F766E;--red-rgb:15,118,110;--red-hi:#2DB5A8;--tint:#0E1C1C}
+:root[data-theme="dark"][data-accent="teal"]{--red:#1FA597;--red-rgb:31,165,151;--red-hi:#4CC9BC}
+:root[data-accent="magenta"]{--red:#BE1F67;--red-rgb:190,31,103;--red-hi:#F0569A;--tint:#22121A}
+:root[data-theme="dark"][data-accent="magenta"]{--red:#E23F86;--red-rgb:226,63,134;--red-hi:#F27AAE}
+
+#sheet .hwhide{display:none!important}
+/* slide switch */
+.hsw{display:flex;align-items:center;gap:12px;font:600 11px/1 var(--f-label,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hsw .l.on{color:var(--ink)}
+.hsw button{all:unset;cursor:pointer;position:relative;width:56px;height:28px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1px var(--line);-webkit-tap-highlight-color:transparent}
+.hsw button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hsw button.pow[aria-checked=true]{background:rgba(var(--red-rgb),.16);box-shadow:inset 0 1px 3px rgba(0,0,0,.14),inset 0 0 0 1px rgba(var(--red-rgb),.35)}
+.hsw .k{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#E4E4E8);box-shadow:0 1px 2px rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.12);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.hsw .k::before{content:"";position:absolute;left:50%;top:7px;bottom:7px;width:6px;margin-left:-3px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,transparent 1px 2.5px)}
+.hsw button[aria-checked=true] .k{transform:translateX(28px)}
+.hsw button.pow[aria-checked=true] .k::after{content:"";position:absolute;right:-1px;top:-1px;width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 5px rgba(var(--red-rgb),.7)}
+.hsw.locked button{opacity:.45;cursor:not-allowed}
+.hsw .lock{width:12px;height:12px;vertical-align:-1px;margin-right:4px}
+:root[data-theme=dark] .hsw .k{background:linear-gradient(180deg,#5A5A62,#3C3C43);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+:root[data-theme=dark] .hsw .k::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 2.5px)}
+/* rotary dial */
+.hdial{display:flex;align-items:center;gap:24px}
+.hdial .face{position:relative;width:156px;height:156px;flex:none;touch-action:none}
+.hdial .tick{all:unset;cursor:pointer;position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.hdial .tick i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.hdial .tick[aria-checked=true] i{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--c)}
+.hdial .tick:focus-visible{outline:2px solid var(--ink);border-radius:50%}
+.hdial .knob{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;cursor:grab;
+  background:radial-gradient(circle at 50% 35%,#FFFFFF 0,#ECECEF 55%,#D9D9DE 100%);
+  box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.14),inset 0 0 0 1px rgba(0,0,0,.06)}
+.hdial .knob::before{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.07) 0 2deg,transparent 2deg 6deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+.hdial .knob .ind{position:absolute;inset:0;transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
+.hdial .knob .ind::after{content:"";position:absolute;left:50%;top:9px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.hdial.drag .knob{cursor:grabbing}.hdial.drag .knob .ind{transition:none}
+:root[data-theme=dark] .hdial .knob{background:radial-gradient(circle at 50% 35%,#4A4A52 0,#34343A 60%,#26262B 100%);box-shadow:0 1px 1px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+:root[data-theme=dark] .hdial .knob::before{background:repeating-conic-gradient(rgba(255,255,255,.08) 0 2deg,transparent 2deg 6deg)}
+.hdial .read{display:grid;gap:8px;min-width:0}
+.hdial .read b{font-family:var(--f-wide,inherit);font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--red);line-height:1}
+.hdial .read small{font:600 11px/1 var(--f-label,ui-monospace,monospace)!important;letter-spacing:.14em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.hsw .k,.hdial .knob .ind{transition:none}}
+html[data-skin=greek] .hsw,html[data-skin=greek] .hdial{display:none}
+html[data-skin=greek] #sheet .hwhide{display:flex!important}
+
+html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}

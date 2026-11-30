@@ -1,0 +1,67 @@
+/* ABOUT THIS FILE
+   Small in-game animations: trail line, crowns dropping in, answer reveals.
+*/
+/* in-game effects */
+.fxring{position:fixed;z-index:70;pointer-events:none;border:2px solid var(--red);border-radius:50%;transform:translate(-50%,-50%)}
+.fxspark{position:fixed;z-index:70;pointer-events:none;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%)}
+/* trail: newest segment draws itself, the line head breathes */
+.trail svg .seg{stroke:var(--red);stroke-dasharray:100 200;stroke-dashoffset:0;animation:segdraw .13s linear}
+@keyframes segdraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.trail svg .head{fill:#fff;opacity:.95;transform-box:fill-box;transform-origin:center;animation:headp 1.3s ease-in-out infinite}
+@keyframes headp{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+/* crowns: crowns drop in, marks snap, clashes pulse */
+.crowns .cell svg{animation:crownin .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes crownin{from{transform:translateY(-40%) scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.crowns .cell.x::after{display:inline-block;animation:xin .16s ease-out}
+@keyframes xin{from{transform:scale(.3);opacity:0}}
+/* sudoku notes fade in */
+.sd .notes span:not(:empty){animation:fadein .2s}
+@keyframes fadein{from{opacity:0}}
+/* matrix: grid and options deal in */
+.mx .tile{animation:mxin .32s cubic-bezier(.3,1.3,.5,1) backwards}
+.mx .tile:nth-child(2){animation-delay:.03s}.mx .tile:nth-child(3){animation-delay:.06s}.mx .tile:nth-child(4){animation-delay:.09s}.mx .tile:nth-child(5){animation-delay:.12s}.mx .tile:nth-child(6){animation-delay:.15s}.mx .tile:nth-child(7){animation-delay:.18s}.mx .tile:nth-child(8){animation-delay:.21s}.mx .tile:nth-child(9){animation-delay:.24s}
+.opts button{animation:mxin .32s cubic-bezier(.3,1.3,.5,1) backwards}
+.opts button:nth-child(1){animation-delay:.28s}.opts button:nth-child(2){animation-delay:.32s}.opts button:nth-child(3){animation-delay:.36s}.opts button:nth-child(4){animation-delay:.4s}.opts button:nth-child(5){animation-delay:.44s}.opts button:nth-child(6){animation-delay:.48s}
+@keyframes mxin{from{transform:scale(.7);opacity:0}}
+/* series answer reveal */
+.seq span.q.ok{border-style:solid;border-color:var(--good);color:var(--good)}
+.seq span.q.no{border-style:solid;border-color:var(--red);color:var(--red)}
+/* unscramble solved word */
+.tiles span.win{border-bottom-color:var(--good)}
+/* memory grids: lit squares spring up */
+.pgrid button.lit{animation:litpop .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes litpop{from{transform:scale(.88)}}
+/* number hunt digits snap in, digit span */
+.digit{transform-origin:50% 50%}
+/* phone polish */
+@media (max-width:560px){
+  .wrap{padding-block:10px 36px}
+  .top{padding-bottom:10px;gap:10px}
+  .gbar{margin:10px 0 8px;gap:10px}
+  .gbar>.chip{display:none}
+  .gbar h2{font-size:30px}
+  .howto{position:relative;font-size:14px;line-height:1.45;margin-bottom:10px;padding-right:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .howto::after{content:"+";position:absolute;right:2px;top:0;font-family:var(--f-mono);color:var(--ink);font-size:15px}
+  .howto.open{-webkit-line-clamp:unset;display:block}
+  .howto.open::after{content:"–"}
+  .modes{margin-bottom:10px;gap:6px}
+  .mode{padding:10px 15px;font-size:13.5px}
+  .mx{width:min(78vw,290px)}
+  .opts{width:min(78vw,290px)}
+  .btn{min-height:44px}
+  .tgl{width:40px;height:40px}
+}
+/* smooth + clean pass */
+.fxtint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
+.sq,.trail .cell,.crowns .cell,.sd .c,.mx .tile,.pgrid button,.sch button{position:relative}
+.fxring,.fxspark,.floatpts{will-change:transform,opacity}
+/* timer bars glide continuously between their one-second updates */
+.timerbar i{transition:width 1s linear}
+/* sudoku: a finished digit flashes with an overlay instead of repainting the cell background */
+.sd .c.cmp{animation:none}
+.sd .c.cmp::after{content:"";position:absolute;inset:0;background:var(--good);opacity:0;pointer-events:none;animation:cmpGlow .9s ease-out}
+@keyframes cmpGlow{0%{opacity:.55}100%{opacity:0}}
+/* the morph label scales with transform rather than re-laying out its font size */
+.morph span{left:0;top:0;transform-origin:0 0;will-change:transform}
+@media (prefers-reduced-motion:reduce){.sd .c.cmp::after{animation:none}}
+

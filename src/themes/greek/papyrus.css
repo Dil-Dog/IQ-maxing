@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   Greek theme: papyrus Settings scroll, carved weekly recap, reward sheet.
+*/
+/* round 15: Settings slides up as a papyrus scroll with a rolled top edge */
+html[data-skin]:not(#x) #sheet .shp{background:url("data:image/svg+xml,{{svg-url assets/greek/papyrus.svg}}") repeat!important;border-radius:6px 6px 0 0!important;overflow:visible!important;box-shadow:0 -6px 24px rgba(40,30,10,.18)!important}
+html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{background-image:url("data:image/svg+xml,{{svg-url assets/greek/papyrus-d.svg}}")!important}
+html[data-skin]:not(#x) #sheet .shp::before{content:"";position:absolute;left:-6px;right:-6px;top:-9px;height:18px;border-radius:9px;background:linear-gradient(#E8D7AE 0 50%,#CDB88A 50%);box-shadow:0 2px 0 rgba(90,70,30,.25);pointer-events:none}
+html[data-skin][data-theme="dark"]:not(#x) #sheet .shp::before{background:linear-gradient(#5A4D37 0 50%,#463B2A 50%)}
+html[data-skin]:not(#x) #sheet .grab{visibility:hidden}
+html[data-skin]:not(#x) #sheet .shp{color:#3A2F1E}
+html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{color:#EFE3C2}
+html[data-skin]:not(#x) #sheet .srow>span{color:#7A6A4C!important}
+html[data-skin][data-theme="dark"]:not(#x) #sheet .srow>span{color:#BFAE8A!important}
+html[data-skin]:not(#x) #sheet .srow small{color:#7A6A4C}
+html[data-skin][data-theme="dark"]:not(#x) #sheet .srow small{color:#BFAE8A}
+/* round 15: the weekly recap is carved into a stone tablet */
+html[data-skin]:not(#x) .prog .wrecap{background:#E6E1D5;border-radius:4px;padding:14px 16px!important;box-shadow:inset -6px 0 0 #CFC8B8,0 4px 0 #BDB3A0;font-family:"Cinzel",Georgia,serif;font-size:13.5px;letter-spacing:.02em;line-height:1.6;color:#6F6656;text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(80,70,50,.25)}
+html[data-skin]:not(#x) .prog .wrecap b{color:#4A4234;font-weight:800}
+/* round 16 (Dylan 2026-11-29): the Trial 01 reward sheet previews only the laurel crown closing over an animated hillside
+   (clouds, birds, galloping horses), in either theme; art/reward.py */
+.tsheet .gkrv{border-radius:12px;overflow:hidden;aspect-ratio:400/220;margin:2px 0 4px;background:#7FBDF0}
+.tsheet .gkrv svg{display:block;width:100%;height:100%}
+.tsheet .btns.one{grid-template-columns:1fr!important}
+/* round 20: steady papyrus sheet (no replayed slide-up on re-draw) and a roll-down close */
+html[data-skin]:not(#x) #sheet.keep :is(.shp,.shbg){animation:none!important}
+html[data-skin]:not(#x) #sheet.closing .shp{animation:gkShDown .26s cubic-bezier(.4,0,1,1) forwards!important}
+html[data-skin]:not(#x) #sheet.closing .shbg{animation:gkShFade .26s linear forwards!important}
+@keyframes gkShDown{to{transform:translate(-50%,105%)}}
+@keyframes gkShFade{to{opacity:0}}

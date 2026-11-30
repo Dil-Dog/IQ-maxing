@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Look of the Backup row in Settings.
+*/
+/* ===== v70: backup row in Settings ===== */
+#sheet .shp{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#bk .bkrow{display:flex;flex-wrap:wrap;gap:8px}
+#bk .bkrow button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;transition:transform .12s var(--ease),border-color .15s}
+#bk .bkrow button:active{transform:scale(.96)}
+#bk .bkrow button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#bk .bkrow button[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#bk .bkrow button.bkgo{background:var(--red);border-color:var(--red);color:#fff}
+#bk .bkbox{display:grid;gap:10px;padding:12px;border-radius:var(--r);background:var(--panel2);border:1px solid var(--line)}
+#bk .bkbox .bkrow button{background:var(--panel)}
+#bk .bkbox .bkrow button.bkgo{background:var(--red)}
+#bk .bkbox p{margin:0;font-size:13px;line-height:1.45}
+#bk .bkbox .bkwarn{color:var(--muted)}
+#bk textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:72px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:12px/1.4 var(--f-mono);-webkit-user-select:text;user-select:text}
+#bk textarea:focus{outline:none;border-color:var(--ink)}

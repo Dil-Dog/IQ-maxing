@@ -1,0 +1,11 @@
+/* ABOUT THIS FILE
+   Look of the Version row in Settings.
+*/
+/* v83 version row */
+#sheet #ver .verln{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#sheet #ver .verln b{font-family:var(--f-mono);font-size:15px;font-weight:600;color:var(--ink)}
+#sheet #ver .verln button{all:unset;cursor:pointer;margin-left:auto;font-size:12px;font-weight:600;color:var(--ink);background:var(--panel2);border-radius:999px;padding:8px 14px}
+#sheet #ver .verln button:disabled{opacity:.5}
+#sheet #ver .vermsg:empty{display:none}
+/* v83: the jar sinks back with the page */
+#egg.snap{transition:clip-path .55s var(--spring)}

@@ -1,0 +1,51 @@
+/* ABOUT THIS FILE
+   Greek theme: sky follows the time of day, podium crowns, streak torch.
+*/
+/* Greek round 13 (Dylan 2026-11-29): sky follows the time of day, podium crowns on the leaderboard,
+   fluted columns for skill levels on Progress, a torch on the streak. All quiet; nothing loops except a soft flame flicker. */
+(() => {
+  const H = document.documentElement;
+  /* 1. sky: dawn 5-8, day 8-17, dusk 17-20, night 20-5 (device clock) */
+  let force = null;
+  const tod = () => { const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20 ? "dusk" : "night"; };
+  const sky = () => { H.dataset.gktod = force || tod(); };
+  Greek.sky = v => { force = v && v !== "auto" ? v : null; sky(); };
+  sky(); setInterval(sky, 300000); document.addEventListener("visibilitychange", () => { if (!document.hidden) sky(); });
+
+  /* small art */
+  const CROWN = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="${c[0]}">${[0, 1, 2, 3].map(i => { const a = 200 - i * 26, r = 11.5, x = 16 + r * Math.cos(a * Math.PI / 180), y = 17 - r * Math.sin(a * Math.PI / 180);
+      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.2" transform="rotate(${(90 - a + 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(32 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.2" transform="rotate(${(-(90 - a + 20)).toFixed(0)} ${(32 - x).toFixed(1)} ${y.toFixed(1)})" fill="${c[1]}"/>`; }).join("")}</g>
+      <path d="M9 27.5c3 1.6 11 1.6 14 0" stroke="${c[1]}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+  const MET = { 1: ["#E2B24A", "#B8862B"], 2: ["#C9CCD2", "#9EA3AC"], 3: ["#C98A55", "#9C6436"] };
+  const COL = `<svg viewBox="0 0 24 60" preserveAspectRatio="none" aria-hidden="true" class="sh"><rect x="4" y="0" width="16" height="60" fill="#EFEADF"/><rect x="14" y="0" width="6" height="60" fill="#D2CAB9"/><path d="M8 0v60M12 0v60M16 0v60" stroke="#C2BAA9" stroke-width="1"/></svg>`;
+  const CAP = `<svg viewBox="0 0 28 10" aria-hidden="true" class="cap"><rect x="0" y="0" width="28" height="4" rx="1" fill="#EFEADF"/><rect x="20" y="0" width="8" height="4" fill="#D2CAB9"/><path d="M3 4h22l-3 6H6z" fill="#E6E1D5"/><path d="M18 4h7l-3 6h-4z" fill="#CFC8B8"/></svg>`;
+  const BASE = `<svg viewBox="0 0 28 6" aria-hidden="true" class="base"><rect x="1" y="0" width="26" height="6" rx="1" fill="#E6E1D5"/><rect x="19" y="0" width="8" height="6" fill="#CFC8B8"/></svg>`;
+  const TORCH = `<svg viewBox="0 0 24 44" aria-hidden="true"><g class="fl"><path d="M12 2c4 6 7 9 7 14a7 7 0 0 1-14 0c0-4 3-6 4-10 1 3 2 4 3 4 0-3-1-5 0-8z" fill="#F2A93B"/><path d="M12 9c2.6 3.6 4 5.6 4 8.2a4 4 0 0 1-8 0c0-2.2 1.6-3.6 2.3-5.6.6 1.4 1.2 2 1.7 2 0-1.7-.5-3 0-4.6z" fill="#FBE27A"/></g>
+    <g class="sm"><path d="M12 22c-2-3 2-5 0-8" stroke="#B9B2A4" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+    <path d="M4 22h16l-2 5H6z" fill="#D9A441"/><path d="M14 22h6l-2 5h-4z" fill="#B7832B"/><path d="M7 27h10l-2.4 15h-5.2z" fill="#8A5A34"/><path d="M12.5 27h4.5l-2.4 15h-2.1z" fill="#6B4327"/><rect x="6" y="30" width="12" height="2" fill="#D9A441"/></svg>`;
+
+  const deco = () => {
+    if (H.dataset.skin !== "greek") return;
+    /* 2. podium */
+    document.querySelectorAll(".lbrows li:not([data-gkp])").forEach(li => {
+      li.dataset.gkp = 1; const rk = li.querySelector(".rk"), n = rk && +rk.textContent.trim();
+      if (MET[n]) { li.classList.add("gkpod", "gkp" + n); rk.innerHTML = CROWN(MET[n]) + `<b>${n}</b>`; rk.setAttribute("aria-label", "Rank " + n); }
+    });
+    /* 3. columns: level = rounds / 8 (the Trials rule), shaft grows to Level 10 */
+    document.querySelectorAll(".pskills .psk:not([data-gkc])").forEach(a => {
+      a.dataset.gkc = 1; const m = (a.querySelector("span") || {}).textContent; const r = m ? parseInt(m.replace(/[^\d]/g, ""), 10) || 0 : 0;
+      const lv = Math.floor(r / 8), f = Math.min(1, lv / 10);
+      a.insertAdjacentHTML("beforeend", `<i class="gkcol" style="--f:${f}" aria-label="Level ${lv}">${CAP}<span class="shaft">${COL}</span>${BASE}<small>Lv ${lv}</small></i>`);
+    });
+    /* 4. torch on the streak */
+    const bs = document.querySelector(".h2inst .bigst");
+    if (bs) { const n = +(bs.querySelector("b") || {}).dataset?.final || 0, s = n <= 0 ? 0 : n < 7 ? 1 : n < 30 ? 2 : 3;
+      let t = bs.querySelector(".gktorch"); const lab = bs.querySelector("span"); if (!t && lab) { lab.insertAdjacentHTML("afterbegin", `<i class="gktorch">${TORCH}</i>`); t = bs.querySelector(".gktorch"); }
+      if (t)
+      t.dataset.s = s; }
+  };
+  new MutationObserver(() => { try { deco(); } catch (e) {} }).observe(document.getElementById("app"), { childList: true, subtree: true });
+  const p0 = Greek.paint; Greek.paint = function () { const r = p0.apply(this, arguments); try { deco(); } catch (e) {} return r; };
+  deco();
+})();
+

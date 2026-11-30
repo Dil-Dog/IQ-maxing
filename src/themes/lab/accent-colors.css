@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Accent color choice: every red in the app reads --red, so Settings can swap it.
+*/
+/* ===== accent color (Settings → Color). Every accent use reads --red / --red-rgb. ===== */
+:root{--red-rgb:229,36,43;--red-hi:#FF4A4F;--tint:#1E1418}
+:root[data-accent="navy"]{--red:#1E3A8A;--red-rgb:30,58,138;--red-hi:#4F7BEA;--tint:#111A2E}
+:root[data-theme="dark"][data-accent="navy"]{--red:#4A72E0;--red-rgb:74,114,224;--red-hi:#7B9CF2}
+:root[data-accent="violet"]{--red:#6D28D9;--red-rgb:109,40,217;--red-hi:#9B6BFF;--tint:#1B1426}
+:root[data-theme="dark"][data-accent="violet"]{--red:#8B5CF6;--red-rgb:139,92,246;--red-hi:#A78BFA}
+:root[data-theme="dark"]{--track:#3A3A42}
+.seg2 button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 0 1.5px var(--panel),0 0 0 2.5px var(--line)}
+/* scroll bar: skill meters in two rows of three so all six fit any phone width */
+#minibar .mtr{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 12px}
+#minibar .mtr div{grid-template-columns:auto 1fr auto;align-items:center;gap:6px}
+#minibar .mtr span{font-size:9.5px;width:52px}

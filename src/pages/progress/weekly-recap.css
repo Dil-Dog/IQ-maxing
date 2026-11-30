@@ -1,0 +1,8 @@
+/* ABOUT THIS FILE
+   The weekly recap line on Progress.
+*/
+/* ===== v65: weekly recap line on Progress ===== */
+.prog .wrecap{margin:0;padding:0 4px;font-size:15px;line-height:1.45;color:var(--muted)}
+.prog .wrecap b{font-weight:600;color:var(--ink)}
+
+

@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   Layout sweep fixes.
+*/
+/* v126 layout sweep */
+/* Unscramble keys: slide in without fading, so a stalled animation can never hide a letter */
+@keyframes tileup{from{transform:translateY(8px)}to{transform:none}}
+html .tiles span:not(.win):not(.skp){animation-name:tileup!important}
+html .tiles span.used{animation:none!important}
+/* Ink in the Greek theme: a dark stone plate so the four ink colors read (the cream plaque washed out yellow) */
+html[data-skin]:not(#x) .inkword.plate{background:var(--wear,none),linear-gradient(175deg,#2A3542,#1B242F)!important;box-shadow:inset 0 -5px 0 #10161D!important}

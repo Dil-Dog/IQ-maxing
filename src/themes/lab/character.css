@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   Character details: model codes, ruler timers, odometer score, big streak number.
+*/
+/* ===== v57: character ===== */
+/* model codes */
+html .gcode{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+/* ruler timers */
+html .timerbar,html .nbar{position:relative;overflow:visible!important;margin-top:6px}
+html .timerbar::after,html .nbar::after{content:"";position:absolute;left:0;right:0;top:-6px;height:5px;background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 10%) 0 0/100% 100%,repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 2%) 0 3px/100% 2px no-repeat;opacity:.55;pointer-events:none}
+/* odometer score */
+.odo{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1}
+.odo>span{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.1s cubic-bezier(.2,.9,.2,1);transition-delay:calc(.35s + var(--k) * 90ms)}
+.odo i{font-style:normal;height:1em;line-height:1}
+.roll .odo>span{transform:translateY(calc(var(--d) * -1em))}
+
+/* huge streak numeral */
+html.lay-d .h2inst{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:18px}
+html .bigst{display:flex;align-items:flex-end;gap:8px}
+html .bigst b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(84px,26vw,120px);line-height:.8;letter-spacing:-.04em;color:var(--ink)}
+html .bigst span{font-family:var(--f-label);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-bottom:4px;line-height:1.25}
+html .instr{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center;justify-self:end}
+html .instr .rg{grid-row:1/3;--sz:72px!important}
+html .instr .stat b{font-size:20px!important}
+html .instr .stat span{font-size:10.5px!important}
+html .hdate{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+/* living globe */
+.gsv.turn{animation:gturn 1.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes gturn{from{transform:rotate(-70deg)}to{transform:none}}
+.gsv .gnew{transform-box:fill-box;transform-origin:center;animation:gpop .4s cubic-bezier(.3,1.6,.5,1) .65s both}
+.gsv .gpulse{transform-box:fill-box;transform-origin:center;animation:gring 1s ease-out .7s both}
+@keyframes gpop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes gring{from{transform:scale(1);opacity:1}to{transform:scale(4);opacity:0}}
+/* physical feel */
+html body .kpad button:active,html body .pad button:active,html body .tiles span:active,html body .btn:active,html body .opts button:active,html body .sch button:active,html body .inkbtns button:active,html body .ropts button:active,html body .cpad button:active{transform:translateY(1px)!important;filter:brightness(.88)}
+html .opts button.ok,html .ropts button.ok,html .tiles span.win,html .sch button.done{animation:settle .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes settle{0%{transform:scale(1.06);box-shadow:0 0 0 4px rgba(17,128,75,.35)}100%{transform:none;box-shadow:0 0 0 0 rgba(17,128,75,0)}}
+@media (prefers-reduced-motion:reduce){.odo>span{transition:none}.gsv.turn,.gsv .gnew,.gsv .gpulse{animation:none}}
+
+
+

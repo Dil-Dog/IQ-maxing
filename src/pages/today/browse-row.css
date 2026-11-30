@@ -1,0 +1,30 @@
+/* ABOUT THIS FILE
+   Today's Browse row: slow icon ticker and the dice key.
+*/
+/* v67: Browse row = slow icon ticker + dice key (random game) */
+.brx{display:flex;gap:8px;align-items:stretch}
+html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:56px}
+.brx .bt{display:grid;gap:2px;min-width:0;flex:1}
+.brx .bt b{font-weight:600;font-size:14px;color:var(--ink)}
+.brx .bt span{color:var(--muted);font-weight:400;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brx .ar{color:var(--muted);font-size:14px}
+.btick{flex:none;width:96px;height:30px;overflow:hidden;color:var(--ink);-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.btick>span{display:flex;gap:10px;width:max-content;height:100%;align-items:center;animation:btick 60s linear infinite}
+.btick .gico{width:22px;height:22px;flex:none}
+.btick .gico.r{color:var(--red)}
+@keyframes btick{to{transform:translateX(-50%)}}
+.dkey{all:unset;cursor:pointer;flex:none;width:56px;min-height:56px;border-radius:var(--r-s,8px);border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;perspective:220px;box-sizing:border-box}
+.dkey:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.die{width:24px;height:24px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg)}
+.die>i{position:absolute;inset:0;border-radius:5px;background:var(--panel);border:1.5px solid var(--ink);box-sizing:border-box;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.die>i u{width:4px;height:4px;border-radius:50%;background:var(--ink);place-self:center}
+.die>i u.r{background:var(--red);width:6px;height:6px}
+.die>i:nth-child(1){transform:translateZ(12px)}
+.die>i:nth-child(2){transform:rotateY(180deg) translateZ(12px)}
+.die>i:nth-child(3){transform:rotateY(90deg) translateZ(12px)}
+.die>i:nth-child(4){transform:rotateY(-90deg) translateZ(12px)}
+.die>i:nth-child(5){transform:rotateX(90deg) translateZ(12px)}
+.die>i:nth-child(6){transform:rotateX(-90deg) translateZ(12px)}
+.die.roll{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.btick>span{animation:none!important}}
+

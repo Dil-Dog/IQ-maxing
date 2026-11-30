@@ -1,0 +1,7 @@
+/* ABOUT THIS FILE
+   Leaderboard chip button.
+*/
+.lbchipb{border:0;font:inherit;font-size:14px;box-sizing:border-box;cursor:pointer;display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:36px;-webkit-tap-highlight-color:transparent}
+.lbchipb i{font-style:normal;color:var(--muted)}
+.lbchipb:active{transform:scale(.96)}
+.lbchipb:focus-visible{outline:2px solid var(--red);outline-offset:2px}

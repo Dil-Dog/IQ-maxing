@@ -1,0 +1,43 @@
+/* ABOUT THIS FILE
+   Progress: summary first, details on demand.
+*/
+/* ===== v73: Progress hierarchy ===== */
+.prog .plab{margin:18px 0 2px;font-family:var(--f-label);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-variation-settings:normal}
+/* skill overview: three across, shorter tiles */
+@media (max-width:999px){
+  .prog .pskills{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .prog .psk{padding:10px;row-gap:2px}
+  .prog .psk b{font-size:13px}
+  .prog .psk span:not(.dot){font-size:11px}
+  .prog .psk em{font-size:12px}
+}
+/* game cards: stats line only until opened */
+.prog .pcard.pg.fold{position:relative;cursor:pointer;padding:14px 16px}
+.prog .pcard.pg.fold .pstat{margin-bottom:0;padding-right:40px}
+.prog .pcard.pg.fold:not(.open) .pch{display:none}
+.prog .pcard.pg.fold.open .pch{margin-top:10px}
+.prog .pcard.pg.fold.open{padding-bottom:52px}
+.prog .pcard.pg .pmore{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--panel2);border:1px solid var(--line);transition:transform .2s var(--ease)}
+.prog .pcard.pg .pmore svg{width:18px;height:18px}
+.prog .pcard.pg.open .pmore{transform:rotate(180deg)}
+.prog .pcard.pg .pmore:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.prog .pgames{gap:8px}
+/* percentiles: one line each */
+#norms .ncurves{display:grid;grid-template-columns:1fr;gap:0;margin-top:4px}
+#norms .ncurve.fold{padding:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+#norms .ncurve.fold:first-child{border-top:0}
+#norms .nhead{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:48px;display:grid;grid-template-columns:1fr auto 20px;align-items:center;gap:12px}
+#norms .nhead b{font-size:14px;font-weight:600;color:var(--ink)}
+#norms .nhead em{font:700 18px var(--f-mono);font-style:normal;color:var(--ink)}
+#norms .nhead em small{font-size:11px;margin-left:1px;color:var(--muted)}
+#norms .nhead em.nil{color:var(--muted);font-weight:500}
+#norms .nhead svg{width:18px;height:18px;color:var(--muted);transition:transform .2s var(--ease)}
+#norms .ncurve.open .nhead svg{transform:rotate(180deg)}
+#norms .nhead:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
+#norms .ncurve.fold:not(.open) > :not(.nhead){display:none}
+#norms .ncurve.fold.open{padding-bottom:12px}
+#norms .nabout{border-top:1px solid var(--line);margin-top:2px}
+#norms .nab{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:36px;margin-top:10px;padding:0 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink)}
+#norms .nab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#norms .nabout:not(.open) .nbody{display:none}
+#norms .nabout.open .nab{background:var(--ink);color:var(--bg);border-color:var(--ink)}

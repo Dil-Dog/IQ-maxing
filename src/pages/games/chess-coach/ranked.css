@@ -1,0 +1,46 @@
+/* ABOUT THIS FILE
+   Look of Chess Coach's Ranked mode: rating card, opponent picker, ladder.
+*/
+/* v77 Ranked */
+.rkmode{align-self:stretch}
+.rkcard{padding:12px 16px}
+.rkhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.rkelo{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.rkelo b{font-family:var(--f-mono);font-size:32px;font-weight:700;line-height:1;color:var(--ink)}
+.rkelo em{font-style:normal;font-size:12px;color:var(--muted)}
+.rkspark{width:120px;height:32px;flex:none}
+.rkspark path{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.rkpick{display:grid;gap:4px;padding:12px}
+.rkph{display:flex;align-items:center;justify-content:space-between;padding:0 4px 4px}
+.rkre{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink);background:var(--panel2);border-radius:999px;padding:6px 12px;min-height:20px}
+.rkre:active{transform:scale(.96)}
+.rkopp{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;min-height:48px}
+.rkopp[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rkopp:focus-visible{outline:2px solid var(--red)}
+.rkopp .ccav{width:36px;height:36px;flex:none}
+.rkopp .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rkopp .nm b{font-size:14px;font-weight:700;color:var(--ink)}
+.rkopp .nm em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.rkopp .nm sup,.rklad sup{font-size:8px;margin-left:1px;color:var(--muted)}
+.rkopp .tg{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkopp .pts{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--f-mono);font-size:12px}
+.rk .up{color:var(--good)}.rk .dn,.ccover .dn{color:var(--bad)}
+.rknote{margin:0;font-size:12px;color:var(--muted);text-align:center}
+.rklinks{justify-content:center;gap:8px}
+.rk>.btn{align-self:center}
+.rklist{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:12px 16px}
+.rklad{display:flex;align-items:center;gap:12px;padding:8px 0;min-width:0}
+.rklad+.rklad{box-shadow:0 -1px 0 var(--line)}
+.rklad .ccav{width:32px;height:32px;flex:none}
+.rklad .r{font-family:var(--f-mono);font-size:13px;font-weight:700;width:40px;flex:none;color:var(--ink)}
+.rklad .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.rklad .nm b{font-size:14px}
+.rklad .nm em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rklad.me{color:var(--red)}
+.rklad.me .r,.rklad.me b{color:var(--red)}
+.rklad.me b{font-family:var(--f-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ccgame[disabled]{cursor:default}
+/* in a ranked game: no hint, no takeback, no eval bar */
+.cc-play.rk [data-a=hint],.cc-play.rk [data-a=back],.cc-play.rk .ccevbar{display:none!important}
+.cc-play.rk .ccbwrap>.board{grid-column:1/-1}
+.cc-play.rk .ccbar.me .nm em::after{content:" ranked";font-family:var(--f-label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-left:4px}

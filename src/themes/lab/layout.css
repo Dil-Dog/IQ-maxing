@@ -1,0 +1,151 @@
+/* ABOUT THIS FILE
+   The page layout (tab bar, Settings sheet) for phones, tablets and desktops.
+*/
+/* ===== Layout D. Scoped to html.lay-d, which is always on. ===== */
+#tabbar,#side,#statp,#sheet,#minibar{display:none}
+html.lay-d .top{display:none}
+.rg{position:relative;width:var(--sz);height:var(--sz);flex:none}
+.rg>svg{position:absolute;inset:0;width:100%;height:100%}
+.rg .glass{position:absolute;inset:12%;width:auto;aspect-ratio:auto;animation:float 6s ease-in-out infinite}
+.rg .ring{animation:draw 1.1s .5s var(--ease) backwards}
+.mtr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:10.5px;color:var(--muted)}
+.mtr div{display:grid;gap:4px;min-width:0}
+.mtr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtr i{display:block;height:3px;border-radius:2px;background:var(--track);position:relative;overflow:hidden}
+.mtr i::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--red);animation:grow 1s .6s var(--ease) backwards}
+.mtr em{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--ink)}
+.h2x .stat.r{border-left:0;border-right:2px solid var(--red);padding:0 10px 0 0;text-align:right}
+.h2x .h2sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.h2x .h2sub h3{font-size:20px;font-weight:900}
+.h2x .h2sub span{font-size:12.5px;color:var(--muted)}
+.h2x .h2main{display:grid;gap:18px}
+.gwrap .ghelp{display:none}
+.gmini{display:none}
+.chips2{display:flex;gap:6px;flex-wrap:wrap}
+.chips2 button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;color:var(--muted)}
+.chips2 button:hover{color:var(--ink);border-color:var(--muted)}
+.chips2 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gtitle{display:grid;gap:12px;margin:6px 0 4px}
+.gtitle h2{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:-.02em;line-height:.95}
+.gtitle h2 em{font-style:normal;color:var(--red)}
+/* settings sheet (both layouts, every width) */
+html.lay-d #sheet{display:block}
+#sheet[hidden]{display:none!important}
+#sheet{position:fixed;inset:0;z-index:150;font-family:var(--f-body);color:var(--ink)}
+#sheet .shbg{position:absolute;inset:0;background:rgba(10,10,12,.35);animation:fade .25s}
+#sheet .shp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);background:var(--panel);border-radius:24px 24px 0 0;padding:10px 20px max(22px,env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px rgba(0,0,0,.25);display:grid;gap:16px;animation:shup .38s var(--ease)}
+@keyframes shup{from{transform:translate(-50%,100%)}}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);justify-self:center}
+#sheet h3{font-size:22px;font-weight:900}
+#sheet .srow{display:grid;gap:8px}
+#sheet .srow>span{font-family:var(--f-label);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#sheet .srow small{font-size:12px;color:var(--muted);line-height:1.4}
+.seg2{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg2 button{all:unset;cursor:pointer;flex:1;text-align:center;border-radius:999px;padding:9px 8px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg2 button:focus-visible{outline:2px solid var(--red)}
+#sheet .done{all:unset;cursor:pointer;text-align:center;padding:12px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
+
+/* ---------- phone and tablet ---------- */
+@media (max-width:999px){
+  html.lay-d #tabbar{display:grid}
+  html.lay-d[data-scr="game"] #tabbar{display:none}
+  html.lay-d body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  html.lay-d[data-scr="game"] body{padding-bottom:0}
+  #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;grid-auto-flow:column;grid-auto-columns:1fr;padding:7px max(8px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);font-family:var(--f-body)}
+  #tabbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);padding:4px 0;-webkit-tap-highlight-color:transparent}
+  #tabbar button svg{width:24px;height:24px}
+  #tabbar button.on{color:var(--ink)}
+  #tabbar button.on svg{color:var(--red)}
+  #tabbar button:focus-visible{outline:2px solid var(--red);border-radius:10px}
+  #tabbar .startk{align-items:center;justify-content:flex-start}
+  #tabbar .startk b{width:64px;height:64px;margin-top:-30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:10.5px;letter-spacing:.1em;box-shadow:0 12px 24px rgba(var(--red-rgb),.42),0 0 0 5px var(--panel);transition:transform .2s var(--spring)}
+  #tabbar .startk:active b{transform:scale(.92)}
+  /* home */
+  .h2x{display:grid;gap:14px;padding-top:2px}
+  .h2head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .h2head .bn{font-size:17px}
+  .h2inst{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.05)}
+  html.lay-d .h2inst{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .h2main .eyebrow,.h2main .mega,.h2main .cta,.h2main .mtr{display:none}
+  html.lay-d .cat .grid{grid-template-columns:1fr}
+  /* E: skill rows scroll sideways, and a slim instrument bar takes over once the header scrolls away */
+  html.lay-d #minibar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 9px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:var(--f-body);transform:translateY(-110%);transition:transform .3s var(--ease)}
+  html.mini[data-scr="home"] #minibar,html.mini[data-scr="games"] #minibar{transform:none}
+  #minibar{cursor:pointer}
+  #minibar .mtr{flex:1;gap:6px;font-size:9px}
+  #minibar b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:15px;white-space:nowrap}
+  /* game screen: slim top bar, help behind "?", board as big as fits */
+  html.lay-d #app{min-height:100vh;min-height:100dvh}
+  html.lay-d[data-scr="game"] #app{display:flex;flex-direction:column;padding-top:6px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .gwrap{flex:1;display:flex;flex-direction:column}
+  .gwrap .gmain,html.lay-d .gwrap .gside{display:contents}
+  .gwrap .gbar{order:0;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin:0 0 8px}
+  .gwrap .gbar h2{grid-column:2;text-align:center;font-size:clamp(22px,6.4vw,28px)}
+  .gwrap .gbar>.chip{display:none}
+  .gwrap .gbar .back{grid-column:1;grid-row:1}
+  .gwrap .ghelp{all:unset;cursor:pointer;grid-column:3;grid-row:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:700;color:var(--ink)}
+  html.help .gwrap .ghelp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .gwrap .gmeta{grid-column:1/-1;justify-content:center;margin:0;width:auto}
+  .gwrap .gmeta:empty{display:none}
+  html.lay-d .gwrap .modes{order:1;justify-content:center;margin-bottom:8px}
+  html.lay-d .gwrap .howto{order:2;display:none}
+  html.lay-d.help .gwrap .howto{display:block;-webkit-line-clamp:unset}
+  html.lay-d .gwrap .howto::after{display:none}
+  .gwrap .stage{order:3;flex:1;padding-bottom:4px}
+  /* D: the controls drop to the bottom of the screen, in thumb reach */
+  
+  /* E: difficulty and how-to live in a pull-up sheet */
+}
+@media (max-width:999px) and (min-width:600px){
+  html.lay-d .cat .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h2x .picks{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* ---------- desktop ---------- */
+@media (min-width:1000px){
+  html.lay-d #side{display:flex}
+  html.lay-d body{padding-left:248px}
+  html.lay-d[data-scr="home"] body,html.lay-d[data-scr="games"] body{padding-right:300px}
+  html.lay-d[data-scr="home"] #statp,html.lay-d[data-scr="games"] #statp{display:grid}
+  html.lay-d .wrap{padding-left:36px;padding-right:36px;max-width:1240px}
+  #side{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:40;flex-direction:column;gap:3px;padding:22px 16px 18px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--panel) 62%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--f-body);color:var(--ink);overflow-y:auto}
+  #side .brand{padding:0 8px 16px}
+  #side .it{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;font-size:14px;color:var(--muted);font-weight:500;transition:background .15s,color .15s}
+  #side .it:hover{background:var(--panel2);color:var(--ink)}
+  #side .it:focus-visible{outline:2px solid var(--red)}
+  #side .it svg{width:18px;height:18px;flex:none}
+  #side .it.on{background:var(--ink);color:var(--bg)}
+  #side .it em{margin-left:auto;font-style:normal;font-family:var(--f-mono);font-size:11px;opacity:.6}
+  #side .grp{font-family:var(--f-label);font-size:8.5px;letter-spacing:.18em;color:var(--muted);padding:16px 12px 6px;text-transform:uppercase}
+  #side .sbot{margin-top:auto;display:flex;gap:8px;padding:12px 8px 0;align-items:center}
+  #side .sbot .chip{margin-left:auto}
+  #statp{position:fixed;right:0;top:0;bottom:0;width:300px;z-index:40;border-left:1px solid var(--line);background:color-mix(in srgb,var(--panel) 55%,transparent);padding:24px 22px;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr);font-family:var(--f-body);color:var(--ink);overflow-y:auto}
+  #statp .rg{justify-self:center}
+  #statp .readout{position:static;min-width:0;animation:none}
+  #statp .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #statp .three .stat b{font-size:19px}
+  #statp .btnC{justify-content:space-between;box-sizing:border-box}
+  .h2inst,.h2head{display:none}
+  .h2x{padding:20px 0 26px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .h2x .mega{font-size:clamp(44px,4.6vw,68px)}
+  html.lay-d .h2x .picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html.lay-d .h2x .pk{aspect-ratio:16/10}
+  .h2x .mtr{max-width:560px}
+  html.lay-d .h2x .mtr{display:none}
+  /* game: board on the left, a panel with help, difficulty and today's progress on the right */
+  .gwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start;padding-top:12px}
+  .gwrap .gbar{margin-top:0}
+  .gwrap .stage{align-items:center}
+  .gwrap .stage .board,.gwrap .stage .sd,.gwrap .stage .crowns,.gwrap .stage .trail{width:min(560px,calc(100vh - 290px))}
+  .gwrap .stage .pad:not(.cpad){width:min(560px,calc(100vh - 290px))}
+  .gwrap .gside{position:sticky;top:24px;display:grid;gap:16px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.05)}
+  .gwrap .gside .howto{margin:0}
+  .gwrap .gside .modes{margin:0}
+  .gmini{display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.35}
+  .gmini b{color:var(--ink)}
+  .gmini .btnC{margin-left:auto;padding:8px 8px 8px 14px;gap:10px;font-size:10px}
+  .gmini .btnC i{width:24px;height:24px}
+}
+:root[data-theme="dark"] #tabbar .startk b{box-shadow:0 12px 24px rgba(var(--red-rgb),.42),0 0 0 5px var(--panel)}
+@media (prefers-reduced-motion:reduce){#sheet .shp,#sheet .shbg{animation:none}#minibar{transition:none}}

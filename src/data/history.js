@@ -1,0 +1,66 @@
+/* ABOUT THIS FILE
+   Recording a round: score history (kept small by merging old rounds), streaks, played-today.
+*/
+/* v110 history compaction (Dylan 2026-11-29). A game's saved rounds stay under 200 entries forever:
+   entry 0 = the very first round, exact; the newest 100 rounds, exact; everything between = blocks
+   [tEnd, average, n, best, tStart] of 10 rounds, and when space runs out the oldest same-size blocks merge (10 -> 20 -> 40 ...).
+   best and plays live on the stat itself, so merging never loses a personal best. */
+const HIST_KEEP = 100, HIST_MAX = 200;
+const histN = e => e[2] || 1, histBest = e => e[2] ? e[3] : e[1];
+function histBlock(es, dir) {
+  const n = es.reduce((a, e) => a + histN(e), 0), sum = es.reduce((a, e) => a + e[1] * histN(e), 0);
+  const bs = es.map(histBest), best = dir === "lo" ? Math.min(...bs) : Math.max(...bs);
+  return [es[es.length - 1][0], sum / n, n, best, es[0][4] || es[0][0]];
+}
+function compactHist(h, dir) {
+  if (h.length <= HIST_MAX) return h;
+  const head = h[0], tail = h.slice(-HIST_KEEP), mid = h.slice(1, -HIST_KEEP), out = [];
+  let raw = [];
+  for (const e of mid) {
+    if (e[2]) { out.push(...raw); raw = []; out.push(e); continue; }
+    raw.push(e); if (raw.length === 10) { out.push(histBlock(raw, dir)); raw = []; }
+  }
+  out.push(...raw);
+  while (1 + out.length + tail.length > HIST_MAX) {
+    let pick = -1, size = Infinity;
+    for (let i = 0; i + 1 < out.length; i++) if (out[i][2] && out[i][2] === out[i + 1][2] && out[i][2] < size) { size = out[i][2]; pick = i; }
+    if (pick < 0) pick = 0;
+    out.splice(pick, 2, histBlock([out[pick], out[pick + 1]], dir));
+  }
+  return [head, ...out, ...tail];
+}
+/* rounds per day for the Progress activity grid; kept separately so compaction never thins it */
+function actMap() {
+  const d = S();
+  if (!d.act) { d.act = {}; Object.values(d.stats).forEach(s => (s.hist || []).forEach(e => { const k = todayKey(new Date(e[0])); d.act[k] = (d.act[k] || 0) + histN(e); })); }
+  return d.act;
+}
+/* x position of each entry by game number, so a 40-round block takes 40 rounds of width */
+function histPos(h) { let c = 0; return h.map(e => { const n = histN(e), p = c + (n - 1) / 2; c += n; return p; }); }
+
+function record(key, score, dir) {
+  const d = S(); const st = d.stats[key] || (d.stats[key] = { plays: 0, best: null, hist: [] });
+  st.plays++;
+  const isBest = st.best == null || (dir === "lo" ? score < st.best : score > st.best);
+  if (isBest) st.best = score;
+  actMap(); st.hist.push([Date.now(), score]); st.hist = compactHist(st.hist, dir); { const tk = todayKey(); d.act[tk] = (d.act[tk] || 0) + 1; }
+  const t = todayKey(); if (!d.days.includes(t)) { d.days.push(t); if (d.days.length > 400) d.days.shift(); }
+  Store.commit();
+  return { isBest, best: st.best, first: st.plays === 1 };
+}
+function streak() {
+  const days = S().days.slice().sort(); if (!days.length) return 0;
+  const t = todayKey(); let last = days[days.length - 1];
+  if (dayDiff(last, t) > 1) return 0;
+  let n = 1;
+  for (let i = days.length - 1; i > 0; i--) { if (dayDiff(days[i - 1], days[i]) === 1) n++; else break; }
+  return n;
+}
+const dayKeyOk = (id, k) => id === "mate" ? k === "mate.rush" : k === id || k.startsWith(id + ".");
+function playedToday(id) {
+  const t = todayKey();
+  return Object.entries(S().stats).some(([k, v]) => dayKeyOk(id, k) && v.hist.some(h => todayKey(new Date(h[0])) === t));
+}
+// a daily Mate Finder always opens in Puzzle Rush
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest('.pk[data-g="mate"],.btnC[data-g="mate"],.startk[data-g="mate"]')) { S().modes = S().modes || {}; S().modes.mate = "rush"; } }, true);
+
