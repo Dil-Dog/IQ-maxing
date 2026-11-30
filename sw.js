@@ -1,8 +1,8 @@
 /* IQ Maxing offline worker. The page itself comes from the network first (so a new version shows on the
    next launch), falling back to the saved copy offline. Other files are cache-first. Installs bypass the HTTP cache
    so a new worker never saves an old page. */
-const V = "iqm-859ac8e93f-n";
-const CORE = [["./", 2582354], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2582354], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
+const V = "iqm-1fa8c33675-n";
+const CORE = [["./", 2582528], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2582528], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));
 self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });

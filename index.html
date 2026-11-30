@@ -7834,7 +7834,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 126;
+window.IQM_VERSION = 127;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -9429,6 +9429,10 @@ html .tiles span:not(.win):not(.skp){animation-name:tileup!important}
 html .tiles span.used{animation:none!important}
 /* Ink in the Greek theme: a dark stone plate so the four ink colors read (the cream plaque washed out yellow) */
 html[data-skin]:not(#x) .inkword.plate{background:var(--wear,none),linear-gradient(175deg,#2A3542,#1B242F)!important;box-shadow:inset 0 -5px 0 #10161D!important}
+</style><style>
+/* v127 bug hunt */
+/* the Greek streak torch stayed on Lab's Today after switching back from Greek */
+html:not([data-skin]) .gktorch{display:none!important}
 </style><style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
