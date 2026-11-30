@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
-   Tab bar tap animations. This file continues the code from the file listed just before it in src/app.html.
+   Tab bar tap animations: a short motion on the icon you tap.
 */
+/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
    The bar is rebuilt on every route, so the tapped tab is re-marked after Chrome.paint. */
 (() => {
   let last = null;

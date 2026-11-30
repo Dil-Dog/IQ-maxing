@@ -7417,13 +7417,13 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
 #norms .nabout.open .nab{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <script>
-/* v73: volume slider, UI sounds, hierarchical Progress */
 (() => {
   /* ---------- "1 steps" -> "1 step" on results and Progress ---------- */
   [["sequence", "step"], ["span", "digit"], ["pairs", "move"]].forEach(([id, w]) => { const g = gameById(id); if (g) g.fmt = s => s + " " + w + (s === 1 ? "" : "s"); });
-
+})();
+(() => {
   /* ---------- volume: one master gain in front of the speakers ---------- */
-  const volOf = () => { const v = S().vol; return typeof v === "number" && v >= 0 && v <= 1 ? v : 1; };
+  const volOf = Sound.vol = () => { const v = S().vol; return typeof v === "number" && v >= 0 && v <= 1 ? v : 1; };
   const gainOf = v => v * v; // feels even across the slider
   const ctx0 = Sound.ctx.bind(Sound);
   Sound.ctx = function () {
@@ -7443,7 +7443,8 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
     if (this.master) try { this.master.gain.setTargetAtTime(gainOf(S().vol), this.ac.currentTime, 0.015); } catch (e) { this.master.gain.value = gainOf(S().vol); }
     if (save) Store.commit();
   };
-
+})();
+(() => {
   /* ---------- UI sounds ---------- */
   Object.assign(SFX.P, {
     // tab bar: a soft two-part detent, pitched per tab
@@ -7482,7 +7483,8 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
   }, true);
   // Escape closes Settings too
   document.addEventListener("keydown", e => { if (e.key === "Escape" && Chrome.els && !Chrome.els.sheet.hidden) SFX.p("ui.sheetdown"); }, true);
-
+})();
+(() => {
   /* ---------- volume slider in Settings ---------- */
   const open0 = Chrome.openSheet;
   Chrome.openSheet = function () {
@@ -7491,7 +7493,7 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
       const sh = this.els.sheet;
       const row = [...sh.querySelectorAll(".srow")].find(x => x.firstElementChild && x.firstElementChild.textContent === "Sound");
       if (row && !row.querySelector(".vol")) {
-        const v = Math.round(volOf() * 100), off = !Sound.on();
+        const v = Math.round(Sound.vol() * 100), off = !Sound.on();
         row.insertAdjacentHTML("beforeend", `<label class="vol${off ? " off" : ""}"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></span><input type="range" min="0" max="100" step="1" value="${v}" aria-label="Volume" style="--v:${v}%"${off ? " disabled" : ""}><b>${v}</b></label>`);
         const inp = row.querySelector(".vol input"), out = row.querySelector(".vol b");
         let lastPrev = 0;
@@ -7501,7 +7503,8 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
     } catch (e) {}
     return r;
   };
-
+})();
+(() => {
   /* ---------- Progress: summary first, details on demand ---------- */
   const NORM_KEYS = () => Object.keys(NORMS);
   function compactProgress() {
@@ -8535,7 +8538,8 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .cmpsum{margin:0;font-size:13px;color:var(--muted)}
 .cmpsum b{font:700 15px var(--f-mono);color:var(--ink)}
 </style>
-<script>/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
+<script>
+/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
    The bar is rebuilt on every route, so the tapped tab is re-marked after Chrome.paint. */
 (() => {
   let last = null;

@@ -1,13 +1,9 @@
 /* ABOUT THIS FILE
-   Master volume, and '1 steps' -> '1 step' wording fix.
+   Master volume: one gain in front of the speakers. Sound.vol() reads the saved volume, Sound.setVol() changes it.
 */
-/* v73: volume slider, UI sounds, hierarchical Progress */
 (() => {
-  /* ---------- "1 steps" -> "1 step" on results and Progress ---------- */
-  [["sequence", "step"], ["span", "digit"], ["pairs", "move"]].forEach(([id, w]) => { const g = gameById(id); if (g) g.fmt = s => s + " " + w + (s === 1 ? "" : "s"); });
-
   /* ---------- volume: one master gain in front of the speakers ---------- */
-  const volOf = () => { const v = S().vol; return typeof v === "number" && v >= 0 && v <= 1 ? v : 1; };
+  const volOf = Sound.vol = () => { const v = S().vol; return typeof v === "number" && v >= 0 && v <= 1 ? v : 1; };
   const gainOf = v => v * v; // feels even across the slider
   const ctx0 = Sound.ctx.bind(Sound);
   Sound.ctx = function () {
@@ -27,4 +23,4 @@
     if (this.master) try { this.master.gain.setTargetAtTime(gainOf(S().vol), this.ac.currentTime, 0.015); } catch (e) { this.master.gain.value = gainOf(S().vol); }
     if (save) Store.commit();
   };
-
+})();

@@ -10,6 +10,7 @@ What it makes:
 How it works (no magic):
   1. Read src/app.html, the skeleton of the page.
   2. Replace every line "@include some/file.js" with that file, minus its ABOUT THIS FILE note.
+     A file can list its own parts the same way (the chess engine, Chess Coach and the online code do).
   3. Replace {{base64 ...}}, {{svg-url ...}}, {{svg-url-plain ...}} and {{json-string ...}} with the
      picture or font from src/assets/, written the way a web page can carry it inline.
   4. For the Home Screen copy, swap the online fonts and chess.js for the local copies and add src/home-app/.
@@ -52,6 +53,8 @@ def asset(match):
 def include(match):
     path = match.group(1)
     text = strip_about(path, read(path))
+    # a file may itself be made of parts: its own @include lines are filled in the same way
+    text = re.sub(r"^@include (\S+)\n", include, text, flags=re.M)
     return re.sub(r"\{\{([a-z0-9-]+) ([^ }]+)\}\}", asset, text)
 
 
@@ -107,8 +110,13 @@ def write(path, text):
 
 def check_rules():
     """Dylan's rules, checked on every build: no file over 300 lines, every file says what it does, nothing left unused."""
-    used = set(re.findall(r"^@include (\S+)$", read("app.html"), flags=re.M)) | {"app.html"}
+    used = {"app.html"}
     problems = []
+    for folder, _, names in os.walk(SRC):
+        for name in names:
+            if name.endswith((".html", ".js", ".css")):
+                rel = os.path.relpath(os.path.join(folder, name), SRC).replace(os.sep, "/")
+                used |= set(re.findall(r"^@include (\S+)$", read(rel), flags=re.M))
     for folder, _, names in os.walk(SRC):
         for name in names:
             path = os.path.relpath(os.path.join(folder, name), SRC).replace(os.sep, "/")

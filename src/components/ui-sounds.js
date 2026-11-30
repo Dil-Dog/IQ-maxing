@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
-   Sounds for menus and buttons. This file continues the code from the file listed just before it in src/app.html.
+   Sounds for menus and buttons.
 */
+(() => {
   /* ---------- UI sounds ---------- */
   Object.assign(SFX.P, {
     // tab bar: a soft two-part detent, pitched per tab
@@ -39,4 +40,4 @@
   }, true);
   // Escape closes Settings too
   document.addEventListener("keydown", e => { if (e.key === "Escape" && Chrome.els && !Chrome.els.sheet.hidden) SFX.p("ui.sheetdown"); }, true);
-
+})();

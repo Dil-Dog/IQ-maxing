@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Sending scores to the leaderboard. This file continues the code from the file listed just before it in src/app.html.
+   Online: sending scores to the leaderboard. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- scores ---- */
   const pend = {};

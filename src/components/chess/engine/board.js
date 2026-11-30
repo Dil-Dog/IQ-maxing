@@ -1,10 +1,6 @@
 /* ABOUT THIS FILE
-   The app's own chess engine, part 1: the board, moves, making and undoing moves.
+   Chess engine: the board, move generation, making and undoing moves. Part of engine.js: it shares that file's variables, so engine.js lists it instead of app.html.
 */
-/* Lab chess engine: 0x88 board, alpha-beta with PVS, TT, null move, LMR, quiescence.
-   Written as one function so it can run inside a Web Worker (built from its source) or on the main thread. */
-function LabEngine() {
-  "use strict";
   const WHITE = 0, BLACK = 1;
   const P = 1, N = 2, B = 3, R = 4, Q = 5, K = 6;
   const VAL = [0, 100, 320, 330, 500, 900, 0];

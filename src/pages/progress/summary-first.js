@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
-   Progress: summary first, details on demand. This file continues the code from the file listed just before it in src/app.html.
+   Progress: summary first, details on demand.
 */
+(() => {
   /* ---------- Progress: summary first, details on demand ---------- */
   const NORM_KEYS = () => Object.keys(NORMS);
   function compactProgress() {

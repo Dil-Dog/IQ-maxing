@@ -75,11 +75,23 @@ Progress lives in `localStorage` key `iqmax.v1` (and other `iqmax.*` keys) and i
 `data/users/<id>/progress`. Never rename or reshape saved fields without a one-time migration (see
 `boot.js` for an example), and never clear data a player did not ask to clear.
 
+## Files made of parts
+
+Three pieces of code share many variables, so their files list their own parts with `@include` lines,
+the same way `src/app.html` does:
+
+- `components/chess/engine.js` (the chess engine): it must stay one function, because `engines.js`
+  copies its source into a background worker. Parts are in `components/chess/engine/`.
+- `pages/games/chess-coach/coach.js` (Chess Coach): its screens share the saved coach data.
+- `data/cloud/online.js` (leaderboards, friends, saved chess games): its parts share the connection.
+
+A part file's ABOUT note names the file that lists it. Every other file stands on its own.
+
 ## How this code was organized (2026-11-30)
 
 Until v129 the app was built by stacking patch scripts (`/mnt/project-files/app-src/fixNN/fix.py`) onto
-one big HTML file. On 2026-11-30 the v129 page was split into `src/` exactly as it was: building `src/`
-gives a page that is byte-for-byte identical to v129. That is why some files are named after a feature
-that was added later on top of an earlier one, and why about 20 files continue code from the file listed
-before them (their ABOUT note says so). Tidying those into cleaner single files is welcome, one small,
-tested step at a time. The old `fixNN` patch folders are history only: do not add new ones.
+one big HTML file. On 2026-11-30 the v129 page was split into `src/` exactly as it was (building `src/` gave
+a page byte-for-byte identical to v129), then the files that only continued the previous file were turned
+into the parts above or into stand-alone files. Some files are still named after a feature that was added
+on top of an earlier one; tidying them is welcome, one small, tested step at a time. The old `fixNN`
+patch folders are history only: do not add new ones.

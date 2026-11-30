@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Joining the leaderboard with a name. This file continues the code from the file listed just before it in src/app.html.
+   Online: joining the leaderboard with a name. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- joining ---- */
   async function join(name) {

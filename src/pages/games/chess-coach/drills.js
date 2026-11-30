@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach drills: positions from your own mistakes. This file continues the code from the file listed just before it in src/app.html.
+   Chess Coach drills: positions from your own mistakes. Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= DRILLS: positions from your own mistakes ================= */
     function drill() {
@@ -30,8 +30,3 @@
         if (a === "next") drill(); if (a === "lobby") lobby();
       };
     }
-    window.IQ_cc = { C, lobby, review, newGame, drill, Eng };
-    lobby();
-  }
-});
-

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The leaderboard line under each result. This file continues the code from the file listed just before it in src/app.html.
+   The leaderboard line under each result. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- line under each result ---- */
   async function result(el, key) {
