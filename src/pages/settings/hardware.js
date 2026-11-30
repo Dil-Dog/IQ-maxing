@@ -53,6 +53,7 @@
       if (row.querySelector("[data-accent-set]")) dial(row);
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"]);
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
+      else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-skin-set]")) sw(row, "data-skin-set", ["lab", "Lab"], ["greek", "Greek"]);
     }); };
 })();

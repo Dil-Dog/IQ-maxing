@@ -11,6 +11,7 @@ const Chrome = {
       const ac = e.target.closest("[data-accent-set]"); if (ac) { S().accent = ac.dataset.accentSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const th = e.target.closest("[data-theme-set]"); if (th) { S().theme = th.dataset.themeSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const sn = e.target.closest("[data-snd-set]"); if (sn) { S().muted = sn.dataset.sndSet === "off"; Store.commit(); Sound.paint(); if (!S().muted) Sound.play("good"); this.paint(); this.openSheet(); return; }
+      const hp = e.target.closest("[data-hap-set]"); if (hp) { S().haptics = hp.dataset.hapSet === "on"; Store.commit(); this.paint(); this.openSheet(); return; }
       if (e.target.closest("[data-settings]")) { this.openSheet(); return; }
       const t = e.target.closest("[data-tab]"); if (t) { const h = t.dataset.tab; pendingCat = null; if (location.hash.slice(1) === h) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); else location.hash = h; return; }
       const g = e.target.closest("[data-g]"); if (g) { go(g.dataset.g, g); return; }
@@ -23,12 +24,13 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    const t = themeNow(), on = Sound.on();
+    const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
       <div class="srow"><span>Color</span><div class="seg2">${[["red", "Red", "#E5242C"], ["navy", "Navy", "#1E3A8A"], ["violet", "Violet", "#6D28D9"]].map(([k, n, c]) => `<button data-accent-set="${k}" aria-pressed="${(S().accent || "red") === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="srow"><span>Appearance</span><div class="seg2">${b("data-theme-set", "light", t, "Light")}${b("data-theme-set", "dark", t, "Dark")}</div></div>
       <div class="srow"><span>Sound</span><div class="seg2">${b("data-snd-set", "on", on ? "on" : "off", "On")}${b("data-snd-set", "off", on ? "on" : "off", "Off")}</div></div>
+      <div class="srow"><span>Haptics</span><div class="seg2">${b("data-hap-set", "on", hap, "On")}${b("data-hap-set", "off", hap, "Off")}</div></div>
       <div class="srow"><span>Progress</span><small id="sprog">${progNote()}</small></div>
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
