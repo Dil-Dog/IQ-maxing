@@ -42,8 +42,9 @@ const CC_RK_LAST = ["Ashby", "Bellamy", "Brandt", "Calder", "Crane", "Dahl", "El
 const CC_RK_N = 1000;
 function ccRkRng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // the strength dial: rating -> engine settings. Ratings are provisional until the dial is measured (phase 2).
-// measured: [dial setting, Elo it played at] (Stockfish 16 anchored; flat stretches merged to their middle)
-const CC_RK_CAL = [[100, -554], [250, -417], [400, -226], [600, -36], [700, 266], [800, 468], [900, 648], [1000, 765], [1100, 1103], [1200, 1316], [1300, 1437], [1400, 1492], [1500, 1595], [1600, 1707], [1700, 1959], [1800, 2106], [2019, 2267], [2400, 2268], [2435, 2327], [2449, 2451], [2484, 2496], [2526, 2639], [2602, 2763], [2692, 2914], [2735, 2971], [2741, 3014], [2800, 3252], [3000, 3570]];
+// measured: [dial setting, Elo it played at] (Stockfish 16 anchored, 2,200 games on v130, app-src/cal2/).
+// Above 2292 the table jumps from the built-in engine (dial 1900) to the Stockfish dials (2436+), skipping the flat stretch between.
+const CC_RK_CAL = [[100, -652], [250, -581], [400, -399], [500, -282], [600, -94], [750, 168], [900, 648], [1000, 776], [1100, 924], [1200, 1226], [1300, 1317], [1400, 1540], [1500, 1625], [1600, 1693], [1700, 1932], [1800, 2185], [1900, 2292], [2436, 2293], [2500, 2398], [2600, 2666], [2700, 2877], [2800, 3130], [2900, 3319], [3000, 3545]];
 function ccRkDialFor(R) {
   const T = CC_RK_CAL; if (R <= T[0][1]) return T[0][0];
   for (let i = 1; i < T.length; i++) if (R <= T[i][1]) { const [d0, e0] = T[i - 1], [d1, e1] = T[i]; return d0 + (d1 - d0) * (R - e0) / (e1 - e0); }
