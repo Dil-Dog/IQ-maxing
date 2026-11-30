@@ -1040,7 +1040,7 @@ html.lay-d #sheet{display:block}
   html.lay-d .gwrap .howto::after{display:none}
   .gwrap .stage{order:3;flex:1;padding-bottom:4px}
   /* D: the controls drop to the bottom of the screen, in thumb reach */
-  html.lay-d .gwrap .stage>.pad,html.lay-d .gwrap .stage>.inkbtns,html.lay-d .gwrap .stage>.opts,html.lay-d .gwrap .stage>.vopts,html.lay-d .gwrap .stage>.fopts,html.lay-d .gwrap .stage>.row:last-child,html.lay-d .gwrap .stage>form.row{margin-top:auto}
+  
   /* E: difficulty and how-to live in a pull-up sheet */
 }
 @media (max-width:999px) and (min-width:600px){
@@ -1629,7 +1629,7 @@ html .cpad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--key-
 @media (prefers-reduced-motion:reduce){.uslots i.f{animation:none}}
 
 :root[data-theme="dark"] .plate,:root[data-theme="dark"] .seq,:root[data-theme="dark"] .vq.veq,:root[data-theme="dark"] .ckey{box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12)}
-html #ul{margin-top:auto}html #uf{margin-top:0}
+
 .kpad button svg{width:26px;height:26px}
 html .skt b{font-variation-settings:"wdth" 100;letter-spacing:0;font-size:clamp(10px,3.2vw,13px);text-overflow:clip}
 
@@ -5293,7 +5293,7 @@ G({
     let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
     stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is">Score 0</div><div class="inkword plate" id="iw"></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}</button>`).join("")}</div>`;
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
-    function next() { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.textContent = w[0]; iw.style.color = ink[2]; FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); shownAt = performance.now(); }
+    function next() { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.textContent = w[0]; iw.style.setProperty("color", ink[2], "important"); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); shownAt = performance.now(); }
     $("#ib", stage).onclick = e => {
       const b = e.target.closest("[data-c]"); if (!b) return;
       if (b.dataset.c === cur) { ok++; FX.ring(b, getComputedStyle(iw).color, 1.25, 420); SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(b.dataset.c), n: combo.n + 1 }); pts += combo.hit(iw); rts.push(performance.now() - shownAt); } else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); iw.classList.remove("flash-bad"); void iw.offsetWidth; iw.classList.add("flash-bad"); const rb = $(`[data-c="${cur}"]`, $("#ib", stage)), col = getComputedStyle(iw).color; if (rb) { rb.style.setProperty("--ic", col); rb.classList.remove("inkans"); void rb.offsetWidth; rb.classList.add("inkans"); FX.ring(rb, col, 1.2, 420); } }
@@ -6369,7 +6369,7 @@ const NORMS = {
   "pairs.16": { mean: 15.7, sd: 4.0, lo: true, src: "barik", test: "16-card Concentration game", unit: "moves", note: "Close match: a move is two flips in both. Fewer is better." },
   schulte: { mean: 22.93, sd: 6.87, lo: true, src: "tombaugh", test: "Trail Making Test A (1 to 25 in order)", unit: "s", note: "Estimate: the published test draws a pencil line between scattered circles, and tapping a grid is usually faster. Ages 18–24." },
   coach: { mean: 1363, sd: 390, cur: () => S().coach && S().coach.rating, src: "lichess", test: "Lichess rapid rating pool", note: "Estimate: your Coach rating comes from bots tuned to engine Elo, which runs closer to FIDE than Lichess, so this percentile probably reads a little low." },
-  mate: { mean: 1760, sd: 416, cur: () => S().chess && S().chess.rating, src: "lsample", test: "Lichess puzzle ratings (own sample)", note: "Estimate from a sample of real Lichess players taken for this app, not a published norm. Mate Finder only shows mates, which tend to be easier for their rating." },
+  mate: { mean: 1760, sd: 416, cur: () => S().chess && S().stats && S().stats.mate ? S().chess.rating : null, src: "lsample", test: "Lichess puzzle ratings (own sample)", note: "Estimate from a sample of real Lichess players taken for this app, not a published norm. Mate Finder only shows mates, which tend to be easier for their rating." },
   coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster.", raw: true },
 };
 const NO_NORM = {
@@ -7834,7 +7834,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 125;
+window.IQM_VERSION = 126;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7891,6 +7891,7 @@ html body .stage .plate{position:relative}
   const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .mx, .fopts, .rot";
   const PLATE = ".digit.plate, .prob.plate, .inkword.plate, .stage > .seq";
   const PAD = ".kpad, .cpad";
+  const HEAD = ".timerbar, .status, .combo, .lvstrip, .nbar, .modes, .gaps";
   let busy = false, raf = 0;
   const phone = () => innerWidth < 700;
   // layout positions (offsetTop/offsetHeight) so entrance animations that scale or slide things don't fool the measure
@@ -7909,6 +7910,7 @@ html body .stage .plate{position:relative}
     busy = true;
     try {
       let pad = 0; for (let el = stage; el && el !== document.documentElement; el = el.parentElement) { const cs = getComputedStyle(el); pad += parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + (el === stage ? 0 : parseFloat(cs.marginBottom) || 0); }
+      stage.querySelectorAll("[data-ctr]").forEach(c => { c.style.marginTop = ""; delete c.dataset.ctr; });
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
       const maxW = innerWidth - 24;
@@ -7925,7 +7927,7 @@ html body .stage .plate{position:relative}
           if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { board.style.width = nw + "px"; board.style.maxWidth = "none"; board.style.flex = "none"; gap -= (nw - r.width) * ratio; } }
           if (gap > 8 && keys && !keys.classList.contains("cpad")) { const btn = keys.querySelector("button"), rows = Math.ceil(keys.querySelectorAll("button").length / 3); if (btn && rows) { const h = btn.offsetHeight, nh = Math.min(72, h + gap / rows); if (nh > h + 1) { keys.style.setProperty("--fitk", nh + "px"); keys.classList.add("fitk"); keys.style.width = "min(92vw,380px)"; gap -= (nh - h) * rows; } } }
           // still empty below a full-width board: center the game in the space instead of leaving it all at the bottom
-          if (gap > 40 && board && !keys && !board.dataset.ctr) { board.dataset.ctr = 1; board.style.marginTop = Math.min(140, gap / 2) + "px"; }
+          if (gap > 40 && ![...stage.querySelectorAll(".kform")].some(f => !f.offsetHeight)) { const lead = [...stage.children].find(c => c.offsetHeight && !c.matches(HEAD)); if (lead) { lead.dataset.ctr = 1; lead.style.marginTop = Math.round(Math.min(board && !keys ? 140 : 110, gap / 2)) + "px"; } }
           break;
         }
       }
@@ -9420,6 +9422,14 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
 })();
 
 </script><style>
+/* v126 layout sweep */
+/* Unscramble keys: slide in without fading, so a stalled animation can never hide a letter */
+@keyframes tileup{from{transform:translateY(8px)}to{transform:none}}
+html .tiles span:not(.win):not(.skp){animation-name:tileup!important}
+html .tiles span.used{animation:none!important}
+/* Ink in the Greek theme: a dark stone plate so the four ink colors read (the cream plaque washed out yellow) */
+html[data-skin]:not(#x) .inkword.plate{background:var(--wear,none),linear-gradient(175deg,#2A3542,#1B242F)!important;box-shadow:inset 0 -5px 0 #10161D!important}
+</style><style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
 #upd .ut{display:flex;justify-content:space-between;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
