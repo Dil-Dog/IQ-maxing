@@ -6,8 +6,8 @@ const Sound = {
   ac: null,
   on() { return !S().muted; },
   ctx() {
-    if (!this.ac) { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { this.ac = new A(); } catch (e) { return null; } }
-    if (this.ac.state !== "running" && this.ac.state !== "closed") { try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} this.ac.resume(); }
+    if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { this.ac = new A(); } catch (e) { return null; } }
+    if (this.ac.state !== "running" && this.ac.state !== "closed") this.ac.resume();
     return this.ac;
   },
   tone(f, at, dur, type = "sine", vol = 0.07) {

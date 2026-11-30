@@ -5397,8 +5397,8 @@ const Sound = {
   ac: null,
   on() { return !S().muted; },
   ctx() {
-    if (!this.ac) { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { this.ac = new A(); } catch (e) { return null; } }
-    if (this.ac.state !== "running" && this.ac.state !== "closed") { try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {} this.ac.resume(); }
+    if (!this.ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { this.ac = new A(); } catch (e) { return null; } }
+    if (this.ac.state !== "running" && this.ac.state !== "closed") this.ac.resume();
     return this.ac;
   },
   tone(f, at, dur, type = "sine", vol = 0.07) {
@@ -5447,6 +5447,24 @@ const Sound = {
   }
 };
 
+(() => {
+  const QUIET_MS = 6000;
+  const ambient = () => { try { if (navigator.audioSession && navigator.audioSession.type !== "ambient") navigator.audioSession.type = "ambient"; } catch (e) {} };
+  const sleep = () => { const a = Sound.ac; if (a && a.state === "running") try { a.suspend(); } catch (e) {} };
+  let quiet = 0;
+  ambient();
+  const ctx0 = Sound.ctx.bind(Sound);
+  Sound.ctx = function () {
+    ambient();
+    const a = ctx0();
+    clearTimeout(quiet); quiet = setTimeout(sleep, QUIET_MS);
+    return a;
+  };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) sleep(); });
+  addEventListener("pagehide", sleep);
+  // never claim the lock-screen media controls
+  try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; } } catch (e) {}
+})();
 /* ---------- game sounds: each game has its own voice ---------- */
 const SFX = {
   last: {},
@@ -7936,7 +7954,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 135;
+window.IQM_VERSION = 136;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
