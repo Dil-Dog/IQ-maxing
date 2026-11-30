@@ -5141,42 +5141,46 @@ G({
   }
 });
 
-/* ---------- Echo Grid (sequence memory) ---------- */
+/* ---------- Echo Grid (Corsi block span) ---------- */
+// Follows the Corsi block-tapping task as run on a tablet in eCorsi (Brunetti et al. 2014): 9 squares,
+// a new pattern every try with no square used twice, 500 ms flashes one per second, start at 2,
+// two tries per length (either one right moves you up), stop after both tries at a length are missed.
 G({
   id: "sequence", name: "Echo Grid", cat: "memory", dir: "hi",
-  blurb: "Watch the squares flash, then repeat the sequence. It grows by one each round until you slip.",
-  how: "Watch, then tap the squares in the same order. Every game starts at level 1, and the grid grows to 4×4 once you reach 7 steps.",
+  blurb: "Watch the squares flash, then tap them in the same order. A new pattern each time, one square longer after every success.",
+  how: "Works like the Corsi block test. Starts at 2 squares, one flash a second. Each length gives you two tries with new patterns: get either one right to move up, miss both and the game ends. Your score is the longest pattern you repeated.",
   fmt: s => s + " steps", statLabel: "Longest",
   mount(stage, ctx) {
-    const seq = []; let n = 3, pos = 0, input = false;
-    const tiles = m => Array.from({ length: m * m }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("");
-    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${tiles(3)}</div>`;
-    const qg = $("#qg", stage), qs = $("#qs", stage); let cells = $$("button", qg);
+    let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false;
+    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
+    const qg = $("#qg", stage), qs = $("#qs", stage), cells = $$("button", qg);
     function round() {
-      let w = 500;
-      if (n === 3 && seq.length + 1 >= 7) { // the grid grows to 4x4 at level 7; earlier squares keep their spots
-        for (let j = 0; j < seq.length; j++) seq[j] = Math.floor(seq[j] / 3) * 4 + seq[j] % 3;
-        n = 4; qg.style.gridTemplateColumns = "repeat(4,1fr)"; qg.innerHTML = tiles(4); cells = $$("button", qg); w = 1500;
-      }
-      seq.push(rnd(0, n * n - 1)); pos = 0; input = false;
-      qs.textContent = w > 500 ? `Level ${seq.length} · the grid grows to 4×4` : `Level ${seq.length} · watch`; qs.className = "status";
-      const on = Math.max(260, 520 - seq.length * 15), gap = 180;
-      seq.forEach((k, j) => { ctx.t(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.RED, 0.16), { duration: 380 }); }, w + j * (on + gap)); ctx.t(() => cells[k].classList.remove("lit"), w + j * (on + gap) + on); });
-      ctx.t(() => { input = true; qs.textContent = `Level ${seq.length} · your turn`; }, w + seq.length * (on + gap));
+      cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
+      seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
+      qs.textContent = `${len} squares · ${tries ? "second try, new pattern" : "watch"}`; qs.className = "status";
+      const w = 600, on = 500, ioi = 1000;
+      seq.forEach((k, j) => { ctx.t(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.RED, 0.16), { duration: 380 }); }, w + j * ioi); ctx.t(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
+      ctx.t(() => { input = true; qs.textContent = `${len} squares · your turn`; }, w + (len - 1) * ioi + on);
     }
     qg.onclick = e => {
       const b = e.target.closest("[data-k]"); if (!b || !input) return; const k = +b.dataset.k;
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => b.classList.remove("lit"), 180);
-      if (k !== seq[pos]) { input = false; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad"); qs.textContent = "Wrong square. Here's the pattern"; qs.className = "status bad";
+      if (k !== seq[pos]) { input = false; tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
+        const last = tries >= 2; qs.textContent = last ? "Missed both tries. Here's the pattern" : "Wrong square. Here's the pattern"; qs.className = "status bad";
         const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 500);
         seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; c.classList.add("lit"); if (j === pos) c.classList.add("miss");
           let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }
           const i = document.createElement("i"); i.textContent = j + 1; if (j === pos) i.className = "m"; t.appendChild(i); t.dataset.n = t.children.length;
           SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 700 + j * gap));
-        ctx.t(() => ctx.done(seq.length - 1, `Slipped at level ${seq.length}`), 700 + seq.length * gap + 1500); return; }
-      pos++; if (pos === seq.length) { input = false; qs.textContent = "Correct"; qs.className = "status good"; ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45)); ctx.t(round, 700); }
+        const after = 700 + seq.length * gap + 1500;
+        if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
+        else ctx.t(round, after);
+        return; }
+      pos++; if (pos === seq.length) { input = false; best = len; tries = 0; qs.textContent = "Correct"; qs.className = "status good"; ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
+        if (len >= 9) { ctx.t(() => ctx.done(9, "All 9 squares: the longest possible span"), 900); return; }
+        len++; ctx.t(round, 700); }
     };
-    window.IQ_test = { seq };
+    window.IQ_test = { get seq() { return seq; } };
     round();
   }
 });
@@ -5185,7 +5189,7 @@ G({
 G({
   id: "span", name: "Digit Span", cat: "memory", dir: "hi",
   blurb: "Digits appear one at a time. Type them back. Backward mode makes you reverse them.",
-  how: "Each correct answer adds a digit. You get two misses. Every game starts at 3 digits.",
+  how: "Each correct answer adds a digit. You get two tries at each length: miss both and the game ends, as in the standard test. Every game starts at 3 digits.",
   modes: [{ k: "fwd", label: "Forward" }, { k: "back", label: "Backward" }],
   fmt: s => s + " digits", statLabel: "Longest span",
   mount(stage, ctx) {
@@ -5194,7 +5198,7 @@ G({
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     function round() {
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
-      df.hidden = true; ds.textContent = `${len} digits · ${lives} ${lives === 1 ? "life" : "lives"} left`; ds.className = "status";
+      df.hidden = true; ds.textContent = `${len} digits · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { ctx.t(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); ctx.t(() => dd.textContent = "", 600 + k * 1000 + 750); });
       ctx.t(() => { df.hidden = false; da.value = ""; da.focus(); dd.textContent = "?"; de.textContent = back ? "Type them in reverse order" : "Type them in order"; }, 600 + len * 1000);
     }
@@ -5202,14 +5206,14 @@ G({
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true; dd.textContent = "";
       SFX.p(ok ? "span.ok" : "span.no"); if (ok) FX.pop(ds, 1.12); else FX.shake(ds);
-      if (ok) { best = len; len++; ds.textContent = "Correct"; ds.className = "status good"; de.textContent = ""; }
+      if (ok) { best = len; len++; lives = 2; ds.textContent = "Correct"; ds.className = "status good"; de.textContent = ""; }
       else { lives--; ds.textContent = `It was ${want}`; ds.className = "status bad"; }
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
         de.innerHTML = `<div class="dcmp"><span class="dl">Answer</span><div>${[...want].map(d => `<i>${d}</i>`).join("")}</div><span class="dl">You</span><div>${Array.from({ length: n }, (_, k) => `<i class="${you[k] === want[k] ? "y" : "n"}">${you[k] || "·"}</i>`).join("")}</div></div>`;
         const rows = $$(".dcmp div", de); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
         extra = n * st + 1500; }
-      if (lives <= 0) { ctx.t(() => ctx.done(best, `Two misses at ${len} digits`), 1200 + extra); return; }
+      if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }
       ctx.t(() => { de.textContent = ""; round(); }, 1300 + extra);
     };
     window.IQ_test = { get cur() { return cur; } };
@@ -6352,25 +6356,25 @@ G({
 // Only games whose score measures the same thing as a published test get a percentile. Everything else is
 // compared with your own past rounds instead. Each norm keeps its source so the app never shows a made-up number.
 const NORM_SRC = {
-  kessels: { cite: "Kessels, van Zandvoort, Postma, Kappelle & de Haan (2000). The Corsi Block-Tapping Task: standardization and normative data. Applied Neuropsychology 7(4), 252–258.", via: "Quoted by PsyToolkit's Corsi task page", url: "https://www.psytoolkit.org/experiment-library/corsi.html" },
   woods: { cite: "Woods, Kishiyama, Yund, Herron, Edwards, Poliva, Hink & Reed (2011). Improving digit span assessment of short-term verbal memory. Journal of Clinical and Experimental Neuropsychology 33(1), 101–111. Experiment 2, Table 6: 763 adults aged 18–65, two-error maximum span.", via: "Free author copy on PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2978794/" },
   kiely: { cite: "Kiely, Butterworth, Watson & Wooden (2014). The Symbol Digit Modalities Test: normative data from a large nationally representative sample of Australians. Archives of Clinical Neuropsychology 29(8), 767–775. n = 14,456.", via: "Ages 20–34, men and women averaged", url: "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/86926e55-1503-43fd-b621-05b4969855b4/content" },
 };
 Object.assign(NORM_SRC, {
+  ecorsi: { cite: "Brunetti, Del Gatto & Delogu (2014). eCorsi: implementation and testing of the Corsi block-tapping task for digital tablets. Frontiers in Psychology 5:939. Table 1, forward span, 73 young adults (mean age 21.6), iPad, 500 ms flashes one per second, two tries per length.", via: "Free from Frontiers", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.00939/full" },
   barik: { cite: "Barik, Chakraborty, Harrison, Roberts & St. Amant (2013). Speed/Accuracy Tradeoff in ACT-R Models of the Concentration Game. North Carolina State University. 168 adults, mean age 30, 16-card game, told to be accurate.", via: "Free PDF from NC State", url: "https://ciigar.csc.ncsu.edu/files/bib/Barik2013-ConcentrationACTR.pdf" },
   tombaugh: { cite: "Tombaugh (2004). Trail Making Test A and B: normative data stratified by age and education. Archives of Clinical Neuropsychology 19(2), 203–214. Table 2, ages 18–24, n = 155.", via: "Free copy hosted by the Indian Academy of Neurology", url: "https://www.ianindia.org/uploads/files/TMT.norms.pdf" },
   lichess: { cite: "Lichess weekly rapid rating distribution, 587,964 players with an established rating, read 27 Nov 2026. Mean and SD computed from its 25-point bins.", via: "lichess.org rating stats", url: "https://lichess.org/stat/rating/distribution/rapid" },
   lsample: { cite: "Own sample, not a published norm: puzzle ratings of 3,623 Lichess players drawn at random from the 2026 Summer Marathon arena (20 or more puzzles played), read from the Lichess API on 27 Nov 2026. Raw mean 1961, SD 422; marathon players are stronger than average, so it was adjusted to the whole site with the sample's puzzle-vs-blitz fit (r = 0.73) applied to the site's blitz distribution.", via: "Lichess has no published puzzle-rating table", url: "https://lichess.org/stat/rating/distribution/blitz" },
 });
 const NORMS = {
-  "span.fwd": { mean: 6.35, sd: 1.15, src: "woods", test: "forward digit span", note: "Estimate: the study read digits aloud, and stopped after two misses at the same length." },
-  "span.back": { mean: 4.61, sd: 1.22, src: "woods", test: "backward digit span", note: "Estimate: the study read digits aloud, and stopped after two misses at the same length." },
-  sequence: { mean: 6.2, sd: 1.3, src: "kessels", test: "Corsi block span", note: "Estimate: Echo Grid uses a regular grid instead of scattered blocks." },
+  "span.fwd": { mean: 6.35, sd: 1.15, src: "woods", test: "forward digit span", note: "Estimate: the study read the digits aloud, and the app shows them on screen." },
+  "span.back": { mean: 4.61, sd: 1.22, src: "woods", test: "backward digit span", note: "Estimate: the study read the digits aloud, and the app shows them on screen." },
+  sequence: { mean: 6.11, sd: 0.80, src: "ecorsi", test: "Corsi block span on a tablet", note: "Estimate: Echo Grid uses a regular grid instead of scattered blocks. Young adults, mean age 22." },
   "pairs.16": { mean: 15.7, sd: 4.0, lo: true, src: "barik", test: "16-card Concentration game", unit: "moves", note: "Close match: a move is two flips in both. Fewer is better." },
   schulte: { mean: 22.93, sd: 6.87, lo: true, src: "tombaugh", test: "Trail Making Test A (1 to 25 in order)", unit: "s", note: "Estimate: the published test draws a pencil line between scattered circles, and tapping a grid is usually faster. Ages 18–24." },
   coach: { mean: 1363, sd: 390, cur: () => S().coach && S().coach.rating, src: "lichess", test: "Lichess rapid rating pool", note: "Estimate: your Coach rating comes from bots tuned to engine Elo, which runs closer to FIDE than Lichess, so this percentile probably reads a little low." },
   mate: { mean: 1760, sd: 416, cur: () => S().chess && S().stats && S().stats.mate ? S().chess.rating : null, src: "lsample", test: "Lichess puzzle ratings (own sample)", note: "Estimate from a sample of real Lichess players taken for this app, not a published norm. Mate Finder only shows mates, which tend to be easier for their rating." },
-  coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster.", raw: true },
+  coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster. Ages 20–34." },
 };
 const NO_NORM = {
   mate: "Puzzle Rush has no published norms. Your Rated puzzle rating has a percentile on the Progress page.",
@@ -7834,7 +7838,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 127;
+window.IQM_VERSION = 128;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
