@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach board helpers: castling by drag, dragging pieces, move marks, the coach's face.
+   Chess Coach board helpers: castling by drag, dragging pieces, move marks, the coach's face, pre-move squares.
 */
 /* ---------- coach helpers shared by play and review ---------- */
 // dropping (or tapping) your king onto your own rook castles that way
@@ -106,4 +106,16 @@ function ccChoose(res, P, game) {
   let bu = mv[0].uci, bs = -1e9;
   for (const m of mv) { const s = ccCp(m.score) + bias(m) + gauss() * P.noise * (P.k ? ccRkTilt(P.k, game) : 1); if (s > bs) { bs = s; bu = m.uci; } }
   return bu;
+}
+// pre-moves: squares a piece could reach once the bot has moved, read on an empty board (as on Lichess),
+// so a pre-move can land on a square that a piece of either side stands on now
+function ccPreDests(game, sq) {
+  const p = game.get(sq); if (!p) return [];
+  const [f, r] = [sq.charCodeAt(0) - 97, +sq[1] - 1], out = [], at = (a, b) => a >= 0 && a < 8 && b >= 0 && b < 8 ? "abcdefgh"[a] + (b + 1) : null;
+  const add = (a, b) => { const t = at(a, b); if (t) out.push(t); };
+  if (p.type === "p") { const d = p.color === "w" ? 1 : -1; add(f, r + d); if (r === (p.color === "w" ? 1 : 6)) add(f, r + 2 * d); add(f - 1, r + d); add(f + 1, r + d); }
+  else if (p.type === "n") [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([a, b]) => add(f + a, r + b));
+  else if (p.type === "k") { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (a || b) add(f + a, r + b); if (f === 4 && r === (p.color === "w" ? 0 : 7)) { add(6, r); add(2, r); } }
+  else { const dirs = { b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]] }; (p.type === "q" ? dirs.b.concat(dirs.r) : dirs[p.type]).forEach(([a, b]) => { for (let k = 1; k < 8; k++) add(f + a * k, r + b * k); }); }
+  return out.filter(t => { const q = game.get(t); return !(q && q.color === p.color && q.type === "k"); });
 }

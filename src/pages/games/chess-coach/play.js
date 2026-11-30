@@ -14,7 +14,7 @@
       const bot = ccBot(G0.bot), you = G0.color, them = you === "w" ? "b" : "w";
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
-      let sel = null, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
+      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
@@ -34,14 +34,15 @@
       function kingSq(c) { const b = game.board(); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = b[r][f]; if (p && p.type === "k" && p.color === c) return "abcdefgh"[f] + (8 - r); } }
       function draw() {
         const b = game.board(); let html = "";
-        const targets = sel ? game.moves({ square: sel, verbose: true }) : [];
+        // on the bot's turn a selected piece shows its pre-move squares instead
+        const targets = !sel ? [] : turn() === you ? game.moves({ square: sel, verbose: true }) : ccPreDests(game, sel).map(to => ({ to }));
         const chk = game.in_check() ? kingSq(turn()) : null;
         let mated = null, mDelay = null;
         if (chk && game.in_checkmate()) { mated = chk; const fen = game.fen(); if (bd.dataset.mated !== fen) { bd.dataset.mated = fen; bd.dataset.matedAt = Date.now(); } const el = Date.now() - +bd.dataset.matedAt; if (el < 940) mDelay = 240 - el; }
         for (let ri = 0; ri < 8; ri++) for (let fi = 0; fi < 8; fi++) {
           const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi, sq = "abcdefgh"[f] + (8 - r), p = b[r][f];
           const t = targets.find(m => m.to === sq);
-          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : ""].join(" ");
+          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : "", premove && (premove.from === sq || premove.to === sq) ? "pre" : ""].join(" ");
           const glyph = p ? `<span class="pc ${p.color}${mated === sq && p.type === "k" ? (mDelay != null ? ` mated anim" style="animation-delay:${mDelay}ms` : " mated") : ""}"><svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[p.color + p.type]}</svg></span>` : "";
           const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
@@ -109,8 +110,10 @@
       // ---------- your move ----------
       ccDrag(bd, () => sel);
       bd.onclick = e => {
-        if (over || locked || turn() !== you) return;
+        if (over) return;
         const el = e.target.closest("[data-sq]"); if (!el) return;
+        if (turn() !== you) { if (!holding) preTap(el.dataset.sq); return; }
+        if (locked) return;
         const sq = ccCastle(game, sel, el.dataset.sq), p = game.get(sq);
         if (sel) {
           const mv = game.moves({ square: sel, verbose: true }).filter(m => m.to === sq);
@@ -118,6 +121,18 @@
         }
         sel = p && p.color === you ? (sel === sq ? null : sq) : null; if (sel) SFX.p("mate.select"); draw();
       };
+      // pre-move: pick a piece and a square while the bot thinks; it plays the moment the bot has moved, if it's still legal
+      function preTap(sq) {
+        const p = game.get(sq);
+        if (sel && sel !== sq && ccPreDests(game, sel).includes(sq)) { premove = { from: sel, to: sq }; sel = null; SFX.p("mate.select"); draw(); return; }
+        premove = null; sel = p && p.color === you && sel !== sq ? sq : null; if (sel) SFX.p("mate.select"); draw();
+      }
+      function playPremove() {
+        const pm = premove; premove = null; if (!pm) return false;
+        const mv = game.moves({ square: pm.from, verbose: true }).find(m => m.to === pm.to);
+        if (!mv) { draw(); return false; }
+        sel = null; userMove(pm.from, pm.to, mv.promotion ? "q" : undefined); return true;
+      }
       function promo(from, to) {
         const pp = $("#ccpromo", stage); pp.hidden = false;
         pp.innerHTML = ["q", "r", "b", "n"].map(t => `<button data-pr="${t}" aria-label="${CC_PN[t]}"><svg viewBox="0 0 45 45">${PSVG[you + t]}</svg></button>`).join("");
@@ -144,13 +159,13 @@
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
                 const why = await ccWhy(before, u, r2, p0, bot.name, ccLastCap(game, 1));
                 if (!live()) return;
-                pending = true; G0.saves = (G0.saves || 0) + 1;
+                pending = true; holding = true; G0.saves = (G0.saves || 0) + 1;
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
                 say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
-                  pending = false; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; game.undo(); fens.pop(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  pending = false; holding = false; lastTick = Date.now(); arrows = [];
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; game.undo(); fens.pop(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); draw(); botTurn();
                 };
                 return;
@@ -192,7 +207,7 @@
           if (clockOn) G0.clock[them] += G0.clock.inc;
           save(); draw(); locked = false;
           if (checkEnd()) return;
-          analyseMine(); nudge();
+          analyseMine(); if (!playPremove()) nudge();
         }, wait);
       }
       // ---------- buttons ----------
@@ -213,7 +228,7 @@
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           for (let i = 0; i < n; i++) { game.undo(); fens.pop(); }
-          G0.takebacks++; last = null; arrows = []; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
