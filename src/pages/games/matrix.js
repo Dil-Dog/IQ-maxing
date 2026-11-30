@@ -1,0 +1,85 @@
+/* ABOUT THIS FILE
+   Matrix: abstract reasoning puzzles.
+*/
+/* ---------- Matrix (abstract reasoning) ---------- */
+G({
+  id: "matrix", name: "Matrix", cat: "reasoning", dir: "hi",
+  blurb: "Find the rule running through a 3×3 grid of shapes and pick the missing tile. Gets harder as you go.",
+  how: "Each row follows the same rules for shape, count, color and fill. 12 questions.",
+  fmt: s => s + "/12", statLabel: "Best score",
+  mount(stage, ctx) {
+    const SH = ["circle", "square", "triangle", "diamond", "hexagon", "star"];
+    let qi = 0, right = 0, locked = false;
+    stage.innerHTML = `<div class="status" id="xs"></div><div class="mx" id="xm"></div><div class="opts" id="xo"></div><div class="explain" id="xe"></div>`;
+    const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage);
+    function tile(t) {
+      const pos = { 1: [[50, 50]], 2: [[29, 50], [71, 50]], 3: [[20, 50], [50, 50], [80, 50]] }[t.count];
+      const r = { 1: 26, 2: 18, 3: 13 }[t.count];
+      return `<svg viewBox="0 0 100 100">${pos.map(([x, y]) => shape(t.shape, x, y, r, COLORS[t.color], t.fill)).join("")}</svg>`;
+    }
+    function make(level) {
+      const attrs = ["shape", "count", "color", "fill"];
+      const vals = { shape: shuffle(SH.slice()).slice(0, 3), count: [1, 2, 3], color: shuffle([0, 1, 2]), fill: [true, false] };
+      const nVary = Math.min(4, 1 + Math.floor(level / 3));
+      const vary = shuffle(attrs.slice()).slice(0, nVary);
+      const rule = {}, grid = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => ({})));
+      for (const a of attrs) {
+        let kind;
+        if (a === "fill") kind = vary.includes(a) ? "alt" : "const";
+        else if (vary.includes(a)) kind = a === "count" && Math.random() < 0.4 ? "prog" : "latin";
+        else kind = Math.random() < 0.5 ? "const" : "row";
+        const v = a === "count" ? vals.count : a === "fill" ? vals.fill : vals[a];
+        const s = rnd(1, 2), cv = pick(v), rv = a === "count" ? shuffle([1, 2, 3]) : shuffle(v.slice());
+        const pr = Math.random() < 0.5 ? [1, 2, 3] : [3, 2, 1];
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+          let x;
+          if (kind === "const") x = cv;
+          else if (kind === "row") x = rv[r];
+          else if (kind === "latin") x = v[(c + r * s) % 3];
+          else if (kind === "prog") x = pr[c];
+          else x = (r + c) % 2 === 0 ? vals.fill[0] : vals.fill[1];
+          grid[r][c][a] = x;
+        }
+        rule[a] = kind;
+      }
+      const ans = grid[2][2];
+      const key = t => [t.shape, t.count, t.color, t.fill].join("|");
+      const opts = [ans]; const seen = new Set([key(ans)]);
+      const alt = { shape: vals.shape.concat(SH.filter(x => !vals.shape.includes(x)).slice(0, 1)), count: [1, 2, 3], color: [0, 1, 2], fill: [true, false] };
+      let g = 0;
+      while (opts.length < 6 && g++ < 300) {
+        const t = { ...ans }; const k = g < 60 ? 1 : 2;
+        for (const a of shuffle(attrs.slice()).slice(0, k)) t[a] = pick(alt[a]);
+        if (!seen.has(key(t))) { seen.add(key(t)); opts.push(t); }
+      }
+      return { grid, ans, opts: shuffle(opts), rule };
+    }
+    let cur;
+    const names = { const: "stays the same", row: "is fixed within each row", latin: "cycles through three values in each row", prog: "steps up or down along each row", alt: "alternates in a checkerboard" };
+    function next() {
+      if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
+      cur = make(qi); locked = false; xe.textContent = "";
+      xs.textContent = `Question ${qi + 1} of 12 · ${right} correct`; xs.className = "status";
+      xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
+      SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
+    }
+    xo.onclick = e => {
+      const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
+      const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
+      b.classList.add(ok ? "ok" : "no");
+      $$("button", xo)[cur.opts.indexOf(cur.ans)].classList.add("ok");
+      $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
+      { SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.style.animation = "none"; FX.flyFrom(t, $$("button", xo)[cur.opts.indexOf(cur.ans)], 420); if (ok) { FX.ring(b, "#1FAA69"); ctx.t(() => FX.wave($$(".tile", xm), t, 40, FX.tint(FX.GOOD, 0.3)), 300); } else FX.shake(b); }
+      const parts = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `${a} ${names[k]}`);
+      const SN = { const: "stays the same", row: "same across each row", latin: "cycles", prog: "steps", alt: "checkerboard" }, AN = { shape: "Shape", count: "Count", color: "Color", fill: "Fill" };
+      const chips = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `<span><b>${AN[a]}</b> ${SN[k]}</span>`).join("");
+      xe.innerHTML = `<div>${ok ? "Correct." : "Not this one."}${chips ? " The rule:" : ""}</div>${chips ? `<div class="mchips">${chips}</div>` : ""}`;
+      $$(".mchips span", xe).forEach((el, k) => FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 500 + k * 140, fill: "backwards" }));
+      const tl = $$(".tile", xm); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) FX.a(tl[r * 3 + c], FX.tint(r === 2 ? (ok ? FX.GOOD : FX.RED) : "120,120,140", 0.32), { duration: 520, delay: 450 + r * 480 + c * 110 });
+      qi++; ctx.t(next, ok ? 2300 : 3700);
+    };
+    window.IQ_test = { get cur() { return cur; } };
+    next();
+  }
+});
+

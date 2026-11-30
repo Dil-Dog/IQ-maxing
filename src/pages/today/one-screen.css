@@ -1,0 +1,63 @@
+/* ABOUT THIS FILE
+   Today fits on one phone screen: skill tiles and slim game rows.
+*/
+/* ===== organization ===== */
+.sktiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.skt{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:12px 12px 11px;background:linear-gradient(170deg,#1D1D22,#0F0F12);color:#EDEDED;display:grid;gap:2px;box-shadow:0 12px 22px rgba(0,0,0,.16);position:relative;overflow:hidden;transition:transform .2s var(--ease),box-shadow .2s;animation:up .5s var(--ease) backwards;animation-delay:calc(.1s + var(--i,0) * 40ms)}
+.skt:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(0,0,0,.22),0 0 0 2px var(--red)}
+.skt:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skt:active{transform:scale(.97)}
+.skt .ski svg{width:34px;height:34px;display:block}
+.skt b{font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.02em;margin-top:8px}
+.skt span{font-size:11px;color:#9A9AA2}
+.skt b{font-size:clamp(10px,3.1vw,13px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skt i{display:block;height:3px;border-radius:2px;background:#2E2E34;margin-top:7px;position:relative;overflow:hidden}
+.skt i::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--red);animation:grow .9s .4s var(--ease) backwards}
+.skt em{font-style:normal;font-family:var(--f-mono);font-size:10px;color:#9A9AA2}
+:root[data-theme="dark"] .skt{background:linear-gradient(170deg,#26262C,#18181C);box-shadow:0 12px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
+.rows{display:grid;gap:8px}
+.grow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:9px 12px 9px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:58px;transition:border-color .15s,transform .15s;animation:up .45s var(--ease) backwards}
+.grow:hover{border-color:var(--muted)}
+.grow:hover .ga{background:var(--red);color:#fff;transform:rotate(45deg)}
+.grow:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grow:active{transform:scale(.985)}
+.grow .gi{width:38px;height:38px;border-radius:11px;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+.grow .gi .cico{width:22px;height:22px}
+.grow .gn{flex:1;min-width:0;display:grid;gap:1px}
+.grow .gn b{font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow .gn small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow .spark{width:60px;height:22px;flex:none}
+.grow .ga{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);transition:background .2s,color .2s,transform .2s}
+html.lay-d .cat{margin-top:22px}
+.cathead .more{all:unset;cursor:pointer;margin-left:auto;font-size:12.5px;color:var(--muted);padding:4px 2px}
+.cathead .more:hover{color:var(--red)}
+.skhead{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.skhead .ski{width:64px;height:64px;border-radius:16px;background:linear-gradient(170deg,#1D1D22,#0F0F12);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 12px 22px rgba(0,0,0,.18)}
+.skhead .ski svg{width:40px;height:40px}
+.skhead h2{font-size:clamp(30px,8vw,52px);font-weight:900;letter-spacing:-.02em;line-height:.95;margin-top:4px}
+.skhead h2 em{font-style:normal;color:var(--red)}
+.skhead p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.skchips{margin-bottom:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.skchips::-webkit-scrollbar{display:none}
+.skchips button{flex:none}
+.browse{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
+.browse:hover{border-color:var(--muted)}
+.browse span{color:var(--muted);font-weight:400;font-size:12.5px}
+@media (max-width:999px){ .skhead .back{display:none}  }
+@media (min-width:1000px){
+  .sktiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skhead .back{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.skt,.grow{animation:none}}
+/* Today must not scroll on a phone: only game screens stretch to the full height */
+@media (max-width:999px){
+  html.lay-d[data-scr="home"] #app{min-height:0;padding-bottom:8px}
+  html.lay-d[data-scr="home"] .h2x{gap:12px}
+}
+@media (max-width:999px) and (max-height:760px){
+  html.lay-d .h2x .rg{--sz:104px!important}
+  html.lay-d .h2inst{padding:8px 12px}
+  .h2x .picks .pk{aspect-ratio:5/4}
+  .h2x .browse{padding:10px 16px}
+}

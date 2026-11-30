@@ -1,0 +1,148 @@
+/* ABOUT THIS FILE
+   Chess Coach: full-game analysis and the review story.
+*/
+// full game analysis
+async function ccAnalyse(fens, movs, you, prog, live) {
+  const n = movs.length, N = n + 1;
+  const sc = new Array(N), best = new Array(N), pv = new Array(N);
+  let done = 0; const MS = n > 120 ? 300 : 420; await SFE.init();
+  const jobs = [];
+  for (let i = 0; i < N; i++) {
+    const g = new Chess(fens[i]);
+    if (g.in_checkmate()) { sc[i] = -30000; best[i] = null; pv[i] = []; done++; continue; }
+    if (g.in_draw() || g.in_stalemate()) { sc[i] = 0; best[i] = null; pv[i] = []; done++; continue; }
+    jobs.push(i);
+  }
+  // run in parallel across workers
+  // each engine takes one stretch of the game and works backwards through it, so what it learned about later positions sharpens earlier ones
+  const W = SFE.ok ? SFE.width : Eng.width, per = Math.ceil(jobs.length / W);
+  const worker = async w => { const mine = jobs.slice(w * per, (w + 1) * per).reverse(); for (const i of mine) { if (live && !live()) return; try { const r0 = Math.max(0, i - 16), r = await Eng.run({ op: "think", an: true, fen: fens[i], root: fens[r0], moves: movs.slice(r0, i), hist: fens.slice(Math.max(0, i - 12), i), ms: MS, depth: 16 }, SFE.ok ? w : undefined); sc[i] = r.score; best[i] = r.best; pv[i] = r.pv; } catch (e) { sc[i] = 0; best[i] = null; pv[i] = []; } done++; prog && prog(done, N + n); } };
+  await Promise.all(Array.from({ length: W }, (_, w) => worker(w)));
+  if (live && !live()) return null;
+  // evals from White's side
+  const ev = sc.map((s, i) => new Chess(fens[i]).turn() === "w" ? s : -s);
+  const bm = ccBookMap();
+  const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [], badTag = [], ex = {}, brief = [];
+  let opening = "", inBook = true;
+  // motifs for every played move and every best move (fast)
+  const moP = [], boP = [], reP = [];
+  for (let i = 0; i < n; i++) {
+    moP.push(Eng.run({ op: "motifs", fen: fens[i], move: movs[i] }).catch(() => null));
+    boP.push(best[i] && best[i] !== movs[i] ? Eng.run({ op: "motifs", fen: fens[i], move: best[i] }).catch(() => null) : Promise.resolve(null));
+    reP.push(pv[i + 1] && pv[i + 1][0] ? Eng.run({ op: "motifs", fen: fens[i + 1], move: pv[i + 1][0] }).catch(() => null) : Promise.resolve(null));
+  }
+  const MO = await Promise.all(moP), BO = await Promise.all(boP), RE = await Promise.all(reP);
+  // only-move checks for your best moves in balanced, tense positions
+  const onlyIdx = [];
+  for (let i = 0; i < n; i++) { const c = new Chess(fens[i]).turn(); if (c === you && best[i] === movs[i]) { const wb = ccWin(ccCp(sc[i])); if (wb > 8 && wb < 92 && new Chess(fens[i]).moves().length > 1) onlyIdx.push(i); } }
+  const second = {};
+  let jq = 0;
+  const w2 = async () => { while (jq < onlyIdx.length) { if (live && !live()) return; const i = onlyIdx[jq++]; try { const r = await Eng.run({ op: "think", an: true, fen: fens[i], hist: fens.slice(Math.max(0, i - 12), i), ms: 220, depth: 12, exclude: [best[i]] }); second[i] = r.score; } catch (e) {} done++; prog && prog(Math.min(done, N + n), N + n); } };
+  await Promise.all(Array.from({ length: Eng.width }, w2));
+  if (live && !live()) return null;
+  prog && prog(N + n, N + n);
+  const nonPawnMat = fen => { const g = new Chess(fen); let s = 0, q = 0; for (const row of g.board()) for (const p of row) if (p && p.type !== "p" && p.type !== "k") { s += CC_PV[p.type]; if (p.type === "q") q++; } return { s, q }; };
+  for (let i = 0; i < n; i++) {
+    const g = new Chess(fens[i]), c = g.turn(), Oname = c === "w" ? "Black" : "White", mine = c === you;
+    const before = sc[i], after = -sc[i + 1];
+    const wB = ccWin(ccCp(before)), wA = ccWin(ccCp(after));
+    // a short search is noisy and the loss can't go below 0, so raw losses run high; 0.75 removes that bias (checked against full-depth Stockfish)
+    let L = Math.max(0, wB - wA) * 0.75; const isBest = movs[i] === best[i];
+    if (isBest) L = 0;
+    const key = ccKey(fens[i + 1]), bk = bm.get(key);
+    let k;
+    if (inBook && bk && i < 24) { k = "book"; opening = bk.name; }
+    else {
+      inBook = false;
+      const mo = MO[i];
+      // chess.com rules: expected-points loss bands, plus Great / Brilliant / Miss (support.chess.com 8572705)
+      const prevBad = i > 0 && ["mistake", "blunder", "miss"].includes(cls[i - 1]) && wB - ccWin(ccCp(-sc[i - 1])) >= 10;
+      const pieceSac = mo && mo.sac >= 300 && mo.piece !== "p" && !(mo.captured && CC_PV[mo.captured] >= CC_PV[mo.piece]);
+      const w2 = second[i] != null ? ccWin(ccCp(second[i])) : null;
+      if (pieceSac && (isBest || L <= 2) && wA >= 45 && wB < 97 && (w2 == null || w2 < 90)) k = "brilliant";
+      else if (isBest && w2 != null && wB - w2 >= 15 && wB < 97) k = "only";
+      else if (isBest) k = "best";
+      else if (prevBad && L >= 10 && wA < 60) k = "miss";
+      else if (L <= 2) k = "strong";
+      else if (L <= 5) k = "fine";
+      else if (L <= 10) k = "inacc";
+      else if (L <= 20) k = "mistake";
+      else k = "blunder";
+    }
+    cls.push(k); loss.push(L);
+    counts[c][k] = (counts[c][k] || 0) + 1;
+    accs[c].push(k === "book" ? 100 : ccAcc(L));
+    // coach text
+    const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSan(fens[i], best[i]) : "";
+    const WH = cxWho(c, you, null);
+    let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
+    why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i]) : "");
+    line.push(best[i] ? ccLineSan(fens[i], pv[i], 5).join(" ") : "");
+    let t = "";
+    const P = mine ? "You" : (c === "w" ? "White" : "Black");
+    if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
+    else if (k === "brilliant") {
+      const bg = ccGood(fens[i], movs[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss });
+      const deep = /^(It's a check|It's the most|The engine's plan|The idea|It prepares|It sets up|It trades|It keeps|It attacks|It develops|It claims|It puts|It brings|It pushes)/.test(bg);
+      const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10), lt = cxLineTxt(fens[i], pv[i] || [movs[i]], Math.min(7, L.moves.length));
+      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to a forced mate." : L.net >= 1 ? `It ends up ahead: the line ${cxWins(L, WH.oppPoss)}.` : "The material isn't won back right away, but the attack is worth more.";
+      t = `A real sacrifice, and it works. ${deep ? `${pay} The point: ${lt}.` : bg} Giving up material for something better is hard to see.`;
+    }
+    else if (k === "only") t = `Great move. It's the only one that works here, and every other move loses ground. ${good}`;
+    else if (k === "best") t = `The best move. ${good}`;
+    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], { poss: WH.poss, oppPoss: WH.oppPoss })}` : `A good move, but ${bestSan} was a little stronger. ${good}`;
+    else {
+      // what goes wrong, read off the board and the engine line
+      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss });
+      let bad = BAD.t;
+      if (k === "miss") bad = `${mine ? Oname : "You"} just made a mistake, and this move doesn't punish it. ${/^This misses|^There was|was checkmate/.test(bad) ? "" : bad}`.trim();
+      const said = /^This misses|^There was a forced|was checkmate\.$/.test(bad);
+      t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
+      badTag[i] = BAD.tag;
+      if (mine) {
+        // habit tags
+        const np = nonPawnMat(fens[i]);
+        let tag = badTag[i] || "calc";
+        if (k === "miss") tag = "tactic";
+        if (tag === "pos") tag = i < 24 ? "opening" : np.s <= 14 || !np.q ? "endgame" : "calc";
+        else if (tag === "calc" && (np.s <= 14 || !np.q)) tag = "endgame";
+        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: bad.split(/(?<=\.) /)[0], l: Math.round(loss[i]) }; }
+        if (["mistake", "blunder", "miss"].includes(k) && best[i]) drills.push({ fen: fens[i], best: best[i], san, cls: k, sc: sc[i], w: good });
+      }
+    }
+    text.push(t.trim());
+  }
+  // accuracy: mean with a little weight on the worst moves
+  const acc = {}; for (const c of ["w", "b"]) { const a = accs[c]; if (!a.length) { acc[c] = 100; continue; } const mean = a.reduce((s, x) => s + x, 0) / a.length; const hm = a.length / a.reduce((s, x) => s + 1 / Math.max(x, 5), 0); acc[c] = (mean + hm) / 2; }
+  // key moments: your worst moves and brilliant ones
+  const mineIdx = [...Array(n).keys()].filter(i => new Chess(fens[i]).turn() === you);
+  const key = mineIdx.filter(i => ["blunder", "mistake", "miss"].includes(cls[i])).sort((a, b) => loss[b] - loss[a]).slice(0, 3).sort((a, b) => a - b);
+  // story
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
+  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex, brief };
+}
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text, ex }) {
+  const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
+  const first = s => { s = (s || "").split(/(?<=\.) /)[0]; return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+  const parts = [];
+  if (opening) parts.push(`You played the ${opening}.`);
+  const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
+  const end = yv(ev[n]);
+  if (yv(ev[peak]) > 250 && end < 100) parts.push(`You were clearly better around move ${Math.ceil(peak / 2)}, but the advantage slipped away.`);
+  else if (yv(ev[low]) < -250 && end > -50) parts.push(`You were in trouble around move ${Math.ceil(low / 2)} and fought your way back.`);
+  else if (end > 250) parts.push("You took control and kept it.");
+  else if (end < -250) parts.push("Your opponent got on top and stayed there.");
+  else parts.push("It stayed close for most of the game.");
+  const bl = mineIdx.filter(i => cls[i] === "blunder"), br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only");
+  const miss = mineIdx.filter(i => cls[i] === "miss");
+  if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
+  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : key[0];
+  if (worst != null && text && text[worst]) parts.push(`The turning point was ${mv(worst)}: ${first(text[worst])}`);
+  else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
+  else parts.push("No big mistakes from you in this one.");
+  if (miss.length >= 2) parts.push(`Your opponent slipped ${miss.length} times without being punished. After every enemy move, check whether something just came loose.`);
+  const top = Object.entries(tags).sort((a, b) => b[1] - a[1])[0];
+  if (top) { const F = CC_FOCUS[top[0]]; parts.push(`Next time, work on ${F.n.toLowerCase()}. ${F.tips[(n + mineIdx.length) % F.tips.length]}`); }
+  return parts.join(" ");
+}
+

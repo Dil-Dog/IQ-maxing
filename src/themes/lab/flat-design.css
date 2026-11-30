@@ -1,0 +1,63 @@
+/* ABOUT THIS FILE
+   Design cleanup: two typefaces, flat panels, one radius scale, no glows.
+*/
+/* ===== v54: less AI-made. Two typefaces, flat panels, one radius scale, no glows ===== */
+:root{
+  --f-body:"Archivo",system-ui,-apple-system,sans-serif;
+  --f-label:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:10px; --r-s:8px;
+}
+body{font-family:var(--f-body);font-variation-settings:"wdth" 100}
+/* labels: mono, quiet tracking instead of wide-spaced small caps */
+html :where(#sheet .srow>span,#side .grp,#sync,.badge,.bell .by,.cathead .n,.ccav.me b,.ccbot .rec,.ccdial em,.cclvl em,.ccplate .res,.explain.shint b,.eyebrow,.gbar .chip,.lbhero .rec,.mic,.pk .pcat,.pstat div span,.pt span,.readout b,.status,.vq .vlead,.vq i,html .vq.veq b.eq){letter-spacing:.04em!important;font-weight:500}
+html .eyebrow,html .pk .pcat{font-family:var(--f-label);letter-spacing:.04em!important;text-transform:uppercase}
+
+/* one radius scale; shadows only on START */
+html :where(#sheet .shp,.board,.browse,.card,.ccard,.ccbot,.ccgame,.ccgraph,.cckey,.ccload .ccoach-av,.cclvl,.ccme,.ccoach,.ccoach-av,.ccopts,.ccplate,.ccpromo,.ccpromo button,.cctable,.coachcard.lg .ccoach-av,.cstrip .cs,.fnet,.fopts button,.grow,.gwrap .gside,.h2inst,.kpad button,.mx,.panel,.pcard,.pgrid button,.pk,.psk,.pt,.readout,.ropts button,.rtgt,.skhead .ski,.skt,.today,.trail,html .ckey,html .cstrip .cs,html .opts button,html .plate,html .rot .ropts button,html .seq,html .vq.veq,input.ans){border-radius:var(--r)!important}
+html .chip,html .mode,html .btn,html .browse,html .inkbtns button,html .pad button{border-radius:var(--r-s)!important}
+html .panel,html .plate,html .card,html .grow,html .h2inst,html .seq span,html .opts button,html .sch button,html .tiles span,html .mx{border-radius:var(--r)!important}
+html .panel,html .plate,html .card,html .grow,html .h2inst,html .browse,html .back,html .btn.pri,html .opts button,html .seq span,html .sch button,html .tiles span,html .pgrid button,html .pairs .bk,html .pairs .fr,html .board,html .trail,html .crowns,html .sd,html .mx,html .card:hover,html input.ans{box-shadow:none!important}
+:root[data-theme="dark"] .plate,:root[data-theme="dark"] .seq,:root[data-theme="dark"] .vq.veq,:root[data-theme="dark"] .ckey{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+html .back,html .btn.pri,html .btnC{background:var(--ink)!important;color:var(--bg)!important}
+html .back{border:0}
+
+/* hero: a flat readout, no red side-tabs, no card-in-card */
+html.lay-d .h2inst{border-radius:0!important;background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 2px!important}
+html .h2x .stat,html .h2x .stat.r{border:0!important;padding:0!important}
+html .h2x .h2inst .stat span{font-family:var(--f-label);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+html .stat{border-left:0!important;padding-left:0!important}
+html.lay-d .rg .glass{animation:none!important}
+html .ped{display:none}
+:root[data-theme="dark"] .glass{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55) 0 5%,rgba(255,255,255,0) 13%),radial-gradient(circle at 50% 50%,rgba(60,60,70,.25),rgba(22,22,28,.8) 70%,rgba(6,6,8,.95) 100%)!important;box-shadow:inset -20px -30px 50px rgba(0,0,0,.7),inset 14px 18px 36px rgba(255,255,255,.12)!important}
+
+/* today's six: next game is the big tile, each tile shows your best */
+html.lay-d .h2x .picks{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(112px,auto);grid-auto-flow:dense;gap:8px}
+html.lay-d .h2x .pk{aspect-ratio:auto!important;border-radius:var(--r);box-shadow:none!important;background:#17171B;transform:none!important;padding:10px 11px;gap:1px}
+html.lay-d .h2x .pk:hover{box-shadow:0 0 0 2px var(--red)!important}
+html.lay-d .h2x .pk.done{background:#232328}
+html.lay-d .h2x .pk.nx{grid-column:span 2;grid-row:span 2;order:-1;padding:14px 16px}
+html.lay-d .h2x .pk.nx svg.gico{width:64px!important;height:64px;top:16px!important;left:16px;transform:none}
+html.lay-d .h2x .pk:not(.nx) svg.gico{width:38px!important;height:38px;top:12px!important}
+html.lay-d .h2x .pk.nx b{font-size:20px}
+html.lay-d .h2x .pk.nx .pcat{color:var(--red-hi,#FF4A4F)}
+html .pk .pst{font-family:var(--f-mono);font-size:10.5px!important;letter-spacing:0!important;line-height:1.3;color:#9A9AA2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .pk.nx .pst{font-size:12px!important}
+:root[data-theme="dark"] .h2x .pk{background:#1C1C21!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+:root[data-theme="dark"] .h2x .pk.done{background:#26262C!important}
+
+/* no glows */
+#tabbar .startk b,:root[data-theme="dark"] #tabbar .startk b{box-shadow:0 4px 10px rgba(0,0,0,.18),0 0 0 5px var(--panel)!important}
+:root[data-theme="dark"] #tabbar .startk b{box-shadow:0 0 0 5px var(--panel)!important}
+html .plate::before,html .plate::after{display:none!important}
+html .digit.plate{text-shadow:none!important}
+html .pgrid button.lit{box-shadow:none!important}
+html .pgrid .eno.m{text-shadow:none}
+[data-theme="dark"] body{background:#0E0E11!important}
+html .skt{border-radius:var(--r)!important;box-shadow:none!important;background:#17171B}
+html .skt:hover{box-shadow:0 0 0 2px var(--red)!important}
+:root[data-theme="dark"] .skt{background:#1C1C21!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+html .cathead .cico{box-shadow:none!important;border-radius:var(--r-s)!important}
+html .brand .mk{box-shadow:none!important}
+
+

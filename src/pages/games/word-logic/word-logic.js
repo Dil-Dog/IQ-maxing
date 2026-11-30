@@ -1,0 +1,63 @@
+/* ABOUT THIS FILE
+   Word Logic: verbal reasoning game.
+*/
+const VB = {};
+for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
+  const p = l.split("|"); const id = m + t + "." + i;
+  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2] };
+}));
+G({
+  id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
+  blurb: "Word analogies and odd-one-out puzzles. The words get rarer and the links subtler as you improve.",
+  how: "Analogies: A is to B as C is to what? Odd one out: tap the word that doesn't belong. 12 questions. Two right in a row moves you up a tier, and harder tiers score more.",
+  modes: [{ k: "analogy", label: "Analogies" }, { k: "odd", label: "Odd one out" }],
+  fmt: s => s + " pts", statLabel: "Best score",
+  mount(stage, ctx) {
+    const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
+    let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
+    const used = new Set(S().vbSeen || []);
+    stage.innerHTML = `<div class="status" id="vs"></div><div class="vq" id="vq"></div><div class="vopts${odd ? " odd" : ""}" id="vo"></div><div class="explain" id="ve"></div>`;
+    const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
+    const pips = () => `<span class="tiers" aria-label="Tier ${tier} of 3">${[1, 2, 3].map(k => `<i class="${k <= tier ? "on" : ""}"></i>`).join("")}</span>`;
+    function next() {
+      if (qi >= 12) {
+        S().vbSeen = [...used].slice(-120);
+        ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
+      }
+      let pool = bank[tier - 1].filter(x => !used.has(x.id));
+      if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1]; }
+      cur = pick(pool); used.add(cur.id); locked = false; ve.textContent = "";
+      vs.innerHTML = `Question ${qi + 1} of 12 · ${pts} pts ${pips()}`; vs.className = "status";
+      if (odd) { vq.className = "vq"; vq.innerHTML = `<span class="vlead">Which word doesn't belong?</span>`; opts = shuffle([...cur.fit, cur.ans]); }
+      else { const [a, b, c] = cur.q; vq.className = "vq veq"; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`); vq.innerHTML = `<div class="vp"><span class="w">${a}</span><b class="colon">:</b><span class="w">${b}</span></div><b class="eq">as</b><div class="vp"><span class="w">${c}</span><b class="colon">:</b><span class="w q" id="vblank">?</span></div>`; opts = shuffle([cur.ans, ...cur.ds]); }
+      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("");
+      vbFitRoot = stage; vbFit(stage);
+      SFX.p("verbal.deal", qi);
+      $$(".w", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+      $$("button", vo).forEach((el, k) => FX.a(el, [{ transform: "translateY(14px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, delay: 120 + k * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+    }
+    function answer(i) {
+      if (locked || i < 0 || i >= opts.length) return; locked = true;
+      const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
+      b.classList.add(ok ? "ok" : "no"); good.classList.add("ok"); vo.classList.add("lock");
+      if (ok) {
+        right++; pts += tier; run++;
+        if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
+        SFX.p("verbal.ok", tier); FX.ring(b, "#1FAA69", 1.25, 460);
+        const bl = $("#vblank", vq); if (bl) { bl.textContent = cur.ans; bl.classList.add("ok"); FX.flyFrom(bl, b, 360); } vbFit(stage);
+      } else {
+        run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); FX.shake(b);
+        const bl = $("#vblank", vq); if (bl) { bl.textContent = cur.ans; bl.classList.add("no"); } vbFit(stage);
+        if (odd) FX.pop(good, 1.08, 300);
+      }
+      vs.innerHTML = `${ok ? "Correct" : "Not quite"} · ${pts} pts ${pips()}`; vs.className = "status " + (ok ? "good" : "bad");
+      ve.textContent = odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`;
+      qi++; ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
+    }
+    vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
+    ctx.key(e => { if (/^[1-5]$/.test(e.key)) answer(+e.key - 1); });
+    window.IQ_test = { get cur() { return cur; }, get opts() { return opts; }, get tier() { return tier; }, answer };
+    next();
+  }
+});
+

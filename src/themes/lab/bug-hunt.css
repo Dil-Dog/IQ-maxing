@@ -1,0 +1,6 @@
+/* ABOUT THIS FILE
+   Bug fix: the Greek streak torch stayed on Lab's Today.
+*/
+/* v127 bug hunt */
+/* the Greek streak torch stayed on Lab's Today after switching back from Greek */
+html:not([data-skin]) .gktorch{display:none!important}

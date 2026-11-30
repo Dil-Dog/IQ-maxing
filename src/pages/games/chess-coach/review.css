@@ -1,0 +1,123 @@
+/* ABOUT THIS FILE
+   Look of Chess Coach's game review and step-through.
+*/
+/* ---- review v2: depth, coins, dials ---- */
+.ccm{--mc:#888;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;flex:none;position:relative;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--mc) 55%,#fff) 0,var(--mc) 52%,color-mix(in srgb,var(--mc) 72%,#000) 100%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.28),0 3px 8px color-mix(in srgb,var(--mc) 45%,transparent),0 0 0 1px color-mix(in srgb,var(--mc) 70%,#000)}
+.ccm svg,.ccbadge svg{width:72%;height:72%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.ccm.big{width:34px;height:34px}
+.ccbadge{position:absolute;top:-6%;right:-6%;z-index:3;width:42%;height:42%;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--mc) 55%,#fff) 0,var(--mc) 52%,color-mix(in srgb,var(--mc) 72%,#000) 100%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.4),0 0 0 2px #fff;animation:ccpop .35s cubic-bezier(.3,1.6,.5,1) both}
+.ccplate{position:relative;border-radius:22px;padding:16px 16px 18px;color:#EDEDF0;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0,#33333B 0,#1A1A1F 55%,#0E0E11 100%);
+  box-shadow:0 26px 50px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.05);animation:ccrise .6s cubic-bezier(.16,.84,.24,1) both}
+.ccplate::after{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:90%;background:radial-gradient(closest-side,rgba(var(--red-rgb),.22),transparent);pointer-events:none}
+.ccplate .top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.ccplate .eyebrow{color:#9A9AA3}
+.ccplate .res{font-family:var(--f-label);font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#3A3A42;color:#fff}
+.ccplate .res.win{background:#12946A}.ccplate .res.loss{background:#E5242B}
+.ccplate .dials{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:12px;position:relative;z-index:1}
+.ccplate .mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.ccplate .ccbig{font-size:22px;color:#fff}
+.ccplate small{font-size:11px;color:#9A9AA3;max-width:96px}
+.ccdial{position:relative;aspect-ratio:1;max-width:132px;width:100%;justify-self:center;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#2E2E35,#141418 70%);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08),0 10px 20px rgba(0,0,0,.35)}
+.ccdial svg{position:absolute;inset:6%;width:88%;height:88%}
+.ccdial .trk{fill:none;stroke:rgba(255,255,255,.08);stroke-width:7}
+.ccdial .arc{fill:none;stroke:#8C8C96;stroke-width:7;stroke-linecap:round;animation:ccarc 1.2s .2s cubic-bezier(.16,.84,.24,1) backwards}
+.ccdial.me .arc{stroke:var(--red);filter:drop-shadow(0 0 4px rgba(var(--red-rgb),.6))}
+@keyframes ccarc{from{stroke-dasharray:0 264}}
+.ccdial>div{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1}
+.ccdial b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(26px,8vw,36px);color:#fff}
+.ccdial em{font-style:normal;font-family:var(--f-label);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A9AA3;margin-top:6px;max-width:80px;text-align:center;line-height:1.3}
+@keyframes ccrise{from{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(18px)}}
+.cc-sum>*{animation:ccrise .55s cubic-bezier(.16,.84,.24,1) backwards}
+.cc-sum>*:nth-child(2){animation-delay:.08s}.cc-sum>*:nth-child(3){animation-delay:.14s}.cc-sum>*:nth-child(4),.cc-sum>*:nth-child(5){animation-delay:.2s}.cc-sum>*:nth-child(n+6){animation-delay:.26s}
+.coachcard.lg .ccoach-av{width:60px;height:60px;border-radius:18px}
+.ccard,.cctable,.ccgraph,.cckey,.ccoach{box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 24px rgba(0,0,0,.06)}
+.ccgraph{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 10px 8px}
+.ccgraph .gt{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 6px}
+.ccgraph .gl{font-size:10.5px;color:var(--muted)}
+.ccgraph svg{display:block;width:100%;height:84px;border-radius:10px;cursor:pointer;box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+.ccgraph .bgb{fill:#1C1C21}
+.ccgraph .mid{stroke:#fff;stroke-opacity:.35;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.ccgraph .at{stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
+.cckeys{display:flex;flex-direction:column;gap:10px}
+.cckey{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:14px;padding:12px 14px;transition:transform .15s,box-shadow .15s}
+.cckey:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(0,0,0,.1)}
+.cckey .ccm{grid-column:1;grid-row:1/span 2}
+.cckey b{font-family:var(--f-mono);font-size:15px;grid-column:2;grid-row:1}
+.cckey span{font-size:12.5px;color:var(--muted);grid-column:2;grid-row:2}
+.cckey i{grid-row:1/span 2;grid-column:3;font-style:normal;color:var(--muted)}
+.cctable{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 12px}
+.ccrow{display:grid;grid-template-columns:24px 1fr auto 1fr 24px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ccrow:last-child{border-bottom:0}
+.ccrow .cnt{text-align:center;font-family:var(--f-mono);font-weight:700}
+.ccrow .lb{display:flex;align-items:center;gap:8px;min-width:132px}
+.ccrow .lb em{font-style:normal}
+.ccrow .bar{height:6px;border-radius:3px;background:var(--panel2);display:flex;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.ccrow .bar.l{justify-content:flex-end}
+.ccrow .bar b{display:block;height:100%;border-radius:3px;background:var(--mc);animation:ccgrow .8s .3s cubic-bezier(.16,.84,.24,1) backwards}
+@keyframes ccgrow{from{width:0}}
+.ccrow.zero{opacity:.38}
+.ccrow.hd{font-size:11px;color:var(--muted);font-weight:600}.ccrow.hd span{text-align:center}
+.ccsumgo{margin-top:4px}
+/* step-through */
+.cc-step .board{animation:none}
+.ccnav{display:flex;align-items:center;gap:8px}
+.ccnav .ccseg.sm{flex:1;margin-left:4px}
+.ccnav .ccseg.sm button{font-size:12px;padding:7px 4px}
+.ccib.main{background:linear-gradient(180deg,#2A2A30,#111114);color:#fff;border-color:#111114;width:58px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+:root[data-theme="dark"] .ccib.main{background:linear-gradient(180deg,#fff,#D9D9DE);color:#111114}
+.ccoach.rv.in .ctxt,.ccoach.rv.in>.ccm{animation:ccfadeup .3s cubic-bezier(.16,.84,.24,1)}
+@keyframes ccfadeup{from{opacity:0;transform:translateY(5px)}}
+.ccoach.rv .dim{color:var(--muted);font-size:13px}
+.ccoach.rv.quick{opacity:.85}
+.ccmoves.rv{flex-wrap:wrap;white-space:normal;gap:4px 2px;align-items:center;max-height:132px;overflow:auto;scrollbar-width:thin}
+.ccmoves.rv em{margin:0 2px 0 6px}
+.ccmoves.rv button{all:unset;cursor:pointer;padding:3px 6px;border-radius:6px}
+.ccmoves.rv button.on{background:var(--ink);color:var(--panel)}
+.ccmoves.rv button i{font-style:normal;font-weight:800;margin-left:2px}
+:root[data-theme="dark"] .ccard,:root[data-theme="dark"] .cctable,:root[data-theme="dark"] .ccgraph,:root[data-theme="dark"] .cckey,:root[data-theme="dark"] .ccoach{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.cc-sum>*,.ccplate,.ccdial .arc,.ccrow .bar b,.ccoach.rv.in .ctxt{animation:none}}
+
+/* v48 lobby: everything above the fold on a phone */
+.lb2{gap:10px}
+.lb2 .lbcoach{padding:12px 14px;align-items:center}
+.lb2 .lbcoach .ccoach-av{width:46px;height:46px}
+.lb2 .lbcoach p{font-size:13.5px;line-height:1.4;margin-top:2px}
+.lb2 .lbcoach .eyebrow b{font-family:var(--f-mono);font-weight:700;color:var(--ink);letter-spacing:0;font-size:11px}
+.lbopp{display:grid;gap:10px;padding:12px 14px}
+.lbhero{display:flex;gap:12px;align-items:flex-start;min-height:64px}
+.lbhero .ccav{width:48px;height:48px}
+.lbhero>div{flex:1;min-width:0}
+.lbhero .nm{display:flex;align-items:baseline;gap:8px}
+.lbhero .nm b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;font-size:17px;font-weight:800}
+.lbhero .nm em{font-style:normal;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.lbhero .rec{margin-left:auto;font-family:var(--f-label);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.lbhero p{margin:3px 0 0;font-size:13px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lbpick{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.lbchip{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;border-radius:12px;transition:background .15s}
+.lbchip .ccav{width:32px;height:32px;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.lbchip .ccav b{font-size:12px}
+.lbchip em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;color:var(--muted);line-height:1}
+.lbchip[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lbchip[aria-pressed="true"] .ccav{transform:scale(1.08)}
+.lbchip[aria-pressed="true"] em{color:var(--ink);font-weight:700}
+.lbchip .dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.lbchip:focus-visible{outline:2px solid var(--red)}
+.lbopts{display:grid;gap:8px;padding:10px 12px}
+.lbrow{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px}
+.lbrow .ccseg button{padding:6px 4px;font-size:12.5px}
+.lb2 .ccgo{margin:2px 0 0}
+.lb2 .lbdrill{align-self:center}
+/* v47: checkmate looks like Mate Finder */
+.cc .pc.mated{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7;transition:none}
+.cc .pc.mated.anim{animation:cctopple .7s cubic-bezier(.5,0,.3,1) backwards}
+@keyframes cctopple{0%{transform:none;opacity:1}30%{transform:rotate(-14deg) translateY(-4px)}60%{transform:rotate(10deg)}100%{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7}}
+/* v42: no re-entrance animation when coach screens or the board redraw (this caused the dark flash) */
+.stage>.cc,.stage-in>.cc{animation:none!important}
+.cc .board,.stage-in .cc .board{animation:none!important}
+

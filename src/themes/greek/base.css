@@ -1,0 +1,55 @@
+/* ABOUT THIS FILE
+   Greek theme: colors, scenes, tiles, tab bar icons.
+*/
+/* Greek theme, cartoon ruins (Trial 01 reward). Tokens come from takes.json via fix.py (--c-bg:#F2F5F7;--c-panel:#FFFFFF;--c-panel2:#E8EDF1;--c-ink:#1F2A36;--c-muted:#5D6B78;--c-line:#D5DDE4;--c-acc:#3E9B2F;--c-acc-rgb:62,155,47;--c-acc-edge:#2C7322;--c-tile:#4A5764;--c-edge:#313B45;--c-tile-ink:#FFFFFF;--c-tile-mute:#C9D2DB;--c-tacc:#6CCB4F;--c-redf:hue-rotate(100deg) saturate(.6) brightness(1.2), --c-bg:#0E1826;--c-panel:#16222F;--c-panel2:#1D2B3A;--c-ink:#E8F0F8;--c-muted:#93A6BA;--c-line:#2A3B4E). Art is our own (art/*.py). */
+html[data-skin]:not(#x){--c-bg:#F2F5F7;--c-panel:#FFFFFF;--c-panel2:#E8EDF1;--c-ink:#1F2A36;--c-muted:#5D6B78;--c-line:#D5DDE4;--c-acc:#3E9B2F;--c-acc-rgb:62,155,47;--c-acc-edge:#2C7322;--c-tile:#4A5764;--c-edge:#313B45;--c-tile-ink:#FFFFFF;--c-tile-mute:#C9D2DB;--c-tacc:#6CCB4F;--c-redf:hue-rotate(100deg) saturate(.6) brightness(1.2);--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo.svg}}");--c-wreath:url("data:image/svg+xml,{{svg-url assets/greek/wreath.svg}}");--c-philo:url("data:image/svg+xml,{{svg-url assets/greek/philo.svg}}");--c-scene-edge:#4C9A32;--c-scene-f:none;--c-sis-rock:url("data:image/svg+xml,{{svg-url assets/greek/sis-rock.svg}}");--c-sis-stone:url("data:image/svg+xml,{{svg-url assets/greek/sis-stone.svg}}");--c-sis-red:url("data:image/svg+xml,{{svg-url assets/greek/sis-red.svg}}");--c-sis-man:url("data:image/svg+xml,{{svg-url assets/greek/sis-man.svg}}");--c-m0:url("data:image/svg+xml,{{svg-url assets/greek/moss0.svg}}");--c-m1:url("data:image/svg+xml,{{svg-url assets/greek/moss1.svg}}");--c-m2:url("data:image/svg+xml,{{svg-url assets/greek/moss2.svg}}");--c-mh:url("data:image/svg+xml,{{svg-url assets/greek/mossh.svg}}");--c-k0:url("data:image/svg+xml,{{svg-url assets/greek/crack0.svg}}");--c-k1:url("data:image/svg+xml,{{svg-url assets/greek/crack1.svg}}");--c-k2:url("data:image/svg+xml,{{svg-url assets/greek/crack2.svg}}");--c-k3:url("data:image/svg+xml,{{svg-url assets/greek/crack3.svg}}");--c-k4:url("data:image/svg+xml,{{svg-url assets/greek/crack4r.svg}}");--c-k5:url("data:image/svg+xml,{{svg-url assets/greek/crack5.svg}}");--c-chip:url("data:image/svg+xml,{{svg-url assets/greek/chip.svg}}");--c-band:url("data:image/svg+xml,{{svg-url assets/greek/keyband.svg}}");--c-bandd:url("data:image/svg+xml,{{svg-url assets/greek/keyband-d.svg}}")}
+html[data-skin][data-theme="dark"]:not(#x){--c-bg:#0E1826;--c-panel:#16222F;--c-panel2:#1D2B3A;--c-ink:#E8F0F8;--c-muted:#93A6BA;--c-line:#2A3B4E;--c-scene-f:brightness(.82) saturate(.95)}
+html[data-skin]:not(#x){--bg:var(--c-bg);--panel:var(--c-panel);--panel2:var(--c-panel2);--ink:var(--c-ink);--muted:var(--c-muted);--dim:var(--c-muted);--line:var(--c-line);--red:var(--c-acc);--red-rgb:var(--c-acc-rgb);--red-hi:var(--c-acc);--track:var(--c-line);
+ --plate1:var(--c-tile);--plate2:var(--c-tile);--plate-ink:var(--c-tile-ink);--key1:var(--c-tile);--key2:var(--c-tile);--key-edge:var(--c-edge);--key-ink:var(--c-tile-ink);
+ --sq-l:#EDE8DC;--sq-d:#A9B6C2;--tint:transparent}
+html[data-skin]:not(#x) body{background:var(--c-bg)!important}
+/* tiles: flat fill + solid ledge */
+html[data-skin]:not(#x) :is(.pk,.pk.done,.skt){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 5px 0 var(--c-edge)!important;--red:var(--c-tacc);--red-hi:var(--c-tacc);--muted:var(--c-tile-mute)}
+html[data-skin]:not(#x) :is(.pk .pcat,.pk small,.pk .st,.pk .pst,.skt small,.skt span){color:var(--c-tile-mute)!important}
+html[data-skin]:not(#x) .tdplate{box-shadow:0 5px 0 var(--c-edge)}
+html[data-skin]:not(#x) :is(.brand .mk,span.mk){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 3px 0 var(--c-edge)!important}
+html[data-skin]:not(#x) :is(.btnC,.back,.btn.pri,.lbbtn.pri,.tsheet .pri){background:var(--c-acc)!important;color:#fff!important;border-color:var(--c-acc)!important;box-shadow:0 4px 0 var(--c-acc-edge)!important}
+html[data-skin]:not(#x) :is(.pad button,.kpad button,.opts button,.pgrid button,.ropts button,.mode,.seg2,.browse,.dkey,.card,.pcard,.psk,.pt,.sisy,.grow,.panel,.lbc,.chip,.tgl,.trc,.trghost,.ccard,.plate){box-shadow:0 3px 0 var(--c-line)!important;border-color:var(--c-line)!important}
+html[data-skin]:not(#x) :is(.sd,.board,.crowns,.trail,.mx){box-shadow:0 5px 0 var(--c-line)!important;border-radius:14px!important}
+html[data-skin]:not(#x) .sd .c.peer{background:var(--c-panel2)!important}
+html[data-skin]:not(#x) header.top{border-bottom-color:transparent!important}
+/* Today hero = the ruins */
+html[data-skin]:not(#x) .h2inst{position:relative;border:0!important;border-radius:16px!important;min-height:232px;align-items:start!important;padding:16px!important;background:var(--c-scene) center bottom/cover no-repeat!important;box-shadow:0 5px 0 var(--c-scene-edge)!important;color:#fff}
+html[data-skin]:not(#x) .h2inst .rg{visibility:hidden}
+html[data-skin]:not(#x) .h2inst :is(b,span,.stat b,.stat span){color:#fff!important;text-shadow:0 2px 0 rgba(16,52,104,.45)}
+/* Leaderboard = the Colosseum */
+.gkban{display:none}
+html[data-skin]:not(#x) .gkban{display:block;height:196px;border-radius:16px;background:var(--c-colo) center bottom/cover no-repeat;box-shadow:0 5px 0 var(--c-scene-edge);margin:0 0 16px}
+html[data-skin][data-theme="dark"]:not(#x) :is(.h2inst,.gkban){filter:var(--c-scene-f)}
+/* Sisyphus redrawn as clip art (same frame and layers, so the push animation still runs) */
+html[data-skin]:not(#x) .sisy .art>img:not(.man){content:var(--c-sis-rock)}
+html[data-skin]:not(#x) .sisy .art .st>.spin img{content:var(--c-sis-stone)}
+html[data-skin]:not(#x) .sisy .art .red img{content:var(--c-sis-red);filter:var(--c-ballf,none)}
+html[data-skin]:not(#x) .sisy .art img.man{content:var(--c-sis-man)}
+html[data-skin]:not(#x) .sisy .art img{filter:none}
+/* tab bar: Greek icons, green wreath round the current tab */
+html[data-skin]:not(#x) #tabbar{background:color-mix(in srgb,var(--c-panel) 92%,transparent)}
+html[data-skin]:not(#x) #tabbar button[data-tab]:not(.startk){position:relative}
+html[data-skin]:not(#x) #tabbar button.on:not(.startk)::before{content:"";position:absolute;left:50%;top:-6px;width:38px;height:38px;margin-left:-19px;background:var(--c-wreath) center/contain no-repeat;pointer-events:none}
+html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
+#gkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px/1 var(--f-body);box-shadow:0 8px 24px rgba(0,0,0,.2);white-space:nowrap}
+#gkbar button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:var(--red);color:#fff}
+#gkbar button:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+@media (min-width:900px){#gkbar{bottom:24px}}
+#skinrow small{color:var(--muted)}
+#skinrow [aria-disabled="true"]{opacity:.7}
+
+
+/* clip art, like the ruins picture: flat faces, one hard shade on the right, a darker base strip; no gradients or blur */
+html[data-skin]:not(#x){--c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
+ --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
+html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate,.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
+html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span,.pgrid button){background:var(--c-block)!important;color:var(--c-tile-ink)!important;border:0!important;box-shadow:var(--c-blocksh)!important}
+html[data-skin]:not(#x) :is(.pk,.skt,.pgrid button,.kpad button,.cpad button,.tiles span){border-radius:10px!important}
+html[data-skin]:not(#x) .pairs .bk{background:var(--c-wreath) center/50% no-repeat,linear-gradient(90deg,transparent calc(100% - 7px),#D2CAB9 0),#EFEADF!important;box-shadow:inset 0 -5px 0 #A39884!important;border-radius:10px!important}
+html[data-skin]:not(#x) .ckey .kc b{color:var(--c-tacc)!important}

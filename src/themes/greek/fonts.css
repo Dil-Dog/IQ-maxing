@@ -1,0 +1,5 @@
+/* ABOUT THIS FILE
+   Greek theme fonts (Alegreya and Cinzel).
+*/
+@font-face{font-family:"Alegreya";font-style:normal;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,{{base64 assets/fonts/alegreya.woff2}}) format("woff2")}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 900;font-display:swap;src:url(data:font/woff2;base64,{{base64 assets/fonts/cinzel.woff2}}) format("woff2")}

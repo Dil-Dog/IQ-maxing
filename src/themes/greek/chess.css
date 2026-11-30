@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Greek theme: marble and slate chess.
+*/
+/* chess: flat two-tone marble and slate pieces, flat squares */
+html[data-skin]:not(#x) .pc{text-shadow:none!important}
+html[data-skin]:not(#x) .pc.w{color:#F4EFE5!important}
+html[data-skin]:not(#x) .pc.b{color:#5A6E86!important}
+html[data-skin]:not(#x) .pc.w svg :is(g[fill="#fff"],[fill="#fff"],[style*="fill:#ffffff"]){fill:url(#gkW)!important}
+html[data-skin]:not(#x) .pc.w svg :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#7D7466!important}
+html[data-skin]:not(#x) .pc.w svg [style*="fill:#000000"]{fill:#7D7466!important}
+html[data-skin]:not(#x) .pc.b svg :is([fill="#000"],[style*="fill:#000000"]){fill:url(#gkB)!important}
+html[data-skin]:not(#x) .pc.b svg :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#33404F!important}
+html[data-skin]:not(#x) .pc.b svg :is([stroke="#fff"],[style*="fill:#ececec"]){stroke:#D3DEEA!important}
+html[data-skin]:not(#x) .pc.b svg [style*="fill:#ececec"]{fill:#D3DEEA!important}
+html[data-skin]:not(#x) .pc svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
+html[data-skin]:not(#x) .board .sq.l{background:#EFEADF!important}
+html[data-skin]:not(#x) .board .sq.d{background:#A9D78C!important}
+html[data-skin][data-theme="dark"]:not(#x) .board .sq.l{background:#CFC8BA!important}
+html[data-skin][data-theme="dark"]:not(#x) .board .sq.d{background:#6FA556!important}
+html[data-skin]:not(#x) .board{border-color:#A39884!important}
+

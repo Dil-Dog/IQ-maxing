@@ -1,0 +1,20 @@
+/* ABOUT THIS FILE
+   Home Screen app only: the 'Updating' card (a stick figure pushes the stone up the hill while a new version downloads).
+*/
+#upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
+#upd[hidden]{display:none}
+#upd .ut{display:flex;justify-content:space-between;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#upd .ut em{font-style:normal;color:var(--ink)}
+#upd svg{display:block;width:100%;height:auto;overflow:visible}
+#upd .ug{stroke:var(--line);stroke-width:2;stroke-linecap:round}
+#upd .ur{stroke:var(--red);stroke-width:2.5;stroke-linecap:round}
+#upd .um{transition:transform .3s linear}
+#upd .us{fill:var(--red)}
+#upd .uf{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#upd .uf .l2{opacity:0}
+#upd:not(.done) .uf .l1{animation:updA .5s steps(1) infinite}
+#upd:not(.done) .uf .l2{animation:updB .5s steps(1) infinite}
+@keyframes updA{50%{opacity:0}}
+@keyframes updB{0%{opacity:0}50%{opacity:1}}
+#upd.done .ut span{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){#upd .uf .l1,#upd .uf .l2{animation:none!important}#upd .um{transition:none}}

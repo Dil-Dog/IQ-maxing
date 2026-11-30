@@ -1,0 +1,6 @@
+/* ABOUT THIS FILE
+   Symbol Code's number pad fills the space under the symbols.
+*/
+/* v89: Symbol Code number pad grows to fill the space under the symbols */
+html body .stage .cpad{flex:1 1 auto;width:min(92vw,440px);grid-auto-rows:1fr;margin-top:8px!important;margin-bottom:0!important;max-height:460px;align-self:center}
+html body .cpad button{height:auto!important;min-height:54px;font-size:28px}

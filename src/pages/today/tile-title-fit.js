@@ -1,0 +1,32 @@
+/* ABOUT THIS FILE
+   Today tile titles always fit.
+*/
+/* v95: Today tile titles always fit (Dylan 2026-11-28: "Mate Finder" ran under the red arrow, "Unscramble" off the tile).
+   Words never split; a word too wide for its tile shrinks the title (down to 60%); the up-next title keeps clear of the arrow. */
+(() => {
+  function fit() {
+    document.querySelectorAll(".h2x .picks .pk").forEach(pk => {
+      const b = pk.querySelector("b"); if (!b) return;
+      const st = pk.querySelector(".pst");
+      b.style.removeProperty("font-size"); b.style.paddingRight = ""; if (st) st.style.paddingRight = "";
+      if (pk.classList.contains("nx")) {
+        const a = getComputedStyle(pk, "::after");
+        if (a.content && a.content !== "none" && a.position === "absolute") {
+          const need = parseFloat(a.width) + parseFloat(a.right) - (parseFloat(getComputedStyle(pk).paddingRight) || 0) + 8;
+          if (need > 0) { b.style.boxSizing = "border-box"; b.style.paddingRight = need + "px"; if (st) { st.style.boxSizing = "border-box"; st.style.paddingRight = need + "px"; } }
+        }
+      }
+      let fs = parseFloat(getComputedStyle(b).fontSize); const min = fs * 0.6;
+      const cs = getComputedStyle(b), room = () => b.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      const widest = () => { const r = document.createRange(); r.selectNodeContents(b); return Math.max(0, ...[...r.getClientRects()].map(x => x.width)); };
+      while (widest() > room() + 0.5 && fs > min) { fs -= 0.5; b.style.setProperty("font-size", fs + "px", "important"); }
+    });
+  }
+  window.__fitPk = fit;
+  const app = document.getElementById("app");
+  let q = 0; const soon = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; fit(); }); };
+  if (app) new MutationObserver(soon).observe(app, { childList: true });
+  addEventListener("resize", soon);
+  try { document.fonts.ready.then(soon); document.fonts.addEventListener("loadingdone", soon); } catch (e) {}
+  soon();
+})();

@@ -1,0 +1,44 @@
+/* ABOUT THIS FILE
+   The 'operating manual' how-to card: blueprint figure, ghost finger, numbered steps.
+*/
+/* ===== v58: operating manual (blueprint figure + demo) ===== */
+.manual{display:none}
+html.help .manual{display:grid;gap:12px;width:100%;margin:4px 0 14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+html.help .gwrap .howto{display:none!important}
+.mhead{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mhead b{color:var(--ink);font-weight:600}
+.bp{position:relative;height:200px;border-radius:var(--r-s);background:var(--panel2) linear-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px,var(--panel2) linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16px 16px;background-blend-mode:normal;overflow:hidden}
+.bp{background-color:var(--panel2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:16px 16px}
+.bpfig{position:absolute;left:50%;top:22px;width:136px;height:136px;transform:translateX(-50%);color:var(--ink)}
+.bpfig svg{width:100%;height:100%;display:block;overflow:visible}
+.bpfig svg *{fill:none!important;stroke:currentColor!important;stroke-width:.55px!important;stroke-opacity:1!important;stroke-dasharray:none}
+.bpfig svg text{stroke-width:.35px!important}
+.bpfig svg .bpred{stroke:var(--red)!important;stroke-width:.9px!important;animation:bpfill 3.2s infinite}
+@keyframes bpfill{0%,48%{fill-opacity:0}52%,85%{fill:var(--red);fill-opacity:.85}100%{fill-opacity:0}}
+.bpfig svg .bpred{fill:var(--red)!important;fill-opacity:0}
+/* dimension lines */
+.dimh{position:absolute;left:calc(50% - 68px);width:136px;top:168px;height:12px;border-left:1px solid var(--muted);border-right:1px solid var(--muted);display:flex;align-items:center;justify-content:center}
+.dimh::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--muted)}
+.dimv{position:absolute;left:calc(50% - 96px);top:22px;height:136px;width:12px;border-top:1px solid var(--muted);border-bottom:1px solid var(--muted);display:flex;align-items:center;justify-content:center}
+.dimv::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--muted)}
+.dimh em,.dimv em{position:relative;font-style:normal;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;color:var(--ink);background:var(--panel2);padding:0 5px;white-space:nowrap}
+.dimv em{transform:rotate(-90deg)}
+.call{position:absolute;top:4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:1px solid var(--red);color:var(--red);font:600 11px/16px var(--f-mono);text-align:center;background:var(--panel2)}
+/* ghost finger */
+.finger{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:26px;height:26px;margin:-4px 0 0 -6px;border-radius:50% 50% 50% 8px;background:rgba(17,17,20,.55);border:2px solid rgba(255,255,255,.9);animation:finger 3.2s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none}
+:root[data-theme="dark"] .finger{background:rgba(237,237,240,.6);border-color:rgba(0,0,0,.6)}
+@keyframes finger{0%{transform:translate(70px,90px);opacity:0}15%{opacity:1}40%{transform:translate(0,0) scale(1)}47%{transform:translate(0,0) scale(.82)}55%{transform:translate(0,0) scale(1)}80%{transform:translate(0,0);opacity:1}100%{transform:translate(70px,90px);opacity:0}}
+.tapring{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:tapring 3.2s ease-out infinite;pointer-events:none}
+@keyframes tapring{0%,46%{opacity:0;transform:scale(1)}48%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(4)}100%{opacity:0}}
+/* numbered steps */
+.msteps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.msteps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--ink)}
+.msteps li::before{content:counter(s);width:20px;height:20px;border-radius:50%;border:1px solid var(--muted);font:600 11px/18px var(--f-mono);text-align:center;color:var(--muted)}
+.msteps li.on::before{border-color:var(--red);color:var(--red)}
+@media (prefers-reduced-motion:reduce){.finger,.tapring,.bpfig svg .bpred{animation:none}.finger{opacity:0}}
+.call::after{content:"";position:absolute;left:50%;top:17px;height:var(--lh,0);border-left:1px dashed var(--red)}
+
+
+
+
+

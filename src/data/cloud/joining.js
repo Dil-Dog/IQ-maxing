@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Joining the leaderboard with a name. This file continues the code from the file listed just before it in src/app.html.
+*/
+  /* ---- joining ---- */
+  async function join(name) {
+    let m = me();
+    const id = m ? m.id : rnd(20), key = m ? m.key : rnd(32);
+    const r = await call("/join", { id, key, name });
+    const first = !m;
+    m = { id, key, name: r.name, code: r.code, t: m ? m.t : Date.now() };
+    ls.set(K_ME, m);
+    if (first) { // your existing personal bests count from day one
+      Object.entries(S().stats || {}).forEach(([k, st]) => { if (st && st.best != null && isFinite(st.best)) enqueue({ p: "/score", b: { game: k, score: st.best, lo: isLo(k), meta: { backfill: 1, plays: st.plays } } }); });
+    }
+    flush(); profileSoon(); dayFill();
+    return m;
+  }
+

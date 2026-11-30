@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Rotation: how the right answer is revealed.
+*/
+/* ===== Rotation: answer reveal ===== */
+.rtgt{position:relative}
+.rtgt svg{transform-origin:50% 50%;will-change:transform}
+.rdeg{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--red);color:#fff;font-family:var(--f-mono);font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px rgba(var(--red-rgb),.35);z-index:2}
+.ropts button{position:relative}
+.rtag{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;animation:up .3s var(--ease) backwards}
+.rtag.bad{background:var(--bad,var(--red));color:#fff}
+.rtag.okt{background:var(--good);color:#fff}
+.ropts button.pulse{animation:rpulse 1s .9s ease-in-out 2}
+@keyframes rpulse{50%{box-shadow:0 0 0 4px rgba(31,170,105,.35)}}
+@media (max-width:560px){.rtag{font-size:9px;padding:2px 6px;bottom:4px}}
+@media (prefers-reduced-motion:reduce){.ropts button.pulse,.rtag{animation:none}}

@@ -1,0 +1,102 @@
+/* ABOUT THIS FILE
+   Crowns: one crown per row, column and region.
+*/
+/* ---------- Crowns (region queens) ---------- */
+function crownsFind(n, reg, limit = 2) {
+  const sols = [], cols = new Array(n).fill(false), regs = new Array(n).fill(false), q = [];
+  (function rec(r, pc) {
+    if (sols.length >= limit) return;
+    if (r === n) { sols.push(q.slice()); return; }
+    for (let c = 0; c < n; c++) {
+      const g = reg[r * n + c];
+      if (cols[c] || regs[g] || (r && Math.abs(c - pc) < 2)) continue;
+      cols[c] = regs[g] = true; q[r] = c; rec(r + 1, c); cols[c] = regs[g] = false;
+    }
+  })(0, -9);
+  return sols;
+}
+function crownsCount(n, reg, limit = 2) { return crownsFind(n, reg, limit).length; }
+function genCrowns(n) {
+  const nb = i => { const r = Math.floor(i / n), c = i % n, o = []; if (r) o.push(i - n); if (r < n - 1) o.push(i + n); if (c) o.push(i - 1); if (c < n - 1) o.push(i + 1); return o; };
+  const connectedWithout = (reg, g, skip, seed) => {
+    const want = reg.filter((x, i) => x === g && i !== skip).length, seen = new Set([seed]), st = [seed];
+    while (st.length) { const i = st.pop(); for (const j of nb(i)) if (j !== skip && reg[j] === g && !seen.has(j)) { seen.add(j); st.push(j); } }
+    return seen.size === want;
+  };
+  let best = null;
+  for (let t = 0; t < 200; t++) {
+    const q = []; const used = new Array(n).fill(false);
+    const ok = (function rec(r) { if (r === n) return true; for (const c of shuffle([...Array(n).keys()])) { if (used[c] || (r && Math.abs(c - q[r - 1]) < 2)) continue; used[c] = true; q[r] = c; if (rec(r + 1)) return true; used[c] = false; } return false; })(0);
+    if (!ok) continue;
+    const reg = new Array(n * n).fill(-1); q.forEach((c, r) => reg[r * n + c] = r);
+    const queenCell = q.map((c, r) => r * n + c);
+    let left = n * n - n;
+    while (left) {
+      const front = [];
+      for (let i = 0; i < n * n; i++) if (reg[i] >= 0) for (const j of nb(i)) if (reg[j] < 0) front.push([i, j]);
+      let pair;
+      if (Math.random() < 0.5) pair = pick(front);
+      else { const g = pick([...new Set(front.map(p => reg[p[0]]))]); pair = pick(front.filter(p => reg[p[0]] === g)); }
+      reg[pair[1]] = reg[pair[0]]; left--;
+    }
+    best = { q, reg };
+    // repair: while another solution exists, move one of its crown cells into a neighboring region to break it
+    for (let it = 0; it < 400; it++) {
+      const sols = crownsFind(n, reg, 2);
+      if (sols.length === 1) return { q, reg };
+      const alt = sols.find(s => s.some((c, r) => c !== q[r]));
+      let moved = false;
+      for (const cell of shuffle(alt.map((c, r) => r * n + c).filter((cell, r) => alt[r] !== q[r]))) {
+        const g = reg[cell];
+        const targets = shuffle([...new Set(nb(cell).map(j => reg[j]).filter(x => x !== g))]);
+        if (!targets.length || !connectedWithout(reg, g, cell, queenCell[g])) continue;
+        reg[cell] = targets[0]; moved = true; break;
+      }
+      if (!moved) break;
+    }
+  }
+  return best;
+}
+G({
+  id: "crowns", name: "Crowns", cat: "logic", dir: "lo",
+  blurb: "Place one crown in every row, column and color region. No two crowns may touch, even diagonally.",
+  how: "Tap once to mark a cell with ×, twice to place a crown, three times to clear.",
+  modes: [{ k: "6", label: "6×6" }, { k: "7", label: "7×7" }, { k: "8", label: "8×8" }],
+  fmt: fmtTime, statLabel: "Best time",
+  mount(stage, ctx) {
+    const n = +ctx.mode; const { reg, q } = genCrowns(n);
+    const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
+    const st = new Array(n * n).fill(0); let start = 0, done = false;
+    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc">Clear</button></div>`;
+    const cb = $("#cb", stage), cs = $("#cs", stage);
+    const B = (i, j) => reg[i] !== reg[j];
+    cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; const bt = r ? B(i, i - n) : 0, bl = c ? B(i, i - 1) : 0; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? (bt ? 4 : 1) : 0}px 0 0 ${c ? (bl ? 4 : 1) : 0}px;border-top-color:${bt ? "var(--ink)" : "rgba(128,128,128,.35)"};border-left-color:${bl ? "var(--ink)" : "rgba(128,128,128,.35)"}"></div>`; }).join("");
+    const els = $$(".cell", cb);
+    function draw() {
+      const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
+      const bad = new Set();
+      for (const a of crowns) for (const b of crowns) if (a < b) {
+        const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
+        if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) { bad.add(a); bad.add(b); }
+      }
+      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? crownSVG : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
+      if (!done) cs.textContent = `${crowns.length} of ${n} crowns placed` + (bad.size ? ". Some crowns clash." : ".");
+      if (crowns.length === n && !bad.size && !done) {
+        done = true; cs.textContent = "Solved!"; cs.className = "status good";
+        ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
+      }
+    }
+    const crFx = (i, el) => {
+      SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
+      if (done) { FX.wave(els, el, 24, FX.tint(FX.GOOD, 0.4), { duration: 600 }); $$("svg", cb).forEach((s, k) => FX.a(s, [{ transform: "scale(1)" }, { transform: "scale(1.35) rotate(-8deg)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 420, delay: 150 + k * 70 })); return; }
+      if (st[i] !== 2) return;
+      if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
+      else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });
+    };
+    cb.onclick = e => { if (done) return; const el = e.target.closest("[data-i]"); if (!el) return; if (!start) start = performance.now(); const i = +el.dataset.i; st[i] = (st[i] + 1) % 3; draw(); crFx(i, el); };
+    $("#cc", stage).onclick = () => { if (!done) { st.fill(0); draw(); } };
+    window.IQ_test = { q, n, reg };
+    draw();
+  }
+});
+

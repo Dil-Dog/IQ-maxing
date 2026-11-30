@@ -1,0 +1,11 @@
+/* ABOUT THIS FILE
+   Activity grid look and the save warning.
+*/
+.prog .heat{padding:14px 16px}
+.prog .heat .ph h3{font-size:16px!important}
+.prog .heat .hgrid{max-width:none;gap:2px}
+.prog .heat .hgrid i{border-radius:2px}
+
+.swarn{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line, rgba(0,0,0,.14));border-radius:14px;font-size:13px;line-height:1.4;color:var(--muted)}
+.swarn b{color:var(--ink, inherit);font-weight:600}
+.swarn .btn{flex:none;white-space:nowrap;min-height:44px}

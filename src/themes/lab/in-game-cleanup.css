@@ -1,0 +1,52 @@
+/* ABOUT THIS FILE
+   In-game cleanup: slim status line, flat keys, plain card backs.
+*/
+/* ===== v56: in-game cleanup ===== */
+/* 1. one slim status line: hide the streak pill until there is a streak; thin timer */
+html .combo.m1{display:none!important}
+html .combo{width:auto!important;border-radius:var(--r-s)!important;box-shadow:none!important;padding:4px 10px}
+html .combo i{display:none}
+html .timerbar{height:3px!important;border-radius:0!important}
+/* 2. flat keys and tiles */
+html .kpad button,html .kpad button:active,html .kpad button.down{box-shadow:none!important;background:var(--key2,#1C1C21)!important;border-radius:var(--r-s)!important;transform:none!important}
+html .kpad button:active,html .kpad button.down{background:var(--key1,#2A2A30)!important}
+html .kpad button.go{background:var(--red)!important}
+html .tiles span,html .tiles span:active{box-shadow:none!important;background:var(--key2,#1C1C21)!important;border-radius:var(--r-s)!important}
+html .tiles span.win,html .tiles span.skp{box-shadow:none!important;background:#11804B!important}
+html .pgrid button,:root[data-theme="dark"] .pgrid button{background:#1C1C21!important;box-shadow:none!important;border-radius:var(--r-s)!important}
+:root[data-theme="dark"] .pgrid button{background:#26262C!important}
+html .rtgt{box-shadow:none!important;border-radius:var(--r)!important;background:#1C1C21}
+html .fnet svg{filter:none}
+html .crowns .cell svg{filter:none}
+/* 3. no glow; plain card backs */
+html .pgrid button.lit,:root[data-theme="dark"] .pgrid button.lit{background:var(--red)!important;box-shadow:none!important;transform:none!important}
+html .pairs .bk,:root[data-theme="dark"] .pairs .bk{background:#1C1C21!important;box-shadow:none!important;border-radius:var(--r-s)!important}
+:root[data-theme="dark"] .pairs .bk{background:#26262C!important}
+html .pairs .bk *{display:none!important}
+html .pairs .bk::before{display:none!important}
+html .pairs .bk::after{content:""!important;display:block!important;width:8px!important;height:8px!important;border-radius:50%!important;border:0!important;background:var(--red)!important}
+html .pairs .fr{box-shadow:none!important;border-radius:var(--r-s)!important}
+/* 4. empty Progress */
+html .prog.empty .heat,html .prog.empty .pskills{display:none}
+html .pempty{display:grid;gap:10px;justify-items:start;padding:20px!important}
+html .pempty h3{font-size:20px}
+html .pempty p{margin:0;color:var(--muted)}
+html .pempty .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+/* 5. one texture: none */
+html .crowns .cell,:root[data-theme="dark"] .crowns .cell{background-image:none!important}
+html .fnet{background:var(--panel)!important}
+html .rot .ropts button{background:var(--panel)!important;box-shadow:none!important;border-radius:var(--r)!important}
+/* 6. game text at least 12px */
+html .status{font-size:12px!important}
+html .explain{font-size:14px!important}
+html .combo{font-size:12px!important}
+/* 7. one clear main button */
+
+
+html .stage .btn.pri{min-height:44px;padding-inline:24px}
+html .ckey,html .seq,html .cstrip .cs,html .cstrip .cs.nx,html .cpad button,:root[data-theme="dark"] .ckey,:root[data-theme="dark"] .seq{box-shadow:none!important}
+html .cpad button{background:#1C1C21!important;border-radius:var(--r-s)!important}
+:root[data-theme="dark"] .cpad button{background:#26262C!important}
+html .pnot button{border-radius:var(--r-s)!important;padding:0 12px!important}
+
+

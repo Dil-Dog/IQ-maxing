@@ -1,0 +1,8 @@
+/* ABOUT THIS FILE
+   Greek theme: olive branch on a new best.
+*/
+/* round 15: olive branch on a new best */
+html[data-skin]:not(#x) .gkolive{position:absolute;left:50%;top:-20px;width:210px;height:74px;margin-left:-105px;background:url("data:image/svg+xml,{{svg-url-plain assets/greek/olive.svg}}") center/contain no-repeat;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,30,20,.25));transform-origin:50% 80%;animation:gkOlive .8s 1s cubic-bezier(.3,1.35,.5,1) both,gkOliveSway 3.2s 1.9s ease-in-out infinite}
+@keyframes gkOlive{0%{transform:translateY(-90px) rotate(-24deg) scale(.7);opacity:0}45%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes gkOliveSway{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+@media (prefers-reduced-motion:reduce){html[data-skin]:not(#x) .gkolive{animation:none}}

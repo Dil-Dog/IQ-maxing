@@ -1,0 +1,265 @@
+<!-- ABOUT THIS FILE
+   The skeleton of the whole page. Each "@include" line is replaced by that file when build.py runs,
+   in this order (order matters: later styles win, and later code can use what came before).
+-->
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+@include pages/games/chess-coach/ranked.css
+</style>
+<style>/* v107 quiet rows */.grow .ga{display:none!important}</style><style>/* v113 tab bar tap animations, Lab theme: quick mechanical moves, nothing loops */
+@include components/tab-bar/tap-lab.css
+</style><style>/* v114 */.plyi{width:10px;height:10px;margin-right:6px;vertical-align:-1px;color:var(--red);flex:none}.btn.pri .plyi{color:inherit}</style><style>/* v116 drawn glyphs, no highlighting */
+@include themes/lab/arrows-and-no-select.css
+</style></head><body>
+<title>IQ Maxing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+@include themes/lab/base.css
+@include themes/lab/instruments.css
+@include themes/lab/dark.css
+@include themes/lab/motion.css
+@include pages/progress/dashboard.css
+@include themes/lab/game-effects.css
+@include pages/games/skill-games.css
+@include components/percentiles/percentiles.css
+@include themes/lab/layout.css
+@include themes/lab/accent-colors.css
+@include components/skill-symbols.css
+@include pages/today/one-screen.css
+@include components/game-icons.css
+@include pages/games/rotation/answer-reveal.css
+@include themes/lab/answer-animations.css
+@include pages/games/chess-coach/coach.css
+@include pages/games/chess-coach/review.css
+@include themes/lab/per-game-looks.css
+@include themes/lab/flat-design.css
+@include themes/lab/review-fixes.css
+@include themes/lab/in-game-cleanup.css
+@include themes/lab/character.css
+@include components/manual/manual.css
+@include pages/today/globe-and-pull.css
+@include themes/lab/bubble-buttons.css
+@include pages/today/dot-planet.css
+@include pages/today/streak-flip.css
+@include pages/progress/weekly-recap.css
+@include pages/games/word-logic/fit-words.css
+@include pages/today/browse-row.css
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script defer id="chessjs" src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+@include components/helpers.js
+@include data/store.js
+@include data/history.js
+@include components/shapes.js
+@include pages/games/mate-finder/puzzles.js
+@include pages/games/mate-finder/puzzles-more.js
+@include pages/games/mate-finder/mate-finder.js
+@include components/chess/engine-board.js
+@include components/chess/engine-eval.js
+@include components/chess/engine-search.js
+@include components/chess/engine-coaching.js
+@include components/chess/engine-worker.js
+@include pages/games/chess-coach/opening-book.js
+@include components/chess/engines.js
+@include pages/games/chess-coach/bots.js
+@include pages/games/chess-coach/ranked-bots.js
+@include pages/games/chess-coach/bot-clocks.js
+@include pages/games/chess-coach/rating.js
+@include pages/games/chess-coach/bot-style.js
+@include pages/games/chess-coach/move-classes.js
+@include pages/games/chess-coach/coach.js
+@include pages/games/chess-coach/lobby.js
+@include pages/games/chess-coach/ranked.js
+@include pages/games/chess-coach/play.js
+@include pages/games/chess-coach/review.js
+@include pages/games/chess-coach/drills.js
+@include pages/games/chess-coach/board-helpers.js
+@include pages/games/chess-coach/explain-tactics.js
+@include pages/games/chess-coach/explain-good.js
+@include pages/games/chess-coach/explain-bad.js
+@include pages/games/chess-coach/board-drawing.js
+@include pages/games/chess-coach/analysis.js
+@include pages/games/trail.js
+@include pages/games/crowns.js
+@include pages/games/sudoku.js
+@include pages/games/matrix.js
+@include pages/games/series.js
+@include pages/games/unscramble.js
+@include components/level-strip.js
+@include pages/games/n-back.js
+@include pages/games/echo-grid.js
+@include pages/games/digit-span.js
+@include pages/games/pairs.js
+@include pages/games/quick-math.js
+@include pages/games/ink.js
+@include pages/games/number-hunt.js
+@include components/sound.js
+@include components/game-sounds.js
+@include components/combo-streaks.js
+@include pages/progress/charts.js
+@include pages/progress/weekly-recap.js
+@include pages/progress/progress.js
+@include components/effects.js
+@include components/levels.js
+@include pages/games/word-logic/fit-words.js
+@include pages/games/word-logic/word-lists.js
+@include pages/games/word-logic/word-logic.js
+@include pages/games/rotation/rotation.js
+@include pages/games/cube-fold/cube-fold.js
+@include pages/games/cube-fold/fold-animation.js
+@include pages/games/symbol-code.js
+@include components/percentiles/norms.js
+@include components/percentiles/bell-curve.js
+@include components/catalog.js
+@include components/router.js
+@include components/chess/piece-drawings.js
+@include components/motion.js
+@include components/number-pad.js
+@include components/game-icons.js
+@include pages/today/today-parts.js
+@include components/tab-bar/chrome.js
+@include pages/games-list/games-list.js
+@include boot.js
+</script>
+
+<script>document.documentElement.lang="en"</script><script>
+@include pages/today/living-globe.js
+</script><script>
+@include pages/today/time-of-day-globe.js
+@include pages/today/dot-planet.js
+</script><script>
+@include pages/today/streak-flip.js
+</script>
+<script>
+@include pages/progress/sisyphus.js
+</script>
+<style>
+@include pages/settings/backup.css
+</style>
+<script>
+@include data/backup.js
+</script>
+<script>
+@include components/haptics.js
+</script>
+<style>
+@include pages/settings/volume.css
+@include pages/progress/hierarchy.css
+</style>
+<script>
+@include components/volume.js
+@include components/ui-sounds.js
+@include pages/settings/volume-slider.js
+@include pages/progress/summary-first.js
+</script>
+<style>
+@include pages/trials/trials.css
+</style>
+<script>
+@include pages/trials/trials.js
+</script>
+<style>
+@include pages/progress/activity-lower.css
+</style>
+<script>
+@include pages/progress/activity-lower.js
+</script>
+<style>
+@include themes/lab/no-scrollbars.css
+</style>
+<script>
+@include pages/today/pin-today.js
+</script>
+<style>
+@include pages/settings/version-row.css
+</style>
+<script>
+@include pages/settings/version-row.js
+</script>
+<style>
+@include pages/games/echo-grid-replay.css
+</style>
+<style>
+@include components/level-strip.css
+</style>
+<style>
+@include pages/games/symbol-code-pad.css
+</style>
+<style>
+@include themes/lab/fit-to-screen.css
+</style>
+<script>
+@include components/fit-to-screen.js
+</script>
+<style>
+@include pages/leaderboard/leaderboard.css
+</style>
+<script>
+@include data/cloud/cloud.js
+@include data/cloud/outbox.js
+@include data/cloud/scores.js
+@include data/cloud/profiles.js
+@include data/cloud/chess-games.js
+@include data/cloud/joining.js
+@include pages/leaderboard/leaderboard.js
+@include pages/leaderboard/result-line.js
+@include pages/leaderboard/tab-routing.js
+</script>
+<style>
+@include pages/leaderboard/leaderboard-tab.css
+</style>
+<script>
+@include components/no-zoom.js
+@include pages/today/tile-title-fit.js
+</script>
+<style>
+@include pages/today/todays-six.css
+</style>
+<style>
+@include pages/leaderboard/chip-button.css
+</style>
+<style>
+@include pages/leaderboard/friend-compare.css
+</style>
+<script>/* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
+@include components/tab-bar/tap.js
+</script><style>
+@include themes/greek/fonts.css
+@include themes/greek/base.css
+@include themes/greek/chess.css
+@include themes/greek/stone-and-type.css
+@include themes/greek/philosopher.css
+@include themes/greek/tab-bar.css
+@include themes/greek/marble-surfaces.css
+@include themes/greek/time-of-day.css
+@include themes/greek/sisyphus-sky.css
+@include themes/greek/olive-branch.css
+@include themes/greek/papyrus.css
+</style>
+<script>
+@include themes/greek/greek.js
+@include themes/greek/wear.js
+@include themes/greek/philosopher.js
+@include themes/greek/time-of-day.js
+@include themes/greek/lyre-sounds.js
+@include themes/greek/olive-branch.js
+@include themes/greek/papyrus-settings.js
+</script>
+<style>
+@include pages/settings/hardware.css
+</style><script>
+@include pages/settings/hardware.js
+@include pages/settings/keep-scroll.js
+</script><style>
+@include pages/settings/faceplates.css
+</style><script>
+@include pages/settings/faceplates.js
+</script><style>
+@include themes/lab/layout-sweep.css
+</style><style>
+@include themes/lab/bug-hunt.css
+</style></body></html>

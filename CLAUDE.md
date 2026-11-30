@@ -1,0 +1,85 @@
+# IQ Maxing: rules for working on this code
+
+IQ Maxing is a brain-training app: 19 games, six skills, Progress, Trials, online leaderboards,
+and two looks (Lab and Greek). It is one web page, built from many small files in `src/`.
+
+## Dylan's rules (always follow these)
+
+1. **Keep the app organized so a beginner can read it.** Plain names, short files, a note at the top of
+   every file saying what it does.
+2. **Screens go in `src/pages/`.** Today, Games list, Progress, Trials, Leaderboard, Settings, and every
+   game (`src/pages/games/`).
+3. **Shared pieces go in `src/components/`.** Anything used by more than one screen: helpers, sounds,
+   icons, the tab bar, the number pad, the chess engine, percentiles.
+4. **Saving and loading goes in `src/data/`.** Progress storage, score history, backup/restore, and
+   talking to the online leaderboard server.
+5. **One job per file.** If a file does two things, split it.
+6. **No file over 300 lines.** `build.py` refuses to build if one is.
+7. **Before writing anything new, check if it already exists.** Search `src/` first
+   (`grep -rn "name" src/`) and reuse what is there. See "Things that already exist" below.
+8. **Save these rules here.** This file is the rules file. Keep it up to date when the rules change.
+
+## Where things are
+
+```
+build.py              turns src/ into the finished page (run: python3 build.py)
+src/app.html          the page skeleton; its @include lines list every file, in order
+src/pages/            screens: today/, games-list/, progress/, trials/, leaderboard/, settings/, games/
+src/components/       shared pieces used by several screens (chess/, percentiles/, tab-bar/, ...)
+src/data/             saving and loading: store.js, history.js, backup.js, cloud/
+src/themes/lab/       the Lab Instruments look (white page, graphite, red accent, dark mode)
+src/themes/greek/     the Greek look (Trial 01 reward)
+src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
+src/home-app/         extras only for the Home Screen app (offline worker, update bar)
+boot.js               (in src/) starts the app
+index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
+dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
+```
+
+Every source file starts with an `ABOUT THIS FILE` note. `build.py` leaves the note out of the page.
+
+## How to make a change
+
+1. Find the file: look in the folder for that screen, or `grep -rn "something on screen" src/`.
+2. Edit it. Keep it under 300 lines and keep its ABOUT note true.
+3. New file? Put it in the right folder, start it with an ABOUT note, and add an `@include` line for it in
+   `src/app.html`. Order matters: styles later in the list win, and code can only use what came before it.
+4. Bump the version: `window.IQM_VERSION` in `src/pages/settings/version-row.js`.
+5. Build: `python3 build.py`. It checks the rules and writes `dist/iq-maxing.html`, `index.html` and `sw.js`.
+6. Test the built page (Lab and Greek themes, light and dark). Saved player data must keep working.
+7. Release: publish `dist/iq-maxing.html` to the Claude artifact
+   (https://claude.ai/artifact/NN3WSbGr1o9GNe6zzbfQ8T, re-read it first because other threads publish too),
+   copy it to `/mnt/project-files/app-src/iq-maxing-vN.html`, and push `main` so GitHub Pages
+   (https://dil-dog.github.io/IQ-maxing/) updates the Home Screen app.
+
+`python3 build.py --check` builds and fails if any built file changed. Use it after moving code around
+without meaning to change the app: it proves the page came out byte-for-byte the same.
+
+## Things that already exist (reuse them)
+
+- `components/helpers.js`: `$`, `$$`, `rnd`, `pick`, `shuffle`, `fmtTime`, `todayKey`, `dayDiff`
+- `data/store.js`: `Store` (load, save, cloud sync) and `S()` (the saved progress object)
+- `data/history.js`: `record()` for a finished round, `streak()`, `playedToday()`
+- `components/router.js`: `App` (opens screens and games); games register with `G({...})`
+- `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)
+- `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`
+- `components/effects.js` (`FX`), `components/motion.js` (`go`, `buildIn`, `countUp`)
+- `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
+- `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
+- `components/chess/` (the built-in engine, Stockfish, piece drawings)
+- `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
+
+## Keep players' saved data safe
+
+Progress lives in `localStorage` key `iqmax.v1` (and other `iqmax.*` keys) and in the private cloud doc
+`data/users/<id>/progress`. Never rename or reshape saved fields without a one-time migration (see
+`boot.js` for an example), and never clear data a player did not ask to clear.
+
+## How this code was organized (2026-11-30)
+
+Until v129 the app was built by stacking patch scripts (`/mnt/project-files/app-src/fixNN/fix.py`) onto
+one big HTML file. On 2026-11-30 the v129 page was split into `src/` exactly as it was: building `src/`
+gives a page that is byte-for-byte identical to v129. That is why some files are named after a feature
+that was added later on top of an earlier one, and why about 20 files continue code from the file listed
+before them (their ABOUT note says so). Tidying those into cleaner single files is welcome, one small,
+tested step at a time. The old `fixNN` patch folders are history only: do not add new ones.

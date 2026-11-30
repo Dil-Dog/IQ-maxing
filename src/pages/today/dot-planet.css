@@ -1,0 +1,9 @@
+/* ABOUT THIS FILE
+   Today's globe drawn as a dot planet with six moons.
+*/
+/* ===== v63: dot planet with six moons ===== */
+.rg.planet{display:block}
+.rg.planet>.sat{display:none}
+.rg.planet canvas{display:block}
+
+

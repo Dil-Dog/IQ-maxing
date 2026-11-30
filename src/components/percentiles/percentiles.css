@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   Look of the percentile readout and bell curve.
+*/
+/* percentiles */
+.pctls{display:grid;gap:8px;width:min(100%,420px);margin:4px auto 0;text-align:left}
+.pctl{display:grid;gap:3px;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.pctl b{font-family:var(--f-wide);font-variation-settings:"wdth" 115;font-weight:800;font-size:17px;letter-spacing:.01em;color:var(--ink)}
+.pctl span{font-size:13px;color:var(--muted);line-height:1.4}
+.pctl small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.pctl small a{color:var(--red)}
+.pctl.nil{background:transparent}
+.pctl.me b{font-size:14px}
+.ccpct{width:min(100%,380px);margin:4px auto;text-align:left}
+.pbar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--red));margin:2px 0 6px}
+.pbar i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--panel);border:3px solid var(--red);transform:translate(-50%,-50%);box-sizing:border-box;animation:pslide .9s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes pslide{from{left:0}}
+.bell{display:block;width:100%;height:auto;margin:2px 0 4px;overflow:visible}
+.bell .bx{stroke:var(--line);stroke-width:1}
+.bell .bc{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.bell .bf{fill:var(--red);opacity:.16}
+.bell .bfill{animation:bfill .9s cubic-bezier(.2,.8,.2,1) .25s backwards}
+@keyframes bfill{from{opacity:0}to{opacity:1}}
+.bell .bm{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.bell .bu{stroke:var(--red);stroke-width:2}
+.bell .bd{fill:var(--panel);stroke:var(--red);stroke-width:2.5}
+.bell text{font-family:var(--f-mono);font-size:9px;fill:var(--muted)}
+.bell .bt{font-size:8px;fill:var(--muted);opacity:.75}
+.bell .by{font-family:var(--f-label);font-size:8px;letter-spacing:.12em;fill:var(--red)}
+.ncurves{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
+.ncurve{padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.ncurve b{font-size:13px;display:block}
+.ncurve span{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bell .bfill{animation:none}}
+
+.norms p{font-size:13.5px;color:var(--muted);line-height:1.5;margin:6px 0}
+.norms .nlist,.norms .nsrc{margin:6px 0 10px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink)}
+.norms .nsrc span{color:var(--muted)}
+.norms .nsrc a{color:var(--red)}
+.norms h4{margin:8px 0 0;font-size:13px}
+

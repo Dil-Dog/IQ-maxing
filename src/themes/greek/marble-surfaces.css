@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   Greek theme: in-game surfaces in marble and stone, laurel crown, results wreath, sword arrow.
+*/
+/* sweep (2026-11-29): in-game surfaces that were still plain white in light mode become marble and stone */
+html[data-skin]:not([data-theme="dark"]):not(#x) :is(.ropts button,.vopts button,.inkbtns button,.fopts button,.opts button){background:var(--c-plaque)!important;border-color:#D2CAB9!important;box-shadow:inset 0 -4px 0 #CFC5B1,0 2px 0 #D2CAB9!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) :is(.trail,.sd,.fnet){background:#F7F3EA!important;border-color:#BDB3A0!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) .trail .cell,html[data-skin]:not([data-theme="dark"]):not(#x) .sd .c{border-color:#E2DACB!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) .sd .c.peer{background:#EDE6D6!important}
+html[data-skin]:not(#x) .sd .c.sel{background:var(--c-tile)!important;color:#fff!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) .trail .num{background:var(--c-tile)!important}
+html[data-skin][data-theme="dark"]:not(#x) .trail .num{background:var(--c-plaque)!important;color:#2F2920!important;box-shadow:inset 0 -3px 0 #A39884,0 3px 6px rgba(0,0,0,.35)!important}
+html[data-skin]:not(#x) .mx{background:var(--c-tile)!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) .mx .tile{background:var(--c-plaque)!important}
+html[data-skin]:not([data-theme="dark"]):not(#x) .pad button:not(.on){background:var(--c-plaque)!important;border-color:#D2CAB9!important}
+/* Trials card: a laurel crown closes instead of the two hands */
+html[data-skin]:not(#x) .gap{background:#D9EAF2}
+html[data-skin]:not(#x) .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}")}
+html[data-skin][data-theme="dark"]:not(#x) .gap img{filter:brightness(.82) saturate(.95)}
+/* results: the red ring becomes a laurel wreath that grows up both sides from the ribbon; same timing as the ring, count-up kept */
+@property --gka{syntax:"<angle>";inherits:false;initial-value:180deg}
+html[data-skin]:not(#x) .scorewrap .sring{display:none}
+html[data-skin]:not(#x) .scorewrap::before{content:"";position:absolute;inset:-6px;background:url("data:image/svg+xml,{{svg-url assets/greek/laurel-ring.svg}}") center/contain no-repeat;
+  -webkit-mask:conic-gradient(from 180deg,#000 var(--gka),transparent 0 calc(360deg - var(--gka)),#000 0);mask:conic-gradient(from 180deg,#000 var(--gka),transparent 0 calc(360deg - var(--gka)),#000 0);
+  animation:gkWreath 1.1s .25s cubic-bezier(.16,.84,.24,1) backwards}
+@keyframes gkWreath{from{--gka:0deg}to{--gka:180deg}}
+html[data-skin][data-theme="dark"]:not(#x) .scorewrap::before{filter:brightness(1.05)}
+@media (prefers-reduced-motion:reduce){html[data-skin]:not(#x) .scorewrap::before{animation:none}}
+/* a Greek short sword (xiphos) instead of the arrow on Up Next and the Browse row */
+html[data-skin]:not(#x) .pk.nx::after{content:""!important;background-image:url("data:image/svg+xml,{{svg-url assets/greek/arrow.svg}}")!important;background-position:center!important;background-size:20px!important;background-repeat:no-repeat!important}

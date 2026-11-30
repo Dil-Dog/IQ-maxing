@@ -1,0 +1,23 @@
+/* ABOUT THIS FILE
+   Lab theme: the short animation on a tab-bar icon when you tap it.
+*/
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect{transform-box:fill-box;transform-origin:center;animation:tbKey .34s cubic-bezier(.3,1.5,.5,1) both}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(2){animation-delay:.05s}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(3){animation-delay:.1s}
+html:not([data-skin="greek"]) #tabbar [data-tab="games"].tap svg rect:nth-child(4){animation-delay:.15s}
+@keyframes tbKey{0%{transform:scale(1)}40%{transform:scale(.55)}100%{transform:scale(1)}}
+html:not([data-skin="greek"]) #tabbar [data-tab="trials"].tap svg{animation:tbWreath .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tbWreath{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-14deg) scale(.86)}100%{transform:rotate(0) scale(1)}}
+html:not([data-skin="greek"]) #tabbar [data-tab="trials"].tap svg path:nth-child(2){transform-box:fill-box;transform-origin:center;animation:tbLeaf .5s ease-out}
+@keyframes tbLeaf{0%{transform:scale(.7);opacity:.3}100%{transform:none;opacity:1}}
+html:not([data-skin="greek"]) #tabbar [data-tab="progress"].tap svg path:nth-child(2){stroke-dasharray:1;animation:tbDraw .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes tbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html:not([data-skin="greek"]) #tabbar [data-tab="boards"].tap svg path:nth-child(1){transform-box:fill-box;transform-origin:50% 100%;animation:tbRise .38s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tbRise{from{transform:scaleY(.35)}to{transform:none}}
+html:not([data-skin="greek"]) #tabbar [data-tab="boards"].tap svg path:nth-child(2){transform-box:fill-box;transform-origin:center;animation:tbStar .5s .12s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes tbStar{from{transform:translateY(5px) rotate(-72deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+html:not([data-skin="greek"]) #tabbar .startk.tap b{animation:tbPress .36s cubic-bezier(.3,1.5,.5,1)}
+html:not([data-skin="greek"]) #tabbar .startk.tap b svg{animation:tbHop .4s .05s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tbPress{0%{transform:scale(1)}35%{transform:scale(.86)}100%{transform:scale(1)}}
+@keyframes tbHop{0%,100%{transform:none}45%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#tabbar .tap,#tabbar .tap *{animation:none!important}}

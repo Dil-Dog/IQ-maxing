@@ -1,0 +1,70 @@
+/* ABOUT THIS FILE
+   Look of the Trials page and trial rounds.
+*/
+/* Trials page, red home key, trial strip/sheet, reveal */
+#tabbar .homek b svg{width:26px;height:26px;color:#fff!important}
+.trp{display:grid;gap:16px;padding-bottom:24px}
+.trp .intro{margin:0;color:var(--muted);font-size:14px;line-height:1.5;max-width:60ch}
+.grc{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0;max-width:640px}
+.trc .head{display:grid;gap:6px}
+.trc .eb,.tsheet .eb,.grv .eb{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.trc h3{margin:0;font:900 28px/1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--ink)}
+.trc .art{position:relative;aspect-ratio:80/22;display:block;width:100%}
+.trc canvas{width:100%;height:100%;display:block}
+.trc .pic{all:unset;cursor:pointer;display:block;aspect-ratio:670/187;border-radius:8px;overflow:hidden}
+.trc .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.trc .pic:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.trc blockquote{margin:0;font:900 19px/1.1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--ink);text-wrap:balance}
+.trc .rules{margin:0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--ink);display:grid;gap:4px}
+.trc .rule{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.trc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.trc .acts button,.tsheet button{all:unset;cursor:pointer;padding:12px 16px;min-height:20px;border-radius:999px;font:600 12px var(--f-mono);text-transform:uppercase;border:1px solid var(--line);color:var(--ink);display:flex;gap:8px;align-items:center;justify-content:center}
+.trc .acts button.seal{background:var(--ink);color:var(--panel);border-color:var(--ink);cursor:default}
+.trc .acts button.pri,.tsheet button.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.trc .acts button svg{width:12px;height:12px}
+.trc .acts button:focus-visible,.tsheet button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.gcond{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gcond li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;font-size:13px;line-height:1.3;color:var(--ink)}
+.gcond li em{font:500 12px var(--f-mono);font-style:normal;color:var(--muted)}
+.gcond li em b{color:var(--ink);font-weight:600}
+.gcond li.ok em b{color:var(--red)}
+.gbar2{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.gbar2 i{display:block;height:100%;width:calc(var(--f)*100%);background:var(--ink);border-radius:2px}
+.gcond li.ok .gbar2 i{background:var(--red)}
+.gsegs{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gsegs span{display:grid;gap:4px;font:500 10px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.gsegs span i{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) calc(var(--f)*100%),var(--line) 0)}
+.gsegs span.ok{color:var(--red)}.gsegs span.ok i{background:var(--red)}
+.trghost{border:1.5px dashed var(--line);border-radius:16px;padding:16px;display:grid;gap:4px;max-width:640px}
+.trghost b{font:900 18px/1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--muted)}
+.trghost span{font:500 11px var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.trghost p{margin:0;font-size:13px;color:var(--muted)}
+/* during a trial round */
+.tstrip{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font:500 12px var(--f-mono);text-transform:uppercase;color:var(--muted)}
+.tstrip svg{width:16px;height:16px;color:var(--red);flex:none}
+.tstrip b{color:var(--ink)}
+.pips{display:flex;gap:4px;margin-left:auto}
+.pips i{width:14px;height:4px;border-radius:2px;background:var(--line)}
+.pips i.ok{background:var(--ink)}.pips i.no{background:var(--red)}.pips i.now{background:var(--muted)}
+.tsheet{position:fixed;inset:0;z-index:9998;display:grid;align-items:end;justify-items:center;background:rgba(0,0,0,.35)}
+.tsheet .in{width:100%;max-width:520px;background:var(--panel);color:var(--ink);border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.tsheet h3{margin:0;font:900 24px/1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase}
+.tsheet p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.tsheet .pips{margin:0}.tsheet .pips i{width:auto;flex:1;height:5px}
+.tsheet .btns{display:flex;gap:8px}.tsheet .btns button{flex:1}
+/* gap card: the space between the fingers is the meter */
+.trc .gap{position:relative;aspect-ratio:670/150;overflow:hidden;border-radius:8px;background:#EFEFEF}
+.trc .gap img{position:absolute;left:0;top:-12%;width:100%;height:auto;display:block}
+.trc .gap .l{-webkit-mask:linear-gradient(90deg,#000 39%,transparent 42.5%);mask:linear-gradient(90deg,#000 39%,transparent 42.5%)}
+.trc .gap .r{-webkit-mask:linear-gradient(90deg,transparent 42%,#000 45.5%);mask:linear-gradient(90deg,transparent 42%,#000 45.5%);transform:translateX(calc(var(--gap)*1%));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.trc .gap .gm{position:absolute;top:84%;height:1.5px;left:42.2%;width:calc(var(--gap)*1%);background:var(--red);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.trc .gap .gm::before,.trc .gap .gm::after{content:"";position:absolute;top:-4px;width:1.5px;height:9px;background:var(--red)}
+.trc .gap .gm::before{left:0}.trc .gap .gm::after{right:0}
+.trc .lab{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:400 12px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+.trc .lab b{color:var(--ink);font-weight:600;font-size:14px}
+.trc .lab span{color:var(--ink);font-weight:700}
+.trc .lab+.rule{margin-top:-8px}
+.trc .row3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase}
+.trc .row3 b{color:var(--ink);font-weight:600}
+.trc .gap.closed .gm{display:none}
+.trc .gap.closed .l{-webkit-mask:none;mask:none}.trc .gap.closed .r{display:none}

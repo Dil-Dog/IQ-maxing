@@ -1,0 +1,14 @@
+/* ABOUT THIS FILE
+   Word Logic: every word fits on one line.
+*/
+/* v66 Word Logic: never split a word; each tile shrinks its own font until the word fits on one line */
+html .vq .w,html .vq.veq .w,html .vopts button .vw{overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;white-space:nowrap}
+html .vq .w{overflow:hidden;text-overflow:clip}
+html .vq.veq .w{padding-left:10px;padding-right:10px}
+html .vopts button{padding-left:22px;padding-right:22px}
+html .vopts button .vw{display:block;overflow:hidden}
+html .vq.veq .vp{align-items:stretch}
+html .vq.veq .vp b.colon{align-self:center}
+html .vq.veq .w{display:flex;align-items:center;justify-content:center}
+
+

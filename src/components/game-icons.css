@@ -1,0 +1,12 @@
+/* ABOUT THIS FILE
+   Size and color of the per-game icons.
+*/
+/* ===== game icons ===== */
+.pk{--panel:#141418}
+:root[data-theme="dark"] .pk{--panel:#1E1E23}
+.pk svg.gico{top:12%;width:40%;color:#EDEDED}
+.grow .gi .gico{width:26px;height:26px;color:var(--ink)}
+.gbar h2 .gico.gh{width:.95em;height:.95em;vertical-align:-.1em;margin-right:.22em;color:var(--ink)}
+@media (max-width:560px){.pk svg.gico{width:32%;top:7%}}
+@media (max-width:999px) and (max-height:760px){.pk svg.gico{width:28%;top:6%}}
+@media (min-width:1000px){html.lay-d .h2x .pk svg.gico{width:24%;top:12%}}

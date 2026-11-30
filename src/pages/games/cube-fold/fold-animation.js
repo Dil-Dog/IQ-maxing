@@ -1,0 +1,71 @@
+/* ABOUT THIS FILE
+   Cube Fold: animate the net folding up into the right cube.
+*/
+/* ---------- Cube Fold: animate the net folding up into the correct cube ---------- */
+const V3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] };
+V3.norm = a => V3.mul(a, 1 / Math.hypot(a[0], a[1], a[2]));
+V3.rot = (q, o, k, t) => { const v = V3.sub(q, o), c = Math.cos(t), s = Math.sin(t); return V3.add(o, V3.add(V3.add(V3.mul(v, c), V3.mul(V3.cross(k, v), s)), V3.mul(k, V3.dot(k, v) * (1 - c)))); };
+const QT = {
+  fromM(m) { const [[a, b, c], [d, e, f], [g, h, i]] = m, tr = a + e + i; let w, x, y, z;
+    if (tr > 0) { const s = Math.sqrt(tr + 1) * 2; w = s / 4; x = (h - f) / s; y = (c - g) / s; z = (d - b) / s; }
+    else if (a > e && a > i) { const s = Math.sqrt(1 + a - e - i) * 2; w = (h - f) / s; x = s / 4; y = (b + d) / s; z = (c + g) / s; }
+    else if (e > i) { const s = Math.sqrt(1 + e - a - i) * 2; w = (c - g) / s; x = (b + d) / s; y = s / 4; z = (f + h) / s; }
+    else { const s = Math.sqrt(1 + i - a - e) * 2; w = (d - b) / s; x = (c + g) / s; y = (f + h) / s; z = s / 4; }
+    return [w, x, y, z]; },
+  toM([w, x, y, z]) { return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]; },
+  slerp(a, b, t) { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; if (d < 0) { b = b.map(x => -x); d = -d; }
+    if (d > 0.9995) { const r = a.map((x, i) => x + (b[i] - x) * t), n = Math.hypot(...r); return r.map(x => x / n); }
+    const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s; return a.map((x, i) => x * wa + b[i] * wb); },
+};
+const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function foldAnim(svg, cells, model, R, onEnd) {
+  if (!svg || !FX.ok()) { onEnd && onEnd(); return; }
+  const at = new Map(cells.map((c, i) => [c.join(","), i])), par = [-1], order = [0], kids = cells.map(() => []), depth = [0], seen = new Set([0]);
+  for (let qi = 0; qi < order.length; qi++) { const i = order[qi], [r, c] = cells[i]; for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const j = at.get((r + dr) + "," + (c + dc)); if (j === undefined || seen.has(j)) continue; seen.add(j); par[j] = i; kids[i].push(j); depth[j] = depth[i] + 1; order.push(j); } }
+  const subtree = i => [i, ...kids[i].flatMap(subtree)], subs = cells.map((_, i) => subtree(i)), D = Math.max(...depth);
+  // flat sheet: x = col, y = -row, printed side facing +z
+  const flat = cells.map(([r, c]) => ({ ctr: [c + .5, -r - .5, 0], u: [c + 1, -r - .5, 0], v: [c + .5, -r - 1, 0], nrm: [c + .5, -r - .5, 1], cs: [[c, -r, 0], [c + 1, -r, 0], [c + 1, -r - 1, 0], [c, -r - 1, 0]] }));
+  const hinge = cells.map((_, j) => { if (j === 0) return null; const i = par[j], [ri, ci] = cells[i], [rj, cj] = cells[j];
+    if (rj === ri) { const x = Math.max(ci, cj); return [[x, -ri, 0], [x, -ri - 1, 0]]; } const y = -Math.max(ri, rj); return [[ci, y, 0], [ci + 1, y, 0]]; });
+  // which way each flap turns so it ends up behind its parent
+  const sign = cells.map((_, j) => { if (!j) return 0; const [a, b] = hinge[j], k = V3.norm(V3.sub(b, a)); return V3.rot(flat[j].ctr, a, k, Math.PI / 2)[2] < 0 ? 1 : -1; });
+  const W = Math.max(...cells.map(c => c[1])) + 1, H = Math.max(...cells.map(c => c[0])) + 1, flatC = [W / 2, -H / 2, 0];
+  const flatCen = flat.reduce((s, f) => V3.add(s, f.ctr), [0, 0, 0]).map(x => x / 6);
+  // camera: start looking straight at the sheet, end in the same isometric view as the answer cards, turned by R
+  const C1 = [[1 / Math.SQRT2, 0, -1 / Math.SQRT2], [1 / Math.sqrt(6), -2 / Math.sqrt(6), 1 / Math.sqrt(6)], [-1 / Math.sqrt(3), -1 / Math.sqrt(3), -1 / Math.sqrt(3)]];
+  const Rc = [R([1, 0, 0]), R([0, 1, 0]), R([0, 0, 1])], M1 = C1.map(row => [0, 1, 2].map(j => V3.dot(row, Rc[j])));
+  const q0 = QT.fromM([[1, 0, 0], [0, -1, 0], [0, 0, -1]]), q1 = QT.fromM(M1);
+  const S = 40, ox = W * 20, oy = H * 20; // net svg units: 40 per cell, origin at the net's top-left
+  const layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.setAttribute("class", "fold3d"); svg.appendChild(layer); svg.classList.add("folding");
+  const T0 = performance.now(), FOLD = 1500, TURN = 1300, TOTAL = FOLD + 250 + TURN;
+  let crease = 0;
+  function frame(now) {
+    if (!svg.isConnected) return;
+    const el = now - T0, tf = Math.min(1, el / FOLD), tt = easeIO(Math.max(0, Math.min(1, (el - FOLD * 0.12) / TURN)));
+    const P = flat.map(f => ({ ctr: f.ctr, u: f.u, v: f.v, nrm: f.nrm, cs: f.cs }));
+    const span = 1 + 0.22 * (D - 1);
+    for (const j of order.slice(1)) {
+      const pj = easeIO(Math.max(0, Math.min(1, tf * span - 0.22 * (depth[j] - 1)))); if (!pj) continue;
+      // hinge points move with the parent: rebuild them from the parent's current frame
+      const i = par[j], fi = P[i], f0 = flat[i], ex = V3.sub(fi.u, fi.ctr), ey = V3.sub(fi.v, fi.ctr), ez = V3.sub(fi.nrm, fi.ctr);
+      const place = q => V3.add(fi.ctr, V3.add(V3.add(V3.mul(ex, (q[0] - f0.ctr[0]) * 2), V3.mul(ey, -(q[1] - f0.ctr[1]) * 2)), V3.mul(ez, q[2])));
+      const a = place(hinge[j][0]), b = place(hinge[j][1]), k = V3.norm(V3.sub(b, a)), th = sign[j] * pj * Math.PI / 2;
+      for (const s of subs[j]) { const f = P[s]; P[s] = { ctr: V3.rot(f.ctr, a, k, th), u: V3.rot(f.u, a, k, th), v: V3.rot(f.v, a, k, th), nrm: V3.rot(f.nrm, a, k, th), cs: f.cs.map(p => V3.rot(p, a, k, th)) }; }
+    }
+    if (tf >= 0.5 && crease === 0) { crease = 1; SFX.p("fold.crease"); }
+    if (tf >= 1 && crease === 1) { crease = 2; SFX.p("fold.close"); }
+    const cen = P.reduce((s, f) => V3.add(s, f.ctr), [0, 0, 0]).map(x => x / 6), mix = easeIO(Math.min(1, el / (FOLD + TURN * 0.3))), C = cen, offX = (flatCen[0] - flatC[0]) * S * (1 - mix), offY = -(flatCen[1] - flatC[1]) * S * (1 - mix);
+    const M = QT.toM(QT.slerp(q0, q1, tt)), sc = S * (1 + 0.35 * tt);
+    const pr = p => { const d = V3.sub(p, C); return [ox + offX + V3.dot(M[0], d) * sc, oy + offY + V3.dot(M[1], d) * sc, V3.dot(M[2], d)]; };
+    const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, lit: Math.abs(n[2] - c[2]) / sc, depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
+    layer.innerHTML = faces.map(f => {
+      const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
+      if (!f.front) return poly;
+      const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
+      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${((1 - f.lit) * 0.12).toFixed(3)}"/>`;
+    }).join("");
+    if (el < TOTAL) requestAnimationFrame(frame); else onEnd && onEnd();
+  }
+  requestAnimationFrame(frame);
+}
+

@@ -1,0 +1,48 @@
+/* ABOUT THIS FILE
+   Today: the living globe and the pull-down bar / Easter egg.
+*/
+/* ===== v61 ===== */
+/* no native rubber band: our own pull handles the bottom, and the hidden bar can't peek in from the top */
+html,body{overscroll-behavior-y:none}
+/* pull-down progress bar */
+html.lay-d #minibar{background:var(--panel)!important;backdrop-filter:none;-webkit-backdrop-filter:none;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+html.mini[data-scr="home"] #minibar,html.mini[data-scr="games"] #minibar{visibility:visible;transition:transform .35s var(--ease),visibility 0s}
+#minibar>b{display:grid;line-height:1;gap:3px;font-size:18px!important}
+#minibar>b small{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-variation-settings:normal}
+#minibar .mm{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-width:0}
+#minibar .mm div{display:grid;grid-template-columns:1fr auto;gap:4px 2px;align-items:center;min-width:0}
+#minibar .mm span{font:500 11px var(--f-mono)!important;color:var(--muted);letter-spacing:.02em;width:auto!important}
+#minibar .mm em{font:600 11px var(--f-mono);font-style:normal;color:var(--ink);text-align:right}
+#minibar .mm i{grid-column:1/3;display:block;height:4px;border-radius:2px;background:var(--track);position:relative;overflow:hidden}
+#minibar .mm i::before{content:"";position:absolute;inset:0;width:var(--w);min-width:0;background:var(--red)}
+/* living globe: meridians turn, a satellite orbits the ring */
+.gsv.liv ellipse[ry="40"]{display:none}
+.gsv .mer{transform-box:view-box;transform-origin:50px 50px;animation:x61mer 9s linear infinite}
+.gsv .mer:nth-of-type(2){animation-delay:-3s}.gsv .mer:nth-of-type(3){animation-delay:-6s}
+@keyframes x61mer{0%{transform:scaleX(1);stroke-opacity:.15}25%{transform:scaleX(0);stroke-opacity:.5}50%{transform:scaleX(-1);stroke-opacity:.15}75%{transform:scaleX(0);stroke-opacity:.02}100%{transform:scaleX(1);stroke-opacity:.15}}
+.h2inst .rg>.sat{position:absolute;inset:0;animation:x61orbit 14s linear infinite;pointer-events:none}
+.h2inst .rg>.sat::before{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--red)}
+@keyframes x61orbit{to{transform:rotate(360deg)}}
+.h2inst .gsv .lit{animation:x61blink 3.2s ease-in-out infinite}
+@keyframes x61blink{50%{opacity:.35}}
+/* Easter egg: drag past the bottom */
+#egg{position:fixed;left:0;right:0;height:260px;z-index:30;pointer-events:none;display:grid;place-items:end center;padding-bottom:44px;clip-path:inset(calc(260px - var(--d,0px)) 0 0 0);color:var(--ink)}
+#egg svg{width:100px;height:125px;overflow:visible}
+#egg .cap{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:6px}
+#egg .cap b{color:var(--red);font-weight:600}
+#egg .brain{transform-box:fill-box;transform-origin:50% 60%}
+#egg .x61bub{opacity:0}
+#egg.on .brain{animation:x61wob 1.1s var(--spring) infinite alternate}
+#egg.on .x61bub{animation:x61bub 1.6s ease-in infinite}
+#egg.on .bub:nth-of-type(2){animation-delay:.4s}#egg.on .bub:nth-of-type(3){animation-delay:.9s}#egg.on .bub:nth-of-type(4){animation-delay:1.2s}
+#egg.on .x61zap{animation:x61zap .9s steps(2) infinite}
+#egg .x61zap{opacity:0}
+@keyframes x61wob{from{transform:rotate(-6deg) translateY(2px)}to{transform:rotate(6deg) translateY(-6px)}}
+@keyframes x61bub{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-58px)}}
+@keyframes x61zap{0%{opacity:1}50%{opacity:0}}
+html.lay-d .wrap.pulling{transition:none!important}
+html.lay-d .wrap.snap{transition:transform .55s var(--spring)!important}
+@media (prefers-reduced-motion:reduce){.gsv .mer,.h2inst .rg>.sat,.h2inst .gsv .lit,#egg *{animation:none!important}}
+#egg>div{display:grid;justify-items:center}
+
+

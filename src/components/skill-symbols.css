@@ -1,0 +1,16 @@
+/* ABOUT THIS FILE
+   The six skill symbols.
+*/
+/* ===== skill symbols ===== */
+.cico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.18em;stroke-width:2.2}
+.cathead .cico{width:30px;height:30px;align-self:center;padding:5px;border-radius:9px;background:linear-gradient(170deg,#1D1D22,#0F0F12);color:#EDEDED;stroke-width:1.6;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+:root[data-theme="dark"] .cathead .cico{background:linear-gradient(170deg,#2A2A31,#1A1A1F)}
+.cathead{align-items:center}
+#side .it .cico{width:18px;height:18px}
+#side .it.on .cico{color:var(--bg)}
+.chips2 button{display:inline-flex;align-items:center;gap:7px}
+.gbar .chip .cico{width:14px;height:14px}
+.psk .cico{width:18px;height:18px;color:var(--ink)}
+.chips2 .cico{width:17px;height:17px}
+#side .it .cico{width:20px;height:20px}
+.cico{stroke-width:1.6}
