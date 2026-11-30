@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   Greek theme: the Easter egg at the bottom of Today (keep dragging up). Shows the Sisyphus vase
+   medallion instead of the Lab brain jar; the boulder rolls back when you let go.
+*/
+#egg .gkegg{display:none}
+html[data-skin]:not(#x) #egg>div:first-child{display:none}
+html[data-skin]:not(#x) #egg .gkegg{display:grid;justify-items:center}
+html[data-skin]:not(#x) #egg .gkm{width:124px;height:124px;overflow:visible;filter:drop-shadow(0 4px 6px rgba(30,20,16,.25))}
+html[data-skin]:not(#x) #egg .gkcap{font:400 13px/1.35 var(--f-body,serif);color:var(--muted);text-align:center;margin-top:10px;letter-spacing:.02em}
+html[data-skin]:not(#x) #egg .gkcap b{font-family:var(--f-wide,serif);font-weight:700;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+html[data-skin]:not(#x) #egg .gkpush,html[data-skin]:not(#x) #egg .gkrock{transform-box:fill-box;transform-origin:50% 50%}
+html[data-skin]:not(#x) #egg .gkdust{opacity:0}
+html[data-skin]:not(#x) #egg.on .gkpush{animation:gkPush 1.3s ease-in-out infinite alternate}
+html[data-skin]:not(#x) #egg.on .gkrock{animation:gkRoll 1.3s ease-in-out infinite alternate}
+html[data-skin]:not(#x) #egg.on .gkdust{animation:gkDust 1.3s ease-out infinite}
+html[data-skin]:not(#x) #egg.snap .gkrock{animation:gkBack .55s cubic-bezier(.5,0,1,1) forwards}
+@keyframes gkPush{from{transform:translate(-2px,1px)}to{transform:translate(4px,-2px)}}
+@keyframes gkRoll{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
+@keyframes gkDust{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(-8px,-6px)}}
+@keyframes gkBack{to{transform:translate(-34px,17px) rotate(-260deg)}}
+@media (prefers-reduced-motion:reduce){html[data-skin]:not(#x) #egg .gkegg *{animation:none!important}}
+
