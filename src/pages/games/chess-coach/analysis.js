@@ -73,11 +73,11 @@ async function ccAnalyse(fens, movs, you, prog, live) {
     counts[c][k] = (counts[c][k] || 0) + 1;
     accs[c].push(k === "book" ? 100 : ccAcc(L));
     // coach text
-    const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSan(fens[i], best[i]) : "";
+    const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSanN(fens[i], best[i]) : "";
     const WH = cxWho(c, you, null);
     let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
     why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i]) : "");
-    line.push(best[i] ? ccLineSan(fens[i], pv[i], 5).join(" ") : "");
+    line.push(best[i] ? ccLineNum(fens[i], pv[i], 5) : "");
     let t = "";
     const P = mine ? "You" : (c === "w" ? "White" : "Black");
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
@@ -106,7 +106,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
         if (k === "miss") tag = "tactic";
         if (tag === "pos") tag = i < 24 ? "opening" : np.s <= 14 || !np.q ? "endgame" : "calc";
         else if (tag === "calc" && (np.s <= 14 || !np.q)) tag = "endgame";
-        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: bad.split(/(?<=\.) /)[0], l: Math.round(loss[i]) }; }
+        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: ccFirst(bad), l: Math.round(loss[i]) }; }
         if (["mistake", "blunder", "miss"].includes(k) && best[i]) drills.push({ fen: fens[i], best: best[i], san, cls: k, sc: sc[i], w: good });
       }
     }
@@ -114,16 +114,24 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   }
   // accuracy: mean with a little weight on the worst moves
   const acc = {}; for (const c of ["w", "b"]) { const a = accs[c]; if (!a.length) { acc[c] = 100; continue; } const mean = a.reduce((s, x) => s + x, 0) / a.length; const hm = a.length / a.reduce((s, x) => s + 1 / Math.max(x, 5), 0); acc[c] = (mean + hm) / 2; }
-  // key moments: your worst moves and brilliant ones
+  // key moments (v131): the biggest swings from both sides, at most 3, with at least one from each side when both slipped
   const mineIdx = [...Array(n).keys()].filter(i => new Chess(fens[i]).turn() === you);
-  const key = mineIdx.filter(i => ["blunder", "mistake", "miss"].includes(cls[i])).sort((a, b) => loss[b] - loss[a]).slice(0, 3).sort((a, b) => a - b);
+  const isMine = new Set(mineIdx), BADK = ["blunder", "mistake", "miss"];
+  const bad = [...Array(n).keys()].filter(i => BADK.includes(cls[i])).sort((a, b) => loss[b] - loss[a]);
+  const myBad = bad.filter(i => isMine.has(i)), opBad = bad.filter(i => !isMine.has(i));
+  const pick3 = [myBad[0], opBad[0]].filter(i => i != null);
+  for (const i of bad) if (pick3.length < 3 && !pick3.includes(i)) pick3.push(i);
+  const key = pick3.slice(0, 3).sort((a, b) => a - b);
+  // turning point: in a game you end on top, the opponent's costliest slip; otherwise your own
+  const yEnd = you === "w" ? ev[n] : -ev[n];
+  const turn = yEnd > 250 && opBad.length ? opBad[0] : myBad.length ? myBad[0] : null;
   // story
-  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
-  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex, brief };
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
+  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, turn, opening, story, ex, brief };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text, ex }) {
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
-  const first = s => { s = (s || "").split(/(?<=\.) /)[0]; return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+  const first = s => { s = ccFirst(s); return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
   const parts = [];
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
@@ -136,10 +144,12 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text
   const bl = mineIdx.filter(i => cls[i] === "blunder"), br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only");
   const miss = mineIdx.filter(i => cls[i] === "miss");
   if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
-  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : key[0];
-  if (worst != null && text && text[worst]) parts.push(`The turning point was ${mv(worst)}: ${first(text[worst])}`);
+  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : (myBad || [])[0];
+  const theirs = turn != null && !mineIdx.includes(turn);
+  if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}: ${first(text[turn])}${cls[turn + 1] && ["best", "only", "brilliant", "strong"].includes(cls[turn + 1]) ? ` You found ${mv(turn + 1)}.` : ""}`);
+  if (worst != null && text && text[worst]) parts.push(theirs ? `Your costliest move was ${mv(worst)}: ${first(text[worst])}` : `The turning point was ${mv(worst)}: ${first(text[worst])}`);
   else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
-  else parts.push("No big mistakes from you in this one.");
+  else if (!theirs) parts.push("No big mistakes from you in this one.");
   if (miss.length >= 2) parts.push(`Your opponent slipped ${miss.length} times without being punished. After every enemy move, check whether something just came loose.`);
   const top = Object.entries(tags).sort((a, b) => b[1] - a[1])[0];
   if (top) { const F = CC_FOCUS[top[0]]; parts.push(`Next time, work on ${F.n.toLowerCase()}. ${F.tips[(n + mineIdx.length) % F.tips.length]}`); }

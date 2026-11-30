@@ -38,7 +38,7 @@
 .rklad .r{font-family:var(--f-mono);font-size:13px;font-weight:700;width:40px;flex:none;color:var(--ink)}
 .rklad .nm{flex:1;min-width:0;display:flex;flex-direction:column}
 .rklad .nm b{font-size:14px}
-.rklad .nm em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rklad .nm em{font-style:normal;font-size:12px;line-height:1.4;color:var(--muted)}
 .rklad.me{color:var(--red)}
 .rklad.me .r,.rklad.me b{color:var(--red)}
 .rklad.me b{font-family:var(--f-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
@@ -1295,7 +1295,8 @@ html.lay-d .cat{margin-top:22px}
 .ccgame .who{flex:1;display:flex;flex-direction:column;min-width:0}
 .ccgame .who b{font-size:14px}.ccgame .who em{font-style:normal;font-size:12px;color:var(--muted)}
 .ccgame .acc{display:flex;flex-direction:column;align-items:flex-end}
-.ccgame .acc b{font-family:var(--f-mono);font-size:17px}.ccgame .acc em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.ccgame .acc b{font-family:var(--f-mono);font-size:17px}.ccgame .acc b.up{color:var(--good)}.ccgame .acc b.dn{color:var(--bad,#E5242B)}
+.ccgame .who b .rkt{font:600 9.5px/1 var(--f-label);letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:var(--ink);color:var(--panel);border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:2px}.ccgame .acc em{font-style:normal;font-size:10.5px;color:var(--muted)}
 /* play */
 .cc-play{gap:8px}
 .ccbar{display:flex;align-items:center;gap:10px;padding:4px 2px}
@@ -1307,7 +1308,7 @@ html.lay-d .cat{margin-top:22px}
 .ccbar .clk{font-family:var(--f-mono);font-size:17px;font-weight:700;padding:5px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);min-width:62px;text-align:center;color:var(--muted)}
 .ccbar .clk.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .ccbar .clk.on.low{background:#E5242B;border-color:#E5242B;color:#fff}
-.ccbwrap{display:grid;grid-template-columns:9px 1fr;gap:6px;position:relative}
+.ccbwrap{display:grid;grid-template-columns:9px minmax(0,1fr);gap:6px;position:relative}
 .ccbwrap>.board:only-child{grid-column:1/-1}
 .cc .board{width:100%;max-width:none}
 .ccevbar{border-radius:5px;background:#16161A;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -1345,11 +1346,6 @@ html.lay-d .cat{margin-top:22px}
 .ccmoves::-webkit-scrollbar{display:none}
 .ccmoves em{font-style:normal;color:var(--muted);margin-right:4px}
 .ccmoves .dim{color:var(--muted);font-family:var(--f-body)}
-.ccmoves.rv{flex-wrap:wrap;white-space:normal;gap:4px 2px;overflow:visible;align-items:center}
-.ccmoves.rv em{margin:0 2px 0 6px}
-.ccmoves.rv button{all:unset;cursor:pointer;padding:3px 6px;border-radius:6px}
-.ccmoves.rv button.on{background:var(--ink);color:var(--panel)}
-.ccmoves.rv button i{font-style:normal;font-weight:800;margin-left:2px}
 .ccover{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(244,244,245,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:ccfade .3s ease-out both;padding:16px}
 :root[data-theme="dark"] .ccover{background:rgba(14,14,17,.6)}
 @keyframes ccfade{from{opacity:0}}
@@ -1443,9 +1439,10 @@ html.lay-d .cat{margin-top:22px}
 @keyframes ccfadeup{from{opacity:0;transform:translateY(5px)}}
 .ccoach.rv .dim{color:var(--muted);font-size:13px}
 .ccoach.rv.quick{opacity:.85}
-.ccmoves.rv{flex-wrap:wrap;white-space:normal;gap:4px 2px;align-items:center;max-height:132px;overflow:auto;scrollbar-width:thin}
-.ccmoves.rv em{margin:0 2px 0 6px}
-.ccmoves.rv button{all:unset;cursor:pointer;padding:3px 6px;border-radius:6px}
+/* v131: the move list is a table, one row per move number, White and Black in their own columns */
+.ccmoves.rv{display:grid;grid-template-columns:40px 1fr 1fr;gap:2px 8px;white-space:normal;align-items:center;max-height:164px;overflow:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 8px}
+.ccmoves.rv em{margin:0;text-align:right;padding-right:4px}
+.ccmoves.rv button{all:unset;cursor:pointer;padding:4px 8px;border-radius:6px}
 .ccmoves.rv button.on{background:var(--ink);color:var(--panel)}
 .ccmoves.rv button i{font-style:normal;font-weight:800;margin-left:2px}
 :root[data-theme="dark"] .ccard,:root[data-theme="dark"] .cctable,:root[data-theme="dark"] .ccgraph,:root[data-theme="dark"] .cckey,:root[data-theme="dark"] .ccoach{box-shadow:0 10px 24px rgba(0,0,0,.35)}
@@ -1477,7 +1474,9 @@ html.lay-d .cat{margin-top:22px}
 .lbchip .dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .lbchip:focus-visible{outline:2px solid var(--red)}
 .lbopts{display:grid;gap:8px;padding:10px 12px}
-.lbrow{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px}
+/* v131: scoped to .lbopts so the Leaderboard tab's own .lbrow (a flex row) can't undo it; labels in one column, switches line up */
+.lbopts{grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:16px}
+.lbopts .lbrow{display:contents}
 .lbrow .ccseg button{padding:6px 4px;font-size:12.5px}
 .lb2 .ccgo{margin:2px 0 0}
 .lb2 .lbdrill{align-self:center}
@@ -1488,7 +1487,14 @@ html.lay-d .cat{margin-top:22px}
 /* v42: no re-entrance animation when coach screens or the board redraw (this caused the dark flash) */
 .stage>.cc,.stage-in>.cc{animation:none!important}
 .cc .board,.stage-in .cc .board{animation:none!important}
-
+/* v131: key-move cards say whose move it was */
+.cckey b .kw{font:600 10px/1 var(--f-label);letter-spacing:.08em;text-transform:uppercase;font-style:normal;padding:3px 6px;border-radius:999px;background:var(--line);color:var(--ink);margin-left:8px;vertical-align:2px}
+.cckey b .kw.op{background:var(--ink);color:var(--bg)}
+/* v131: move numbers under the advantage chart */
+.ccgraph .ax{position:relative;height:14px;margin:4px 0 0;font:500 10px/14px var(--f-mono);color:var(--muted)}
+.ccgraph .ax span{position:absolute;top:0;transform:translateX(-50%)}
+.ccgraph .ax span:first-child{transform:none}
+.ccgraph .ax span.end{transform:translateX(-100%)}
 /* ===== v44 polish: per-game looks ===== */
 :root{--key1:#2A2A31;--key2:#141418;--key-edge:#050507;--key-ink:#F4F4F6;--plate1:#1F1F25;--plate2:#0E0E11;--plate-ink:#F4F4F6;
   --rg0:#E3DACB;--rg1:#CBD9CC;--rg2:#C9D4E0;--rg3:#E5CDC3;--rg4:#D8D8DE;--rg5:#CFE0E1;--rg6:#D9D1E3;--rg7:#E8DBB3;
@@ -3231,6 +3237,16 @@ const ccUci = m => m.from + m.to + (m.promotion || "");
 const ccMat = g => { let w = 0, b = 0; for (const row of g.board()) for (const p of row) if (p) { if (p.color === "w") w += CC_PV[p.type]; else b += CC_PV[p.type]; } return { w, b }; };
 function ccSan(fen, uci) { try { const g = new Chess(fen); const m = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }); return m ? m.san : uci; } catch (e) { return uci; } }
 function ccLineSan(fen, pv, n) { const g = new Chess(fen), out = []; for (const u of pv.slice(0, n)) { const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) break; out.push(m.san); } return out; }
+// first sentence of a coach note; a move number like "37. d8=Q" is not the end of a sentence (v131)
+const ccFirst = s => String(s || "").split(/(?<!(?:^|\s)\d+\.)(?<=\.) (?=[A-Z])/)[0];
+// the same with move numbers, so it's clear whose move it is: "2. e5", "2… e5", "2… e5 3. d4 d6" (v131)
+const ccMoveNo = fen => { const f = fen.split(" "); return { n: +(f[5] || 1), b: f[1] === "b" }; };
+function ccSanN(fen, uci) { const { n, b } = ccMoveNo(fen); return `${n}${b ? "…" : "."} ${ccSan(fen, uci)}`; }
+function ccLineNum(fen, pv, k) {
+  let { n, b } = ccMoveNo(fen); const out = [];
+  ccLineSan(fen, pv, k).forEach((s, j) => { out.push(j === 0 ? `${n}${b ? "…" : "."} ${s}` : b ? `${n}. ${s}` : s); if (b) n++; b = !b; });
+  return out.join(" ");
+}
 // what a line wins for the side to move: { net (pawns), took: [pieces taken from the other side], lost: [...] }
 function ccLineGain(fen, pv, plies) {
   const g = new Chess(fen), me = g.turn(), took = [], lost = [];
@@ -3302,7 +3318,7 @@ G({
       const botCard = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
       const seg = (k, opts) => `<div class="ccseg" role="group" data-seg="${k}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set[k]) === String(v)}">${l}</button>`).join("")}</div>`;
       const bot = ccBot(set.bot);
-      const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}</span></button>`; }).join("");
+      const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})${g.rk ? `<i class="rkt">Ranked</i>` : ""}</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.rk && g.after != null ? `<b class="${g.after >= g.before ? "up" : "dn"}">${g.after >= g.before ? "+" : "−"}${Math.abs(g.after - g.before)}</b>${g.acc != null ? `<em>${Math.round(g.acc)} accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}` : g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}</span></button>`; }).join("");
       const drills = C.drills.length;
       const gr = C.rated || C.games.length;
       const shortMsg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}.`
@@ -3716,8 +3732,9 @@ G({
       if (!live()) return;
       let at = -1; // index of the move shown (-1 = start position)
       const sideName = c => c === you ? "You" : bot.name;
+      // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
-      const isKey = i => KEYSET.includes(R.cls[i]) || (R.cls[i] === "inacc" && who[i] === you);
+      const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
       const keys = [...Array(n).keys()].filter(isKey);
       const mvLabel = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
       let keyMode = C.set.revAll ? false : true, play = null;
@@ -3726,12 +3743,20 @@ G({
         const L = 2 * Math.PI * 42, f = Math.max(0, Math.min(100, v)) / 100;
         return `<div class="ccdial${mine ? " me" : ""}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/><circle cx="50" cy="50" r="42" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div><b data-count="${Math.round(v)}">${Math.round(v)}</b><em>${label}</em></div></div>`;
       }
+      // key-move card text: your slips say what was better; the opponent's say what went wrong and whether you made them pay (v131)
+      function keyTxt(i) {
+        const nm = CC_CLS[R.cls[i]].n;
+        if (who[i] === you || !R.text[i]) return `${nm}. Best was ${ccSanN(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.`;
+        const why = ccFirst(R.text[i]), nx = R.cls[i + 1];
+        const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? ` You found ${mvLabel(i + 1)}.` : nx === "miss" ? " You didn't punish it." : "") : "";
+        return `${nm}. ${why}${after}`;
+      }
       function summary() {
         stop(); at = -1;
         const me = you, op = you === "w" ? "b" : "w";
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
-        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
+        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}<em class="kw${who[i] === you ? "" : " op"}">${esc(sideName(who[i]))}</em></b><span>${keyTxt(i)}</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
@@ -3762,7 +3787,7 @@ G({
             <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div></div>
           <div class="row" id="ccretry"></div>
           <div id="ccgr"></div>
-          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `<i style="color:${CC_CLS[R.cls[j]].c}">${CC_CLS[R.cls[j]].s}</i>` : ""}</button>`).join("")}</div>
+          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `<i style="color:${CC_CLS[R.cls[j]].c}">${CC_CLS[R.cls[j]].s}</i>` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div>
         </div>`;
         stage.onclick = e => {
           const s = e.target.closest("[data-s]")?.dataset.s;
@@ -4078,7 +4103,7 @@ function cxMateWord(L) {
 }
 // "Black wins" / "you win"
 const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
-const cxLineTxt = (fen, pv, n) => ccLineSan(fen, pv, n).join(" ");
+const cxLineTxt = (fen, pv, n) => ccLineNum(fen, pv, n);
 // who's who in the sentences
 function cxWho(color, you, opp) {
   const mine = color === you, side = color === "w" ? "White" : "Black", other = color === "w" ? "Black" : "White";
@@ -4175,7 +4200,7 @@ function ccBad(fen, u, R, best, o = {}) {
   const g0 = new Chess(fen), me = g0.turn(), B0 = cxGrid(g0);
   const poss = o.poss || "your", Opp = o.Opp || (me === "w" ? "Black" : "White"), oppPoss = o.oppPoss || "their";
   const g1 = new Chess(fen), m = cxPlay(g1, u); if (!m) return { t: "", tag: "calc" };
-  const fen1 = g1.fen(), B1 = cxGrid(g1), pv = (R && R.pv) || [], rs = pv[0] ? ccSan(fen1, pv[0]) : "";
+  const fen1 = g1.fen(), B1 = cxGrid(g1), pv = (R && R.pv) || [], rs = pv[0] ? ccSanN(fen1, pv[0]) : "";
   const res = (t, tag) => ({ t: t && t[0].toUpperCase() + t.slice(1), tag });
   // 1. walks into mate
   if (R && ccMate(R.score) && R.score > 0) {
@@ -4186,7 +4211,7 @@ function ccBad(fen, u, R, best, o = {}) {
   }
   // 2. had mate, didn't play it
   if (best && best.u && ccMate(best.score) && best.score > 0 && !(R && ccMate(R.score) && R.score < 0)) {
-    const k = ccMateIn(best.score), bs = ccSan(fen, best.u);
+    const k = ccMateIn(best.score), bs = ccSanN(fen, best.u);
     return res(k <= 1 ? `${bs} was checkmate.` : `There was a forced mate in ${k}, starting with ${bs}.`, "tactic");
   }
   const LM = pv.length ? cxLine(fen, [u].concat(pv), 7) : null; // from your side, your move first
@@ -4220,7 +4245,7 @@ function ccBad(fen, u, R, best, o = {}) {
   }
   // 3. missed a material win
   if (best && best.u && best.pv) {
-    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSan(fen, best.u);
+    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSanN(fen, best.u);
     if (bw && LB.net >= 2) { const BM = cxMotifs(fen, best.u) || {}; const how = BM.fork ? "the fork " : BM.pin ? "the pin " : BM.skewer ? "the skewer " : BM.disc ? "the discovered attack " : ""; return res(`This misses ${how}${bs}, which ${bw}.`, BM.fork || BM.pin || BM.skewer || BM.disc ? "tactic" : "calc"); }
   }
   // 4. positional: say what the opponent gets
@@ -4236,11 +4261,11 @@ function ccBad(fen, u, R, best, o = {}) {
     if (ply < 20 && m.piece === "q" && !m.captured && cxAtt(cxGrid((() => { const x = new Chess(fen1); cxPlay(x, pv[0]); return x; })()), pv[0].slice(2, 4)).includes(m.to)) return res(`The queen comes out early, and ${Opp === "You" ? "you" : Opp} can gain time attacking it with ${rs}.`, "opening");
     if (ply < 20 && m.piece === "n" && "ah".includes(m.to[0])) return res(`A knight on the rim does little here, and ${cxSV(Opp, "gets")} the better game with ${rs}.`, "opening");
     const good = ccGood(fen1, pv[0], pv, R ? R.score : 0, { poss: oppPoss, oppPoss: poss }), tg = "pos";
-    const plan = /^(The idea|The engine|It prepares|It sets up|It develops|It claims|It keeps|It's the|It trades|It pushes|It brings|It puts|It gets|It protects|It takes the attacker)/.test(good);
+    const plan = /^(It castles|The idea|The engine|It prepares|It sets up|It develops|It claims|It keeps|It's the|It trades|It pushes|It brings|It puts|It gets|It protects|It takes the attacker)/.test(good);
     if (good && !plan) return res(`It allows ${rs}, which ${good.replace(/^It /, "").replace(/^It's /, "is ")}`, tg);
     const drop = best && R ? ccWin(ccCp(best.score)) - ccWin(ccCp(-R.score)) : 0, ln = cxLineTxt(fen1, pv, 3);
     if (drop >= 20) return res(`It hands ${Opp === "You" ? "you" : Opp} a big advantage. The engine's line: ${ln}.`, tg);
-    if (drop >= 9) return res(`It lets ${Opp === "You" ? "you" : Opp} take over after ${rs}. The engine's line: ${ln}.`, tg);
+    if (drop >= 9) return res(`It lets ${Opp === "You" ? "you" : Opp} take over. The engine's line: ${ln}.`, tg);
     return res(cxPick(fen, [`Not a disaster, but ${cxSV(Opp, "gets")} the easier position after ${rs}.`, `A small slip. ${Opp === "You" ? "Your" : Opp + "'s"} best answer is ${rs}.`]), tg);
   }
   return res("", "calc");
@@ -4309,11 +4334,15 @@ function ccGraph(ev, you, at, cls) {
   const pts = ev.map((s, i) => `${x(i).toFixed(1)},${y(s).toFixed(1)}`).join(" ");
   const hits = ev.slice(1).map((s, i) => `<rect data-gi="${i}" x="${(x(i + 1) - W / (n - 1) / 2).toFixed(1)}" y="0" width="${(W / (n - 1)).toFixed(1)}" height="${H}" fill="transparent"/>`).join("");
   const dots = (cls || []).map((k, i) => ["brilliant", "only", "mistake", "miss", "blunder"].includes(k) ? `<circle cx="${x(i + 1).toFixed(1)}" cy="${y(ev[i + 1]).toFixed(1)}" r="${i === at ? 4.2 : 3.2}" fill="${CC_CLS[k].c}" stroke="#fff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>` : "").join("");
-  return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg></div>`;
+  // move numbers under the chart (v131), about five of them, at round numbers
+  const full = Math.ceil((n - 1) / 2), step = [5, 10, 20, 25, 50, 100].find(s => full / s <= 5) || 100;
+  let ax = ""; for (let m = step; m < full; m += step) ax += `<span style="left:${(x(2 * m - 1) / W * 100).toFixed(1)}%">${m}</span>`;
+  ax = `<div class="ax" aria-hidden="true"><span style="left:0">1</span>${ax}<span class="end" style="left:100%">${full}</span></div>`;
+  return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better · Tap to jump</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg>${ax}</div>`;
 }
 // review cache in this browser only (full text is cheap to rebuild)
-function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 7 ? all[id] : null; } catch (e) { return null; } }
-function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 7; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
+function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 8 ? all[id] : null; } catch (e) { return null; } }
+function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 8; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
 
 // full game analysis
 async function ccAnalyse(fens, movs, you, prog, live) {
@@ -4387,11 +4416,11 @@ async function ccAnalyse(fens, movs, you, prog, live) {
     counts[c][k] = (counts[c][k] || 0) + 1;
     accs[c].push(k === "book" ? 100 : ccAcc(L));
     // coach text
-    const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSan(fens[i], best[i]) : "";
+    const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSanN(fens[i], best[i]) : "";
     const WH = cxWho(c, you, null);
     let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
     why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i]) : "");
-    line.push(best[i] ? ccLineSan(fens[i], pv[i], 5).join(" ") : "");
+    line.push(best[i] ? ccLineNum(fens[i], pv[i], 5) : "");
     let t = "";
     const P = mine ? "You" : (c === "w" ? "White" : "Black");
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
@@ -4420,7 +4449,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
         if (k === "miss") tag = "tactic";
         if (tag === "pos") tag = i < 24 ? "opening" : np.s <= 14 || !np.q ? "endgame" : "calc";
         else if (tag === "calc" && (np.s <= 14 || !np.q)) tag = "endgame";
-        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: bad.split(/(?<=\.) /)[0], l: Math.round(loss[i]) }; }
+        if (k !== "inacc") { tags[tag] = (tags[tag] || 0) + 1; if (!ex[tag] || loss[i] > ex[tag].l) ex[tag] = { mv: `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san}`, t: ccFirst(bad), l: Math.round(loss[i]) }; }
         if (["mistake", "blunder", "miss"].includes(k) && best[i]) drills.push({ fen: fens[i], best: best[i], san, cls: k, sc: sc[i], w: good });
       }
     }
@@ -4428,16 +4457,24 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   }
   // accuracy: mean with a little weight on the worst moves
   const acc = {}; for (const c of ["w", "b"]) { const a = accs[c]; if (!a.length) { acc[c] = 100; continue; } const mean = a.reduce((s, x) => s + x, 0) / a.length; const hm = a.length / a.reduce((s, x) => s + 1 / Math.max(x, 5), 0); acc[c] = (mean + hm) / 2; }
-  // key moments: your worst moves and brilliant ones
+  // key moments (v131): the biggest swings from both sides, at most 3, with at least one from each side when both slipped
   const mineIdx = [...Array(n).keys()].filter(i => new Chess(fens[i]).turn() === you);
-  const key = mineIdx.filter(i => ["blunder", "mistake", "miss"].includes(cls[i])).sort((a, b) => loss[b] - loss[a]).slice(0, 3).sort((a, b) => a - b);
+  const isMine = new Set(mineIdx), BADK = ["blunder", "mistake", "miss"];
+  const bad = [...Array(n).keys()].filter(i => BADK.includes(cls[i])).sort((a, b) => loss[b] - loss[a]);
+  const myBad = bad.filter(i => isMine.has(i)), opBad = bad.filter(i => !isMine.has(i));
+  const pick3 = [myBad[0], opBad[0]].filter(i => i != null);
+  for (const i of bad) if (pick3.length < 3 && !pick3.includes(i)) pick3.push(i);
+  const key = pick3.slice(0, 3).sort((a, b) => a - b);
+  // turning point: in a game you end on top, the opponent's costliest slip; otherwise your own
+  const yEnd = you === "w" ? ev[n] : -ev[n];
+  const turn = yEnd > 250 && opBad.length ? opBad[0] : myBad.length ? myBad[0] : null;
   // story
-  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
-  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, opening, story, ex, brief };
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
+  return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, turn, opening, story, ex, brief };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text, ex }) {
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
-  const first = s => { s = (s || "").split(/(?<=\.) /)[0]; return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+  const first = s => { s = ccFirst(s); return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
   const parts = [];
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
@@ -4450,10 +4487,12 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, sans, tags, text
   const bl = mineIdx.filter(i => cls[i] === "blunder"), br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only");
   const miss = mineIdx.filter(i => cls[i] === "miss");
   if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
-  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : key[0];
-  if (worst != null && text && text[worst]) parts.push(`The turning point was ${mv(worst)}: ${first(text[worst])}`);
+  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : (myBad || [])[0];
+  const theirs = turn != null && !mineIdx.includes(turn);
+  if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}: ${first(text[turn])}${cls[turn + 1] && ["best", "only", "brilliant", "strong"].includes(cls[turn + 1]) ? ` You found ${mv(turn + 1)}.` : ""}`);
+  if (worst != null && text && text[worst]) parts.push(theirs ? `Your costliest move was ${mv(worst)}: ${first(text[worst])}` : `The turning point was ${mv(worst)}: ${first(text[worst])}`);
   else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
-  else parts.push("No big mistakes from you in this one.");
+  else if (!theirs) parts.push("No big mistakes from you in this one.");
   if (miss.length >= 2) parts.push(`Your opponent slipped ${miss.length} times without being punished. After every enemy move, check whether something just came loose.`);
   const top = Object.entries(tags).sort((a, b) => b[1] - a[1])[0];
   if (top) { const F = CC_FOCUS[top[0]]; parts.push(`Next time, work on ${F.n.toLowerCase()}. ${F.tips[(n + mineIdx.length) % F.tips.length]}`); }
@@ -7870,7 +7909,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 130;
+window.IQM_VERSION = 131;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -7950,6 +7989,8 @@ html body .stage .plate{position:relative}
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
       const maxW = innerWidth - 24;
+      // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131)
+      const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - (board.parentElement.querySelector(".ccevbar")?.offsetWidth ? 15 : 0) : maxW;
       for (let pass = 0; pass < 3; pass++) {
         let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
         if (over > 0) {
@@ -7960,10 +8001,11 @@ html body .stage .plate{position:relative}
         } else {
           // room to spare: grow the board, then the pad keys
           let gap = -over;
-          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { board.style.width = nw + "px"; board.style.maxWidth = "none"; board.style.flex = "none"; gap -= (nw - r.width) * ratio; } }
+          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, room, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { board.style.width = nw + "px"; board.style.maxWidth = "none"; board.style.flex = "none"; gap -= (nw - r.width) * ratio; } }
           if (gap > 8 && keys && !keys.classList.contains("cpad")) { const btn = keys.querySelector("button"), rows = Math.ceil(keys.querySelectorAll("button").length / 3); if (btn && rows) { const h = btn.offsetHeight, nh = Math.min(72, h + gap / rows); if (nh > h + 1) { keys.style.setProperty("--fitk", nh + "px"); keys.classList.add("fitk"); keys.style.width = "min(92vw,380px)"; gap -= (nh - h) * rows; } } }
           // still empty below a full-width board: center the game in the space instead of leaving it all at the bottom
-          if (gap > 40 && ![...stage.querySelectorAll(".kform")].some(f => !f.offsetHeight)) { const lead = [...stage.children].find(c => c.offsetHeight && !c.matches(HEAD)); if (lead) { lead.dataset.ctr = 1; lead.style.marginTop = Math.round(Math.min(board && !keys ? 140 : 110, gap / 2)) + "px"; } }
+          // (not Chess Coach: its screens start right under the title)
+          if (gap > 40 && !stage.querySelector(".cc") && ![...stage.querySelectorAll(".kform")].some(f => !f.offsetHeight)) { const lead = [...stage.children].find(c => c.offsetHeight && !c.matches(HEAD)); if (lead) { lead.dataset.ctr = 1; lead.style.marginTop = Math.round(Math.min(board && !keys ? 140 : 110, gap / 2)) + "px"; } }
           break;
         }
       }
@@ -8630,6 +8672,24 @@ html[data-skin][data-theme="dark"]:not(#x) .board .sq.l{background:#CFC8BA!impor
 html[data-skin][data-theme="dark"]:not(#x) .board .sq.d{background:#6FA556!important}
 html[data-skin]:not(#x) .board{border-color:#A39884!important}
 
+html[data-skin]:not(#x) .ccplate{background:var(--c-block)!important;box-shadow:var(--c-blocksh),0 14px 30px rgba(31,42,54,.22)!important;color:var(--c-tile-ink)}
+html[data-skin]:not(#x) .ccplate::after{background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent)}
+html[data-skin]:not(#x) .ccplate .eyebrow,html[data-skin]:not(#x) .ccplate small{color:var(--c-tile-mute)}
+html[data-skin]:not(#x) .ccplate .ccbig{font-family:"Cinzel",Georgia,serif;color:#F4EFE5}
+html[data-skin]:not(#x) .ccdial{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c-tile) 70%,#000),var(--c-edge) 72%);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.1)}
+html[data-skin]:not(#x) .ccdial b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:700;color:#F4EFE5}
+html[data-skin]:not(#x) .ccdial em{color:var(--c-tile-mute)}
+html[data-skin]:not(#x) .ccdial .arc{stroke:#C9C0AE}
+html[data-skin]:not(#x) .ccdial.me .arc{stroke:var(--c-tacc);filter:none}
+/* advantage chart: slate ground, marble fill, laurel-green line */
+html[data-skin]:not(#x) .ccgraph svg{box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+html[data-skin]:not(#x) .ccgraph .bgb{fill:var(--c-tile)}
+html[data-skin]:not(#x) .ccgraph #ccgy stop:first-child{stop-color:#F4EFE5}
+html[data-skin]:not(#x) .ccgraph #ccgy stop:last-child{stop-color:#CFC6B4}
+html[data-skin]:not(#x) .ccgraph polyline{stroke:var(--c-acc);opacity:1}
+html[data-skin]:not(#x) .ccgraph .at{stroke:var(--c-tacc)}
+html[data-skin]:not(#x) .ccevbar{background:var(--c-tile);border-color:var(--c-edge)}
+html[data-skin]:not(#x) .ccevbar i{background:#F4EFE5}
 /* Dylan's comments: Greek lettering (Cinzel) for titles, names and numbers */
 html[data-skin]:not(#x){--f-wide:"Cinzel",Georgia,serif;--f-display:"Cinzel",Georgia,serif}
 html[data-skin]:not(#x) :is(h1,h2,h3,.gbar h2,.pk b,.skt b,.h2inst b,.stat b,#hs){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:.01em!important}

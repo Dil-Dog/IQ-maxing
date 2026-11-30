@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   Greek theme: the Chess Coach game review (score plate, accuracy dials, advantage chart) in slate and marble
+   instead of Lab graphite (v131).
+*/
+html[data-skin]:not(#x) .ccplate{background:var(--c-block)!important;box-shadow:var(--c-blocksh),0 14px 30px rgba(31,42,54,.22)!important;color:var(--c-tile-ink)}
+html[data-skin]:not(#x) .ccplate::after{background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent)}
+html[data-skin]:not(#x) .ccplate .eyebrow,html[data-skin]:not(#x) .ccplate small{color:var(--c-tile-mute)}
+html[data-skin]:not(#x) .ccplate .ccbig{font-family:"Cinzel",Georgia,serif;color:#F4EFE5}
+html[data-skin]:not(#x) .ccdial{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c-tile) 70%,#000),var(--c-edge) 72%);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.1)}
+html[data-skin]:not(#x) .ccdial b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:700;color:#F4EFE5}
+html[data-skin]:not(#x) .ccdial em{color:var(--c-tile-mute)}
+html[data-skin]:not(#x) .ccdial .arc{stroke:#C9C0AE}
+html[data-skin]:not(#x) .ccdial.me .arc{stroke:var(--c-tacc);filter:none}
+/* advantage chart: slate ground, marble fill, laurel-green line */
+html[data-skin]:not(#x) .ccgraph svg{box-shadow:inset 0 2px 5px rgba(0,0,0,.3)}
+html[data-skin]:not(#x) .ccgraph .bgb{fill:var(--c-tile)}
+html[data-skin]:not(#x) .ccgraph #ccgy stop:first-child{stop-color:#F4EFE5}
+html[data-skin]:not(#x) .ccgraph #ccgy stop:last-child{stop-color:#CFC6B4}
+html[data-skin]:not(#x) .ccgraph polyline{stroke:var(--c-acc);opacity:1}
+html[data-skin]:not(#x) .ccgraph .at{stroke:var(--c-tacc)}
+html[data-skin]:not(#x) .ccevbar{background:var(--c-tile);border-color:var(--c-edge)}
+html[data-skin]:not(#x) .ccevbar i{background:#F4EFE5}

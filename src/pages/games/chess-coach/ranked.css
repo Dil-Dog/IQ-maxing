@@ -35,7 +35,7 @@
 .rklad .r{font-family:var(--f-mono);font-size:13px;font-weight:700;width:40px;flex:none;color:var(--ink)}
 .rklad .nm{flex:1;min-width:0;display:flex;flex-direction:column}
 .rklad .nm b{font-size:14px}
-.rklad .nm em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rklad .nm em{font-style:normal;font-size:12px;line-height:1.4;color:var(--muted)}
 .rklad.me{color:var(--red)}
 .rklad.me .r,.rklad.me b{color:var(--red)}
 .rklad.me b{font-family:var(--f-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase}

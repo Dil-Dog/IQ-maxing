@@ -64,7 +64,8 @@
 .ccgame .who{flex:1;display:flex;flex-direction:column;min-width:0}
 .ccgame .who b{font-size:14px}.ccgame .who em{font-style:normal;font-size:12px;color:var(--muted)}
 .ccgame .acc{display:flex;flex-direction:column;align-items:flex-end}
-.ccgame .acc b{font-family:var(--f-mono);font-size:17px}.ccgame .acc em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.ccgame .acc b{font-family:var(--f-mono);font-size:17px}.ccgame .acc b.up{color:var(--good)}.ccgame .acc b.dn{color:var(--bad,#E5242B)}
+.ccgame .who b .rkt{font:600 9.5px/1 var(--f-label);letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:var(--ink);color:var(--panel);border-radius:4px;padding:3px 5px;margin-left:6px;vertical-align:2px}.ccgame .acc em{font-style:normal;font-size:10.5px;color:var(--muted)}
 /* play */
 .cc-play{gap:8px}
 .ccbar{display:flex;align-items:center;gap:10px;padding:4px 2px}
@@ -76,7 +77,7 @@
 .ccbar .clk{font-family:var(--f-mono);font-size:17px;font-weight:700;padding:5px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);min-width:62px;text-align:center;color:var(--muted)}
 .ccbar .clk.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .ccbar .clk.on.low{background:#E5242B;border-color:#E5242B;color:#fff}
-.ccbwrap{display:grid;grid-template-columns:9px 1fr;gap:6px;position:relative}
+.ccbwrap{display:grid;grid-template-columns:9px minmax(0,1fr);gap:6px;position:relative}
 .ccbwrap>.board:only-child{grid-column:1/-1}
 .cc .board{width:100%;max-width:none}
 .ccevbar{border-radius:5px;background:#16161A;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -114,11 +115,6 @@
 .ccmoves::-webkit-scrollbar{display:none}
 .ccmoves em{font-style:normal;color:var(--muted);margin-right:4px}
 .ccmoves .dim{color:var(--muted);font-family:var(--f-body)}
-.ccmoves.rv{flex-wrap:wrap;white-space:normal;gap:4px 2px;overflow:visible;align-items:center}
-.ccmoves.rv em{margin:0 2px 0 6px}
-.ccmoves.rv button{all:unset;cursor:pointer;padding:3px 6px;border-radius:6px}
-.ccmoves.rv button.on{background:var(--ink);color:var(--panel)}
-.ccmoves.rv button i{font-style:normal;font-weight:800;margin-left:2px}
 .ccover{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(244,244,245,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:ccfade .3s ease-out both;padding:16px}
 :root[data-theme="dark"] .ccover{background:rgba(14,14,17,.6)}
 @keyframes ccfade{from{opacity:0}}

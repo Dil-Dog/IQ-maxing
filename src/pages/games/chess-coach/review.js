@@ -22,8 +22,9 @@
       if (!live()) return;
       let at = -1; // index of the move shown (-1 = start position)
       const sideName = c => c === you ? "You" : bot.name;
+      // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
-      const isKey = i => KEYSET.includes(R.cls[i]) || (R.cls[i] === "inacc" && who[i] === you);
+      const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
       const keys = [...Array(n).keys()].filter(isKey);
       const mvLabel = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
       let keyMode = C.set.revAll ? false : true, play = null;
@@ -32,12 +33,20 @@
         const L = 2 * Math.PI * 42, f = Math.max(0, Math.min(100, v)) / 100;
         return `<div class="ccdial${mine ? " me" : ""}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/><circle cx="50" cy="50" r="42" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div><b data-count="${Math.round(v)}">${Math.round(v)}</b><em>${label}</em></div></div>`;
       }
+      // key-move card text: your slips say what was better; the opponent's say what went wrong and whether you made them pay (v131)
+      function keyTxt(i) {
+        const nm = CC_CLS[R.cls[i]].n;
+        if (who[i] === you || !R.text[i]) return `${nm}. Best was ${ccSanN(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.`;
+        const why = ccFirst(R.text[i]), nx = R.cls[i + 1];
+        const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? ` You found ${mvLabel(i + 1)}.` : nx === "miss" ? " You didn't punish it." : "") : "";
+        return `${nm}. ${why}${after}`;
+      }
       function summary() {
         stop(); at = -1;
         const me = you, op = you === "w" ? "b" : "w";
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
-        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}</b><span>${CC_CLS[R.cls[i]].n}. Best was ${ccSan(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
+        const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}<em class="kw${who[i] === you ? "" : " op"}">${esc(sideName(who[i]))}</em></b><span>${keyTxt(i)}</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
@@ -68,7 +77,7 @@
             <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div></div>
           <div class="row" id="ccretry"></div>
           <div id="ccgr"></div>
-          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `<i style="color:${CC_CLS[R.cls[j]].c}">${CC_CLS[R.cls[j]].s}</i>` : ""}</button>`).join("")}</div>
+          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `<i style="color:${CC_CLS[R.cls[j]].c}">${CC_CLS[R.cls[j]].s}</i>` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div>
         </div>`;
         stage.onclick = e => {
           const s = e.target.closest("[data-s]")?.dataset.s;

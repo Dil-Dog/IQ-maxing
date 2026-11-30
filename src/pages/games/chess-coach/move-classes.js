@@ -48,6 +48,16 @@ const ccUci = m => m.from + m.to + (m.promotion || "");
 const ccMat = g => { let w = 0, b = 0; for (const row of g.board()) for (const p of row) if (p) { if (p.color === "w") w += CC_PV[p.type]; else b += CC_PV[p.type]; } return { w, b }; };
 function ccSan(fen, uci) { try { const g = new Chess(fen); const m = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }); return m ? m.san : uci; } catch (e) { return uci; } }
 function ccLineSan(fen, pv, n) { const g = new Chess(fen), out = []; for (const u of pv.slice(0, n)) { const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) break; out.push(m.san); } return out; }
+// first sentence of a coach note; a move number like "37. d8=Q" is not the end of a sentence (v131)
+const ccFirst = s => String(s || "").split(/(?<!(?:^|\s)\d+\.)(?<=\.) (?=[A-Z])/)[0];
+// the same with move numbers, so it's clear whose move it is: "2. e5", "2… e5", "2… e5 3. d4 d6" (v131)
+const ccMoveNo = fen => { const f = fen.split(" "); return { n: +(f[5] || 1), b: f[1] === "b" }; };
+function ccSanN(fen, uci) { const { n, b } = ccMoveNo(fen); return `${n}${b ? "…" : "."} ${ccSan(fen, uci)}`; }
+function ccLineNum(fen, pv, k) {
+  let { n, b } = ccMoveNo(fen); const out = [];
+  ccLineSan(fen, pv, k).forEach((s, j) => { out.push(j === 0 ? `${n}${b ? "…" : "."} ${s}` : b ? `${n}. ${s}` : s); if (b) n++; b = !b; });
+  return out.join(" ");
+}
 // what a line wins for the side to move: { net (pawns), took: [pieces taken from the other side], lost: [...] }
 function ccLineGain(fen, pv, plies) {
   const g = new Chess(fen), me = g.turn(), took = [], lost = [];

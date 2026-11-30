@@ -30,6 +30,8 @@
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
       const maxW = innerWidth - 24;
+      // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131)
+      const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - (board.parentElement.querySelector(".ccevbar")?.offsetWidth ? 15 : 0) : maxW;
       for (let pass = 0; pass < 3; pass++) {
         let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
         if (over > 0) {
@@ -40,10 +42,11 @@
         } else {
           // room to spare: grow the board, then the pad keys
           let gap = -over;
-          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { board.style.width = nw + "px"; board.style.maxWidth = "none"; board.style.flex = "none"; gap -= (nw - r.width) * ratio; } }
+          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, room, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { board.style.width = nw + "px"; board.style.maxWidth = "none"; board.style.flex = "none"; gap -= (nw - r.width) * ratio; } }
           if (gap > 8 && keys && !keys.classList.contains("cpad")) { const btn = keys.querySelector("button"), rows = Math.ceil(keys.querySelectorAll("button").length / 3); if (btn && rows) { const h = btn.offsetHeight, nh = Math.min(72, h + gap / rows); if (nh > h + 1) { keys.style.setProperty("--fitk", nh + "px"); keys.classList.add("fitk"); keys.style.width = "min(92vw,380px)"; gap -= (nh - h) * rows; } } }
           // still empty below a full-width board: center the game in the space instead of leaving it all at the bottom
-          if (gap > 40 && ![...stage.querySelectorAll(".kform")].some(f => !f.offsetHeight)) { const lead = [...stage.children].find(c => c.offsetHeight && !c.matches(HEAD)); if (lead) { lead.dataset.ctr = 1; lead.style.marginTop = Math.round(Math.min(board && !keys ? 140 : 110, gap / 2)) + "px"; } }
+          // (not Chess Coach: its screens start right under the title)
+          if (gap > 40 && !stage.querySelector(".cc") && ![...stage.querySelectorAll(".kform")].some(f => !f.offsetHeight)) { const lead = [...stage.children].find(c => c.offsetHeight && !c.matches(HEAD)); if (lead) { lead.dataset.ctr = 1; lead.style.marginTop = Math.round(Math.min(board && !keys ? 140 : 110, gap / 2)) + "px"; } }
           break;
         }
       }

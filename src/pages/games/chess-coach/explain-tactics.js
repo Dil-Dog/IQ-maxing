@@ -100,7 +100,7 @@ function cxMateWord(L) {
 }
 // "Black wins" / "you win"
 const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
-const cxLineTxt = (fen, pv, n) => ccLineSan(fen, pv, n).join(" ");
+const cxLineTxt = (fen, pv, n) => ccLineNum(fen, pv, n);
 // who's who in the sentences
 function cxWho(color, you, opp) {
   const mine = color === you, side = color === "w" ? "White" : "Black", other = color === "w" ? "Black" : "White";
