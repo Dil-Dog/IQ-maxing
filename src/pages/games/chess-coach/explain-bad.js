@@ -13,11 +13,14 @@ function ccBad(fen, u, R, best, o = {}) {
     const k = ccMateIn(R.score), L = cxLine(fen1, pv, 2 * k), w = cxMateWord(L);
     const shown = k <= 3 && pv.length >= 2 * k - 1 ? cxLineTxt(fen1, pv, 2 * k - 1) : rs;
     if (w === "back-rank") return res(k <= 1 ? `It allows ${rs}, a back-rank mate. The king has no escape square behind its pawns.` : `It allows a back-rank mate in ${k}: ${shown}. The king has no escape square.`, "king");
+    // a mate twenty moves deep is really "a won ending", so don't count it out
+    if (k > 10) return res(`It lets ${Opp === "You" ? "you" : Opp} force a win, starting with ${rs}.`, "endgame");
     return res(k <= 1 ? `It allows checkmate with ${rs}.` : k <= 3 ? `It allows mate in ${k}: ${shown}.` : `It allows a forced mate in ${k}, starting with ${rs}.`, "king");
   }
   // 2. had mate, didn't play it
   if (best && best.u && ccMate(best.score) && best.score > 0 && !(R && ccMate(R.score) && R.score < 0)) {
     const k = ccMateIn(best.score), bs = ccSanN(fen, best.u);
+    if (k > 10) return res(`There was a forced win, starting with ${bs}.`, "endgame");
     return res(k <= 1 ? `${bs} was checkmate.` : `There was a forced mate in ${k}, starting with ${bs}.`, "tactic");
   }
   const LM = pv.length ? cxLine(fen, [u].concat(pv), 7) : null; // from your side, your move first
@@ -52,6 +55,7 @@ function ccBad(fen, u, R, best, o = {}) {
   // 3. missed a material win
   if (best && best.u && best.pv) {
     const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSanN(fen, best.u);
+    if (o.prev && best.u.slice(2, 4) === o.prev.sq && LB.net >= 1) return res(`It doesn't take back on ${o.prev.sq} with ${bs}.`, "hang");
     if (bw && LB.net >= 2) { const BM = cxMotifs(fen, best.u) || {}; const how = BM.fork ? "the fork " : BM.pin ? "the pin " : BM.skewer ? "the skewer " : BM.disc ? "the discovered attack " : ""; return res(`This misses ${how}${bs}, which ${bw}.`, BM.fork || BM.pin || BM.skewer || BM.disc ? "tactic" : "calc"); }
   }
   // 4. positional: say what the opponent gets
@@ -66,22 +70,23 @@ function ccBad(fen, u, R, best, o = {}) {
     const ply = (+(fen.split(" ")[5] || 1) - 1) * 2 + (me === "b" ? 1 : 0);
     if (ply < 20 && m.piece === "q" && !m.captured && cxAtt(cxGrid((() => { const x = new Chess(fen1); cxPlay(x, pv[0]); return x; })()), pv[0].slice(2, 4)).includes(m.to)) return res(`The queen comes out early, and ${Opp === "You" ? "you" : Opp} can gain time attacking it with ${rs}.`, "opening");
     if (ply < 20 && m.piece === "n" && "ah".includes(m.to[0])) return res(`A knight on the rim does little here, and ${cxSV(Opp, "gets")} the better game with ${rs}.`, "opening");
-    const good = ccGood(fen1, pv[0], pv, R ? R.score : 0, { poss: oppPoss, oppPoss: poss }), tg = "pos";
-    const plan = /^(It castles|The idea|The engine|It prepares|It sets up|It develops|It claims|It keeps|It's the|It trades|It pushes|It brings|It puts|It gets|It protects|It takes the attacker)/.test(good);
+    const good = ccGood(fen1, pv[0], pv, R ? R.score : 0, { poss: oppPoss, oppPoss: poss, prev: m.captured ? { sq: m.to, p: m.captured } : null }), tg = "pos";
+    const plan = /^(It castles|The idea|The engine|It prepares|It sets up|It develops|It claims|It keeps|It's the|It trades|It pushes|It brings|It puts|It gets|It protects|It takes the attacker|It takes back)/.test(good);
     if (good && !plan) return res(`It allows ${rs}, which ${good.replace(/^It /, "").replace(/^It's /, "is ")}`, tg);
-    const drop = best && R ? ccWin(ccCp(best.score)) - ccWin(ccCp(-R.score)) : 0, ln = cxLineTxt(fen1, pv, 3);
-    if (drop >= 20) return res(`It hands ${Opp === "You" ? "you" : Opp} a big advantage. The engine's line: ${ln}.`, tg);
-    if (drop >= 9) return res(`It lets ${Opp === "You" ? "you" : Opp} take over. The engine's line: ${ln}.`, tg);
+    const drop = best && R ? ccWin(ccCp(best.score)) - ccWin(ccCp(-R.score)) : 0, ln = pv.length >= 2 ? `. The engine's line: ${cxLineTxt(fen1, pv, 3)}.` : ` with ${rs}.`;
+    if (drop >= 20) return res(`It hands ${Opp === "You" ? "you" : Opp} a big advantage${ln}`, tg);
+    if (drop >= 9) return res(`It lets ${Opp === "You" ? "you" : Opp} take over${ln}`, tg);
     return res(cxPick(fen, [`Not a disaster, but ${cxSV(Opp, "gets")} the easier position after ${rs}.`, `A small slip. ${Opp === "You" ? "Your" : Opp + "'s"} best answer is ${rs}.`]), tg);
   }
   return res("", "calc");
 }
 // what kind of chance is on the board (for nudges and first hints, without giving the move away)
-function ccChance(fen, r) {
+function ccChance(fen, r, prev) {
   if (!r || !r.best) return null;
-  if (ccMate(r.score) && r.score > 0) return { k: "mate", n: ccMateIn(r.score) };
+  if (ccMate(r.score) && r.score > 0 && ccMateIn(r.score) <= 10) return { k: "mate", n: ccMateIn(r.score) };
   const M = cxMotifs(fen, r.best), L = cxLine(fen, r.pv && r.pv[0] === r.best ? r.pv : [r.best], 6);
   if (!M) return null;
+  if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return { k: "back" };
   if (L.net < 1) { const B = cxGrid(new Chess(fen)), me = new Chess(fen).turn(); const lo = Object.keys(B).filter(q => B[q].color === me && B[q].type !== "p" && cxLoose(B, q)); if (lo.includes(M.m.from)) return { k: "danger", p: B[M.m.from].type, sq: M.m.from }; return null; }
   if (M.fork) return { k: "fork", piece: M.piece };
   if (M.pin) return { k: "pin" };

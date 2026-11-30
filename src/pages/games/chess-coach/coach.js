@@ -4,7 +4,7 @@
 G({
   id: "coach", name: "Chess Coach", cat: "logic", dir: "hi",
   blurb: "Practice against coached bots, or play ranked 10-minute games against 1,000+ bots rated 100 to 3000. The coach reviews every game.",
-  how: "Pick a bot and play. The coach can warn you before a big mistake and give hints. After the game, Review labels every move, shows the better ones and explains why. Mirror matches your rating. Ranked games have no undo, hints or warnings, and move your ranked Elo.",
+  how: "Pick a bot and play. The coach can warn you before a big mistake and give hints. After the game, Review labels every move, shows the better ones and explains why. Practice games are unrated, and Mirror plays at your ranked Elo. Ranked games have no undo, hints or warnings, and move your ranked Elo.",
   fmt: s => String(Math.round(s)), statLabel: "Rating",
   mount(stage, ctx) {
 @include pages/games/chess-coach/setup.js

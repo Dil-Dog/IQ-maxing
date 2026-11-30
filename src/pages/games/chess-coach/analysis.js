@@ -1,8 +1,10 @@
 /* ABOUT THIS FILE
    Chess Coach: full-game analysis and the review story.
 */
+// general advice lines: said once per side in a review, not on every move
+const CC_ONCE = /^(It brings the king|It pushes the passed pawn|It trades|It's a check that|It castles)/;
 // full game analysis
-async function ccAnalyse(fens, movs, you, prog, live) {
+async function ccAnalyse(fens, movs, you, prog, live, opp) {
   const n = movs.length, N = n + 1;
   const sc = new Array(N), best = new Array(N), pv = new Array(N);
   let done = 0; const MS = n > 120 ? 300 : 420; await SFE.init();
@@ -23,7 +25,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   const ev = sc.map((s, i) => new Chess(fens[i]).turn() === "w" ? s : -s);
   const bm = ccBookMap();
   const cls = [], loss = [], text = [], why = [], line = [], counts = { w: {}, b: {} }, accs = { w: [], b: [] }, tags = {}, drills = [], badTag = [], ex = {}, brief = [];
-  let opening = "", inBook = true;
+  let opening = "", inBook = true; const lastSaid = { w: "", b: "" }, saidOnce = { w: new Set(), b: new Set() };
   // motifs for every played move and every best move (fast)
   const moP = [], boP = [], reP = [];
   for (let i = 0; i < n; i++) {
@@ -43,7 +45,7 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   prog && prog(N + n, N + n);
   const nonPawnMat = fen => { const g = new Chess(fen); let s = 0, q = 0; for (const row of g.board()) for (const p of row) if (p && p.type !== "p" && p.type !== "k") { s += CC_PV[p.type]; if (p.type === "q") q++; } return { s, q }; };
   for (let i = 0; i < n; i++) {
-    const g = new Chess(fens[i]), c = g.turn(), Oname = c === "w" ? "Black" : "White", mine = c === you;
+    const g = new Chess(fens[i]), c = g.turn(), mine = c === you, prev = i > 0 ? ccPrevCap(fens[i - 1], movs[i - 1]) : null;
     const before = sc[i], after = -sc[i + 1];
     const wB = ccWin(ccCp(before)), wA = ccWin(ccCp(after));
     // a short search is noisy and the loss can't go below 0, so raw losses run high; 0.75 removes that bias (checked against full-depth Stockfish)
@@ -74,29 +76,30 @@ async function ccAnalyse(fens, movs, you, prog, live) {
     accs[c].push(k === "book" ? 100 : ccAcc(L));
     // coach text
     const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSanN(fens[i], best[i]) : "";
-    const WH = cxWho(c, you, null);
-    let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss }) : "";
-    why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i]) : "");
+    const WH = cxWho(c, you, opp), WO = { poss: WH.poss, oppPoss: WH.oppPoss, prev };
+    let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], WO) : "";
+    why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i], prev) : "");
+    // don't repeat a side's last explanation word for word (long endgames say the same thing every move)
+    const fresh = s => { if (!s || s === lastSaid[c] || CC_ONCE.test(s) && saidOnce[c].has(s)) return ""; lastSaid[c] = s; saidOnce[c].add(s); return s; };
     line.push(best[i] ? ccLineNum(fens[i], pv[i], 5) : "");
     let t = "";
-    const P = mine ? "You" : (c === "w" ? "White" : "Black");
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
     else if (k === "brilliant") {
-      const bg = ccGood(fens[i], movs[i], pv[i], sc[i], { poss: WH.poss, oppPoss: WH.oppPoss });
+      const bg = ccGood(fens[i], movs[i], pv[i], sc[i], WO);
       const deep = /^(It's a check|It's the most|The engine's plan|The idea|It prepares|It sets up|It trades|It keeps|It attacks|It develops|It claims|It puts|It brings|It pushes)/.test(bg);
       const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10), lt = cxLineTxt(fens[i], pv[i] || [movs[i]], Math.min(7, L.moves.length));
       const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to a forced mate." : L.net >= 1 ? `It ends up ahead: the line ${cxWins(L, WH.oppPoss)}.` : "The material isn't won back right away, but the attack is worth more.";
       t = `A real sacrifice, and it works. ${deep ? `${pay} The point: ${lt}.` : bg} Giving up material for something better is hard to see.`;
     }
     else if (k === "only") t = `Great move. It's the only one that works here, and every other move loses ground. ${good}`;
-    else if (k === "best") t = `The best move. ${good}`;
-    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], { poss: WH.poss, oppPoss: WH.oppPoss })}` : `A good move, but ${bestSan} was a little stronger. ${good}`;
+    else if (k === "best") t = `The best move. ${fresh(good)}`;
+    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${fresh(ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], WO))}` : `A good move, but ${bestSan} was a little stronger. ${fresh(good)}`;
     else {
       // what goes wrong, read off the board and the engine line
-      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss });
+      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
       let bad = BAD.t;
-      if (k === "miss") bad = `${mine ? Oname : "You"} just made a mistake, and this move doesn't punish it. ${/^This misses|^There was|was checkmate/.test(bad) ? "" : bad}`.trim();
-      const said = /^This misses|^There was a forced|was checkmate\.$/.test(bad);
+      if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/^This misses|^There was|was checkmate/.test(bad) ? "" : bad}`.trim();
+      const said = /^This misses|^It doesn.t take back|^There was a forced|was checkmate\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
       badTag[i] = BAD.tag;
       if (mine) {
@@ -124,12 +127,12 @@ async function ccAnalyse(fens, movs, you, prog, live) {
   const key = pick3.slice(0, 3).sort((a, b) => a - b);
   // turning point: in a game you end on top, the opponent's costliest slip; otherwise your own
   const yEnd = you === "w" ? ev[n] : -ev[n];
-  const turn = yEnd > 250 && opBad.length ? opBad[0] : myBad.length ? myBad[0] : null;
+  const opSlip = opBad.filter(i => cls[i] !== "miss"), turn = yEnd > 250 && opSlip.length ? opSlip[0] : myBad.length ? myBad[0] : null;
   // story
-  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex });
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex, why });
   return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, turn, opening, story, ex, brief };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex }) {
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex, why }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
   const first = s => { s = ccFirst(s); return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
   const parts = [];
@@ -146,7 +149,10 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, san
   if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
   const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : (myBad || [])[0];
   const theirs = turn != null && !mineIdx.includes(turn);
-  if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}: ${first(text[turn])}${cls[turn + 1] && ["best", "only", "brilliant", "strong"].includes(cls[turn + 1]) ? ` You found ${mv(turn + 1)}.` : ""}`);
+  // when you punished the slip, say how; otherwise say what the slip allowed
+  const hit = theirs && ["best", "only", "brilliant"].includes(cls[turn + 1]), how = hit && why ? ccFirst(why[turn + 1] || "") : "";
+  if (hit) parts.push(`The game turned at ${mv(turn)}, and you punished it with ${mv(turn + 1)}.${how ? " " + how : ""}`);
+  else if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}: ${first(text[turn])}`);
   if (worst != null && text && text[worst]) parts.push(theirs ? `Your costliest move was ${mv(worst)}: ${first(text[worst])}` : `The turning point was ${mv(worst)}: ${first(text[worst])}`);
   else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
   else if (!theirs) parts.push("No big mistakes from you in this one.");

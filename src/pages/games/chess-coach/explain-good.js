@@ -7,13 +7,18 @@ function ccGood(fen, u, pv, score, o = {}) {
   if (!u) return "";
   if (ccMate(score) && score > 0) {
     const k = ccMateIn(score), L = cxLine(fen, pv || [u], 2 * k), w = cxMateWord(L);
+    if (k > 10) return "It keeps a forced win.";
     if (k <= 1) return w === "back-rank" ? "It's a back-rank mate. The king is boxed in by its own pawns." : w === "smothered" ? "It's a smothered mate." : "It's checkmate.";
-    return `It forces mate in ${k}${k <= 3 && pv && pv.length >= 2 * k - 1 ? `: ${cxLineTxt(fen, pv, 2 * k - 1)}` : ""}.${w === "back-rank" ? " It ends on the back rank." : ""}`;
+    // show the line only when it really ends in mate
+    const lt = k <= 3 && pv && pv.length >= 2 * k - 1 ? cxLineTxt(fen, pv, 2 * k - 1) : "";
+    return `It forces mate in ${k}${/#$/.test(lt) ? `: ${lt}` : ""}.${w === "back-rank" && lt ? " It ends on the back rank." : ""}`;
   }
   const line = pv && pv[0] === u ? pv : [u], M = cxMotifs(fen, u); if (!M) return "";
   const L = cxLine(fen, line, 6), win = cxWins(L, opp), m = M.m;
   const g0 = new Chess(fen), B0 = cxGrid(g0), me = g0.turn();
   const after = new Chess(fen); cxPlay(after, u); const B1 = cxGrid(after);
+  // a recapture only wins back what was just taken
+  if (ccIsBack(M, o.prev) && L.net - CX_V[o.prev.p] < 1) return L.net - CX_V[o.prev.p] > -1 ? `It takes back on ${m.to}, and the material stays level.` : `It takes back on ${m.to}.`;
   // tactics first, named only when the engine line really wins the piece the tactic hits
   const vs = L.best && L.best.sq, vp = L.best && L.best.p, hit = p => L.net >= CX_V[p] - 1;
   if (M.fork && win && M.fork.some(x => x.p === vp && hit(x.p))) return `It forks the ${cxList(M.fork.map(x => CC_PN[x.p]))}, and ${win}.`;
@@ -68,6 +73,6 @@ function ccGood(fen, u, pv, score, o = {}) {
   // engine plan: what this move prepares
   if (L.moves.length >= 3) { const nxt = L.moves[2]; if (nxt && !nxt.captured && !(L.moves[1] && L.moves[1].captured)) return cxPick(fen, [`The idea is ${nxt.san} next.`, `It prepares ${nxt.san}.`, `It sets up ${nxt.san} on the next move.`]); }
   if (line.length >= 3) return `The engine's plan: ${cxLineTxt(fen, line, 4)}.`;
-  return "It's the most accurate move here.";
+  return "";
 }
 

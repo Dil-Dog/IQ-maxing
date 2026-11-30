@@ -101,19 +101,24 @@ function cxMateWord(L) {
 // "Black wins" / "you win"
 const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
 const cxLineTxt = (fen, pv, n) => ccLineNum(fen, pv, n);
+// the move just before, if it was a capture: {sq, p}. Lets the coach say "takes back" instead of "wins"
+function ccPrevCap(fenPrev, uPrev) { if (!fenPrev || !uPrev) return null; const m = cxPlay(new Chess(fenPrev), uPrev); return m && m.captured ? { sq: m.to, p: m.captured } : null; }
+const ccLastCap = (g, back = 0) => { const h = g.history({ verbose: true }), m = h[h.length - 1 - back]; return m && m.captured ? { sq: m.to, p: m.captured } : null; };
+const ccIsBack = (M, prev) => !!(prev && M && M.took && M.took.sq === prev.sq);
 // who's who in the sentences
 function cxWho(color, you, opp) {
   const mine = color === you, side = color === "w" ? "White" : "Black", other = color === "w" ? "Black" : "White";
-  return { mine, poss: mine ? "your" : `${side}'s`, oppPoss: mine ? `${opp || other}'s` : "your", Opp: mine ? (opp || other) : "You", side, other, oppName: mine ? (opp || other) : "you" };
+  return { mine, poss: mine ? "your" : `${opp || side}'s`, oppPoss: mine ? `${opp || other}'s` : "your", Opp: mine ? (opp || other) : "You", side, other, oppName: mine ? (opp || other) : "you" };
 }
 
 
 // short reason for a best move, for the key-move cards: "wins the knight on f6", "forces mate in 3"
-function ccBrief(fen, u, pv, score) {
+function ccBrief(fen, u, pv, score, prev) {
   if (!u) return "";
-  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : `forces mate in ${k}`; }
+  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : k > 10 ? "keeps a forced win" : `forces mate in ${k}`; }
   const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxWins(L, "the");
   if (!M) return "";
+  if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return `takes back on ${M.to}`;
   if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "a fork that " : M.pin && L.best && M.pin.sq === L.best.sq ? "a pin that " : M.skewer && L.best && M.skewer.back === L.best.p ? "a skewer that " : ""; return kind ? `is ${kind}${w}` : w; }
   const g = new Chess(fen), B0 = cxGrid(g), me = g.turn(), m = M.m;
   if (Object.keys(B0).some(q => q === m.from && B0[q].type !== "p" && cxLoose(B0, q))) return `saves the ${CC_PN[m.piece]}`;

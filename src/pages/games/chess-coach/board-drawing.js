@@ -2,8 +2,8 @@
    Chess Coach: drawing static boards, arrows and the evaluation graph.
 */
 // live helpers
-async function ccWhy(before, u, r, p0, opp) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s" }).t; }
-async function ccWhyGood(fen, r) { return ccGood(fen, r.best, r.pv, r.score); }
+async function ccWhy(before, u, r, p0, opp, prev) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s", prev }).t; }
+async function ccWhyGood(fen, r, prev) { return ccGood(fen, r.best, r.pv, r.score, { prev }); }
 const ccEvTxt = s => { if (ccMate(s)) { const k = ccMateIn(s); return (s > 0 ? "White" : "Black") + " mates in " + k; } const v = s / 100; return (v > 0 ? "+" : "") + v.toFixed(1); };
 // draw a static board (review, drills)
 function ccBoard(bd, game, flip, last, arrows, badge, selq) {
@@ -57,6 +57,6 @@ function ccGraph(ev, you, at, cls) {
   return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better · Tap to jump</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg>${ax}</div>`;
 }
 // review cache in this browser only (full text is cheap to rebuild)
-function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 8 ? all[id] : null; } catch (e) { return null; } }
-function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 8; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
+function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 9 ? all[id] : null; } catch (e) { return null; } }
+function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 9; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
 

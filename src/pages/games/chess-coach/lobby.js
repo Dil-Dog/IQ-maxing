@@ -16,11 +16,11 @@
         return;
       }
       const f = focus(), set = C.set, cur = C.cur;
-      const recId = (() => { let best = CC_BOTS[0]; for (const b of CC_BOTS) if (Math.abs(b.r - C.rating) < Math.abs(best.r - C.rating)) best = b; return best.id; })();
+      const recId = (() => { let best = CC_BOTS[0]; for (const b of CC_BOTS) if (Math.abs(b.r - myElo()) < Math.abs(best.r - myElo())) best = b; return best.id; })();
       const msg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}. Pick up where you left off?`
         : f ? `Your focus right now is <b>${f.n.toLowerCase()}</b>. It came up ${f.n} times in your recent games.${f.ex} ${tipFor(f.k)}`
         : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll watch your games, warn you before big mistakes if you want, and review every game with you afterwards.`;
-      const botCard = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
+      const botCard = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
       const seg = (k, opts) => `<div class="ccseg" role="group" data-seg="${k}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set[k]) === String(v)}">${l}</button>`).join("")}</div>`;
       const bot = ccBot(set.bot);
       const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})${g.rk ? `<i class="rkt">Ranked</i>` : ""}</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.rk && g.after != null ? `<b class="${g.after >= g.before ? "up" : "dn"}">${g.after >= g.before ? "+" : "−"}${Math.abs(g.after - g.before)}</b>${g.acc != null ? `<em>${Math.round(g.acc)} accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}` : g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}</span></button>`; }).join("");
@@ -29,11 +29,11 @@
       const shortMsg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}.`
         : f ? `Focus: <b>${f.n.toLowerCase()}</b>.${f.ex} ${tipFor(f.k)}`
         : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll warn you before big mistakes and review every game with you.`;
-      const hero = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `${avatar(b)}<div><div class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</div><p>${b.tag}</p></div>`; };
-      const chip = b => { const r = b.id === "mirror" ? Math.round(C.rating) : b.r; return `<button class="lbchip" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${b.name}, ${r}">${avatar(b, "sm")}<em>${r}</em>${b.id === recId ? `<i class="dot" aria-hidden="true"></i>` : ""}</button>`; };
+      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b)}<div><div class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</div><p>${b.tag}</p></div>`; };
+      const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="lbchip" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${b.name}, ${r}">${avatar(b, "sm")}<em>${r}</em>${b.id === recId ? `<i class="dot" aria-hidden="true"></i>` : ""}</button>`; };
       const opt = (k, lab, opts) => `<div class="lbrow"><span class="eyebrow">${lab}</span>${seg(k, opts)}</div>`;
       stage.innerHTML = `<div class="cc cc-lobby lb2">${modeSw()}
-        <div class="ccard coachcard lbcoach">${coachAv}<div><span class="eyebrow">Coach · <b class="lbr">${Math.round(C.rating)}</b> · ${C.wdl[0]}W ${C.wdl[1]}D ${C.wdl[2]}L</span><p>${shortMsg}</p>${cur ? `<div class="row ccl"><button class="btn pri" data-a="resume">Resume game</button><button class="btn" data-a="abandon">Resign it</button></div>` : ""}</div></div>
+        <div class="ccard coachcard lbcoach">${coachAv}<div><span class="eyebrow">Coach · Practice · ${C.wdl[0]}W ${C.wdl[1]}D ${C.wdl[2]}L</span><p>${shortMsg}</p>${cur ? `<div class="row ccl"><button class="btn pri" data-a="resume">Resume game</button><button class="btn" data-a="abandon">Resign it</button></div>` : ""}</div></div>
         <div class="ccard lbopp"><span class="eyebrow">Opponent</span>
           <div class="lbhero" id="lbhero">${hero(bot)}</div>
           <div class="lbpick" role="group" aria-label="Opponents">${chip(CC_MIRROR)}${CC_BOTS.map(chip).join("")}</div>

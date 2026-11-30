@@ -55,7 +55,7 @@ const ccMoveNo = fen => { const f = fen.split(" "); return { n: +(f[5] || 1), b:
 function ccSanN(fen, uci) { const { n, b } = ccMoveNo(fen); return `${n}${b ? "…" : "."} ${ccSan(fen, uci)}`; }
 function ccLineNum(fen, pv, k) {
   let { n, b } = ccMoveNo(fen); const out = [];
-  ccLineSan(fen, pv, k).forEach((s, j) => { out.push(j === 0 ? `${n}${b ? "…" : "."} ${s}` : b ? `${n}. ${s}` : s); if (b) n++; b = !b; });
+  ccLineSan(fen, pv, k).forEach((s, j) => { out.push(j === 0 ? `${n}${b ? "…" : "."} ${s}` : b ? s : `${n}. ${s}`); if (b) n++; b = !b; });
   return out.join(" ");
 }
 // what a line wins for the side to move: { net (pawns), took: [pieces taken from the other side], lost: [...] }

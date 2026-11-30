@@ -6,7 +6,7 @@
       const set = C.set, bot = ccBot(set.bot);
       const color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
       const clk = CC_CLOCKS.find(c => c.k === set.clock) || CC_CLOCKS[0];
-      const botR = bot.id === "mirror" ? Math.round(C.rating) : bot.r;
+      const botR = bot.id === "mirror" ? myElo() : bot.r;
       C.cur = { id: Date.now(), bot: bot.id, botR, color, moves: [], clock: clk.t ? { w: clk.t * 1000, b: clk.t * 1000, inc: clk.inc * 1000, k: clk.k } : null, watch: set.watch, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now() };
       Store.saveLocal(); play(C.cur);
     }
@@ -20,7 +20,7 @@
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
         <div class="ccbwrap"><div class="ccevbar" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
-        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><b>You</b></span><span class="nm"><b>You</b><em>${Math.round(G0.ranked ? rkState().elo : C.rating)}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
+        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><b>You</b></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
         <div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}</button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}</button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}</button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}</button></div>
         <div class="ccmoves" id="ccmv"></div>
@@ -94,7 +94,7 @@
         if (!G0.watch) return;
         const r = await preP; if (!r || !live() || over) return;
         if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
-          const ch = ccChance(r.fen, r), B = esc(bot.name), f = r.fen;
+          const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
           G0.nudged = r.fen;
           say(!ch ? cxPick(f, [`${B}'s last move was a mistake. There's something good for you here. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
             : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `There's a forced mate on the board. Start with the checks.`)
@@ -142,7 +142,7 @@
               const after = -r2.score, drop = ccWin(ccCp(p0.score)) - ccWin(ccCp(after));
               lastEval = after; evbar(after);
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
-                const why = await ccWhy(before, u, r2, p0, bot.name);
+                const why = await ccWhy(before, u, r2, p0, bot.name, ccLastCap(game, 1));
                 if (!live()) return;
                 pending = true; G0.saves = (G0.saves || 0) + 1;
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
@@ -159,7 +159,7 @@
           } else if (p0 && u === p0.best) {
             lastEval = p0.score;
             const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
-            if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
+            if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
           }
         }
         say(praise); botTurn();
@@ -204,16 +204,16 @@
         if (a === "hint") {
           if (turn() !== you || locked) return;
           const r = await preP; if (!r || !live()) return;
-          if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
-            say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can pin something." : ch.k === "skewer" ? "It can skewer two pieces on one line." : ch.k === "disc" ? "Moving it uncovers an attack." : ch.k === "danger" ? "It's under attack." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
-          else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r)}`); }
+          if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r, ccLastCap(game)), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
+            say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can pin something." : ch.k === "skewer" ? "It can skewer two pieces on one line." : ch.k === "disc" ? "Moving it uncovers an attack." : ch.k === "danger" ? "It's under attack." : ch.k === "back" ? "It can take back what was just captured." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
+          else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r, ccLastCap(game))}`); }
         }
         if (a === "back") {
           if (locked && !pending) return;
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           for (let i = 0; i < n; i++) { game.undo(); fens.pop(); }
-          G0.takebacks++; last = null; arrows = []; pending = false; locked = false; save(); draw(); say(G0.takebacks === 1 ? "Move taken back. This game won't change your rating now." : "Move taken back."); analyseMine();
+          G0.takebacks++; last = null; arrows = []; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
@@ -251,19 +251,16 @@
         }
         const sc = res === "win" ? 1 : res === "draw" ? 0.5 : 0;
         const oppR = bot.id === "mirror" ? G0.botR + (G0.adj || 0) / 2 : G0.botR;
-        const exp = 1 / (1 + Math.pow(10, (oppR - C.rating) / 400));
-        const K = (C.rated || 0) < 10 ? 40 : 24, old = C.rating, helped = (G0.hints || 0) + (G0.takebacks || 0) > 0;
-        if (!helped) { C.rating = Math.max(100, C.rating + K * (sc - exp)); C.rated = (C.rated || 0) + 1; }
+        // practice games are unrated (v132): no rating moves (before/after = your ranked Elo, for the saved-games record); the old C.rating is kept only as the starting estimate
         C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
-        const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(C.rating), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
+        const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: myElo(), after: myElo(), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
         C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-        C.cur = null; record("coach", Math.round(C.rating), "hi"); meta();
-        const d = Math.round(C.rating) - Math.round(old);
+        C.cur = null; record("coach", myElo(), "hi"); meta();
         if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {
           if (!live()) return;
-          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>${helped ? "Unrated: takebacks or hints used" : "Rating"}</span><b>${Math.round(C.rating)}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div><div class="pctl ccpct">${bellSvg(NORMS.coach, Math.round(C.rating))}<b>${ordinal(normPct(NORMS.coach, C.rating))} percentile</b><span>vs players in the Lichess rapid pool. Estimate: Coach ratings run closer to FIDE, so this probably reads a little low.</span></div><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
+          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><p class="rknote">Practice game, unrated. Play Ranked to move your Elo.</p><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
           $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "again") newGame(); if (o === "lobby") lobby(); };
         }, res === "win" && game.in_checkmate() ? 1100 : 500);
       }

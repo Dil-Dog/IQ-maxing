@@ -10,7 +10,7 @@
       let R = ccRevCache(rec.id);
       if (!R) {
         stage.innerHTML = `<div class="cc cc-rev"><div class="panel ccload"><span class="eyebrow">Reviewing · vs ${esc(bot.name)}</span>${coachAv}<p id="ccprog">Going through your game…</p><div class="timerbar"><i id="ccpb" style="width:0%"></i></div><small>Runs on your phone. No internet or Claude usage needed.</small></div></div>`;
-        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live);
+        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name);
         if (!R || !live()) return;
         ccRevSave(rec.id, R);
         // fold results into the game record + habits + drills
@@ -38,7 +38,8 @@
         const nm = CC_CLS[R.cls[i]].n;
         if (who[i] === you || !R.text[i]) return `${nm}. Best was ${ccSanN(fens[i], R.best[i])}${R.brief && R.brief[i] ? `, which ${R.brief[i]}` : ""}.`;
         const why = ccFirst(R.text[i]), nx = R.cls[i + 1];
-        const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? ` You found ${mvLabel(i + 1)}.` : nx === "miss" ? " You didn't punish it." : "") : "";
+        const found = mvLabel(i + 1), named = why.includes(found + ".") || why.includes(found + ",");
+        const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? (named ? " You found it." : ` You found ${found}.`) : nx === "miss" ? " You didn't punish it." : "") : "";
         return `${nm}. ${why}${after}`;
       }
       function summary() {
