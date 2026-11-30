@@ -6370,8 +6370,8 @@ const NORMS = {
   "span.fwd": { mean: 6.35, sd: 1.15, src: "woods", test: "forward digit span", note: "Estimate: the study read the digits aloud, and the app shows them on screen." },
   "span.back": { mean: 4.61, sd: 1.22, src: "woods", test: "backward digit span", note: "Estimate: the study read the digits aloud, and the app shows them on screen." },
   sequence: { mean: 6.11, sd: 0.80, src: "ecorsi", test: "Corsi block span on a tablet", note: "Estimate: Echo Grid uses a regular grid instead of scattered blocks. Young adults, mean age 22." },
-  "pairs.16": { mean: 15.7, sd: 4.0, lo: true, src: "barik", test: "16-card Concentration game", unit: "moves", note: "Close match: a move is two flips in both. Fewer is better." },
-  schulte: { mean: 22.93, sd: 6.87, lo: true, src: "tombaugh", test: "Trail Making Test A (1 to 25 in order)", unit: "s", note: "Estimate: the published test draws a pencil line between scattered circles, and tapping a grid is usually faster. Ages 18–24." },
+  "pairs.16": { mean: 15.7, sd: 4.0, floor: 8, lo: true, src: "barik", test: "16-card Concentration game", unit: "moves", note: "Close match: a move is two flips in both. Fewer is better. Nobody can finish in under 8 moves, so the curve is skewed and stops there." },
+  schulte: { mean: 22.93, sd: 6.87, floor: 5.78, lo: true, src: "tombaugh", test: "Trail Making Test A (1 to 25 in order)", unit: "s", note: "Estimate: the published test draws a pencil line between scattered circles instead of tapping a grid. Ages 18–24. Times are skewed (fastest 12 s, slowest 57 s), so the curve is too." },
   coach: { mean: 1363, sd: 390, cur: () => S().coach && S().coach.rating, src: "lichess", test: "Lichess rapid rating pool", note: "Estimate: your Coach rating comes from bots tuned to engine Elo, which runs closer to FIDE than Lichess, so this percentile probably reads a little low." },
   mate: { mean: 1760, sd: 416, cur: () => S().chess && S().stats && S().stats.mate ? S().chess.rating : null, src: "lsample", test: "Lichess puzzle ratings (own sample)", note: "Estimate from a sample of real Lichess players taken for this app, not a published norm. Mate Finder only shows mates, which tend to be easier for their rating." },
   coding: { mean: 55.5, sd: 10.6, src: "kiely", test: "Symbol Digit Modalities Test (90 seconds)", note: "Estimate: the published test is written by hand, and tapping is a little faster. Ages 20–34." },
@@ -6384,21 +6384,33 @@ const NO_NORM = {
   stroop: "Published Stroop norms count spoken answers on a printed sheet, which isn't comparable with tapping.",
 };
 
-// Bell curve of the published norm (mean, SD), with the area below the score shaded and the score marked.
+// Curve of the published norm. A norm with a floor (the fewest moves or the fastest time anyone could
+// manage) is right-skewed: modelled as a shifted lognormal with the published mean and SD above that floor,
+// so no share of adults ever sits below what's possible (Dylan 2026-11-30). Others are a normal curve.
+// Ticks sit at the same shares of adults as a normal curve's -2..+2 SD, so the band labels stay true.
+function normDist(N) {
+  if (N.floor == null) return { z: x => (x - N.mean) / N.sd, q: z => N.mean + z * N.sd, pdf: x => Math.exp(-(((x - N.mean) / N.sd) ** 2) / 2) };
+  const f = N.floor, m = N.mean - f, s2 = Math.log(1 + (N.sd / m) ** 2), s = Math.sqrt(s2), mu = Math.log(m) - s2 / 2;
+  return { z: x => x <= f ? -9 : (Math.log(x - f) - mu) / s, q: z => f + Math.exp(mu + z * s), pdf: x => x <= f ? 0 : Math.exp(-(((Math.log(x - f) - mu) / s) ** 2) / 2) / (x - f) };
+}
 function bellSvg(N, x, tag) {
-  const W = 300, H = 92, base = 74, top = 16, lo = N.mean - 3.2 * N.sd, hi = N.mean + 3.2 * N.sd;
-  const X = v => ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * W, Y = v => base - Math.exp(-(((v - N.mean) / N.sd) ** 2) / 2) * (base - top);
-  const pts = []; for (let i = 0; i <= 80; i++) { const v = lo + (hi - lo) * i / 80; pts.push(`${X(v).toFixed(1)},${Y(v).toFixed(1)}`); }
+  const D = normDist(N), W = 300, H = 92, base = 74, top = 16, lo = N.floor != null ? N.floor : D.q(-3.2), hi = D.q(N.floor != null ? 2.7 : 3.2);
+  const xs0 = [], dens = []; for (let i = 0; i <= 120; i++) { const v = lo + (hi - lo) * i / 120; xs0.push(v); dens.push(D.pdf(v)); }
+  const pk = Math.max(...dens) || 1;
+  const X = v => ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * W, Y = v => base - D.pdf(Math.max(lo, Math.min(hi, v))) / pk * (base - top);
+  const pts = xs0.map((v, i) => `${X(v).toFixed(1)},${(base - dens[i] / pk * (base - top)).toFixed(1)}`);
   const line = "M" + pts.join("L"), has = x != null && isFinite(x), xs = has ? X(x) : 0;
   const fillPts = has ? pts.filter(p => N.lo ? +p.split(",")[0] >= xs - 0.01 : +p.split(",")[0] <= xs + 0.01) : [];
   const fill = !has ? "" : N.lo ? `M${xs.toFixed(1)},${base}L${xs.toFixed(1)},${Y(x).toFixed(1)}L${fillPts.join("L")}L${W},${base}Z` : `M0,${base}L${fillPts.join("L")}L${xs.toFixed(1)},${Y(x).toFixed(1)}L${xs.toFixed(1)},${base}Z`;
-  const r1 = v => Math.round(v * 10) / 10, ticks = [-2, -1, 0, 1, 2].map(k => `<text x="${X(N.mean + k * N.sd).toFixed(1)}" y="${base + 12}" text-anchor="middle">${r1(N.mean + k * N.sd)}</text>`).join("");
-  const bands = `<text class="bt" x="${X(N.mean - 2.5 * N.sd)}" y="${base + 23}" text-anchor="middle">2%</text><text class="bt" x="${X(N.mean - 1.5 * N.sd)}" y="${base + 23}" text-anchor="middle">14%</text><text class="bt" x="${X(N.mean - .5 * N.sd)}" y="${base + 23}" text-anchor="middle">34%</text><text class="bt" x="${X(N.mean + .5 * N.sd)}" y="${base + 23}" text-anchor="middle">34%</text><text class="bt" x="${X(N.mean + 1.5 * N.sd)}" y="${base + 23}" text-anchor="middle">14%</text><text class="bt" x="${X(N.mean + 2.5 * N.sd)}" y="${base + 23}" text-anchor="middle">2%</text>`;
+  // labels that would collide on a skewed curve are dropped, keeping the middle ones
+  const spaced = (arr, gap) => { const out = [], c = (arr.length - 1) / 2, ok = v => out.every(o => Math.abs(o.x - v.x) >= gap); [...arr.keys()].sort((a, b) => Math.abs(a - c) - Math.abs(b - c)).forEach(i => { if (ok(arr[i])) out.push(arr[i]); }); return out; };
+  const r1 = v => Math.round(v * 10) / 10, ticks = spaced([-2, -1, 0, 1, 2].map(k => ({ x: X(D.q(k)), t: r1(D.q(k)) })), 30).map(o => `<text x="${o.x.toFixed(1)}" y="${base + 12}" text-anchor="middle">${o.t}</text>`).join("");
+  const bands = spaced([...(N.floor != null ? [["L", "16%"]] : [[-2.5, "2%"], [-1.5, "14%"]]), [-.5, "34%"], [.5, "34%"], [1.5, "14%"], [2.5, "2%"]].map(([z, t]) => ({ x: z === "L" ? X(D.q(-1)) / 2 : X(D.q(z)), t })), 24).map(o => `<text class="bt" x="${o.x.toFixed(1)}" y="${base + 23}" text-anchor="middle">${o.t}</text>`).join("");
   const anc = xs < 40 ? "start" : xs > W - 40 ? "end" : "middle";
   const me = has ? `<line class="bu" x1="${xs.toFixed(1)}" y1="${Y(x).toFixed(1)}" x2="${xs.toFixed(1)}" y2="${base}"/><circle class="bd" cx="${xs.toFixed(1)}" cy="${Y(x).toFixed(1)}" r="4.5"/><text class="by" x="${xs.toFixed(1)}" y="8" text-anchor="${anc}">${tag || "YOU"} ${r1(x)}</text>` : "";
-  return `<svg class="bell" viewBox="-6 0 ${W + 12} ${H + 10}" role="img" aria-label="Bell curve of ${N.lo ? "adult times or counts, lower is better" : "adult scores"}: average ${N.mean}, standard deviation ${N.sd}${has ? `, your score ${r1(x)} marked` : ""}"><line class="bx" x1="0" y1="${base}" x2="${W}" y2="${base}"/>${has ? `<g class="bfill"><path class="bf" d="${fill}"/></g>` : ""}<path class="bc" d="${line}"/><line class="bm" x1="${X(N.mean)}" y1="${top - 2}" x2="${X(N.mean)}" y2="${base}"/>${ticks}${bands}${me}</svg>`;
+  return `<svg class="bell" viewBox="-6 0 ${W + 12} ${H + 10}" role="img" aria-label="${N.floor != null ? "Skewed curve" : "Bell curve"} of ${N.lo ? "adult times or counts, lower is better" : "adult scores"}: average ${N.mean}, standard deviation ${N.sd}${N.floor != null ? `, nobody below ${r1(N.floor)}` : ""}${has ? `, your score ${r1(x)} marked` : ""}"><line class="bx" x1="0" y1="${base}" x2="${W}" y2="${base}"/>${has ? `<g class="bfill"><path class="bf" d="${fill}"/></g>` : ""}<path class="bc" d="${line}"/><line class="bm" x1="${X(D.q(0)).toFixed(1)}" y1="${top - 2}" x2="${X(D.q(0)).toFixed(1)}" y2="${base}"/>${ticks}${bands}${me}</svg>`;
 }
-const normPct = (N, x) => Math.max(1, Math.min(99, Math.round(normCdf(N.lo ? (N.mean - x) / N.sd : (x - N.mean) / N.sd) * 100)));
+const normPct = (N, x) => { const z = normDist(N).z(x); return Math.max(1, Math.min(99, Math.round(normCdf(N.lo ? -z : z) * 100))); };
 const normCdf = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 function normBlock(g, mode, score, extra, prev) {
@@ -6423,7 +6435,7 @@ function normsSection() {
     return `<div class="ncurve"><b>${g ? g.name : k}${m ? " · " + m.label : ""}</b>${bellSvg(n, b, n.cur ? "NOW" : "BEST")}<span>${b != null ? `Your ${n.cur ? "rating" : "best"} is around the ${ordinal(normPct(n, b))} percentile.` : n.raw ? "Your score shows on the curve after each round at levels 1–2." : "Play a round to see your best on the curve."}</span></div>`; }).join("");
   const src = Object.values(NORM_SRC).map(s => `<li>${s.cite} <span>${s.via}.</span> <a href="${s.url}" target="_blank" rel="noopener">Link</a></li>`).join("");
   return `<div class="pcard norms" id="norms"><div class="ph"><h3>How percentiles work</h3></div>
-    <p>A percentile only appears when a game scores the same thing as a published test. Percentiles assume scores follow a bell curve around the published average, drawn below with the share of adults in each band. The studies didn't use this app, so treat them as estimates. Mate Finder's curve is the one exception to "published": Lichess doesn't publish puzzle ratings, so it uses a sample of real Lichess players instead. Every other game compares you with your own past rounds instead.</p>
+    <p>A percentile only appears when a game scores the same thing as a published test. Percentiles assume scores follow a bell curve around the published average, drawn below with the share of adults in each band. Pairs and Number Hunt use a skewed curve instead, because nobody can beat the fewest possible moves or an instant time. The studies didn't use this app, so treat them as estimates. Mate Finder's curve is the one exception to "published": Lichess doesn't publish puzzle ratings, so it uses a sample of real Lichess players instead. Every other game compares you with your own past rounds instead.</p>
     <div class="ncurves">${curves}</div><ul class="nlist">${rows}</ul><h4>Sources</h4><ul class="nsrc">${src}</ul>
     <p class="nil">No percentile for: ${Object.keys(NO_NORM).filter(id => !NORMS[id] || id === "mate").map(id => gameById(id).name + (id === "mate" ? " Puzzle Rush" : id === "pairs" ? " 6×6" : "")).join(", ")}, or the games built for this app (Matrix, Series, Word Logic, Crowns, Trail, Sudoku and others), because no published norms exist for them.</p></div>`;
 }
@@ -6913,6 +6925,23 @@ function gamesView(view) {
 /* boot */
 tilt();
 Store.load();
+/* v129: Echo Grid and Digit Span changed rules in v128 (Corsi / two tries per length), so their old bests
+   are cleared once per player (Dylan 2026-11-30). Round counts and charts stay, so streaks, skill levels and
+   Trial 01 progress don't drop. The old best is kept as oldBest. Runs again after a cloud sync brings an
+   older copy of the progress doc. */
+(function () {
+  const KEYS = ["sequence", "span.fwd", "span.back"];
+  function migrate() {
+    try {
+      const d = Store.data; if (!d || !d.stats || d.rs128) return false;
+      KEYS.forEach(k => { const st = d.stats[k]; if (st && st.best != null) { st.oldBest = st.best; st.best = null; } });
+      d.rs128 = 1; return true;
+    } catch (e) { return false; }
+  }
+  if (migrate()) Store.saveLocal(); // no timestamp bump here, so a stale local copy can't overwrite a newer cloud one
+  const conn = Store.connect.bind(Store);
+  Store.connect = async function () { const r = await conn(); if (migrate()) { Store.commit(); try { if (App.current == null) App.route(); } catch (e) {} } return r; };
+})();
 applyTheme();
 setTimeout(() => sdPrep(S().modes.sudoku || "easy"), 2500);
 if (!Store.data.chess) Store.data.chess = { rating: 1000, seen: [] };
@@ -7838,7 +7867,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 128;
+window.IQM_VERSION = 129;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
