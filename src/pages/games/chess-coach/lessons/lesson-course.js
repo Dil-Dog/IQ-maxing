@@ -5,9 +5,9 @@
 */
 const CC_LES_UNITS = [
   { id: "basics", n: "The basics", d: "Checkmate, the special moves, and how to start a game." },
-  { id: "openings", n: "Openings", d: "Twelve openings to play as White, every move explained." },
-  { id: "counter", n: "Counter-openings: king's pawn", d: "How to answer as Black when White starts with 1.e4." },
-  { id: "counter2", n: "Counter-openings: queen's pawn", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
+  { id: "openings", n: "Openings as White", d: "Twelve openings to play as White, every move explained." },
+  { id: "counter", n: "Against 1.e4", d: "How to answer as Black when White starts with 1.e4." },
+  { id: "counter2", n: "Against 1.d4", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
   { id: "tactics", n: "Tactics", d: "Short tricks that win material. Most games are decided by one of these." },
   { id: "mates", n: "Checkmate patterns", d: "The mating nets that come up again and again." },
   { id: "endgames", n: "Endgames", d: "Fewer pieces, sharper rules. Kings fight and pawns become queens." },
