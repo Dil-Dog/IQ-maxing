@@ -97,13 +97,13 @@
         if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
           const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
           G0.nudged = r.fen;
-          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. There's something good for you here. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
-            : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `There's a forced mate on the board. Start with the checks.`)
-            : ch.k === "fork" ? cxPick(f, [`${B}'s last move allows a fork. One of your pieces can hit two targets at once.`, `There's a double attack here. Look for a square where one piece attacks two things.`])
-            : ch.k === "pin" ? `${B}'s pieces are lined up. Look for a pin.`
-            : ch.k === "skewer" ? `Two of ${B}'s pieces sit on the same line. Look for a skewer.`
-            : ch.k === "disc" ? `Moving one of your pieces can uncover an attack from another. Look for it.`
-            : ch.k === "loose" ? cxPick(f, [`${B} left a ${CC_PN[ch.p]} without enough protection.`, `${B}'s ${CC_PN[ch.p]} is loose. Can you take it safely?`])
+          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. Something good is there for you. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
+            : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `You can force checkmate. Start with the checks.`)
+            : ch.k === "fork" ? cxPick(f, [`${B}'s last move lets one of your pieces attack two things at once.`, `There's a double attack here. Look for a square where one piece attacks two things.`])
+            : ch.k === "pin" ? `${B}'s pieces are lined up. One of them can be trapped in front of a bigger one.`
+            : ch.k === "skewer" ? `Two of ${B}'s pieces sit on one line. Attack the front one and win the one behind.`
+            : ch.k === "disc" ? `Move one of your pieces out of the way and the piece behind it attacks. Look for it.`
+            : ch.k === "loose" ? cxPick(f, [`${B} left a ${CC_PN[ch.p]} without enough protection.`, `${B}'s ${CC_PN[ch.p]} isn't guarded. Can you take it safely?`])
             : `${B}'s last move was a mistake. You can win material here. Look at checks, captures and threats.`);
         }
       }
@@ -220,7 +220,7 @@
           if (turn() !== you || locked) return;
           const r = await preP; if (!r || !live()) return;
           if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r, ccLastCap(game)), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
-            say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can pin something." : ch.k === "skewer" ? "It can skewer two pieces on one line." : ch.k === "disc" ? "Moving it uncovers an attack." : ch.k === "danger" ? "It's under attack." : ch.k === "back" ? "It can take back what was just captured." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
+            say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can trap a piece in front of a bigger one." : ch.k === "skewer" ? "It can attack a big piece with another one behind it." : ch.k === "disc" ? "Moving it opens a line for the piece behind it." : ch.k === "danger" ? "It's under attack." : ch.k === "back" ? "It can take back what was just captured." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
           else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r, ccLastCap(game))}`); }
         }
         if (a === "back") {

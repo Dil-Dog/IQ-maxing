@@ -80,7 +80,7 @@ function cxWins(L, poss) { // "wins the knight on e5"
   if (L.promo && L.net >= 3) return "gets a pawn through to promote";
   if (!L.best || L.net < 1) return "";
   const lostBig = L.lost.filter(x => !x.promo).sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
-  if (L.best.p === "r" && lostBig && "nb".includes(lostBig.p) && L.net < 3) return "wins the exchange";
+  if (L.best.p === "r" && lostBig && "nb".includes(lostBig.p) && L.net < 3) return `wins a rook for a ${CC_PN[lostBig.p]}`;
   if (CX_V[L.best.p] >= 3 && L.net >= CX_V[L.best.p] - 1) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)}`;
   const give = L.worst || L.lost.filter(x => !x.promo && x.p !== "p").sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
   if (CX_V[L.best.p] >= 5 && L.net >= 2 && give) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)} for a ${CC_PN[give.p]}`;
@@ -115,15 +115,15 @@ function cxWho(color, you, opp) {
 // short reason for a best move, for the key-move cards: "wins the knight on f6", "forces mate in 3"
 function ccBrief(fen, u, pv, score, prev) {
   if (!u) return "";
-  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : k > 10 ? "keeps a forced win" : `forces mate in ${k}`; }
+  if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : k > 10 ? "keeps a winning position" : `leads to checkmate in ${k} moves`; }
   const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxWins(L, "the");
   if (!M) return "";
-  if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return `takes back on ${M.to}`;
-  if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "a fork that " : M.pin && L.best && M.pin.sq === L.best.sq ? "a pin that " : M.skewer && L.best && M.skewer.back === L.best.p ? "a skewer that " : ""; return kind ? `is ${kind}${w}` : w; }
+  if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return "takes back";
+  if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "attacks two pieces at once and " : ""; return kind + w; }
   const g = new Chess(fen), B0 = cxGrid(g), me = g.turn(), m = M.m;
   if (Object.keys(B0).some(q => q === m.from && B0[q].type !== "p" && cxLoose(B0, q))) return `saves the ${CC_PN[m.piece]}`;
   if (m.flags.includes("k") || m.flags.includes("q")) return "castles to safety";
   if (M.hits && M.hits.length) return `attacks the ${CC_PN[M.hits[0].p]}`;
-  const nx = L.moves[2]; if (nx && !nx.captured && !(L.moves[1] && L.moves[1].captured)) return `prepares ${nx.san}`;
+  const nx = L.moves[2]; if (nx && !nx.captured && !(L.moves[1] && L.moves[1].captured)) return `gets ready for ${nx.san}`;
   return "";
 }

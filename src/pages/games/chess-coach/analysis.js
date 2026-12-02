@@ -2,7 +2,7 @@
    Chess Coach: full-game analysis and the review story.
 */
 // general advice lines: said once per side in a review, not on every move
-const CC_ONCE = /^(It brings the king|It pushes the passed pawn|It trades|It's a check that|It castles)/;
+const CC_ONCE = /^(It brings the king|It pushes the pawn toward|It trades|It's a check that|It castles)/;
 // full game analysis
 async function ccAnalyse(fens, movs, you, prog, live, opp) {
   const n = movs.length, N = n + 1;
@@ -86,20 +86,20 @@ async function ccAnalyse(fens, movs, you, prog, live, opp) {
     if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
     else if (k === "brilliant") {
       const bg = ccGood(fens[i], movs[i], pv[i], sc[i], WO);
-      const deep = /^(It's a check|It's the most|The engine's plan|The idea|It prepares|It sets up|It trades|It keeps|It attacks|It develops|It claims|It puts|It brings|It pushes)/.test(bg);
-      const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10), lt = cxLineTxt(fens[i], pv[i] || [movs[i]], Math.min(7, L.moves.length));
-      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to a forced mate." : L.net >= 1 ? `It ends up ahead: the line ${cxWins(L, WH.oppPoss)}.` : "The material isn't won back right away, but the attack is worth more.";
-      t = `A real sacrifice, and it works. ${deep ? `${pay} The point: ${lt}.` : bg} Giving up material for something better is hard to see.`;
+      const deep = /^(It's a check|The idea|It gets ready|It trades|It keeps|It attacks|It brings|It takes a share|It puts|It aims|It pushes)/.test(bg);
+      const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10);
+      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to checkmate." : L.net >= 1 ? `A few moves later it ${cxWins(L, WH.oppPoss)}.` : "You don't get the piece back right away, but the attack is worth more.";
+      t = `You gave up material on purpose, and it works. ${deep ? pay : bg}`;
     }
-    else if (k === "only") t = `Great move. It's the only one that works here, and every other move loses ground. ${good}`;
+    else if (k === "only") t = `Great move. It's the only good move here. ${good}`;
     else if (k === "best") t = `The best move. ${fresh(good)}`;
-    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the top choices. ${fresh(ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], WO))}` : `A good move, but ${bestSan} was a little stronger. ${fresh(good)}`;
+    else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the best moves. ${fresh(ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], WO))}` : `A good move, but ${bestSan} was a little stronger. ${fresh(good)}`;
     else {
       // what goes wrong, read off the board and the engine line
       const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
       let bad = BAD.t;
-      if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/^This misses|^There was|was checkmate/.test(bad) ? "" : bad}`.trim();
-      const said = /^This misses|^It doesn.t take back|^There was a forced|was checkmate\.$/.test(bad);
+      if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/ was better:|^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
+      const said = / was better:|^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
       badTag[i] = BAD.tag;
       if (mine) {
