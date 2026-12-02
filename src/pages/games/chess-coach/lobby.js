@@ -5,6 +5,7 @@
     function lobby() {
       if (C.cur && C.cur.ranked) C.set.mode = "ranked";
       if (C.rating && C.set.mode === "ranked") return lobbyR();
+      if (C.rating && C.set.mode === "lessons") return lobbyL();
       lobbyP();
     }
     function lobbyP() {
