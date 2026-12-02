@@ -5,6 +5,7 @@
 */
     /* ================= LESSONS: Learn ================= */
     function lesLearn(id, i) {
+      if (CC_LES_OPEN[id]) return lesOpen(id, "learn", 0); // opening lessons have their own walk-through
       const l = ccLes(id), steps = CC_LES_STEPS[id] || [], s = steps[i];
       if (!s) { lesRec(id).s = 1; Store.commit(); lesQuiz(id, "try"); return; }
       lesMeta(); window.scrollTo(0, 0);
@@ -39,10 +40,15 @@
             if (k >= line.length) return done(); return;
           }
           B.lock = true; st.className = "status"; st.textContent = "Checking…";
-          const same = !s.free && await lesSame(fen0, B.game); if (!live()) return;
-          if (same && line.length === 1) return done();
-          if (same) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
-          else { miss++; SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not quite"; say(miss > 1 ? `${l.look} Start with the piece that's lit up.` : l.look); }
+          const S = s.free ? { ok: false } : await lesSame(fen0, B.game); if (!live()) return;
+          if (S.ok && line.length === 1) return done();
+          if (S.ok) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
+          else {
+            // the coach says what the move allows or misses, then points back to the lesson's idea
+            miss++; SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not quite";
+            const why = lesWhyBad(fen0, ccUci(m), S, line.slice(k));
+            say(`${why ? why + " " : ""}${miss > 1 ? `${l.look} Start with the piece that's lit up.` : l.look}`);
+          }
           ctx.t(() => { B.game.undo(); B.last = null; B.hl = miss > 1 ? [line[k].slice(0, 2)] : []; lesDraw(B); B.lock = false; }, 700);
         };
         lesInput(B);

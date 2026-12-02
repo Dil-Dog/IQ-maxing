@@ -39,11 +39,27 @@
       };
     }
     // is the move just played (already on the board) about as good as the engine's best? Used when it isn't the planned move.
+    // Returns { ok, a: engine before the move, b: engine after it } so the coach can explain a miss without thinking twice.
     async function lesSame(fenBefore, game) {
-      if (game.in_checkmate()) return true;
+      if (game.in_checkmate()) return { ok: true };
       const a = await Eng.run({ op: "think", an: true, fen: fenBefore, ms: 450, depth: 12 });
       const b = await Eng.run({ op: "think", an: true, fen: game.fen(), ms: 450, depth: 12 });
-      if (!a || !b) return false;
+      if (!a || !b) return { ok: false };
       const best = ccWin(ccCp(a.score)), mine = ccWin(ccCp(-b.score));
-      return best - mine < 4 && (mine >= 60 || best < 60);
+      return { ok: best - mine < 4 && (mine >= 60 || best < 60), a, b };
+    }
+    // the coach's line on a wrong move: what it allows or misses. want = the planned line (uci list) from fenBefore.
+    function lesWhyBad(fenBefore, u, S, want) {
+      if (!S || !S.b) return "";
+      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want) } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
+      try { return ccBad(fenBefore, u, { pv: S.b.pv || [], score: S.b.score }, best, {}).t || ""; } catch (e) { return ""; }
+    }
+    // a score for a known winning line: mate if it ends in mate, else clearly winning
+    function lesLineScore(fen, line) {
+      const g = new Chess(fen); for (const u of line) if (!g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" })) break;
+      return g.in_checkmate() ? 30000 - line.length : 500;
+    }
+    // the coach's line on a right move: what it does. line = the rest of the solution, starting with this move.
+    function lesWhyGood(fen, line) {
+      try { return ccGood(fen, line[0], line, lesLineScore(fen, line), {}) || ""; } catch (e) { return ""; }
     }
