@@ -69,7 +69,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
 - `data/reminder.js` (`Reminder`): evening streak reminder (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
-- `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`) (course outline, teaching boards, opening lines
+- `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
   with a coach note on every move in `lesson-openings-*.js`, Lichess puzzles by theme or by opening);
   the scripts that pick the puzzles and check every teaching board with Stockfish are in
   `/mnt/project-files/app-src/lessons/`
