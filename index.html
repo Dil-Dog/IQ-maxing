@@ -7997,7 +7997,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 140;
+window.IQM_VERSION = 141;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -8159,6 +8159,7 @@ html body .stage .plate{position:relative}
    Identity = random id + secret key made on this device (kept in iqmax.online, so it is in every backup), plus a unique name. */
 (() => {
   const API = "https://iqmaxing-api.iqmaxing.workers.dev";
+  window.IQM_API = API; // the evening reminder (data/reminder.js) talks to the same server
   const K_ME = "iqmax.online", K_Q = "iqmax.oq";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
@@ -8518,6 +8519,54 @@ html body .stage .plate{position:relative}
   document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
   setTimeout(() => { flush(); dayFill(); if (me()) profileSoon(); }, 3000);
   if (location.hash === "#boards") App.route(); else Chrome.paint();
+})();
+const Reminder = (() => {
+  const KEY = "iqmax.remind", HOUR = 20;
+  const VAPID = "BCVoeyPIKRF0P4KaFgZ-EW6lJDG5AJOrneKvPXwTqXOWrjDrs6pzKGGWEul26wMlbnXqTE6OCt1Vv4I2wjfxtII";
+  const can = () => !!(window.IQM_HOME && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
+  const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const put = o => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(get(), o))); } catch (e) {} };
+  const key = () => Uint8Array.from(atob(VAPID.replace(/-/g, "+").replace(/_/g, "/") + "="), c => c.charCodeAt(0));
+  const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } };
+  const status = () => { let d = null, n = 0; try { d = S().days.slice().sort().pop() || null; n = streak(); } catch (e) {} return { day: d, streak: n, tz: tz() }; };
+  const post = (path, body) => fetch((window.IQM_API || "https://iqmaxing-api.iqmaxing.workers.dev") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "http " + r.status); return j; }));
+  const sub = () => navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key() })));
+  let note = "", busy = false;
+  const repaint = () => { try { if (!Chrome.els.sheet.hidden) Chrome.openSheet(); } catch (e) {} };
+
+  // turning it on must start inside the tap (iPhone only shows the permission question then)
+  function turnOn() {
+    if (busy) return; busy = true; note = "Turning on…"; repaint();
+    const ask = Notification.permission === "default" ? Notification.requestPermission() : Promise.resolve(Notification.permission);
+    ask.then(p => {
+      if (p !== "granted") throw Object.assign(new Error("denied"), { denied: true });
+      return sub();
+    }).then(s => post("/push/sub", Object.assign({ sub: s.toJSON(), hour: HOUR, hello: 1 }, status())))
+      .then(() => { put({ on: true, at: Date.now() }); note = ""; })
+      .catch(e => { put({ on: false }); note = e.denied ? "Notifications are off for IQ Maxing. Turn them on in iPhone Settings > Notifications." : "Couldn't turn it on. Check your connection and try again."; })
+      .finally(() => { busy = false; repaint(); });
+  }
+  function turnOff() {
+    put({ on: false }); note = ""; repaint();
+    navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => { if (!s) return; post("/push/off", { endpoint: s.endpoint }).catch(() => {}); return s.unsubscribe(); }).catch(() => {});
+  }
+  // keep the server's "last day played" up to date; quietly switch off if the phone dropped the subscription
+  function sync(force) {
+    const st = get(); if (!can() || !st.on || busy) return;
+    if (!force && st.at && Date.now() - st.at < 10 * 60 * 1000) return;
+    navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription()).then(s => {
+      if (!s) { if (Notification.permission !== "granted") { put({ on: false }); return; } return sub().then(n => post("/push/sub", Object.assign({ sub: n.toJSON(), hour: HOUR }, status()))); }
+      return post("/push/played", Object.assign({ endpoint: s.endpoint }, status()));
+    }).then(() => { if (get().on) put({ at: Date.now() }); }).catch(() => put({ at: 0 }));
+  }
+  if (can()) {
+    const r0 = record;
+    record = function () { const x = r0.apply(this, arguments); setTimeout(() => sync(true), 0); return x; };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(false); });
+    addEventListener("load", () => setTimeout(() => sync(false), 3000));
+  }
+  return { can, on: () => !!get().on, turnOn, turnOff, note: () => note, busy: () => busy, HOUR };
 })();
 </script>
 <style>
@@ -9358,6 +9407,23 @@ html[data-skin]:not(#x) #minibar .mm i::before{background:linear-gradient(90deg,
   add(); if (!document.getElementById("egg")) addEventListener("load", add);
 })();
 </script>
+<script>
+(() => {
+  const o = Chrome.openSheet;
+  Chrome.openSheet = function () {
+    const r = o.apply(this, arguments);
+    try {
+      if (!Reminder.can()) return r;
+      const sh = this.els.sheet, hap = sh.querySelector("[data-hap-set]"), after = hap && hap.closest(".srow"); if (!after || sh.querySelector("#remrow")) return r;
+      const on = Reminder.on() || Reminder.busy() ? "on" : "off", n = Reminder.note();
+      const b = (v, label) => `<button data-rem-set="${v}" aria-pressed="${v === on}">${label}</button>`;
+      after.insertAdjacentHTML("afterend", `<div class="srow" id="remrow"><span>Reminder</span><div class="seg2">${b("on", "On")}${b("off", "Off")}</div><small class="remn${n ? " warn" : ""}" aria-live="polite">${n || "8 PM, only if your streak needs it"}</small></div>`);
+      sh.querySelectorAll("[data-rem-set]").forEach(x => x.addEventListener("click", ev => { ev.stopPropagation(); if (x.dataset.remSet === "on") { if (!Reminder.on()) Reminder.turnOn(); } else if (Reminder.on()) Reminder.turnOff(); }));
+    } catch (e) {}
+    return r;
+  };
+})();
+</script>
 <style>
 /* v123 hardware Settings */
 
@@ -9464,6 +9530,7 @@ html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){an
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"]);
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
+      else if (row.querySelector("[data-rem-set]")) sw(row, "data-rem-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-skin-set]")) sw(row, "data-skin-set", ["lab", "Lab"], ["greek", "Greek"]);
     }); };
 })();
@@ -9576,6 +9643,10 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
 .fp .dplate #bk>.bkbox .bkrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .fp .dplate #bk>.bkbox .bkrow button{justify-content:center;min-height:40px;background:var(--panel2)}
 .fp .dplate #bk>.bkbox .bkrow button.bkgo{background:var(--red)}
+/* evening reminder row: note under the label (red when something needs the player) */
+.fp .frow.remf>.fl{display:flex;flex-direction:column;gap:2px}
+.fp .frow.remf .remn{font-size:12px;font-weight:400;color:var(--muted);max-width:30ch;line-height:1.35}
+.fp .frow.remf .remn.warn{color:var(--red)}
 </style><script>
 /* Faceplates Settings: regroup the sheet into Quick, Look and Data plates. Look = color dial (Lab only) beside a large Theme key;
    the theme list slides over the dial; leaving Lab slides the dial out and the Theme key widens. */
@@ -9597,11 +9668,13 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
   const plate = (cls, ...rows) => { const p = document.createElement("div"); p.className = "fplate " + (cls || ""); rows.forEach(r => r && p.appendChild(r)); return p; };
   const ptl = t => { const s = document.createElement("span"); s.className = "ptl"; s.textContent = t; return s; };
 
+  // evening reminder: the switch, with its one-line note under the label
+  const remRow = rem => { const r = frow("Reminder", rem.querySelector(".hsw")), n = rem.querySelector(".remn"); if (n) r.firstElementChild.appendChild(n); r.classList.add("remf"); return r; };
   function build(sh) {
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
     const h3 = shp.querySelector("h3"), grab = shp.querySelector(".grab");
-    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
+    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
     const prog = [...sh.querySelectorAll(".srow")].find(r => r.firstElementChild && /Progress/.test(r.firstElementChild.textContent));
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
@@ -9611,7 +9684,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Quick
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, frow("Appearance", app.querySelector(".hsw")));
+    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
     // Look
     const cur = skin(), face = col.querySelector(".hdial .face"), name = col.querySelector(".hdial .read b");
     const lk = document.createElement("div"); lk.className = "lk" + (cur === "lab" ? "" : " solo");
@@ -9630,7 +9703,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
     shp.append(hd, ptl("Quick"), quick, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
-    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (prog) keep.appendChild(prog); shp.appendChild(keep);
+    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;
     // entering Lab: the page has already crossfaded, now slide the dial back in
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
