@@ -88,3 +88,19 @@
 .lesmv{margin:0;min-height:18px;font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.5;text-align:center}
 .lesmv .mn{opacity:.6}.lesmv .at{color:var(--ink);font-weight:700}
 .lesop #lest em{font-style:normal;font-weight:650}
+/* path by level, review due, Play it out (v150) */
+.lespath{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lespv{all:unset;cursor:pointer;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.lespv em{font-family:var(--f-label);font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lespv b{font-family:var(--f-wide);font-variation-settings:"wdth" 110;text-transform:none;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lespv span{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.lespv i{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
+.lespv.me{border-color:var(--red)}.lespv.me em{color:var(--red)}.lespv.me i{background:var(--red)}
+.lespv:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.csrow.lesdue>span:first-child{display:flex;flex-direction:column;gap:1px;min-width:0}
+.csrow.lesdue b{font-weight:650}.csrow.lesdue em{font-style:normal;font-size:12px;color:var(--muted)}
+.csrow.lesdue .v{color:var(--red)}
+.lescount{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.cclesl{flex-wrap:wrap;justify-content:flex-start}
+@media (max-width:380px){.lesseg span{padding:4px 4px;letter-spacing:.04em;font-size:8px}.lespv{padding:9px 8px 11px}}
+html[data-skin=greek] .lespv b{font-size:12px;letter-spacing:0}

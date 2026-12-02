@@ -25,6 +25,9 @@
       // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
       const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
+      // the lesson that covers each of your mistakes, and the one for this game's opening (v150)
+      const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i) : null;
+      const lesBtn = (lid, cls = "btn") => { const l = lid && ccLes(lid); return l ? `<button class="${cls}" data-les="${lid}">Lesson: ${esc(l.n)}</button>` : ""; };
       const keys = [...Array(n).keys()].filter(isKey);
       const mvLabel = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
       let keyMode = C.set.revAll ? false : true, play = null;
@@ -49,6 +52,7 @@
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
         const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}<em class="kw${who[i] === you ? "" : " op"}">${esc(sideName(who[i]))}</em></b><span>${keyTxt(i)}</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
+        const lesIds = [...new Set([...Array(n).keys()].map(lesAt).concat(ccLesOpening(sans, you)).filter(Boolean))].slice(0, 4);
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
             <div class="top"><span class="eyebrow">Game review · vs ${esc(bot.name)} ${rec.botR}</span><span class="res ${rec.res}">${res}</span></div>
@@ -57,6 +61,7 @@
           <div class="ccard coachcard lg">${coachAv}<div><span class="eyebrow">Coach</span><p>${R.story}</p></div></div>
           ${ccGraph(R.ev, you, -1, R.cls)}
           ${keysH ? `<span class="eyebrow ccsec">Moves that changed the game</span><div class="cckeys">${keysH}</div>` : ""}
+          ${lesIds.length ? `<span class="eyebrow ccsec">Lessons for this game</span><div class="row cclesl">${lesIds.map(x => lesBtn(x)).join("")}</div>` : ""}
           <span class="eyebrow ccsec">Every move, rated</span>
           <div class="cctable"><div class="ccrow hd"><span>You</span><i></i><span></span><i></i><span>${esc(bot.name)}</span></div>${rows}</div>
           ${R.opening ? `<p class="ccopen"><span class="eyebrow">Opening</span> ${esc(R.opening)}</p>` : ""}
@@ -66,6 +71,7 @@
         stage.onclick = e => {
           const go = e.target.closest("[data-go]"); if (go) { if (go.dataset.go === "play") { build(); render(-1); ctx.t(() => next(), 350); } else { build(); render(+go.dataset.go); } return; }
           const gx = e.target.closest("[data-gi]"); if (gx) { build(); render(+gx.dataset.gi); return; }
+          const lb = e.target.closest("[data-les]"); if (lb) { SFX.p("mate.select"); lesHome(lb.dataset.les); return; }
           if (e.target.closest("[data-x=lobby]")) lobby();
         };
       }
@@ -87,6 +93,7 @@
           if (s === "sum") summary();
           if (s === "keys" || s === "all") { keyMode = s === "keys"; C.set.revAll = !keyMode; Store.saveLocal(); $$(".ccseg.sm button", stage).forEach(b => b.setAttribute("aria-pressed", String((b.dataset.s === "keys") === keyMode))); }
           if (s === "retry") { stop(); startRetry(); }
+          const lb = e.target.closest("[data-les]"); if (lb) { stop(); SFX.p("mate.select"); lesHome(lb.dataset.les); return; }
           const gi = e.target.closest("[data-gi]"); if (gi) { stop(); render(+gi.dataset.gi); }
         };
       }
@@ -122,7 +129,7 @@
         else rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span><span class="ev">${ccEvTxt(ev)}</span></p><p>${R.text[at]}</p>${bestDiff && R.line[at] ? `<p class="ln"><span class="eyebrow">Best line</span> ${R.line[at]}</p>` : ""}<div class="row" id="ccact"></div></div>`;
         if (!quick) { rv.classList.remove("in"); void rv.offsetWidth; rv.classList.add("in"); }
         const mine = at >= 0 && who[at] === you;
-        $("#ccretry", stage).innerHTML = !quick && mine && CC_BAD.includes(k) ? `<button class="btn pri" data-s="retry">Retry this moment</button>` : "";
+        $("#ccretry", stage).innerHTML = !quick && mine && CC_BAD.includes(k) ? `<button class="btn pri" data-s="retry">Retry this moment</button>${lesBtn(lesAt(at))}` : "";
         $("#ccgr", stage).innerHTML = ccGraph(R.ev, you, at, R.cls);
         $$("#ccml button", stage).forEach(b => b.classList.toggle("on", +b.dataset.gi === at));
         const on = $("#ccml button.on", stage); if (on && !quick) { const ml = $("#ccml", stage), r1 = on.getBoundingClientRect(), r2 = ml.getBoundingClientRect(); if (r1.top < r2.top || r1.bottom > r2.bottom) ml.scrollTop += r1.top - r2.top - 30; }
