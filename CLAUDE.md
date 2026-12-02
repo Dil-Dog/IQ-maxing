@@ -69,6 +69,9 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
 - `data/reminder.js` (`Reminder`): evening streak reminder (Web Push, Home Screen app only); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
+- `pages/games/chess-coach/lessons/`: chess lessons (course outline, teaching boards, Lichess puzzles by theme);
+  the scripts that pick the puzzles and check every teaching board with Stockfish are in
+  `/mnt/project-files/app-src/lessons/`
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe

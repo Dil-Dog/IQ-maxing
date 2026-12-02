@@ -3,7 +3,7 @@
 */
     /* ================= RANKED (v77) ================= */
     function rkState() { const R = C.rk || (C.rk = {}); if (R.elo == null) R.elo = Math.round(C.rating || 800); R.n = R.n || 0; R.wdl = R.wdl || [0, 0, 0]; R.hist = R.hist || []; R.recent = R.recent || []; return R; }
-    function modeSw() { const m = C.set.mode === "ranked" ? "ranked" : "practice"; return `<div class="ccseg rkmode" role="group" aria-label="Mode"><button data-mode="practice" aria-pressed="${m === "practice"}">Practice</button><button data-mode="ranked" aria-pressed="${m === "ranked"}">Ranked</button></div>`; }
+    function modeSw() { const m = C.set.mode === "ranked" || C.set.mode === "lessons" ? C.set.mode : "practice"; return `<div class="ccseg rkmode" role="group" aria-label="Mode"><button data-mode="practice" aria-pressed="${m === "practice"}">Practice</button><button data-mode="ranked" aria-pressed="${m === "ranked"}">Ranked</button><button data-mode="lessons" aria-pressed="${m === "lessons"}">Lessons</button></div>`; }
     function rkMode(m) { if (C.cur && C.cur.ranked && m !== "ranked") return; C.set.mode = m; Store.saveLocal(); SFX.p("mate.select"); lobby(); }
     let rkView = "main";
     function rkSpark(h) {
