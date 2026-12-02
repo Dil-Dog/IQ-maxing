@@ -21,11 +21,11 @@ const CC_ORDER = ["brilliant", "only", "best", "strong", "fine", "book", "inacc"
 const CC_BAD = ["inacc", "mistake", "miss", "blunder"];
 const CC_FOCUS = {
   hang: { n: "Keeping pieces safe", tips: ["Before you let go of a piece, ask: what can take it, and what defends it?", "When your opponent moves, ask what the move attacks before you make your plan.", "Before every move, ask what your opponent's last move attacks.", "After you pick a move, check that the piece you moved is still defended.", "Count attackers and defenders on any piece in front of the enemy pawns."] },
-  tactic: { n: "Spotting tactics", tips: ["Undefended pieces are targets. Spot every loose piece on the board, theirs and yours.", "A king and a rook or queen on the same line is a skewer waiting to happen.", "Look at every check, capture and threat first. Forcing moves are where tactics hide.", "When your opponent's king and queen line up, look for forks and pins.", "If a piece of theirs is undefended, look for a way to attack it twice."] },
+  tactic: { n: "Spotting tactics", tips: ["Undefended pieces are targets. Spot every loose piece on the board, theirs and yours.", "When their king and a rook or queen stand on one line, look for a move that hits both.", "Look at every check, capture and threat first. That's where tricks hide.", "When their king and queen are close together, look for one move that attacks both.", "If a piece of theirs is undefended, look for a way to attack it twice."] },
   king: { n: "King safety", tips: ["Once you've castled, make sure your back rank has an escape square, like h3 or g3.", "Count the attackers near your king. Three or more pieces aiming at it means it's time to defend.", "Castle early, usually by move 10.", "Don't push the pawns in front of your castled king unless you have to.", "When their queen joins the attack, count how many pieces defend your king."] },
   opening: { n: "Opening play", tips: ["Control the center with pawns, then bring out knights before bishops.", "Try not to move the same piece twice in the opening.", "Bring your queen out after your minor pieces, not before."] },
-  endgame: { n: "Endgames", tips: ["Rooks belong behind passed pawns, yours or theirs.", "With few pawns left, a single passed pawn often decides the game. Create one.", "In the endgame your king is a fighting piece. March it to the center.", "Passed pawns must be pushed. Get rooks behind them.", "When you're ahead, trade pieces, not pawns."] },
-  calc: { n: "Calculation", tips: ["Before you move, picture your opponent's best reply.", "Check one move deeper than feels necessary in sharp positions.", "When the position is quiet, improve your worst piece."] },
+  endgame: { n: "Endgames", tips: ["Put your rooks behind free-running pawns, yours or theirs.", "With few pawns left, one pawn that no enemy pawn can stop often wins the game. Make one.", "With few pieces left, your king is a fighter. March it to the middle.", "A pawn that no enemy pawn can stop should be pushed. Put a rook behind it.", "When you're ahead, trade pieces, not pawns."] },
+  calc: { n: "Calculation", tips: ["Before you move, picture your opponent's best reply.", "When things get sharp, look one move further than feels needed.", "When nothing is happening, move your worst piece to a better square."] },
 };
 const CC_PN = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
 const CC_PV = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -70,9 +70,9 @@ const ccArt = p => (p === "e" ? "an " : "a ") + CC_PN[p];
 function ccWinWord(gain, victim) { // gain from ccLineGain
   const big = gain.took.slice().sort((a, b) => CC_PV[b] - CC_PV[a])[0];
   const bigLost = gain.lost.slice().sort((a, b) => CC_PV[b] - CC_PV[a])[0];
-  if (gain.net >= 1.5 && big === "r" && bigLost && (bigLost === "n" || bigLost === "b") && gain.net < 3) return "wins the exchange";
+  if (gain.net >= 1.5 && big === "r" && bigLost && (bigLost === "n" || bigLost === "b") && gain.net < 3) return "wins a rook for a smaller piece";
   if (big && CC_PV[big] >= 3 && (!bigLost || CC_PV[bigLost] < CC_PV[big])) return `wins ${victim ? victim + " " : "a "}${CC_PN[big]}`;
-  if (gain.net >= 2) return `wins ${gain.net} pawns' worth of material`;
+  if (gain.net >= 2) return "wins material";
   if (gain.net >= 1) return "wins a pawn";
   return "";
 }
