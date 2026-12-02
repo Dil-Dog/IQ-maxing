@@ -32,6 +32,7 @@ src/themes/greek/     the Greek look (Trial 01 reward)
 src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
 boot.js               (in src/) starts the app
+voice/                the Chess Coach's recorded voice (audio files + index). Made by the recording tool, never by hand.
 index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
 dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
 ```
@@ -75,6 +76,12 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `/mnt/project-files/app-src/lessons/`
 - `pages/games/chess-coach/bot-face.js` (`ccBotFace(bot)`): a drawn face for every chess bot, seeded by its id;
   `bot-face-looks.js` nudges it by first name and hand-picks the named bots. Show bots with `avatar(b, cls)` in `setup.js`
+- `components/voice/` (`Voice`, `VoicePlayer`, `vSpoken`): the Chess Coach talks. It watches the coach's text boxes
+  and says whatever appears there, using recordings made ahead of time with Kokoro (free, open source; voice
+  bm_george, British man, Dylan's pick). Lesson and other fixed lines are recorded whole; game commentary is joined
+  from pieces cut out of natural sentences. Settings > Coach voice and the speaker key on coach cards turn it off.
+  **After changing coach text, re-record**: the tools are in `/mnt/project-files/app-src/voice/` (README there).
+  A changed line that isn't re-recorded is joined word by word, or stays silent if a word was never recorded.
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe
