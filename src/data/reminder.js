@@ -1,10 +1,11 @@
 /* ABOUT THIS FILE
-   Evening streak reminder (Home Screen app only, off until the player turns it on in Settings).
-   Turning it on asks for notification permission, signs this phone up for Web Push and tells the server
+   Evening streak reminder (Home Screen app only). ON by default (Dylan 2026-12-02): iPhone only lets an app ask
+   for notification permission inside a tap, so the first tap after a finished round asks; saying no (or Settings >
+   Reminder Off) turns it off. Turning it on asks for notification permission, signs this phone up for Web Push and tells the server
    (the Cloudflare Worker, app-src/cloud/push.js) the phone's time zone. After every round, and whenever
    the app comes back to the front, it tells the server the last day played and the streak. The server sends
    one notification after 8 PM local time only if the player played yesterday and not yet today.
-   Saved on this phone only: localStorage "iqmax.remind" = { on, at } (at = time of the last sync).
+   Saved on this phone only: localStorage "iqmax.remind" = { on, at } (at = time of the last sync; no "on" yet = not asked yet).
 */
 const Reminder = (() => {
   const KEY = "iqmax.remind", HOUR = 20;
@@ -22,15 +23,16 @@ const Reminder = (() => {
   const repaint = () => { try { if (!Chrome.els.sheet.hidden) Chrome.openSheet(); } catch (e) {} };
 
   // turning it on must start inside the tap (iPhone only shows the permission question then)
-  function turnOn() {
-    if (busy) return; busy = true; note = "Turning on…"; repaint();
+  const undecided = () => get().on === undefined;
+  function turnOn(quiet) {
+    if (busy) return; busy = true; if (!quiet) { note = "Turning on…"; repaint(); }
     const ask = Notification.permission === "default" ? Notification.requestPermission() : Promise.resolve(Notification.permission);
     ask.then(p => {
       if (p !== "granted") throw Object.assign(new Error("denied"), { denied: true });
       return sub();
-    }).then(s => post("/push/sub", Object.assign({ sub: s.toJSON(), hour: HOUR, hello: 1 }, status())))
+    }).then(s => post("/push/sub", Object.assign({ sub: s.toJSON(), hour: HOUR, hello: quiet ? 0 : 1 }, status())))
       .then(() => { put({ on: true, at: Date.now() }); note = ""; })
-      .catch(e => { put({ on: false }); note = e.denied ? "Notifications are off for IQ Maxing. Turn them on in iPhone Settings > Notifications." : "Couldn't turn it on. Check your connection and try again."; })
+      .catch(e => { if (e.denied || !quiet) put({ on: false }); if (quiet) return; note = e.denied ? "Notifications are off for IQ Maxing. Turn them on in iPhone Settings > Notifications." : "Couldn't turn it on. Check your connection and try again."; })
       .finally(() => { busy = false; repaint(); });
   }
   function turnOff() {
@@ -51,6 +53,18 @@ const Reminder = (() => {
     record = function () { const x = r0.apply(this, arguments); setTimeout(() => sync(true), 0); return x; };
     document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(false); });
     addEventListener("load", () => setTimeout(() => sync(false), 3000));
+    // on by default: ask once, on the first tap after a finished round (or quietly sign up if already allowed)
+    let armed = false;
+    const ask = () => { armed = false; if (undecided() && Notification.permission !== "denied") turnOn(true); };
+    const arm = () => {
+      if (!undecided() || armed) return;
+      if (Notification.permission === "denied") { put({ on: false }); return; }
+      if (Notification.permission === "granted") { turnOn(true); return; }
+      armed = true; setTimeout(() => document.addEventListener("click", ask, { capture: true, once: true }), 400);
+    };
+    const r1 = record;
+    record = function () { const x = r1.apply(this, arguments); arm(); return x; };
+    addEventListener("load", () => setTimeout(() => { if (undecided() && Notification.permission !== "default") arm(); }, 2000));
   }
-  return { can, on: () => !!get().on, turnOn, turnOff, note: () => note, busy: () => busy, HOUR };
+  return { can, on: () => !!get().on, shown: () => !!get().on || (undecided() && Notification.permission !== "denied"), turnOn, turnOff, note: () => note, busy: () => busy, HOUR };
 })();
