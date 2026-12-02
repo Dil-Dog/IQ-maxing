@@ -44,7 +44,7 @@
           ${csKey("rkplay", `Play ${esc(sel.name)}`, "Ranked · 10 min · no help", "rkgo")}
           <div class="csrows"><button class="csrow" data-rv="ladder"><span>Ladder</span><span class="v">${CC_RK_HEAD.length} named bots${CS_CHEV}</span></button><button class="csrow" data-rv="hist"><span>History</span><span class="v">${R.n}${CS_CHEV}</span></button></div>`;
       }
-      stage.innerHTML = `<div class="cc cc-lobby ccs rk">${modeSw()}${head}${body}</div>`;
+      stage.innerHTML = `<div class="cc cc-lobby ccs rk${rkView === "main" && !cur ? " pin" : ""}">${modeSw()}${head}${body}</div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkView = "main"; rkMode(md.dataset.mode); return; }
         const rv = e.target.closest("[data-rv]"); if (rv) { rkView = rv.dataset.rv; SFX.p("mate.select"); lobbyR(); window.scrollTo(0, 0); return; }

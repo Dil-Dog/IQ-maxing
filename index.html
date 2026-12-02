@@ -1677,6 +1677,16 @@ html[data-skin]:not(#x) .ccs .csname{font-weight:700;letter-spacing:0}
 .les .lesseg span.on{background:none;color:var(--ink);font-weight:600}
 .les .lesseg span.at,.les .lesseg span.on.at{background:none;color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
 .ccs .lescat .nm em{display:none}
+/* the bar above the lobby: small back key, small title, no knight icon (matches the design board) */
+.gwrap:has(.ccs) .gbar{display:grid!important;grid-template-columns:36px 1fr 36px;align-items:center;gap:8px;margin:0 0 4px}
+.gwrap:has(.ccs) .gbar h2{grid-column:2;grid-row:1;text-align:center;font-size:17px!important;line-height:1;letter-spacing:0}
+.gwrap:has(.ccs) .gbar h2 .gico{display:none}
+.gwrap:has(.ccs) .gbar .back{grid-column:1;grid-row:1;width:36px!important;height:36px!important}
+.gwrap:has(.ccs) .gbar .ghelp{grid-column:3;grid-row:1;width:36px!important;height:36px!important}
+.gwrap:has(.ccs) .gbar>.chip,.gwrap:has(.ccs) .gbar .gmeta:empty{display:none}
+/* Practice and Ranked: the Play key sits low on the first screen, like the board */
+.ccs.pin{min-height:calc(100svh - 120px)}
+.ccs.pin>.cskey{margin-top:auto}
 .ccav{background:none}
 .ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%;color:var(--red)}
 .bface{display:block}
@@ -3602,9 +3612,9 @@ function ccWinWord(gain, victim) { // gain from ccLineGain
 
 const CC_LES_UNITS = [
   { id: "basics", n: "The basics", d: "Checkmate, the special moves, and how to start a game." },
-  { id: "openings", n: "Openings", d: "Twelve openings to play as White, every move explained." },
-  { id: "counter", n: "Counter-openings: king's pawn", d: "How to answer as Black when White starts with 1.e4." },
-  { id: "counter2", n: "Counter-openings: queen's pawn", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
+  { id: "openings", n: "Openings as White", d: "Twelve openings to play as White, every move explained." },
+  { id: "counter", n: "Against 1.e4", d: "How to answer as Black when White starts with 1.e4." },
+  { id: "counter2", n: "Against 1.d4", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
   { id: "tactics", n: "Tactics", d: "Short tricks that win material. Most games are decided by one of these." },
   { id: "mates", n: "Checkmate patterns", d: "The mating nets that come up again and again." },
   { id: "endgames", n: "Endgames", d: "Fewer pieces, sharper rules. Kings fight and pawns become queens." },
@@ -5264,7 +5274,7 @@ G({
       const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="cspick" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${esc(b.name)}, ${r}">${avatar(b, "xs")}<em>${r}</em></button>`; };
       const rec = b => { const g = C.games.filter(x => !x.rk && x.bot === b.id), w = g.filter(x => x.res === "win").length, l = g.filter(x => x.res === "loss").length; return g.length ? `You ${w}-${g.length - w - l}-${l} against ${esc(b.name)}` : `First game against ${esc(b.name)}`; };
       const cells = () => [["color", "Play as"], ["clock", "Clock"], ["watch", "Coach"]].map(([k, l]) => csCellK(k, l)).join("");
-      stage.innerHTML = `<div class="cc cc-lobby ccs">${modeSw()}
+      stage.innerHTML = `<div class="cc cc-lobby ccs pin">${modeSw()}
         ${cur || f ? `<div class="csnote"><span class="cslbl">Coach</span><p>${shortMsg}</p>${cur ? `<div class="row ccl"><button class="btn pri" data-a="resume">Resume game</button><button class="btn" data-a="abandon">Resign it</button></div>` : ""}</div>` : ""}
         <div class="cshero" id="lbhero">${hero(bot)}</div>
         <div class="cspicks" role="group" aria-label="Opponents">${chip(CC_MIRROR)}${CC_BOTS.map(chip).join("")}</div>
@@ -5331,7 +5341,7 @@ G({
           ${csKey("rkplay", `Play ${esc(sel.name)}`, "Ranked · 10 min · no help", "rkgo")}
           <div class="csrows"><button class="csrow" data-rv="ladder"><span>Ladder</span><span class="v">${CC_RK_HEAD.length} named bots${CS_CHEV}</span></button><button class="csrow" data-rv="hist"><span>History</span><span class="v">${R.n}${CS_CHEV}</span></button></div>`;
       }
-      stage.innerHTML = `<div class="cc cc-lobby ccs rk">${modeSw()}${head}${body}</div>`;
+      stage.innerHTML = `<div class="cc cc-lobby ccs rk${rkView === "main" && !cur ? " pin" : ""}">${modeSw()}${head}${body}</div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkView = "main"; rkMode(md.dataset.mode); return; }
         const rv = e.target.closest("[data-rv]"); if (rv) { rkView = rv.dataset.rv; SFX.p("mate.select"); lobbyR(); window.scrollTo(0, 0); return; }
@@ -5872,7 +5882,7 @@ G({
         return `<button class="lescat${has ? " next" : ""}" data-lcat="${u.id}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm"><b>${esc(u.n)}</b><em>${esc(u.d)}</em></span><span class="cnt">${n}/${ls.length}</span>${CS_CHEV}</button>`;
       }).join("");
       const r = nx && lesRec(nx.l.id), unit = nx && CC_LES_UNITS.find(u => u.id === nx.l.u);
-      const top = nx ? `<div class="lesnext"><div><span class="cslbl">${nx.why ? "Picked from your games" : "Next lesson"} · ${done} of ${CC_LES.length} passed</span><b class="csname">${esc(nx.l.n)}</b><p>${nx.why ? `Your recent games keep coming back to ${esc(nx.why.n.toLowerCase())}.` : esc(nx.l.d)}</p></div>${ccMiniBoard(lesPos(nx.l.id), esc(nx.l.n))}</div>
+      const top = nx ? `<div class="lesnext"><div><span class="cslbl">${nx.why ? "Picked for you" : "Next"} · ${done} of ${CC_LES.length} passed</span><b class="csname">${esc(nx.l.n)}</b><p>${nx.why ? `Your recent games keep coming back to ${esc(nx.why.n.toLowerCase())}.` : esc(nx.l.d)}</p></div>${ccMiniBoard(lesPos(nx.l.id), esc(nx.l.n))}</div>
         ${csKey("next", `${r.s || r.n ? "Continue" : "Start"} lesson`, `${esc(unit.n)} · Learn · Try · Test`)}`
         : `<div class="lesnext"><div><span class="cslbl">${done} of ${CC_LES.length} passed</span><b class="csname">Every lesson passed</b><p>Retake any test to stay sharp, or put it to work in a ranked game.</p></div></div>`;
       stage.innerHTML = `<div class="cc cc-lobby ccs les">${modeSw()}${top}<div class="lescats">${cats}</div></div>`;
@@ -10318,7 +10328,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 147;
+window.IQM_VERSION = 148;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
