@@ -9,17 +9,16 @@ const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
   SEL: "#cctxt, #lest, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p",
   // what each box last said. Keyed by the box's place, not the element, because screens often redraw the same words.
-  last: new Map(), cur: null, t: 0, fetched: false,
+  last: new Map(), cur: null, t: 0,
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
-    if (!on) VoicePlayer.stop(); else { this.warm(); if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    if (!on) VoicePlayer.stop(); else { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
     document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
   },
   paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
   // the speaker key shown on Chess Coach screens
   btn() { const on = this.on(); return `<button type="button" class="vtgl" data-voice-tgl aria-pressed="${on}" aria-label="${on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"}">${on ? VOICE_ICO.on : VOICE_ICO.off}</button>`; },
-  warm() { if (this.fetched) return; this.fetched = true; setTimeout(() => VoicePlayer.fetchAll(), 4000); },
   check() {
     this.t = 0;
     // a small speaker key on every coach card
@@ -39,7 +38,7 @@ const Voice = {
     if (!txt) { VoicePlayer.stop(); return; }
     if (!this.on()) return;
     // lesson cards wait for the coach to finish; games and reviews follow the board at once
-    this.warm(); if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })

@@ -45,6 +45,8 @@ function vSpoken(text) {
   // numbers that aren't squares: 10, 1,500, 12%, 2nd
   t = t.replace(/(\d+)%/g, "$1 percent").replace(/(\d),(\d{3})/g, "$1$2")
     .replace(/(^|[^a-z0-9])(\d+)(st|nd|rd|th)?(?![0-9])/gi, (m, a, n, o) => a + (o ? vOrd(+n) : vNum(n)));
+  // a sentence that now starts with a number word ("2 lines" -> "two lines") still starts with a capital
+  t = t.replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase());
   return t.replace(/\s+([,.!?;:])/g, "$1").replace(/\s+/g, " ").trim();
 }
 function vOrd(n) {

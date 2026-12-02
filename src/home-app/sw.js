@@ -5,7 +5,20 @@
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
 const V = "iqm-%VERSION%-n";
 const CORE = %CORE%;
-const VC = "iqm-voice"; // the coach's recordings: their names change when they change, so they are kept across versions
+/* The coach's voice files: kept across versions (their names change when they change), but only the most recently
+   used 5 MB stay on the phone, oldest dropped first, so the app never slowly fills up. */
+const VC = "iqm-voice2", VMAX = 5e6;
+async function voiceFetch(r) {
+  const c = await caches.open(VC), hit = await c.match(r);
+  if (hit) { const b = await hit.blob(), h = hit.headers; await c.delete(r); await c.put(r, new Response(b, { headers: h })); return new Response(b, { headers: h }); }
+  const res = await fetch(r); if (!res.ok) return res;
+  await c.put(r, res.clone()); trimVoice(c).catch(() => {}); return res;
+}
+async function trimVoice(c) {
+  const ks = await c.keys(), sz = []; let tot = 0;
+  for (const k of ks) { const x = await c.match(k); const n = x ? (await x.blob()).size : 0; sz.push(n); tot += n; }
+  for (let i = 0; i < ks.length - 1 && tot > VMAX; i++) { await c.delete(ks[i]); tot -= sz[i]; }
+}
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));
 self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });
@@ -19,7 +32,7 @@ self.addEventListener("fetch", e => {
   /* v140: everything opens from the phone first, so the app starts instantly and works with no signal.
      New versions still arrive: the browser checks sw.js on every launch, and a changed one downloads the new files
      (the 'Updating' card), then the app reloads itself on Today. The network is only used for files not saved yet. */
-  if (u.pathname.includes("/voice/")) { e.respondWith(caches.open(VC).then(c => c.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; })))); return; }
+  if (u.pathname.includes("/voice/")) { e.respondWith(voiceFetch(r).catch(() => fetch(r))); return; }
   const page = r.mode === "navigate" && /\/(index\.html)?$/.test(u.pathname);
   e.respondWith(caches.open(V).then(c => c.match(page ? "./" : r, { ignoreSearch: true }).then(hit => hit || fetch(r).then(res => {
     if (res.ok && !page && r.mode !== "navigate") c.put(r, res.clone());
