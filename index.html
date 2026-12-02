@@ -9625,6 +9625,7 @@ const Chrome = {
       const ac = e.target.closest("[data-accent-set]"); if (ac) { S().accent = ac.dataset.accentSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const th = e.target.closest("[data-theme-set]"); if (th) { S().theme = th.dataset.themeSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const sn = e.target.closest("[data-snd-set]"); if (sn) { S().muted = sn.dataset.sndSet === "off"; Store.commit(); Sound.paint(); if (!S().muted) Sound.play("good"); this.paint(); this.openSheet(); return; }
+      const vs = e.target.closest("[data-voice-set]"); if (vs) { Voice.set(vs.dataset.voiceSet === "on"); this.paint(); this.openSheet(); return; }
       const hp = e.target.closest("[data-hap-set]"); if (hp) { S().haptics = hp.dataset.hapSet === "on"; Store.commit(); this.paint(); this.openSheet(); return; }
       if (e.target.closest("[data-settings]")) { this.openSheet(); return; }
       const t = e.target.closest("[data-tab]"); if (t) { const h = t.dataset.tab; pendingCat = null; if (location.hash.slice(1) === h) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); else location.hash = h; return; }
@@ -9638,13 +9639,14 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on";
+    const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on", vc = S().voiceOff ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
       <div class="srow"><span>Color</span><div class="seg2">${[["red", "Red", "#E5242C"], ["navy", "Navy", "#1E3A8A"], ["violet", "Violet", "#6D28D9"]].map(([k, n, c]) => `<button data-accent-set="${k}" aria-pressed="${(S().accent || "red") === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="srow"><span>Appearance</span><div class="seg2">${b("data-theme-set", "light", t, "Light")}${b("data-theme-set", "dark", t, "Dark")}</div></div>
       <div class="srow"><span>Sound</span><div class="seg2">${b("data-snd-set", "on", on ? "on" : "off", "On")}${b("data-snd-set", "off", on ? "on" : "off", "Off")}</div></div>
       <div class="srow"><span>Haptics</span><div class="seg2">${b("data-hap-set", "on", hap, "On")}${b("data-hap-set", "off", hap, "Off")}</div></div>
+      <div class="srow"><span>Coach voice</span><div class="seg2">${b("data-voice-set", "on", vc, "On")}${b("data-voice-set", "off", vc, "Off")}</div></div>
       <div class="srow"><span>Progress</span><small id="sprog">${progNote()}</small></div>
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
@@ -10704,7 +10706,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 151;
+window.IQM_VERSION = 152;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -12250,6 +12252,7 @@ html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){an
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"]);
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
+      else if (row.querySelector("[data-voice-set]")) sw(row, "data-voice-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-rem-set]")) sw(row, "data-rem-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-skin-set]")) sw(row, "data-skin-set", ["lab", "Lab"], ["greek", "Greek"]);
     }); };
@@ -12394,7 +12397,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
     const h3 = shp.querySelector("h3"), grab = shp.querySelector(".grab");
-    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
+    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), vce = rowOf(sh, "[data-voice-set]"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
     const prog = [...sh.querySelectorAll(".srow")].find(r => r.firstElementChild && /Progress/.test(r.firstElementChild.textContent));
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
@@ -12404,7 +12407,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Quick
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
+    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
     // Look
     const cur = skin(), face = col.querySelector(".hdial .face"), name = col.querySelector(".hdial .read b");
     const lk = document.createElement("div"); lk.className = "lk" + (cur === "lab" ? "" : " solo");
@@ -12423,7 +12426,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
     shp.append(hd, ptl("Quick"), quick, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
-    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
+    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;
     // entering Lab: the page has already crossfaded, now slide the dial back in
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
@@ -12459,6 +12462,224 @@ html[data-skin]:not(#x) .inkword.plate{background:var(--wear,none),linear-gradie
 /* the Greek streak torch stayed on Lab's Today after switching back from Greek */
 html:not([data-skin]) .gktorch{display:none!important}
 </style><style>
+.ccoach, .ccard.coachcard { position: relative; }
+.ccoach > .ctxt, .ccard.coachcard > div:not(.vtgl) { padding-right: 30px; }
+.vtgl { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vtgl svg { width: 18px; height: 18px; display: block; }
+.vtgl[aria-pressed="true"] { color: var(--red); }
+.vtgl:active { transform: scale(.92); }
+</style><script>
+const V_PIECE = { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight" };
+const V_FILE = { a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "gee", h: "aitch" }; // a lone file letter, said clearly
+const V_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const V_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+function vNum(n) {
+  n = +n;
+  if (n < 20) return V_ONES[n];
+  if (n < 100) return V_TENS[Math.floor(n / 10)] + (n % 10 ? " " + V_ONES[n % 10] : "");
+  if (n < 1000) return V_ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + vNum(n % 100) : "");
+  if (n < 10000 && n % 1000 && Math.floor(n / 100) % 10) return vNum(Math.floor(n / 100)) + " " + (n % 100 ? (n % 100 < 10 ? "oh " : "") + vNum(n % 100) : "hundred"); // ratings: 1523 -> fifteen twenty three
+  if (n < 10000 && n % 1000 === 0) return V_ONES[n / 1000] + " thousand";
+  if (n < 10000) return V_ONES[Math.floor(n / 1000)] + " thousand " + vNum(n % 1000);
+  return String(n).split("").map(d => V_ONES[+d]).join(" ");
+}
+function vSpoken(text) {
+  let t = " " + String(text || "") + " ";
+  t = t.replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&amp;/g, " and ").replace(/&#39;|&apos;|[’‘]/g, "'")
+    .replace(/&quot;|[“”]/g, '"').replace(/&lt;|&gt;/g, " ").replace(/[–—]/g, ", ").replace(/…/g, ".");
+  const chk = (c, rest) => !c || /^\s*(is|gives|was)?\s*(a\s)?(check|checkmate|mate)\b/i.test(rest) ? "" : c === "#" ? " checkmate" : " check";
+  // move numbers are left out, the way players say moves out loud: "1.e4 e5 2.Nf3" -> "e4 e5 knight f3"
+  t = t.replace(/\b(\d+)\.(?:\.\.)?\s?(?=[KQRBNO]|[a-h][1-8x])/g, "").replace(/\be\.p\./g, "en passant");
+  t = t.replace(/\bwritten O-O-O\b/g, "written O O O").replace(/\bwritten O-O\b/g, "written O O");
+  // castling
+  t = t.replace(/\bO-O-O([+#])?/g, (m, c, i, s) => "castles long" + chk(c, s.slice(i + m.length)))
+    .replace(/\bO-O([+#])?/g, (m, c, i, s) => "castles" + chk(c, s.slice(i + m.length)));
+  // piece moves: Nf3, Nbd2, R1e2, Qxe7+, Qh7#
+  t = t.replace(/\b([KQRBN])([a-h]?[1-8]?)(x?)([a-h][1-8])([+#])?(?![a-z0-9])/g, (m, p, d, x, sq, c, i, s) =>
+    `${V_PIECE[p]}${d ? " " + d.replace(/[a-h]/, x => V_FILE[x] + " ").trim() : ""}${x ? " takes" : ""} ${sq}${chk(c, s.slice(i + m.length))}`);
+  // pawn moves: exd5, e8=Q, d5+
+  t = t.replace(/\b([a-h])x([a-h][1-8])(?:=?([QRBN]))?([+#])?(?![a-z0-9])/g, (m, f, sq, pr, c, i, s) =>
+    `${V_FILE[f]} takes ${sq}${pr ? " promotes to a " + V_PIECE[pr] : ""}${chk(c, s.slice(i + m.length))}`);
+  t = t.replace(/\b([a-h][1-8])(?:=([QRBN]))?([+#])?(?![a-z0-9])/g, (m, sq, pr, c, i, s) =>
+    `${sq}${pr ? " promotes to a " + V_PIECE[pr] : ""}${chk(c, s.slice(i + m.length))}`);
+  // "h-rook", "e-file", "f-pawn"
+  t = t.replace(/\b([a-h])-(?=[a-z]{3})/g, (m, f) => V_FILE[f] + " ");
+  // numbers that aren't squares: 10, 1,500, 12%, 2nd
+  t = t.replace(/(\d+)%/g, "$1 percent").replace(/(\d),(\d{3})/g, "$1$2")
+    .replace(/(^|[^a-z0-9])(\d+)(st|nd|rd|th)?(?![0-9])/gi, (m, a, n, o) => a + (o ? vOrd(+n) : vNum(n)));
+  return t.replace(/\s+([,.!?;:])/g, "$1").replace(/\s+/g, " ").trim();
+}
+function vOrd(n) {
+  const w = vNum(n), last = w.split(" ").pop(), irr = { one: "first", two: "second", three: "third", five: "fifth", eight: "eighth", nine: "ninth", twelve: "twelfth" };
+  return w.slice(0, w.length - last.length) + (irr[last] || (last.endsWith("y") ? last.slice(0, -1) + "ieth" : last + "th"));
+}
+function vSentences(text) {
+  return vSpoken(text).split(/(?<=[.!?:])\s+(?=["'(]?[A-Z0-9])/).map(s => s.trim()).filter(s => /[a-z0-9]/i.test(s));
+}
+function vKey(s) {
+  return String(s).toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+// a short name for a whole-sentence key (FNV-1a), so the recordings' index stays small
+function vHash(k) { let h = 0x811c9dc5; for (let i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
+// splits a sentence's words into the fewest recorded pieces. has(key) says whether a piece was recorded.
+// Returns [[from, to], ...] word ranges, or null when some word was never recorded.
+function vPlan(words, has, maxLen = 14) {
+  const n = words.length, cost = new Array(n + 1).fill(Infinity), from = new Array(n + 1).fill(-1); cost[0] = 0;
+  for (let i = 0; i < n; i++) {
+    if (cost[i] === Infinity) continue;
+    for (let j = i + 1; j <= Math.min(n, i + maxLen); j++) {
+      const c = cost[i] + (j - i === 1 ? 1.4 : 1);
+      if (c < cost[j] && has(words.slice(i, j).join(" "))) { cost[j] = c; from[j] = i; }
+    }
+  }
+  if (cost[n] === Infinity) return null;
+  const out = []; for (let j = n; j > 0; j = from[j]) out.unshift([from[j], j]);
+  return out;
+}
+if (typeof module !== "undefined") module.exports = { vSpoken, vSentences, vKey, vNum, vPlan, vHash };
+const VOICE_INDEX = "voice/index-9fb490ecb5.json", VOICE_NAME = "bm_george";
+const VoicePlayer = {
+  idx: null, fmt: null, bufs: new Map(), gen: 0, nodes: [], keep: 0, endAt: 0,
+  async index() {
+    if (!this.idx) this.idx = fetch(VOICE_INDEX).then(r => { if (!r.ok) throw new Error("voice index"); return r.json(); }).catch(e => { this.idx = null; throw e; });
+    return this.idx;
+  },
+  // Opus (smaller, clearer) where the browser can decode it, MP3 everywhere else
+  async format(ac) {
+    if (this.fmt) return this.fmt;
+    let f = "mp3";
+    try { if (localStorage.getItem("iqmax.vfmt")) f = localStorage.getItem("iqmax.vfmt"); else {
+      const a = document.createElement("audio");
+      if (a.canPlayType && a.canPlayType('audio/webm; codecs="opus"')) {
+        const r = await fetch("voice/probe.webm"); if (r.ok) { await ac.decodeAudioData(await r.arrayBuffer()); f = "webm"; }
+      }
+      localStorage.setItem("iqmax.vfmt", f);
+    } } catch (e) { f = "mp3"; }
+    return (this.fmt = f);
+  },
+  // one decoded audio file, with time zero found from its click
+  bundle(ac, b) {
+    if (this.bufs.has(b)) { const p = this.bufs.get(b); this.bufs.delete(b); this.bufs.set(b, p); return p; }
+    const p = (async () => {
+      const I = await this.index(), fmt = await this.format(ac);
+      const r = await fetch(`voice/${I.b[b]}.${fmt}`); if (!r.ok) throw new Error("voice file");
+      const buf = await ac.decodeAudioData(await r.arrayBuffer());
+      const d = buf.getChannelData(0), lim = Math.min(d.length, Math.floor(buf.sampleRate * 0.4));
+      let z = 0; for (let i = 0; i < lim; i++) if (Math.abs(d[i]) > 0.15) { z = i; break; }
+      return { buf, t0: z / buf.sampleRate - 0.003 };
+    })();
+    p.catch(() => this.bufs.delete(b));
+    this.bufs.set(b, p);
+    while (this.bufs.size > 6) this.bufs.delete(this.bufs.keys().next().value);
+    return p;
+  },
+  // sentence -> list of clip numbers, or null
+  clips(I, s) {
+    const k = vKey(s); if (!k) return [];
+    const w = I.w[vHash(k)]; if (w != null) return [w];
+    const words = k.split(" "), F = I.f, pl = vPlan(words, x => !!F[x]);
+    if (!pl) return null;
+    return pl.map(([a, b]) => { const e = F[words.slice(a, b).join(" ")]; const end = b === words.length; return end ? (e[1] >= 0 ? e[1] : e[0]) : (e[0] >= 0 ? e[0] : e[1]); });
+  },
+  stop() {
+    this.gen++; clearTimeout(this.wait); this.wait = 0;
+    this.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); this.nodes = [];
+    clearInterval(this.keep); this.keep = 0;
+  },
+  busy() { const ac = Sound.ac; return !!(this.nodes.length && ac && ac.currentTime < this.endAt); },
+  // after(text): say it once the current words are finished (a lesson card's second line shouldn't cut off its first)
+  after(text) {
+    const ac = Sound.ac; clearTimeout(this.wait); const g = this.gen;
+    if (this.loading === g) { this.wait = setTimeout(() => { if (g === this.gen) this.after(text); }, 300); return; }
+    if (!this.busy() || !ac) return this.speak(text);
+    this.wait = setTimeout(() => { if (g === this.gen) this.speak(text); }, (this.endAt - ac.currentTime) * 1000 + 350);
+  },
+  async speak(text) {
+    this.stop();
+    const g = this.gen, ac = Sound.ctx(); if (!ac) return;
+    this.loading = g; // still fetching or scheduling: a line that should wait knows to wait
+    try { await this.play(ac, g, text); } finally { if (this.loading === g) this.loading = 0; }
+  },
+  async play(ac, g, text) {
+    let I; try { I = await this.index(); } catch (e) { return; }
+    const plan = vSentences(text).map(s => this.clips(I, s)).filter(c => c && c.length);
+    if (!plan.length || g !== this.gen) return;
+    // keep the audio engine awake while talking (it naps after a few quiet seconds)
+    this.keep = setInterval(() => { if (this.busy()) Sound.ctx(); }, 2000);
+    let at = 0;
+    for (const cl of plan) {
+      let got; try { got = await Promise.all(cl.map(c => this.bundle(ac, I.c[c][0]))); } catch (e) { return; }
+      if (g !== this.gen) return;
+      if (ac.state !== "running") try { await ac.resume(); } catch (e) {}
+      if (!at || at < ac.currentTime) at = ac.currentTime + 0.05;
+      cl.forEach((c, i) => {
+        const [, ms, len] = I.c[c], { buf, t0 } = got[i];
+        const src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination);
+        src.start(at, Math.max(0, t0 + ms / 1000), len / 1000);
+        this.nodes.push(src); at += len / 1000;
+      });
+      this.endAt = at;
+      at += 0.32; // pause between sentences
+    }
+  },
+  // fetch every recording once (the Home Screen app keeps them for offline use)
+  async fetchAll() {
+    try { const I = await this.index(), ac = Sound.ctx(); if (!ac) return; const fmt = await this.format(ac);
+      for (const b of I.b) { await fetch(`voice/${b}.${fmt}`).catch(() => {}); await new Promise(r => setTimeout(r, 150)); } } catch (e) {}
+  }
+};
+const Voice = {
+  // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
+  SEL: "#cctxt, #lest, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p",
+  // what each box last said. Keyed by the box's place, not the element, because screens often redraw the same words.
+  last: new Map(), cur: null, t: 0, fetched: false,
+  on() { return !S().voiceOff && Sound.on(); },
+  set(on) {
+    S().voiceOff = !on; Store.commit();
+    if (!on) VoicePlayer.stop(); else { this.warm(); if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
+  },
+  paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
+  // the speaker key shown on Chess Coach screens
+  btn() { const on = this.on(); return `<button type="button" class="vtgl" data-voice-tgl aria-pressed="${on}" aria-label="${on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"}">${on ? VOICE_ICO.on : VOICE_ICO.off}</button>`; },
+  warm() { if (this.fetched) return; this.fetched = true; setTimeout(() => VoicePlayer.fetchAll(), 4000); },
+  check() {
+    this.t = 0;
+    // a small speaker key on every coach card
+    document.querySelectorAll(".ccoach, .ccard.coachcard").forEach(c => { if (!c.querySelector(":scope > .vtgl")) c.insertAdjacentHTML("beforeend", this.btn()); });
+    if (this.cur && !this.cur.isConnected) { this.cur = null; VoicePlayer.stop(); }
+    let said = null; const here = new Set();
+    document.querySelectorAll(this.SEL).forEach(el => {
+      if (el.closest("[hidden]")) return;
+      const slot = el.id || (el.closest(".rv") ? "rv" : "card"), txt = el.textContent.replace(/\s+/g, " ").trim();
+      here.add(slot);
+      if (this.last.get(slot) === txt) return;
+      this.last.set(slot, txt); said = [el, txt];
+    });
+    [...this.last.keys()].forEach(k => { if (!here.has(k)) this.last.delete(k); });
+    if (!said) return;
+    const [el, txt] = said; this.cur = el;
+    if (!txt) { VoicePlayer.stop(); return; }
+    if (!this.on()) return;
+    // lesson cards wait for the coach to finish; games and reviews follow the board at once
+    this.warm(); if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+  },
+  init() {
+    new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+    document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); this.set(!this.on()); } }, true);
+    // wake the audio engine on a tap, so the line that follows the tap can be heard (phones only allow sound after a tap)
+    document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) Sound.ctx(); }, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) VoicePlayer.stop(); });
+  }
+};
+const VOICE_ICO = {
+  on: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  off: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+Voice.init();
+</script><style>
 #upd{position:fixed;left:16px;right:16px;z-index:60;max-width:420px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;color:var(--ink)}
 #upd[hidden]{display:none}
 #upd .ut{display:flex;justify-content:space-between;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}

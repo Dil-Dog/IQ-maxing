@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   Coach voice: the small speaker key in the corner of every Chess Coach card (voice.js adds it).
+*/
+.ccoach, .ccard.coachcard { position: relative; }
+.ccoach > .ctxt, .ccard.coachcard > div:not(.vtgl) { padding-right: 30px; }
+.vtgl { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vtgl svg { width: 18px; height: 18px; display: block; }
+.vtgl[aria-pressed="true"] { color: var(--red); }
+.vtgl:active { transform: scale(.92); }
