@@ -2,6 +2,7 @@
    Online: the server address, your player id and key, and sending requests. Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   const API = "https://iqmaxing-api.iqmaxing.workers.dev";
+  window.IQM_API = API; // the evening reminder (data/reminder.js) talks to the same server
   const K_ME = "iqmax.online", K_Q = "iqmax.oq";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },

@@ -97,3 +97,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
 .fp .dplate #bk>.bkbox .bkrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .fp .dplate #bk>.bkbox .bkrow button{justify-content:center;min-height:40px;background:var(--panel2)}
 .fp .dplate #bk>.bkbox .bkrow button.bkgo{background:var(--red)}
+/* evening reminder row: note under the label (red when something needs the player) */
+.fp .frow.remf>.fl{display:flex;flex-direction:column;gap:2px}
+.fp .frow.remf .remn{font-size:12px;font-weight:400;color:var(--muted);max-width:30ch;line-height:1.35}
+.fp .frow.remf .remn.warn{color:var(--red)}

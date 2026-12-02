@@ -96,7 +96,8 @@ def service_worker():
     blobs = [open(os.path.join(ROOT, f), "rb").read() for f in HOME_FILES]
     ver = hashlib.sha1(b"".join(blobs)).hexdigest()[:10]  # changes whenever any file changes, so phones update
     core = [["./", os.path.getsize(os.path.join(ROOT, "index.html"))]] + [[f, len(b)] for f, b in zip(HOME_FILES, blobs)]
-    return strip_about("home-app/sw.js", read("home-app/sw.js")).replace("%VERSION%", ver).replace("%CORE%", json.dumps(core))
+    sw = strip_about("home-app/sw.js", read("home-app/sw.js")).replace("%VERSION%", ver).replace("%CORE%", json.dumps(core))
+    return sw + strip_about("home-app/sw-push.js", read("home-app/sw-push.js"))  # evening streak reminder
 
 
 def write(path, text):

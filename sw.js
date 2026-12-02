@@ -1,7 +1,7 @@
 /* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
-const V = "iqm-a63cc7edfb-n";
-const CORE = [["./", 2628227], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2628227], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
+const V = "iqm-cb48a9b53c-n";
+const CORE = [["./", 2634078], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2634078], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));
 self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });
@@ -20,4 +20,18 @@ self.addEventListener("fetch", e => {
     if (res.ok && !page && r.mode !== "navigate") c.put(r, res.clone());
     return res;
   }))));
+});
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data ? e.data.json() : {}; } catch (er) {}
+  e.waitUntil(self.registration.showNotification(m.title || "IQ Maxing", {
+    body: m.body || "Your streak ends at midnight. One round keeps it.",
+    tag: m.tag || "streak", icon: "icon-192.png", badge: "icon-192.png", data: { url: "./" }
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
+    const c = cs.find(x => "focus" in x); if (c) return c.focus();
+    return self.clients.openWindow("./");
+  }));
 });
