@@ -10706,7 +10706,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 152;
+window.IQM_VERSION = 153;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -12508,6 +12508,8 @@ function vSpoken(text) {
   // numbers that aren't squares: 10, 1,500, 12%, 2nd
   t = t.replace(/(\d+)%/g, "$1 percent").replace(/(\d),(\d{3})/g, "$1$2")
     .replace(/(^|[^a-z0-9])(\d+)(st|nd|rd|th)?(?![0-9])/gi, (m, a, n, o) => a + (o ? vOrd(+n) : vNum(n)));
+  // a sentence that now starts with a number word ("2 lines" -> "two lines") still starts with a capital
+  t = t.replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase());
   return t.replace(/\s+([,.!?;:])/g, "$1").replace(/\s+/g, " ").trim();
 }
 function vOrd(n) {
@@ -12538,7 +12540,7 @@ function vPlan(words, has, maxLen = 14) {
   return out;
 }
 if (typeof module !== "undefined") module.exports = { vSpoken, vSentences, vKey, vNum, vPlan, vHash };
-const VOICE_INDEX = "voice/index-9fb490ecb5.json", VOICE_NAME = "bm_george";
+const VOICE_INDEX = "voice/index-49995adf79.json", VOICE_NAME = "bm_george";
 const VoicePlayer = {
   idx: null, fmt: null, bufs: new Map(), gen: 0, nodes: [], keep: 0, endAt: 0,
   async index() {
@@ -12622,28 +12624,22 @@ const VoicePlayer = {
       this.endAt = at;
       at += 0.32; // pause between sentences
     }
-  },
-  // fetch every recording once (the Home Screen app keeps them for offline use)
-  async fetchAll() {
-    try { const I = await this.index(), ac = Sound.ctx(); if (!ac) return; const fmt = await this.format(ac);
-      for (const b of I.b) { await fetch(`voice/${b}.${fmt}`).catch(() => {}); await new Promise(r => setTimeout(r, 150)); } } catch (e) {}
   }
 };
 const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
   SEL: "#cctxt, #lest, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p",
   // what each box last said. Keyed by the box's place, not the element, because screens often redraw the same words.
-  last: new Map(), cur: null, t: 0, fetched: false,
+  last: new Map(), cur: null, t: 0,
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
-    if (!on) VoicePlayer.stop(); else { this.warm(); if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    if (!on) VoicePlayer.stop(); else { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
     document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
   },
   paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
   // the speaker key shown on Chess Coach screens
   btn() { const on = this.on(); return `<button type="button" class="vtgl" data-voice-tgl aria-pressed="${on}" aria-label="${on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"}">${on ? VOICE_ICO.on : VOICE_ICO.off}</button>`; },
-  warm() { if (this.fetched) return; this.fetched = true; setTimeout(() => VoicePlayer.fetchAll(), 4000); },
   check() {
     this.t = 0;
     // a small speaker key on every coach card
@@ -12663,7 +12659,7 @@ const Voice = {
     if (!txt) { VoicePlayer.stop(); return; }
     if (!this.on()) return;
     // lesson cards wait for the coach to finish; games and reviews follow the board at once
-    this.warm(); if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })

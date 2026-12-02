@@ -1,6 +1,8 @@
 /* ABOUT THIS FILE
    Coach voice, part 2: plays recordings.
-   - The recordings are a few audio files in voice/ plus an index (voice-files.js names it). Each file holds many
+   - The recordings are small audio files in voice/ (on GitHub Pages), fetched only when a line needs them; the
+     Home Screen app keeps the most recent 5 MB of them (sw.js). An index (voice-files.js names it) says where each
+     line is. Each file holds many
      clips one after another and starts with a short click; the click marks time zero, so clip times stay exact.
    - A sentence with its own recording plays whole. Any other sentence is joined from recorded pieces with no gaps
      (vPlan picks the fewest pieces). A sentence that can't be made from pieces is skipped.
@@ -91,10 +93,5 @@ const VoicePlayer = {
       this.endAt = at;
       at += 0.32; // pause between sentences
     }
-  },
-  // fetch every recording once (the Home Screen app keeps them for offline use)
-  async fetchAll() {
-    try { const I = await this.index(), ac = Sound.ctx(); if (!ac) return; const fmt = await this.format(ac);
-      for (const b of I.b) { await fetch(`voice/${b}.${fmt}`).catch(() => {}); await new Promise(r => setTimeout(r, 150)); } } catch (e) {}
   }
 };
