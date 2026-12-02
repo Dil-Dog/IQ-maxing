@@ -18,42 +18,32 @@
       }
       const f = focus(), set = C.set, cur = C.cur;
       const recId = (() => { let best = CC_BOTS[0]; for (const b of CC_BOTS) if (Math.abs(b.r - myElo()) < Math.abs(best.r - myElo())) best = b; return best.id; })();
-      const msg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}. Pick up where you left off?`
-        : f ? `Your focus right now is <b>${f.n.toLowerCase()}</b>. It came up ${f.n} times in your recent games.${f.ex} ${tipFor(f.k)}`
-        : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll watch your games, warn you before big mistakes if you want, and review every game with you afterwards.`;
-      const botCard = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="ccbot${set.bot === b.id ? " on" : ""}" data-bot="${b.id}" aria-pressed="${set.bot === b.id}">${avatar(b)}<span class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em></span><span class="tg">${b.tag}</span>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</button>`; };
-      const seg = (k, opts) => `<div class="ccseg" role="group" data-seg="${k}">${opts.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(set[k]) === String(v)}">${l}</button>`).join("")}</div>`;
       const bot = ccBot(set.bot);
       const gamesH = C.games.slice(0, 10).map((g, i) => { const b = ccBot(g.bot); const res = g.res === "win" ? "W" : g.res === "loss" ? "L" : "D"; return `<button class="ccgame" data-rev="${i}"><span class="res ${g.res}">${res}</span><span class="who"><b>vs ${esc(b.name)} (${g.botR})${g.rk ? `<i class="rkt">Ranked</i>` : ""}</b><em>${new Date(g.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${g.color === "w" ? "White" : "Black"} · ${Math.ceil(g.moves.split(" ").filter(Boolean).length / 2)} moves</em></span><span class="acc">${g.rk && g.after != null ? `<b class="${g.after >= g.before ? "up" : "dn"}">${g.after >= g.before ? "+" : "−"}${Math.abs(g.after - g.before)}</b>${g.acc != null ? `<em>${Math.round(g.acc)} accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}` : g.acc != null ? `<b>${Math.round(g.acc)}</b><em>accuracy</em>` : `<em>Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></em>`}</span></button>`; }).join("");
       const drills = C.drills.length;
-      const gr = C.rated || C.games.length;
       const shortMsg = cur ? `You have a game in progress against ${esc(ccBot(cur.bot).name)}.`
         : f ? `Focus: <b>${f.n.toLowerCase()}</b>.${f.ex} ${tipFor(f.k)}`
-        : C.games.length ? `Nice to see you again. ${tipFor("calc")}` : `Pick an opponent. I'll warn you before big mistakes and review every game with you.`;
-      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b)}<div><div class="nm"><b>${b.name}</b><em>${b.id === "mirror" ? "≈ " : ""}${r}</em>${b.id === recId ? `<span class="rec">Good match</span>` : ""}</div><p>${b.tag}</p></div>`; };
-      const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="lbchip" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${b.name}, ${r}">${avatar(b, "sm")}<em>${r}</em>${b.id === recId ? `<i class="dot" aria-hidden="true"></i>` : ""}</button>`; };
-      const opt = (k, lab, opts) => `<div class="lbrow"><span class="eyebrow">${lab}</span>${seg(k, opts)}</div>`;
-      stage.innerHTML = `<div class="cc cc-lobby lb2">${modeSw()}
-        <div class="ccard coachcard lbcoach">${coachAv}<div><span class="eyebrow">Coach · Practice · ${C.wdl[0]}W ${C.wdl[1]}D ${C.wdl[2]}L</span><p>${shortMsg}</p>${cur ? `<div class="row ccl"><button class="btn pri" data-a="resume">Resume game</button><button class="btn" data-a="abandon">Resign it</button></div>` : ""}</div></div>
-        <div class="ccard lbopp"><span class="eyebrow">Opponent</span>
-          <div class="lbhero" id="lbhero">${hero(bot)}</div>
-          <div class="lbpick" role="group" aria-label="Opponents">${chip(CC_MIRROR)}${CC_BOTS.map(chip).join("")}</div>
-        </div>
-        <div class="ccard lbopts">
-          ${opt("color", "Play as", [["w", "White"], ["r", "Random"], ["b", "Black"]])}
-          ${opt("clock", "Clock", CC_CLOCKS.map(c => [c.k, c.k === "off" ? "None" : c.label]))}
-          ${opt("watch", "Coach", [[true, "Watching"], [false, "Off"]])}
-        </div>
-        <button class="btnC ccgo" data-a="play"><span id="lbgo">Play ${esc(bot.name)}</span><i>→</i></button>
-        ${drills ? `<button class="btn lbdrill" data-a="drills">Practice my mistakes · ${drills}</button>` : ""}
-        ${gamesH ? `<span class="eyebrow ccsec">Your games</span><div class="ccgames">${gamesH}</div>` : ""}
+        : "";
+      // the opponent: a big face, name and rating (Dylan picked design D, "Portrait sheet", 2026-12-02)
+      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b, "xl")}<div class="cshero-t"><span class="cslbl">Your opponent</span><b class="csname">${esc(b.name)}</b><span class="csbig">${b.id === "mirror" ? "≈" : ""}${r}</span><p>${esc(b.tag)}</p></div>`; };
+      const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="cspick" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${esc(b.name)}, ${r}">${avatar(b, "xs")}<em>${r}</em></button>`; };
+      const rec = b => { const g = C.games.filter(x => !x.rk && x.bot === b.id), w = g.filter(x => x.res === "win").length, l = g.filter(x => x.res === "loss").length; return g.length ? `You ${w}-${g.length - w - l}-${l} against ${esc(b.name)}` : `First game against ${esc(b.name)}`; };
+      const cells = () => [["color", "Play as"], ["clock", "Clock"], ["watch", "Coach"]].map(([k, l]) => csCellK(k, l)).join("");
+      stage.innerHTML = `<div class="cc cc-lobby ccs">${modeSw()}
+        ${cur || f ? `<div class="csnote"><span class="cslbl">Coach</span><p>${shortMsg}</p>${cur ? `<div class="row ccl"><button class="btn pri" data-a="resume">Resume game</button><button class="btn" data-a="abandon">Resign it</button></div>` : ""}</div>` : ""}
+        <div class="cshero" id="lbhero">${hero(bot)}</div>
+        <div class="cspicks" role="group" aria-label="Opponents">${chip(CC_MIRROR)}${CC_BOTS.map(chip).join("")}</div>
+        <div class="csstrip" id="csstrip">${cells()}</div>
+        ${csKey("play", `Play ${esc(bot.name)}`, rec(bot), "lbgo")}
+        ${drills ? `<button class="csrow" data-a="drills"><span>Practice my mistakes</span><span class="v">${drills}${CS_CHEV}</span></button>` : ""}
+        ${gamesH ? `<span class="cslbl cssec">Your games · ${C.wdl[0]}W ${C.wdl[1]}D ${C.wdl[2]}L</span><div class="ccgames">${gamesH}</div>` : ""}
       </div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkMode(md.dataset.mode); return; }
         const b = e.target.closest("[data-bot]");
-        if (b) { set.bot = b.dataset.bot; Store.saveLocal(); const nb = ccBot(set.bot); $$(".lbchip", stage).forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lbhero", stage).innerHTML = hero(nb); $("#lbgo", stage).textContent = `Play ${nb.name}`; SFX.p("mate.select"); return; }
-        const sg = e.target.closest("[data-seg] [data-v]");
-        if (sg) { const k = sg.parentNode.dataset.seg; let v = sg.dataset.v; if (k === "watch") v = v === "true"; set[k] = v; Store.saveLocal(); $$("[data-v]", sg.parentNode).forEach(x => x.setAttribute("aria-pressed", String(x === sg))); return; }
+        if (b) { set.bot = b.dataset.bot; Store.saveLocal(); const nb = ccBot(set.bot); $$(".cspick", stage).forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lbhero", stage).innerHTML = hero(nb); $("#lbgo", stage).innerHTML = `Play ${esc(nb.name)}<small>${rec(nb)}</small>`; SFX.p("mate.select"); return; }
+        const cy = e.target.closest("[data-cyc]");
+        if (cy) { csCycle(cy.dataset.cyc); $("#csstrip", stage).innerHTML = cells(); SFX.p("mate.select"); return; }
         const rv = e.target.closest("[data-rev]"); if (rv) { review(C.games[+rv.dataset.rev]); return; }
         const a = e.target.closest("[data-a]")?.dataset.a;
         if (a === "play") newGame();

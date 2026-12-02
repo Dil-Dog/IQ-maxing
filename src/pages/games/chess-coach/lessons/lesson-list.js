@@ -22,22 +22,28 @@
       return `<span class="lesmk" aria-label="Not started"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg></span>`;
     };
     const lesNo = id => String(CC_LES.findIndex(l => l.id === id) + 1).padStart(2, "0");
-    const lesMeta = () => ctx.meta(`<span class="chip">Lessons</span><span class="chip">Passed <b>${lesPassed()}/${CC_LES.length}</b></span>`);
+    const lesMeta = () => ctx.meta(""); // the tabs already say where you are (design D)
+    // a lesson's picture: its first teaching board, or where an opening's first line ends up
+    function lesPos(id) {
+      const O = CC_LES_OPEN[id];
+      if (O) { try { const g = new Chess(); O.lines[0].m.forEach(m => g.move(m[0])); return g.fen(); } catch (e) { return ""; } }
+      const st = CC_LES_STEPS[id]; return st && st[0] ? st[0].f : "";
+    }
+    // the course page (design D, 2026-12-02): the next lesson with its board, then the categories as a numbered list
     function lobbyL() {
       lesMeta(); const nx = lesNext(), done = lesPassed();
-      const coach = nx ? (nx.why ? `Your recent games keep coming back to <b>${esc(nx.why.n.toLowerCase())}</b>. The <b>${esc(nx.l.n)}</b> lesson trains exactly that.` : done ? `Next up: <b>${esc(nx.l.n)}</b>. ${esc(nx.l.d)}` : `Each lesson teaches one idea on the board, lets you try it with help, then tests you on five real puzzles near your level. Start with <b>${esc(nx.l.n)}</b>, or pick any lesson below.`)
-        : `You've passed every lesson. Retake any test to sharpen up, or put it all to work in a ranked game.`;
-      // the categories: tap one to see its lessons
-      const cats = CC_LES_UNITS.map(u => {
+      const cats = CC_LES_UNITS.map((u, i) => {
         const ls = CC_LES.filter(l => l.u === u.id), n = ls.filter(l => lesDone(l.id)).length, has = nx && nx.l.u === u.id;
-        return `<button class="lescat${has ? " next" : ""}" data-lcat="${u.id}"><span class="nm"><b>${esc(u.n)}</b><em>${esc(u.d)}</em></span><span class="ct"><span class="cnt">${n}/${ls.length}</span><span class="lesbarfill" aria-hidden="true"><i style="width:${(n / ls.length * 100).toFixed(1)}%"></i></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+        return `<button class="lescat${has ? " next" : ""}" data-lcat="${u.id}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm"><b>${esc(u.n)}</b><em>${esc(u.d)}</em></span><span class="cnt">${n}/${ls.length}</span>${CS_CHEV}</button>`;
       }).join("");
-      stage.innerHTML = `<div class="cc cc-lobby lb2 les">${modeSw()}
-        <div class="ccard coachcard lbcoach">${coachAv}<div><span class="eyebrow">Coach · Lessons</span><p>${coach}</p>${nx ? `<div class="row ccl"><button class="btn pri" data-les="${nx.l.id}">${lesRec(nx.l.id).s || lesRec(nx.l.id).n ? "Continue" : "Start"} ${esc(nx.l.n)}</button></div>` : ""}</div></div>
-        <div class="ccard lescourse"><div class="lesch"><span class="eyebrow">Course</span><b>${done}<em>/${CC_LES.length}</em></b></div><div class="lesbarfill" role="img" aria-label="${done} of ${CC_LES.length} lessons passed"><i style="width:${(done / CC_LES.length * 100).toFixed(1)}%"></i></div></div>
-        <div class="lesuh"><span class="eyebrow">Categories</span></div><div class="ccard lesrows lescats">${cats}</div></div>`;
+      const r = nx && lesRec(nx.l.id), unit = nx && CC_LES_UNITS.find(u => u.id === nx.l.u);
+      const top = nx ? `<div class="lesnext"><div><span class="cslbl">${nx.why ? "Picked from your games" : "Next lesson"} · ${done} of ${CC_LES.length} passed</span><b class="csname">${esc(nx.l.n)}</b><p>${nx.why ? `Your recent games keep coming back to ${esc(nx.why.n.toLowerCase())}.` : esc(nx.l.d)}</p></div>${ccMiniBoard(lesPos(nx.l.id), esc(nx.l.n))}</div>
+        ${csKey("next", `${r.s || r.n ? "Continue" : "Start"} lesson`, `${esc(unit.n)} · Learn · Try · Test`)}`
+        : `<div class="lesnext"><div><span class="cslbl">${done} of ${CC_LES.length} passed</span><b class="csname">Every lesson passed</b><p>Retake any test to stay sharp, or put it to work in a ranked game.</p></div></div>`;
+      stage.innerHTML = `<div class="cc cc-lobby ccs les">${modeSw()}${top}<div class="lescats">${cats}</div></div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkMode(md.dataset.mode); return; }
+        if (nx && e.target.closest("[data-a=next]")) { SFX.p("mate.select"); lesHome(nx.l.id); return; }
         const c = e.target.closest("[data-lcat]"); if (c) { SFX.p("mate.select"); lesUnit(c.dataset.lcat); return; }
         const b = e.target.closest("[data-les]"); if (b) { SFX.p("mate.select"); lesHome(b.dataset.les); }
       };
@@ -47,8 +53,8 @@
       const u = CC_LES_UNITS.find(x => x.id === uid), nx = lesNext(), ls = CC_LES.filter(l => l.u === uid), n = ls.filter(l => lesDone(l.id)).length;
       lesMeta(); window.scrollTo(0, 0);
       const rows = ls.map(l => { const r = (C.les || {})[l.id] || {}; return `<button class="lesrow${nx && nx.l.id === l.id ? " next" : ""}" data-les="${l.id}"><span class="no">${lesNo(l.id)}</span><span class="nm"><b>${esc(l.n)}</b><em>${esc(l.d)}</em></span>${r.n ? `<span class="sc">${r.b || 0}/5</span>` : ""}${lesMark(l.id)}</button>`; }).join("");
-      stage.innerHTML = `<div class="cc les lesu"><div class="lestop"><button class="lesx" data-l="cats" aria-label="All categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lesttl"><span class="eyebrow">Lessons · ${n} of ${ls.length} passed</span><b>${esc(u.n)}</b></div></div>
-        <p class="lesud">${esc(u.d)}</p><div class="ccard lesrows">${rows}</div></div>`;
+      stage.innerHTML = `<div class="cc ccs les lesu"><div class="lestop"><button class="lesx" data-l="cats" aria-label="All categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lesttl"><span class="eyebrow">Lessons · ${n} of ${ls.length} passed</span><b>${esc(u.n)}</b></div></div>
+        <p class="lesud">${esc(u.d)}</p><div class="lesrows">${rows}</div></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=cats]")) { SFX.p("mate.select"); lobbyL(); window.scrollTo(0, 0); return; }
         const b = e.target.closest("[data-les]"); if (b) { SFX.p("mate.select"); lesHome(b.dataset.les); }
@@ -61,14 +67,14 @@
       const part = (k, name, sub, state) => `<button class="lespart" data-go="${k}"><span class="nm"><b>${name}</b><em>${sub}</em></span><span class="st">${state}</span></button>`;
       const lvl = lesLevel();
       const startK = !r.s ? "learn" : !r.p ? (r.t ? "test" : "try") : "test";
-      stage.innerHTML = `<div class="cc les lesh">${lesTop(l, unit)}
-        <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">Lesson ${lesNo(id)} · ${esc(unit.n)}</span><p><b>${esc(l.n)}.</b> ${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}</p></div></div>
-        <div class="ccard lesparts">
+      stage.innerHTML = `<div class="cc ccs les lesh">${lesTop(l, unit)}
+        <div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(id)} of ${CC_LES.length}</span><p>${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}</p></div>${ccMiniBoard(lesPos(id), esc(l.n))}</div>
+        <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}
           ${part("test", "Test", O ? `5 real puzzles from these games, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
         </div>
-        <button class="btnC ccgo" data-go="${startK}"><span>${startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : r.p ? "Retake the test" : "Take the test"}</span><i>→</i></button>
+        ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
         <p class="rknote">${O ? "Test puzzles are real positions from Lichess games that began with this opening." : `Try and Test puzzles are real positions from the Lichess puzzle database, tagged with this lesson's theme.`} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }

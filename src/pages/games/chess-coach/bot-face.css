@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   Bot faces: how the drawn face (bot-face.js) sits inside the round avatar with its rating ring,
+   and its colors in dark mode and in the Greek theme (red-figure pottery: terracotta on black).
+*/
+.ccav{background:none}
+.ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%;color:var(--red)}
+.bface{display:block}
+.bface .fgk{display:none}
+html[data-theme="dark"] .bface .fbg{fill:#26262C}
+html[data-theme="dark"] .bface .fsh{fill:#3A3A42}
+html[data-skin="greek"] .bface{color:#E3B260}
+html[data-skin="greek"] .bface .fbg{fill:#16100C}
+html[data-skin="greek"] .bface .fsk,html[data-skin="greek"] .bface .fsh,html[data-skin="greek"] .bface .fmr{fill:#C4683C}
+html[data-skin="greek"] .bface .fhr{fill:#16100C;stroke:#16100C}
+html[data-skin="greek"] .bface .fsh2,html[data-skin="greek"] .bface .fcl{fill:#16100C;stroke:#C4683C}
+html[data-skin="greek"] .bface .fcl2,html[data-skin="greek"] .bface .fsd{stroke:#16100C}
+html[data-skin="greek"] .bface .fgk{display:inline}
