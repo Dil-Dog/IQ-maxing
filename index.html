@@ -6959,6 +6959,7 @@ const Chrome = {
       const ac = e.target.closest("[data-accent-set]"); if (ac) { S().accent = ac.dataset.accentSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const th = e.target.closest("[data-theme-set]"); if (th) { S().theme = th.dataset.themeSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const sn = e.target.closest("[data-snd-set]"); if (sn) { S().muted = sn.dataset.sndSet === "off"; Store.commit(); Sound.paint(); if (!S().muted) Sound.play("good"); this.paint(); this.openSheet(); return; }
+      const hp = e.target.closest("[data-hap-set]"); if (hp) { S().haptics = hp.dataset.hapSet === "on"; Store.commit(); this.paint(); this.openSheet(); return; }
       if (e.target.closest("[data-settings]")) { this.openSheet(); return; }
       const t = e.target.closest("[data-tab]"); if (t) { const h = t.dataset.tab; pendingCat = null; if (location.hash.slice(1) === h) window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); else location.hash = h; return; }
       const g = e.target.closest("[data-g]"); if (g) { go(g.dataset.g, g); return; }
@@ -6971,12 +6972,13 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    const t = themeNow(), on = Sound.on();
+    const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
       <div class="srow"><span>Color</span><div class="seg2">${[["red", "Red", "#E5242C"], ["navy", "Navy", "#1E3A8A"], ["violet", "Violet", "#6D28D9"]].map(([k, n, c]) => `<button data-accent-set="${k}" aria-pressed="${(S().accent || "red") === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="srow"><span>Appearance</span><div class="seg2">${b("data-theme-set", "light", t, "Light")}${b("data-theme-set", "dark", t, "Dark")}</div></div>
       <div class="srow"><span>Sound</span><div class="seg2">${b("data-snd-set", "on", on ? "on" : "off", "On")}${b("data-snd-set", "off", on ? "on" : "off", "Off")}</div></div>
+      <div class="srow"><span>Haptics</span><div class="seg2">${b("data-hap-set", "on", hap, "On")}${b("data-hap-set", "off", hap, "Off")}</div></div>
       <div class="srow"><span>Progress</span><small id="sprog">${progNote()}</small></div>
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
@@ -7438,45 +7440,50 @@ window.IQTOD = (() => {
 </script>
 <script>
 (function () {
-  if (navigator.vibrate) return;
+  const hapOn = () => { try { return S().haptics !== false && Sound.on(); } catch (x) { return true; } };
+  if (navigator.vibrate) { const v0 = navigator.vibrate.bind(navigator); try { navigator.vibrate = p => hapOn() ? v0(p) : false; } catch (x) {} }
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (!ios) return;
-  const stop = e => e.stopPropagation();
-  function tick() {
-    try {
-      const l = document.createElement("label"), i = document.createElement("input");
-      l.setAttribute("aria-hidden", "true"); l.style.display = "none";
-      i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1;
-      l.appendChild(i);
-      // keep the app's own click/change handlers from seeing these
-      l.addEventListener("click", stop); l.addEventListener("change", stop); l.addEventListener("input", stop);
-      document.head.appendChild(l); l.click(); l.remove();
-    } catch (e) {}
-  }
-  // play a pattern as up to 3 ticks, at least 90 ms apart
-  function play(p) {
-    const a = Array.isArray(p) ? p : [p]; let t = 0, n = 0;
-    for (let k = 0; k < a.length && n < 3; k++) {
-      const d = +a[k] || 0;
-      if (k % 2 === 0 && d > 0) { if (t === 0) tick(); else setTimeout(tick, t); n++; t = Math.max(t + d, t + 90); }
-      else t += d;
-    }
-  }
-  // are we inside a finished tap that iOS allows haptics for?
-  let live = false, liveEnd = 0, pending = null, pendingAt = 0, last = 0;
-  const open = () => {
-    live = true; clearTimeout(liveEnd); liveEnd = setTimeout(() => { live = false; }, 0);
-    if (pending && performance.now() - pendingAt < 800) { const p = pending; pending = null; play(p); }
-    pending = null;
+  // what counts as a game control worth a tick
+  const TAPPABLE = "button,[role=button],a[href],.sq,[data-sq],.crowns .cell,.sd .c,.tiles span,.pk,.card";
+  const TYPING = "input,textarea,select,[contenteditable]";
+  const fly = document.createElement("label"), sw = document.createElement("input");
+  fly.setAttribute("aria-hidden", "true");
+  fly.style.cssText = "position:fixed;width:56px;height:56px;opacity:0;z-index:2147483647;margin:0;padding:0;overflow:hidden";
+  sw.type = "checkbox"; sw.setAttribute("switch", ""); sw.tabIndex = -1;
+  sw.style.cssText = "position:absolute;inset:0;width:100%;height:100%;margin:0";
+  fly.appendChild(sw);
+  let under = null, gone = 0, x0 = 0, y0 = 0;
+  const away = () => { clearTimeout(gone); under = null; fly.remove(); };
+  addEventListener("pointerdown", e => {
+    away();
+    if (e.pointerType !== "touch" || !e.isPrimary) return;
+    if (!hapOn()) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t || t.closest(TYPING) || !t.closest(TAPPABLE) || t.closest("[disabled]")) return;
+    under = t; x0 = e.clientX; y0 = e.clientY;
+    fly.style.left = (e.clientX - 28) + "px"; fly.style.top = (e.clientY - 28) + "px";
+    document.body.appendChild(fly);
+  }, { capture: true, passive: true });
+  // a drag (chess piece, slider) is not a tap: take the switch away so drops land on the board
+  addEventListener("pointermove", e => { if (under && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) away(); }, { capture: true, passive: true });
+  // the finger slid away or lifted without a tap: take the switch away
+  addEventListener("pointercancel", away, { capture: true, passive: true });
+  addEventListener("pointerup", () => { clearTimeout(gone); gone = setTimeout(away, 600); }, { capture: true, passive: true });
+  // the tap hit our switch: it already ticked, now give the click to the real control
+  const pass = e => {
+    if (e.target !== sw) return;
+    e.stopPropagation();
+    const t = under; away();
+    if (!t || !t.isConnected) return;
+    t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, detail: 1,
+      clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY }));
   };
-  ["touchend", "click", "keydown"].forEach(t => addEventListener(t, open, { capture: true, passive: true }));
-  try {
-    navigator.vibrate = function (p) {
-      const now = performance.now(); if (now - last < 40) return true; last = now;
-      if (live) play(p); else { pending = p; pendingAt = now; }
-      return true;
-    };
-  } catch (e) {}
+  fly.addEventListener("click", pass);
+  // never take focus away from the page (focus moves can scroll or close things)
+  fly.addEventListener("mousedown", e => e.preventDefault());
+  // the label itself must not pass anything on
+  fly.addEventListener("click", e => { if (e.target === fly) e.stopPropagation(); });
 })();
 </script>
 <style>
@@ -7990,7 +7997,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 138;
+window.IQM_VERSION = 139;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -9452,6 +9459,7 @@ html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){an
       if (row.querySelector("[data-accent-set]")) dial(row);
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"]);
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
+      else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-skin-set]")) sw(row, "data-skin-set", ["lab", "Lab"], ["greek", "Greek"]);
     }); };
 })();
@@ -9589,7 +9597,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
     const h3 = shp.querySelector("h3"), grab = shp.querySelector(".grab");
-    const snd = rowOf(sh, "[data-snd-set]"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
+    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
     const prog = [...sh.querySelectorAll(".srow")].find(r => r.firstElementChild && /Progress/.test(r.firstElementChild.textContent));
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
@@ -9599,7 +9607,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Quick
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, frow("Appearance", app.querySelector(".hsw")));
+    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, frow("Appearance", app.querySelector(".hsw")));
     // Look
     const cur = skin(), face = col.querySelector(".hdial .face"), name = col.querySelector(".hdial .read b");
     const lk = document.createElement("div"); lk.className = "lk" + (cur === "lab" ? "" : " solo");
@@ -9618,7 +9626,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
     shp.append(hd, ptl("Quick"), quick, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
-    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (prog) keep.appendChild(prog); shp.appendChild(keep);
+    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;
     // entering Lab: the page has already crossfaded, now slide the dial back in
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
