@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess lessons: the course outline. Eight units, 74 lessons. Each lesson has a name, a one-line summary and
+   Chess lessons: the course outline. Nine units, 82 lessons. Each lesson has a name, a one-line summary and
    "look" (what to look for, said when a Try move misses). The teaching boards for each lesson are in the
    lesson-steps-*.js files, the opening lines in lesson-openings-*.js, and the practice puzzles in lesson-puzzles.js.
 */
@@ -9,6 +9,7 @@ const CC_LES_UNITS = [
   { id: "counter", n: "Against 1.e4", d: "How to answer as Black when White starts with 1.e4." },
   { id: "counter2", n: "Against 1.d4", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
   { id: "tactics", n: "Tactics", d: "Short tricks that win material. Most games are decided by one of these." },
+  { id: "middle", n: "The middlegame", d: "Plans for when the opening is over: weak pawns, open files, outposts and attacks." },
   { id: "mates", n: "Checkmate patterns", d: "The mating nets that come up again and again." },
   { id: "endgames", n: "Endgames", d: "Fewer pieces, sharper rules. Kings fight and pawns become queens." },
   { id: "attack", n: "Attack and defense", d: "Going after the king, and holding on when it's yours." },
@@ -69,6 +70,14 @@ const CC_LES = [
   { id: "zwischen", u: "tactics", n: "In-between moves", d: "Before you take back, look for something stronger.", look: "Before the obvious move, look for a check or a bigger threat." },
   { id: "trapped", u: "tactics", n: "Trapped pieces", d: "A piece with no safe squares can be hunted down.", look: "Which enemy piece has run out of safe squares?" },
   { id: "sac", u: "tactics", n: "Sacrifices", d: "Give material to get more back.", look: "What if you gave something up? Try checks and captures first." },
+  { id: "weakpawns", u: "middle", n: "Weak pawns", d: "Isolated and doubled pawns can't guard each other. Attack them.", look: "Which enemy pawn has no pawn able to guard it?" },
+  { id: "passedmid", u: "middle", n: "Passed pawns in the middlegame", d: "A free pawn ties down the enemy pieces. Push it.", look: "Which pawn has a free road ahead, and what stands in its way?" },
+  { id: "openfile", u: "middle", n: "Open files", d: "Rooks belong on files with no pawns.", look: "Which file has no pawns, and can your rook use it?" },
+  { id: "seventh", u: "middle", n: "Rook on the seventh", d: "A rook on the enemy's second row eats pawns and traps the king.", look: "Can a rook reach the row where the enemy pawns start?" },
+  { id: "outpost", u: "middle", n: "Knight outposts", d: "A square no enemy pawn can attack is a home for a knight.", look: "Which strong square can your knight reach?" },
+  { id: "f7", u: "middle", n: "Attacking f7", d: "Early on, f7 is guarded only by the king.", look: "Look at f7 (or f2). What attacks it, and what guards it?" },
+  { id: "exposed", u: "middle", n: "Hunting an exposed king", d: "A king with no pawns around it can be chased with checks.", look: "The king is out in the open. Which checks bring more pieces in?" },
+  { id: "oppcastle", u: "middle", n: "Pawn storms", d: "Kings on opposite sides: race your pawns at theirs.", look: "Which pawn push opens a line at the enemy king?" },
   { id: "backrank", u: "mates", n: "Back-rank mate", d: "A king stuck behind its own pawns.", look: "Is the king boxed in on the back rank?" },
   { id: "smothered", u: "mates", n: "Smothered mate", d: "A knight mates a king hemmed in by its own pieces.", look: "Is the king surrounded by its own pieces? Think knight." },
   { id: "anastasia", u: "mates", n: "Anastasia's mate", d: "Knight and rook trap the king on the edge.", look: "Can a knight close the escape squares while a rook checks on the edge?" },

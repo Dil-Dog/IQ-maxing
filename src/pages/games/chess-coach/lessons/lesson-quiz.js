@@ -85,22 +85,22 @@
         const r = lesRec(id), right = marks.filter(Boolean).length;
         if (!test) { r.t = 1; Store.commit(); lesQuiz(id, "test"); return; }
         const pass = right >= 4, first = pass && !r.p;
-        r.n = (r.n || 0) + 1; r.b = Math.max(r.b || 0, right); if (pass) r.p = 1; Store.commit(); lesMeta();
+        r.n = (r.n || 0) + 1; r.b = Math.max(r.b || 0, right); if (pass) r.p = 1; lesSched(id, pass); Store.commit(); lesMeta();
         const nx = CC_LES[CC_LES.findIndex(x => x.id === id) + 1];
         const L = 2 * Math.PI * 44, f = right / 5;
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, "test")}
           <div class="ccard lesres"><span class="eyebrow">Test · ${esc(l.n)}</span>
             <div class="lesring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc${pass ? "" : " low"}" stroke-dasharray="0 ${L.toFixed(1)}" data-d="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b>${right}<em>/5</em></b></div>
             <div class="ccbig">${pass ? (first ? "Lesson passed" : "Passed again") : "Not yet"}</div>
-            <p>${pass ? (right === 5 ? "Every puzzle right." : "Four of five. That's a pass.") : `You need 4 of 5. Go back over the idea, or take the test again with new puzzles.`}</p>
-            <div class="row">${pass && nx ? `<button class="btn pri" data-r="next">Next: ${esc(nx.n)}</button>` : ""}<button class="btn${pass && nx ? "" : " pri"}" data-r="again">${pass ? "New test" : "Try again"}</button>${pass ? "" : `<button class="btn" data-r="learn">Learn again</button>`}<button class="btn" data-r="list">${esc(CC_LES_UNITS.find(u => u.id === l.u).n)}</button></div>
+            <p>${pass ? (right === 5 ? "Every puzzle right." : "Four of five. That's a pass.") : `You need 4 of 5. Go back over the idea, or take the test again with new puzzles. I'll bring this test back in 2 days.`}${pass && r.rv ? ` I'll check it once more in a week.` : ""}</p>
+            <div class="row">${pass ? `<button class="btn pri" data-r="play">Play it out</button>` : ""}${pass && nx ? `<button class="btn" data-r="next">Next: ${esc(nx.n)}</button>` : ""}<button class="btn${pass ? "" : " pri"}" data-r="again">${pass ? "New test" : "Try again"}</button>${pass ? "" : `<button class="btn" data-r="learn">Learn again</button>`}<button class="btn" data-r="list">${esc(CC_LES_UNITS.find(u => u.id === l.u).n)}</button></div>
           </div></div>`;
         SFX.p(pass ? "mate.mate" : "mate.wrong");
         ctx.t(() => { const a = stage.querySelector(".lesring .arc"); if (a) a.setAttribute("stroke-dasharray", a.dataset.d); }, 60);
         stage.onclick = e => {
           if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); return; }
           const a = e.target.closest("[data-r]")?.dataset.r; if (!a) return; SFX.p("mate.select");
-          if (a === "next") lesHome(nx.id); if (a === "again") lesQuiz(id, "test"); if (a === "learn") lesLearn(id, 0); if (a === "list") { lesUnit(l.u); window.scrollTo(0, 0); }
+          if (a === "next") lesHome(nx.id); if (a === "play") lesPlayOut(id); if (a === "again") lesQuiz(id, "test"); if (a === "learn") lesLearn(id, 0); if (a === "list") { lesUnit(l.u); window.scrollTo(0, 0); }
         };
       }
       intro();

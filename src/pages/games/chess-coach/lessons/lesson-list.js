@@ -4,16 +4,20 @@
    Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= LESSONS: course list ================= */
-    // saved per lesson in C.les[id]: s = Learn finished, t = Try finished, p = test passed, b = best test score, n = tests taken, u = puzzles used
+    // saved per lesson in C.les[id]: s = Learn finished, t = Try finished, p = test passed, b = best test score, n = tests taken, u = puzzles used,
+    // w = Play it out wins, rv = day a test review is due, rs = review step (lesson-path.js)
     const lesRec = id => { const L = C.les || (C.les = {}); return L[id] || (L[id] = {}); };
     const lesDone = id => !!(C.les && C.les[id] && C.les[id].p);
     const lesPassed = () => CC_LES.filter(l => lesDone(l.id)).length;
     // the coach's pick: a lesson about what your own games keep getting wrong, else the next one in the course
     const CC_LES_FOCUS = { hang: ["hanging", "trapped"], tactic: ["fork", "pin", "skewer", "discovered"], king: ["backrank", "defense"], opening: ["opening", "castle"], endgame: ["kpawn", "opposition", "rook"], calc: ["mate2", "zwischen", "mate3"] };
+    // then the next lesson on your level's path, then the levels below it, then anything left
     function lesNext() {
       const f = focus(), want = f && (CC_LES_FOCUS[f.k] || []).find(id => !lesDone(id));
       if (want) return { l: ccLes(want), why: f };
-      const l = CC_LES.find(x => !lesDone(x.id)); return l ? { l } : null;
+      const me = ccLesLvFor(myElo()), order = [me].concat(CC_LES_LVS.filter(v => v !== me && v.top < me.top).reverse(), CC_LES_LVS);
+      for (const v of order) { const l = CC_LES.find(x => !lesDone(x.id) && ccLesLvOf(x.id) === v); if (l) return { l, lv: v }; }
+      return null;
     }
     const lesMark = id => {
       const r = (C.les || {})[id] || {};
@@ -37,13 +41,15 @@
         return `<button class="lescat${has ? " next" : ""}" data-lcat="${u.id}"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm"><b>${esc(u.n)}</b><em>${esc(u.d)}</em></span><span class="cnt">${n}/${ls.length}</span>${CS_CHEV}</button>`;
       }).join("");
       const r = nx && lesRec(nx.l.id), unit = nx && CC_LES_UNITS.find(u => u.id === nx.l.u);
-      const top = nx ? `<div class="lesnext"><div><span class="cslbl">${nx.why ? "Picked for you" : "Next"} · ${done} of ${CC_LES.length} passed</span><b class="csname">${esc(nx.l.n)}</b><p>${nx.why ? `Your recent games keep coming back to ${esc(nx.why.n.toLowerCase())}.` : esc(nx.l.d)}</p></div>${ccMiniBoard(lesPos(nx.l.id), esc(nx.l.n))}</div>
+      const top = nx ? `<div class="lesnext"><div><span class="cslbl">${nx.why ? "Picked for you" : ccLesLvOf(nx.l.id).n} · ${done}/${CC_LES.length} passed</span><b class="csname">${esc(nx.l.n)}</b><p>${nx.why ? `Your recent games keep coming back to ${esc(nx.why.n.toLowerCase())}.` : esc(nx.l.d)}</p></div>${ccMiniBoard(lesPos(nx.l.id), esc(nx.l.n))}</div>
         ${csKey("next", `${r.s || r.n ? "Continue" : "Start"} lesson`, `${esc(unit.n)} · Learn · Try · Test`)}`
         : `<div class="lesnext"><div><span class="cslbl">${done} of ${CC_LES.length} passed</span><b class="csname">Every lesson passed</b><p>Retake any test to stay sharp, or put it to work in a ranked game.</p></div></div>`;
-      stage.innerHTML = `<div class="cc cc-lobby ccs les">${modeSw()}${top}<div class="lescats">${cats}</div></div>`;
+      stage.innerHTML = `<div class="cc cc-lobby ccs les">${modeSw()}${top}${lesDueRow()}${lesPathRows()}<span class="cslbl cssec">Categories</span><div class="lescats">${cats}</div></div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkMode(md.dataset.mode); return; }
         if (nx && e.target.closest("[data-a=next]")) { SFX.p("mate.select"); lesHome(nx.l.id); return; }
+        const due = e.target.closest("[data-due]"); if (due) { SFX.p("mate.select"); lesQuiz(due.dataset.due, "test"); return; }
+        const pv = e.target.closest("[data-lv]"); if (pv) { SFX.p("mate.select"); lesPath(pv.dataset.lv); return; }
         const c = e.target.closest("[data-lcat]"); if (c) { SFX.p("mate.select"); lesUnit(c.dataset.lcat); return; }
         const b = e.target.closest("[data-les]"); if (b) { SFX.p("mate.select"); lesHome(b.dataset.les); }
       };
@@ -66,27 +72,28 @@
       lesMeta(); window.scrollTo(0, 0);
       const part = (k, name, sub, state) => `<button class="lespart" data-go="${k}"><span class="nm"><b>${name}</b><em>${sub}</em></span><span class="st">${state}</span></button>`;
       const lvl = lesLevel();
-      const startK = !r.s ? "learn" : !r.p ? (r.t ? "test" : "try") : "test";
+      const startK = !r.s ? "learn" : !r.p ? (r.t ? "test" : "try") : !r.w ? "play" : "test";
       stage.innerHTML = `<div class="cc ccs les lesh">${lesTop(l, unit)}
-        <div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(id)} of ${CC_LES.length}</span><p>${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}</p></div>${ccMiniBoard(lesPos(id), esc(l.n))}</div>
+        <div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(id)} of ${CC_LES.length} · ${ccLesLvOf(id).n}</span><p>${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}${lesDueTxt(id)}</p></div>${ccMiniBoard(lesPos(id), esc(l.n))}</div>
         <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}
           ${part("test", "Test", O ? `5 real puzzles from the first 12 moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
+          ${part("play", "Play it out", O ? "10 more moves against a bot from the end of a line" : CC_LES_DRILL[id] ? "Give checkmate against a bot" : "Find the idea, then win it against a bot", r.w ? `Won ${r.w}` : "")}
         </div>
-        ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
-        <p class="rknote">${O ? "Test puzzles are real positions from the first 12 moves of Lichess games that began with this opening, so they test the opening itself." : `Try and Test puzzles are real positions from the Lichess puzzle database, tagged with this lesson's theme.`} Lessons don't change your rating.</p></div>`;
+        ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : startK === "play" ? "Play it out" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
+        <p class="rknote">${O ? "Test puzzles are real positions from the first 12 moves of Lichess games that began with this opening, so they test the opening itself." : `Try, Test and Play it out use real positions from the Lichess puzzle database, ${l.u === "middle" ? "picked because their solution uses this lesson's idea" : "tagged with this lesson's theme"}.`} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }
         const g = e.target.closest("[data-go]")?.dataset.go; if (!g) return; SFX.p("mate.select");
-        if (g === "learn") lesLearn(id, 0); else lesQuiz(id, g);
+        if (g === "learn") lesLearn(id, 0); else if (g === "play") lesPlayOut(id); else lesQuiz(id, g);
       };
     }
     // the strip at the top of every lesson screen: back to the list, the lesson name, and the Learn / Try / Test meter
     function lesTop(l, unit, at) {
       const r = lesRec(l.id), seg = (k, name, on) => `<span class="${on ? "on" : ""}${at === k ? " at" : ""}">${name}</span>`;
       return `<div class="lestop"><button class="lesx" data-l="list" aria-label="All lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lesttl"><span class="eyebrow">${esc((unit || CC_LES_UNITS.find(u => u.id === l.u)).n)}</span><b>${esc(l.n)}</b></div>
-        <div class="lesseg" aria-label="Lesson parts">${seg("learn", "Learn", r.s)}${seg("try", "Try", r.t)}${seg("test", "Test", r.p)}</div></div>`;
+        <div class="lesseg" aria-label="Lesson parts">${seg("learn", "Learn", r.s)}${seg("try", "Try", r.t)}${seg("test", "Test", r.p)}${seg("play", "Play", r.w)}</div></div>`;
     }
     // puzzle level: your ranked Elo, kept inside the range the lesson's puzzles cover
     function lesLevel(id) {
