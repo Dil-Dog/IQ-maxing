@@ -106,9 +106,9 @@ button.csrow{cursor:pointer}
 .ccs .lescat.next .no,.ccs .lescat.next .cnt{color:var(--red)}
 .ccs .lespart .nm b{font-family:var(--f-body);font-variation-settings:normal;text-transform:none;font-size:16px;font-weight:700}
 .ccs .lespart .st{font-family:var(--f-mono);font-size:12px;letter-spacing:0;text-transform:none}
-.ccs .lesx{border-radius:50%}
-.ccs .lesttl b{white-space:normal;text-transform:none;font-family:var(--f-display);font-variation-settings:normal;font-size:20px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
-.ccs .lesttl .eyebrow{font-family:var(--f-mono);font-size:12px!important;letter-spacing:0;text-transform:none;color:var(--muted)}
+.les .lesx{border-radius:50%}
+.les .lesttl b{white-space:normal;text-transform:none;font-family:var(--f-display);font-variation-settings:normal;font-size:20px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.les .lesttl .eyebrow{font-family:var(--f-mono);font-size:12px!important;letter-spacing:0;text-transform:none;color:var(--muted)}
 
 /* Greek theme: the key and accents take the theme's own color and type */
 html[data-skin]:not(#x) .cskey{background:var(--c-acc);color:#fff}
@@ -116,3 +116,8 @@ html[data-skin]:not(#x) .cskey i{background:rgba(255,255,255,.22)}
 html[data-skin]:not(#x) .ccs .csname{font-weight:700;letter-spacing:0}
 @media (max-width:360px){.cshero{grid-template-columns:112px minmax(0,1fr)}.ccav.xl{width:112px;height:112px}.ccs .csname{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.cspick .ccav,.ccs .rkopp .ccav,.cskey{transition:none}}
+/* the Learn / Try / Test meter at the top of a lesson: plain words, done ones in ink, the current one in the accent */
+.les .lesseg{gap:10px}
+.les .lesseg span{font-family:var(--f-mono);font-size:12px;letter-spacing:0;text-transform:none;padding:4px 0;border:0;border-radius:0;background:none;color:var(--muted)}
+.les .lesseg span.on{background:none;color:var(--ink);font-weight:600}
+.les .lesseg span.at,.les .lesseg span.on.at{background:none;color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}

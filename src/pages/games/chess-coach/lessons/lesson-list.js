@@ -68,7 +68,7 @@
       const lvl = lesLevel();
       const startK = !r.s ? "learn" : !r.p ? (r.t ? "test" : "try") : "test";
       stage.innerHTML = `<div class="cc ccs les lesh">${lesTop(l, unit)}
-        <div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(id)} · ${esc(unit.n)}</span><p>${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}</p></div>${ccMiniBoard(lesPos(id), esc(l.n))}</div>
+        <div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(id)} of ${CC_LES.length}</span><p>${esc(l.d)} ${r.p ? `You passed this lesson with ${r.b} of 5.` : r.n ? `Your best test so far: ${r.b || 0} of 5. You need 4 to pass.` : ""}</p></div>${ccMiniBoard(lesPos(id), esc(l.n))}</div>
         <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}

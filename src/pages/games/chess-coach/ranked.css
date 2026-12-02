@@ -1,13 +1,8 @@
 /* ABOUT THIS FILE
    Look of Chess Coach's Ranked mode: rating card, opponent picker, ladder.
 */
-/* v77 Ranked */
-.rkmode{align-self:stretch}
-.rkcard{padding:12px 16px}
+/* v77 Ranked (the lobby itself is styled in lobby-sheet.css since v146) */
 .rkhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.rkelo{display:flex;align-items:baseline;gap:8px;margin-top:4px}
-.rkelo b{font-family:var(--f-mono);font-size:32px;font-weight:700;line-height:1;color:var(--ink)}
-.rkelo em{font-style:normal;font-size:12px;color:var(--muted)}
 .rkspark{width:120px;height:32px;flex:none}
 .rkspark path{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .rkpick{display:grid;gap:4px;padding:12px}

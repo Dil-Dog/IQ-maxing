@@ -84,22 +84,6 @@
 :root[data-theme="dark"] .ccard,:root[data-theme="dark"] .cctable,:root[data-theme="dark"] .ccgraph,:root[data-theme="dark"] .cckey,:root[data-theme="dark"] .ccoach{box-shadow:0 10px 24px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.cc-sum>*,.ccplate,.ccdial .arc,.ccrow .bar b,.ccoach.rv.in .ctxt{animation:none}}
 
-/* v48 lobby: everything above the fold on a phone */
-.lb2{gap:10px}
-.lb2 .lbcoach{padding:12px 14px;align-items:center}
-.lb2 .lbcoach .ccoach-av{width:46px;height:46px}
-.lb2 .lbcoach p{font-size:13.5px;line-height:1.4;margin-top:2px}
-.lb2 .lbcoach .eyebrow b{font-family:var(--f-mono);font-weight:700;color:var(--ink);letter-spacing:0;font-size:11px}
-.lbopp{display:grid;gap:10px;padding:12px 14px}
-.lbhero{display:flex;gap:12px;align-items:flex-start;min-height:64px}
-.lbhero .ccav{width:48px;height:48px}
-.lbhero>div{flex:1;min-width:0}
-.lbhero .nm{display:flex;align-items:baseline;gap:8px}
-.lbhero .nm b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;font-size:17px;font-weight:800}
-.lbhero .nm em{font-style:normal;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
-.lbhero .rec{margin-left:auto;font-family:var(--f-label);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
-.lbhero p{margin:3px 0 0;font-size:13px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lbpick{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
 .lbchip{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;border-radius:12px;transition:background .15s}
 .lbchip .ccav{width:32px;height:32px;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .lbchip .ccav b{font-size:12px}
@@ -109,13 +93,7 @@
 .lbchip[aria-pressed="true"] em{color:var(--ink);font-weight:700}
 .lbchip .dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .lbchip:focus-visible{outline:2px solid var(--red)}
-.lbopts{display:grid;gap:8px;padding:10px 12px}
-/* v131: scoped to .lbopts so the Leaderboard tab's own .lbrow (a flex row) can't undo it; labels in one column, switches line up */
-.lbopts{grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:16px}
-.lbopts .lbrow{display:contents}
 .lbrow .ccseg button{padding:6px 4px;font-size:12.5px}
-.lb2 .ccgo{margin:2px 0 0}
-.lb2 .lbdrill{align-self:center}
 /* v47: checkmate looks like Mate Finder */
 .cc .pc.mated{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7;transition:none}
 .cc .pc.mated.anim{animation:cctopple .7s cubic-bezier(.5,0,.3,1) backwards}
