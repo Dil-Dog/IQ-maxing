@@ -1,8 +1,7 @@
-/* IQ Maxing offline worker. The page itself comes from the network first (so a new version shows on the
-   next launch), falling back to the saved copy offline. Other files are cache-first. Installs bypass the HTTP cache
-   so a new worker never saves an old page. */
-const V = "iqm-ad5ebc2794-n";
-const CORE = [["./", 2627629], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2627629], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
+/* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
+   so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
+const V = "iqm-a63cc7edfb-n";
+const CORE = [["./", 2628227], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 2628227], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));
 self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });
@@ -13,16 +12,12 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;
-  if (r.mode === "navigate") {
-    e.respondWith(caches.open(V).then(c => {
-      const net = fetch(r, { cache: "no-cache" }).then(res => { if (res.ok) c.put("./", res.clone()); return res; });
-      const late = new Promise(ok => setTimeout(ok, 3000)).then(() => c.match("./"));
-      return Promise.race([net.catch(() => c.match("./")), late.then(h => h || net)]).then(res => res || net);
-    }));
-    return;
-  }
-  e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true }).then(hit => {
-    const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit);
-    return hit || net;
-  })));
+  /* v140: everything opens from the phone first, so the app starts instantly and works with no signal.
+     New versions still arrive: the browser checks sw.js on every launch, and a changed one downloads the new files
+     (the 'Updating' card), then the app reloads itself on Today. The network is only used for files not saved yet. */
+  const page = r.mode === "navigate" && /\/(index\.html)?$/.test(u.pathname);
+  e.respondWith(caches.open(V).then(c => c.match(page ? "./" : r, { ignoreSearch: true }).then(hit => hit || fetch(r).then(res => {
+    if (res.ok && !page && r.mode !== "navigate") c.put(r, res.clone());
+    return res;
+  }))));
 });

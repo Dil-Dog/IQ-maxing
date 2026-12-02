@@ -7997,7 +7997,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 139;
+window.IQM_VERSION = 140;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -8173,7 +8173,9 @@ html body .stage .plate{position:relative}
   const fmt = (key, v) => { const g = gameOf(key); try { return g && g.fmt ? g.fmt(v) : String(v); } catch (e) { return String(v); } };
 
   async function call(path, body) {
-    const r = await fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    /* v140: give up after 8 s, so a weak signal never leaves a screen waiting; unsent scores wait in the outbox */
+    const ctl = window.AbortController ? new AbortController() : null, stop = ctl && setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(API + path, Object.assign(body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}, ctl ? { signal: ctl.signal } : {})).finally(() => clearTimeout(stop));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(j.error || "http " + r.status); e.status = r.status; throw e; }
     return j;
@@ -8510,8 +8512,10 @@ html body .stage .plate{position:relative}
   document.addEventListener("click", e => { if (e.target.closest(".hset")) { e.preventDefault(); Chrome.openSheet(); } });
 
   window.Online = { result, chess, openBoard, flush, me };
-  window.addEventListener("online", flush);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+  /* back online or back in the app: send what waited, and if the server was out of reach, look again (v140) */
+  const retry = () => { flush(); if (up === true || navigator.onLine === false) return; pingP = ping(); pingP.then(() => { if (up && here()) renderBoards(); }); };
+  window.addEventListener("online", retry);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
   setTimeout(() => { flush(); dayFill(); if (me()) profileSoon(); }, 3000);
   if (location.hash === "#boards") App.route(); else Chrome.paint();
 })();

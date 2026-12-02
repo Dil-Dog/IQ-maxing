@@ -25,7 +25,9 @@
   document.addEventListener("click", e => { if (e.target.closest(".hset")) { e.preventDefault(); Chrome.openSheet(); } });
 
   window.Online = { result, chess, openBoard, flush, me };
-  window.addEventListener("online", flush);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+  /* back online or back in the app: send what waited, and if the server was out of reach, look again (v140) */
+  const retry = () => { flush(); if (up === true || navigator.onLine === false) return; pingP = ping(); pingP.then(() => { if (up && here()) renderBoards(); }); };
+  window.addEventListener("online", retry);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) retry(); });
   setTimeout(() => { flush(); dayFill(); if (me()) profileSoon(); }, 3000);
   if (location.hash === "#boards") App.route(); else Chrome.paint();

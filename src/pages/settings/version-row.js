@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Version row in Settings, with an update check in the Home Screen app.
 */
-window.IQM_VERSION = 139;
+window.IQM_VERSION = 140;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;

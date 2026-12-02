@@ -16,7 +16,9 @@
   const fmt = (key, v) => { const g = gameOf(key); try { return g && g.fmt ? g.fmt(v) : String(v); } catch (e) { return String(v); } };
 
   async function call(path, body) {
-    const r = await fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    /* v140: give up after 8 s, so a weak signal never leaves a screen waiting; unsent scores wait in the outbox */
+    const ctl = window.AbortController ? new AbortController() : null, stop = ctl && setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(API + path, Object.assign(body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}, ctl ? { signal: ctl.signal } : {})).finally(() => clearTimeout(stop));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(j.error || "http " + r.status); e.status = r.status; throw e; }
     return j;
