@@ -73,6 +73,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   with a coach note on every move in `lesson-openings-*.js`, Lichess puzzles by theme or by opening);
   the scripts that pick the puzzles and check every teaching board with Stockfish are in
   `/mnt/project-files/app-src/lessons/`
+- `pages/games/chess-coach/bot-face.js` (`ccBotFace(bot)`): a drawn face for every chess bot, seeded by its id;
+  `bot-face-looks.js` nudges it by first name and hand-picks the named bots. Show bots with `avatar(b, cls)` in `setup.js`
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe

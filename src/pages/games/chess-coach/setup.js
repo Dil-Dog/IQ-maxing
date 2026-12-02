@@ -14,13 +14,14 @@
     const meta = () => ctx.meta("");
     const avatar = (b, cls = "") => {
       const r = b.id === "mirror" ? (C.rating ? myElo() : 800) : b.r, f = Math.min(1, (r - 200) / 2200), L = 2 * Math.PI * 21;
-      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg><b>${b.id === "mirror" ? "≈" : b.name[0]}</b></span>`;
+      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg>${ccBotFace(b)}</span>`;
     };
     // the lobby's settings strip, play key and row arrow (design D, 2026-12-02): tap a setting to step to its next value
     const CS_OPTS = { color: [["w", "White"], ["r", "Random"], ["b", "Black"]], clock: CC_CLOCKS.map(c => [c.k, c.k === "off" ? "None" : c.label]), watch: [[true, "On"], [false, "Off"]], rkpace: [["human", "Human"], ["fast", "Fast"]] };
     const csVal = k => k === "rkpace" ? (C.set.rkpace === "fast" ? "fast" : "human") : C.set[k];
     const csCell = (k, label, v) => `<button class="cscell" data-cyc="${k}" aria-label="${label}: ${v}. Tap to change"><em>${label}</em>${v}</button>`;
     const csCellK = (k, label) => csCell(k, label, (CS_OPTS[k].find(o => String(o[0]) === String(csVal(k))) || CS_OPTS[k][0])[1]);
+    const csRowK = (k, label) => `<button class="csrow" data-cyc="${k}"><span>${label}</span><span class="v">${(CS_OPTS[k].find(o => String(o[0]) === String(csVal(k))) || CS_OPTS[k][0])[1]}</span></button>`;
     const csCycle = k => { const o = CS_OPTS[k], i = o.findIndex(x => String(x[0]) === String(csVal(k))); C.set[k] = o[(i + 1) % o.length][0]; Store.saveLocal(); };
     const CS_CHEV = `<svg class="cschev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const csKey = (a, label, sub, id) => `<button class="cskey" data-a="${a}"><span${id ? ` id="${id}"` : ""}>${label}${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>`;

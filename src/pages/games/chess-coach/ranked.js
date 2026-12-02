@@ -17,15 +17,14 @@
     // the picked opponent's file: style, pace, what a win or loss is worth, then your settings
     function rkSpec(R, b) {
       const [w, , l] = rkPts(R, b), row = (k, v) => `<div class="csrow"><span>${k}</span><span class="v">${v}</span></div>`;
-      return row("Style", esc(b.styleName)) + (C.set.rkpace === "fast" ? "" : row("Thinks", esc(ccTempo(b).label))) + row("Win · loss", `+${w} · ${l}`)
-        + `<p class="cstag">${esc(b.tag)}</p>`;
+      return row("Style", esc(b.styleName)) + row("Win · loss", `+${w} · ${l}`);
     }
     function lobbyR() {
       const R = rkState(); meta(); const cur = C.cur && C.cur.ranked ? C.cur : null;
       if (!R.opp || R.opp.length !== 3 || R.opp.some(id => !ccRkBot(id))) { R.opp = ccRkMatch(R.elo, R.recent); Store.saveLocal(); }
       if (!R.sel || !R.opp.includes(R.sel)) R.sel = R.opp[1];
       const left = ccGlLeft(ccGlRd(R));
-      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span>${rkSpark(R.hist)}<span class="cslbl">${left ? `Provisional · about ${left} game${left === 1 ? "" : "s"} to settle` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span></div>`;
+      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span><span class="cslbl">${left ? `Provisional · ${Math.min(R.n, 10)} of 10` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span>${rkSpark(R.hist)}</div>`;
       let body = "";
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
@@ -41,10 +40,8 @@
         const sel = ccBot(R.sel), set = C.set;
         body = `<div class="rkph"><span class="cslbl">Near your rating</span><button class="rkre" data-a="reroll">New opponents</button></div>
           <div class="rkpick" role="group" aria-label="Opponents">${R.opp.map(id => rkRow(R, ccBot(id), id === R.sel)).join("")}</div>
-          <div class="csrows" id="rkspec">${rkSpec(R, sel)}</div>
-          <div class="csstrip">${csCellK("color", "Play as")}${csCellK("rkpace", "Bot pace")}</div>
+          <div class="csrows"><div id="rkspec" class="csrows0">${rkSpec(R, sel)}</div>${csRowK("color", "Play as")}${csRowK("rkpace", "Bot pace")}</div>
           ${csKey("rkplay", `Play ${esc(sel.name)}`, "Ranked · 10 min · no help", "rkgo")}
-          <p class="rknote">${set.rkpace === "fast" ? "Bots move right away." : "Bots take their time like people at their rating do."} No undo, hints or warnings. The coach reviews the game after.</p>
           <div class="csrows"><button class="csrow" data-rv="ladder"><span>Ladder</span><span class="v">${CC_RK_HEAD.length} named bots${CS_CHEV}</span></button><button class="csrow" data-rv="hist"><span>History</span><span class="v">${R.n}${CS_CHEV}</span></button></div>`;
       }
       stage.innerHTML = `<div class="cc cc-lobby ccs rk">${modeSw()}${head}${body}</div>`;

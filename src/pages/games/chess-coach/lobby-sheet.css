@@ -23,7 +23,9 @@
 .ccav.lg{width:84px;height:84px}
 .ccav.xs{width:30px;height:30px}
 .ccav.xl b{font-size:56px}.ccav.lg b{font-size:34px}.ccav.xs b{font-size:12px}
-.ccav.xl .trk,.ccav.xl .arc{stroke-width:1.4}.ccav.lg .trk,.ccav.lg .arc{stroke-width:2}
+/* the lobby shows faces plainly, without the rating ring the game bar uses */
+.ccs .ccav>svg:not(.bface){display:none}
+.ccs .ccav .bface{top:0;left:0;width:100%;height:100%}
 
 /* every bot in one row of small faces */
 .cspicks{display:flex;justify-content:space-between;gap:2px}
@@ -73,9 +75,10 @@ button.csrow{cursor:pointer}
 .ccs .rknote{text-align:left;font-size:12px}
 
 /* Ranked */
-.ccs .rkhead{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:16px}
+.ccs .rkhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ccs .rkhead .csbig{font-size:48px;line-height:1}
-.ccs .rkhead .cslbl{grid-column:1/-1;margin-top:4px}
+.ccs .rkhead .rkspark{flex-basis:100%;width:100%;height:28px}
+.ccs .csrows0{display:contents}
 .ccs .rkph{display:flex;align-items:baseline;justify-content:space-between;padding:0}
 .ccs .rkre{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);padding:8px 0}
 .ccs .rkpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin-top:-8px}
@@ -121,3 +124,4 @@ html[data-skin]:not(#x) .ccs .csname{font-weight:700;letter-spacing:0}
 .les .lesseg span{font-family:var(--f-mono);font-size:12px;letter-spacing:0;text-transform:none;padding:4px 0;border:0;border-radius:0;background:none;color:var(--muted)}
 .les .lesseg span.on{background:none;color:var(--ink);font-weight:600}
 .les .lesseg span.at,.les .lesseg span.on.at{background:none;color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.ccs .lescat .nm em{display:none}

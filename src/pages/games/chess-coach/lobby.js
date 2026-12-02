@@ -25,7 +25,7 @@
         : f ? `Focus: <b>${f.n.toLowerCase()}</b>.${f.ex} ${tipFor(f.k)}`
         : "";
       // the opponent: a big face, name and rating (Dylan picked design D, "Portrait sheet", 2026-12-02)
-      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b, "xl")}<div class="cshero-t"><span class="cslbl">Your opponent${b.id === recId ? ` · <i>good match</i>` : ""}</span><b class="csname">${esc(b.name)}</b><span class="csbig">${b.id === "mirror" ? "≈" : ""}${r}</span><p>${esc(b.tag)}</p></div>`; };
+      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b, "xl")}<div class="cshero-t"><span class="cslbl">Your opponent</span><b class="csname">${esc(b.name)}</b><span class="csbig">${b.id === "mirror" ? "≈" : ""}${r}</span><p>${esc(b.tag)}</p></div>`; };
       const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="cspick" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${esc(b.name)}, ${r}">${avatar(b, "xs")}<em>${r}</em></button>`; };
       const rec = b => { const g = C.games.filter(x => !x.rk && x.bot === b.id), w = g.filter(x => x.res === "win").length, l = g.filter(x => x.res === "loss").length; return g.length ? `You ${w}-${g.length - w - l}-${l} against ${esc(b.name)}` : `First game against ${esc(b.name)}`; };
       const cells = () => [["color", "Play as"], ["clock", "Clock"], ["watch", "Coach"]].map(([k, l]) => csCellK(k, l)).join("");

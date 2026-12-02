@@ -1575,7 +1575,9 @@ html.lay-d .cat{margin-top:22px}
 .ccav.lg{width:84px;height:84px}
 .ccav.xs{width:30px;height:30px}
 .ccav.xl b{font-size:56px}.ccav.lg b{font-size:34px}.ccav.xs b{font-size:12px}
-.ccav.xl .trk,.ccav.xl .arc{stroke-width:1.4}.ccav.lg .trk,.ccav.lg .arc{stroke-width:2}
+/* the lobby shows faces plainly, without the rating ring the game bar uses */
+.ccs .ccav>svg:not(.bface){display:none}
+.ccs .ccav .bface{top:0;left:0;width:100%;height:100%}
 
 /* every bot in one row of small faces */
 .cspicks{display:flex;justify-content:space-between;gap:2px}
@@ -1625,9 +1627,10 @@ button.csrow{cursor:pointer}
 .ccs .rknote{text-align:left;font-size:12px}
 
 /* Ranked */
-.ccs .rkhead{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:16px}
+.ccs .rkhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ccs .rkhead .csbig{font-size:48px;line-height:1}
-.ccs .rkhead .cslbl{grid-column:1/-1;margin-top:4px}
+.ccs .rkhead .rkspark{flex-basis:100%;width:100%;height:28px}
+.ccs .csrows0{display:contents}
 .ccs .rkph{display:flex;align-items:baseline;justify-content:space-between;padding:0}
 .ccs .rkre{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);padding:8px 0}
 .ccs .rkpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin-top:-8px}
@@ -1673,6 +1676,20 @@ html[data-skin]:not(#x) .ccs .csname{font-weight:700;letter-spacing:0}
 .les .lesseg span{font-family:var(--f-mono);font-size:12px;letter-spacing:0;text-transform:none;padding:4px 0;border:0;border-radius:0;background:none;color:var(--muted)}
 .les .lesseg span.on{background:none;color:var(--ink);font-weight:600}
 .les .lesseg span.at,.les .lesseg span.on.at{background:none;color:var(--red);box-shadow:inset 0 -2px 0 var(--red)}
+.ccs .lescat .nm em{display:none}
+.ccav{background:none}
+.ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%;color:var(--red)}
+.bface{display:block}
+.bface .fgk{display:none}
+html[data-theme="dark"] .bface .fbg{fill:#26262C}
+html[data-theme="dark"] .bface .fsh{fill:#3A3A42}
+html[data-skin="greek"] .bface{color:#E3B260}
+html[data-skin="greek"] .bface .fbg{fill:#16100C}
+html[data-skin="greek"] .bface .fsk,html[data-skin="greek"] .bface .fsh,html[data-skin="greek"] .bface .fmr{fill:#C4683C}
+html[data-skin="greek"] .bface .fhr{fill:#16100C;stroke:#16100C}
+html[data-skin="greek"] .bface .fsh2,html[data-skin="greek"] .bface .fcl{fill:#16100C;stroke:#C4683C}
+html[data-skin="greek"] .bface .fcl2,html[data-skin="greek"] .bface .fsd{stroke:#16100C}
+html[data-skin="greek"] .bface .fgk{display:inline}
 /* ===== v44 polish: per-game looks ===== */
 :root{--key1:#2A2A31;--key2:#141418;--key-edge:#050507;--key-ink:#F4F4F6;--plate1:#1F1F25;--plate2:#0E0E11;--plate-ink:#F4F4F6;
   --rg0:#E3DACB;--rg1:#CBD9CC;--rg2:#C9D4E0;--rg3:#E5CDC3;--rg4:#D8D8DE;--rg5:#CFE0E1;--rg6:#D9D1E3;--rg7:#E8DBB3;
@@ -3330,6 +3347,144 @@ function ccRkMatch(elo, recent) {
 }
 const ccRkExp = (me, opp) => 1 / (1 + Math.pow(10, (opp - me) / 400));
 const ccRkK = n => n < 20 ? 40 : 20;
+const CC_FACE_NAMES = {
+  m: "Abel Anselm Arlo Basil Cael Cato Dorian Elio Emmett Flint Gideon Hale Ivo Jasper Leif Linus Milo Nico Oren Silas Soren Teo Viggo Zane Ansel Dex Gus Idris Bram Otto Atlas Corvin Orrin Halden",
+  f: "Beatrix Blythe Calla Dara Delphine Edda Fenna Greer Ilsa Kaia Maren Nadia Odile Petra Rhea Saskia Talia Thea Ulla Willa Yara Coral Esme Faye Hazel Juniper Juno Mira Tess Ines Tamsin Vesper",
+};
+// first name -> "m" | "f" | "" (either)
+function ccFaceLean(name) {
+  const first = String(name || "").split(" ")[0];
+  for (const k of ["m", "f"]) if (CC_FACE_NAMES[k].split(" ").includes(first)) return k;
+  return "";
+}
+// hand-picked features for named bots (any key left out stays random). Keys match bot-face.js:
+// hair: crop part long bun curl bald buzz bob tall; glasses, beard, stache: true/false; age: 0 young .. 2 old
+const CC_FACE_FIX = {
+  pip: { hair: "tall", glasses: false, beard: false, age: 0 },
+  bram: { hair: "crop", beard: false },
+  juno: { hair: "bun", glasses: false },
+  otto: { hair: "part", stache: true, glasses: true },
+  mira: { hair: "long", glasses: true, beard: false },
+  wren: { hair: "bob", glasses: false },
+  vale: { hair: "part", glasses: false, beard: true },
+  atlas: { hair: "bald", glasses: true, beard: true, age: 2 },
+  rkh0: { hair: "curl", glasses: false, age: 0 },   // Tess 100
+  rkh1: { hair: "buzz", age: 0 },                   // Moss 300
+  rkh2: { hair: "tall", age: 0 },                   // Kip 500
+  rkh12: { hair: "crop", glasses: true },           // Kestrel 2500
+  rkh13: { hair: "bald", glasses: true, age: 2 },   // Monolith 2800
+  rkh14: { hair: "buzz", glasses: false, age: 2 },  // Apex 3000
+};
+let ccFaceN = 0; // makes each clip-path id unique on the page
+function ccFaceHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const CC_FACE_SKIN = ["#F2D6C2", "#E6BD9C", "#CF9A74", "#AE7752", "#87593B", "#5F3F2B"];
+const CC_FACE_HAIR = ["#1B1B1F", "#3A2A20", "#5E4330", "#8C6440", "#C9A56B", "#7A2E1C"];
+const CC_FACE_GREY = ["#B9B9BF", "#D8D8DC", "#8E8E95"];
+
+// pick every feature. The random numbers are always drawn in the same order, so a hand-picked
+// feature (CC_FACE_FIX) never changes the rest of the face.
+function ccFaceLook(b) {
+  const rnd = ccRkRng(ccFaceHash("p:" + b.id)), R = b.r || 1000, lean = ccFaceLean(b.name);
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const weighted = pairs => { let s = 0; pairs.forEach(p => s += p[1]); let x = rnd() * s; for (const p of pairs) if ((x -= p[1]) < 0) return p[0]; return pairs[0][0]; };
+  const fix = CC_FACE_FIX[b.id] || {};
+  const ageRoll = rnd(), age = fix.age != null ? fix.age : R >= 2000 ? (ageRoll < .55 ? 2 : 1) : R >= 1500 ? (ageRoll < .2 ? 2 : 1) : R < 600 ? 0 : 1;
+  const L = {
+    skin: pick(CC_FACE_SKIN),
+    hairC: age === 2 ? pick(CC_FACE_GREY) : pick(CC_FACE_HAIR),
+    shape: pick(["oval", "round", "long", "square"]),
+    hair: weighted(lean === "m" ? [["crop", 3], ["part", 3], ["buzz", 2], ["curl", 1.5], ["tall", 1], ["bald", R > 1600 ? 2 : .5]]
+      : lean === "f" ? [["long", 3], ["bob", 2.5], ["bun", 2], ["curl", 1.5], ["part", 1.5], ["crop", .8]]
+      : [["crop", 2], ["part", 2], ["long", 1.5], ["bun", 1], ["curl", 1.5], ["buzz", 1.2], ["bob", 1.5], ["tall", 1], ["bald", .4]]),
+    beard: lean !== "f" && rnd() < (lean === "m" ? .28 : .08),
+    stache: lean !== "f" && rnd() < .14,
+    glasses: rnd() < (R > 1800 ? .35 : .18),
+    glassSq: rnd() < .5, glassRed: rnd() < .5,
+    earring: rnd() < .14,
+    eyes: pick(["dot", "dot", "dot", "lid", "calm"]),
+    brow: (rnd() - .5) * 1.6, browY: rnd(),
+    mouth: pick(["smile", "flat", "smirk", "smile", "open"]),
+    collar: pick(["crew", "v", "coll", "turtle"]),
+    eyeGap: 4.6 + rnd() * .8, fringe: rnd(), partSide: rnd() < .5 ? -1 : 1, bunX: (rnd() - .5) * 6,
+    curls: Array.from({ length: 11 }, () => 4 + rnd() * 1.6),
+    age,
+  };
+  Object.assign(L, fix);
+  if (L.beard) L.stache = false;
+  if (fix.age === 2 && !fix.hairC) L.hairC = CC_FACE_GREY[ccFaceHash(b.id) % 3];
+  return L;
+}
+
+// the hair, in two layers: behind the head and over the forehead
+function ccFaceHair(L, cx, cy, rx, ry) {
+  const top = cy - ry, h = `class="fhr" fill="${L.hairC}"`;
+  let back = "", front = "";
+  const capY = cy - 3 - L.fringe * 3;
+  const cap = (op, lift) => `<path ${h} opacity="${op}" d="M${cx - rx - .6} ${capY + 3} C${cx - rx - 1} ${top - 4 - lift} ${cx + rx + 1} ${top - 4 - lift} ${cx + rx + .6} ${capY + 3} C${cx + rx * .5} ${capY - 4} ${cx - rx * .3} ${capY - 3} ${cx - rx - .6} ${capY + 3}Z"/>`;
+  if (L.hair === "long") back = `<path ${h} d="M${cx - rx - 3} ${cy - 2} C${cx - rx - 3} ${top - 6} ${cx + rx + 3} ${top - 6} ${cx + rx + 3} ${cy - 2} L${cx + rx + 4} ${cy + 17} Q${cx} ${cy + 21} ${cx - rx - 4} ${cy + 17}Z"/>`;
+  if (L.hair === "bob") back = `<path ${h} d="M${cx - rx - 3} ${cy} C${cx - rx - 3} ${top - 6} ${cx + rx + 3} ${top - 6} ${cx + rx + 3} ${cy} L${cx + rx + 3} ${cy + 8} L${cx - rx - 3} ${cy + 8}Z"/>`;
+  if (L.hair === "bun") back = `<circle ${h} cx="${cx + L.bunX}" cy="${top - 2}" r="5.5"/>`;
+  if (L.hair === "curl") L.curls.forEach((r, i) => { const a = Math.PI * (1.05 + i * .09); back += `<circle ${h} cx="${(cx + Math.cos(a) * (rx + 1.5)).toFixed(1)}" cy="${(cy - 3 + Math.sin(a) * (ry + 1)).toFixed(1)}" r="${r.toFixed(1)}"/>`; });
+  if (["crop", "long", "bun", "bob"].includes(L.hair)) front = cap(1, 0);
+  if (L.hair === "curl") front = cap(1, 1);
+  if (L.hair === "buzz") front = cap(.55, -1);
+  if (L.hair === "part") { const s = L.partSide; front = `<path ${h} d="M${cx - rx - .6} ${cy + 1} C${cx - rx - 1} ${top - 5} ${cx + rx + 1} ${top - 5} ${cx + rx + .6} ${cy + 1} C${cx + s * rx * .9} ${top + 4} ${cx + s * 3} ${top + 6} ${cx - s * 2} ${top + 2} C${cx - s * rx * .7} ${top + 6} ${cx - s * rx} ${cy - 4} ${cx - rx - .6} ${cy + 1}Z"/>`; }
+  if (L.hair === "tall") front = `<path ${h} d="M${cx - rx} ${cy - 2} C${cx - rx - 1} ${top - 12} ${cx + rx + 1} ${top - 12} ${cx + rx} ${cy - 2} C${cx + 4} ${top + 2} ${cx - 4} ${top + 2} ${cx - rx} ${cy - 2}Z"/>`;
+  if (L.hair === "bald") front = `<path ${h} d="M${cx - rx - .3} ${cy + 2} Q${cx - rx - 1} ${cy - 6} ${cx - rx + 3} ${cy - 9} L${cx - rx + 2} ${cy + 2}Z M${cx + rx + .3} ${cy + 2} Q${cx + rx + 1} ${cy - 6} ${cx + rx - 3} ${cy - 9} L${cx + rx - 2} ${cy + 2}Z"/>`;
+  return [back, front];
+}
+
+// eyes, brows, glasses, nose, mouth, beard
+function ccFaceFeatures(L, cx, cy, rx, ry) {
+  const ey = cy + 1, ex = L.eyeGap, ink = `class="fik"`, line = `${ink} fill="none" stroke="#17171B" stroke-width="1.2" stroke-linecap="round"`;
+  const eye = x => L.eyes === "dot" ? `<circle class="fik" fill="#17171B" cx="${x}" cy="${ey}" r="1.35"/>`
+    : L.eyes === "lid" ? `<path ${line} d="M${x - 1.8} ${ey} Q${x} ${ey - 1.6} ${x + 1.8} ${ey}"/><circle class="fik" fill="#17171B" cx="${x}" cy="${ey + .3}" r=".9"/>`
+    : `<path ${line} d="M${x - 1.8} ${ey} Q${x} ${ey + 1.4} ${x + 1.8} ${ey}"/>`;
+  const by = ey - 4 - L.browY, bt = L.brow;
+  let s = `<path ${line} opacity=".8" d="M${cx - ex - 2} ${by + bt} L${cx - ex + 2} ${by - bt}M${cx + ex - 2} ${by - bt} L${cx + ex + 2} ${by + bt}"/>` + eye(cx - ex) + eye(cx + ex);
+  if (L.glasses) {
+    const g = `fill="none" stroke-width="1.15" ${L.glassRed ? `class="fac" stroke="currentColor"` : `class="fik" stroke="#17171B"`}`;
+    s += L.glassSq
+      ? `<g ${g}><rect x="${cx - ex - 3}" y="${ey - 2.6}" width="6" height="5" rx="1.4"/><rect x="${cx + ex - 3}" y="${ey - 2.6}" width="6" height="5" rx="1.4"/><path d="M${cx - ex + 3} ${ey - .8} Q${cx} ${ey - 2} ${cx + ex - 3} ${ey - .8}"/></g>`
+      : `<g ${g}><circle cx="${cx - ex}" cy="${ey}" r="3.2"/><circle cx="${cx + ex}" cy="${ey}" r="3.2"/><path d="M${cx - ex + 3.2} ${ey - .6} Q${cx} ${ey - 2} ${cx + ex - 3.2} ${ey - .6}"/></g>`;
+  }
+  s += `<path class="fsd" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M${cx + .3} ${ey + 1.5} L${cx - 1.2} ${ey + 5.5} L${cx + .8} ${ey + 5.8}"/>`;
+  const my = ey + 9 + (ry - 13) * .4;
+  if (L.beard) s += `<path class="fhr" fill="${L.hairC}" d="M${cx - rx + .3} ${ey + 5.5} Q${cx - rx + 1} ${cy + ry + 3} ${cx} ${cy + ry + 3} Q${cx + rx - 1} ${cy + ry + 3} ${cx + rx - .3} ${ey + 5.5} L${cx + rx - 2.5} ${ey + 6} Q${cx + 4} ${my - 2.6} ${cx} ${my - 2.2} Q${cx - 4} ${my - 2.6} ${cx - rx + 2.5} ${ey + 6}Z"/>`;
+  if (L.stache) s += `<path class="fhr" fill="${L.hairC}" stroke="${L.hairC}" stroke-width="1.2" stroke-linejoin="round" d="M${cx - 4} ${my - 1} Q${cx} ${my - 3.6} ${cx + 4} ${my - 1} Q${cx} ${my - 2} ${cx - 4} ${my - 1}Z"/>`;
+  s += L.mouth === "smile" ? `<path ${line} d="M${cx - 3} ${my - .5} Q${cx} ${my + 2} ${cx + 3} ${my - .5}"/>`
+    : L.mouth === "flat" ? `<path ${line} d="M${cx - 2.5} ${my} H${cx + 2.5}"/>`
+    : L.mouth === "smirk" ? `<path ${line} d="M${cx - 2.5} ${my} Q${cx + 1} ${my + .6} ${cx + 3} ${my - 1.2}"/>`
+    : `<ellipse class="fik" fill="#17171B" cx="${cx}" cy="${my}" rx="1.6" ry="1.1"/>`;
+  if (L.age === 2) s += `<path class="fsd" stroke="rgba(0,0,0,.18)" stroke-width=".9" stroke-linecap="round" d="M${cx - ex - 3.5} ${ey + 2.5} l-1.2 .8M${cx + ex + 3.5} ${ey + 2.5} l1.2 .8"/>`;
+  return s;
+}
+
+// shoulders, collar and neck
+function ccFaceBody(L, cx, cy, ry) {
+  const sy = cy + ry + 3, sk = `class="fsk" fill="${L.skin}"`;
+  let s = `<path ${sk} d="M${cx - 4.5} ${cy + ry - 4} V${cy + ry + 6} H${cx + 4.5} V${cy + ry - 4}Z"/>`
+    + `<path class="fsd" fill="rgba(0,0,0,.18)" d="M${cx - 4.5} ${cy + ry - 1} Q${cx} ${cy + ry + 3} ${cx + 4.5} ${cy + ry - 1} V${cy + ry + 1} Q${cx} ${cy + ry + 4} ${cx - 4.5} ${cy + ry + 1}Z"/>`
+    + `<path class="fsh" fill="#2A2A30" d="M6 66 C7 ${sy + 6} 16 ${sy} ${cx - 6} ${sy} H${cx + 6} C48 ${sy} 57 ${sy + 6} 58 66Z"/>`;
+  if (L.collar === "v") s += `<path ${sk} d="M${cx - 5.5} ${sy} L${cx} ${sy + 7} L${cx + 5.5} ${sy}Z"/>`;
+  if (L.collar === "turtle") s += `<rect class="fsh fsh2" fill="#2A2A30" stroke="rgba(255,255,255,.12)" stroke-width=".8" x="${cx - 6}" y="${sy - 3}" width="12" height="5" rx="2"/>`;
+  if (L.collar === "coll") s += `<path class="fcl" fill="#F4F4F5" d="M${cx - 6} ${sy} L${cx - 1} ${sy + 5} L${cx - 3} ${sy + 7}Z M${cx + 6} ${sy} L${cx + 1} ${sy + 5} L${cx + 3} ${sy + 7}Z"/>`;
+  if (L.collar === "crew") s += `<path class="fcl2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" d="M${cx - 6} ${sy} Q${cx} ${sy + 4} ${cx + 6} ${sy}"/>`;
+  return s + `<path class="fgk" fill="none" stroke="#16100C" stroke-width="1" stroke-dasharray="2 2" d="M10 62 Q${cx} 56 54 62"/>`;
+}
+
+// the whole face. Mirror (plays at your own rating) gets a blank silvered head instead.
+function ccBotFace(b) {
+  const id = "ccf" + (++ccFaceN), clip = `<defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs>`;
+  if (b.id === "mirror") return `<svg class="bface mirror" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/><path class="fsh" fill="#2A2A30" d="M6 66 C7 52 16 47 26 47 H38 C48 47 57 52 58 66Z"/><ellipse class="fmr" fill="#B9B9C2" cx="32" cy="29" rx="12" ry="14"/><path fill="#fff" opacity=".55" d="M24 20 L30 16 L22 38 L19 34Z"/></g></svg>`;
+  const L = ccFaceLook(b), cx = 32, cy = 29;
+  const rx = { oval: 11.5, round: 12.5, long: 10.8, square: 12 }[L.shape], ry = { oval: 14, round: 13, long: 15, square: 13.5 }[L.shape];
+  const sk = `class="fsk" fill="${L.skin}"`;
+  const head = L.shape === "square" ? `<rect ${sk} x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" rx="${rx * .8}"/>` : `<ellipse ${sk} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  const ears = `<circle ${sk} cx="${cx - rx}" cy="${cy + 2}" r="2.6"/><circle ${sk} cx="${cx + rx}" cy="${cy + 2}" r="2.6"/>` + (L.earring ? `<circle class="fac" fill="currentColor" cx="${cx - rx - .3}" cy="${cy + 5}" r="1"/>` : "");
+  const [back, front] = ccFaceHair(L, cx, cy, rx, ry);
+  return `<svg class="bface" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/>${back}${ccFaceBody(L, cx, cy, ry)}${ears}${head}${front}${ccFaceFeatures(L, cx, cy, rx, ry)}</g></svg>`;
+}
 // v104 Glicko rating for ranked (like chess.com): a rating deviation (RD) says how sure the app is of your rating.
 // New players start at RD 350 so early results move the rating a lot; each game lowers RD toward 50 (about +-8 a game).
 // RD drifts back up while you don't play ranked (50 -> 350 over about two years).
@@ -5058,13 +5213,14 @@ G({
     const meta = () => ctx.meta("");
     const avatar = (b, cls = "") => {
       const r = b.id === "mirror" ? (C.rating ? myElo() : 800) : b.r, f = Math.min(1, (r - 200) / 2200), L = 2 * Math.PI * 21;
-      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg><b>${b.id === "mirror" ? "≈" : b.name[0]}</b></span>`;
+      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg>${ccBotFace(b)}</span>`;
     };
     // the lobby's settings strip, play key and row arrow (design D, 2026-12-02): tap a setting to step to its next value
     const CS_OPTS = { color: [["w", "White"], ["r", "Random"], ["b", "Black"]], clock: CC_CLOCKS.map(c => [c.k, c.k === "off" ? "None" : c.label]), watch: [[true, "On"], [false, "Off"]], rkpace: [["human", "Human"], ["fast", "Fast"]] };
     const csVal = k => k === "rkpace" ? (C.set.rkpace === "fast" ? "fast" : "human") : C.set[k];
     const csCell = (k, label, v) => `<button class="cscell" data-cyc="${k}" aria-label="${label}: ${v}. Tap to change"><em>${label}</em>${v}</button>`;
     const csCellK = (k, label) => csCell(k, label, (CS_OPTS[k].find(o => String(o[0]) === String(csVal(k))) || CS_OPTS[k][0])[1]);
+    const csRowK = (k, label) => `<button class="csrow" data-cyc="${k}"><span>${label}</span><span class="v">${(CS_OPTS[k].find(o => String(o[0]) === String(csVal(k))) || CS_OPTS[k][0])[1]}</span></button>`;
     const csCycle = k => { const o = CS_OPTS[k], i = o.findIndex(x => String(x[0]) === String(csVal(k))); C.set[k] = o[(i + 1) % o.length][0]; Store.saveLocal(); };
     const CS_CHEV = `<svg class="cschev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const csKey = (a, label, sub, id) => `<button class="cskey" data-a="${a}"><span${id ? ` id="${id}"` : ""}>${label}${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>`;
@@ -5104,7 +5260,7 @@ G({
         : f ? `Focus: <b>${f.n.toLowerCase()}</b>.${f.ex} ${tipFor(f.k)}`
         : "";
       // the opponent: a big face, name and rating (Dylan picked design D, "Portrait sheet", 2026-12-02)
-      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b, "xl")}<div class="cshero-t"><span class="cslbl">Your opponent${b.id === recId ? ` · <i>good match</i>` : ""}</span><b class="csname">${esc(b.name)}</b><span class="csbig">${b.id === "mirror" ? "≈" : ""}${r}</span><p>${esc(b.tag)}</p></div>`; };
+      const hero = b => { const r = b.id === "mirror" ? myElo() : b.r; return `${avatar(b, "xl")}<div class="cshero-t"><span class="cslbl">Your opponent</span><b class="csname">${esc(b.name)}</b><span class="csbig">${b.id === "mirror" ? "≈" : ""}${r}</span><p>${esc(b.tag)}</p></div>`; };
       const chip = b => { const r = b.id === "mirror" ? myElo() : b.r; return `<button class="cspick" data-bot="${b.id}" aria-pressed="${set.bot === b.id}" aria-label="${esc(b.name)}, ${r}">${avatar(b, "xs")}<em>${r}</em></button>`; };
       const rec = b => { const g = C.games.filter(x => !x.rk && x.bot === b.id), w = g.filter(x => x.res === "win").length, l = g.filter(x => x.res === "loss").length; return g.length ? `You ${w}-${g.length - w - l}-${l} against ${esc(b.name)}` : `First game against ${esc(b.name)}`; };
       const cells = () => [["color", "Play as"], ["clock", "Clock"], ["watch", "Coach"]].map(([k, l]) => csCellK(k, l)).join("");
@@ -5148,15 +5304,14 @@ G({
     // the picked opponent's file: style, pace, what a win or loss is worth, then your settings
     function rkSpec(R, b) {
       const [w, , l] = rkPts(R, b), row = (k, v) => `<div class="csrow"><span>${k}</span><span class="v">${v}</span></div>`;
-      return row("Style", esc(b.styleName)) + (C.set.rkpace === "fast" ? "" : row("Thinks", esc(ccTempo(b).label))) + row("Win · loss", `+${w} · ${l}`)
-        + `<p class="cstag">${esc(b.tag)}</p>`;
+      return row("Style", esc(b.styleName)) + row("Win · loss", `+${w} · ${l}`);
     }
     function lobbyR() {
       const R = rkState(); meta(); const cur = C.cur && C.cur.ranked ? C.cur : null;
       if (!R.opp || R.opp.length !== 3 || R.opp.some(id => !ccRkBot(id))) { R.opp = ccRkMatch(R.elo, R.recent); Store.saveLocal(); }
       if (!R.sel || !R.opp.includes(R.sel)) R.sel = R.opp[1];
       const left = ccGlLeft(ccGlRd(R));
-      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span>${rkSpark(R.hist)}<span class="cslbl">${left ? `Provisional · about ${left} game${left === 1 ? "" : "s"} to settle` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span></div>`;
+      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span><span class="cslbl">${left ? `Provisional · ${Math.min(R.n, 10)} of 10` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span>${rkSpark(R.hist)}</div>`;
       let body = "";
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
@@ -5172,10 +5327,8 @@ G({
         const sel = ccBot(R.sel), set = C.set;
         body = `<div class="rkph"><span class="cslbl">Near your rating</span><button class="rkre" data-a="reroll">New opponents</button></div>
           <div class="rkpick" role="group" aria-label="Opponents">${R.opp.map(id => rkRow(R, ccBot(id), id === R.sel)).join("")}</div>
-          <div class="csrows" id="rkspec">${rkSpec(R, sel)}</div>
-          <div class="csstrip">${csCellK("color", "Play as")}${csCellK("rkpace", "Bot pace")}</div>
+          <div class="csrows"><div id="rkspec" class="csrows0">${rkSpec(R, sel)}</div>${csRowK("color", "Play as")}${csRowK("rkpace", "Bot pace")}</div>
           ${csKey("rkplay", `Play ${esc(sel.name)}`, "Ranked · 10 min · no help", "rkgo")}
-          <p class="rknote">${set.rkpace === "fast" ? "Bots move right away." : "Bots take their time like people at their rating do."} No undo, hints or warnings. The coach reviews the game after.</p>
           <div class="csrows"><button class="csrow" data-rv="ladder"><span>Ladder</span><span class="v">${CC_RK_HEAD.length} named bots${CS_CHEV}</span></button><button class="csrow" data-rv="hist"><span>History</span><span class="v">${R.n}${CS_CHEV}</span></button></div>`;
       }
       stage.innerHTML = `<div class="cc cc-lobby ccs rk">${modeSw()}${head}${body}</div>`;
@@ -10165,7 +10318,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 146;
+window.IQM_VERSION = 147;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
