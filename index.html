@@ -8663,7 +8663,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 142;
+window.IQM_VERSION = 143;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -9202,15 +9202,16 @@ const Reminder = (() => {
   const repaint = () => { try { if (!Chrome.els.sheet.hidden) Chrome.openSheet(); } catch (e) {} };
 
   // turning it on must start inside the tap (iPhone only shows the permission question then)
-  function turnOn() {
-    if (busy) return; busy = true; note = "Turning on…"; repaint();
+  const undecided = () => get().on === undefined;
+  function turnOn(quiet) {
+    if (busy) return; busy = true; if (!quiet) { note = "Turning on…"; repaint(); }
     const ask = Notification.permission === "default" ? Notification.requestPermission() : Promise.resolve(Notification.permission);
     ask.then(p => {
       if (p !== "granted") throw Object.assign(new Error("denied"), { denied: true });
       return sub();
-    }).then(s => post("/push/sub", Object.assign({ sub: s.toJSON(), hour: HOUR, hello: 1 }, status())))
+    }).then(s => post("/push/sub", Object.assign({ sub: s.toJSON(), hour: HOUR, hello: quiet ? 0 : 1 }, status())))
       .then(() => { put({ on: true, at: Date.now() }); note = ""; })
-      .catch(e => { put({ on: false }); note = e.denied ? "Notifications are off for IQ Maxing. Turn them on in iPhone Settings > Notifications." : "Couldn't turn it on. Check your connection and try again."; })
+      .catch(e => { if (e.denied || !quiet) put({ on: false }); if (quiet) return; note = e.denied ? "Notifications are off for IQ Maxing. Turn them on in iPhone Settings > Notifications." : "Couldn't turn it on. Check your connection and try again."; })
       .finally(() => { busy = false; repaint(); });
   }
   function turnOff() {
@@ -9231,8 +9232,20 @@ const Reminder = (() => {
     record = function () { const x = r0.apply(this, arguments); setTimeout(() => sync(true), 0); return x; };
     document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(false); });
     addEventListener("load", () => setTimeout(() => sync(false), 3000));
+    // on by default: ask once, on the first tap after a finished round (or quietly sign up if already allowed)
+    let armed = false;
+    const ask = () => { armed = false; if (undecided() && Notification.permission !== "denied") turnOn(true); };
+    const arm = () => {
+      if (!undecided() || armed) return;
+      if (Notification.permission === "denied") { put({ on: false }); return; }
+      if (Notification.permission === "granted") { turnOn(true); return; }
+      armed = true; setTimeout(() => document.addEventListener("click", ask, { capture: true, once: true }), 400);
+    };
+    const r1 = record;
+    record = function () { const x = r1.apply(this, arguments); arm(); return x; };
+    addEventListener("load", () => setTimeout(() => { if (undecided() && Notification.permission !== "default") arm(); }, 2000));
   }
-  return { can, on: () => !!get().on, turnOn, turnOff, note: () => note, busy: () => busy, HOUR };
+  return { can, on: () => !!get().on, shown: () => !!get().on || (undecided() && Notification.permission !== "denied"), turnOn, turnOff, note: () => note, busy: () => busy, HOUR };
 })();
 </script>
 <style>
@@ -10081,10 +10094,10 @@ html[data-skin]:not(#x) #minibar .mm i::before{background:linear-gradient(90deg,
     try {
       if (!Reminder.can()) return r;
       const sh = this.els.sheet, hap = sh.querySelector("[data-hap-set]"), after = hap && hap.closest(".srow"); if (!after || sh.querySelector("#remrow")) return r;
-      const on = Reminder.on() || Reminder.busy() ? "on" : "off", n = Reminder.note();
+      const on = Reminder.shown() || Reminder.busy() ? "on" : "off", n = Reminder.note();
       const b = (v, label) => `<button data-rem-set="${v}" aria-pressed="${v === on}">${label}</button>`;
       after.insertAdjacentHTML("afterend", `<div class="srow" id="remrow"><span>Reminder</span><div class="seg2">${b("on", "On")}${b("off", "Off")}</div><small class="remn${n ? " warn" : ""}" aria-live="polite">${n || "8 PM, only if your streak needs it"}</small></div>`);
-      sh.querySelectorAll("[data-rem-set]").forEach(x => x.addEventListener("click", ev => { ev.stopPropagation(); if (x.dataset.remSet === "on") { if (!Reminder.on()) Reminder.turnOn(); } else if (Reminder.on()) Reminder.turnOff(); }));
+      sh.querySelectorAll("[data-rem-set]").forEach(x => x.addEventListener("click", ev => { ev.stopPropagation(); if (x.dataset.remSet === "on") { if (!Reminder.on()) Reminder.turnOn(); } else Reminder.turnOff(); }));
     } catch (e) {}
     return r;
   };
