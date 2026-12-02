@@ -13,7 +13,7 @@
     const meta = () => C.rating && C.set.mode === "ranked" ? ctx.meta(`<span class="chip">Ranked <b>${myElo()}</b></span><span class="chip">Games <b>${rkState().n}</b></span>`) : ctx.meta(C.rating ? `<span class="chip">Practice</span><span class="chip">Games <b>${C.wdl[0] + C.wdl[1] + C.wdl[2]}</b></span>` : "");
     const avatar = (b, cls = "") => {
       const r = b.id === "mirror" ? (C.rating ? myElo() : 800) : b.r, f = Math.min(1, (r - 200) / 2200), L = 2 * Math.PI * 21;
-      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg><b>${b.id === "mirror" ? "≈" : b.name[0]}</b></span>`;
+      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg>${ccBotFace(b)}</span>`;
     };
     const coachAv = `<span class="ccoach-av" aria-hidden="true">${CC_FACE}</span>`;
     const clsMark = ccMark;

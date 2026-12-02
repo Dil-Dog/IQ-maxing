@@ -1,0 +1,117 @@
+/* ABOUT THIS FILE
+   Bot faces, part 2: draws a bot's face as a small SVG portrait. ccBotFace(bot) returns the SVG text.
+   Every feature (face shape, skin, hair, eyes, glasses, beard, clothes) is picked by a random number
+   generator seeded with the bot's id, so a bot always gets the same face, and a bot added later gets
+   one with no extra work. bot-face-looks.js nudges the picks; bot-face.css recolors the face for
+   dark mode and the Greek theme (red-figure pottery). Stronger bots lean older and greyer.
+*/
+let ccFaceN = 0; // makes each clip-path id unique on the page
+function ccFaceHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const CC_FACE_SKIN = ["#F2D6C2", "#E6BD9C", "#CF9A74", "#AE7752", "#87593B", "#5F3F2B"];
+const CC_FACE_HAIR = ["#1B1B1F", "#3A2A20", "#5E4330", "#8C6440", "#C9A56B", "#7A2E1C"];
+const CC_FACE_GREY = ["#B9B9BF", "#D8D8DC", "#8E8E95"];
+
+// pick every feature. The random numbers are always drawn in the same order, so a hand-picked
+// feature (CC_FACE_FIX) never changes the rest of the face.
+function ccFaceLook(b) {
+  const rnd = ccRkRng(ccFaceHash("p:" + b.id)), R = b.r || 1000, lean = ccFaceLean(b.name);
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const weighted = pairs => { let s = 0; pairs.forEach(p => s += p[1]); let x = rnd() * s; for (const p of pairs) if ((x -= p[1]) < 0) return p[0]; return pairs[0][0]; };
+  const fix = CC_FACE_FIX[b.id] || {};
+  const ageRoll = rnd(), age = fix.age != null ? fix.age : R >= 2000 ? (ageRoll < .55 ? 2 : 1) : R >= 1500 ? (ageRoll < .2 ? 2 : 1) : R < 600 ? 0 : 1;
+  const L = {
+    skin: pick(CC_FACE_SKIN),
+    hairC: age === 2 ? pick(CC_FACE_GREY) : pick(CC_FACE_HAIR),
+    shape: pick(["oval", "round", "long", "square"]),
+    hair: weighted(lean === "m" ? [["crop", 3], ["part", 3], ["buzz", 2], ["curl", 1.5], ["tall", 1], ["bald", R > 1600 ? 2 : .5]]
+      : lean === "f" ? [["long", 3], ["bob", 2.5], ["bun", 2], ["curl", 1.5], ["part", 1.5], ["crop", .8]]
+      : [["crop", 2], ["part", 2], ["long", 1.5], ["bun", 1], ["curl", 1.5], ["buzz", 1.2], ["bob", 1.5], ["tall", 1], ["bald", .4]]),
+    beard: lean !== "f" && rnd() < (lean === "m" ? .28 : .08),
+    stache: lean !== "f" && rnd() < .14,
+    glasses: rnd() < (R > 1800 ? .35 : .18),
+    glassSq: rnd() < .5, glassRed: rnd() < .5,
+    earring: rnd() < .14,
+    eyes: pick(["dot", "dot", "dot", "lid", "calm"]),
+    brow: (rnd() - .5) * 1.6, browY: rnd(),
+    mouth: pick(["smile", "flat", "smirk", "smile", "open"]),
+    collar: pick(["crew", "v", "coll", "turtle"]),
+    eyeGap: 4.6 + rnd() * .8, fringe: rnd(), partSide: rnd() < .5 ? -1 : 1, bunX: (rnd() - .5) * 6,
+    curls: Array.from({ length: 11 }, () => 4 + rnd() * 1.6),
+    age,
+  };
+  Object.assign(L, fix);
+  if (L.beard) L.stache = false;
+  if (fix.age === 2 && !fix.hairC) L.hairC = CC_FACE_GREY[ccFaceHash(b.id) % 3];
+  return L;
+}
+
+// the hair, in two layers: behind the head and over the forehead
+function ccFaceHair(L, cx, cy, rx, ry) {
+  const top = cy - ry, h = `class="fhr" fill="${L.hairC}"`;
+  let back = "", front = "";
+  const capY = cy - 3 - L.fringe * 3;
+  const cap = (op, lift) => `<path ${h} opacity="${op}" d="M${cx - rx - .6} ${capY + 3} C${cx - rx - 1} ${top - 4 - lift} ${cx + rx + 1} ${top - 4 - lift} ${cx + rx + .6} ${capY + 3} C${cx + rx * .5} ${capY - 4} ${cx - rx * .3} ${capY - 3} ${cx - rx - .6} ${capY + 3}Z"/>`;
+  if (L.hair === "long") back = `<path ${h} d="M${cx - rx - 3} ${cy - 2} C${cx - rx - 3} ${top - 6} ${cx + rx + 3} ${top - 6} ${cx + rx + 3} ${cy - 2} L${cx + rx + 4} ${cy + 17} Q${cx} ${cy + 21} ${cx - rx - 4} ${cy + 17}Z"/>`;
+  if (L.hair === "bob") back = `<path ${h} d="M${cx - rx - 3} ${cy} C${cx - rx - 3} ${top - 6} ${cx + rx + 3} ${top - 6} ${cx + rx + 3} ${cy} L${cx + rx + 3} ${cy + 8} L${cx - rx - 3} ${cy + 8}Z"/>`;
+  if (L.hair === "bun") back = `<circle ${h} cx="${cx + L.bunX}" cy="${top - 2}" r="5.5"/>`;
+  if (L.hair === "curl") L.curls.forEach((r, i) => { const a = Math.PI * (1.05 + i * .09); back += `<circle ${h} cx="${(cx + Math.cos(a) * (rx + 1.5)).toFixed(1)}" cy="${(cy - 3 + Math.sin(a) * (ry + 1)).toFixed(1)}" r="${r.toFixed(1)}"/>`; });
+  if (["crop", "long", "bun", "bob"].includes(L.hair)) front = cap(1, 0);
+  if (L.hair === "curl") front = cap(1, 1);
+  if (L.hair === "buzz") front = cap(.55, -1);
+  if (L.hair === "part") { const s = L.partSide; front = `<path ${h} d="M${cx - rx - .6} ${cy + 1} C${cx - rx - 1} ${top - 5} ${cx + rx + 1} ${top - 5} ${cx + rx + .6} ${cy + 1} C${cx + s * rx * .9} ${top + 4} ${cx + s * 3} ${top + 6} ${cx - s * 2} ${top + 2} C${cx - s * rx * .7} ${top + 6} ${cx - s * rx} ${cy - 4} ${cx - rx - .6} ${cy + 1}Z"/>`; }
+  if (L.hair === "tall") front = `<path ${h} d="M${cx - rx} ${cy - 2} C${cx - rx - 1} ${top - 12} ${cx + rx + 1} ${top - 12} ${cx + rx} ${cy - 2} C${cx + 4} ${top + 2} ${cx - 4} ${top + 2} ${cx - rx} ${cy - 2}Z"/>`;
+  if (L.hair === "bald") front = `<path ${h} d="M${cx - rx - .3} ${cy + 2} Q${cx - rx - 1} ${cy - 6} ${cx - rx + 3} ${cy - 9} L${cx - rx + 2} ${cy + 2}Z M${cx + rx + .3} ${cy + 2} Q${cx + rx + 1} ${cy - 6} ${cx + rx - 3} ${cy - 9} L${cx + rx - 2} ${cy + 2}Z"/>`;
+  return [back, front];
+}
+
+// eyes, brows, glasses, nose, mouth, beard
+function ccFaceFeatures(L, cx, cy, rx, ry) {
+  const ey = cy + 1, ex = L.eyeGap, ink = `class="fik"`, line = `${ink} fill="none" stroke="#17171B" stroke-width="1.2" stroke-linecap="round"`;
+  const eye = x => L.eyes === "dot" ? `<circle class="fik" fill="#17171B" cx="${x}" cy="${ey}" r="1.35"/>`
+    : L.eyes === "lid" ? `<path ${line} d="M${x - 1.8} ${ey} Q${x} ${ey - 1.6} ${x + 1.8} ${ey}"/><circle class="fik" fill="#17171B" cx="${x}" cy="${ey + .3}" r=".9"/>`
+    : `<path ${line} d="M${x - 1.8} ${ey} Q${x} ${ey + 1.4} ${x + 1.8} ${ey}"/>`;
+  const by = ey - 4 - L.browY, bt = L.brow;
+  let s = `<path ${line} opacity=".8" d="M${cx - ex - 2} ${by + bt} L${cx - ex + 2} ${by - bt}M${cx + ex - 2} ${by - bt} L${cx + ex + 2} ${by + bt}"/>` + eye(cx - ex) + eye(cx + ex);
+  if (L.glasses) {
+    const g = `fill="none" stroke-width="1.15" ${L.glassRed ? `class="fac" stroke="currentColor"` : `class="fik" stroke="#17171B"`}`;
+    s += L.glassSq
+      ? `<g ${g}><rect x="${cx - ex - 3}" y="${ey - 2.6}" width="6" height="5" rx="1.4"/><rect x="${cx + ex - 3}" y="${ey - 2.6}" width="6" height="5" rx="1.4"/><path d="M${cx - ex + 3} ${ey - .8} Q${cx} ${ey - 2} ${cx + ex - 3} ${ey - .8}"/></g>`
+      : `<g ${g}><circle cx="${cx - ex}" cy="${ey}" r="3.2"/><circle cx="${cx + ex}" cy="${ey}" r="3.2"/><path d="M${cx - ex + 3.2} ${ey - .6} Q${cx} ${ey - 2} ${cx + ex - 3.2} ${ey - .6}"/></g>`;
+  }
+  s += `<path class="fsd" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" d="M${cx + .3} ${ey + 1.5} L${cx - 1.2} ${ey + 5.5} L${cx + .8} ${ey + 5.8}"/>`;
+  const my = ey + 9 + (ry - 13) * .4;
+  if (L.beard) s += `<path class="fhr" fill="${L.hairC}" d="M${cx - rx + .3} ${ey + 5.5} Q${cx - rx + 1} ${cy + ry + 3} ${cx} ${cy + ry + 3} Q${cx + rx - 1} ${cy + ry + 3} ${cx + rx - .3} ${ey + 5.5} L${cx + rx - 2.5} ${ey + 6} Q${cx + 4} ${my - 2.6} ${cx} ${my - 2.2} Q${cx - 4} ${my - 2.6} ${cx - rx + 2.5} ${ey + 6}Z"/>`;
+  if (L.stache) s += `<path class="fhr" fill="${L.hairC}" stroke="${L.hairC}" stroke-width="1.2" stroke-linejoin="round" d="M${cx - 4} ${my - 1} Q${cx} ${my - 3.6} ${cx + 4} ${my - 1} Q${cx} ${my - 2} ${cx - 4} ${my - 1}Z"/>`;
+  s += L.mouth === "smile" ? `<path ${line} d="M${cx - 3} ${my - .5} Q${cx} ${my + 2} ${cx + 3} ${my - .5}"/>`
+    : L.mouth === "flat" ? `<path ${line} d="M${cx - 2.5} ${my} H${cx + 2.5}"/>`
+    : L.mouth === "smirk" ? `<path ${line} d="M${cx - 2.5} ${my} Q${cx + 1} ${my + .6} ${cx + 3} ${my - 1.2}"/>`
+    : `<ellipse class="fik" fill="#17171B" cx="${cx}" cy="${my}" rx="1.6" ry="1.1"/>`;
+  if (L.age === 2) s += `<path class="fsd" stroke="rgba(0,0,0,.18)" stroke-width=".9" stroke-linecap="round" d="M${cx - ex - 3.5} ${ey + 2.5} l-1.2 .8M${cx + ex + 3.5} ${ey + 2.5} l1.2 .8"/>`;
+  return s;
+}
+
+// shoulders, collar and neck
+function ccFaceBody(L, cx, cy, ry) {
+  const sy = cy + ry + 3, sk = `class="fsk" fill="${L.skin}"`;
+  let s = `<path ${sk} d="M${cx - 4.5} ${cy + ry - 4} V${cy + ry + 6} H${cx + 4.5} V${cy + ry - 4}Z"/>`
+    + `<path class="fsd" fill="rgba(0,0,0,.18)" d="M${cx - 4.5} ${cy + ry - 1} Q${cx} ${cy + ry + 3} ${cx + 4.5} ${cy + ry - 1} V${cy + ry + 1} Q${cx} ${cy + ry + 4} ${cx - 4.5} ${cy + ry + 1}Z"/>`
+    + `<path class="fsh" fill="#2A2A30" d="M6 66 C7 ${sy + 6} 16 ${sy} ${cx - 6} ${sy} H${cx + 6} C48 ${sy} 57 ${sy + 6} 58 66Z"/>`;
+  if (L.collar === "v") s += `<path ${sk} d="M${cx - 5.5} ${sy} L${cx} ${sy + 7} L${cx + 5.5} ${sy}Z"/>`;
+  if (L.collar === "turtle") s += `<rect class="fsh fsh2" fill="#2A2A30" stroke="rgba(255,255,255,.12)" stroke-width=".8" x="${cx - 6}" y="${sy - 3}" width="12" height="5" rx="2"/>`;
+  if (L.collar === "coll") s += `<path class="fcl" fill="#F4F4F5" d="M${cx - 6} ${sy} L${cx - 1} ${sy + 5} L${cx - 3} ${sy + 7}Z M${cx + 6} ${sy} L${cx + 1} ${sy + 5} L${cx + 3} ${sy + 7}Z"/>`;
+  if (L.collar === "crew") s += `<path class="fcl2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1" d="M${cx - 6} ${sy} Q${cx} ${sy + 4} ${cx + 6} ${sy}"/>`;
+  return s + `<path class="fgk" fill="none" stroke="#16100C" stroke-width="1" stroke-dasharray="2 2" d="M10 62 Q${cx} 56 54 62"/>`;
+}
+
+// the whole face. Mirror (plays at your own rating) gets a blank silvered head instead.
+function ccBotFace(b) {
+  const id = "ccf" + (++ccFaceN), clip = `<defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs>`;
+  if (b.id === "mirror") return `<svg class="bface mirror" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/><path class="fsh" fill="#2A2A30" d="M6 66 C7 52 16 47 26 47 H38 C48 47 57 52 58 66Z"/><ellipse class="fmr" fill="#B9B9C2" cx="32" cy="29" rx="12" ry="14"/><path fill="#fff" opacity=".55" d="M24 20 L30 16 L22 38 L19 34Z"/></g></svg>`;
+  const L = ccFaceLook(b), cx = 32, cy = 29;
+  const rx = { oval: 11.5, round: 12.5, long: 10.8, square: 12 }[L.shape], ry = { oval: 14, round: 13, long: 15, square: 13.5 }[L.shape];
+  const sk = `class="fsk" fill="${L.skin}"`;
+  const head = L.shape === "square" ? `<rect ${sk} x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" rx="${rx * .8}"/>` : `<ellipse ${sk} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  const ears = `<circle ${sk} cx="${cx - rx}" cy="${cy + 2}" r="2.6"/><circle ${sk} cx="${cx + rx}" cy="${cy + 2}" r="2.6"/>` + (L.earring ? `<circle class="fac" fill="currentColor" cx="${cx - rx - .3}" cy="${cy + 5}" r="1"/>` : "");
+  const [back, front] = ccFaceHair(L, cx, cy, rx, ry);
+  return `<svg class="bface" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/>${back}${ccFaceBody(L, cx, cy, ry)}${ears}${head}${front}${ccFaceFeatures(L, cx, cy, rx, ry)}</g></svg>`;
+}
