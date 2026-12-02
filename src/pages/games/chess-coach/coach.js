@@ -17,7 +17,8 @@ G({
 @include pages/games/chess-coach/lessons/lesson-board.js
 @include pages/games/chess-coach/lessons/lesson-learn.js
 @include pages/games/chess-coach/lessons/lesson-quiz.js
-    window.IQ_cc = { C, lobby, review, newGame, drill, Eng, lesHome, lesLearn, lesQuiz };
+@include pages/games/chess-coach/lessons/lesson-opening.js
+    window.IQ_cc = { C, lobby, review, newGame, drill, Eng, lesHome, lesLearn, lesQuiz, lesOpen, lesUnit, lobbyL };
     lobby();
   }
 });

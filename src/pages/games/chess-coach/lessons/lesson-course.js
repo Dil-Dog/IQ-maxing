@@ -1,10 +1,12 @@
 /* ABOUT THIS FILE
-   Chess lessons: the course outline. Five units, 36 lessons. Each lesson has a name, a one-line summary and
+   Chess lessons: the course outline. Seven units, 54 lessons. Each lesson has a name, a one-line summary and
    "look" (what to look for, said when a Try move misses). The teaching boards for each lesson are in the
-   lesson-steps-*.js files, and the practice puzzles in lesson-puzzles.js.
+   lesson-steps-*.js files, the opening lines in lesson-openings-*.js, and the practice puzzles in lesson-puzzles.js.
 */
 const CC_LES_UNITS = [
   { id: "basics", n: "The basics", d: "Checkmate, the special moves, and how to start a game." },
+  { id: "openings", n: "Openings", d: "Eight openings to play as White, every move explained." },
+  { id: "counter", n: "Counter-openings", d: "How to answer as Black, against 1.e4 and 1.d4." },
   { id: "tactics", n: "Tactics", d: "Short tricks that win material. Most games are decided by one of these." },
   { id: "mates", n: "Checkmate patterns", d: "The mating nets that come up again and again." },
   { id: "endgames", n: "Endgames", d: "Fewer pieces, sharper rules. Kings fight and pawns become queens." },
@@ -16,6 +18,24 @@ const CC_LES = [
   { id: "enpassant", u: "basics", n: "En passant", d: "A pawn that jumps past yours can still be taken.", look: "Did a pawn just jump two squares past one of yours?" },
   { id: "promote", u: "basics", n: "Promotion", d: "A pawn that reaches the last rank becomes a queen.", look: "Which pawn is closest to promoting, and what stops it?" },
   { id: "opening", u: "basics", n: "Opening principles", d: "Take the center, develop, castle early.", look: "Your opponent broke a rule of the opening. How do you punish it?" },
+  { id: "italian", u: "openings", n: "Italian Game", d: "1.e4 e5 2.Nf3 Nc6 3.Bc4. The bishop aims straight at f7.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "ruylopez", u: "openings", n: "Ruy Lopez", d: "3.Bb5. Pressure on the knight that guards e5, for a long, rich game.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "scotch", u: "openings", n: "Scotch Game", d: "3.d4. Open the center at once and play with free pieces.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "vienna", u: "openings", n: "Vienna Game", d: "2.Nc3. Develop first, then strike with f4.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "fourknights", u: "openings", n: "Four Knights", d: "Both sides bring out both knights. Simple, solid development.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "queensgambit", u: "openings", n: "Queen's Gambit", d: "1.d4 d5 2.c4. Offer a pawn to win the center.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "london", u: "openings", n: "London System", d: "d4, Bf4, e3, c3. One setup against almost anything.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "english", u: "openings", n: "English Opening", d: "1.c4. Control d5 from the side and keep the game flexible.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "sicilian", u: "counter", n: "Sicilian Defense", d: "1.e4 c5. Fight for the center from the side and play for a win.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "french", u: "counter", n: "French Defense", d: "1.e4 e6 2.d4 d5. A solid wall, then hit back at White's center.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "carokann", u: "counter", n: "Caro-Kann Defense", d: "1.e4 c6 2.d4 d5. Solid, with the light bishop out before e6.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "scandinavian", u: "counter", n: "Scandinavian Defense", d: "1.e4 d5. Challenge e4 at once.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "twoknights", u: "counter", n: "Two Knights Defense", d: "Against the Italian: 3...Nf6 hits e4 instead of waiting.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "qgd", u: "counter", n: "Queen's Gambit Declined", d: "1.d4 d5 2.c4 e6. Hold d5 and develop calmly.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "slav", u: "counter", n: "Slav Defense", d: "2...c6. Hold d5 and keep the light bishop free.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "kingsindian", u: "counter", n: "King's Indian Defense", d: "Let White build a center, then attack it.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "nimzo", u: "counter", n: "Nimzo-Indian Defense", d: "3...Bb4. Pin the knight and fight for e4.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "vslondon", u: "counter", n: "Against the London", d: "A setup that takes the sting out of White's system.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "hanging", u: "tactics", n: "Hanging pieces", d: "Take what's free, and keep your own pieces guarded.", look: "Find a piece that is attacked and not defended." },
   { id: "fork", u: "tactics", n: "Forks", d: "One piece attacks two at once.", look: "Which of your pieces can attack two things at once?" },
   { id: "pin", u: "tactics", n: "Pins", d: "A piece that can't move without exposing a bigger one.", look: "Look for two enemy pieces on one line, the bigger one behind." },
@@ -49,4 +69,5 @@ const CC_LES = [
   { id: "quiet", u: "attack", n: "Quiet moves", d: "Sometimes the best move is not a check or a capture.", look: "No check or capture works here. Look for a calm move with a big threat." },
 ];
 const CC_LES_STEPS = {};
+const CC_LES_OPEN = {};
 const ccLes = id => CC_LES.find(l => l.id === id);
