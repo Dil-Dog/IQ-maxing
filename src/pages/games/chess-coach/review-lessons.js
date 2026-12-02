@@ -1,7 +1,8 @@
 /* ABOUT THIS FILE
    Chess Coach: which lesson covers a mistake. The game review reads the coach's words about a move (what it
    allowed, and what the better move did) plus the position, and names the lesson that teaches that idea.
-   Also finds the opening lesson whose lines the game followed.
+   Quiet mistakes with no tactic are read off the board (positional-lessons.js). Also finds the opening lesson
+   whose lines the game followed.
 */
 // [pattern in the coach's words, lesson id], checked in order
 const CC_LES_HINTS = [
@@ -11,9 +12,11 @@ const CC_LES_HINTS = [
   [/was guarding/, "removedef"], [/for free|Nothing guards|isn't guarded enough|A cheaper piece can take|forgets to take back|doesn't work\. After/, "hanging"],
   [/shield .* king|start an attack/, "defense"], [/queen comes out early/, "opening"], [/threatens .*can't stop it/, "quiet"],
 ];
-// the lesson for one mistake: t = what the coach said, fen = the position before it, ply = move index from 0
-function ccLesFor(t, fen, ply) {
+// the lesson for one mistake: t = what the coach said, fen = the position before it, ply = move index from 0,
+// mv = the move played and best = the better move (uci), for the quiet, positional ones
+function ccLesFor(t, fen, ply, mv, best) {
   for (const [re, id] of CC_LES_HINTS) if (re.test(t || "")) return id;
+  const quiet = mv && best ? ccLesQuiet(fen, mv, best, ply) : null; if (quiet) return quiet;
   if (ply < 20) return "opening";
   // no tactic named: an endgame lesson that fits the material left
   let n = 0, q = 0, r = 0, m = 0;

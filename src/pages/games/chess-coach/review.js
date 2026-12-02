@@ -26,7 +26,7 @@
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
       const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
       // the lesson that covers each of your mistakes, and the one for this game's opening (v150)
-      const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i) : null;
+      const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i, movs[i], R.best[i]) : null;
       const lesBtn = (lid, cls = "btn") => { const l = lid && ccLes(lid); return l ? `<button class="${cls}" data-les="${lid}">Lesson: ${esc(l.n)}</button>` : ""; };
       const keys = [...Array(n).keys()].filter(isKey);
       const mvLabel = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;

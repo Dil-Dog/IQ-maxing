@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Look of the Chess lessons card on Progress (lessons-card.js). Uses the theme's colors, so it follows Lab, Greek and dark mode.
+*/
+.ples .ph h3 em{font-style:normal;font-size:.6em;color:var(--muted);margin-left:1px}
+.ples .ph span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.plvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plv{display:flex;flex-direction:column;gap:4px;min-width:0}
+.plv span{font-family:var(--f-label);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.plv b{font-family:var(--f-mono);font-size:16px;color:var(--ink)}.plv b em{font-style:normal;color:var(--muted);font-size:12px}
+.plv i{display:block;height:4px;border-radius:2px;background:var(--track,var(--line));overflow:hidden}
+.plv i u{display:block;height:100%;background:var(--red)}
+.pdue{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pdue p{margin:0;font-size:13px;color:var(--muted);min-width:0}
+.pdue.on p b{color:var(--red);font-weight:650;margin-right:4px}
+.pdue .btn{flex:none}

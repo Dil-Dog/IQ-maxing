@@ -3724,6 +3724,57 @@ const CC_LES = [
 const CC_LES_STEPS = {};
 const CC_LES_OPEN = {};
 const ccLes = id => CC_LES.find(l => l.id === id);
+// a copy of the game after playing a uci move on fen (null if it is illegal)
+function cqAfter(fen, u) { const g = new Chess(fen); return g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }) ? g : null; }
+const cqF = sq => sq.charCodeAt(0) - 97, cqR = sq => +sq[1] - 1, cqSq = (f, r) => String.fromCharCode(97 + f) + (r + 1);
+function cqPawns(g, c) { const out = []; for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) { const p = g.get(cqSq(f, r)); if (p && p.type === "p" && p.color === c) out.push([f, r]); } return out; }
+// isolated + doubled pawns for side c
+function cqWeak(g, c) {
+  const ps = cqPawns(g, c), files = ps.map(p => p[0]); let n = 0;
+  for (const [f] of ps) { if (!files.includes(f - 1) && !files.includes(f + 1)) n++; }
+  for (let f = 0; f < 8; f++) { const k = files.filter(x => x === f).length; if (k > 1) n += k - 1; }
+  return n;
+}
+function cqPassed(g, sq, c) {
+  const f = cqF(sq), r = cqR(sq), dir = c === "w" ? 1 : -1;
+  for (let ff = f - 1; ff <= f + 1; ff++) for (let rr = r + dir; rr >= 0 && rr < 8; rr += dir) { if (ff < 0 || ff > 7) continue; const p = g.get(cqSq(ff, rr)); if (p && p.type === "p" && p.color !== c) return false; }
+  return true;
+}
+const cqOpenFile = (g, f) => { for (let r = 0; r < 8; r++) { const p = g.get(cqSq(f, r)); if (p && p.type === "p") return false; } return true; };
+function cqOutpost(g, sq, c) {
+  const f = cqF(sq), r = cqR(sq), rel = c === "w" ? r : 7 - r, dir = c === "w" ? 1 : -1; if (rel < 3 || rel > 5) return false;
+  const guard = [f - 1, f + 1].some(ff => { const p = ff >= 0 && ff < 8 && g.get(cqSq(ff, r - dir)); return p && p.type === "p" && p.color === c; });
+  if (!guard) return false;
+  for (const ff of [f - 1, f + 1]) for (let rr = r + dir; rr >= 0 && rr < 8; rr += dir) { if (ff < 0 || ff > 7) continue; const p = g.get(cqSq(ff, rr)); if (p && p.type === "p" && p.color !== c) return false; }
+  return true;
+}
+const cqKing = (g, c) => { for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) { const p = g.get(cqSq(f, r)); if (p && p.type === "k" && p.color === c) return cqSq(f, r); } return null; };
+// pawns of side c on the three files around its king, in front of it
+function cqShield(g, c) { const k = cqKing(g, c); if (!k) return 0; const f = cqF(k); let n = 0; for (let ff = f - 1; ff <= f + 1; ff++) for (let r = 0; r < 8; r++) { if (ff < 0 || ff > 7) continue; const p = g.get(cqSq(ff, r)); if (p && p.type === "p" && p.color === c && (c === "w" ? r > cqR(k) && r <= cqR(k) + 2 : r < cqR(k) && r >= cqR(k) - 2)) n++; } return n; }
+function ccLesQuiet(fen, mv, best, ply) {
+  const g0 = new Chess(fen), c = g0.turn(), o = c === "w" ? "b" : "w", gm = cqAfter(fen, mv), gb = cqAfter(fen, best);
+  if (!gm || !gb || mv === best) return null;
+  const pb = g0.get(best.slice(0, 2)), to = best.slice(2, 4), rel = r => c === "w" ? r : 7 - r;
+  // the better move hit f7 / f2 early
+  if (ply < 24 && to === (c === "w" ? "f7" : "f2")) return "f7";
+  // the better move checks a king with no pawns around it
+  if (gb.in_check() && cqShield(g0, o) === 0) return "exposed";
+  // the better move pushed a passed pawn
+  if (pb.type === "p" && cqPassed(g0, best.slice(0, 2), c) && ply >= 20) return "passedmid";
+  // the better move put a rook on the seventh row, or on an open file
+  if (pb.type === "r" && rel(cqR(to)) === 6) return "seventh";
+  if (pb.type === "r" && cqF(to) !== cqF(best.slice(0, 2)) && cqOpenFile(g0, cqF(to))) return "openfile";
+  // the better move put a knight on an outpost
+  if (pb.type === "n" && cqOutpost(gb, to, c)) return "outpost";
+  // kings on opposite wings and the better move storms pawns at theirs
+  const kc = cqKing(g0, c), ko = cqKing(g0, o);
+  if (pb.type === "p" && kc && ko && Math.abs(cqF(kc) - cqF(ko)) >= 4 && Math.abs(cqF(to) - cqF(ko)) <= 1) return "oppcastle";
+  // the move played gave you weak pawns the better move didn't
+  if (cqWeak(gm, c) > cqWeak(gb, c)) return "weakpawns";
+  // it pushed the pawns in front of your own king
+  if (g0.get(mv.slice(0, 2)).type === "p" && cqShield(gm, c) < cqShield(g0, c) && ply >= 14) return "defense";
+  return null;
+}
 // [pattern in the coach's words, lesson id], checked in order
 const CC_LES_HINTS = [
   [/back row/, "backrank"], [/checkmate in [3-9]|mate in [3-9]/i, "mate3"], [/checkmate/i, "mate2"],
@@ -3732,9 +3783,11 @@ const CC_LES_HINTS = [
   [/was guarding/, "removedef"], [/for free|Nothing guards|isn't guarded enough|A cheaper piece can take|forgets to take back|doesn't work\. After/, "hanging"],
   [/shield .* king|start an attack/, "defense"], [/queen comes out early/, "opening"], [/threatens .*can't stop it/, "quiet"],
 ];
-// the lesson for one mistake: t = what the coach said, fen = the position before it, ply = move index from 0
-function ccLesFor(t, fen, ply) {
+// the lesson for one mistake: t = what the coach said, fen = the position before it, ply = move index from 0,
+// mv = the move played and best = the better move (uci), for the quiet, positional ones
+function ccLesFor(t, fen, ply, mv, best) {
   for (const [re, id] of CC_LES_HINTS) if (re.test(t || "")) return id;
+  const quiet = mv && best ? ccLesQuiet(fen, mv, best, ply) : null; if (quiet) return quiet;
   if (ply < 20) return "opening";
   // no tactic named: an endgame lesson that fits the material left
   let n = 0, q = 0, r = 0, m = 0;
@@ -5826,7 +5879,7 @@ G({
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
       const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
       // the lesson that covers each of your mistakes, and the one for this game's opening (v150)
-      const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i) : null;
+      const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i, movs[i], R.best[i]) : null;
       const lesBtn = (lid, cls = "btn") => { const l = lid && ccLes(lid); return l ? `<button class="${cls}" data-les="${lid}">Lesson: ${esc(l.n)}</button>` : ""; };
       const keys = [...Array(n).keys()].filter(isKey);
       const mvLabel = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
@@ -10545,8 +10598,49 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
 .swarn{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line, rgba(0,0,0,.14));border-radius:14px;font-size:13px;line-height:1.4;color:var(--muted)}
 .swarn b{color:var(--ink, inherit);font-weight:600}
 .swarn .btn{flex:none;white-space:nowrap;min-height:44px}
+.ples .ph h3 em{font-style:normal;font-size:.6em;color:var(--muted);margin-left:1px}
+.ples .ph span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.plvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plv{display:flex;flex-direction:column;gap:4px;min-width:0}
+.plv span{font-family:var(--f-label);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.plv b{font-family:var(--f-mono);font-size:16px;color:var(--ink)}.plv b em{font-style:normal;color:var(--muted);font-size:12px}
+.plv i{display:block;height:4px;border-radius:2px;background:var(--track,var(--line));overflow:hidden}
+.plv i u{display:block;height:100%;background:var(--red)}
+.pdue{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pdue p{margin:0;font-size:13px;color:var(--muted);min-width:0}
+.pdue.on p b{color:var(--red);font-weight:650;margin-right:4px}
+.pdue .btn{flex:none}
 </style>
 <script>
+(() => {
+  function lessonsCard() {
+    const C = (S().coach || {}), L = C.les || {};
+    if (typeof CC_LES === "undefined" || !Object.keys(L).some(id => ccLes(id))) return "";
+    const passed = CC_LES.filter(l => L[l.id] && L[l.id].p), wins = CC_LES.reduce((a, l) => a + ((L[l.id] || {}).w || 0), 0);
+    const due = CC_LES.filter(l => L[l.id] && L[l.id].rv && dayDiff(L[l.id].rv, todayKey()) >= 0);
+    const next = CC_LES.filter(l => L[l.id] && L[l.id].rv && dayDiff(L[l.id].rv, todayKey()) < 0).sort((a, b) => L[a.id].rv < L[b.id].rv ? -1 : 1)[0];
+    const lv = CC_LES_LVS.map(v => { const ls = CC_LES.filter(l => ccLesLvOf(l.id) === v), n = ls.filter(l => L[l.id] && L[l.id].p).length; return `<div class="plv"><span>${v.n}</span><b>${n}<em>/${ls.length}</em></b><i><u style="width:${(n / ls.length * 100).toFixed(1)}%"></u></i></div>`; }).join("");
+    const names = due.slice(0, 3).map(l => l.n).join(", ") + (due.length > 3 ? ` and ${due.length - 3} more` : "");
+    const nd = next && dayDiff(todayKey(), L[next.id].rv);
+    return `<h3 class="plab">Chess lessons</h3><div class="pcard ples"><div class="ph"><h3>${passed.length}<em>/${CC_LES.length}</em> passed</h3><span>${wins} Play it out win${wins === 1 ? "" : "s"}</span></div>
+      <div class="plvs">${lv}</div>
+      <div class="pdue${due.length ? " on" : ""}"><p>${due.length ? `<b>${due.length} review${due.length === 1 ? "" : "s"} due</b> ${names}` : next ? `Next review in ${nd} day${nd === 1 ? "" : "s"}: ${next.n}` : "No reviews due. Failed tests come back here 2 days later."}</p>
+      <button class="btn${due.length ? " pri" : ""}" data-lessons>${due.length ? "Review now" : "Open lessons"}</button></div></div>`;
+  }
+  const rp0 = renderProgress;
+  renderProgress = function () {
+    const out = rp0.apply(this, arguments);
+    try {
+      const h = lessonsCard(), prog = document.querySelector("section.prog");
+      if (h && prog && !prog.querySelector(".ples")) {
+        const at = prog.querySelector("#norms") || prog.querySelector(".pskills");
+        if (at) at.insertAdjacentHTML("afterend", h);
+        prog.querySelector("[data-lessons]").onclick = e => { const C = S().coach; C.set = C.set || {}; C.set.mode = "lessons"; Store.saveLocal(); go("coach", e.currentTarget); };
+      }
+    } catch (e) { console.error(e); }
+    return out;
+  };
+})();
 /* v76: Activity sits lower on Progress, after the skill sections */
 (() => {
   const rp0 = renderProgress;
@@ -10610,7 +10704,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 150;
+window.IQM_VERSION = 151;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
