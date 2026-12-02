@@ -72,10 +72,10 @@
         <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}
-          ${part("test", "Test", O ? `5 real puzzles from these games, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
+          ${part("test", "Test", O ? `5 real puzzles from the first 12 moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
         </div>
         ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
-        <p class="rknote">${O ? "Test puzzles are real positions from Lichess games that began with this opening." : `Try and Test puzzles are real positions from the Lichess puzzle database, tagged with this lesson's theme.`} Lessons don't change your rating.</p></div>`;
+        <p class="rknote">${O ? "Test puzzles are real positions from the first 12 moves of Lichess games that began with this opening, so they test the opening itself." : `Try and Test puzzles are real positions from the Lichess puzzle database, tagged with this lesson's theme.`} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }
         const g = e.target.closest("[data-go]")?.dataset.go; if (!g) return; SFX.p("mate.select");

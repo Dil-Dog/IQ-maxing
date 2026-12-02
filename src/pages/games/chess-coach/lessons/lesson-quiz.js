@@ -19,7 +19,7 @@
       const intro = () => {
         lesMeta(); window.scrollTo(0, 0);
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles</span><p>${test ? `${CC_LES_OPEN[id] ? `Five real puzzles from games that began with the ${esc(l.n)},` : `Five real puzzles`} near your level, about ${set[2] ? set[2].r : lvl}. No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one has a ${esc(l.n.toLowerCase())} idea in it. Miss and I'll point you the right way.`}</p></div></div>
+          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles</span><p>${test ? `${CC_LES_OPEN[id] ? `Five real puzzles from the first 12 moves of games that began with the ${esc(l.n)},` : `Five real puzzles`} near your level, about ${set[2] ? set[2].r : lvl}. No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one has a ${esc(l.n.toLowerCase())} idea in it. Miss and I'll point you the right way.`}</p></div></div>
           <button class="btnC ccgo" data-q="go"><span>${test ? "Start the test" : "Start"}</span><i>→</i></button></div>`;
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); return; } if (e.target.closest("[data-q=go]")) { SFX.p("mate.select"); puzzle(0); } };
       };
