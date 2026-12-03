@@ -10706,7 +10706,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 154;
+window.IQM_VERSION = 155;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -12145,6 +12145,37 @@ html[data-skin]:not(#x) #minibar .mm i::before{background:linear-gradient(90deg,
     return r;
   };
 })();
+(() => {
+  const SAMPLE = "Good move. Your knight on f3 now guards e5 and gets ready to castle.";
+  const o = Chrome.openSheet;
+  Chrome.openSheet = function () {
+    const r = o.apply(this, arguments);
+    try {
+      if (!VoicePhone.ok()) return r;
+      const sh = this.els.sheet, vb = sh.querySelector("[data-voice-set]"), after = vb && vb.closest(".srow"); if (!after || sh.querySelector("#vengrow")) return r;
+      const cur = S().voiceEngine === "phone" ? "phone" : "rec";
+      const b = (v, label) => `<button data-veng-set="${v}" aria-pressed="${v === cur}">${label}</button>`;
+      let html = `<div class="srow" id="vengrow"><span>Game voice</span><div class="seg2">${b("rec", "Recorded")}${b("phone", "Phone")}</div></div>`;
+      if (cur === "phone") {
+        const L = VoicePhone.list(), v = VoicePhone.voice(), id = v ? v.voiceURI || v.name : "";
+        const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+        const opts = L.length ? L.map(x => { const k = x.voiceURI || x.name; return `<option value="${esc(k)}"${k === id ? " selected" : ""}>${esc(VoicePhone.label(x))}</option>`; }).join("") : `<option>Loading voices</option>`;
+        html += `<div class="srow" id="vpickrow"><span>Voice</span><div class="vpick"><select id="vpick" aria-label="Phone voice">${opts}</select><button type="button" class="vtest">Test</button></div></div>`;
+      }
+      after.insertAdjacentHTML("afterend", html);
+      sh.querySelectorAll("[data-veng-set]").forEach(x => x.addEventListener("click", ev => {
+        ev.stopPropagation(); const ph = x.dataset.vengSet === "phone";
+        if (ph === (S().voiceEngine === "phone")) return;
+        Voice.stop(); if (ph) { S().voiceEngine = "phone"; VoicePhone.unlock(); } else delete S().voiceEngine;
+        Store.commit(); Chrome.openSheet();
+      }));
+      const sel = sh.querySelector("#vpick"), test = sh.querySelector(".vtest");
+      if (sel) sel.addEventListener("change", () => { S().voiceName = sel.value; Store.commit(); VoicePhone.unlock(); VoicePhone.speak(SAMPLE); });
+      if (test) test.addEventListener("click", ev => { ev.stopPropagation(); VoicePhone.unlock(); VoicePhone.speak(SAMPLE); });
+    } catch (e) {}
+    return r;
+  };
+})();
 </script>
 <style>
 /* v123 hardware Settings */
@@ -12253,6 +12284,7 @@ html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){an
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-voice-set]")) sw(row, "data-voice-set", ["off", "Off"], ["on", "On"]);
+      else if (row.querySelector("[data-veng-set]")) sw(row, "data-veng-set", ["rec", "Recorded"], ["phone", "Phone"]);
       else if (row.querySelector("[data-rem-set]")) sw(row, "data-rem-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-skin-set]")) sw(row, "data-skin-set", ["lab", "Lab"], ["greek", "Greek"]);
     }); };
@@ -12397,7 +12429,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
     const h3 = shp.querySelector("h3"), grab = shp.querySelector(".grab");
-    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), vce = rowOf(sh, "[data-voice-set]"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
+    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), vce = rowOf(sh, "[data-voice-set]"), veng = sh.querySelector("#vengrow"), vpk = sh.querySelector("#vpickrow"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
     const prog = [...sh.querySelectorAll(".srow")].find(r => r.firstElementChild && /Progress/.test(r.firstElementChild.textContent));
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
@@ -12407,7 +12439,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Quick
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
+    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, veng ? frow("Game voice", veng.querySelector(".hsw")) : null, vpk ? frow("Voice", vpk.querySelector(".vpick")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
     // Look
     const cur = skin(), face = col.querySelector(".hdial .face"), name = col.querySelector(".hdial .read b");
     const lk = document.createElement("div"); lk.className = "lk" + (cur === "lab" ? "" : " solo");
@@ -12426,7 +12458,7 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
     shp.append(hd, ptl("Quick"), quick, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
-    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
+    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (veng) keep.appendChild(veng); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;
     // entering Lab: the page has already crossfaded, now slide the dial back in
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
@@ -12469,6 +12501,13 @@ html:not([data-skin]) .gktorch{display:none!important}
 .vtgl svg { width: 18px; height: 18px; display: block; }
 .vtgl[aria-pressed="true"] { color: var(--red); }
 .vtgl:active { transform: scale(.92); }
+/* Settings > Phone voice: the voice list and its Test key (pages/settings/voice-engine-row.js) */
+.vpick { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.vpick select { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 210px; font: 500 16px/1.2 inherit; color: var(--ink);
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center / 11px 8px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 28px 7px 10px; text-overflow: ellipsis; }
+.vpick .vtest { flex: none; font: 600 13px/1 inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.vpick .vtest:active { transform: scale(.96); }
 </style><script>
 const V_PIECE = { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight" };
 const V_FILE = { a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "gee", h: "aitch" }; // a lone file letter, said clearly
@@ -12626,6 +12665,57 @@ const VoicePlayer = {
     }
   }
 };
+const VoicePhone = {
+  gen: 0, unlocked: false,
+  ok() { return typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined"; },
+  // joke and old robot voices that phones and Macs also list
+  JUNK: /eloquence|speech\.synthesis\.voice|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Rocko|Shelley|Sandy|Flo|Eddy|Reed/i,
+  quality(v) { const s = v.name + " " + v.voiceURI; return /premium/i.test(s) ? "Premium" : /enhanced|neural|natural/i.test(s) ? "Enhanced" : ""; },
+  score(v) {
+    const q = this.quality(v), gb = /^en[-_]GB/i.test(v.lang);
+    return (q === "Premium" ? 40 : q === "Enhanced" ? 30 : 0) + (gb ? 10 : 0) + (/Daniel|Jamie/i.test(v.name) ? 3 : 0) + (v.localService ? 1 : 0);
+  },
+  // English voices, best first
+  list() {
+    if (!this.ok()) return [];
+    const seen = new Set();
+    return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !this.JUNK.test(v.name + " " + v.voiceURI))
+      .filter(v => { const k = v.voiceURI || v.name; if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => this.score(b) - this.score(a) || a.name.localeCompare(b.name));
+  },
+  // how a voice is named in the picker: "Daniel · Enhanced · UK"
+  label(v) {
+    const reg = { GB: "UK", US: "US", AU: "Australia", IE: "Ireland", IN: "India", ZA: "South Africa", NZ: "New Zealand", SC: "Scotland" };
+    const r = (v.lang.split(/[-_]/)[1] || "").toUpperCase(), q = this.quality(v);
+    return [v.name.replace(/\s*\((enhanced|premium)\)/i, ""), q, reg[r] || r].filter(Boolean).join(" · ");
+  },
+  voice() { const L = this.list(), id = S().voiceName; return (id && L.find(v => v.voiceURI === id || v.name === id)) || L[0] || null; },
+  unlock() {
+    if (this.unlocked || !this.ok()) return; this.unlocked = true;
+    try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  },
+  stop() { this.gen++; if (this.ok()) try { speechSynthesis.cancel(); } catch (e) {} },
+  busy() { return this.ok() && (speechSynthesis.speaking || speechSynthesis.pending); },
+  // one utterance per sentence: long utterances get cut off on some phones, and sentences keep their natural pauses
+  queue(text) {
+    const v = this.voice(), g = this.gen;
+    vSentences(text).forEach(s => {
+      const u = new SpeechSynthesisUtterance(s);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+      u.rate = 1; u.pitch = 1;
+      if (g === this.gen) speechSynthesis.speak(u);
+    });
+  },
+  speak(text) {
+    this.stop(); if (!this.ok()) return;
+    const g = this.gen;
+    // a short wait after cancel(): some browsers drop a line spoken in the same moment
+    setTimeout(() => { if (g === this.gen) this.queue(text); }, 60);
+  },
+  after(text) { if (!this.ok()) return; if (this.busy()) this.queue(text); else this.speak(text); }
+};
+// the voice list arrives a moment after the page loads on some browsers
+if (VoicePhone.ok()) try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => { if (!Chrome.els || Chrome.els.sheet.hidden || !document.getElementById("vpick")) return; Chrome.openSheet(); }); } catch (e) {}
 const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
   SEL: "#cctxt, #lest, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p",
@@ -12634,7 +12724,7 @@ const Voice = {
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
-    if (!on) VoicePlayer.stop(); else { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    if (!on) this.stop(); else { if (this.cur && this.cur.isConnected) this.say(this.cur, this.cur.textContent); }
     document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
   },
   paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
@@ -12644,7 +12734,7 @@ const Voice = {
     this.t = 0;
     // a small speaker key on every coach card
     document.querySelectorAll(".ccoach, .ccard.coachcard").forEach(c => { if (!c.querySelector(":scope > .vtgl")) c.insertAdjacentHTML("beforeend", this.btn()); });
-    if (this.cur && !this.cur.isConnected) { this.cur = null; VoicePlayer.stop(); }
+    if (this.cur && !this.cur.isConnected) { this.cur = null; this.stop(); }
     let said = null; const here = new Set();
     document.querySelectorAll(this.SEL).forEach(el => {
       if (el.closest("[hidden]")) return;
@@ -12656,18 +12746,25 @@ const Voice = {
     [...this.last.keys()].forEach(k => { if (!here.has(k)) this.last.delete(k); });
     if (!said) return;
     const [el, txt] = said; this.cur = el;
-    if (!txt) { VoicePlayer.stop(); return; }
+    if (!txt) { this.stop(); return; }
     if (!this.on()) return;
-    // lesson cards wait for the coach to finish; games and reviews follow the board at once
-    if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    this.say(el, txt);
+  },
+  phone() { return S().voiceEngine === "phone" && VoicePhone.ok(); },
+  stop() { VoicePlayer.stop(); VoicePhone.stop(); },
+  // lesson cards wait for the coach to finish; games and reviews follow the board at once
+  say(el, txt) {
+    const P = el.id !== "lest" && this.phone() ? VoicePhone : VoicePlayer, Q = P === VoicePhone ? VoicePlayer : VoicePhone;
+    if (Q.busy()) Q.stop();
+    if (el.id === "lest") P.after(txt); else P.speak(txt);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
     document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); this.set(!this.on()); } }, true);
     // wake the audio engine on a tap, so the line that follows the tap can be heard (phones only allow sound after a tap)
-    document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) Sound.ctx(); }, true);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) VoicePlayer.stop(); });
+    document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) { Sound.ctx(); if (this.phone()) VoicePhone.unlock(); } }, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) this.stop(); });
   }
 };
 const VOICE_ICO = {

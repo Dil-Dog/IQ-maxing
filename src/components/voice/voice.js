@@ -4,6 +4,8 @@
      the new words out loud, cutting off whatever it was saying before. An emptied box stops the voice.
    - Voice.on(): the voice is on unless the player turned it off (S().voiceOff) or turned all sound off.
    - Voice.set(on): the switch in Settings and the speaker key it puts on every coach card.
+   - Game lines (everything but lesson cards) use the phone's own voice (voice-phone.js) when Settings > Game voice
+     is Phone (S().voiceEngine === "phone"); otherwise the recordings (voice-player.js).
 */
 const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
@@ -13,7 +15,7 @@ const Voice = {
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
-    if (!on) VoicePlayer.stop(); else { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    if (!on) this.stop(); else { if (this.cur && this.cur.isConnected) this.say(this.cur, this.cur.textContent); }
     document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
   },
   paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
@@ -23,7 +25,7 @@ const Voice = {
     this.t = 0;
     // a small speaker key on every coach card
     document.querySelectorAll(".ccoach, .ccard.coachcard").forEach(c => { if (!c.querySelector(":scope > .vtgl")) c.insertAdjacentHTML("beforeend", this.btn()); });
-    if (this.cur && !this.cur.isConnected) { this.cur = null; VoicePlayer.stop(); }
+    if (this.cur && !this.cur.isConnected) { this.cur = null; this.stop(); }
     let said = null; const here = new Set();
     document.querySelectorAll(this.SEL).forEach(el => {
       if (el.closest("[hidden]")) return;
@@ -35,18 +37,25 @@ const Voice = {
     [...this.last.keys()].forEach(k => { if (!here.has(k)) this.last.delete(k); });
     if (!said) return;
     const [el, txt] = said; this.cur = el;
-    if (!txt) { VoicePlayer.stop(); return; }
+    if (!txt) { this.stop(); return; }
     if (!this.on()) return;
-    // lesson cards wait for the coach to finish; games and reviews follow the board at once
-    if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    this.say(el, txt);
+  },
+  phone() { return S().voiceEngine === "phone" && VoicePhone.ok(); },
+  stop() { VoicePlayer.stop(); VoicePhone.stop(); },
+  // lesson cards wait for the coach to finish; games and reviews follow the board at once
+  say(el, txt) {
+    const P = el.id !== "lest" && this.phone() ? VoicePhone : VoicePlayer, Q = P === VoicePhone ? VoicePlayer : VoicePhone;
+    if (Q.busy()) Q.stop();
+    if (el.id === "lest") P.after(txt); else P.speak(txt);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
     document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); this.set(!this.on()); } }, true);
     // wake the audio engine on a tap, so the line that follows the tap can be heard (phones only allow sound after a tap)
-    document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) Sound.ctx(); }, true);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) VoicePlayer.stop(); });
+    document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) { Sound.ctx(); if (this.phone()) VoicePhone.unlock(); } }, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) this.stop(); });
   }
 };
 const VOICE_ICO = {
