@@ -27,7 +27,7 @@
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
     const h3 = shp.querySelector("h3"), grab = shp.querySelector(".grab");
-    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), vce = rowOf(sh, "[data-voice-set]"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
+    const snd = rowOf(sh, "[data-snd-set]"), hap = rowOf(sh, "[data-hap-set]"), vce = rowOf(sh, "[data-voice-set]"), veng = sh.querySelector("#vengrow"), vpk = sh.querySelector("#vpickrow"), rem = sh.querySelector("#remrow"), app = rowOf(sh, "[data-theme-set]"), col = rowOf(sh, "[data-accent-set]"), skn = sh.querySelector("#skinrow");
     const prog = [...sh.querySelectorAll(".srow")].find(r => r.firstElementChild && /Progress/.test(r.firstElementChild.textContent));
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
@@ -37,7 +37,7 @@
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Quick
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
+    const quick = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, veng ? frow("Game voice", veng.querySelector(".hsw")) : null, vpk ? frow("Voice", vpk.querySelector(".vpick")) : null, rem ? remRow(rem) : null, frow("Appearance", app.querySelector(".hsw")));
     // Look
     const cur = skin(), face = col.querySelector(".hdial .face"), name = col.querySelector(".hdial .read b");
     const lk = document.createElement("div"); lk.className = "lk" + (cur === "lab" ? "" : " solo");
@@ -56,7 +56,7 @@
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
     shp.append(hd, ptl("Quick"), quick, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
-    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
+    const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (veng) keep.appendChild(veng); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;
     // entering Lab: the page has already crossfaded, now slide the dial back in
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
