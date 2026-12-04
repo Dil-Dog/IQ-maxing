@@ -16,7 +16,7 @@
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
       let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
-      const params = () => bot.id === "mirror" ? Object.assign(ccParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
+      const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
         <div class="ccbwrap"><div class="ccevbar" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
@@ -192,9 +192,11 @@
           const useSF = (P.sf || P.r >= CC_SF_BOTS) && await Promise.race([SFE.init(), new Promise(r => setTimeout(() => r(false), 3000))]);
           if (!live() || over || game.fen() !== fen) return;
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
-          try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : { op: "think", fen, hist: hist(), ms: Math.max(80, ms), depth: Math.floor(P.d) + (Math.random() < P.d % 1 ? 1 : 0), all: P.noise > 0 || !!P.k }, 0); } catch (e) { res = null; }
+          try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : ccBotQuery(P, fen, hist(), ms), 0); } catch (e) { res = null; }
           if (!live() || over || game.fen() !== fen) return;
           u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
+          const sc0 = res && (res.moves && res.moves.length ? res.moves[0].score : res.score); // lost bots resign like real players (bot-resign.js)
+          if (sc0 != null && game.history().length >= 20 && Math.random() < ccResignChance(P.r, sc0 / (P.sf ? .65 : 1))) { finish("win", `${bot.name} resigned`); return; }
           if (res && bot.id === "mirror") { const s = res.moves ? res.moves[0].score : res.score; if (s > 350) G0.adj = Math.max((G0.adj || 0) - 80, -350); else if (s < -350) G0.adj = Math.min((G0.adj || 0) + 80, 350); }
         }
         let wait = 450 + Math.random() * 500;

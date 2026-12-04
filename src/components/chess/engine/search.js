@@ -6,7 +6,7 @@
   const ttLock = new Int32Array(TTSIZE), ttMove = new Int32Array(TTSIZE), ttScore = new Int16Array(TTSIZE), ttDepth = new Int8Array(TTSIZE), ttFlag = new Int8Array(TTSIZE);
   const MATE = 30000, INF = 32000;
   const killers = new Int32Array(128 * 2), history = new Int32Array(16 * 128);
-  let nodes = 0, stopAt = 0, stopped = false, rootExclude = [];
+  let nodes = 0, stopAt = 0, stopped = false, rootExclude = [], noQS = false;
   const timeUp = () => { if ((++nodes & 2047) === 0 && Date.now() > stopAt) stopped = true; return stopped; };
   function isRepeat() {
     for (let i = histLen - 2, n = 0; i >= 0 && n < half; i -= 2, n += 2) if (hLo[i] === hashLo && hHi[i] === hashHi) return true;
@@ -29,6 +29,7 @@
   function qs(alpha, beta, pl) {
     if (timeUp()) return 0;
     const stand = evaluate();
+    if (noQS) return stand; // "blind" look for weak bots: the reply captures are not seen
     if (stand >= beta) return stand;
     if (stand > alpha) alpha = stand;
     if (pl > 60) return stand;
@@ -103,7 +104,7 @@
     }
     if (!legal) return pl === 0 && rootExclude.length ? -INF : check ? -MATE + pl : 0;
     let ss = best; if (ss > MATE - 500) ss += pl; else if (ss < -MATE + 500) ss -= pl;
-    ttLock[idx] = hashHi; ttMove[idx] = bestM; ttScore[idx] = ss; ttDepth[idx] = depth; ttFlag[idx] = flag;
+    if (!noQS) { ttLock[idx] = hashHi; ttMove[idx] = bestM; ttScore[idx] = ss; ttDepth[idx] = depth; ttFlag[idx] = flag; }
     return best;
   }
   function pvLine(first, max) {
@@ -129,7 +130,7 @@
   // iterative deepening; returns { best, score, depth, pv, moves? }
   function think(opts) {
     const { ms = 1000, depth: maxD = 64, all = false, exclude = [] } = opts;
-    age(); nodes = 0; stopped = false; stopAt = Date.now() + ms;
+    age(); nodes = 0; stopped = false; stopAt = Date.now() + ms; noQS = !!opts.noqs;
     rootExclude = exclude.map(fromUci).filter(Boolean);
     const legal = legalMoves().filter(m => !rootExclude.includes(m));
     if (!legal.length) return { best: null, score: inCheck() ? -MATE : 0, depth: 0, pv: [], moves: [] };
