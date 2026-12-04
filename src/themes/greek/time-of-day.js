@@ -31,10 +31,10 @@
       li.dataset.gkp = 1; const rk = li.querySelector(".rk"), n = rk && +rk.textContent.trim();
       if (MET[n]) { li.classList.add("gkpod", "gkp" + n); rk.innerHTML = CROWN(MET[n]) + `<b>${n}</b>`; rk.setAttribute("aria-label", "Rank " + n); }
     });
-    /* 3. columns: level = rounds / 8 (the Trials rule), shaft grows to Level 10 */
+    /* 3. columns: level = rounds / 10 (the Trials rule), shaft grows to Level 10 */
     document.querySelectorAll(".pskills .psk:not([data-gkc])").forEach(a => {
       a.dataset.gkc = 1; const m = (a.querySelector("span") || {}).textContent; const r = m ? parseInt(m.replace(/[^\d]/g, ""), 10) || 0 : 0;
-      const lv = Math.floor(r / 8), f = Math.min(1, lv / 10);
+      const lv = Math.floor(r / 10), f = Math.min(1, lv / 10);
       a.insertAdjacentHTML("beforeend", `<i class="gkcol" style="--f:${f}" aria-label="Level ${lv}">${CAP}<span class="shaft">${COL}</span>${BASE}<small>Lv ${lv}</small></i>`);
     });
     /* 4. torch on the streak */
