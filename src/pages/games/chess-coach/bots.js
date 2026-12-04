@@ -14,7 +14,9 @@ const CC_BOTS = [
 // Bots stay on the built-in engine: tested against rating-limited Stockfish 16, Vale scored 1944 and Atlas 2200, right on their labels, while Stockfish-driven Vale beat a 2500 level 8-0. Lower this to let bots use Stockfish.
 const CC_SF_BOTS = Infinity;
 const CC_MIRROR = { id: "mirror", name: "Mirror", tag: "Plays at your rating and shifts with the game to keep it close.", style: "" };
-const ccBot = id => id === "mirror" ? CC_MIRROR : /^rk/.test(id) ? ccRkBot(id) || CC_BOTS[2] : CC_BOTS.find(b => b.id === id) || CC_BOTS[2];
+const ccBot = id => id === "mirror" ? CC_MIRROR : /^rk/.test(id) ? ccRkBot(id) || CC_BOTS[2] : ccHuman(CC_BOTS.find(b => b.id === id) || CC_BOTS[2]);
+// practice bots under 1900 play with the measured settings for their rating (the numbers above stay as the engine table)
+const ccHuman = b => b.r >= 1900 ? b : Object.assign({}, b, ccRkParams(b.r), { id: b.id, name: b.name, tag: b.tag, style: b.style, r: b.r });
 // strength settings for any rating, blended between neighbouring bots
 function ccParams(R) {
   const L = CC_BOTS; if (R <= L[0].r) return Object.assign({}, L[0], { r: R });
