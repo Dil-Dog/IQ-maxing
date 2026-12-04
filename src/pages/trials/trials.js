@@ -3,11 +3,11 @@
 */
 /* Trials (Dylan 2026-11-27, board SewXtaKrZ7LLApa46LYbob, layout C + wreath):
    tab bar = Games · Trials · red home key · Progress · Settings (START removed);
-   Trials page with Trial 01 "Greatness" (gap card, Dylan pick): opens at a 10-day streak + 100 rounds (300 until v114) + every skill at Level 3 (5 until v115)
-   (a skill gains a level every 8 rounds); the trial = one round from each skill, back to back,
+   Trials page with Trial 01 "Greatness" (gap card, Dylan pick): opens at a 10-day streak + 100 rounds (300 until v114) + every skill at Level 1 (Level 3 until v157, 5 until v115)
+   (a skill gains a level every 10 rounds, 8 until v157); the trial = one round from each skill, back to back,
    each at or above your own median for that game; clearing it will unlock a new theme (not made yet, shown as "coming soon"). */
 (() => {
-  const GOAL = { streak: 10, rounds: 100, lvl: 3, per: 8 };
+  const GOAL = { streak: 10, rounds: 100, lvl: 1, per: 10 };
   const IMG = { g: "data:image/webp;base64,{{base64 assets/trials/hands.webp}}" };
   const WREATH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4A8 8 0 0 1 5.4 6.6M13.4 20.4A8 8 0 0 0 18.6 6.6"/><path d="M8.0 5.1Q10.1 3.9 9.8 1.5Q7.6 2.7 8.0 5.1zM4.7 8.6Q5.8 6.4 4.2 4.7Q3.1 6.8 4.7 8.6zM4.1 13.4Q3.8 11.0 1.4 10.5Q1.7 12.9 4.1 13.4zM6.1 17.4Q4.5 15.5 2.2 16.4Q3.8 18.2 6.1 17.4zM16.0 5.1Q13.9 3.9 14.2 1.5Q16.4 2.7 16.0 5.1zM19.3 8.6Q18.2 6.4 19.8 4.7Q20.9 6.8 19.3 8.6zM19.9 13.4Q20.2 11.0 22.6 10.5Q22.3 12.9 19.9 13.4zM17.9 17.4Q19.5 15.5 21.8 16.4Q20.2 18.2 17.9 17.4z" fill="currentColor" stroke-width="1"/></svg>`;
   const HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`;
@@ -115,7 +115,7 @@
         <p class="rule">The gap closes as you train.</p>
         <div class="row3"><span><b>${Math.min(P.st, GOAL.streak)}</b>/${GOAL.streak} days</span><span><b>${Math.min(P.total, GOAL.rounds)}</b>/${GOAL.rounds} rounds</span><span><b>${P.done}</b>/6 skills</span></div>
         <ol class="rules"><li>One round from each of the six skills, picked at random, back to back.</li><li>Each round has to land at or above your own median for that game.</li><li>Clear all six to unlock the Greek theme.</li></ol>
-        ${open ? "" : `<p class="rule">It opens at a ${GOAL.streak}-day streak, ${GOAL.rounds} rounds and every skill at Level ${GOAL.lvl} (8 rounds per level).</p>`}`}
+        ${open ? "" : `<p class="rule">It opens at a ${GOAL.streak}-day streak, ${GOAL.rounds} rounds and every skill at Level ${GOAL.lvl} (${GOAL.per} rounds per level).</p>`}`}
         ${!done && t.last && !t.last.cleared ? `<p class="rule">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}
         <div class="acts">${done ? "" : open ? `<button class="start pri">Start the trial</button>` : `<button class="seal" aria-disabled="true">${LOCK}Sealed · ${pct(P.p)}</button>`}<button class="pv">Reward · Greek theme</button></div></article>`;
     $("#app").innerHTML = App.header() + `<div class="gbar"><h2>Trials</h2></div><section class="trp">
