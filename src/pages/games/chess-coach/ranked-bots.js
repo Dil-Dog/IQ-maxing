@@ -42,20 +42,19 @@ const CC_RK_LAST = ["Ashby", "Bellamy", "Brandt", "Calder", "Crane", "Dahl", "El
 const CC_RK_N = 1000;
 function ccRkRng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // the strength dial: rating -> engine settings. [dial setting, Lichess rapid rating it plays at].
-// Up to dial 1800 (2026-12-04, app-src/cal3/): bots with human lapses (bot-lapses.js), rated by how often and how badly they
-// err in full games against Maia-2 (a model of Lichess players), compared with real Lichess rapid games at each rating,
-// and by their score against Maia-2. Under 600 no Lichess players exist, so those labels are extrapolated.
-// From dial 1900 up: Stockfish 16 anchored (2,200 games on v130, app-src/cal2/). The table jumps from the built-in engine
-// (dial 1900) to the Stockfish dials (2436+), skipping the flat stretch between.
-const CC_RK_CAL = [[100, 100], [400, 500], [600, 900], [900, 1200], [1200, 1550], [1500, 1800], [1800, 1950], [1900, 2292], [2436, 2293], [2500, 2398], [2600, 2666], [2700, 2877], [2800, 3130], [2900, 3319], [3000, 3545]];
+// Up to dial 2400 (v159, 2026-12-04, app-src/cal3/): bots use the human move model (bot-human-model.js), and each dial is
+// rated by how often and how badly it errs in full games compared with real Lichess rapid games, and by its score
+// against Maia-2 (a model of Lichess players) at the same rating. Under 600 no Lichess players exist, so those labels
+// are extrapolated. From dial 2436 up: Stockfish 16 anchored (2,200 games on v130, app-src/cal2/).
+const CC_RK_CAL = [[100, 100], [400, 400], [600, 600], [900, 875], [1200, 1150], [1500, 1500], [1800, 1800], [2100, 2050], [2400, 2200], [2436, 2293], [2500, 2398], [2600, 2666], [2700, 2877], [2800, 3130], [2900, 3319], [3000, 3545]];
 function ccRkDialFor(R) {
   const T = CC_RK_CAL; if (R <= T[0][1]) return T[0][0];
   for (let i = 1; i < T.length; i++) if (R <= T[i][1]) { const [d0, e0] = T[i - 1], [d1, e1] = T[i]; return d0 + (d1 - d0) * (R - e0) / (e1 - e0); }
   return T[T.length - 1][0];
 }
 function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); const d = ccRkDialFor(R); return Object.assign(ccRkDial(d), { r: R, dial: d }); }
-// below dial 1900 bots also get human lapses (bot-lapses.js); this is the engine part: depth, time, noise, opening book
-function ccRkDial(R) { return R < 1900 ? ccHumanDial(R) : ccRkEngine(R); }
+// up to dial 2400 bots pick moves with the human move model (bot-lapses.js); this is the engine part: depth, time, noise, opening book
+function ccRkDial(R) { return R <= 2400 ? ccHumanDial(R) : ccRkEngine(R); }
 function ccRkEngine(R) {
   R = Math.max(100, Math.min(3000, R));
   if (R < 400) { const t = (R - 100) / 300; return { r: R, d: 1, ms: 100 + 50 * t, noise: 420 - 160 * t, blunder: .5 - .2 * t, cap: 5000 - 2000 * t, book: .1 + .1 * t }; }

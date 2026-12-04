@@ -91,7 +91,7 @@ const CC_FACE = `<svg class="ccface" viewBox="0 0 64 64"><defs><linearGradient i
 function ccChoose(res, P, game) {
   if (!res.moves || !res.moves.length) return res.best;
   const mv = res.moves, best = mv[0].score;
-  if (ccMate(best) && best > 0 && P.noise < 120) return mv[0].uci;
+  if (P.hm == null && ccMate(best) && best > 0 && P.noise < 120) return mv[0].uci;
   const verbose = game.moves({ verbose: true }), byU = new Map(verbose.map(m => [ccUci(m), m]));
   const early = game.history().length < 16;
   const bias = m => { const v = byU.get(m.uci); if (!v) return 0; let b = 0;
@@ -101,6 +101,7 @@ function ccChoose(res, P, game) {
     if (P.style === "solid") { if (v.flags.includes("k") || v.flags.includes("q")) b += 40; if (v.captured && CC_PV[v.captured] === CC_PV[v.piece]) b += 20; if (v.piece === "q" && early) b -= 25; }
     if (P.k) b += ccRkBias(P.k, v, game, early);
     return b; };
+  if (P.hm != null) return ccHumanPick(res, game, P.hm, P.look || 0, u => bias({ uci: u }), P.sharp); // human move model (bot-human-model.js)
   if (Math.random() < P.blunder) { const pool = mv.filter(m => m.score >= best - P.cap); return pick(pool.length ? pool : mv).uci; }
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let bu = mv[0].uci, bs = -1e9;

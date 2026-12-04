@@ -82,6 +82,10 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   from pieces cut out of natural sentences. Settings > Coach voice and the speaker key on coach cards turn it off.
   **After changing coach text, re-record**: the tools are in `/mnt/project-files/app-src/voice/` (README there).
   A changed line that isn't re-recorded is joined word by word, or stays silent if a word was never recorded.
+- Chess bots play like people: `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
+  `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
+  `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). The fitting and rating tools
+  are in `/mnt/project-files/app-src/cal3/` (README there)
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe
