@@ -6813,7 +6813,7 @@ function ccResignChance(r, score) {
   const [r0, a] = T[i - 1], [r1, b] = T[i]; return a[k] + (b[k] - a[k]) * (x - r0) / (r1 - r0);
 }
 // The names carry a hash of the contents, so phones fetch a band again only when its network changes.
-const HM_FILES = {"400": "hm/hm-400-4b03b1bf95.bin", "600": "hm/hm-600-32ad15404e.bin", "800": "hm/hm-800-0511d8ba41.bin", "1000": "hm/hm-1000-8a61608d8c.bin", "1200": "hm/hm-1200-48aa7bfcea.bin", "1400": "hm/hm-1400-fa6979d244.bin", "1600": "hm/hm-1600-0c3acd4557.bin", "1800": "hm/hm-1800-5b41223b25.bin", "2000": "hm/hm-2000-e0cb82ddb5.bin", "2200": "hm/hm-2200-3167eb9011.bin", "2400": "hm/hm-2400-499d9f1d7e.bin"};
+const HM_FILES = {"400": "hm/hm-400-4b03b1bf95.json", "600": "hm/hm-600-32ad15404e.json", "800": "hm/hm-800-0511d8ba41.json", "1000": "hm/hm-1000-8a61608d8c.json", "1200": "hm/hm-1200-48aa7bfcea.json", "1400": "hm/hm-1400-fa6979d244.json", "1600": "hm/hm-1600-0c3acd4557.json", "1800": "hm/hm-1800-5b41223b25.json", "2000": "hm/hm-2000-e0cb82ddb5.json", "2200": "hm/hm-2200-3167eb9011.json", "2400": "hm/hm-2400-499d9f1d7e.json"};
 // a, beta: fitted per band by the moves real Lichess players chose in 5,448 held-out October 2026 positions
 // (app-src/hm/fithyb.py). Low bands barely use the engine (beta near 0); from 1800 up it matters a lot.
 const HM_FIT_A = {"400": 0.886, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
@@ -6899,7 +6899,8 @@ const HM_BANDS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400]
 const HM = { nets: {}, wait: {} };
 function hmNet(b) {
   if (HM.nets[b]) return Promise.resolve(HM.nets[b]);
-  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.arrayBuffer(); })
+  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.json(); })
+    .then(j => Uint8Array.from(atob(j.b64), c => c.charCodeAt(0)).buffer) // weights are base64 in JSON (artifact-safe)
     .then(buf => (HM.nets[b] = hmLoad(buf, 6, 64))).catch(e => { delete HM.wait[b]; throw e; });
   return HM.wait[b];
 }
