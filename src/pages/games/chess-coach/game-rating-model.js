@@ -5,12 +5,16 @@
    as 3 numbers per size (a + b*z + c*z*z, z = (rating - 1500) / 500), fitted on 4.1 million moves
    from 68,000 Lichess rated rapid games of November 2026 that have Stockfish evals (book moves and moves
    with under 30 s on the clock left out). map: our loss -> Lichess-equivalent loss (180 games analysed both ways).
-   tau: how much one game counts (0.5: moves in one game are not independent; fitted on 18,000 October games).
-   sd: how far one game's rating can stray from the rating you came in with before the evidence must be strong.
+   bands: the human move networks used for "which moves you chose" (game-rating-net.js).
+   pm, ps: how common each rating is among Lichess rapid players (mean, spread) = where the estimate starts.
+   both / lossOnly: how much each kind of evidence counts (tLoss, tNet: moves in one game aren't independent)
+   and the stretch that makes results land near players' true level; fitted on 400 held-out October 2026 games
+   (both: correlation 0.74 with true rating; lossOnly is the fallback when the networks can't load).
 */
 const CC_GR = {
   lb: [1, 2, 5, 10, 20, 35], wb: [15, 35, 65, 85], pb: [20, 60], qb: [5, 20],
-  tau: 0.5, sd: 400,
+  bands: [400, 800, 1200, 1600, 2000, 2400], pm: 1465, ps: 392,
+  both: { tLoss: 0.5, tNet: 0.7, stretch: 1.6 }, lossOnly: { tLoss: 0.5, tNet: 0, stretch: 2 },
   map: [[0.0, 0.0], [0.83, 0.53], [2.0, 1.02], [3.08, 1.94], [4.41, 3.61], [5.76, 5.73], [7.84, 9.52], [10.7, 14.84], [15.07, 23.22], [20.28, 35.54], [24.95, 42.17], [33.94, 53.72], [44.64, 74.51]],
   w: [
   [-1.478,-0.122,-0.011,-1.254,-0.09,0.018,-2.228,-0.058,-0.017,-3.778,0.171,-0.271,-4.171,0.596,-1.151,-4.171,0.596,-1.151],
