@@ -90,6 +90,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
   `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
+- `pages/games/chess-coach/game-rating.js` (`ccGameRating`): the review's "Game rating" for you and the bot, from per-move losses vs
+  Lichess rapid players by rating (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe

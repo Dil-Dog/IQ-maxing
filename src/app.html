@@ -49,7 +49,6 @@
 @include pages/games/word-logic/fit-words.css
 @include pages/today/browse-row.css
 </style>
-
 <div class="wrap" id="app"></div>
 
 <script defer id="chessjs" src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
@@ -106,6 +105,8 @@
 @include pages/games/chess-coach/explain-bad.js
 @include pages/games/chess-coach/board-drawing.js
 @include pages/games/chess-coach/analysis.js
+@include pages/games/chess-coach/game-rating-model.js
+@include pages/games/chess-coach/game-rating.js
 @include pages/games/trail.js
 @include pages/games/crowns.js
 @include pages/games/sudoku.js
@@ -149,7 +150,6 @@
 @include pages/games-list/games-list.js
 @include boot.js
 </script>
-
 <script>document.documentElement.lang="en"</script><script>
 @include pages/today/living-globe.js
 </script><script>

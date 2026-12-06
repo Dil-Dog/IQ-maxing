@@ -20,3 +20,5 @@ html[data-skin]:not(#x) .ccgraph polyline{stroke:var(--c-acc);opacity:1}
 html[data-skin]:not(#x) .ccgraph .at{stroke:var(--c-tacc)}
 html[data-skin]:not(#x) .ccevbar{background:var(--c-tile);border-color:var(--c-edge)}
 html[data-skin]:not(#x) .ccevbar i{background:#F4EFE5}
+html[data-skin]:not(#x) .ccgr{border-top-color:rgba(244,239,229,.14)}
+html[data-skin]:not(#x) .ccgr b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:700;color:#F4EFE5}
