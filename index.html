@@ -6838,8 +6838,10 @@ const HM_FILES = {"400": "hm/hm-400-4b03b1bf95.json", "600": "hm/hm-600-32ad1540
 // (app-src/hm/fithyb.py). Low bands barely use the engine (beta near 0); from 1800 up it matters a lot.
 const HM_FIT_A = {"400": 0.886, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
 const HM_FIT_B = {"400": 0.016, "600": 0.046, "800": 0.083, "1000": 0.102, "1200": 0.166, "1400": 0.119, "1600": 0.236, "1800": 0.744, "2000": 0.727, "2200": 0.602, "2400": 0.507};
-// HM_SHARP: bots play whole games with the mistake rates of real players of their band (Stockfish check, app-src/hm/).
-const HM_SHARP = {"400": 0.85, "600": 1.0, "800": 0.9, "1000": 0.95, "1200": 1.15, "1400": 1.2, "1600": 1.15, "1800": 1.05, "2000": 1.1, "2200": 1.3, "2400": 2.5};
+// HM_SHARP: bots play whole games with the mistake rates of real players of their band. v163: fitted from 3,300 bot games
+// at three settings per band against 2,200 real Lichess games, all scored by Stockfish, then smoothed across neighbouring
+// bands (app-src/hm/rt/fitk2.py). Each band lands within about 30-100 rating points of its label.
+const HM_SHARP = {"400": 0.96, "600": 0.97, "800": 1.04, "1000": 1.09, "1200": 1.09, "1400": 1.11, "1600": 1.03, "1800": 1.05, "2000": 1.1, "2200": 1.34, "2400": 3.25};
 // The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
 // from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
 function hmLoad(buf, nb, ch) {
@@ -11071,7 +11073,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 162;
+window.IQM_VERSION = 163;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
