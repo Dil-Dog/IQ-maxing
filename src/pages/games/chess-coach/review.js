@@ -20,6 +20,11 @@
         Store.commit();
       }
       if (!live()) return;
+      // which moves each side chose, scored by the rating-band networks; cached with the review once done (v162)
+      if (R.grn === undefined) ccGrNetScores(movs, R.cls, live).then(net => {
+        if (!live()) return; R.grn = net; if (net) ccRevSave(rec.id, R);
+        const row = $(".ccgr", stage); if (row) { row.outerHTML = grHtml(); grCount(); }
+      });
       let at = -1; // index of the move shown (-1 = start position)
       const sideName = c => c === you ? "You" : bot.name;
       // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
@@ -45,12 +50,16 @@
         const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? (named ? " You found it." : ` You found ${found}.`) : nx === "miss" ? " You didn't punish it." : "") : "";
         return `${nm}. ${why}${after}`;
       }
-      // game rating under each dial (v161): the rating this side played at, and how far that is from its own rating
-      function grRow(a, ra, b, rb) {
-        if (a == null && b == null) return "";
-        const cell = (v, r) => { const d = v != null && r ? Math.round((v - r) / 5) * 5 : null; return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${d != null ? `<small>${d > 0 ? "+" + d : d < 0 ? "−" + -d : "±0"} vs ${Math.round(r)}</small>` : ""}</div>`; };
-        return `<div class="ccgr">${cell(a, ra)}<span class="eyebrow">Game rating</span>${cell(b, rb)}</div>`;
+      // game rating under each dial (v162: from this game's moves only); the small line says how far it is from the side's rating
+      function grHtml() {
+        const wait = R.grn === undefined, me = you, op = you === "w" ? "b" : "w";
+        const cell = (side, r) => {
+          const v = wait ? null : ccGameRating(R, side, R.grn || null), d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
+          return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? "+" + d : d < 0 ? "−" + -d : "±0"} vs ${Math.round(r)}</small>` : ""}</div>`;
+        };
+        return `<div class="ccgr">${cell(me, rec.before)}<span class="eyebrow">Game rating</span>${cell(op, rec.botR)}</div>`;
       }
+      const grCount = () => stage.querySelectorAll(".ccgr b[data-count]:not([data-count='0'])").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x))));
       function summary() {
         stop(); at = -1;
         const me = you, op = you === "w" ? "b" : "w";
@@ -63,7 +72,7 @@
           <div class="ccplate">
             <div class="top"><span class="eyebrow">Game review · vs ${esc(bot.name)} ${rec.botR}</span><span class="res ${rec.res}">${res}</span></div>
             <div class="dials">${dial(R.acc[me], "You", true)}<div class="mid"><span class="ccbig">${res}</span><small>${esc(rec.why || "")}</small><small>${Math.ceil(n / 2)} moves</small></div>${dial(R.acc[op], esc(bot.name), false)}</div>
-            ${grRow(ccGameRating(R, me, rec.before), rec.before, ccGameRating(R, op, rec.botR), rec.botR)}
+            ${grHtml()}
           </div>
           <div class="ccard coachcard lg">${coachAv}<div><span class="eyebrow">Coach</span><p>${R.story}</p></div></div>
           ${ccGraph(R.ev, you, -1, R.cls)}
@@ -74,7 +83,7 @@
           ${R.opening ? `<p class="ccopen"><span class="eyebrow">Opening</span> ${esc(R.opening)}</p>` : ""}
           <div class="row ccsumgo"><button class="btnC" data-go="play">${keys.length ? "Play through key moves" : "Step through"}<i>→</i></button><button class="btn" data-x="lobby">Lobby</button></div>
         </div>`;
-        stage.querySelectorAll(".ccdial b, .ccgr b[data-count]:not([data-count='0'])").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x))));
+        stage.querySelectorAll(".ccdial b").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x)))); grCount();
         stage.onclick = e => {
           const go = e.target.closest("[data-go]"); if (go) { if (go.dataset.go === "play") { build(); render(-1); ctx.t(() => next(), 350); } else { build(); render(+go.dataset.go); } return; }
           const gx = e.target.closest("[data-gi]"); if (gx) { build(); render(+gx.dataset.gi); return; }
