@@ -52,7 +52,9 @@ function ccRkDialFor(R) {
   for (let i = 1; i < T.length; i++) if (R <= T[i][1]) { const [d0, e0] = T[i - 1], [d1, e1] = T[i]; return d0 + (d1 - d0) * (R - e0) / (e1 - e0); }
   return T[T.length - 1][0];
 }
-function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); const d = ccRkDialFor(R); return Object.assign(ccRkDial(d), { r: R, dial: d }); }
+// v160: every bot rated up to 2400 plays with the human move networks (human-net/, trained on real ratings, so they
+// use R itself); the dial only sets the fallback used until the networks have downloaded
+function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); const d = ccRkDialFor(R); return Object.assign(ccRkDial(R <= 2400 ? Math.min(d, 2400) : d), { r: R, dial: d }); }
 // up to dial 2400 bots pick moves with the human move model (bot-lapses.js); this is the engine part: depth, time, noise, opening book
 function ccRkDial(R) { return R <= 2400 ? ccHumanDial(R) : ccRkEngine(R); }
 function ccRkEngine(R) {

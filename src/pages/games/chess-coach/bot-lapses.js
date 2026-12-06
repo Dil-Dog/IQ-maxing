@@ -10,14 +10,22 @@
 //   blind: one move ahead, never at the replies (hangs pieces, walks into threats)
 // Each dial's rating label is measured separately (ranked-bots.js, CC_RK_CAL; tools in app-src/cal3/).
 const CC_HM_DEPTH = [[600, 2], [900, 3], [1200, 3], [1500, 4], [1800, 5], [2100, 6], [2400, 7]];
-function ccHumanDial(R) {
+function ccHmDepth(R) {
   const T = CC_HM_DEPTH, x = Math.max(T[0][0], Math.min(2400, R)); let i = 1; while (i < T.length - 1 && T[i][0] < x) i++;
-  const d = T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+  return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+}
+function ccHumanDial(R) {
+  const d = ccHmDepth(R);
   return Object.assign(ccRkEngine(Math.min(2200, R)), { r: R, hm: R, d, ms: Math.min(2500, Math.max(400, 100 * d * d)), noise: 0, blunder: 0 });
 }
 // the built-in engine question for one bot move (play.js and the rating tests both use it); P.look remembers which look it took
 function ccBotQuery(P, fen, hist, ms) {
   const q = { op: "think", fen, hist, ms: Math.max(80, ms) }, dd = () => Math.floor(P.d) + (Math.random() < P.d % 1 ? 1 : 0);
+  // the human move networks (human-net/) are loaded: they bring their own lapses, so always the deep look, at the depth
+  // fitted for the bot's real rating P.r (the networks are trained on real ratings, so no dial is needed)
+  P.hmNet = P.hm != null && hmReady(P.r);
+  if (P.hmNet) { const d = ccHmDepth(P.r), m = Math.min(2500, Math.max(400, 100 * d * d)); P.look = 0;
+    return Object.assign(q, { depth: Math.floor(d) + (Math.random() < d % 1 ? 1 : 0), all: true, ms: Math.max(80, ms < P.ms ? Math.min(ms, m) : m) }); }
   if (P.hm == null) { P.look = 0; return Object.assign(q, { depth: dd(), all: P.noise > 0 || !!P.k }); }
   const pi = ccHumanPar(P.hm).pi, x = Math.random();
   P.look = x < pi[0] ? 0 : x < pi[0] + pi[1] ? 1 : 2;
