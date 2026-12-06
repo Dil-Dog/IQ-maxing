@@ -101,7 +101,8 @@ function ccChoose(res, P, game) {
     if (P.style === "solid") { if (v.flags.includes("k") || v.flags.includes("q")) b += 40; if (v.captured && CC_PV[v.captured] === CC_PV[v.piece]) b += 20; if (v.piece === "q" && early) b -= 25; }
     if (P.k) b += ccRkBias(P.k, v, game, early);
     return b; };
-  if (P.hm != null) return ccHumanPick(res, game, P.hm, P.look || 0, u => bias({ uci: u }), P.sharp); // human move model (bot-human-model.js)
+  if (P.hm != null && P.hmNet) return hmPick(res, game, P.r, u => bias({ uci: u })); // human move networks (human-net/hm-bot.js)
+  if (P.hm != null) return ccHumanPick(res, game, P.hm, P.look || 0, u => bias({ uci: u }), P.sharp); // fallback while they load: human move model (bot-human-model.js)
   if (Math.random() < P.blunder) { const pool = mv.filter(m => m.score >= best - P.cap); return pick(pool.length ? pool : mv).uci; }
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let bu = mv[0].uci, bs = -1e9;

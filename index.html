@@ -3241,7 +3241,9 @@ function ccRkDialFor(R) {
   for (let i = 1; i < T.length; i++) if (R <= T[i][1]) { const [d0, e0] = T[i - 1], [d1, e1] = T[i]; return d0 + (d1 - d0) * (R - e0) / (e1 - e0); }
   return T[T.length - 1][0];
 }
-function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); const d = ccRkDialFor(R); return Object.assign(ccRkDial(d), { r: R, dial: d }); }
+// v160: every bot rated up to 2400 plays with the human move networks (human-net/, trained on real ratings, so they
+// use R itself); the dial only sets the fallback used until the networks have downloaded
+function ccRkParams(R) { R = Math.max(100, Math.min(3000, R)); const d = ccRkDialFor(R); return Object.assign(ccRkDial(R <= 2400 ? Math.min(d, 2400) : d), { r: R, dial: d }); }
 // up to dial 2400 bots pick moves with the human move model (bot-lapses.js); this is the engine part: depth, time, noise, opening book
 function ccRkDial(R) { return R <= 2400 ? ccHumanDial(R) : ccRkEngine(R); }
 function ccRkEngine(R) {
@@ -5762,6 +5764,7 @@ G({
         if (nx && Math.random() < P.book) u = P.k ? ccRkBook(P.k, fen, nx) : pick(nx);
         if (!u) {
           const cl = clockOn ? G0.clock[them] : 1e9, ms = Math.min(P.ms, cl / 25);
+          if (P.hm != null && !hmReady(P.r)) await Promise.race([hmPreload(P.r), new Promise(r => setTimeout(r, 1500))]); // human move networks (human-net/)
           const useSF = (P.sf || P.r >= CC_SF_BOTS) && await Promise.race([SFE.init(), new Promise(r => setTimeout(() => r(false), 3000))]);
           if (!live() || over || game.fen() !== fen) return;
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
@@ -5860,6 +5863,7 @@ G({
       if (resignNow) { finish("loss", "You resigned"); return; }
       say(G0.moves.length ? "Welcome back. Your move." : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
+      if (params().hm != null) hmPreload(params().r);
       if (turn() === you) analyseMine(); else botTurn();
     }
 
@@ -6693,7 +6697,8 @@ function ccChoose(res, P, game) {
     if (P.style === "solid") { if (v.flags.includes("k") || v.flags.includes("q")) b += 40; if (v.captured && CC_PV[v.captured] === CC_PV[v.piece]) b += 20; if (v.piece === "q" && early) b -= 25; }
     if (P.k) b += ccRkBias(P.k, v, game, early);
     return b; };
-  if (P.hm != null) return ccHumanPick(res, game, P.hm, P.look || 0, u => bias({ uci: u }), P.sharp); // human move model (bot-human-model.js)
+  if (P.hm != null && P.hmNet) return hmPick(res, game, P.r, u => bias({ uci: u })); // human move networks (human-net/hm-bot.js)
+  if (P.hm != null) return ccHumanPick(res, game, P.hm, P.look || 0, u => bias({ uci: u }), P.sharp); // fallback while they load: human move model (bot-human-model.js)
   if (Math.random() < P.blunder) { const pool = mv.filter(m => m.score >= best - P.cap); return pick(pool.length ? pool : mv).uci; }
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   let bu = mv[0].uci, bs = -1e9;
@@ -6721,14 +6726,22 @@ function ccPreDests(game, sq) {
 //   blind: one move ahead, never at the replies (hangs pieces, walks into threats)
 // Each dial's rating label is measured separately (ranked-bots.js, CC_RK_CAL; tools in app-src/cal3/).
 const CC_HM_DEPTH = [[600, 2], [900, 3], [1200, 3], [1500, 4], [1800, 5], [2100, 6], [2400, 7]];
-function ccHumanDial(R) {
+function ccHmDepth(R) {
   const T = CC_HM_DEPTH, x = Math.max(T[0][0], Math.min(2400, R)); let i = 1; while (i < T.length - 1 && T[i][0] < x) i++;
-  const d = T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+  return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (x - T[i - 1][0]) / (T[i][0] - T[i - 1][0]);
+}
+function ccHumanDial(R) {
+  const d = ccHmDepth(R);
   return Object.assign(ccRkEngine(Math.min(2200, R)), { r: R, hm: R, d, ms: Math.min(2500, Math.max(400, 100 * d * d)), noise: 0, blunder: 0 });
 }
 // the built-in engine question for one bot move (play.js and the rating tests both use it); P.look remembers which look it took
 function ccBotQuery(P, fen, hist, ms) {
   const q = { op: "think", fen, hist, ms: Math.max(80, ms) }, dd = () => Math.floor(P.d) + (Math.random() < P.d % 1 ? 1 : 0);
+  // the human move networks (human-net/) are loaded: they bring their own lapses, so always the deep look, at the depth
+  // fitted for the bot's real rating P.r (the networks are trained on real ratings, so no dial is needed)
+  P.hmNet = P.hm != null && hmReady(P.r);
+  if (P.hmNet) { const d = ccHmDepth(P.r), m = Math.min(2500, Math.max(400, 100 * d * d)); P.look = 0;
+    return Object.assign(q, { depth: Math.floor(d) + (Math.random() < d % 1 ? 1 : 0), all: true, ms: Math.max(80, ms < P.ms ? Math.min(ms, m) : m) }); }
   if (P.hm == null) { P.look = 0; return Object.assign(q, { depth: dd(), all: P.noise > 0 || !!P.k }); }
   const pi = ccHumanPar(P.hm).pi, x = Math.random();
   P.look = x < pi[0] ? 0 : x < pi[0] + pi[1] ? 1 : 2;
@@ -6798,6 +6811,124 @@ function ccResignChance(r, score) {
   if (k < 0) return 0;
   const T = CC_RESIGN, x = Math.max(T[0][0], Math.min(T[T.length - 1][0], r)); let i = 1; while (i < T.length - 1 && T[i][0] < x) i++;
   const [r0, a] = T[i - 1], [r1, b] = T[i]; return a[k] + (b[k] - a[k]) * (x - r0) / (r1 - r0);
+}
+// The names carry a hash of the contents, so phones fetch a band again only when its network changes.
+const HM_FILES = {"400": "hm/hm-400-4b03b1bf95.bin", "600": "hm/hm-600-32ad15404e.bin", "800": "hm/hm-800-0511d8ba41.bin", "1000": "hm/hm-1000-8a61608d8c.bin", "1200": "hm/hm-1200-48aa7bfcea.bin", "1400": "hm/hm-1400-fa6979d244.bin", "1600": "hm/hm-1600-0c3acd4557.bin", "1800": "hm/hm-1800-5b41223b25.bin", "2000": "hm/hm-2000-e0cb82ddb5.bin", "2200": "hm/hm-2200-3167eb9011.bin", "2400": "hm/hm-2400-499d9f1d7e.bin"};
+// a, beta: fitted per band by the moves real Lichess players chose in 5,448 held-out October 2026 positions
+// (app-src/hm/fithyb.py). Low bands barely use the engine (beta near 0); from 1800 up it matters a lot.
+const HM_FIT_A = {"400": 0.886, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
+const HM_FIT_B = {"400": 0.016, "600": 0.046, "800": 0.083, "1000": 0.102, "1200": 0.166, "1400": 0.119, "1600": 0.236, "1800": 0.744, "2000": 0.727, "2200": 0.602, "2400": 0.507};
+// HM_SHARP: bots play whole games with the mistake rates of real players of their band (Stockfish check, app-src/hm/).
+const HM_SHARP = {"400": 0.85, "600": 1.0, "800": 0.9, "1000": 0.95, "1200": 1.15, "1400": 1.2, "1600": 1.15, "1800": 1.05, "2000": 1.1, "2200": 1.3, "2400": 2.5};
+// The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
+// from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
+function hmLoad(buf, nb, ch) {
+  const dv = new DataView(buf), L = []; let o = 0;
+  const shapes = [[ch, 20]].concat(Array.from({ length: nb * 2 }, () => [ch, ch]), [[73, ch]]);
+  for (const [co, ci] of shapes) {
+    const sc = new Float32Array(co), b = new Float32Array(co), w = new Float32Array(co * ci * 9);
+    for (let i = 0; i < co; i++, o += 4) sc[i] = dv.getFloat32(o, true);
+    for (let i = 0; i < co; i++, o += 4) b[i] = dv.getFloat32(o, true);
+    const q = new Int8Array(buf, o, co * ci * 9); o += co * ci * 9;
+    for (let i = 0; i < co; i++) for (let k = 0; k < ci * 9; k++) w[i * ci * 9 + k] = q[i * ci * 9 + k] * sc[i];
+    L.push({ co, ci, w, b });
+  }
+  return { L, nb };
+}
+// 3x3 convolution with zero padding on 8x8 planes (x is ci*64 values, returns co*64): the input is unfolded once
+// into ci*9 shifted copies, then it is a plain matrix product (4x faster than looping over taps)
+function hmConv(l, x) {
+  const { co, ci, w, b } = l, K = ci * 9, col = new Float32Array(K * 64), y = new Float32Array(co * 64);
+  for (let c = 0; c < ci; c++) for (let t = 0; t < 9; t++) {
+    const dy = ((t / 3) | 0) - 1, dx = (t % 3) - 1, row = (c * 9 + t) * 64, xc = c * 64;
+    for (let r = 0; r < 8; r++) { const rr = r + dy; if (rr < 0 || rr > 7) continue;
+      for (let f = 0; f < 8; f++) { const ff = f + dx; if (ff >= 0 && ff < 8) col[row + r * 8 + f] = x[xc + rr * 8 + ff]; } }
+  }
+  for (let o = 0; o < co; o++) {
+    const yo = o * 64, wo = o * K, bo = b[o];
+    for (let p = 0; p < 64; p++) y[yo + p] = bo;
+    for (let k = 0; k < K; k++) { const wk = w[wo + k]; if (wk === 0) continue; const rk = k * 64; for (let p = 0; p < 64; p++) y[yo + p] += wk * col[rk + p]; }
+  }
+  return y;
+}
+const hmRelu = a => { for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0; return a; };
+// x: 20*64 input planes -> 73*64 move scores (plane*64 + from square)
+function hmForward(net, x) {
+  const L = net.L; let h = hmRelu(hmConv(L[0], x));
+  for (let i = 0; i < net.nb; i++) {
+    const t = hmRelu(hmConv(L[1 + 2 * i], h)), u = hmConv(L[2 + 2 * i], t);
+    for (let j = 0; j < u.length; j++) u[j] += h[j];
+    h = hmRelu(u);
+  }
+  return hmConv(L[L.length - 1], h);
+}
+// Same layout as the training data (app-src/hm/encode.py): the board is seen from the side to move (flipped for Black),
+// planes 0-5 own pawn..king, 6-11 the opponent's, 12-13 last move from/to, 14-17 castling rights, 18 en passant, 19 all ones.
+const HM_PC = "pnbrqk", HM_DIR = [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]], HM_KN = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+const hmSq = (s, black) => { const i = s.charCodeAt(0) - 97 + (s.charCodeAt(1) - 49) * 8; return black ? i ^ 56 : i; };
+function hmPlanes(game, last) {
+  const fen = game.fen().split(" "), black = fen[1] === "b", x = new Float32Array(20 * 64), rows = fen[0].split("/");
+  for (let r = 0; r < 8; r++) { let f = 0; for (const ch of rows[r]) {
+    if (ch >= "1" && ch <= "8") { f += +ch; continue; }
+    const white = ch === ch.toUpperCase(), t = HM_PC.indexOf(ch.toLowerCase()), sq = (7 - r) * 8 + f, s = black ? sq ^ 56 : sq;
+    x[(t + (white !== black ? 0 : 6)) * 64 + s] = 1; f++;
+  } }
+  if (last) { x[12 * 64 + hmSq(last.from, black)] = 1; x[13 * 64 + hmSq(last.to, black)] = 1; }
+  const c = fen[2], own = black ? ["k", "q"] : ["K", "Q"], opp = black ? ["K", "Q"] : ["k", "q"];
+  [own[0], own[1], opp[0], opp[1]].forEach((k, i) => { if (c.includes(k)) x.fill(1, (14 + i) * 64, (15 + i) * 64); });
+  // en passant only counts when a capture there is legal (as python-chess does)
+  if (fen[3] !== "-" && game.moves({ verbose: true }).some(m => m.flags.includes("e"))) x[18 * 64 + hmSq(fen[3], black)] = 1;
+  x.fill(1, 19 * 64, 20 * 64);
+  return x;
+}
+// network move number for a chess.js verbose move: plane * 64 + from square (both seen from the mover's side)
+function hmIndex(m, black) {
+  const f = hmSq(m.from, black), t = hmSq(m.to, black), df = (t & 7) - (f & 7), dr = (t >> 3) - (f >> 3);
+  if (m.promotion && m.promotion !== "q") return (64 + (df + 1) * 3 + "nbr".indexOf(m.promotion)) * 64 + f;
+  const kn = HM_KN.findIndex(([a, b]) => a === df && b === dr); if (kn >= 0) return (56 + kn) * 64 + f;
+  const n = Math.max(Math.abs(df), Math.abs(dr)), d = HM_DIR.findIndex(([a, b]) => a === df / n && b === dr / n);
+  return (d * 7 + n - 1) * 64 + f;
+}
+// One network per Lichess rating band, 400 to 2400 in steps of 200, each trained on that band's rapid games (Nov 2026,
+// tools in app-src/hm/). A rating between two bands mixes the two networks. The files (hm-files.js) are fetched the first
+// time a bot needs them and kept on the phone by the Home Screen app's offline worker (home-app/sw.js).
+// The network alone doesn't calculate, so stronger players also weigh what the bot's engine sees (its deep look):
+// chance ~ exp(K * (a * network log-chance + beta * engine score drop in pawns)), a and beta fitted per band to the moves
+// real players chose (app-src/hm/fithyb.py), K set so whole games have real players' mistake rates (HM_SHARP).
+const HM_BANDS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400];
+const HM = { nets: {}, wait: {} };
+function hmNet(b) {
+  if (HM.nets[b]) return Promise.resolve(HM.nets[b]);
+  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.arrayBuffer(); })
+    .then(buf => (HM.nets[b] = hmLoad(buf, 6, 64))).catch(e => { delete HM.wait[b]; throw e; });
+  return HM.wait[b];
+}
+// the two bands around rating r and how much of the upper one to use
+function hmBands(r) {
+  const x = Math.max(400, Math.min(2400, r)), i = Math.min(HM_BANDS.length - 2, Math.floor((x - 400) / 200));
+  return [HM_BANDS[i], HM_BANDS[i + 1], (x - HM_BANDS[i]) / 200];
+}
+// start loading a bot's networks when a game opens, so its first move isn't held up; false if they can't load (offline)
+function hmPreload(r) { const [a, b] = hmBands(r); return Promise.all([hmNet(a), hmNet(b)]).then(() => true, () => false); }
+const hmReady = r => { const [a, b] = hmBands(r); return !!(HM.nets[a] && HM.nets[b]); };
+const hmMix = (T, r) => { const [a, b, t] = hmBands(r); return (1 - t) * T[a] + t * T[b]; };
+// network log-chance for every legal move (chess.js verbose moves) for a player of rating r
+function hmLogChances(game, vb, r) {
+  const [a, b, t] = hmBands(r), black = game.turn() === "b", h = game.history({ verbose: true }), x = hmPlanes(game, h[h.length - 1]);
+  const ya = hmForward(HM.nets[a], x), yb = t > 0 ? hmForward(HM.nets[b], x) : ya;
+  const lg = vb.map(m => { const i = hmIndex(m, black); return (1 - t) * ya[i] + t * yb[i]; });
+  const mx = Math.max(...lg), z = mx + Math.log(lg.reduce((s, v) => s + Math.exp(v - mx), 0));
+  return lg.map(v => v - z);
+}
+// pick a move (uci) for rating r from the engine's deep-look scores (res.moves); a bot's style bonus (bias, centipawns)
+// adds one unit of log-chance per pawn
+function hmPick(res, game, r, bias) {
+  const vb = game.moves({ verbose: true }), lp = hmLogChances(game, vb, r), sc = new Map(res.moves.map(m => [m.uci, m.score]));
+  const best = Math.max(...res.moves.map(m => m.score)), A = hmMix(HM_FIT_A, r), B = hmMix(HM_FIT_B, r), K = hmMix(HM_SHARP, r);
+  const L = vb.map((m, i) => { const s = sc.get(ccUci(m)); return K * (A * lp[i] + B * Math.max(-1500, (s == null ? best - 1500 : s) - best) / 100) + (bias ? bias(ccUci(m)) : 0) / 100; });
+  const mx = Math.max(...L), ex = L.map(v => Math.exp(v - mx)), tot = ex.reduce((p, q) => p + q, 0);
+  let x = Math.random() * tot; for (let i = 0; i < vb.length; i++) { x -= ex[i]; if (x <= 0) return ccUci(vb[i]); }
+  return ccUci(vb[vb.length - 1]);
 }
 /* ---------- Coach explanations (v105): every sentence is read off the board and the Stockfish line ---------- */
 const CX_F = "abcdefgh", CX_V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
@@ -10803,7 +10934,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 159;
+window.IQM_VERSION = 160;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;

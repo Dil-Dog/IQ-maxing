@@ -189,6 +189,7 @@
         if (nx && Math.random() < P.book) u = P.k ? ccRkBook(P.k, fen, nx) : pick(nx);
         if (!u) {
           const cl = clockOn ? G0.clock[them] : 1e9, ms = Math.min(P.ms, cl / 25);
+          if (P.hm != null && !hmReady(P.r)) await Promise.race([hmPreload(P.r), new Promise(r => setTimeout(r, 1500))]); // human move networks (human-net/)
           const useSF = (P.sf || P.r >= CC_SF_BOTS) && await Promise.race([SFE.init(), new Promise(r => setTimeout(() => r(false), 3000))]);
           if (!live() || over || game.fen() !== fen) return;
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
@@ -287,6 +288,7 @@
       if (resignNow) { finish("loss", "You resigned"); return; }
       say(G0.moves.length ? "Welcome back. Your move." : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
+      if (params().hm != null) hmPreload(params().r);
       if (turn() === you) analyseMine(); else botTurn();
     }
 

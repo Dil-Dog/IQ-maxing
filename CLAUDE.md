@@ -33,6 +33,7 @@ src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
 boot.js               (in src/) starts the app
 voice/                the Chess Coach's recorded voice (audio files + index). Made by the recording tool, never by hand.
+hm/                   the chess bots' human move networks (one file per rating band). Made by app-src/hm/pack.py.
 index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
 dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
 ```
@@ -82,7 +83,10 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   from pieces cut out of natural sentences. Settings > Coach voice and the speaker key on coach cards turn it off.
   **After changing coach text, re-record**: the tools are in `/mnt/project-files/app-src/voice/` (README there).
   A changed line that isn't re-recorded is joined word by word, or stays silent if a word was never recorded.
-- Chess bots play like people: `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
+- Chess bots play like people: `pages/games/chess-coach/human-net/` (v160: our own Maia-style network per Lichess
+  rating band 400-2400, files in `hm/`, mixed with the engine's deep look in `hm-bot.js`; tools and README in
+  `/mnt/project-files/app-src/hm/`). Until a band's file has downloaded, bots use the older
+  `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
   `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
