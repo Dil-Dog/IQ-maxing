@@ -26,8 +26,8 @@ async function hmFetch(r) {
   const c = await caches.open(HC), hit = await c.match(r); if (hit) return hit;
   const res = await fetch(r); if (!res.ok) return res;
   await c.put(r, res.clone());
-  const keep = new URL(r.url).pathname.split("/").pop().replace(/-[0-9a-f]+\.bin$/, ""); // drop older copies of this band
-  for (const k of await c.keys()) { const n = new URL(k.url).pathname.split("/").pop(); if (n !== new URL(r.url).pathname.split("/").pop() && n.replace(/-[0-9a-f]+\.bin$/, "") === keep) await c.delete(k); }
+  const keep = new URL(r.url).pathname.split("/").pop().replace(/-[0-9a-f]+\.json$/, ""); // drop older copies of this band
+  for (const k of await c.keys()) { const n = new URL(k.url).pathname.split("/").pop(); if (n !== new URL(r.url).pathname.split("/").pop() && n.replace(/-[0-9a-f]+\.json$/, "") === keep) await c.delete(k); }
   return res;
 }
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));

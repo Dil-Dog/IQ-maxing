@@ -1,7 +1,7 @@
 /* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
-const V = "iqm-eee16d0fd0-n";
-const CORE = [["./", 3096105], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 3096105], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
+const V = "iqm-0261f3c7ca-n";
+const CORE = [["./", 3096229], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 3096229], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
 /* The coach's voice files: kept across versions (their names change when they change), but only the most recently
    used 5 MB stay on the phone, oldest dropped first, so the app never slowly fills up. */
 const VC = "iqm-voice2", VMAX = 5e6;
@@ -23,8 +23,8 @@ async function hmFetch(r) {
   const c = await caches.open(HC), hit = await c.match(r); if (hit) return hit;
   const res = await fetch(r); if (!res.ok) return res;
   await c.put(r, res.clone());
-  const keep = new URL(r.url).pathname.split("/").pop().replace(/-[0-9a-f]+\.bin$/, ""); // drop older copies of this band
-  for (const k of await c.keys()) { const n = new URL(k.url).pathname.split("/").pop(); if (n !== new URL(r.url).pathname.split("/").pop() && n.replace(/-[0-9a-f]+\.bin$/, "") === keep) await c.delete(k); }
+  const keep = new URL(r.url).pathname.split("/").pop().replace(/-[0-9a-f]+\.json$/, ""); // drop older copies of this band
+  for (const k of await c.keys()) { const n = new URL(k.url).pathname.split("/").pop(); if (n !== new URL(r.url).pathname.split("/").pop() && n.replace(/-[0-9a-f]+\.json$/, "") === keep) await c.delete(k); }
   return res;
 }
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));

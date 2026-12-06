@@ -11,7 +11,8 @@ const HM_BANDS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400]
 const HM = { nets: {}, wait: {} };
 function hmNet(b) {
   if (HM.nets[b]) return Promise.resolve(HM.nets[b]);
-  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.arrayBuffer(); })
+  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.json(); })
+    .then(j => Uint8Array.from(atob(j.b64), c => c.charCodeAt(0)).buffer) // weights are base64 in JSON (artifact-safe)
     .then(buf => (HM.nets[b] = hmLoad(buf, 6, 64))).catch(e => { delete HM.wait[b]; throw e; });
   return HM.wait[b];
 }
