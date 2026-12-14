@@ -6,7 +6,7 @@
   const HOME_URL = "https://dil-dog.github.io/IQ-maxing/";
   const B = { key: null, tab: "all", view: "today", msg: "", busy: false };
   function keysAll() {
-    const st = S().stats || {}, played = Object.keys(st).filter(k => st[k] && st[k].best != null && gameOf(k));
+    const st = S().stats || {}, played = Object.keys(st).filter(k => liveKey(k, st[k]));
     const rest = GAMES.map(g => statKey(g.id, modeOf(g))).filter(k => !played.includes(k));
     const by = (a, b) => label(a).localeCompare(label(b));
     return { played: played.sort(by), rest: rest.sort(by) };
@@ -106,9 +106,10 @@
       const Y = self ? null : profileData(), them = r.name;
       const pct = (k, v) => { try { const N = NORMS[k]; return N && !N.raw && !N.cur && v != null ? normPct(N, v) : null; } catch (e) { return null; } };
       const rounds = X => Object.values(X.stats || {}).reduce((a, s) => a + (s.plays || 0), 0);
-      const keys = [...new Set(Object.keys(D.stats || {}).concat(Y ? Object.keys(Y.stats) : []))].filter(k => gameOf(k)).sort((a, b) => label(a).localeCompare(label(b)));
+      const live = X => Object.keys(X.stats || {}).filter(k => liveKey(k, X.stats[k]));
+      const keys = [...new Set(live(D).concat(Y ? live(Y) : []))].sort((a, b) => label(a).localeCompare(label(b)));
       const win = (k, a, b) => a == null ? (b == null ? 0 : -1) : b == null ? 1 : a === b ? 0 : (isLo(k) ? a < b : a > b) ? 1 : -1;
-      const cell = (k, s, w) => s && s.plays ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${s.plays}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
+      const cell = (k, s, w) => s && s.plays && liveKey(k, s) ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${s.plays}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
       if (!Y) {
         box.innerHTML = `<p class="olmsg">This is how your profile looks to friends.</p><ol class="cmp">${keys.map(k => { const a = D.stats[k]; return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, 0)}</li>`; }).join("")}</ol>`;
         return;
