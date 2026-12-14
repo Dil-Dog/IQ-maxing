@@ -12,6 +12,10 @@
   const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
   const me = () => ls.get(K_ME);
   const gameOf = key => { try { return gameById(String(key).split(".")[0]); } catch (e) { return null; } };
+  // a score key the app still uses today: the game exists and the mode is one it still offers (Mate Finder's rating is the bare "mate").
+  // Old keys (Series before Easy/Medium/Hard, Symbol Code points, scores cleared when a game was rebuilt) stay saved but are not shown.
+  const liveKey = (key, st) => { const g = gameOf(key); if (!g || !st || st.best == null) return false; const m = String(key).split(".")[1];
+    return g.modes ? (m ? g.modes.some(x => x.k === m) : g.id === "mate") : !m; };
   const isLo = key => { const g = gameOf(key); return !!(g && g.dir === "lo"); };
   const label = key => { const g = gameOf(key); if (!g) return key; const m = key.split(".")[1], md = m && g.modes ? g.modes.find(x => x.k === m) : null; return g.name + (md ? " · " + md.label : ""); };
   const fmt = (key, v) => { const g = gameOf(key); try { return g && g.fmt ? g.fmt(v) : String(v); } catch (e) { return String(v); } };
