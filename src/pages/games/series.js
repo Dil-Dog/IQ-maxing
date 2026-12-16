@@ -90,12 +90,12 @@ G({
     }
     eh.onclick = showHint;
 
-    const es = $("#es", stage), eq = $("#eq", stage), ea = $("#ea", stage), ee = $("#ee", stage); keypad(ea, $("#ekp", stage), { neg: true });
+    const es = $("#es", stage), eq = $("#eq", stage), ea = $("#ea", stage), ee = $("#ee", stage); keypad(ea, $("#ekp", stage), { neg: true }); ea.addEventListener("input", () => seriesFitAns(ea));
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; ee.textContent = ""; eg.innerHTML = ""; eh.textContent = "Hint"; eh.disabled = false;
       es.textContent = `Round ${qi + 1} of 12 · ${right} correct`; es.className = "status";
-      eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; SFX.p("series.deal", cur.shown.length); ea.focus();
+      eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; seriesFit(eq); seriesFitAns(ea); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
@@ -106,7 +106,7 @@ G({
       else { eg.innerHTML = sq.slice(1).map((x, k) => `<i class="${k === sq.length - 2 ? "fin " + (ok ? "okf" : "nof") : ""}">${H.show === "ratio" && sq[k] ? "×" + fmtR(x / sq[k]) : (x - sq[k] >= 0 ? "+" : "−") + Math.abs(x - sq[k])}</i>`).join("");
         $$("i", eg).forEach((el, k) => { FX.a(el, [{ transform: "translateY(-8px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, delay: k * st, fill: "backwards" }); if (spans[k + 1] && k < sq.length - 2) ctx.t(() => FX.pop(spans[k + 1], 1.1, 220), k * st); }); }
       const tq = (sq.length - 1) * st;
-      ctx.t(() => { $(".q", eq).textContent = cur.ans; SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "no"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); if (ok) FX.ring(q, "#1FAA69"); else ctx.t(() => FX.shake(q), 340); }, tq);
+      ctx.t(() => { $(".q", eq).textContent = cur.ans; seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "no"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); if (ok) FX.ring(q, "#1FAA69"); else ctx.t(() => FX.shake(q), 340); }, tq);
       ee.textContent = "Rule: " + cur.e + ".";
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
