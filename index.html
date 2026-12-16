@@ -905,6 +905,9 @@ body{overflow-x:clip}
 .fold3d .cf{stroke-width:1.4}
 .fold3d .cf.bk{fill:var(--line)}
 .fold3d .shade{fill:#000;pointer-events:none}
+/* v165 Series: the number row never wraps onto a second line; series-fit.js shrinks the tiles instead */
+html .seq{flex-wrap:nowrap;max-width:100%;box-sizing:border-box}
+html .seq span{white-space:nowrap;flex-shrink:0}
 /* percentiles */
 .pctls{display:grid;gap:8px;width:min(100%,420px);margin:4px auto 0;text-align:left}
 .pctl{display:grid;gap:3px;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
@@ -2206,7 +2209,6 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 
 </style>
 <div class="wrap" id="app"></div>
-
 <script defer id="chessjs" src="chess.js"></script>
 <script>
 "use strict";
@@ -8028,6 +8030,40 @@ G({
   }
 });
 
+// Shrink every tile in the number row by the same amount until the row fits its plate.
+function seriesFit(row) {
+  if (!row || !row.isConnected || !row.children.length) return;
+  const spans = [...row.children];
+  spans.forEach(s => { s.style.fontSize = s.style.paddingLeft = s.style.paddingRight = ""; });
+  const cs = getComputedStyle(row), gap = parseFloat(cs.columnGap) || 0;
+  const avail = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const need = () => spans.reduce((w, s) => w + s.getBoundingClientRect().width, 0) + gap * (spans.length - 1);
+  const first = getComputedStyle(spans[0]), base = parseFloat(first.fontSize), pad = parseFloat(first.paddingLeft);
+  let k = 1;
+  for (let n = 0; n < 8 && need() > avail + 0.5 && k > 0.4; n++) {
+    k = Math.max(0.4, k * avail / need() - 0.01);
+    spans.forEach(s => { s.style.fontSize = base * k + "px"; s.style.paddingLeft = s.style.paddingRight = Math.max(3, pad * k) + "px"; });
+  }
+}
+// Shrink the answer box's font when the typed number is too wide for it.
+function seriesFitAns(inp) {
+  if (!inp || !inp.isConnected) return;
+  inp.style.fontSize = "";
+  if (!inp.value) return;
+  const cs = getComputedStyle(inp), probe = document.createElement("span");
+  probe.textContent = inp.value;
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+  probe.style.font = cs.font; probe.style.fontVariationSettings = cs.fontVariationSettings; probe.style.letterSpacing = cs.letterSpacing;
+  document.body.appendChild(probe);
+  const w = probe.getBoundingClientRect().width;
+  probe.parentNode.removeChild(probe);
+  const avail = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 6;
+  if (w > avail) inp.style.fontSize = Math.max(12, parseFloat(cs.fontSize) * avail / w) + "px";
+}
+// Fit again when the phone turns or the fonts finish loading.
+function seriesRefit() { $$(".seq").forEach(seriesFit); if ($(".seq")) seriesFitAns($("#ea")); }
+addEventListener("resize", seriesRefit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(seriesRefit);
 /* ---------- Series (number sequences) ---------- */
 // what other common rules would predict next, if they fit the numbers shown
 function seriesRivals(s) {
@@ -8117,12 +8153,12 @@ G({
     }
     eh.onclick = showHint;
 
-    const es = $("#es", stage), eq = $("#eq", stage), ea = $("#ea", stage), ee = $("#ee", stage); keypad(ea, $("#ekp", stage), { neg: true });
+    const es = $("#es", stage), eq = $("#eq", stage), ea = $("#ea", stage), ee = $("#ee", stage); keypad(ea, $("#ekp", stage), { neg: true }); ea.addEventListener("input", () => seriesFitAns(ea));
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; ee.textContent = ""; eg.innerHTML = ""; eh.textContent = "Hint"; eh.disabled = false;
       es.textContent = `Round ${qi + 1} of 12 · ${right} correct`; es.className = "status";
-      eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; SFX.p("series.deal", cur.shown.length); ea.focus();
+      eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; seriesFit(eq); seriesFitAns(ea); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
@@ -8133,7 +8169,7 @@ G({
       else { eg.innerHTML = sq.slice(1).map((x, k) => `<i class="${k === sq.length - 2 ? "fin " + (ok ? "okf" : "nof") : ""}">${H.show === "ratio" && sq[k] ? "×" + fmtR(x / sq[k]) : (x - sq[k] >= 0 ? "+" : "−") + Math.abs(x - sq[k])}</i>`).join("");
         $$("i", eg).forEach((el, k) => { FX.a(el, [{ transform: "translateY(-8px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, delay: k * st, fill: "backwards" }); if (spans[k + 1] && k < sq.length - 2) ctx.t(() => FX.pop(spans[k + 1], 1.1, 220), k * st); }); }
       const tq = (sq.length - 1) * st;
-      ctx.t(() => { $(".q", eq).textContent = cur.ans; SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "no"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); if (ok) FX.ring(q, "#1FAA69"); else ctx.t(() => FX.shake(q), 340); }, tq);
+      ctx.t(() => { $(".q", eq).textContent = cur.ans; seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "no"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); if (ok) FX.ring(q, "#1FAA69"); else ctx.t(() => FX.shake(q), 340); }, tq);
       ee.textContent = "Rule: " + cur.e + ".";
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
@@ -11073,7 +11109,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 164;
+window.IQM_VERSION = 165;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
