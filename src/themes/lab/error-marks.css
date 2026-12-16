@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Wrong-answer marks always use the error red (--bad), whatever accent color is picked in Settings.
+   Before v166 they used the accent, so with the Green or Teal accent a mistake looked like a right answer.
+*/
+.status.bad{color:var(--bad)}
+.crowns .cell.bad{box-shadow:inset 0 0 0 3px var(--bad)}
+.opts button.no{border-color:var(--bad);background:var(--bad-soft)}
+.sch button.bad{background:var(--bad-soft);border-color:var(--bad)}
+.vopts button.no,.ropts button.no,.fopts button.no{border-color:var(--bad);background:var(--bad-soft)}
+.ropts button.no rect{fill:var(--bad)}
+.cpad button.flash-bad{border-color:var(--bad)}
+.seq span.q.no{border-color:var(--bad);color:var(--bad)}
+.gaps i.fin.nof{background:var(--bad);border-color:var(--bad)}
+.rtag.bad{background:var(--bad)}
+.pips i.no{background:var(--bad)}

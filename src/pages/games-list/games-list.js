@@ -21,7 +21,7 @@ function rowSpark(g, st) {
 function gameRow(g) {
   const m = modeOf(g), st = rowStat(g, S().stats[statKey(g.id, m)]);
   const plays = Object.entries(S().stats).filter(([k]) => k === g.id || k.startsWith(g.id + ".")).reduce((a, [, v]) => a + v.plays, 0);
-  const best = g.id === "mate" ? `Rating ${Math.round(S().chess.rating)}` : g.id === "coach" && S().coach && S().coach.rating ? `Rating ${Math.round(S().coach.rating)}` : st && st.best != null ? `${g.statLabel} ${g.fmt(st.best)}` : "Not played yet";
+  const best = g.id === "mate" ? `Rating ${Math.round(S().chess.rating)}` : g.id === "coach" && coachElo() ? `Rating ${Math.round(coachElo())}` : st && st.best != null ? `${g.statLabel} ${g.fmt(st.best)}` : "Not played yet";
   return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${rowSpark(g, st)}<i class="ga" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);

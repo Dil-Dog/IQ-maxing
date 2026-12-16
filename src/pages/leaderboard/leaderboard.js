@@ -7,7 +7,7 @@
   const B = { key: null, tab: "all", view: "today", msg: "", busy: false };
   function keysAll() {
     const st = S().stats || {}, played = Object.keys(st).filter(k => liveKey(k, st[k]));
-    const rest = GAMES.map(g => statKey(g.id, modeOf(g))).filter(k => !played.includes(k));
+    const rest = GAMES.map(g => g.id === "mate" && modeOf(g) === "rated" ? "mate" : statKey(g.id, modeOf(g))).filter(k => !played.includes(k));
     const by = (a, b) => label(a).localeCompare(label(b));
     return { played: played.sort(by), rest: rest.sort(by) };
   }

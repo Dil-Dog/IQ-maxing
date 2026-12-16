@@ -32,7 +32,7 @@ function progTrend(hist, dir, pts) {
   const pct = (b - a) / Math.abs(a) * 100;
   return Math.round(dir === "lo" ? -pct : pct);
 }
-const trendTxt = (t, pts) => t == null ? `<span class="tr nil">Play 4+ rounds for a trend</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? "▲ " + t + (pts ? " points" : "% better") : t < 0 ? "▼ " + (-t) + (pts ? " points" : "% lower") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last 10 vs first 10 ${pts ? "games" : "rounds"}</span>`;
+const trendTxt = (t, pts) => t == null ? `<span class="tr nil">Play 4+ rounds for a trend</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? "▲ " + t + (pts ? " points" : "% better") : t < 0 ? "▼ " + (-t) + (pts ? " points" : "% worse") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last 10 vs first 10 ${pts ? "games" : "rounds"}</span>`;
 const PROG_DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
 function progChart(el, s, dir) {
   const h = s.hist, W = Math.max(220, el.clientWidth), H = 150, L = 8, R = 8, T = 16, B = 22;

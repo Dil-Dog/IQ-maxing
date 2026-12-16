@@ -45,7 +45,9 @@
 
   /* ---- the trial run ---- */
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-  const keyFor = g => statKey(g.id, modeOf(g));
+  // Mate Finder always runs as Puzzle Rush in a trial (as in Today's Six): a Rated puzzle is a rating change, not a round
+  const keyFor = g => g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g));
+  const goTrial = (id, el) => { if (id === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(id, el); };
   function startRun() {
     const order = CATS.map(c => {
       const gs = GAMES.filter(g => g.cat === c.k && g.id !== "coach");
@@ -53,7 +55,7 @@
       const pool = known.length ? known : gs; return pool[Math.floor(Math.random() * pool.length)].id;
     }).sort(() => Math.random() - .5);
     TR().run = { order, i: 0, res: [], at: Date.now() }; Store.commit();
-    go(order[0], document.querySelector(".trc .start") || document.body);
+    goTrial(order[0], document.querySelector(".trc .start") || document.body);
   }
   function endRun(cleared) {
     const t = TR(), r = t.run; if (!r) return;
@@ -64,7 +66,7 @@
   const rec0 = record;
   record = function (key, score, dir) {
     const r = TR().run, id = String(key).split(".")[0];
-    const mine = r && !r.wait && r.order[r.i] === id && Hd.dataset.scr === "game";
+    const mine = r && !r.wait && r.order[r.i] === id && (id !== "mate" || key === "mate.rush") && Hd.dataset.scr === "game";
     const med = mine ? median(((S().stats[key] || {}).hist || []).map(h => h[1])) : null;
     const out = rec0.apply(this, arguments);
     if (mine) {
@@ -85,7 +87,7 @@
       <div class="btns">${pass && !last ? `<button class="q">Quit trial</button><button class="pri nx">Next round</button>` : `<button class="pri tr">${pass ? "See your reward" : "Back to Trials"}</button>`}</div></div>`;
     document.body.appendChild(s); snd(pass ? "good" : "bad");
     s.onclick = e => {
-      if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; Store.commit(); go(r.order[r.i], e.target); }
+      if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; Store.commit(); goTrial(r.order[r.i], e.target); }
       else if (e.target.closest(".q")) { s.remove(); endRun(false); location.hash = "trials"; }
       else if (e.target.closest(".tr")) { s.remove(); endRun(pass); location.hash = "trials"; if (pass) { snd("win"); setTimeout(comingSoon, 350); } }
     };
