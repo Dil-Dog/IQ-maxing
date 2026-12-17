@@ -1,0 +1,5 @@
+/* ABOUT THIS FILE
+   The Start key under the how-to card on a game's first play (first-play.js).
+*/
+.fplay{display:flex;justify-content:center;padding:18px 0 8px}
+.fplay .btn{min-width:220px;min-height:52px;font-size:16px}

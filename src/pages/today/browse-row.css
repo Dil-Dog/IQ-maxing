@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Today's Browse row: slow icon ticker and the dice key.
+   Today's Browse row: slow icon ticker and the dice key (labelled "Random" since v169).
 */
 /* v67: Browse row = slow icon ticker + dice key (random game) */
 .brx{display:flex;gap:8px;align-items:stretch}
@@ -14,6 +14,8 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .btick .gico.r{color:var(--red)}
 @keyframes btick{to{transform:translateX(-50%)}}
 .dkey{all:unset;cursor:pointer;flex:none;width:56px;min-height:56px;border-radius:var(--r-s,8px);border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;perspective:220px;box-sizing:border-box}
+.dkey{width:72px;grid-auto-rows:auto;align-content:center;gap:9px;padding:8px 0}
+.dkey .dlab{color:var(--muted);font-weight:400;font-size:12.5px;line-height:1}
 .dkey:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .die{width:24px;height:24px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg)}
 .die>i{position:absolute;inset:0;border-radius:5px;background:var(--panel);border:1.5px solid var(--ink);box-sizing:border-box;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}

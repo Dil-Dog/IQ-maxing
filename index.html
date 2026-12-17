@@ -734,6 +734,7 @@ body{overflow-x:clip}
 .pnot button:hover{border-color:var(--muted)}
 .pgames:empty{display:none}
 @media (max-width:560px){.top .chips #sync{display:none}}
+.gbar>.hset{margin-left:auto}
 /* in-game effects */
 .fxring{position:fixed;z-index:70;pointer-events:none;border:2px solid var(--red);border-radius:50%;transform:translate(-50%,-50%)}
 .fxspark{position:fixed;z-index:70;pointer-events:none;width:6px;height:6px;border-radius:50%;transform:translate(-50%,-50%)}
@@ -2193,6 +2194,8 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .btick .gico.r{color:var(--red)}
 @keyframes btick{to{transform:translateX(-50%)}}
 .dkey{all:unset;cursor:pointer;flex:none;width:56px;min-height:56px;border-radius:var(--r-s,8px);border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;perspective:220px;box-sizing:border-box}
+.dkey{width:72px;grid-auto-rows:auto;align-content:center;gap:9px;padding:8px 0}
+.dkey .dlab{color:var(--muted);font-weight:400;font-size:12.5px;line-height:1}
 .dkey:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .die{width:24px;height:24px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg)}
 .die>i{position:absolute;inset:0;border-radius:5px;background:var(--panel);border:1.5px solid var(--ink);box-sizing:border-box;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -8891,7 +8894,7 @@ function renderProgress() {
     const plays = games.reduce((a, x) => a + x.ser.reduce((b, s) => b + s.plays, 0), 0);
     return { c, games, plays, trend: tr.length ? Math.round(tr.reduce((a, b) => a + b, 0) / tr.length) : null };
   });
-  let html = App.header() + `<div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2>Progress</h2></div>
+  let html = App.header() + `<div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2>Progress</h2>${gearKey()}</div>
   <section class="prog${total ? "" : " empty"}">
     <div class="ptiles">
       <div class="pt"><span>Rounds played</span><b>${total}</b></div>
@@ -9728,16 +9731,13 @@ const App = {
     const head = doneN === picks.length ? `<span class="ln"><span>All six</span></span><span class="ln ind"><span>done</span></span>` : `<span class="ln"><span>Sharpen</span></span><span class="ln ind"><span>your mind</span></span>`;
     let html = this.header();
     html += view ? gamesView(view) : hero2();
-    if (view === "games") html += `<footer class="foot"><span>${GAMES.length} games · progress saves after every round.</span><span id="rs"><button class="linkbtn" id="reset">Reset all progress</button></span></footer>`;
+    if (view === "games") html += `<footer class="foot"><span>${GAMES.length} games · progress saves after every round.</span></footer>`;
     $("#app").innerHTML = html; applyTheme(); enter();
     $("#app").onclick = e => {
       if (navClick(e)) return;
       const sk = e.target.closest("[data-skill]"); if (sk) { location.hash = "skill-" + sk.dataset.skill; return; }
       const tb = e.target.closest("[data-tab]"); if (tb) { e.preventDefault(); location.hash = tb.dataset.tab; return; }
       const b = e.target.closest("[data-g]"); if (b) { go(b.dataset.g, b); return; }
-      if (e.target.id === "reset") { $("#rs").innerHTML = `Erase every score? <button class="linkbtn" id="reset-yes">Yes, erase</button> · <button class="linkbtn" id="reset-no">Keep</button>`; return; }
-      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {}; Store.commit(); this.render("games"); }
-      if (e.target.id === "reset-no") this.render("games");
     };
   },
   openGame(g) {
@@ -10031,6 +10031,8 @@ function saveWarn() {
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-savewarn]")) { Chrome.openSheet(); setTimeout(() => { const b = document.getElementById("bk"); if (b) b.scrollIntoView({ block: "center" }); }, 60); } });
 
+// the Settings gear key (Today and Progress headers); any .hset opens Settings
+const gearKey = () => `<button type="button" class="hset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button>`;
 function hero2() {
   const { picks, doneN, frac, next } = dayInfo();
   const nxId = doneN < picks.length ? next.id : null;
@@ -10041,7 +10043,7 @@ function hero2() {
   const sk = daysPlayed();
   const inst = `<div class="bigst"><b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br>played</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
   window.__glNew = false
-  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span><button type="button" class="hset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></span></div>
+  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>${gearKey()}</span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
     <div class="h2main"><span class="eyebrow">001 / Today's workout · ${date}</span><h2 class="mega">${megaHead(doneN)}</h2>
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button><div class="stat"><b>${sk}</b><span>days played</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div><button class="stat seeprog" data-prog="1"><b><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></b><span>your progress</span></button></div>
@@ -10049,7 +10051,7 @@ function hero2() {
       <div class="h2sub"><h3>Today's six</h3><span>${doneN} of ${picks.length} done</span></div>
       <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true">✓</span>` : ""}<span class="pcat">${nx ? "Up next · " : ""}${c.name}</span><b>${g.name}</b><span class="pst">${tileStat(g)}</span></button>`; }).join("")}</div>
       <div id="savewarn">${saveWarn()}</div>
-      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>Browse all ${GAMES.length} games</b><span>${CATS.length} skills</span></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}</button></div>
+      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>Browse all ${GAMES.length} games</b><span>${CATS.length} skills</span></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
     </div></section>`;
 }
 const catIco = k => ICON[k].replace(/stroke="#EDEDED"/g, 'stroke="currentColor"').replace("<svg ", '<svg class="cico" aria-hidden="true" ');
@@ -11178,18 +11180,15 @@ window.IQM_VERSION = 169;
 .pgrid .eno i.m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .pgrid .eno[data-n="2"]{font-size:clamp(14px,4vw,20px)}
 .pgrid .eno[data-n="3"],.pgrid .eno[data-n="4"],.pgrid .eno[data-n="5"],.pgrid .eno[data-n="6"]{font-size:clamp(11px,3.2vw,15px)}
-</style>
-<style>
+</style><style>
 /* v87 level strip */
 .lvstrip{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .lvstrip .tiers{margin-left:0}
-</style>
-<style>
+</style><style>
 /* v89: Symbol Code number pad grows to fill the space under the symbols */
 html body .stage .cpad{flex:1 1 auto;width:min(92vw,440px);grid-auto-rows:1fr;margin-top:8px!important;margin-bottom:0!important;max-height:460px;align-self:center}
 html body .cpad button{height:auto!important;min-height:54px;font-size:28px}
-</style>
-<style>
+</style><style>
 /* v91 fit to screen */
 html body .kpad.fitk button,html body .cpad.fitk button{height:var(--fitk)!important;min-height:0!important}
 html body .stage .plate{position:relative}
@@ -11860,8 +11859,7 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .pfrows .nm{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfrows .bs{font:600 14px var(--f-mono);color:var(--ink);text-align:right}
 .pfrows .ex{grid-column:1/-1;font-size:12px;color:var(--muted)}
-</style>
-<style>
+</style><style>
 .lbchipb{border:0;font:inherit;font-size:14px;box-sizing:border-box;cursor:pointer;display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:36px;-webkit-tap-highlight-color:transparent}
 .lbchipb i{font-style:normal;color:var(--muted)}
 .lbchipb:active{transform:scale(.96)}
@@ -12600,6 +12598,20 @@ html[data-skin]:not(#x) #minibar .mm i::before{background:linear-gradient(90deg,
     return r;
   };
 })();
+(() => {
+  const KEY = "iqmax.howto";
+  const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const played = id => Object.entries(S().stats || {}).some(([k, v]) => (k === id || k.startsWith(id + ".")) && v.plays > 0);
+  const s0 = App.start;
+  App.start = function (g) {
+    if (g.id === "coach" || !g.how || played(g.id) || seen().includes(g.id) || !document.querySelector(".gwrap .howto")) return s0.apply(this, arguments);
+    const H = document.documentElement, m = modeOf(g);
+    $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    H.classList.add("help"); try { aimDemo(); } catch (e) {}
+    $("#stage").innerHTML = `<div class="fplay"><button type="button" class="btn pri" id="fpgo">Start</button></div>`;
+    $("#fpgo").onclick = () => { try { localStorage.setItem(KEY, JSON.stringify(seen().concat(g.id))); } catch (e) {} H.classList.remove("help"); s0.call(this, g); };
+  };
+})();
 </script>
 <style>
 /* v123 hardware Settings */
@@ -12653,6 +12665,8 @@ html[data-skin=greek] .hsw,html[data-skin=greek] .hdial{display:none}
 html[data-skin=greek] #sheet .hwhide{display:flex!important}
 
 html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
+.fplay{display:flex;justify-content:center;padding:18px 0 8px}
+.fplay .btn{min-width:220px;min-height:52px;font-size:16px}
 </style><script>
 
 (() => {
@@ -12825,6 +12839,23 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
 .fp .frow.remf>.fl{display:flex;flex-direction:column;gap:2px}
 .fp .frow.remf .remn{font-size:12px;font-weight:400;color:var(--muted);max-width:30ch;line-height:1.35}
 .fp .frow.remf .remn.warn{color:var(--red)}
+html #sheet #rstrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:12px 0}
+html #sheet #rstrow>span{font-family:inherit!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)}
+html #sheet #rstrow>.bkrow{grid-column:2;grid-row:1}
+html #sheet #rstrow>small{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+html #sheet #rstrow button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--red);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html #sheet #rstrow button:active{transform:scale(.97)}
+html #sheet #rstrow button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box-shadow:inset 0 0 0 1px rgba(74,58,34,.18);color:#8E2A1C}
+.rstask{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.rstcard{background:var(--panel,#fff);color:var(--ink,#000);border-radius:20px;padding:22px;max-width:340px;width:100%;box-sizing:border-box}
+.rstcard h3{margin:0 0 10px;font-size:22px}
+.rstcard p{margin:0 0 12px;line-height:1.45;color:var(--ink)}
+.rstcard .rsttip{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.rstkeys{display:flex;gap:10px}
+.rstkeys button{all:unset;flex:1;text-align:center;cursor:pointer;border-radius:999px;padding:13px 10px;font-weight:600;border:1px solid var(--line);color:var(--ink)}
+.rstkeys .rstyes{background:#E5262D;border-color:#E5262D;color:#fff}
+.rstkeys button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style><script>
 /* Faceplates Settings: regroup the sheet into Quick, Look and Data plates. Look = color dial (Lab only) beside a large Theme key;
    the theme list slides over the dial; leaving Lab slides the dial out and the Theme key widens. */
@@ -12904,6 +12935,37 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
   Chrome.openSheet = function () { const r = o.apply(this, arguments); try { build(this.els.sheet); } catch (e) { console.error(e); } return r; };
 })();
 
+(() => {
+  const erase = () => {
+    const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {};
+    Store.commit();
+  };
+  const ask = () => {
+    const rounds = Object.values(S().stats || {}).reduce((a, s) => a + (s.plays || 0), 0), days = daysPlayed();
+    const box = document.createElement("div"); box.className = "rstask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = `<div class="rstcard"><h3>Erase all progress?</h3>
+      <p>This deletes ${rounds} round${rounds === 1 ? "" : "s"}, ${days} day${days === 1 ? "" : "s"} played, your puzzle and chess ratings and your Trial progress, on this phone and in your account. It can't be undone.</p>
+      <p class="rsttip">Save a backup first if you might want it back.</p>
+      <div class="rstkeys"><button type="button" data-rst="no">Cancel</button><button type="button" class="rstyes" data-rst="yes">Erase everything</button></div></div>`;
+    const close = () => box.parentNode && box.parentNode.removeChild(box);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-rst]"); if (!b && e.target !== box) return;
+      if (b && b.dataset.rst === "yes") { erase(); close(); Chrome.closeSheet(); App.route(); return; }
+      close();
+    });
+    document.body.appendChild(box); box.querySelector('[data-rst="no"]').focus({ preventScroll: true });
+  };
+  const o = Chrome.openSheet;
+  Chrome.openSheet = function () {
+    const r = o.apply(this, arguments);
+    try {
+      const bk = this.els.sheet.querySelector("#bk"); if (!bk || this.els.sheet.querySelector("#rstrow")) return r;
+      bk.insertAdjacentHTML("afterend", `<div class="srow" id="rstrow"><span>Reset</span><div class="bkrow"><button type="button" data-rst-open="1">Erase all progress…</button></div><small>Erases every score, rating, day played and Trial, here and in your account.</small></div>`);
+      this.els.sheet.querySelector("[data-rst-open]").addEventListener("click", ev => { ev.stopPropagation(); ask(); });
+    } catch (e) {}
+    return r;
+  };
+})();
 </script><style>
 /* v126 layout sweep */
 /* Unscramble keys: slide in without fading, so a stalled animation can never hide a letter */

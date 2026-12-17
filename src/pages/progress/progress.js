@@ -22,7 +22,7 @@ function renderProgress() {
     const plays = games.reduce((a, x) => a + x.ser.reduce((b, s) => b + s.plays, 0), 0);
     return { c, games, plays, trend: tr.length ? Math.round(tr.reduce((a, b) => a + b, 0) / tr.length) : null };
   });
-  let html = App.header() + `<div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2>Progress</h2></div>
+  let html = App.header() + `<div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2>Progress</h2>${gearKey()}</div>
   <section class="prog${total ? "" : " empty"}">
     <div class="ptiles">
       <div class="pt"><span>Rounds played</span><b>${total}</b></div>
