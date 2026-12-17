@@ -26,8 +26,8 @@ function renderProgress() {
   <section class="prog${total ? "" : " empty"}">
     <div class="ptiles">
       <div class="pt"><span>Rounds played</span><b>${total}</b></div>
-      <div class="pt"><span>Day streak</span><b>${streak()}</b></div>
-      <div class="pt"><span>Days trained</span><b>${d.days.length}</b></div>
+      <div class="pt"><span>Days played</span><b>${daysPlayed()}</b></div>
+      <div class="pt"><span>Days this week</span><b>${daysThisWeek()}</b></div>
       <div class="pt"><span>Puzzle rating</span><b>${Math.round(d.chess.rating)}</b></div>
     </div>
     ${weekRecap(total)}

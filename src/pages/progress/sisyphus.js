@@ -7,8 +7,6 @@
 (() => {
   const IMG = { rock: "data:image/webp;base64,{{base64 assets/sisyphus/sis-rock.webp}}", man: "data:image/webp;base64,{{base64 assets/sisyphus/sis-man.webp}}", stone: "data:image/webp;base64,{{base64 assets/sisyphus/sis-stone.webp}}", red: "data:image/webp;base64,{{base64 assets/sisyphus/sis-red.webp}}" };
   const ST = .0076, SB = .5816; // stone top/bottom as fractions of image height
-  const monday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
-  const weekDays = () => { const k = todayKey(monday()); return new Set((S().days || []).filter(x => x >= k)).size; };
   const css = document.createElement("style"); document.head.appendChild(css);
   css.textContent = `
 .sisy{margin:0;display:grid;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;gap:12px}
@@ -33,7 +31,7 @@
   const cut = p => ((ST + (SB - ST) * (1 - p)) * 100).toFixed(2) + "%";
   const mount = () => {
     const prog = document.querySelector(".prog"); if (!prog || prog.querySelector(".sisy")) return;
-    const n = Math.min(7, weekDays()), fig = document.createElement("figure");
+    const n = Math.min(7, daysThisWeek()), fig = document.createElement("figure");
     fig.className = "sisy";
     fig.setAttribute("aria-label", `Sisyphus statue: the stone is ${n} of 7 parts red, one for each day trained this week`);
     fig.innerHTML = `<div class="art"><img src="${IMG.rock}" alt=""><div class="st"><div class="spin"><img src="${IMG.stone}" alt=""></div><div class="red"><div class="spin"><img src="${IMG.red}" alt=""></div></div></div><img class="man" src="${IMG.man}" alt=""><span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><figcaption class="lab"><span>Sisyphus</span><span><b>${n} of 7</b> days this week</span></figcaption>`;

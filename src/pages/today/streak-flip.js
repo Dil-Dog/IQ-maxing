@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   The big streak number flips up from 0.
+   The big days-played number on Today flips up from 0 (it showed the streak until v169).
 */
-/* v64: the big streak number flips up from 0, fast at first, slowing for the last few, landing on today's streak */
+/* v64: the big streak number flips up from 0, fast at first, slowing for the last few, landing on today's number */
 (() => {
   const KEY = "iqmax.streakflip";
   const run = b => {

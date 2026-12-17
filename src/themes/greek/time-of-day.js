@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
-   Greek theme: sky follows the time of day, podium crowns, streak torch.
+   Greek theme: sky follows the time of day, podium crowns, torch on the days played.
 */
 /* Greek round 13 (Dylan 2026-11-29): sky follows the time of day, podium crowns on the leaderboard,
-   fluted columns for skill levels on Progress, a torch on the streak. All quiet; nothing loops except a soft flame flicker. */
+   fluted columns for skill levels on Progress, a torch on the days-played number. All quiet; nothing loops except a soft flame flicker. */
 (() => {
   const H = document.documentElement;
   /* 1. sky: dawn 5-8, day 8-17, dusk 17-20, night 20-5 (device clock) */
@@ -37,7 +37,7 @@
       const lv = Math.floor(r / 10), f = Math.min(1, lv / 10);
       a.insertAdjacentHTML("beforeend", `<i class="gkcol" style="--f:${f}" aria-label="Level ${lv}">${CAP}<span class="shaft">${COL}</span>${BASE}<small>Lv ${lv}</small></i>`);
     });
-    /* 4. torch on the streak */
+    /* 4. torch on the days played (grows at 1, 7 and 30 days) */
     const bs = document.querySelector(".h2inst .bigst");
     if (bs) { const n = +(bs.querySelector("b") || {}).dataset?.final || 0, s = n <= 0 ? 0 : n < 7 ? 1 : n < 30 ? 2 : 3;
       let t = bs.querySelector(".gktorch"); const lab = bs.querySelector("span"); if (!t && lab) { lab.insertAdjacentHTML("afterbegin", `<i class="gktorch">${TORCH}</i>`); t = bs.querySelector(".gktorch"); }
