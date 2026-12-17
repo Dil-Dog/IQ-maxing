@@ -6864,15 +6864,15 @@ function ccResignChance(r, score) {
   const [r0, a] = T[i - 1], [r1, b] = T[i]; return a[k] + (b[k] - a[k]) * (x - r0) / (r1 - r0);
 }
 // The names carry a hash of the contents, so phones fetch a band again only when its network changes.
-const HM_FILES = {"400": "hm/hm-400-4b03b1bf95.json", "600": "hm/hm-600-32ad15404e.json", "800": "hm/hm-800-0511d8ba41.json", "1000": "hm/hm-1000-8a61608d8c.json", "1200": "hm/hm-1200-48aa7bfcea.json", "1400": "hm/hm-1400-fa6979d244.json", "1600": "hm/hm-1600-0c3acd4557.json", "1800": "hm/hm-1800-5b41223b25.json", "2000": "hm/hm-2000-e0cb82ddb5.json", "2200": "hm/hm-2200-3167eb9011.json", "2400": "hm/hm-2400-499d9f1d7e.json"};
+const HM_FILES = {"400": "hm/hm-400-7ac591b7ed.json", "600": "hm/hm-600-32ad15404e.json", "800": "hm/hm-800-0511d8ba41.json", "1000": "hm/hm-1000-8a61608d8c.json", "1200": "hm/hm-1200-48aa7bfcea.json", "1400": "hm/hm-1400-fa6979d244.json", "1600": "hm/hm-1600-0c3acd4557.json", "1800": "hm/hm-1800-5b41223b25.json", "2000": "hm/hm-2000-e0cb82ddb5.json", "2200": "hm/hm-2200-3167eb9011.json", "2400": "hm/hm-2400-499d9f1d7e.json"};
 // a, beta: fitted per band by the moves real Lichess players chose in 5,448 held-out October 2026 positions
 // (app-src/hm/fithyb.py). Low bands barely use the engine (beta near 0); from 1800 up it matters a lot.
-const HM_FIT_A = {"400": 0.886, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
+const HM_FIT_A = {"400": 0.922, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
 const HM_FIT_B = {"400": 0.016, "600": 0.046, "800": 0.083, "1000": 0.102, "1200": 0.166, "1400": 0.119, "1600": 0.236, "1800": 0.744, "2000": 0.727, "2200": 0.602, "2400": 0.507};
-// HM_SHARP: bots play whole games with the mistake rates of real players of their band. v163: fitted from 3,300 bot games
-// at three settings per band against 2,200 real Lichess games, all scored by Stockfish, then smoothed across neighbouring
-// bands (app-src/hm/rt/fitk2.py). Each band lands within about 30-100 rating points of its label.
-const HM_SHARP = {"400": 0.96, "600": 0.97, "800": 1.04, "1000": 1.09, "1200": 1.09, "1400": 1.11, "1600": 1.03, "1800": 1.05, "2000": 1.1, "2200": 1.34, "2400": 3.25};
+// HM_SHARP: bots play whole games with the mistake rates of real players of their band. v168: fitted from 5,690 bot games
+// at three settings per band against 5,500 real Lichess games (500 per band), all scored by Stockfish (app-src/hm/rt/fitk3.py).
+// The 400 network was retrained on 3x more games. Each band lands within about 20-70 rating points of its label.
+const HM_SHARP = {"400": 0.88, "600": 0.98, "800": 1.01, "1000": 0.99, "1200": 1.09, "1400": 1.13, "1600": 1.1, "1800": 0.94, "2000": 1.18, "2200": 1.51, "2400": 4.0};
 // The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
 // from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
 function hmLoad(buf, nb, ch) {
@@ -11142,7 +11142,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 167;
+window.IQM_VERSION = 168;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
