@@ -36,7 +36,7 @@
         <div class="csstrip" id="csstrip">${cells()}</div>
         ${csKey("play", `Play ${esc(bot.name)}`, rec(bot), "lbgo")}
         ${drills ? `<button class="csrow" data-a="drills"><span>Practice my mistakes</span><span class="v">${drills}${CS_CHEV}</span></button>` : ""}
-        ${gamesH ? `<span class="cslbl cssec">Your games · ${C.wdl[0]}W ${C.wdl[1]}D ${C.wdl[2]}L</span><div class="ccgames">${gamesH}</div>` : ""}
+        ${gamesH ? `<span class="cslbl cssec">Your games · ${(() => { const rw = (C.rk && C.rk.wdl) || [0, 0, 0], w = i => C.wdl[i] + (rw[i] || 0); return `${w(0)}W ${w(1)}D ${w(2)}L`; })()}</span><div class="ccgames">${gamesH}</div>` : ""}
       </div>`;
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkMode(md.dataset.mode); return; }

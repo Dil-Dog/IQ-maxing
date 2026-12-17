@@ -28,7 +28,7 @@ function renderProgress() {
       <div class="pt"><span>Rounds played</span><b>${total}</b></div>
       <div class="pt"><span>Day streak</span><b>${streak()}</b></div>
       <div class="pt"><span>Days trained</span><b>${d.days.length}</b></div>
-      <div class="pt"><span>Chess rating</span><b>${Math.round(d.chess.rating)}</b></div>
+      <div class="pt"><span>Puzzle rating</span><b>${Math.round(d.chess.rating)}</b></div>
     </div>
     ${weekRecap(total)}
     ${total ? "" : `<div class="pcard pempty"><h3>No rounds yet</h3><p>Your activity chart and skill trends start after your first round.</p><a class="btn pri" href="#${dayInfo().next.id}"><svg class="plyi" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L10 6z" fill="currentColor"/></svg>Play ${dayInfo().next.name}</a></div>`}<div class="pcard heat"><div class="ph"><h3>Activity</h3><span>${active} active day${active === 1 ? "" : "s"} in the last ${WEEKS} weeks</span></div>

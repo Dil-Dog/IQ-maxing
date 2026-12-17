@@ -29,8 +29,8 @@ const App = {
       const tb = e.target.closest("[data-tab]"); if (tb) { e.preventDefault(); location.hash = tb.dataset.tab; return; }
       const b = e.target.closest("[data-g]"); if (b) { go(b.dataset.g, b); return; }
       if (e.target.id === "reset") { $("#rs").innerHTML = `Erase every score? <button class="linkbtn" id="reset-yes">Yes, erase</button> · <button class="linkbtn" id="reset-no">Keep</button>`; return; }
-      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.levels = {}; d.trials = {}; Store.commit(); this.render(); }
-      if (e.target.id === "reset-no") this.render();
+      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {}; Store.commit(); this.render("games"); }
+      if (e.target.id === "reset-no") this.render("games");
     };
   },
   openGame(g) {

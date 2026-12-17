@@ -12,6 +12,8 @@ const CATS = [
 ];
 const catOf = k => CATS.find(c => c.k === k);
 const gameById = id => GAMES.find(g => g.id === id);
+// Chess Coach rating: the ranked Elo (practice games are unrated since v132); before any ranked game it is the starting level
+const coachElo = () => { const c = S().coach; if (!c) return null; return c.rk && c.rk.elo != null ? c.rk.elo : c.rating || null; };
 const modeOf = g => g.modes ? (S().modes[g.id] && g.modes.some(m => m.k === S().modes[g.id]) ? S().modes[g.id] : g.modes[0].k) : null;
 
 function spark(hist, dir, color, all) {
