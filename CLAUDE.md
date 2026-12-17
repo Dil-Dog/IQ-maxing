@@ -88,7 +88,9 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `/mnt/project-files/app-src/hm/`). Until a band's file has downloaded, bots use the older
   `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
-  `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). The fitting and rating tools
+  `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). How long a ranked bot
+  thinks per move is `bot-think-time.js` (`ccRkPace`; v167 longer on hard positions, `CC_THINK`, tools and README in
+  `/mnt/project-files/app-src/think-time/`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
 - `pages/games/chess-coach/game-rating.js` (`ccGameRating`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
