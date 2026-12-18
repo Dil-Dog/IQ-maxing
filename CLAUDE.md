@@ -61,7 +61,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 
 - `components/helpers.js`: `$`, `$$`, `rnd`, `pick`, `shuffle`, `fmtTime`, `todayKey`, `dayDiff`
 - `data/store.js`: `Store` (load, save, cloud sync) and `S()` (the saved progress object)
-- `data/history.js`: `record()` for a finished round, `streak()`, `playedToday()`
+- `data/history.js`: `record()` for a finished round, `daysPlayed()` and `daysThisWeek()` (v169: the app counts days played, not a streak; `streak()` is left only for friend profiles), `playedToday()`
 - `components/router.js`: `App` (opens screens and games); games register with `G({...})`
 - `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)
 - `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`
@@ -69,7 +69,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
 - `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
-- `data/reminder.js` (`Reminder`): evening streak reminder (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
+- `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
   with a coach note on every move in `lesson-openings-*.js`, Lichess puzzles by theme or by opening);
@@ -94,6 +94,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   are in `/mnt/project-files/app-src/cal3/` (README there)
 - `pages/games/chess-coach/game-rating.js` (`ccGameRating`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
+- `pages/games/first-play.js`: a game's how-to card with a Start key on its first play (localStorage `iqmax.howto`);
+  `pages/settings/reset-row.js`: Settings > Data > Erase all progress, with a confirm card (v169)
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)
 
 ## Keep players' saved data safe

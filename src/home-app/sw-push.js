@@ -1,11 +1,11 @@
 /* ABOUT THIS FILE
-   Home Screen app only: the part of the offline worker that shows the evening streak reminder and opens the app when
+   Home Screen app only: the part of the offline worker that shows the evening reminder and opens the app when
    it is tapped. build.py adds it to the end of sw.js. The server that sends it is the Cloudflare Worker (push.js).
 */
 self.addEventListener("push", e => {
   let m = {}; try { m = e.data ? e.data.json() : {}; } catch (er) {}
   e.waitUntil(self.registration.showNotification(m.title || "IQ Maxing", {
-    body: m.body || "Your streak ends at midnight. One round keeps it.",
+    body: m.body || "One round adds today to your days played.",
     tag: m.tag || "streak", icon: "icon-192.png", badge: "icon-192.png", data: { url: "./" }
   }));
 });

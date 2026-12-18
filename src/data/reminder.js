@@ -1,9 +1,10 @@
 /* ABOUT THIS FILE
-   Evening streak reminder (Home Screen app only). ON by default (Dylan 2026-12-02): iPhone only lets an app ask
+   Evening reminder (Home Screen app only; a streak reminder until v169, now it reminds you to count today). ON by default (Dylan 2026-12-02): iPhone only lets an app ask
    for notification permission inside a tap, so the first tap after a finished round asks; saying no (or Settings >
    Reminder Off) turns it off. Turning it on asks for notification permission, signs this phone up for Web Push and tells the server
    (the Cloudflare Worker, app-src/cloud/push.js) the phone's time zone. After every round, and whenever
-   the app comes back to the front, it tells the server the last day played and the streak. The server sends
+   the app comes back to the front, it tells the server the last day played and the days played
+   (sent in the old "streak" field so the server's table stays the same). The server sends
    one notification after 8 PM local time only if the player played yesterday and not yet today.
    Saved on this phone only: localStorage "iqmax.remind" = { on, at } (at = time of the last sync; no "on" yet = not asked yet).
 */
@@ -15,7 +16,7 @@ const Reminder = (() => {
   const put = o => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(get(), o))); } catch (e) {} };
   const key = () => Uint8Array.from(atob(VAPID.replace(/-/g, "+").replace(/_/g, "/") + "="), c => c.charCodeAt(0));
   const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { return "UTC"; } };
-  const status = () => { let d = null, n = 0; try { d = S().days.slice().sort().pop() || null; n = streak(); } catch (e) {} return { day: d, streak: n, tz: tz() }; };
+  const status = () => { let d = null, n = 0; try { d = S().days.slice().sort().pop() || null; n = daysPlayed(); } catch (e) {} return { day: d, streak: n, tz: tz() }; };
   const post = (path, body) => fetch((window.IQM_API || "https://iqmaxing-api.iqmaxing.workers.dev") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
     .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "http " + r.status); return j; }));
   const sub = () => navigator.serviceWorker.ready.then(r => r.pushManager.getSubscription().then(s => s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key() })));

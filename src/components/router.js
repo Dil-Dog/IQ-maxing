@@ -21,16 +21,13 @@ const App = {
     const head = doneN === picks.length ? `<span class="ln"><span>All six</span></span><span class="ln ind"><span>done</span></span>` : `<span class="ln"><span>Sharpen</span></span><span class="ln ind"><span>your mind</span></span>`;
     let html = this.header();
     html += view ? gamesView(view) : hero2();
-    if (view === "games") html += `<footer class="foot"><span>${GAMES.length} games · progress saves after every round.</span><span id="rs"><button class="linkbtn" id="reset">Reset all progress</button></span></footer>`;
+    if (view === "games") html += `<footer class="foot"><span>${GAMES.length} games · progress saves after every round.</span></footer>`;
     $("#app").innerHTML = html; applyTheme(); enter();
     $("#app").onclick = e => {
       if (navClick(e)) return;
       const sk = e.target.closest("[data-skill]"); if (sk) { location.hash = "skill-" + sk.dataset.skill; return; }
       const tb = e.target.closest("[data-tab]"); if (tb) { e.preventDefault(); location.hash = tb.dataset.tab; return; }
       const b = e.target.closest("[data-g]"); if (b) { go(b.dataset.g, b); return; }
-      if (e.target.id === "reset") { $("#rs").innerHTML = `Erase every score? <button class="linkbtn" id="reset-yes">Yes, erase</button> · <button class="linkbtn" id="reset-no">Keep</button>`; return; }
-      if (e.target.id === "reset-yes") { const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {}; Store.commit(); this.render("games"); }
-      if (e.target.id === "reset-no") this.render("games");
     };
   },
   openGame(g) {

@@ -119,7 +119,7 @@
         return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, w)}${cell(k, b, -w)}</li>`; }).join("");
       const sr = (l, a, b) => `<li><span class="cg">${l}</span><span class="cv${a > b ? " w" : ""}"><b>${a}</b></span><span class="cv${b > a ? " w" : ""}"><b>${b}</b></span></li>`;
       box.innerHTML = `<div class="cmphd"><span></span><span>You</span><span>${esc(them)}</span></div>
-        <ol class="cmp cmps">${sr("Days played", Y.days || 0, D.days || 0)}${sr("Day streak", Y.streak || 0, D.streak || 0)}${sr("Rounds", rounds(Y), rounds(D))}</ol>
+        <ol class="cmp cmps">${sr("Days played", Y.days || 0, D.days || 0)}${sr("Rounds", rounds(Y), rounds(D))}</ol>
         <p class="cmpsum"><b>${lead}</b> game${lead === 1 ? "" : "s"} you lead · <b>${trail}</b> ${esc(them)} leads</p>
         <ol class="cmp">${rows}</ol>
         <p class="olmsg">Best score in each game, all time. ${esc(them)} last played ${D.last ? fd(D.last + "T12:00") : "–"}.</p>`;

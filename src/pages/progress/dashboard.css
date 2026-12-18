@@ -70,3 +70,4 @@
 .pnot button:hover{border-color:var(--muted)}
 .pgames:empty{display:none}
 @media (max-width:560px){.top .chips #sync{display:none}}
+.gbar>.hset{margin-left:auto}

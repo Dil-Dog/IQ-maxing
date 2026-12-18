@@ -1,5 +1,7 @@
 /* ABOUT THIS FILE
-   Recording a round: score history (kept small by merging old rounds), streaks, played-today.
+   Recording a round: score history (kept small by merging old rounds), days played, played-today.
+   v169 (Dylan 2026-12-17): the app counts days played (any days, not in a row) instead of a streak.
+   streak() stays only for friend profiles that older app versions still read.
 */
 /* v110 history compaction (Dylan 2026-11-29). A game's saved rounds stay under 200 entries forever:
    entry 0 = the very first round, exact; the newest 100 rounds, exact; everything between = blocks
@@ -44,10 +46,14 @@ function record(key, score, dir) {
   const isBest = st.best == null || (dir === "lo" ? score < st.best : score > st.best);
   if (isBest) st.best = score;
   actMap(); st.hist.push([Date.now(), score]); st.hist = compactHist(st.hist, dir); { const tk = todayKey(); d.act[tk] = (d.act[tk] || 0) + 1; }
-  const t = todayKey(); if (!d.days.includes(t)) { d.days.push(t); if (d.days.length > 400) d.days.shift(); }
+  const t = todayKey(); if (!d.days.includes(t)) d.days.push(t);
   Store.commit();
   return { isBest, best: st.best, first: st.plays === 1 };
 }
+// how many different days the player has played (not in a row; a missed day never resets it)
+function daysPlayed() { return new Set(S().days || []).size; }
+// days played since Monday (0-7)
+function daysThisWeek() { const m = new Date(); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); const k = todayKey(m); return new Set((S().days || []).filter(x => x >= k)).size; }
 function streak() {
   const days = S().days.slice().sort(); if (!days.length) return 0;
   const t = todayKey(); let last = days[days.length - 1];
