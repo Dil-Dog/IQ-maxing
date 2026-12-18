@@ -13,8 +13,7 @@ html[data-skin]:not(#x) :is(.pk,.pk.done,.skt){background:var(--c-tile)!importan
 html[data-skin]:not(#x) :is(.pk .pcat,.pk small,.pk .st,.pk .pst,.skt small,.skt span){color:var(--c-tile-mute)!important}
 html[data-skin]:not(#x) .tdplate{box-shadow:0 5px 0 var(--c-edge)}
 html[data-skin]:not(#x) :is(.brand .mk,span.mk){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 3px 0 var(--c-edge)!important}
-/* v170: buttons use a deeper green so their white text is readable (5.2:1, was 3.5:1) */
-html[data-skin]:not(#x) :is(.btnC,.back,.btn.pri,.lbbtn.pri,.tsheet .pri){background:#2E7D22!important;color:#fff!important;border-color:#2E7D22!important;box-shadow:0 4px 0 #1F5A16!important}
+html[data-skin]:not(#x) :is(.btnC,.back,.btn.pri,.lbbtn.pri,.tsheet .pri){background:var(--c-acc)!important;color:#fff!important;border-color:var(--c-acc)!important;box-shadow:0 4px 0 var(--c-acc-edge)!important}
 html[data-skin]:not(#x) :is(.pad button,.kpad button,.opts button,.pgrid button,.ropts button,.mode,.seg2,.browse,.dkey,.card,.pcard,.psk,.pt,.sisy,.grow,.panel,.lbc,.chip,.tgl,.trc,.trghost,.ccard,.plate){box-shadow:0 3px 0 var(--c-line)!important;border-color:var(--c-line)!important}
 html[data-skin]:not(#x) :is(.sd,.board,.crowns,.trail,.mx){box-shadow:0 5px 0 var(--c-line)!important;border-radius:14px!important}
 html[data-skin]:not(#x) .sd .c.peer{background:var(--c-panel2)!important}

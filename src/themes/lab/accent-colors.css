@@ -8,8 +8,6 @@
 :root[data-accent="violet"]{--red:#6D28D9;--red-rgb:109,40,217;--red-hi:#9B6BFF;--tint:#1B1426}
 :root[data-theme="dark"][data-accent="violet"]{--red:#8B5CF6;--red-rgb:139,92,246;--red-hi:#A78BFA}
 :root[data-theme="dark"]{--track:#3A3A42}
-/* v170: the default red is a little brighter in dark mode so red labels on dark panels are readable (4.6:1, was 3.9:1) */
-:root[data-theme="dark"][data-accent="red"]{--red:#F2383E;--red-rgb:242,56,62}
 .seg2 button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 0 1.5px var(--panel),0 0 0 2.5px var(--line)}
 /* scroll bar: skill meters in two rows of three so all six fit any phone width */
 #minibar .mtr{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 12px}
