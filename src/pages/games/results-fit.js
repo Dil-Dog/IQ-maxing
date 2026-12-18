@@ -1,0 +1,34 @@
+/* ABOUT THIS FILE
+   Results screens fit one phone screen (Dylan 2026-12-18: nothing inside a game scrolls, results included).
+   When a round's results panel would run past the bottom, it tightens step by step (html[data-fit] 1-7, styles in
+   results-fit.css): mode keys and best chip hide, the norm text shortens to one line with its Sources link beside the percentile,
+   then the ring, bell curve and notes shrink until it fits. Late arrivals (the online leaderboard line) re-check it.
+   Ported from the "your usual range" demo (app-src/usual-range/fit.js), v170.
+*/
+(() => {
+  const H = document.documentElement;
+  const over = () => { const pn = document.querySelector(".panel.result"); if (!pn) return 0; let y = 0, e = pn; while (e) { y += e.offsetTop; e = e.offsetParent; } return Math.max(y + pn.offsetHeight + 12, H.scrollHeight) - innerHeight; };
+  const tighten = () => { let lv = +(H.dataset.fit || 0); while (lv < 7 && over() > 0) H.dataset.fit = ++lv; };
+  function fit(pn) {
+    if (pn.dataset.fit) return; pn.dataset.fit = 1;
+    H.classList.add("res");
+    const pc = pn.querySelector(".pctl:not(.me):not(.nil)");
+    if (pc) { const sp = pc.querySelector("span"), sm = pc.querySelector("small"), a = sm && sm.querySelector("a");
+      if (sp) sp.textContent = sp.textContent.split(". ")[0] + ".";
+      // the Sources link moves up beside the percentile, so it stays even when the notes below are hidden
+      const b = pc.querySelector("b"); if (a && b) { a.textContent = "Sources"; a.className = "msrc"; b.append(" ", a); } if (sm) sm.remove(); }
+    tighten(); fitScore(pn);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (pn.isConnected) tighten(); }).observe(pn);
+  }
+  // the score keeps to one line inside a smaller ring: shrink its font to the final text's width
+  function fitScore(pn) {
+    const g = App.current, el = pn.querySelector("#scoreN"), wrap = pn.querySelector(".scorewrap"); if (!g || !el || !wrap) return;
+    const st = S().stats[statKey(g.id, modeOf(g))], h = st && st.hist[st.hist.length - 1]; if (!h) return;
+    const probe = el.cloneNode(); probe.textContent = g.fmt(h[1]); probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; wrap.appendChild(probe);
+    let fs = parseFloat(getComputedStyle(probe).fontSize); const room = wrap.offsetWidth * 0.8;
+    while (probe.offsetWidth > room && fs > 14) { fs -= 1; probe.style.fontSize = fs + "px"; }
+    probe.remove(); el.style.fontSize = fs + "px";
+  }
+  const clear = () => { H.classList.remove("res"); delete H.dataset.fit; };
+  new MutationObserver(() => { const pn = document.querySelector(".panel.result:not([data-fit])"); if (pn) requestAnimationFrame(() => fit(pn)); else if (!document.querySelector(".panel.result")) { if (H.classList.contains("res")) clear(); } }).observe(document.body, { childList: true, subtree: true });
+})();

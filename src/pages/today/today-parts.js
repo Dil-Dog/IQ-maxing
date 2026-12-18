@@ -75,7 +75,7 @@ document.addEventListener("click", e => {
 function progNote() { return Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
 function saveWarn() {
   if (!Store.ro || window.IQM_HOME) return "";
-  return `<div class="swarn" role="note"><span><b>Progress isn't saved here.</b> This shared view can't save to your account, so scores and streaks can reset when you close it.</span><button type="button" class="btn" data-savewarn>Save backup</button></div>`;
+  return `<div class="swarn" role="note"><span><b>Progress isn't saved here.</b> This shared view can't save to your account, so scores and days played can reset when you close it.</span><button type="button" class="btn" data-savewarn>Save backup</button></div>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-savewarn]")) { Chrome.openSheet(); setTimeout(() => { const b = document.getElementById("bk"); if (b) b.scrollIntoView({ block: "center" }); }, 60); } });
 

@@ -13,6 +13,7 @@
   const today = () => new Date().toDateString();
   const getInfo = now => { if (now - infoT > 1000) { infoT = now; try { const d = dayInfo(); info = { n: d.doneN, k: d.picks.length || 6 }; } catch (e) {} } return info; };
   const live = new Set();
+  let kick = () => {};
   function draw(cv, now) {
     const S = cv._s, g = cv.getContext("2d"), dpr = cv._dpr, t = reduced ? 1.2 : now / 1000;
     if (!col || now - colT > 1000) { colT = now; const cs = getComputedStyle(document.documentElement); col = { ink: cs.getPropertyValue("--ink") || "#111114", red: cs.getPropertyValue("--red") || "#E5242B" }; col.tod = window.IQTOD.get(col.ink); }
@@ -48,7 +49,7 @@
     rg.classList.add("planet"); rg.innerHTML = "";
     const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true");
     cv._s = S; cv._dpr = Math.min(3, devicePixelRatio || 1); cv.width = S * cv._dpr; cv.height = S * cv._dpr; cv.style.width = cv.style.height = S + "px";
-    rg.appendChild(cv); live.add(cv);
+    rg.appendChild(cv); live.add(cv); kick();
     // pop the newest moon if a game was just finished
     try { const d = dayInfo(), key = "iqmax.moons", prev = JSON.parse(localStorage.getItem(key) || "{}"), was = prev.d === today() ? prev.n : 0;
       if (d.doneN > was && rg.closest(".h2inst")) { pop = { i: d.doneN - 1, t0: performance.now() + 450 }; }
@@ -59,7 +60,16 @@
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
   window.__todRedraw = () => { col = null; };
-  const loop = now => { live.forEach(cv => { if (!cv.isConnected) { live.delete(cv); return; } if (cv.offsetParent === null) return; draw(cv, now); }); if (!reduced) requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
+  /* v170: the globe turns slowly, so 30 frames a second look the same as 60 and cost half the battery; a moon that
+     just popped still gets every frame. The loop stops when no globe is on screen and starts again with the next one. */
+  let running = false, last = 0;
+  const loop = now => {
+    running = false;
+    const popping = pop.i >= 0 && now - pop.t0 < 1000;
+    if (popping || now - last >= 32) { last = now; live.forEach(cv => { if (!cv.isConnected) { live.delete(cv); return; } if (cv.offsetParent === null) return; draw(cv, now); }); }
+    if (!reduced && live.size) { running = true; requestAnimationFrame(loop); }
+  };
+  kick = () => { if (!running && !reduced) { running = true; requestAnimationFrame(loop); } };
+  kick();
 })();
 

@@ -1,10 +1,12 @@
 /* ABOUT THIS FILE
    Greek theme: papyrus Settings scroll, carved weekly recap, reward sheet.
 */
-/* round 15: Settings slides up as a papyrus scroll with a rolled top edge */
-html[data-skin]:not(#x) #sheet .shp{background:url("data:image/svg+xml,{{svg-url assets/greek/papyrus.svg}}") repeat!important;border-radius:6px 6px 0 0!important;overflow:visible!important;box-shadow:0 -6px 24px rgba(40,30,10,.18)!important}
+/* round 15: Settings slides up as a papyrus scroll with a rolled top edge.
+   v170: the sheet scrolls again (it was overflow:visible, so Backup and Reset were out of reach); the rolled edge
+   now sits inside the top and stays put while the papyrus scrolls under it. */
+html[data-skin]:not(#x) #sheet .shp{background:url("data:image/svg+xml,{{svg-url assets/greek/papyrus.svg}}") repeat!important;border-radius:6px 6px 0 0!important;overflow-x:hidden!important;overflow-y:auto!important;box-shadow:0 -6px 24px rgba(40,30,10,.18)!important}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{background-image:url("data:image/svg+xml,{{svg-url assets/greek/papyrus-d.svg}}")!important}
-html[data-skin]:not(#x) #sheet .shp::before{content:"";position:absolute;left:-6px;right:-6px;top:-9px;height:18px;border-radius:9px;background:linear-gradient(#E8D7AE 0 50%,#CDB88A 50%);box-shadow:0 2px 0 rgba(90,70,30,.25);pointer-events:none}
+html[data-skin]:not(#x) #sheet .shp::before{content:"";position:sticky;display:block;top:0;z-index:3;margin:-10px -20px 4px;height:18px;border-radius:9px;background:linear-gradient(#E8D7AE 0 50%,#CDB88A 50%);box-shadow:0 2px 0 rgba(90,70,30,.25);pointer-events:none}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .shp::before{background:linear-gradient(#5A4D37 0 50%,#463B2A 50%)}
 html[data-skin]:not(#x) #sheet .grab{visibility:hidden}
 html[data-skin]:not(#x) #sheet .shp{color:#3A2F1E}

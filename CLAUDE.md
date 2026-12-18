@@ -94,6 +94,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   are in `/mnt/project-files/app-src/cal3/` (README there)
 - `pages/games/chess-coach/game-rating.js` (`ccGameRating`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
+- `pages/games/results-fit.js` (+ `.css`): results screens shrink step by step until they fit one phone screen (v170, no-scroll rule)
 - `pages/games/first-play.js`: a game's how-to card with a Start key on its first play (localStorage `iqmax.howto`);
   `pages/settings/reset-row.js`: Settings > Data > Erase all progress, with a confirm card (v169)
 - `components/game-icons.js` (`gameIco`), `components/catalog.js` (`CATS`, `gameById`, `ICON`)

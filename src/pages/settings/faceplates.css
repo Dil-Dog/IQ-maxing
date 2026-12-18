@@ -101,3 +101,11 @@ html[data-skin=greek] .fp .frow+.frow,html[data-skin=greek] .fp .dplate #ver{box
 .fp .frow.remf>.fl{display:flex;flex-direction:column;gap:2px}
 .fp .frow.remf .remn{font-size:12px;font-weight:400;color:var(--muted);max-width:30ch;line-height:1.35}
 .fp .frow.remf .remn.warn{color:var(--red)}
+
+/* v170: whole switch rows are tappable (see frow in faceplates.js) */
+#sheet .frow.tapr{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* v170: Data plate fixes (found once Greek Settings could scroll): the Backup label no longer runs under its note,
+   and the version row puts its note on its own line above the version and the Check key */
+.fp .dplate #bk{grid-template-columns:auto minmax(0,1fr)}
+.fp .dplate #ver{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}
+.fp .dplate #ver .verln{align-items:center}

@@ -20,8 +20,9 @@ html[data-skin]:not(#x) .plate{font-family:"Cinzel",Georgia,serif!important;text
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span){background:var(--wear,none),var(--c-plaque)!important;color:#2F2920!important;font-family:"Cinzel",Georgia,serif!important;font-weight:800!important;box-shadow:inset 0 -5px 0 #A39884!important}
 html[data-skin]:not(#x) .skt:nth-child(n){padding-top:22px!important;background:var(--c-band) 0 6px/16px 10px repeat-x,var(--wear,none),var(--c-block)!important}
 
-/* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today */
-html[data-skin][data-scr="home"]:not(#x) .pk{--c-tile:#4FA83A;--c-edge:#367C25;--c-tile-mute:#E3F5DA;--c-tacc:#1F5FB8;--red:#1F5FB8;--red-hi:#1F5FB8;--muted:#E3F5DA;
+/* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today.
+   v170: a deeper green (was #4FA83A) so the white and pale words on the tiles are readable (4.5:1 and up) */
+html[data-skin][data-scr="home"]:not(#x) .pk{--c-tile:#2F7D24;--c-edge:#215A18;--c-tile-mute:#E3F5DA;--c-tacc:#1F5FB8;--red:#1F5FB8;--red-hi:#1F5FB8;--muted:#E3F5DA;
  --c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
  --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
 
