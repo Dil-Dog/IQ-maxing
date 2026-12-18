@@ -40,7 +40,7 @@
 .pstat div span{font-family:var(--f-label);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .pstat div b{font-family:var(--f-mono);font-size:16px;color:var(--ink)}
 .pstat p{margin:0;justify-self:end;text-align:right;font-size:12px}
-.tr{font-family:var(--f-mono);font-weight:700}.tr-sub{color:var(--muted)}
+.tr{font-family:var(--f-mono);font-weight:700}.trarw{width:.7em;height:.7em;margin-right:.3em;vertical-align:.02em}.tr-sub{color:var(--muted)}
 .pch{position:relative;width:100%;min-height:150px;touch-action:pan-y}
 .pch svg{display:block;overflow:visible}
 .pch .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}

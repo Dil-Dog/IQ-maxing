@@ -5,10 +5,10 @@
 const CC_CLS = {
   brilliant: { n: "Brilliant", s: "!!", c: "#1BACA6" },
   only: { n: "Great", s: "!", c: "#5C8BB0" },
-  best: { n: "Best", s: "★", c: "#81B64C" },
-  strong: { n: "Excellent", s: "👍", c: "#96BC4B" },
-  fine: { n: "Good", s: "✓", c: "#96AF8B" },
-  book: { n: "Book", s: "▤", c: "#A88865" },
+  best: { n: "Best", s: "*", c: "#81B64C" }, // shown drawn (CC_GLYPH)
+  strong: { n: "Excellent", s: "+", c: "#96BC4B" }, // shown drawn (CC_GLYPH), never as this text
+  fine: { n: "Good", s: "✓", c: "#96AF8B" }, // shown drawn (CC_GLYPH)
+  book: { n: "Book", s: "=", c: "#A88865" }, // shown drawn (CC_GLYPH)
   inacc: { n: "Inaccuracy", s: "?!", c: "#F0B429" },
   mistake: { n: "Mistake", s: "?", c: "#FF9A4A" },
   miss: { n: "Miss", s: "×", c: "#FF6B5E" },

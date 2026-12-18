@@ -30,6 +30,8 @@
       // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
       const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
+      // the mark after a move in the list: chess signs (!, ?, ??) as text, the others drawn (no emoji-looking glyphs on iPhone, v170)
+      const mvMark = k => /^[!?×]+$/.test(CC_CLS[k].s) ? `<i style="color:${CC_CLS[k].c}">${CC_CLS[k].s}</i>` : ccMark(k).replace('class="ccm"', 'class="ccm mini"');
       // the lesson that covers each of your mistakes, and the one for this game's opening (v150)
       const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i, movs[i], R.best[i]) : null;
       const lesBtn = (lid, cls = "btn") => { const l = lid && ccLes(lid); return l ? `<button class="${cls}" data-les="${lid}">Lesson: ${esc(l.n)}</button>` : ""; };
@@ -100,7 +102,7 @@
             <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div></div>
           <div class="row" id="ccretry"></div>
           <div id="ccgr"></div>
-          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `<i style="color:${CC_CLS[R.cls[j]].c}">${CC_CLS[R.cls[j]].s}</i>` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div>
+          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `${mvMark(R.cls[j])}` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div>
         </div>`;
         stage.onclick = e => {
           const s = e.target.closest("[data-s]")?.dataset.s;

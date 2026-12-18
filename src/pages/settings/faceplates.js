@@ -17,7 +17,10 @@
   const mem = window.__fp = window.__fp || {};
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   const rowOf = (sh, sel) => { const x = sh.querySelector(sel); return x && x.closest(".srow"); };
-  const frow = (label, ...els) => { const r = document.createElement("div"); r.className = "frow"; if (label != null) { const s = document.createElement("span"); s.className = "fl"; s.textContent = label; r.appendChild(s); } els.forEach(e => e && r.appendChild(e)); return r; };
+  const frow = (label, ...els) => { const r = document.createElement("div"); r.className = "frow"; if (label != null) { const s = document.createElement("span"); s.className = "fl"; s.textContent = label; r.appendChild(s); } els.forEach(e => e && r.appendChild(e));
+    // v170: a tap anywhere on a switch row flips its switch (the switch alone is a small target)
+    if (r.querySelector(".hsw [role=switch]")) { r.classList.add("tapr"); r.addEventListener("click", e => { if (e.target.closest("button,a,input,select,textarea")) return; const b = r.querySelector(".hsw [role=switch]"); if (b && !b.closest(".locked")) b.click(); }); }
+    return r; };
   const plate = (cls, ...rows) => { const p = document.createElement("div"); p.className = "fplate " + (cls || ""); rows.forEach(r => r && p.appendChild(r)); return p; };
   const ptl = t => { const s = document.createElement("span"); s.className = "ptl"; s.textContent = t; return s; };
 
