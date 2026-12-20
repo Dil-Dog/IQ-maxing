@@ -17,7 +17,7 @@ function hamPath(n) {
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
-  how: "Start on 1 and drag through the grid. Drag back over your line to undo. Fill every cell and finish on the last number. Stuck? Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
+  how: "Start on 1 and drag through the grid. Drag back along your line to undo a step, or tap a number on your line to go back to it. Fill every cell and finish on the last number. Stuck? Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
   modes: [{ k: "5", label: "5×5" }, { k: "6", label: "6×6" }, { k: "7", label: "7×7" }],
   fmt: fmtTime, statLabel: "Best time",
   mount(stage, ctx) {
@@ -62,7 +62,8 @@ G({
       const L = path[path.length - 1];
       if (c === L) return;
       if (path.length > 1 && c === path[path.length - 2]) { path.pop(); return; }
-      const at = path.indexOf(c); if (at >= 0) { path = path.slice(0, at + 1); return; }
+      // v171: a finger sliding onto an older part of the line no longer cuts it; tap a number to go back
+      if (path.includes(c)) return;
       if (!adj(L, c)) return;
       if (num[c] && num[c] !== nextNum()) return;
       path.push(c);
@@ -71,7 +72,7 @@ G({
       if (!path.length) return;
       let guard = 0;
       while (path[path.length - 1] !== c && guard++ < 2 * n) {
-        if (path.includes(c)) { step(c); break; }
+        if (path.includes(c)) { if (c === path[path.length - 2]) step(c); break; }
         const L = path[path.length - 1], lr = Math.floor(L / n), lc = L % n, cr = Math.floor(c / n), cc = c % n;
         let nx;
         if (lr === cr) nx = L + Math.sign(cc - lc); else if (lc === cc) nx = L + n * Math.sign(cr - lr); else break;
@@ -85,8 +86,7 @@ G({
       tb.setPointerCapture(e.pointerId); drawing = true;
       if (!start) start = performance.now();
       if (!path.length) { if (num[c] === 1) path = [c]; }
-      else if (path.includes(c)) path = path.slice(0, path.indexOf(c) + 1);
-      else if (num[c] === 1) path = [c];
+      else if (path.includes(c)) { if (num[c]) path = path.slice(0, path.indexOf(c) + 1); } // tap a number on the line: go back to it
       else moveTo(c);
       draw();
     });
