@@ -11158,7 +11158,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 171;
+window.IQM_VERSION = 172;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -13064,6 +13064,85 @@ html:not([data-skin]) .gktorch{display:none!important}
 .vtgl[aria-pressed="true"] { color: var(--red); }
 .vtgl:active { transform: scale(.92); }
 </style><script>
+const V_PC = "(?:king|queen|rook|bishop|knight)";
+const V_FW = "(?:ay|bee|see|dee|ee|eff|gee|aitch)";
+// a spoken move, as vSpoken writes it: "knight takes f7 check", "ee takes d5", "e4", "castles long", "rook ay e1"
+const V_MV = `(?:${V_PC}(?: (?:${V_FW}|[1-8]|one|two|three|four|five|six|seven|eight))?(?: takes)? [a-h][1-8]|${V_FW} takes [a-h][1-8]|[a-h][1-8]|castles(?: long)?)(?: promotes to a ${V_PC})?(?: check(?:mate)?)?`;
+// what kind of piece a spoken move moves
+function vMovePiece(m) {
+  const p = m.match(new RegExp(`^(${V_PC})`, "i"));
+  return p ? p[1].toLowerCase() : /^castles/i.test(m) ? "castling" : "pawn";
+}
+const vAMove = m => (vMovePiece(m) === "castling" ? "castling" : `a ${vMovePiece(m)} move`);
+const vCap = s => s.charAt(0).toUpperCase() + s.slice(1);
+// [pattern, replacement]: $M stands for a move; a function gets the match and the moves found in it
+const V_SAY = [
+  [/\bIt allows \$M, checkmate on the back row\./, "It allows checkmate on the back row."],
+  [/^\$M was winning\./, "There was a winning move."],
+  [/^\$M was checkmate\./, "There was checkmate in one."],
+  [/^taking on [a-h][1-8] doesn't work\./i, x => (x[0] === "t" ? "t" : "T") + "aking there doesn't work."],
+  [/^After \$M, a few moves later /, "A few moves later, "],
+  [/^After \$M, /, "After the best reply, "],
+  [/ \(\$M\)\./, "."],
+  [/^\$M wins it\./, "It can be won."],
+  [/, so \$M just takes it\./, ", so it can just be taken."],
+  [/^\$M takes it\./, "It gets taken."],
+  [/, and \$M takes it\./, ", and it gets taken."],
+  [/ on [a-h][1-8] was under attack/, " was under attack"],
+  [/\bIt forgets to take back with \$M\./, "It forgets to take back."],
+  [/^\$M was better:/, (x, m) => vCap(vAMove(m[0])) + " was better:"],
+  [/^(.+?) (has|have) \$M, /, (x, m, a, b) => `${a} ${b} ${vAMove(m[0])}, `],
+  [/\bIt allows \$M([,.])(?= |$)/, (x, m, p) => `It allows ${vAMove(m[0])}${p}`],
+  [/Watch for \$M\./, (x, m) => vMovePiece(m[0]) === "castling" ? "Watch for castling." : `Watch for the ${vMovePiece(m[0])}.`],
+  [/^Not a disaster, but \$M makes life harder\./, "Not a disaster, but the best reply makes life harder."],
+  [/^The best answer is \$M\./, "There's a strong reply."],
+  [/^Your best moment: \$M, /, (x, m) => `Your best moment: ${vAMove(m[0])}, `],
+  [/^The game turned at \$M, and you punished it with \$M\./, "The game turned on one of their moves, and you punished it."],
+  [/^The game turned at \$M([:.])/, (x, m, p) => `The game turned on one move${p}`],
+  [/^(Your costliest move|The turning point) was \$M([:.])/, (x, m, a, p) => `${a} was ${vAMove(m[0])}${p}`],
+  [/^\$M[.!]?$/, ""],
+  [/^\$M isn't it\./, "That isn't it."],
+  [/^(Best|Better) was \$M([,.])/, (x, m, a, p) => `${a} was ${vAMove(m[0])}${p}`],
+  [/^The punishing move was \$M\./, (x, m) => `The punishing move was ${vAMove(m[0])}.`],
+  [/^A good move, but \$M was a little stronger\./, "A good move, but there was a slightly stronger one."],
+  [/^The idea is \$M next\./, (x, m) => `The idea is ${vAMove(m[0])} next.`],
+  [/\bgets ready for \$M/, (x, m) => `gets ready for ${vAMove(m[0])}`],
+  [/\bthreatens \$M/, (x, m) => `threatens ${vAMove(m[0])}`],
+  // general ones last
+  [/, starting with \$M\./, "."],
+  [/ with \$M\./, "."],
+  // "wins your knight on e5", "wins Black's rook on a1 for a bishop"
+  [new RegExp(`\\b(wins? (?:your|the|their|[A-Z][a-z]+'s|[A-Z][a-z]+ [A-Z][a-z]+'s) (?:${V_PC}|pawn)) on [a-h][1-8]`), "$1"],
+].map(([re, to]) => {
+  const src = re.source.split("\\$M").join(`(${V_MV})`);
+  return [new RegExp(src, re.flags + (re.source.includes("\\$M") ? "i" : "")), to];
+});
+// ranked opponents' full names ("Abel Ashby"), as one pattern; null until the chess bots have loaded
+let vNamesRe;
+function vNames() {
+  if (vNamesRe === undefined && typeof CC_RK_FIRST !== "undefined" && typeof CC_RK_LAST !== "undefined")
+    vNamesRe = new RegExp(`\\b(?:${CC_RK_FIRST.join("|")}) (?:${CC_RK_LAST.join("|")})(?:'s)?\\b`, "g");
+  return vNamesRe || null;
+}
+function vSay(s, names) {
+  let t = String(s);
+  if (names && names.test) t = t.replace(names, m => (/'s$/.test(m) ? "your opponent's" : "your opponent")).replace(/^your/, "Your");
+  // "The turning point was Nf3: Bxc2 was winning." Each part after a colon is its own clause
+  return vSayPart(t).split(/(?<=:) /).map((part, i) => (i ? vSayPart(part) : part)).join(" ");
+}
+function vSayPart(t) {
+  for (const [re, to] of V_SAY) {
+    t = t.replace(re, (...a) => {
+      if (typeof to === "string") return a[0].replace(re, to);
+      // moves inside the match, in order
+      const moves = a[0].match(new RegExp(V_MV, "gi")) || [];
+      const groups = a.slice(1, -2).filter(g => g !== undefined && !new RegExp(`^${V_MV}$`, "i").test(g));
+      return to(a[0], moves, ...groups);
+    });
+  }
+  return t;
+}
+if (typeof module !== "undefined") module.exports = { vSay, vNames, vMovePiece, V_MV };
 const V_PIECE = { K: "king", Q: "queen", R: "rook", B: "bishop", N: "knight" };
 const V_FILE = { a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "gee", h: "aitch" }; // a lone file letter, said clearly
 const V_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
@@ -13111,7 +13190,7 @@ function vOrd(n) {
   return w.slice(0, w.length - last.length) + (irr[last] || (last.endsWith("y") ? last.slice(0, -1) + "ieth" : last + "th"));
 }
 function vSentences(text) {
-  return vSpoken(text).split(/(?<=[.!?:])\s+(?=["'(]?[A-Z0-9])/).map(s => s.trim()).filter(s => /[a-z0-9]/i.test(s));
+  return vSpoken(text).split(/(?<=[.!?:])\s+(?=["'(]?[A-Z0-9])/).map(s => vSay(s.trim(), vNames())).filter(s => /[a-z0-9]/i.test(s));
 }
 function vKey(s) {
   return String(s).toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -13133,8 +13212,9 @@ function vPlan(words, has, maxLen = 14) {
   const out = []; for (let j = n; j > 0; j = from[j]) out.unshift([from[j], j]);
   return out;
 }
+if (typeof module !== "undefined" && typeof vSay === "undefined") { const vs = require("./voice-say.js"); global.vSay = vs.vSay; global.vNames = vs.vNames; }
 if (typeof module !== "undefined") module.exports = { vSpoken, vSentences, vKey, vNum, vPlan, vHash };
-const VOICE_INDEX = "voice/index-af4b7dd4d2.json", VOICE_NAME = "bm_george";
+const VOICE_INDEX = "voice/index-ca31c374df.json", VOICE_NAME = "veteran";
 const VoicePlayer = {
   idx: null, fmt: null, bufs: new Map(), gen: 0, nodes: [], keep: 0, endAt: 0,
   async index() {

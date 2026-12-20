@@ -2,7 +2,8 @@
    Coach voice, part 1: turns what the coach writes into what the coach says.
    - vSpoken(text): chess notation into words ("Nxe5+" -> "knight takes e5 check", "O-O" -> "castles",
      "1.e4" -> "e4"), numbers into words, HTML tags removed.
-   - vSentences(text): the spoken text split into sentences (each sentence is one recording or one stitched line).
+   - vSentences(text): the spoken text split into sentences, each one recording. Game comments go through vSay
+     (voice-say.js), which leaves the move itself out.
    - vKey(sentence): the sentence in plain lowercase words, used to look up its recording.
    - vPlan(words, has): for a sentence with no recording of its own, the fewest recorded pieces that make it up.
    The recording tool (app-src/voice/) runs this same file, so the app and the recordings always agree.
@@ -54,7 +55,7 @@ function vOrd(n) {
   return w.slice(0, w.length - last.length) + (irr[last] || (last.endsWith("y") ? last.slice(0, -1) + "ieth" : last + "th"));
 }
 function vSentences(text) {
-  return vSpoken(text).split(/(?<=[.!?:])\s+(?=["'(]?[A-Z0-9])/).map(s => s.trim()).filter(s => /[a-z0-9]/i.test(s));
+  return vSpoken(text).split(/(?<=[.!?:])\s+(?=["'(]?[A-Z0-9])/).map(s => vSay(s.trim(), vNames())).filter(s => /[a-z0-9]/i.test(s));
 }
 function vKey(s) {
   return String(s).toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -76,4 +77,5 @@ function vPlan(words, has, maxLen = 14) {
   const out = []; for (let j = n; j > 0; j = from[j]) out.unshift([from[j], j]);
   return out;
 }
+if (typeof module !== "undefined" && typeof vSay === "undefined") { const vs = require("./voice-say.js"); global.vSay = vs.vSay; global.vNames = vs.vNames; }
 if (typeof module !== "undefined") module.exports = { vSpoken, vSentences, vKey, vNum, vPlan, vHash };

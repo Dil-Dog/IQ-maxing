@@ -4,8 +4,9 @@
      Home Screen app keeps the most recent 5 MB of them (sw.js). An index (voice-files.js names it) says where each
      line is. Each file holds many
      clips one after another and starts with a short click; the click marks time zero, so clip times stay exact.
-   - A sentence with its own recording plays whole. Any other sentence is joined from recorded pieces with no gaps
-     (vPlan picks the fewest pieces). A sentence that can't be made from pieces is skipped.
+   - A sentence with its own recording plays whole. Since v172 (Breeze "Veteran" voice) every line is recorded whole
+     and the index has no pieces, so a sentence with no recording of its own is skipped. (The piece-joining code is
+     kept: an older index with pieces still works.)
    - Plays through Sound's audio engine, so it mixes with music, follows the volume and stays quiet on silent.
    VoicePlayer.speak(text) says it, after stopping anything already being said. VoicePlayer.after(text) waits for the
    current words to finish first. VoicePlayer.stop() stops.

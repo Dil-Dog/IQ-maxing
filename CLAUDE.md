@@ -77,12 +77,13 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `/mnt/project-files/app-src/lessons/`
 - `pages/games/chess-coach/bot-face.js` (`ccBotFace(bot)`): a drawn face for every chess bot, seeded by its id;
   `bot-face-looks.js` nudges it by first name and hand-picks the named bots. Show bots with `avatar(b, cls)` in `setup.js`
-- `components/voice/` (`Voice`, `VoicePlayer`, `vSpoken`): the Chess Coach talks. It watches the coach's text boxes
-  and says whatever appears there, using recordings made ahead of time with Kokoro (free, open source; voice
-  bm_george, British man, Dylan's pick). Lesson and other fixed lines are recorded whole; game commentary is joined
-  from pieces cut out of natural sentences. Settings > Coach voice and the speaker key on coach cards turn it off.
-  **After changing coach text, re-record**: the tools are in `/mnt/project-files/app-src/voice/` (README there).
-  A changed line that isn't re-recorded is joined word by word, or stays silent if a word was never recorded.
+- `components/voice/` (`Voice`, `VoicePlayer`, `vSpoken`, `vSay`): the Chess Coach talks. It watches the coach's text
+  boxes and says whatever appears there, using recordings made ahead of time. v172: Breeze TTS 2 (open model, run
+  on a GPU), the "Veteran" voice (older Oxford gentleman, Dylan's pick 2026-12-20). EVERY line is recorded whole,
+  never joined (Dylan). Spoken game comments leave the move out (`voice-say.js`: "Black has a knight move,
+  attacking..."); the move stays in the text and on the board. Settings > Coach voice and the speaker key turn it off.
+  **After changing coach text, re-record**: tools in `/mnt/project-files/app-src/voice/` (README there, Breeze in
+  `breeze/`). A line with no recording of its own stays silent.
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v160: our own Maia-style network per Lichess
   rating band 400-2400, files in `hm/`, mixed with the engine's deep look in `hm-bot.js`; tools and README in
   `/mnt/project-files/app-src/hm/`). Until a band's file has downloaded, bots use the older
