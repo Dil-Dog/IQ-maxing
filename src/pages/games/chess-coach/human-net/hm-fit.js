@@ -1,11 +1,10 @@
 /* ABOUT THIS FILE
-   Human move networks: the fitted numbers that mix each band's network with the engine's deep look (used by hm-bot.js).
+   Human move network: the fitted numbers that mix its move chances with the engine's deep look, per rating (used by hm-bot.js).
 */
-// a, beta: fitted per band by the moves real Lichess players chose in 5,448 held-out October 2026 positions
-// (app-src/hm/fithyb.py). Low bands barely use the engine (beta near 0); from 1800 up it matters a lot.
-const HM_FIT_A = {"400": 0.922, "600": 0.913, "800": 0.945, "1000": 0.934, "1200": 0.855, "1400": 0.924, "1600": 0.871, "1800": 0.87, "2000": 0.833, "2200": 0.832, "2400": 0.883};
-const HM_FIT_B = {"400": 0.016, "600": 0.046, "800": 0.083, "1000": 0.102, "1200": 0.166, "1400": 0.119, "1600": 0.236, "1800": 0.744, "2000": 0.727, "2200": 0.602, "2400": 0.507};
-// HM_SHARP: bots play whole games with the mistake rates of real players of their band. v168: fitted from 5,690 bot games
-// at three settings per band against 5,500 real Lichess games (500 per band), all scored by Stockfish (app-src/hm/rt/fitk3.py).
-// The 400 network was retrained on 3x more games. Each band lands within about 20-70 rating points of its label.
-const HM_SHARP = {"400": 0.88, "600": 0.98, "800": 1.01, "1000": 0.99, "1200": 1.09, "1400": 1.13, "1600": 1.1, "1800": 0.94, "2000": 1.18, "2200": 1.51, "2400": 4.0};
+// a, beta (HM_FIT_A, HM_FIT_B) and the sharpness K (HM_SHARP), fitted for v173 on 8,800 held-out October 2026 positions, 800 per
+// band (app-src/hm2/app/refit3.py): the mix that best predicts the moves real players chose, at a set amount given away per move.
+// That amount comes from the v168 bots (fitted to 5,500 real games), then eased after 440 games against those bots at the same
+// rating: with equal mistakes the new ones still scored about 60 points too well under 1500 and 150 above.
+const HM_FIT_A = {"400": 1.033, "600": 0.958, "800": 0.967, "1000": 0.975, "1200": 0.933, "1400": 0.958, "1600": 0.917, "1800": 1.05, "2000": 0.95, "2200": 0.892, "2400": 0.9};
+const HM_FIT_B = {"400": 0.015, "600": 0.027, "800": 0.027, "1000": 0.023, "1200": 0.041, "1400": 0.043, "1600": 0.013, "1800": 0.076, "2000": 0.249, "2200": 0.424, "2400": 0.764};
+const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0.86, "1400": 0.83, "1600": 0.87, "1800": 0.95, "2000": 1.05, "2200": 1.01, "2400": 1.0};

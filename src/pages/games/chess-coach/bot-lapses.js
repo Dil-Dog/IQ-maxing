@@ -23,7 +23,7 @@ function ccBotQuery(P, fen, hist, ms) {
   const q = { op: "think", fen, hist, ms: Math.max(80, ms) }, dd = () => Math.floor(P.d) + (Math.random() < P.d % 1 ? 1 : 0);
   // the human move networks (human-net/) are loaded: they bring their own lapses, so always the deep look, at the depth
   // fitted for the bot's real rating P.r (the networks are trained on real ratings, so no dial is needed)
-  P.hmNet = P.hm != null && hmReady(P.r);
+  P.hmNet = P.hm != null && hmReady();
   if (P.hmNet) { const d = ccHmDepth(P.r), m = Math.min(2500, Math.max(400, 100 * d * d)); P.look = 0;
     return Object.assign(q, { depth: Math.floor(d) + (Math.random() < d % 1 ? 1 : 0), all: true, ms: Math.max(80, ms < P.ms ? Math.min(ms, m) : m) }); }
   if (P.hm == null) { P.look = 0; return Object.assign(q, { depth: dd(), all: P.noise > 0 || !!P.k }); }
