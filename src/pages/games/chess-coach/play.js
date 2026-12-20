@@ -189,11 +189,13 @@
         if (nx && Math.random() < P.book) u = P.k ? ccRkBook(P.k, fen, nx) : pick(nx);
         if (!u) {
           const cl = clockOn ? G0.clock[them] : 1e9, ms = Math.min(P.ms, cl / 25);
-          if (P.hm != null && !hmReady(P.r)) await Promise.race([hmPreload(P.r), new Promise(r => setTimeout(r, 1500))]); // human move networks (human-net/)
+          if (P.hm != null && !hmReady()) await Promise.race([hmPreload(), new Promise(r => setTimeout(r, 1500))]); // human move network (human-net/)
           const useSF = (P.sf || P.r >= CC_SF_BOTS) && await Promise.race([SFE.init(), new Promise(r => setTimeout(() => r(false), 3000))]);
           if (!live() || over || game.fen() !== fen) return;
+          const ask = P.hm != null && hmReady() ? hmAsk(game, P.r, clockOn ? G0.clock : null, clockOn ? (CC_CLOCKS.find(c => c.k === G0.clock.k) || { t: 600 }).t * 1000 : 0) : null; // runs beside the engine
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
           try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : ccBotQuery(P, fen, hist(), ms), 0); } catch (e) { res = null; }
+          P.hmLp = ask && await ask; if (!P.hmLp) P.hmNet = false;
           if (!live() || over || game.fen() !== fen) return;
           u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
           const sc0 = res && (res.moves && res.moves.length ? res.moves[0].score : res.score); // lost bots resign like real players (bot-resign.js)
@@ -288,7 +290,7 @@
       if (resignNow) { finish("loss", "You resigned"); return; }
       say(G0.moves.length ? "Welcome back. Your move." : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
-      if (params().hm != null) hmPreload(params().r);
+      if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();
     }
 
