@@ -6881,11 +6881,11 @@ const HM1_FILE = "hm/hm-one-84deb7ea01.json";
 const HM_FILES = {"400": "hm/hm-400-7ac591b7ed.json", "600": "hm/hm-600-32ad15404e.json", "800": "hm/hm-800-0511d8ba41.json", "1000": "hm/hm-1000-8a61608d8c.json", "1200": "hm/hm-1200-48aa7bfcea.json", "1400": "hm/hm-1400-fa6979d244.json", "1600": "hm/hm-1600-0c3acd4557.json", "1800": "hm/hm-1800-5b41223b25.json", "2000": "hm/hm-2000-e0cb82ddb5.json", "2200": "hm/hm-2200-3167eb9011.json", "2400": "hm/hm-2400-499d9f1d7e.json"};
 // a, beta (HM_FIT_A, HM_FIT_B) and the sharpness K (HM_SHARP), fitted for v173 on 8,800 held-out October 2026 positions, 800 per
 // band (app-src/hm2/app/refit3.py): the mix that best predicts the moves real players chose, at a set amount given away per move.
-// That amount comes from the v168 bots (fitted to 5,500 real games), then eased after 440 games against those bots at the same
-// rating: with equal mistakes the new ones still scored about 60 points too well under 1500 and 150 above.
+// That amount comes from the v168 bots (fitted to 5,500 real games). v174: each rating was then shifted until the new bots scored
+// level with the v168 bots at the same rating, over about 5,000 bot games (app-src/hm2/app/refit4.py, runbig2.py, elo.py).
 const HM_FIT_A = {"400": 1.033, "600": 0.958, "800": 0.967, "1000": 0.975, "1200": 0.933, "1400": 0.958, "1600": 0.917, "1800": 1.05, "2000": 0.95, "2200": 0.892, "2400": 0.9};
-const HM_FIT_B = {"400": 0.015, "600": 0.027, "800": 0.027, "1000": 0.023, "1200": 0.041, "1400": 0.043, "1600": 0.013, "1800": 0.076, "2000": 0.249, "2200": 0.424, "2400": 0.764};
-const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0.86, "1400": 0.83, "1600": 0.87, "1800": 0.95, "2000": 1.05, "2200": 1.01, "2400": 1.0};
+const HM_FIT_B = {"400": 0.01, "600": 0.013, "800": 0.027, "1000": 0.008, "1200": 0.026, "1400": 0.021, "1600": 0.016, "1800": 0.057, "2000": 0.19, "2200": 0.341, "2400": 0.6};
+const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0.86, "1400": 0.83, "1600": 0.91, "1800": 1.05, "2000": 0.95, "2200": 1.01, "2400": 0.975};
 // The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
 // from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
 function hmLoad(buf, nb, ch) {
@@ -11260,7 +11260,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 173;
+window.IQM_VERSION = 174;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
