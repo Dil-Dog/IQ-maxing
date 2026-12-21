@@ -33,7 +33,7 @@ src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
 boot.js               (in src/) starts the app
 voice/                the Chess Coach's recorded voice (audio files + index). Made by the recording tool, never by hand.
-hm/                   the chess bots' human move networks (one file per rating band). Made by app-src/hm/pack.py.
+hm/                   the chess bots' human move network (hm-one-*.json); the other files, one per rating band, are for old app versions.
 index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
 dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
 ```
@@ -89,16 +89,16 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in
   `hm-bot.js`; tools in `/mnt/project-files/v173-one-net-kit.zip`; v174 set each rating level with
-  the v168 bots over about 5,000 bot games. v175: bots under 400 play the 400 moves less sharply, `HM_WEAK`. The 11 per-band files in `hm/` are still used by the review's
-  game rating). Until the network has downloaded, bots use the older
+  the v168 bots over about 5,000 bot games. v175: bots under 400 play the 400 moves less sharply, `HM_WEAK`. The 11 per-band files in `hm/` are unused
+  since v176 and stay only for phones on older versions). Until the network has downloaded, bots use the older
   `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
   `bot-resign.js` (when a losing bot resigns); ratings in `ranked-bots.js` (`CC_RK_CAL`). How long a ranked bot
   thinks per move is `bot-think-time.js` (`ccRkPace`; v167 longer on hard positions, `CC_THINK`, tools and README in
   `/mnt/project-files/app-src/think-time/`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
-- `pages/games/chess-coach/game-rating.js` (`ccGameRating`): the review's "Game rating" for you and the bot, from per-move losses vs
-  Lichess rapid players by rating (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
+- `pages/games/chess-coach/game-rating.js` (`ccGameRatings`): the review's "Game rating" for you and the bot, from per-move losses vs
+  Lichess rapid players by rating, which moves were chosen (`game-rating-net.js`, the bots' one network) and who won (v176) (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
 - `pages/games/results-fit.js` (+ `.css`): results screens shrink step by step until they fit one phone screen (v170, no-scroll rule)
 - `pages/games/first-play.js`: a game's how-to card with a Start key on its first play (localStorage `iqmax.howto`);
   `pages/settings/reset-row.js`: Settings > Data > Erase all progress, with a confirm card (v169)
