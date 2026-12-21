@@ -43,7 +43,7 @@ function histPos(h) { let c = 0; return h.map(e => { const n = histN(e), p = c +
 function record(key, score, dir) {
   const d = S(); const st = d.stats[key] || (d.stats[key] = { plays: 0, best: null, hist: [] });
   st.plays++;
-  const isBest = st.best == null || (dir === "lo" ? score < st.best : score > st.best);
+  const isBest = betterScore(key, score, st.best, dir);
   if (isBest) st.best = score;
   actMap(); st.hist.push([Date.now(), score]); st.hist = compactHist(st.hist, dir); { const tk = todayKey(); d.act[tk] = (d.act[tk] || 0) + 1; }
   const t = todayKey(); if (!d.days.includes(t)) d.days.push(t);

@@ -4,7 +4,7 @@
 */
 (() => {
   const erase = () => {
-    const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {};
+    const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {}; d.epoch = Date.now(); // epoch: merge.js never brings older rounds back
     Store.commit();
   };
   const ask = () => {

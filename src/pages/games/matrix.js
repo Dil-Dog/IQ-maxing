@@ -43,15 +43,13 @@ G({
         rule[a] = kind;
       }
       const ans = grid[2][2];
-      const key = t => [t.shape, t.count, t.color, t.fill].join("|");
-      const opts = [ans]; const seen = new Set([key(ans)]);
-      const alt = { shape: vals.shape.concat(SH.filter(x => !vals.shape.includes(x)).slice(0, 1)), count: [1, 2, 3], color: [0, 1, 2], fill: [true, false] };
-      let g = 0;
-      while (opts.length < 6 && g++ < 300) {
-        const t = { ...ans }; const k = g < 60 ? 1 : 2;
-        for (const a of shuffle(attrs.slice()).slice(0, k)) t[a] = pick(alt[a]);
-        if (!seen.has(key(t))) { seen.add(key(t)); opts.push(t); }
-      }
+      // the six options: every mix of three values of one property and two of another. Each value turns up equally often,
+      // so the options alone give nothing away (until v174 the answer was always the one most like the others).
+      const real = k => attrs.filter(a => k.includes(rule[a])), use = shuffle(real(["latin", "prog", "alt"])).concat(shuffle(real(["row"])), shuffle(real(["const"])));
+      const A = use.find(a => a !== "fill"), B = use.find(a => a !== A);
+      const others = (a, n) => a === "fill" ? [!ans.fill] : shuffle((a === "shape" ? vals.shape : a === "count" ? [1, 2, 3] : [0, 1, 2]).filter(x => x !== ans[a])).slice(0, n);
+      const xs3 = [ans[A], ...others(A, 2)], ys2 = [ans[B], ...others(B, 1)], opts = [];
+      for (const x of xs3) for (const y of ys2) opts.push(x === ans[A] && y === ans[B] ? ans : { ...ans, [A]: x, [B]: y });
       return { grid, ans, opts: shuffle(opts), rule };
     }
     let cur;

@@ -61,6 +61,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 
 - `components/helpers.js`: `$`, `$$`, `rnd`, `pick`, `shuffle`, `fmtTime`, `todayKey`, `dayDiff`
 - `data/store.js`: `Store` (load, save, cloud sync) and `S()` (the saved progress object)
+- `data/merge.js` (v175): `mergeProgress()` joins this device's progress with the cloud's. `Store` always reads the cloud copy before replacing it;
+  erase and restore set `data.epoch` so older rounds don't come back. `betterScore()` compares two scores (a game can give its own `rank`, as N-Back does)
 - `data/history.js`: `record()` for a finished round, `daysPlayed()` and `daysThisWeek()` (v169: the app counts days played, not a streak; `streak()` is left only for friend profiles), `playedToday()`
 - `components/router.js`: `App` (opens screens and games); games register with `G({...})`
 - `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)
@@ -87,7 +89,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in
   `hm-bot.js`; tools in `/mnt/project-files/v173-one-net-kit.zip`; v174 set each rating level with
-  the v168 bots over about 5,000 bot games. The 11 per-band files in `hm/` are still used by the review's
+  the v168 bots over about 5,000 bot games. v175: bots under 400 play the 400 moves less sharply, `HM_WEAK`. The 11 per-band files in `hm/` are still used by the review's
   game rating). Until the network has downloaded, bots use the older
   `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),

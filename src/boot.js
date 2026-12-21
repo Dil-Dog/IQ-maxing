@@ -21,11 +21,15 @@ Store.load();
   const conn = Store.connect.bind(Store);
   Store.connect = async function () { const r = await conn(); if (migrate()) { Store.commit(); try { if (App.current == null) App.route(); } catch (e) {} } return r; };
 })();
+/* v175: N-Back's best is the best round by rank (n-back.js), so a 3-back round at 0% no longer hides a perfect 2-back one.
+   Bests saved before v175 are looked up again from the saved rounds. */
+function fixNback() { const st = S().stats.nback; if (!st) return false; let b = st.best; (st.hist || []).forEach(e => { if (betterScore("nback", histBest(e), b)) b = histBest(e); }); if (b === st.best) return false; st.best = b; return true; }
+if (fixNback()) Store.saveLocal();
 applyTheme();
 setTimeout(() => sdPrep(S().modes.sudoku || "easy"), 2500);
 if (!Store.data.chess) Store.data.chess = { rating: 1000, seen: [] };
 Chrome.init(); applyLay();
 window.addEventListener("hashchange", () => App.route());
 App.route();
-Store.connect();
+Store.connect().then(() => { if (fixNback()) Store.commit(); });
 

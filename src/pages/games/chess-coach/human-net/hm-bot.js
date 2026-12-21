@@ -42,7 +42,7 @@ function hmAsk(game, r, clock, start) {
 // adds one unit of log-chance per pawn
 function hmPick(res, game, r, lp, bias) {
   const vb = game.moves({ verbose: true }), sc = new Map(res.moves.map(m => [m.uci, m.score]));
-  const best = Math.max(...res.moves.map(m => m.score)), A = hmMix(HM_FIT_A, r), B = hmMix(HM_FIT_B, r), K = hmMix(HM_SHARP, r);
+  const best = Math.max(...res.moves.map(m => m.score)), A = hmMix(HM_FIT_A, r), B = hmMix(HM_FIT_B, r), K = hmMix(HM_SHARP, r) * (r < 400 ? 1 - HM_WEAK * (400 - r) / 300 : 1);
   const L = vb.map((m, i) => { const s = sc.get(ccUci(m)); return K * (A * lp[i] + B * Math.max(-1500, (s == null ? best - 1500 : s) - best) / 100) + (bias ? bias(ccUci(m)) : 0) / 100; });
   const mx = Math.max(...L), ex = L.map(v => Math.exp(v - mx)), tot = ex.reduce((p, q) => p + q, 0);
   let x = Math.random() * tot; for (let i = 0; i < vb.length; i++) { x -= ex[i]; if (x <= 0) return ccUci(vb[i]); }

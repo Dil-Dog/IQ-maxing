@@ -46,13 +46,16 @@
   /* ---- the trial run ---- */
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   // Mate Finder always runs as Puzzle Rush in a trial (as in Today's Six): a Rated puzzle is a rating change, not a round
-  const keyFor = g => g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g));
-  const goTrial = (id, el) => { if (id === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(id, el); };
+  const plays = k => (S().stats[k] || {}).plays || 0;
+  // the mode a trial round is played in: yours now if you have 3 rounds in it, otherwise the one you've played most (v175)
+  const modeFor = g => { if (g.id === "mate") return "rush"; if (!g.modes) return null; const m = modeOf(g), k = x => plays(statKey(g.id, x)); return k(m) >= 3 ? m : g.modes.map(x => x.k).reduce((a, b) => k(b) > k(a) ? b : a, m); };
+  const keyFor = g => statKey(g.id, modeFor(g));
+  const goTrial = (id, el) => { const m = modeFor(gameById(id)); if (m) { S().modes = S().modes || {}; S().modes[id] = m; } go(id, el); };
   function startRun() {
     const order = CATS.map(c => {
       const gs = GAMES.filter(g => g.cat === c.k && g.id !== "coach");
-      const known = gs.filter(g => ((S().stats[keyFor(g)] || {}).plays || 0) >= 3);
-      const pool = known.length ? known : gs; return pool[Math.floor(Math.random() * pool.length)].id;
+      const known = gs.filter(g => plays(keyFor(g)) >= 3), some = gs.filter(g => plays(keyFor(g)));
+      const pool = known.length ? known : some.length ? some : gs; return pool[Math.floor(Math.random() * pool.length)].id;
     }).sort(() => Math.random() - .5);
     TR().run = { order, i: 0, res: [], at: Date.now() }; Store.commit();
     goTrial(order[0], document.querySelector(".trc .start") || document.body);
@@ -101,6 +104,8 @@
   function strip() {
     const r = TR().run; if (!r || Hd.dataset.scr !== "game" || !App.current || App.current.id !== r.order[r.i]) return;
     const app = document.getElementById("app"); if (!app || app.querySelector(".tstrip")) return;
+    // no changing difficulty mid-trial: it restarted the round, and a mode you'd never played passed with any score (v175)
+    app.querySelectorAll(".modes").forEach(x => x.remove());
     const d = document.createElement("div"); d.className = "tstrip";
     d.innerHTML = `${WREATH}<span>Trial 01 · round <b>${r.i + 1}</b> of ${r.order.length}</span><span class="pips">${r.order.map((id, k) => `<i class="${k < r.res.length ? (r.res[k].pass ? "ok" : "no") : k === r.i ? "now" : ""}"></i>`).join("")}</span>`;
     app.prepend(d);

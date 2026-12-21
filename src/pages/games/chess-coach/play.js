@@ -73,13 +73,16 @@
         T.classList.toggle("on", turn() === them && !over); M.classList.toggle("on", turn() === you && !over);
         M.classList.toggle("low", G0.clock[you] < 20000);
       }
-      if (clockOn) ctx.iv(() => {
-        if (window.__ccPlay !== G0 || !live() || !$("#clkT", stage)) return;
-        const now = Date.now(), dt = now - lastTick; lastTick = now;
+      // run the clock up to now. The bot's clock only counts time the app was awake: a phone that slept on its turn
+      // shouldn't make it run out (v175). Yours counts all of it, as the resume note says.
+      function tick() {
+        if (!clockOn || window.__ccPlay !== G0 || !live() || !$("#clkT", stage)) return;
+        const now = Date.now(), gap = now - lastTick, dt = turn() === them ? Math.min(gap, 2000) : gap; lastTick = now;
         if (over || pending || !G0.moves.length && turn() === "w" && you === "w") { clocks(); return; } // clock starts after White's first move
         G0.clock[turn()] -= dt; clocks();
         if (G0.clock[turn()] <= 0) finish(turn() === you ? "loss" : "win", turn() === you ? "You ran out of time" : `${bot.name} ran out of time`);
-      }, 100);
+      }
+      if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
         const w = ccWin(ccCp(scoreYou)); $("#ccev i", stage).style.height = w + "%";
       }
@@ -195,9 +198,9 @@
           const ask = P.hm != null && hmReady() ? hmAsk(game, P.r, clockOn ? G0.clock : null, clockOn ? (CC_CLOCKS.find(c => c.k === G0.clock.k) || { t: 600 }).t * 1000 : 0) : null; // runs beside the engine
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
           try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : ccBotQuery(P, fen, hist(), ms), 0); } catch (e) { res = null; }
-          P.hmLp = ask && await ask; if (!P.hmLp) P.hmNet = false;
+          P.hmLp = ask && await Promise.race([ask, new Promise(r => setTimeout(r, 6000))]); if (!P.hmLp) P.hmNet = false;
           if (!live() || over || game.fen() !== fen) return;
-          u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
+          u = res ? ccChoose(res, P, game) : ccUci(pick(game.moves({ verbose: true })));
           const sc0 = res && (res.moves && res.moves.length ? res.moves[0].score : res.score); // lost bots resign like real players (bot-resign.js)
           if (sc0 != null && game.history().length >= 20 && Math.random() < ccResignChance(P.r, sc0 / (P.sf ? .65 : 1))) { finish("win", `${bot.name} resigned`); return; }
           if (res && bot.id === "mirror") { const s = res.moves ? res.moves[0].score : res.score; if (s > 350) G0.adj = Math.max((G0.adj || 0) - 80, -350); else if (s < -350) G0.adj = Math.min((G0.adj || 0) + 80, 350); }
@@ -207,6 +210,7 @@
         wait = Math.max(0, wait - (Date.now() - t0));
         ctx.t(() => {
           if (over || game.fen() !== fen) return;
+          tick(); if (over) return; // settle the bot's own time before the turn changes
           const m = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) return;
           last = m; fens.push(game.fen());
           if (clockOn) G0.clock[them] += G0.clock.inc;

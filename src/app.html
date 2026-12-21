@@ -1,6 +1,5 @@
 <!-- ABOUT THIS FILE
-   The skeleton of the whole page. Each "@include" line is replaced by that file when build.py runs,
-   in this order (order matters: later styles win, and later code can use what came before).
+   The page skeleton. build.py swaps each "@include" line for that file, in this order (later styles win; code can use what came before).
 -->
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 @include pages/games/chess-coach/ranked.css
@@ -53,6 +52,7 @@
 <script defer id="chessjs" src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
 @include components/helpers.js
+@include data/merge.js
 @include data/store.js
 @include data/history.js
 @include components/shapes.js
