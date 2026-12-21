@@ -86,7 +86,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `breeze/`). A line with no recording of its own stays silent.
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in
-  `hm-bot.js`; tools in `/mnt/project-files/v173-one-net-kit.zip`. The 11 per-band files in `hm/` are still used by the review's
+  `hm-bot.js`; tools in `/mnt/project-files/v173-one-net-kit.zip`; v174 set each rating level with
+  the v168 bots over about 5,000 bot games. The 11 per-band files in `hm/` are still used by the review's
   game rating). Until the network has downloaded, bots use the older
   `pages/games/chess-coach/bot-human-model.js` (human move model fitted to Lichess games),
   `bot-human.js` (what a player notices about a move), `bot-lapses.js` (deep look, quick look or blind glance each move),
