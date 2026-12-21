@@ -19,7 +19,7 @@ async function trimVoice(c) {
   for (const k of ks) { const x = await c.match(k); const n = x ? (await x.blob()).size : 0; sz.push(n); tot += n; }
   for (let i = 0; i < ks.length - 1 && tot > VMAX; i++) { await c.delete(ks[i]); tot -= sz[i]; }
 }
-/* The chess bots' human move networks (hm/, about 0.5 MB per rating band): fetched the first time a bot needs them and
+/* The chess bots' human move network (hm/, about 5 MB; the game review's rating uses it too): fetched the first time a bot needs them and
    kept across versions (their names change when they change), so bots keep playing like people offline. */
 const HC = "iqm-hm";
 async function hmFetch(r) {

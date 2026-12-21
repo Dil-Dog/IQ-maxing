@@ -6019,9 +6019,9 @@ G({
         Store.commit();
       }
       if (!live()) return;
-      // which moves each side chose, scored by the rating-band networks; cached with the review once done (v162)
-      if (R.grn === undefined) ccGrNetScores(movs, R.cls, live).then(net => {
-        if (!live()) return; R.grn = net; if (net) ccRevSave(rec.id, R);
+      // which moves each side chose, scored by the human move network; cached with the review once done (v176: R.grm; the old R.grn came from the six old networks)
+      if (R.grm === undefined) ccGrNetScores(movs, R.cls, live).then(net => {
+        if (!live()) return; delete R.grn; R.grm = net; if (net) ccRevSave(rec.id, R);
         const row = $(".ccgr", stage); if (row) { row.outerHTML = grHtml(); grCount(); }
       });
       let at = -1; // index of the move shown (-1 = start position)
@@ -6051,11 +6051,12 @@ G({
         const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? (named ? " You found it." : ` You found ${found}.`) : nx === "miss" ? " You didn't punish it." : "") : "";
         return `${nm}. ${why}${after}`;
       }
-      // game rating under each dial (v162: from this game's moves only); the small line says how far it is from the side's rating
+      // game rating under each dial (from this game's moves and who won, v176); the small line says how far it is from the side's rating
       function grHtml() {
-        const wait = R.grn === undefined, me = you, op = you === "w" ? "b" : "w";
+        const wait = R.grm === undefined, me = you, op = you === "w" ? "b" : "w";
+        const mine = rec.res === "win" ? 1 : rec.res === "loss" ? 0 : 0.5, GR = wait ? null : ccGameRatings(R, R.grm || null, you === "w" ? mine : 1 - mine);
         const cell = (side, r) => {
-          const v = wait ? null : ccGameRating(R, side, R.grn || null), d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
+          const v = wait ? null : GR[side], d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
           return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? "+" + d : d < 0 ? "−" + -d : "±0"} vs ${Math.round(r)}</small>` : ""}</div>`;
         };
         return `<div class="ccgr">${cell(me, rec.before)}<span class="eyebrow">Game rating</span>${cell(op, rec.botR)}</div>`;
@@ -6963,10 +6964,10 @@ function ccResignChance(r, score) {
   const T = CC_RESIGN, x = Math.max(T[0][0], Math.min(T[T.length - 1][0], r)); let i = 1; while (i < T.length - 1 && T[i][0] < x) i++;
   const [r0, a] = T[i - 1], [r1, b] = T[i]; return a[k] + (b[k] - a[k]) * (x - r0) / (r1 - r0);
 }
-// The names carry a hash of the contents, so phones fetch a band again only when its network changes.
-// HM1_FILE is the one network for every rating that picks the bots' moves (v173). The per-band files are still used by the review's game rating.
+// The name carries a hash of the contents, so phones fetch it again only when the network changes.
+// The older per-band files in hm/ are not used since v176; they stay there for phones still running an older version.
+// HM1_FILE is the one network for every rating that picks the bots' moves (v173). The review's game rating uses it too (v176).
 const HM1_FILE = "hm/hm-one-84deb7ea01.json";
-const HM_FILES = {"400": "hm/hm-400-7ac591b7ed.json", "600": "hm/hm-600-32ad15404e.json", "800": "hm/hm-800-0511d8ba41.json", "1000": "hm/hm-1000-8a61608d8c.json", "1200": "hm/hm-1200-48aa7bfcea.json", "1400": "hm/hm-1400-fa6979d244.json", "1600": "hm/hm-1600-0c3acd4557.json", "1800": "hm/hm-1800-5b41223b25.json", "2000": "hm/hm-2000-e0cb82ddb5.json", "2200": "hm/hm-2200-3167eb9011.json", "2400": "hm/hm-2400-499d9f1d7e.json"};
 // a, beta (HM_FIT_A, HM_FIT_B) and the sharpness K (HM_SHARP), fitted for v173 on 8,800 held-out October 2026 positions, 800 per
 // band (app-src/hm2/app/refit3.py): the mix that best predicts the moves real players chose, at a set amount given away per move.
 // That amount comes from the v168 bots (fitted to 5,500 real games). v174: each rating was then shifted until the new bots scored
@@ -6978,48 +6979,6 @@ const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0
 // less in between. Over about 1,050 bot games against the 400 bot, 0.34 put the 100/200/300 bots 239/111/65 points below it and
 // 0.40 put them 354/247/94 below, so 0.37 lands close to the 300/200/100 their labels say.
 const HM_WEAK = 0.37;
-// The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
-// from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
-function hmLoad(buf, nb, ch) {
-  const dv = new DataView(buf), L = []; let o = 0;
-  const shapes = [[ch, 20]].concat(Array.from({ length: nb * 2 }, () => [ch, ch]), [[73, ch]]);
-  for (const [co, ci] of shapes) {
-    const sc = new Float32Array(co), b = new Float32Array(co), w = new Float32Array(co * ci * 9);
-    for (let i = 0; i < co; i++, o += 4) sc[i] = dv.getFloat32(o, true);
-    for (let i = 0; i < co; i++, o += 4) b[i] = dv.getFloat32(o, true);
-    const q = new Int8Array(buf, o, co * ci * 9); o += co * ci * 9;
-    for (let i = 0; i < co; i++) for (let k = 0; k < ci * 9; k++) w[i * ci * 9 + k] = q[i * ci * 9 + k] * sc[i];
-    L.push({ co, ci, w, b });
-  }
-  return { L, nb };
-}
-// 3x3 convolution with zero padding on 8x8 planes (x is ci*64 values, returns co*64): the input is unfolded once
-// into ci*9 shifted copies, then it is a plain matrix product (4x faster than looping over taps)
-function hmConv(l, x) {
-  const { co, ci, w, b } = l, K = ci * 9, col = new Float32Array(K * 64), y = new Float32Array(co * 64);
-  for (let c = 0; c < ci; c++) for (let t = 0; t < 9; t++) {
-    const dy = ((t / 3) | 0) - 1, dx = (t % 3) - 1, row = (c * 9 + t) * 64, xc = c * 64;
-    for (let r = 0; r < 8; r++) { const rr = r + dy; if (rr < 0 || rr > 7) continue;
-      for (let f = 0; f < 8; f++) { const ff = f + dx; if (ff >= 0 && ff < 8) col[row + r * 8 + f] = x[xc + rr * 8 + ff]; } }
-  }
-  for (let o = 0; o < co; o++) {
-    const yo = o * 64, wo = o * K, bo = b[o];
-    for (let p = 0; p < 64; p++) y[yo + p] = bo;
-    for (let k = 0; k < K; k++) { const wk = w[wo + k]; if (wk === 0) continue; const rk = k * 64; for (let p = 0; p < 64; p++) y[yo + p] += wk * col[rk + p]; }
-  }
-  return y;
-}
-const hmRelu = a => { for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0; return a; };
-// x: 20*64 input planes -> 73*64 move scores (plane*64 + from square)
-function hmForward(net, x) {
-  const L = net.L; let h = hmRelu(hmConv(L[0], x));
-  for (let i = 0; i < net.nb; i++) {
-    const t = hmRelu(hmConv(L[1 + 2 * i], h)), u = hmConv(L[2 + 2 * i], t);
-    for (let j = 0; j < u.length; j++) u[j] += h[j];
-    h = hmRelu(u);
-  }
-  return hmConv(L[L.length - 1], h);
-}
 // Same layout as the training data (app-src/hm/encode.py): the board is seen from the side to move (flipped for Black),
 // planes 0-5 own pawn..king, 6-11 the opponent's, 12-13 last move from/to, 14-17 castling rights, 18 en passant, 19 all ones.
 const HM_PC = "pnbrqk", HM_DIR = [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]], HM_KN = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
@@ -7149,14 +7108,6 @@ function hmCond(me, op, myc, opc, base, inc, ply) {
   return Float32Array.of((me - 1500) / 500, (op - 1500) / 500, (me - op) / 400, Math.log1p(myc) / 6.5, Math.log1p(opc) / 6.5,
     myc / Math.max(base, 1), opc / Math.max(base, 1), Math.log1p(base) / 7, inc / 10, Math.min(ply, 200) / 100);
 }const HM_BANDS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400];
-const HM = { nets: {}, wait: {} };
-function hmNet(b) {
-  if (HM.nets[b]) return Promise.resolve(HM.nets[b]);
-  if (!HM.wait[b]) HM.wait[b] = fetch(HM_FILES[b]).then(r => { if (!r.ok) throw new Error("hm " + b); return r.json(); })
-    .then(j => Uint8Array.from(atob(j.b64), c => c.charCodeAt(0)).buffer) // weights are base64 in JSON (artifact-safe)
-    .then(buf => (HM.nets[b] = hmLoad(buf, 6, 64))).catch(e => { delete HM.wait[b]; throw e; });
-  return HM.wait[b];
-}
 // the two bands around rating r and how much of the upper one to use (the fitted numbers in hm-fit.js are per band)
 function hmBands(r) {
   const x = Math.max(400, Math.min(2400, r)), i = Math.min(HM_BANDS.length - 2, Math.floor((x - 400) / 200));
@@ -7166,17 +7117,21 @@ const hmMix = (T, r) => { const [a, b, t] = hmBands(r); return (1 - t) * T[a] + 
 // start loading the bots' network when a game opens, so the first move isn't held up; false if it can't load (offline)
 const hmPreload = () => hm1Load().then(() => true, () => false);
 const hmReady = () => HM1.ok;
+// the time players usually have left at a half-move of a 10-minute game, in seconds
+const hmUsualClock = ply => 600 * Math.max(.25, 1 - ply / 130);
+// the network's raw move scores (y) turned into a log-chance for each legal move (vb, chess.js verbose moves)
+function hmLogChances(y, vb, black) {
+  const lg = vb.map(m => y[hmIndex(m, black)]), mx = Math.max(...lg), z = mx + Math.log(lg.reduce((s, v) => s + Math.exp(v - mx), 0));
+  return lg.map(v => v - z);
+}
 // the network's log-chance for every legal move (same order as chess.js verbose moves) for a player of rating r, from the
 // background worker, or null if it failed. clock: the game's { w, b } in ms, or null. The network learned from rapid games,
 // so any clock is passed on as the same share of a 10-minute one; with no clock it gets the time players usually have left.
 function hmAsk(game, r, clock, start) {
   const vb = game.moves({ verbose: true }), black = game.turn() === "b", h = game.history({ verbose: true }), ply = h.length;
-  const usual = 600 * Math.max(.25, 1 - ply / 130), left = c => clock ? Math.max(30, 600 * Math.min(1, clock[c] / start)) : usual;
+  const usual = hmUsualClock(ply), left = c => clock ? Math.max(30, 600 * Math.min(1, clock[c] / start)) : usual;
   const R = Math.max(400, Math.min(2400, r)), cv = hmCond(R, R, left(black ? "b" : "w"), left(black ? "w" : "b"), 600, 0, ply);
-  return hm1Run(hmPlanes(game, h[ply - 1]), cv).then(y => {
-    const lg = vb.map(m => y[hmIndex(m, black)]), mx = Math.max(...lg), z = mx + Math.log(lg.reduce((s, v) => s + Math.exp(v - mx), 0));
-    return lg.map(v => v - z);
-  }).catch(() => null);
+  return hm1Run(hmPlanes(game, h[ply - 1]), cv).then(y => hmLogChances(y, vb, black)).catch(() => null);
 }
 // pick a move (uci) for rating r from the network's log-chances (lp, from hmAsk) and the engine's deep-look scores (res.moves); a bot's style bonus (bias, centipawns)
 // adds one unit of log-chance per pawn
@@ -7705,7 +7660,7 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, san
 const CC_GR = {
   lb: [1, 2, 5, 10, 20, 35], wb: [15, 35, 65, 85], pb: [20, 60], qb: [5, 20],
   bands: [400, 800, 1200, 1600, 2000, 2400], pm: 1465, ps: 392,
-  both: { tLoss: 0.5, tNet: 0.7, stretch: 1.6 }, lossOnly: { tLoss: 0.5, tNet: 0, stretch: 2 },
+  both: { tLoss: 0.5, tNet: 0.7, stretch: 1, won: 1 }, lossOnly: { tLoss: 0.5, tNet: 0, stretch: 2, won: 0 },
   map: [[0.0, 0.0], [0.83, 0.53], [2.0, 1.02], [3.08, 1.94], [4.41, 3.61], [5.76, 5.73], [7.84, 9.52], [10.7, 14.84], [15.07, 23.22], [20.28, 35.54], [24.95, 42.17], [33.94, 53.72], [44.64, 74.51]],
   w: [
   [-1.478,-0.122,-0.011,-1.254,-0.09,0.018,-2.228,-0.058,-0.017,-3.778,0.171,-0.271,-4.171,0.596,-1.151,-4.171,0.596,-1.151],
@@ -7770,7 +7725,7 @@ function ccGrLogp(cx, r) {
   const mx = Math.max(...lg), s = lg.reduce((t, x) => t + Math.exp(x - mx), 0);
   return lg.map(x => x - mx - Math.log(s));
 }
-// log-chance of the played moves under rating r, from the band networks' scores (straight lines between bands)
+// log-chance of the played moves under rating r, from the human move network's scores (straight lines between ratings)
 function ccGrNetLL(net, side, r) {
   const B = CC_GR.bands, x = Math.max(B[0], Math.min(B[B.length - 1], r));
   let k = 0; while (k < B.length - 2 && x > B[k + 1]) k++;
@@ -7778,41 +7733,54 @@ function ccGrNetLL(net, side, r) {
   for (let i = side === "w" ? 0 : 1; i < net.length; i += 2) if (net[i]) ll += (1 - t) * net[i][k] + t * net[i][k + 1];
   return ll;
 }
-// R = the review's analysis (loss, cls, sc); side "w" or "b"; net = ccGrNetScores result (or null: mistakes only)
-function ccGameRating(R, side, net) {
-  const n = R.loss.length, moves = [];
+// how well each rating on the grid explains one side's moves (log scale), or null if there are too few moves to say anything
+function ccGrSide(R, side, net, grid) {
+  const n = R.loss.length, moves = [], M = net ? CC_GR.both : CC_GR.lossOnly;
   for (let i = side === "w" ? 0 : 1; i < n; i += 2) {
     if (R.cls[i] === "book" || R.sc[i] == null) continue;
     const wB = ccWin(ccCp(R.sc[i])), L = ccGrMap(R.loss[i]), prev = i > 0 ? ccGrMap(R.loss[i - 1]) : 0;
     const cx = (ccGrBin(CC_GR.wb, wB) * 3 + ccGrBin(CC_GR.pb, i)) * 3 + ccGrBin(CC_GR.qb, prev);
     moves.push([cx, ccGrBin(CC_GR.lb, L)]);
   }
-  if (moves.length < 6) return null; // too short to say anything
-  const M = net ? CC_GR.both : CC_GR.lossOnly, grid = [], post = [];
-  for (let r = 100; r <= 3200; r += 25) grid.push(r);
-  for (const r of grid) {
+  if (moves.length < 6) return null;
+  return grid.map(r => {
     let ll = 0; for (const [cx, lc] of moves) ll += ccGrLogp(cx, r)[lc];
-    post.push(M.tLoss * ll + (net ? M.tNet * ccGrNetLL(net, side, r) : 0) - 0.5 * Math.pow((r - CC_GR.pm) / CC_GR.ps, 2));
+    return M.tLoss * ll + (net ? M.tNet * ccGrNetLL(net, side, r) : 0) - 0.5 * Math.pow((r - CC_GR.pm) / CC_GR.ps, 2);
+  });
+}
+// R = the review's analysis (loss, cls, sc); net = ccGrNetScores result (or null: mistakes only); score = White's result
+// (1 won, 0.5 drew, 0 lost). Returns { w, b }: the rating each side played at, or null for a side with too few moves.
+function ccGameRatings(R, net, score) {
+  const grid = []; for (let r = 100; r <= 3200; r += 25) grid.push(r);
+  const lp = { w: ccGrSide(R, "w", net, grid), b: ccGrSide(R, "b", net, grid) }, K = grid.length;
+  const M = net ? CC_GR.both : CC_GR.lossOnly, max = a => a.reduce((m, x) => Math.max(m, x), -Infinity);
+  const chance = a => { const m = max(a); return a.map(x => Math.exp(x - m)); };
+  const p = { w: lp.w && chance(lp.w), b: lp.b && chance(lp.b) };
+  if (M.won && p.w && p.b && score != null) { // weigh every pair of ratings by how likely that pair was to give this result
+    const win = d => 1 / (1 + Math.pow(10, -d / 400)), W = new Array(K).fill(0), B = new Array(K).fill(0);
+    for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) {
+      const e = win(grid[i] - grid[j]), q = p.w[i] * p.b[j] * Math.pow(e, score) * Math.pow(1 - e, 1 - score);
+      W[i] += q; B[j] += q;
+    }
+    p.w = W; p.b = B;
   }
-  const mx = Math.max(...post), p = post.map(x => Math.exp(x - mx)), s = p.reduce((a, b) => a + b, 0);
-  const est = p.reduce((a, x, k) => a + x * grid[k], 0) / s, out = CC_GR.pm + (est - CC_GR.pm) * M.stretch;
-  return Math.round(Math.max(100, Math.min(3200, out)) / 5) * 5;
+  const out = a => {
+    if (!a) return null;
+    const est = a.reduce((s, x, k) => s + x * grid[k], 0) / a.reduce((s, x) => s + x, 0);
+    return Math.round(Math.max(100, Math.min(3200, CC_GR.pm + (est - CC_GR.pm) * M.stretch)) / 5) * 5;
+  };
+  return { w: out(p.w), b: out(p.b) };
 }
 async function ccGrNetScores(movs, cls, live) {
-  let nets;
-  try { nets = await Promise.all(CC_GR.bands.map(b => hmNet(b))); } catch (e) { return null; }
+  try { await hm1Load(); } catch (e) { return null; }
   const g = new Chess(), out = []; let last = null;
   for (let i = 0; i < movs.length; i++) {
     if (live && !live()) return null;
     const u = movs[i];
     if (cls[i] === "book") out.push(null);
     else {
-      const vb = g.moves({ verbose: true }), black = g.turn() === "b", x = hmPlanes(g, last), k = vb.findIndex(m => ccUci(m) === u);
-      out.push(k < 0 ? null : nets.map(net => {
-        const y = hmForward(net, x), lg = vb.map(m => y[hmIndex(m, black)]), mx = Math.max(...lg);
-        return Math.round((lg[k] - mx - Math.log(lg.reduce((s, v) => s + Math.exp(v - mx), 0))) * 1000) / 1000;
-      }));
-      await new Promise(r => setTimeout(r, 0)); // let the page breathe between moves (about 0.2 s of work each)
+      const vb = g.moves({ verbose: true }), black = g.turn() === "b", x = hmPlanes(g, last), k = vb.findIndex(m => ccUci(m) === u), left = hmUsualClock(i);
+      out.push(k < 0 ? null : await Promise.all(CC_GR.bands.map(r => hm1Run(x, hmCond(r, r, left, left, 600, 0, i)).then(y => Math.round(hmLogChances(y, vb, black)[k] * 1000) / 1000))));
     }
     last = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
     if (!last) break;
@@ -11361,7 +11329,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 175;
+window.IQM_VERSION = 176;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
