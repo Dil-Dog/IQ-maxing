@@ -52,8 +52,8 @@
       // ranked by average place over the six, a skipped game counts as last place (number of players on this board)
       const byKey = {}; d.rows.forEach(r => (byKey[r.game] = byKey[r.game] || []).push(r));
       Object.values(byKey).forEach(rs => rs.forEach(r => {
-        const n = rs.length, better = rs.filter(o => r.lo ? o.best < r.best : o.best > r.best).length;
-        const worse = rs.filter(o => r.lo ? o.best > r.best : o.best < r.best).length, tie = n - 1 - better - worse;
+        const n = rs.length, better = rs.filter(o => betterScore(r.game, o.best, r.best, r.lo ? "lo" : "hi")).length;
+        const worse = rs.filter(o => betterScore(r.game, r.best, o.best, r.lo ? "lo" : "hi")).length, tie = n - 1 - better - worse;
         r.n = n; r.place = better + 1;
         r.pct = n > 1 ? Math.round(100 * (worse + tie / 2) / (n - 1)) : 100;
         r.meter = n >= 10 ? r.pct : n > 1 ? Math.round(100 * (n - r.place) / (n - 1)) : 100;
@@ -108,7 +108,7 @@
       const rounds = X => Object.values(X.stats || {}).reduce((a, s) => a + (s.plays || 0), 0);
       const live = X => Object.keys(X.stats || {}).filter(k => liveKey(k, X.stats[k]));
       const keys = [...new Set(live(D).concat(Y ? live(Y) : []))].sort((a, b) => label(a).localeCompare(label(b)));
-      const win = (k, a, b) => a == null ? (b == null ? 0 : -1) : b == null ? 1 : a === b ? 0 : (isLo(k) ? a < b : a > b) ? 1 : -1;
+      const win = (k, a, b) => a == null ? (b == null ? 0 : -1) : b == null ? 1 : a === b ? 0 : betterScore(k, a, b) ? 1 : -1;
       const cell = (k, s, w) => s && s.plays && liveKey(k, s) ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${s.plays}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
       if (!Y) {
         box.innerHTML = `<p class="olmsg">This is how your profile looks to friends.</p><ol class="cmp">${keys.map(k => { const a = D.stats[k]; return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, 0)}</li>`; }).join("")}</ol>`;
