@@ -17,7 +17,7 @@
       dailyPicks().forEach(g => Object.entries(S().stats || {}).forEach(([k, st]) => {
         if (!dayKeyOk(g.id, k)) return;
         const hs = (st.hist || []).filter(h => todayKey(new Date(h[0])) === t).map(h => h[1]); if (!hs.length) return;
-        const best = isLo(k) ? Math.min(...hs) : Math.max(...hs);
+        const best = hs.reduce((a, b) => betterScore(k, b, a) ? b : a);
         enqueue({ p: "/score", b: { game: k, score: best, lo: isLo(k), day: t, meta: { dayfill: 1 } } });
       }));
     } catch (e) {}
