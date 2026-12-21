@@ -17,7 +17,7 @@
 
   function payload() {
     const keys = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && k !== LAST) { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && k !== LAST && k !== "iqmax.sync") { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
     keys["iqmax.v1"] = JSON.parse(JSON.stringify(Store.data));
     return { app: "IQ Maxing", kind: "backup", format: 1, saved: new Date().toISOString(), summary: summary(Store.data), keys };
   }
@@ -66,8 +66,8 @@
   async function apply() {
     const b = ui.pending; if (!b) return;
     const DEF = { v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] };
-    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && k !== LAST) ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
-    Store.data = Object.assign(DEF, JSON.parse(JSON.stringify(b.keys["iqmax.v1"])));
+    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && k !== LAST && k !== "iqmax.sync") ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
+    Store.data = Object.assign(DEF, JSON.parse(JSON.stringify(b.keys["iqmax.v1"])), { epoch: Date.now() });
     Store.commit();
     try { await Promise.race([Store.q, new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
     location.reload();

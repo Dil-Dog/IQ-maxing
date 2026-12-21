@@ -7,6 +7,8 @@ G({
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
   how: "Press Match (or the Space bar) when the position repeats from N steps back. A square every 3 seconds and 6 matches per round, as in the research version. Fewer than 3 mistakes moves you up a level, more than 5 moves you down (misses and false alarms both count).",
   fmt: s => `${Math.floor(s)}-back · ${Math.round((s % 1) * 101)}%`, statLabel: "Best level",
+  // a level only counts as reached at 50% or more: below that a round ranks under the level before it (3-back at 0% is not better than 2-back at 100%)
+  rank: s => s % 1 * 101 < 49.5 ? s - 1 : s,
   mount(stage, ctx) {
     const LV = S().levels || (S().levels = {}); const N = LV.nback || +(S().modes.nback || 1), T = 20 + N;
     // exactly 6 matches in the 20 scored trials, as in Jaeggi 2008 (a random 30% gave anywhere from 2 to 10)

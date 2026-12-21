@@ -61,6 +61,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 
 - `components/helpers.js`: `$`, `$$`, `rnd`, `pick`, `shuffle`, `fmtTime`, `todayKey`, `dayDiff`
 - `data/store.js`: `Store` (load, save, cloud sync) and `S()` (the saved progress object)
+- `data/merge.js` (v175): `mergeProgress()` joins this device's progress with the cloud's. `Store` always reads the cloud copy before replacing it;
+  erase and restore set `data.epoch` so older rounds don't come back. `betterScore()` compares two scores (a game can give its own `rank`, as N-Back does)
 - `data/history.js`: `record()` for a finished round, `daysPlayed()` and `daysThisWeek()` (v169: the app counts days played, not a streak; `streak()` is left only for friend profiles), `playedToday()`
 - `components/router.js`: `App` (opens screens and games); games register with `G({...})`
 - `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)

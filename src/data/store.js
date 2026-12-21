@@ -4,15 +4,56 @@
 /* ---------- storage: localStorage cache + private per-person db doc ---------- */
 const Store = {
   data: { v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] },
-  ref: null, q: Promise.resolve(), synced: false, ro: false,
+  ref: null, q: Promise.resolve(), synced: false, ro: false, ahead: false,
   load() {
     try { const s = localStorage.getItem("iqmax.v1"); if (s) Object.assign(this.data, JSON.parse(s)); } catch (e) {}
   },
   saveLocal() { try { localStorage.setItem("iqmax.v1", JSON.stringify(this.data)); } catch (e) {} },
+  /* v175: the cloud copy is always read before it is replaced. If it changed since this device last saw it (another
+     device, or a brand-new browser that hasn't loaded it yet), the two are merged (merge.js). Nothing is sent until that
+     read works; a failed one is tried again later. "iqmax.sync" remembers the last copy both sides agreed on:
+     seen = its "updated" stamp, at = when (rounds after it are the ones the cloud doesn't have). */
+  sync: { seen: null, at: null }, busy: false, dirty: false, retry: null,
+  agreed(stamp, at) { this.sync = { seen: stamp, at }; try { localStorage.setItem("iqmax.sync", JSON.stringify(this.sync)); } catch (e) {} },
   push() {
     if (!this.ref) return;
-    const body = JSON.parse(JSON.stringify(this.data));
-    this.q = this.q.then(() => this.ref.set(body)).then(() => { if (this.ro) { this.ro = false; this.synced = true; App.renderSync(); } }).catch(e => { const c = e && e.code; if (c === "invalid_argument" || c === "not_granted" || c === "permission_denied" || c === "not_writer") { this.ro = true; this.synced = false; App.renderSync(); } });
+    this.dirty = true; if (this.busy) return; this.busy = true;
+    this.q = this.exchange().catch(() => {}).then(() => { this.busy = false; });
+  },
+  late(p) { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("timeout")), 10000); })]).finally(() => clearTimeout(t)); },
+  async exchange() {
+    clearTimeout(this.retry);
+    try {
+      while (this.dirty) {
+        this.dirty = false;
+        const snap = await this.late(this.ref.get()), cloud = snap.exists ? snap.data() : null, stamp = cloud ? cloud.updated || 0 : null;
+        if (cloud && stamp !== this.sync.seen) this.adopt(mergeProgress(this.data, cloud, this.sync.at), cloud);
+        if (cloud && stamp === (this.data.updated || 0) && !this.ahead) { this.agreed(stamp, Date.now()); this.good(); continue; }
+        const body = JSON.parse(JSON.stringify(this.data)), at = Date.now();
+        await this.late(this.ref.set(body));
+        this.ahead = false; this.agreed(body.updated || 0, at); this.good();
+      }
+    } catch (e) {
+      const c = e && e.code; this.dirty = true;
+      if (c === "invalid_argument" || c === "not_granted" || c === "permission_denied" || c === "not_writer") { this.ro = true; this.synced = false; App.renderSync(); }
+      else this.retry = setTimeout(() => this.push(), 20000);
+    }
+  },
+  good() { const was = this.synced; this.ro = false; this.synced = true; if (!was) App.renderSync(); },
+  // put a merged copy in place. A game on screen holds on to parts of the old one (the chess coach's data, a running
+  // Trial), so those objects are refilled instead of swapped, and a game being played right now stays as it is.
+  adopt(next, cloud) {
+    const same = JSON.stringify(next) === JSON.stringify(cloud), old = this.data, live = App.current, cur = live && live.id === "coach" && old.coach ? old.coach.cur : undefined, run = live && old.trials ? old.trials.run : undefined;
+    ["chess", "coach", "trials", "levels", "modes"].forEach(k => {
+      if (!old[k] || !next[k] || old[k] === next[k]) return;
+      Object.keys(old[k]).forEach(f => { if (!(f in next[k])) delete old[k][f]; }); next[k] = Object.assign(old[k], next[k]);
+    });
+    if (cur !== undefined && next.coach) next.coach.cur = cur;
+    if (run !== undefined) (next.trials = next.trials || {}).run = run;
+    // does the merged copy hold anything the cloud's doesn't? then it still has to be sent
+    this.data = next; this.ahead = !same || !!cur || !!run;
+    if (this.ahead) next.updated = Math.max(Date.now(), (next.updated || 0) + 1);
+    this.saveLocal(); applyTheme(); applyLay(); if (!App.current) App.route();
   },
   commit() { this.data.updated = Date.now(); this.saveLocal(); this.push(); },
   async connect() {
@@ -23,18 +64,9 @@ const Store = {
       if (!db || !user) { this.ro = !window.IQM_HOME; App.renderSync(); return; }
       const id = await user.id(); if (!id) { this.ro = true; App.renderSync(); return; }
       this.ref = db.collection("data/users/" + id).doc("progress");
-      const snap = await Promise.race([this.ref.get(), timeout]);
-      if (!snap) return;
-      const remote = snap.exists ? snap.data() : null;
-      if (!remote) { this.push(); await Promise.race([this.q, timeout]); if (this.ro) return; }
-      this.synced = true;
-      if (remote && (remote.updated || 0) > (this.data.updated || 0)) {
-        this.data = Object.assign({ v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] }, JSON.parse(JSON.stringify(remote)));
-        this.saveLocal();
-        applyTheme();
-        applyLay(); if (!App.current) App.route();
-      } else if (remote && (this.data.updated || 0) > (remote.updated || 0)) this.push();
-      App.renderSync();
+      try { this.sync = JSON.parse(localStorage.getItem("iqmax.sync")) || this.sync; } catch (e) {}
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) this.push(); });
+      this.push(); await this.q; App.renderSync();
     } catch (e) {}
   }
 };

@@ -2226,18 +2226,111 @@ const fmtTime = s => { s = Math.round(s); const m = Math.floor(s / 60); return m
 const todayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const dayDiff = (a, b) => Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5);
 
+const lastT = st => st && st.hist && st.hist.length ? st.hist[st.hist.length - 1][0] : 0;
+const unionBy = (a, b, id) => { const m = new Map(); (b || []).concat(a || []).forEach(x => m.set(id(x), x)); return [...m.values()]; }; // a's version wins
+const newestFirst = a => a.sort((x, y) => (y.t || 0) - (x.t || 0));
+// is score a better than b in this game? A game can rank its scores its own way (N-Back does)
+function betterScore(key, a, b, dir) {
+  if (b == null) return a != null; if (a == null) return false;
+  const g = gameById(String(key).split(".")[0]), rk = g && g.rank || (x => x), lo = (dir || g && g.dir) === "lo";
+  return lo ? rk(a) < rk(b) : rk(a) > rk(b);
+}
+function mergeCoach(a, b, aNewer) {
+  if (!a || !Object.keys(a).length) return b; if (!b || !Object.keys(b).length) return a;
+  const [hi, lo] = aNewer ? [a, b] : [b, a], out = Object.assign({}, lo, hi), n = x => x.rk && x.rk.n || 0;
+  out.games = newestFirst(unionBy(hi.games, lo.games, g => g.id)).slice(0, 30);
+  if (n(a) || n(b)) { const top = n(a) === n(b) ? hi : n(a) > n(b) ? a : b, other = top === a ? b : a; // more ranked games = further along
+    out.rk = Object.assign({}, top.rk, { hist: newestFirst(unionBy(top.rk.hist, other.rk && other.rk.hist, g => g.id)).slice(0, 200) }); }
+  if (a.les || b.les) { out.les = {}; // lessons: keep every pass, whichever device it was on
+    new Set(Object.keys(a.les || {}).concat(Object.keys(b.les || {}))).forEach(k => { const x = (hi.les || {})[k], y = (lo.les || {})[k], z = Object.assign({}, y, x);
+      if (x && y) ["s", "t", "p", "n", "b", "w"].forEach(f => { if (x[f] != null || y[f] != null) z[f] = Math.max(+x[f] || 0, +y[f] || 0); }); out.les[k] = z; }); }
+  return out;
+}
+function mergeProgress(local, cloud, since) {
+  const copy = o => JSON.parse(JSON.stringify(o)), L = copy(local), C = copy(cloud), ep = d => d.epoch || 0;
+  // epoch = the last time a player erased or restored everything: that copy is the base, and older rounds stay gone
+  const flip = ep(L) > ep(C), base = flip ? L : C, add = flip ? C : L;
+  const from = Math.max(flip ? 0 : since == null ? cloud.updated || 0 : since, ep(base)), played = Object.keys(add.stats || {}).length > 0;
+  const addWins = !flip && (add.updated || 0) > (base.updated || 0) && (since != null || played) && ep(L) === ep(C);
+  // settings and small things: the copy changed last wins, but a brand-new device never overrules the account
+  const KEEP = ["stats", "days", "act", "chess", "coach", "levels", "trials", "rs128", "sdmt", "epoch"], out = Object.assign({}, base);
+  if (addWins) Object.keys(add).forEach(k => { if (!KEEP.includes(k)) out[k] = k === "modes" ? Object.assign({}, base.modes, add.modes) : add[k]; });
+  out.stats = base.stats || {}; out.act = base.act; const newer = {};
+  Object.entries(add.stats || {}).forEach(([k, st]) => {
+    const B = out.stats[k], have = new Set(((B && B.hist) || []).map(e => e[0]));
+    const fresh = (st.hist || []).filter(e => (e[4] || e[0]) > from && !have.has(e[0])); if (!fresh.length) return;
+    newer[k.split(".")[0]] = lastT(st) > lastT(B);
+    const T = out.stats[k] = B || { plays: 0, best: null, hist: [] }, dir = (gameById(k.split(".")[0]) || {}).dir;
+    fresh.forEach(e => { T.plays += histN(e); if (betterScore(k, histBest(e), T.best)) T.best = histBest(e);
+      if (out.act) { const d = todayKey(new Date(e[0])); out.act[d] = (out.act[d] || 0) + histN(e); } });
+    T.hist = compactHist(T.hist.concat(fresh).sort((x, y) => x[0] - y[0]), dir);
+  });
+  out.days = [...new Set((base.days || []).concat((add.days || []).filter(d => d >= todayKey(new Date(from)))))].sort();
+  if (ep(L) !== ep(C)) { out.updated = Math.max(L.updated || 0, C.updated || 0); return out; }
+  if (newer.mate) out.chess = add.chess;
+  if (newer.nback) out.levels = add.levels;
+  out.coach = mergeCoach(add.coach, base.coach, addWins || !!newer.coach);
+  const a = add.trials || {}, b = base.trials || {}, t = Object.assign({}, b, addWins ? a : {});
+  if (addWins && !a.run) delete t.run;
+  if (a.g1open || b.g1open) t.g1open = Math.min(a.g1open || Infinity, b.g1open || Infinity);
+  if (a.g1 || b.g1) t.g1 = b.g1 || a.g1; // a cleared Trial stays cleared
+  if (Object.keys(t).length) out.trials = t;
+  out.updated = Math.max(L.updated || 0, C.updated || 0);
+  return out;
+}
 /* ---------- storage: localStorage cache + private per-person db doc ---------- */
 const Store = {
   data: { v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] },
-  ref: null, q: Promise.resolve(), synced: false, ro: false,
+  ref: null, q: Promise.resolve(), synced: false, ro: false, ahead: false,
   load() {
     try { const s = localStorage.getItem("iqmax.v1"); if (s) Object.assign(this.data, JSON.parse(s)); } catch (e) {}
   },
   saveLocal() { try { localStorage.setItem("iqmax.v1", JSON.stringify(this.data)); } catch (e) {} },
+  /* v175: the cloud copy is always read before it is replaced. If it changed since this device last saw it (another
+     device, or a brand-new browser that hasn't loaded it yet), the two are merged (merge.js). Nothing is sent until that
+     read works; a failed one is tried again later. "iqmax.sync" remembers the last copy both sides agreed on:
+     seen = its "updated" stamp, at = when (rounds after it are the ones the cloud doesn't have). */
+  sync: { seen: null, at: null }, busy: false, dirty: false, retry: null,
+  agreed(stamp, at) { this.sync = { seen: stamp, at }; try { localStorage.setItem("iqmax.sync", JSON.stringify(this.sync)); } catch (e) {} },
   push() {
     if (!this.ref) return;
-    const body = JSON.parse(JSON.stringify(this.data));
-    this.q = this.q.then(() => this.ref.set(body)).then(() => { if (this.ro) { this.ro = false; this.synced = true; App.renderSync(); } }).catch(e => { const c = e && e.code; if (c === "invalid_argument" || c === "not_granted" || c === "permission_denied" || c === "not_writer") { this.ro = true; this.synced = false; App.renderSync(); } });
+    this.dirty = true; if (this.busy) return; this.busy = true;
+    this.q = this.exchange().catch(() => {}).then(() => { this.busy = false; });
+  },
+  late(p) { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("timeout")), 10000); })]).finally(() => clearTimeout(t)); },
+  async exchange() {
+    clearTimeout(this.retry);
+    try {
+      while (this.dirty) {
+        this.dirty = false;
+        const snap = await this.late(this.ref.get()), cloud = snap.exists ? snap.data() : null, stamp = cloud ? cloud.updated || 0 : null;
+        if (cloud && stamp !== this.sync.seen) this.adopt(mergeProgress(this.data, cloud, this.sync.at), cloud);
+        if (cloud && stamp === (this.data.updated || 0) && !this.ahead) { this.agreed(stamp, Date.now()); this.good(); continue; }
+        const body = JSON.parse(JSON.stringify(this.data)), at = Date.now();
+        await this.late(this.ref.set(body));
+        this.ahead = false; this.agreed(body.updated || 0, at); this.good();
+      }
+    } catch (e) {
+      const c = e && e.code; this.dirty = true;
+      if (c === "invalid_argument" || c === "not_granted" || c === "permission_denied" || c === "not_writer") { this.ro = true; this.synced = false; App.renderSync(); }
+      else this.retry = setTimeout(() => this.push(), 20000);
+    }
+  },
+  good() { const was = this.synced; this.ro = false; this.synced = true; if (!was) App.renderSync(); },
+  // put a merged copy in place. A game on screen holds on to parts of the old one (the chess coach's data, a running
+  // Trial), so those objects are refilled instead of swapped, and a game being played right now stays as it is.
+  adopt(next, cloud) {
+    const same = JSON.stringify(next) === JSON.stringify(cloud), old = this.data, live = App.current, cur = live && live.id === "coach" && old.coach ? old.coach.cur : undefined, run = live && old.trials ? old.trials.run : undefined;
+    ["chess", "coach", "trials", "levels", "modes"].forEach(k => {
+      if (!old[k] || !next[k] || old[k] === next[k]) return;
+      Object.keys(old[k]).forEach(f => { if (!(f in next[k])) delete old[k][f]; }); next[k] = Object.assign(old[k], next[k]);
+    });
+    if (cur !== undefined && next.coach) next.coach.cur = cur;
+    if (run !== undefined) (next.trials = next.trials || {}).run = run;
+    // does the merged copy hold anything the cloud's doesn't? then it still has to be sent
+    this.data = next; this.ahead = !same || !!cur || !!run;
+    if (this.ahead) next.updated = Math.max(Date.now(), (next.updated || 0) + 1);
+    this.saveLocal(); applyTheme(); applyLay(); if (!App.current) App.route();
   },
   commit() { this.data.updated = Date.now(); this.saveLocal(); this.push(); },
   async connect() {
@@ -2248,18 +2341,9 @@ const Store = {
       if (!db || !user) { this.ro = !window.IQM_HOME; App.renderSync(); return; }
       const id = await user.id(); if (!id) { this.ro = true; App.renderSync(); return; }
       this.ref = db.collection("data/users/" + id).doc("progress");
-      const snap = await Promise.race([this.ref.get(), timeout]);
-      if (!snap) return;
-      const remote = snap.exists ? snap.data() : null;
-      if (!remote) { this.push(); await Promise.race([this.q, timeout]); if (this.ro) return; }
-      this.synced = true;
-      if (remote && (remote.updated || 0) > (this.data.updated || 0)) {
-        this.data = Object.assign({ v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] }, JSON.parse(JSON.stringify(remote)));
-        this.saveLocal();
-        applyTheme();
-        applyLay(); if (!App.current) App.route();
-      } else if (remote && (this.data.updated || 0) > (remote.updated || 0)) this.push();
-      App.renderSync();
+      try { this.sync = JSON.parse(localStorage.getItem("iqmax.sync")) || this.sync; } catch (e) {}
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) this.push(); });
+      this.push(); await this.q; App.renderSync();
     } catch (e) {}
   }
 };
@@ -2306,7 +2390,7 @@ function histPos(h) { let c = 0; return h.map(e => { const n = histN(e), p = c +
 function record(key, score, dir) {
   const d = S(); const st = d.stats[key] || (d.stats[key] = { plays: 0, best: null, hist: [] });
   st.plays++;
-  const isBest = st.best == null || (dir === "lo" ? score < st.best : score > st.best);
+  const isBest = betterScore(key, score, st.best, dir);
   if (isBest) st.best = score;
   actMap(); st.hist.push([Date.now(), score]); st.hist = compactHist(st.hist, dir); { const tk = todayKey(); d.act[tk] = (d.act[tk] || 0) + 1; }
   const t = todayKey(); if (!d.days.includes(t)) d.days.push(t);
@@ -5567,7 +5651,7 @@ G({
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
         const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
-        body = `<div class="rklist"><span class="cslbl">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were measured in 2,200 games against Stockfish 16 and between bots, typically to within 35 to 60 points from 1200 up. Below that they are chained from bot-vs-bot games, so they are looser, about 45 to 100 points.</p><button class="btn" data-rv="main">Back</button>`;
+        body = `<div class="rklist"><span class="cslbl">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were set with about 5,000 bot-vs-bot games, to within about 50 points from 400 up. Below 400 they are looser.</p><button class="btn" data-rv="main">Back</button>`;
       } else if (rkView === "hist") {
         const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg>" : h.after}</em></span></button>`; }).join("");
         body = `<div class="ccgames">${rows || `<p class="rknote">No ranked games yet.</p>`}</div><button class="btn" data-rv="main">Back</button>`;
@@ -5691,13 +5775,16 @@ G({
         T.classList.toggle("on", turn() === them && !over); M.classList.toggle("on", turn() === you && !over);
         M.classList.toggle("low", G0.clock[you] < 20000);
       }
-      if (clockOn) ctx.iv(() => {
-        if (window.__ccPlay !== G0 || !live() || !$("#clkT", stage)) return;
-        const now = Date.now(), dt = now - lastTick; lastTick = now;
+      // run the clock up to now. The bot's clock only counts time the app was awake: a phone that slept on its turn
+      // shouldn't make it run out (v175). Yours counts all of it, as the resume note says.
+      function tick() {
+        if (!clockOn || window.__ccPlay !== G0 || !live() || !$("#clkT", stage)) return;
+        const now = Date.now(), gap = now - lastTick, dt = turn() === them ? Math.min(gap, 2000) : gap; lastTick = now;
         if (over || pending || !G0.moves.length && turn() === "w" && you === "w") { clocks(); return; } // clock starts after White's first move
         G0.clock[turn()] -= dt; clocks();
         if (G0.clock[turn()] <= 0) finish(turn() === you ? "loss" : "win", turn() === you ? "You ran out of time" : `${bot.name} ran out of time`);
-      }, 100);
+      }
+      if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
         const w = ccWin(ccCp(scoreYou)); $("#ccev i", stage).style.height = w + "%";
       }
@@ -5813,9 +5900,9 @@ G({
           const ask = P.hm != null && hmReady() ? hmAsk(game, P.r, clockOn ? G0.clock : null, clockOn ? (CC_CLOCKS.find(c => c.k === G0.clock.k) || { t: 600 }).t * 1000 : 0) : null; // runs beside the engine
           const H = game.history({ verbose: true }).map(ccUci), k = Math.min(16, H.length, fens.length - 1);
           try { res = await Eng.run(useSF ? { op: "think", sf: true, fen, root: fens[fens.length - 1 - k], moves: H.slice(H.length - k), ms: Math.max(150, Math.min(ms, 2500)), sfDepth: P.sfDepth || Math.max(10, Math.min(14, Math.round(11 + (P.r - 1900) / 100))), multi: P.noise > 0 || P.k ? 4 : 1 } : ccBotQuery(P, fen, hist(), ms), 0); } catch (e) { res = null; }
-          P.hmLp = ask && await ask; if (!P.hmLp) P.hmNet = false;
+          P.hmLp = ask && await Promise.race([ask, new Promise(r => setTimeout(r, 6000))]); if (!P.hmLp) P.hmNet = false;
           if (!live() || over || game.fen() !== fen) return;
-          u = res ? ccChoose(res, P, game) : pick(game.moves({ verbose: true })).from;
+          u = res ? ccChoose(res, P, game) : ccUci(pick(game.moves({ verbose: true })));
           const sc0 = res && (res.moves && res.moves.length ? res.moves[0].score : res.score); // lost bots resign like real players (bot-resign.js)
           if (sc0 != null && game.history().length >= 20 && Math.random() < ccResignChance(P.r, sc0 / (P.sf ? .65 : 1))) { finish("win", `${bot.name} resigned`); return; }
           if (res && bot.id === "mirror") { const s = res.moves ? res.moves[0].score : res.score; if (s > 350) G0.adj = Math.max((G0.adj || 0) - 80, -350); else if (s < -350) G0.adj = Math.min((G0.adj || 0) + 80, 350); }
@@ -5825,6 +5912,7 @@ G({
         wait = Math.max(0, wait - (Date.now() - t0));
         ctx.t(() => {
           if (over || game.fen() !== fen) return;
+          tick(); if (over) return; // settle the bot's own time before the turn changes
           const m = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) return;
           last = m; fens.push(game.fen());
           if (clockOn) G0.clock[them] += G0.clock.inc;
@@ -6886,6 +6974,9 @@ const HM_FILES = {"400": "hm/hm-400-7ac591b7ed.json", "600": "hm/hm-600-32ad1540
 const HM_FIT_A = {"400": 1.033, "600": 0.958, "800": 0.967, "1000": 0.975, "1200": 0.933, "1400": 0.958, "1600": 0.917, "1800": 1.05, "2000": 0.95, "2200": 0.892, "2400": 0.9};
 const HM_FIT_B = {"400": 0.01, "600": 0.013, "800": 0.027, "1000": 0.008, "1200": 0.026, "1400": 0.021, "1600": 0.016, "1800": 0.057, "2000": 0.19, "2200": 0.341, "2400": 0.6};
 const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0.86, "1400": 0.83, "1600": 0.91, "1800": 1.05, "2000": 0.95, "2200": 1.01, "2400": 0.975};
+// v175: the network's lowest rating is 400, so weaker bots use its 400 moves with less sharpness: this much less at 100, evenly
+// less in between. Set from about 450 bot games against the 400 bot (below about 0.6 of the sharpness it stops getting weaker).
+const HM_WEAK = 0.34;
 // The network is small (Maia-1 shape: 6 blocks of 64 channels on the 8x8 board, about 0.5 MB as int8). Weights come
 // from the hm/ folder (hm-files.js; tools in app-src/hm/). It runs in plain JavaScript, about 28 million multiply-adds per position.
 function hmLoad(buf, nb, ch) {
@@ -7090,7 +7181,7 @@ function hmAsk(game, r, clock, start) {
 // adds one unit of log-chance per pawn
 function hmPick(res, game, r, lp, bias) {
   const vb = game.moves({ verbose: true }), sc = new Map(res.moves.map(m => [m.uci, m.score]));
-  const best = Math.max(...res.moves.map(m => m.score)), A = hmMix(HM_FIT_A, r), B = hmMix(HM_FIT_B, r), K = hmMix(HM_SHARP, r);
+  const best = Math.max(...res.moves.map(m => m.score)), A = hmMix(HM_FIT_A, r), B = hmMix(HM_FIT_B, r), K = hmMix(HM_SHARP, r) * (r < 400 ? 1 - HM_WEAK * (400 - r) / 300 : 1);
   const L = vb.map((m, i) => { const s = sc.get(ccUci(m)); return K * (A * lp[i] + B * Math.max(-1500, (s == null ? best - 1500 : s) - best) / 100) + (bias ? bias(ccUci(m)) : 0) / 100; });
   const mx = Math.max(...L), ex = L.map(v => Math.exp(v - mx)), tot = ex.reduce((p, q) => p + q, 0);
   let x = Math.random() * tot; for (let i = 0; i < vb.length; i++) { x -= ex[i]; if (x <= 0) return ccUci(vb[i]); }
@@ -8131,15 +8222,13 @@ G({
         rule[a] = kind;
       }
       const ans = grid[2][2];
-      const key = t => [t.shape, t.count, t.color, t.fill].join("|");
-      const opts = [ans]; const seen = new Set([key(ans)]);
-      const alt = { shape: vals.shape.concat(SH.filter(x => !vals.shape.includes(x)).slice(0, 1)), count: [1, 2, 3], color: [0, 1, 2], fill: [true, false] };
-      let g = 0;
-      while (opts.length < 6 && g++ < 300) {
-        const t = { ...ans }; const k = g < 60 ? 1 : 2;
-        for (const a of shuffle(attrs.slice()).slice(0, k)) t[a] = pick(alt[a]);
-        if (!seen.has(key(t))) { seen.add(key(t)); opts.push(t); }
-      }
+      // the six options: every mix of three values of one property and two of another. Each value turns up equally often,
+      // so the options alone give nothing away (until v174 the answer was always the one most like the others).
+      const real = k => attrs.filter(a => k.includes(rule[a])), use = shuffle(real(["latin", "prog", "alt"])).concat(shuffle(real(["row"])), shuffle(real(["const"])));
+      const A = use.find(a => a !== "fill"), B = use.find(a => a !== A);
+      const others = (a, n) => a === "fill" ? [!ans.fill] : shuffle((a === "shape" ? vals.shape : a === "count" ? [1, 2, 3] : [0, 1, 2]).filter(x => x !== ans[a])).slice(0, n);
+      const xs3 = [ans[A], ...others(A, 2)], ys2 = [ans[B], ...others(B, 1)], opts = [];
+      for (const x of xs3) for (const y of ys2) opts.push(x === ans[A] && y === ans[B] ? ans : { ...ans, [A]: x, [B]: y });
       return { grid, ans, opts: shuffle(opts), rule };
     }
     let cur;
@@ -8410,6 +8499,8 @@ G({
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
   how: "Press Match (or the Space bar) when the position repeats from N steps back. A square every 3 seconds and 6 matches per round, as in the research version. Fewer than 3 mistakes moves you up a level, more than 5 moves you down (misses and false alarms both count).",
   fmt: s => `${Math.floor(s)}-back · ${Math.round((s % 1) * 101)}%`, statLabel: "Best level",
+  // a level only counts as reached at 50% or more: below that a round ranks under the level before it (3-back at 0% is not better than 2-back at 100%)
+  rank: s => s % 1 * 101 < 49.5 ? s - 1 : s,
   mount(stage, ctx) {
     const LV = S().levels || (S().levels = {}); const N = LV.nback || +(S().modes.nback || 1), T = 20 + N;
     // exactly 6 matches in the 20 scored trials, as in Jaeggi 2008 (a random 30% gave anywhere from 2 to 10)
@@ -10273,13 +10364,17 @@ Store.load();
   const conn = Store.connect.bind(Store);
   Store.connect = async function () { const r = await conn(); if (migrate()) { Store.commit(); try { if (App.current == null) App.route(); } catch (e) {} } return r; };
 })();
+/* v175: N-Back's best is the best round by rank (n-back.js), so a 3-back round at 0% no longer hides a perfect 2-back one.
+   Bests saved before v175 are looked up again from the saved rounds. */
+function fixNback() { const st = S().stats.nback; if (!st) return false; let b = st.best; (st.hist || []).forEach(e => { if (betterScore("nback", histBest(e), b)) b = histBest(e); }); if (b === st.best) return false; st.best = b; return true; }
+if (fixNback()) Store.saveLocal();
 applyTheme();
 setTimeout(() => sdPrep(S().modes.sudoku || "easy"), 2500);
 if (!Store.data.chess) Store.data.chess = { rating: 1000, seen: [] };
 Chrome.init(); applyLay();
 window.addEventListener("hashchange", () => App.route());
 App.route();
-Store.connect();
+Store.connect().then(() => { if (fixNback()) Store.commit(); });
 
 </script>
 <script>document.documentElement.lang="en"</script><script>
@@ -10546,7 +10641,7 @@ window.IQTOD = (() => {
 
   function payload() {
     const keys = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && k !== LAST) { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && k !== LAST && k !== "iqmax.sync") { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
     keys["iqmax.v1"] = JSON.parse(JSON.stringify(Store.data));
     return { app: "IQ Maxing", kind: "backup", format: 1, saved: new Date().toISOString(), summary: summary(Store.data), keys };
   }
@@ -10595,8 +10690,8 @@ window.IQTOD = (() => {
   async function apply() {
     const b = ui.pending; if (!b) return;
     const DEF = { v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] };
-    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && k !== LAST) ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
-    Store.data = Object.assign(DEF, JSON.parse(JSON.stringify(b.keys["iqmax.v1"])));
+    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && k !== LAST && k !== "iqmax.sync") ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
+    Store.data = Object.assign(DEF, JSON.parse(JSON.stringify(b.keys["iqmax.v1"])), { epoch: Date.now() });
     Store.commit();
     try { await Promise.race([Store.q, new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
     location.reload();
@@ -11035,13 +11130,16 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
   /* ---- the trial run ---- */
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   // Mate Finder always runs as Puzzle Rush in a trial (as in Today's Six): a Rated puzzle is a rating change, not a round
-  const keyFor = g => g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g));
-  const goTrial = (id, el) => { if (id === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(id, el); };
+  const plays = k => (S().stats[k] || {}).plays || 0;
+  // the mode a trial round is played in: yours now if you have 3 rounds in it, otherwise the one you've played most (v175)
+  const modeFor = g => { if (g.id === "mate") return "rush"; if (!g.modes) return null; const m = modeOf(g), k = x => plays(statKey(g.id, x)); return k(m) >= 3 ? m : g.modes.map(x => x.k).reduce((a, b) => k(b) > k(a) ? b : a, m); };
+  const keyFor = g => statKey(g.id, modeFor(g));
+  const goTrial = (id, el) => { const m = modeFor(gameById(id)); if (m) { S().modes = S().modes || {}; S().modes[id] = m; } go(id, el); };
   function startRun() {
     const order = CATS.map(c => {
       const gs = GAMES.filter(g => g.cat === c.k && g.id !== "coach");
-      const known = gs.filter(g => ((S().stats[keyFor(g)] || {}).plays || 0) >= 3);
-      const pool = known.length ? known : gs; return pool[Math.floor(Math.random() * pool.length)].id;
+      const known = gs.filter(g => plays(keyFor(g)) >= 3), some = gs.filter(g => plays(keyFor(g)));
+      const pool = known.length ? known : some.length ? some : gs; return pool[Math.floor(Math.random() * pool.length)].id;
     }).sort(() => Math.random() - .5);
     TR().run = { order, i: 0, res: [], at: Date.now() }; Store.commit();
     goTrial(order[0], document.querySelector(".trc .start") || document.body);
@@ -11090,6 +11188,8 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
   function strip() {
     const r = TR().run; if (!r || Hd.dataset.scr !== "game" || !App.current || App.current.id !== r.order[r.i]) return;
     const app = document.getElementById("app"); if (!app || app.querySelector(".tstrip")) return;
+    // no changing difficulty mid-trial: it restarted the round, and a mode you'd never played passed with any score (v175)
+    app.querySelectorAll(".modes").forEach(x => x.remove());
     const d = document.createElement("div"); d.className = "tstrip";
     d.innerHTML = `${WREATH}<span>Trial 01 · round <b>${r.i + 1}</b> of ${r.order.length}</span><span class="pips">${r.order.map((id, k) => `<i class="${k < r.res.length ? (r.res[k].pass ? "ok" : "no") : k === r.i ? "now" : ""}"></i>`).join("")}</span>`;
     app.prepend(d);
@@ -11260,7 +11360,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 174;
+window.IQM_VERSION = 175;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;
@@ -11357,6 +11457,9 @@ html body .stage .plate{position:relative}
           break;
         }
       }
+      // a chess board narrower than its space sits in the middle, together with its eval bar (v175)
+      const wrap = board && board.closest(".ccbwrap");
+      if (wrap) wrap.style.paddingLeft = Math.max(0, Math.floor((room - board.offsetWidth) / 2)) + "px";
     } catch (e) {}
     busy = false;
   }
@@ -13116,7 +13219,7 @@ html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box
 
 (() => {
   const erase = () => {
-    const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {};
+    const d = Store.data; d.stats = {}; d.modes = {}; d.chess = { rating: 1000, seen: [] }; d.coach = {}; d.days = []; d.act = {}; d.levels = {}; d.trials = {}; d.epoch = Date.now(); // epoch: merge.js never brings older rounds back
     Store.commit();
   };
   const ask = () => {

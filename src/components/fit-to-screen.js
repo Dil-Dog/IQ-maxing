@@ -50,6 +50,9 @@
           break;
         }
       }
+      // a chess board narrower than its space sits in the middle, together with its eval bar (v175)
+      const wrap = board && board.closest(".ccbwrap");
+      if (wrap) wrap.style.paddingLeft = Math.max(0, Math.floor((room - board.offsetWidth) / 2)) + "px";
     } catch (e) {}
     busy = false;
   }

@@ -8,3 +8,6 @@
 const HM_FIT_A = {"400": 1.033, "600": 0.958, "800": 0.967, "1000": 0.975, "1200": 0.933, "1400": 0.958, "1600": 0.917, "1800": 1.05, "2000": 0.95, "2200": 0.892, "2400": 0.9};
 const HM_FIT_B = {"400": 0.01, "600": 0.013, "800": 0.027, "1000": 0.008, "1200": 0.026, "1400": 0.021, "1600": 0.016, "1800": 0.057, "2000": 0.19, "2200": 0.341, "2400": 0.6};
 const HM_SHARP = {"400": 0.77, "600": 0.83, "800": 0.83, "1000": 0.82, "1200": 0.86, "1400": 0.83, "1600": 0.91, "1800": 1.05, "2000": 0.95, "2200": 1.01, "2400": 0.975};
+// v175: the network's lowest rating is 400, so weaker bots use its 400 moves with less sharpness: this much less at 100, evenly
+// less in between. Set from about 450 bot games against the 400 bot (below about 0.6 of the sharpness it stops getting weaker).
+const HM_WEAK = 0.34;
