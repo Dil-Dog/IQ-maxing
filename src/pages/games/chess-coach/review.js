@@ -20,9 +20,9 @@
         Store.commit();
       }
       if (!live()) return;
-      // which moves each side chose, scored by the rating-band networks; cached with the review once done (v162)
-      if (R.grn === undefined) ccGrNetScores(movs, R.cls, live).then(net => {
-        if (!live()) return; R.grn = net; if (net) ccRevSave(rec.id, R);
+      // which moves each side chose, scored by the human move network; cached with the review once done (v176: R.grm; the old R.grn came from the six old networks)
+      if (R.grm === undefined) ccGrNetScores(movs, R.cls, live).then(net => {
+        if (!live()) return; delete R.grn; R.grm = net; if (net) ccRevSave(rec.id, R);
         const row = $(".ccgr", stage); if (row) { row.outerHTML = grHtml(); grCount(); }
       });
       let at = -1; // index of the move shown (-1 = start position)
@@ -52,11 +52,12 @@
         const after = i + 1 < n ? (["best", "only", "brilliant", "strong"].includes(nx) ? (named ? " You found it." : ` You found ${found}.`) : nx === "miss" ? " You didn't punish it." : "") : "";
         return `${nm}. ${why}${after}`;
       }
-      // game rating under each dial (v162: from this game's moves only); the small line says how far it is from the side's rating
+      // game rating under each dial (from this game's moves and who won, v176); the small line says how far it is from the side's rating
       function grHtml() {
-        const wait = R.grn === undefined, me = you, op = you === "w" ? "b" : "w";
+        const wait = R.grm === undefined, me = you, op = you === "w" ? "b" : "w";
+        const mine = rec.res === "win" ? 1 : rec.res === "loss" ? 0 : 0.5, GR = wait ? null : ccGameRatings(R, R.grm || null, you === "w" ? mine : 1 - mine);
         const cell = (side, r) => {
-          const v = wait ? null : ccGameRating(R, side, R.grn || null), d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
+          const v = wait ? null : GR[side], d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
           return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? "+" + d : d < 0 ? "−" + -d : "±0"} vs ${Math.round(r)}</small>` : ""}</div>`;
         };
         return `<div class="ccgr">${cell(me, rec.before)}<span class="eyebrow">Game rating</span>${cell(op, rec.botR)}</div>`;

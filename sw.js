@@ -1,7 +1,7 @@
 /* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
-const V = "iqm-ace853c82c-n";
-const CORE = [["./", 3150056], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 3150056], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
+const V = "iqm-ee2c1e4606-n";
+const CORE = [["./", 3148193], ["chess.js", 47552], ["fonts/Archivo-400.woff2", 90096], ["fonts/IBMPlexMono-400.woff2", 10016], ["fonts/IBMPlexMono-500.woff2", 10056], ["fonts/IBMPlexMono-600.woff2", 10108], ["fonts/IBMPlexMono-700.woff2", 10128], ["fonts/fonts.css", 1775], ["icon-180.png", 18274], ["icon-192.png", 19715], ["icon-512.png", 47405], ["index.html", 3148193], ["manifest.webmanifest", 498], ["sf/stockfish.wasm", 558861], ["sf/stockfish.wasm.js", 96597]];
 /* The coach's voice files: kept across versions (their names change when they change), but only the most recently
    used 5 MB stay on the phone, oldest dropped first, so the app never slowly fills up. */
 const VC = "iqm-voice2", VMAX = 5e6;
@@ -16,7 +16,7 @@ async function trimVoice(c) {
   for (const k of ks) { const x = await c.match(k); const n = x ? (await x.blob()).size : 0; sz.push(n); tot += n; }
   for (let i = 0; i < ks.length - 1 && tot > VMAX; i++) { await c.delete(ks[i]); tot -= sz[i]; }
 }
-/* The chess bots' human move networks (hm/, about 0.5 MB per rating band): fetched the first time a bot needs them and
+/* The chess bots' human move network (hm/, about 5 MB; the game review's rating uses it too): fetched the first time a bot needs them and
    kept across versions (their names change when they change), so bots keep playing like people offline. */
 const HC = "iqm-hm";
 async function hmFetch(r) {
