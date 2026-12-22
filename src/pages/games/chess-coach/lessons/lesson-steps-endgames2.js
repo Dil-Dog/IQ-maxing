@@ -10,10 +10,10 @@ Object.assign(CC_LES_STEPS, {
     { f: "6k1/8/3B2K1/8/8/7B/8/8 w - - 0 1", t: "Your turn. Your bishop on d6 already keeps the king from f8. Give check twice, and the second one is mate.", h: "f8", y: "h3e6 g8h8 d6e5", t2: "Be6+ and Be5 mate. The first check sent the king into the corner, and the second one finished it." },
   ],
   triangulation: [
-    { f: "2k5/8/2P5/p2K4/P7/8/8/8 b - - 0 1", t: "It's Black's move here, and that's bad news for Black. Any king move lets White's king come closer.", m: "c8c7 d5c5 c7d8 c5b6 d8c8 b6a5", t2: "White won the a-pawn. But what if it had been White's move at the start? Then White needs a way to give the move to Black." },
-    { f: "2k5/8/2P5/p2K4/P7/8/8/8 w - - 0 1", t: "This is the same board with White to move. White's king walks in a small triangle, while Black's king steps to the side and back.", a: "d5c4 c4d4 d4d5", m: "d5c4 c8d8 c4d4 d8c8 d4d5", t2: "White took three moves to come back and Black took two. It's the same board as before, but now it's Black's move." },
+    { f: "2k5/8/p1P5/P2K4/8/8/8/8 b - - 0 1", t: "It's Black's move here, and that's bad news for Black. Any king move lets White's king come closer.", m: "c8c7 d5c5 c7d8 c5b6 d8c8 b6a6", t2: "White won the a-pawn. But what if it had been White's move at the start? Then White needs a way to give the move to Black." },
+    { f: "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1", t: "This is the same board with White to move. White's king walks in a small triangle, while Black's king steps to the side and back.", a: "d5c4 c4d4 d4d5", m: "d5c4 c8d8 c4d4 d8c8 d4d5", t2: "White took three moves to come back and Black took two. It's the same board as before, but now it's Black's move." },
     { f: "8/8/8/4p1K1/2k1P3/8/8/8 w - - 0 1", t: "Your turn. If you step to f5 now, Black's king attacks your pawn and you must leave it. Take the longer way, so Black gets to d4 first.", h: "f5 d4", y: "g5f6 c4d4 f6f5", t2: "You took two moves to reach f5 instead of one. Now it's Black who has to move and give up the pawn." },
-    { f: "5k2/8/5P2/4K2p/7P/8/8/8 w - - 0 1", t: "Your turn. If it were Black's move, you'd win. Start a triangle with your king, so you come back to e5 with Black to move.", h: "e5", y: "e5f4", also: "e5e4", t2: "Black's king steps to e8 and back while yours goes round by f4 and e4. Then it's Black's move, and White wins." },
+    { f: "5k2/8/5P1p/4K2P/8/8/8/8 w - - 0 1", t: "Your turn. If it were Black's move, you'd win. Start a triangle with your king, so you come back to e5 with Black to move.", h: "e5", y: "e5f4", also: "e5e4", t2: "If Black's king steps to e8 and back, yours goes round by f4 and e4. Then it's Black's move, and White wins." },
   ],
   outsidepasser: [
     { f: "8/8/3k2p1/7p/P2K3P/8/8/8 w - - 0 1", t: "Both sides have two pawns. But White's a-pawn is passed, and it's far from all the others. Black's king has to go and stop it.", h: "a4", m: "a4a5 d6c6 d4e5 c6b5 e5f6 b5a5 f6g6 a5b6 g6h5", t2: "The a-pawn pulled Black's king to one side, and White's king took everything on the other. The pawn was only the bait." },
@@ -23,11 +23,11 @@ Object.assign(CC_LES_STEPS, {
   oppbishops: [
     { f: "8/4k3/4P3/3K4/2B5/6b1/8/8 w - - 0 1", t: "White's bishop moves on light squares and Black's on dark ones. White is a pawn ahead, but Black's king sits on a dark square in front of the pawn.", h: "e7", t2: "White's bishop can never chase it away, so this is a draw. If you're behind, block on the color their bishop can't reach." },
     { f: "1k6/8/1P4P1/3K4/4B3/2b5/8/8 w - - 0 1", t: "How do you win one, then? With two passed pawns far apart. Black's king holds one, so the bishop must stop the other alone.", a: "b6b7 g6g8", m: "d5e6 c3d4 e6f7 d4c3 g6g7 c3g7 f7g7", t2: "White's king walked over to help, and Black had to give up the bishop for the pawn." },
-    { f: "8/1Pk5/3b2P1/3B4/8/5K2/8/8 w - - 0 1", t: "Your turn. Black's king and bishop both watch b8. Which square can the black bishop never cover?", h: "b8", y: "g6g7", t2: "g7. The pawn becomes a queen on g8, a light square, and Black's bishop only moves on dark ones." },
+    { f: "8/1Pk5/3b2P1/3B4/8/5K2/8/8 w - - 0 1", t: "Your turn. Black's king holds back the b-pawn. Which square can the black bishop never cover?", h: "b8", y: "g6g7", t2: "g7. The pawn becomes a queen on g8, a light square, and Black's bishop only moves on dark ones." },
   ],
   queenvpawn: [
     { f: "8/8/8/8/2Q5/8/3p1k2/7K w - - 0 1", t: "White's king is far away, so the queen must hold this pawn alone. Watch it pin the pawn to the king along the second row.", m: "c4c2 f2e3 c2d1", a2: "h1g2", t2: "Black's king left the line, so the queen went to d1, right in front of the pawn. Now the pawn is stuck, and White's king has time to walk over." },
-    { f: "6K1/8/4Q3/8/8/8/2p5/1k6 w - - 0 1", t: "Pawns on the c-file and f-file have a trick. White checks, and Black's king steps into the corner. Watch what happens if the queen takes the pawn.", m: "e6b3 b1a1 b3c2", t2: "Stalemate. With White's king so far away, this is a draw. A pawn on the a-file or h-file can save Black in the same corner." },
+    { f: "6K1/8/4Q3/8/8/8/2p5/1k6 w - - 0 1", t: "Pawns on the c-file and f-file have a trick. White checks, and Black's king steps into the corner. Watch what happens if the queen takes the pawn.", m: "e6b3 b1a1 b3c2", t2: "Stalemate. With White's king so far away, this is a draw. A pawn on the a-file or h-file can save Black in the corner too." },
     { f: "8/8/8/8/2K5/8/p3Q3/1k6 w - - 0 1", t: "Your turn. Your king is close, and that changes everything. Let the pawn become a queen, and set up mate.", y: "c4b3 a2a1q e2c2", t2: "Kb3 and Qc2 mate. Black got a new queen, but it only blocked the black king's way out." },
   ],
   rookvpawns: [
@@ -37,7 +37,7 @@ Object.assign(CC_LES_STEPS, {
   ],
   activeking: [
     { f: "6k1/pp3ppp/4n3/8/8/4N3/PP3PPP/6K1 w - - 0 1", t: "Early in the game your king hides. Once the queens and most pieces are gone, there's little left to give mate, so bring it out.", m: "g1f1 g8f8 f1e2 f8e7 e2d3 e7d6", t2: "Both kings walked straight to the center. From there a king can guard its own pawns and attack the other side's." },
-    { f: "6k1/1p3ppp/p1p5/P7/3K4/8/5PPP/6N1 w - - 0 1", t: "A king is great at eating pawns. Black's king is still at home, so White's walks right in.", a: "d4c5 c5b6 b6b7", m: "d4c5 g8f8 c5b6 f8e7 b6b7 c6c5 b7a6", t2: "It took two pawns, and Black's king came too late. Now White has a passed pawn on the a-file." },
+    { f: "6k1/1p3ppp/p1p5/P7/3K4/8/5PPP/6N1 w - - 0 1", t: "A king is great at eating pawns. Black's king is still at home, so White's walks right in.", a: "d4c5 c5b6 b6b7", m: "d4c5 g8f8 c5b6 f8e7 b6b7 c6c5 b7a6", t2: "It took two pawns, and Black's king came too late. Now no black pawn can stop White's a-pawn." },
     { f: "n7/8/1K6/2P5/8/8/5k2/8 w - - 0 1", t: "Your turn. Black has only a knight left, and it's in the corner. Use your king to trap it.", h: "a8", y: "b6b7", t2: "Kb7. The knight can only go to c7 or b6, and you can take it on either one. With it gone, your pawn runs home." },
   ],
   zugzwang: [

@@ -17,7 +17,7 @@ const CC_LES_IDEAS = [
   // checkmate
   [x => /back row/.test(x.t), () => ["backrank", "backrankwins"]],
   [x => x.mate1, x => { const k = ctMate(x.mate1.g, x.mate1.m, x.ply); return k.length ? k : ccLesMe() ? ["mate2"] : ["check", "mate2"]; }],
-  [x => /allows checkmate/.test(x.bad), () => ["mate2", "defense", "mate3"]],
+  [x => /allows checkmate/.test(x.bad), () => ["defense", "mate2", "mate3"]],
   [x => /checkmate in ([3-9]|10)\b/i.test(x.t), () => ["mate2", "mate3"]],
   [x => /checkmate/i.test(x.t), () => ["mate2"]],
   [x => ccLesMe() && x.M.took && x.M.piece === "b" && (x.me === "w" ? "h7g8" : "h2g1") === x.best.slice(2) + cqKing(x.g0, cxOpp(x.me)), () => ["greekgift"]],
@@ -30,7 +30,7 @@ const CC_LES_IDEAS = [
   [x => /pawn run through/.test(x.bad), x => ["passed", "promote", x.only.r ? "rookvpawns" : x.only.q ? "queenvpawn" : ""]],
   [x => /^[a-h][27][a-h][18][nrb]/.test(x.best || ""), () => ["promotetactics", "underpromote"]],
   [x => /It promotes|through to promote/.test(x.good), () => ["promotetactics", "promote"]],
-  [x => x.ply < 24 && !x.loses && x.best.slice(2, 4) === (x.me === "w" ? "f7" : "f2"), () => ["f7"]],
+  [x => x.ply < 24 && !x.loses && !(x.M.took && x.M.took.p !== "p") && x.best.slice(2, 4) === (x.me === "w" ? "f7" : "f2"), () => ["f7"]],
   // what you lost
   [x => /with the wrong piece/.test(x.bad), () => ["takeback", "value"]],
   [x => /capture doesn't work/.test(x.bad), () => ["value", "bait"]],
@@ -44,8 +44,8 @@ const CC_LES_IDEAS = [
   [x => x.wins && x.M.fork && !x.M.took, x => ["fork", CL_FORKS[x.M.piece]]],
   [x => x.wins && !x.M.took && ctTrapped(x.gb, x.me), () => ["trapped", "hanging"]],
   [x => x.wins && ctTwice(x.g0, x.best, x.good), () => ["attacktwice", "hanging"]],
-  [x => (x.wins || x.pawns) && !/for free/.test(x.good) && (x.M.took || x.M.check) && /takes a few moves|chain of moves|for a/.test(x.good), x => ["cct", x.gives ? "sac" : ""]],
-  [x => x.wins && / for a /.test(x.good), () => ["value"]],
+  [x => (x.wins || x.pawns) && !/for free/.test(x.good) && (x.M.took || x.M.check) && /takes a few moves|chain of moves/.test(x.good), x => ["cct", x.gives ? "sac" : ""]],
+  [x => x.wins && / for a /.test(x.good), () => ["value", "cct"]],
   [x => x.wins || x.pawns && x.M.took || /forgets to take back/.test(x.bad), () => ["hanging", "cct"]],
   // pieces under attack, the king, the opening, pawns
   [x => /was under attack|you lose (?:the|two|three|four) pawn|Now \S+ takes it|It (?:wins|takes) your/.test(x.t) || /It (?:wins|takes) the pawn/.test(x.bad), () => ["safe"]],
@@ -69,7 +69,7 @@ function ccLesFor(t, fen, ply, mv, best) {
   const x = ccLesSee(t || "", fen, ply, mv, best), take = ids => ccLesPick(ids, true); // never a lesson two levels above you
   if (x) for (const [see, ids] of CC_LES_IDEAS) if (see(x)) { const id = take(ids(x)); if (id) return id; }
   const quiet = mv && best ? take(ccLesQuiet(fen, mv, best, ply)) : null; if (quiet) return quiet;
-  const last = take(ply < 20 ? ["opening"] : ccLesEnding(fen)); if (last) return last;
+  const last = take(ply < 20 ? ["opening"] : ccLesEnding(fen, best)); if (last) return last;
   return /misses a chance|It's a check that keeps/.test(t || "") ? take(["cct"]) : null;
 }
 // everything the ideas above look at
@@ -88,13 +88,16 @@ function ccLesSee(t, fen, ply, mv, best) {
 // one side's pieces without the king, pawns too, as letters ("rpp")
 const cxCount = (g, c) => { const B = cxGrid(g); return Object.keys(B).filter(q => B[q].color === c && B[q].type !== "k").map(q => B[q].type).sort().join(""); };
 // no tactic named and few pieces left: the endgame lessons that fit the material
-function ccLesEnding(fen) {
+function ccLesEnding(fen, best) {
   const g = new Chess(fen), me = cxCount(g, g.turn()), op = cxCount(g, cxOpp(g.turn())), all = (me + op).replace(/p/g, ""), n = all.length, has = k => all.includes(k), pawns = (me + op).length - n;
   if (!op && me.includes("q")) return ["queenmate"];
   if (!op && me.includes("r")) return ["rookmate"];
   if (!op && me === "bb") return ["twobishops"];
+  // only pawns left: the better move pushes a pawn (into an enemy pawn: a breakthrough) or walks the king
+  if (!n && best && g.get(best.slice(0, 2)).type === "p") return ["kpawn", "passed", cqHits(cqAfter(fen, best), best.slice(2, 4), cxOpp(g.turn())) ? "breakthrough" : ""];
   if (!n) return ["kpawn", "activeking", "opposition"];
-  if (n === 1 && (has("r") || has("q")) && pawns) return has("r") ? ["rook", "rookvpawns"] : ["queen", "queenvpawn"];
+  // a lone rook or queen against pawns has its own lesson; with pawns on both sides the wider one comes first
+  if (n === 1 && (has("r") || has("q")) && pawns) { const two = has("r") ? ["rook", "rookvpawns"] : ["queen", "queenvpawn"]; return [me, op].includes(all) ? two.reverse() : two; }
   if (n === 2 && me.includes("r") && op.includes("r")) return pawns <= 1 ? ["rook", "lucena"] : ["rook"];
   if (n <= 4 && has("r") && !has("q") && !has("b") && !has("n")) return ["rook"];
   if (n <= 4 && has("q") && !has("r") && !has("b") && !has("n")) return ["queen"];

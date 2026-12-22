@@ -16,7 +16,7 @@
       tactic: ["fork", "pin", "cct", "knightforks", "queenforks", "skewer", "pawnforks", "discovered", "removedef", "breakpin", "deflect", "overload", "backrankwins", "decoy", "double", "zwischen", "sac"],
       king: ["backrank", "castle", "queenhelp", "defense", "backrankwins", "perpetual", "prevent", "counterattack", "crosscheck"],
       opening: ["opening", "center", "castle", "queenearly", "scholar", "f7", "traps", "centerking"],
-      endgame: ["queenmate", "rookmate", "kpawn", "activeking", "opposition", "passed", "rook", "rookpawn", "connected", "outsidepasser", "pawnrace", "queen", "lucena", "minor", "rookvpawns", "queenvpawn", "zugzwang", "oppbishops", "triangulation", "breakthrough"],
+      endgame: ["queenmate", "rookmate", "kpawn", "activeking", "opposition", "passed", "rook", "rookpawn", "connected", "outsidepasser", "pawnrace", "breakthrough", "queen", "lucena", "minor", "rookvpawns", "queenvpawn", "zugzwang", "oppbishops", "triangulation"],
       calc: ["cct", "mate2", "removedef", "bait", "worstpiece", "overload", "zwischen", "quiet", "mate3"],
     };
     // (one at your own level first, never one above it), then the next lesson on your level's path, then the levels below it, then anything left

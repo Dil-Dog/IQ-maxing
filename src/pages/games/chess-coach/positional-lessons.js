@@ -72,9 +72,9 @@ function ccLesQuiet(fen, mv, best, ply) {
     // the center is locked and the better push hits an enemy pawn
     if (ply >= 20 && "cdef".includes(to[0]) && cqLocked(g0) && cqHits(gb, to, o)) return ["breaks"];
   }
-  // few pieces left and the better move walks the king toward the middle
+  // few pieces left (not against a lone king) and the better move walks the king toward the middle
   const mid = sq => Math.abs(cqF(sq) - 3.5) + Math.abs(cqR(sq) - 3.5);
-  if (pb.type === "k" && left <= 3 && !queens && !take && !g0.in_check() && mid(to) < mid(from)) return ["activeking"].concat(left ? [] : ["kpawn", "opposition"]);
+  if (pb.type === "k" && left <= 3 && cxCount(g0, o) && !queens && !take && !g0.in_check() && mid(to) < mid(from)) return ["activeking"].concat(left ? [] : ["kpawn", "opposition"]);
   // the move played gave you weak pawns the better move didn't
   if (cqWeak(gm, c) > cqWeak(gb, c)) { const twins = g => cqPawns(g, c).length - new Set(cqPawns(g, c).map(p => p[0])).size; return ["weakpawns", twins(gm) > twins(gb) ? "doubled" : ""]; }
   // it pushed the pawns in front of your own king
