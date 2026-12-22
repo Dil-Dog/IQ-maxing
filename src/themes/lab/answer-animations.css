@@ -20,7 +20,6 @@
 .pgrid button.miss{box-shadow:0 0 0 3px var(--good)}
 .pgrid .eno.m{color:#fff;text-shadow:0 0 8px rgba(31,170,105,.9)}
 .nbt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;color:#fff;background:#6B6B74;pointer-events:none;z-index:2}
-.nbt.mis{background:var(--good)}
 .prob .mans{color:var(--red);font-weight:inherit;display:inline-block}
 .inkbtns button{position:relative}
 .inkbtns button.inkans{animation:inkans .7s ease-out}

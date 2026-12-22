@@ -26,7 +26,7 @@
     set(v) { S().skin = v; Store.commit(); preview = false; G.paint(); },
     preview(v) { preview = v; G.paint(); },
     sheet() {
-      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet";
+      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet gksheet";
       s.innerHTML = `<div class="in" role="dialog" aria-label="Trial 01 reward"><span class="eb">Trial 01 · ${w ? "cleared" : "reward"}</span><h3>The Greek theme</h3><div class="gkrv" aria-hidden="true">${REWARD}</div>
         <p>${w ? "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. It's yours to keep. You can switch it any time in Settings under Theme."
                : "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. Clear Trial 01 to unlock it."}</p>
@@ -84,7 +84,7 @@
     G.set(b.dataset.skinSet); try { SFX.p("ui.pick"); } catch (x) {}
     Chrome.paint(); Chrome.openSheet();
   }, true);
-  /* flat two-tone fills for the chess pieces (lit left, shaded right, like the ruins art), used by greek.css */
+  /* flat two-tone fills for the chess pieces (lit left, shaded right, like the ruins art), used by chess.css */
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="gkW" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#F4EFE5"/><stop offset=".6" stop-color="#D6CDBB"/></linearGradient>
     <linearGradient id="gkB" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#667C95"/><stop offset=".6" stop-color="#4E6279"/></linearGradient></defs></svg>`);

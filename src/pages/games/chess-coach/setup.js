@@ -25,6 +25,17 @@
     const csCycle = k => { const o = CS_OPTS[k], i = o.findIndex(x => String(x[0]) === String(csVal(k))); C.set[k] = o[(i + 1) % o.length][0]; Store.saveLocal(); };
     const CS_CHEV = `<svg class="cschev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const csKey = (a, label, sub, id) => `<button class="cskey" data-a="${a}"><span${id ? ` id="${id}"` : ""}>${label}${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>`;
+    // a key that needs a second tap, for steps that can't be undone: the first tap shows the question, 4 s later it goes back
+    let sureN = 0; // each question has its own number, so an old timer can't undo a newer question
+    const csSure = (el, ask) => {
+      if (el.dataset.sure) return true;
+      const was = el.innerHTML, n = el.dataset.sure = String(++sureN); el.innerHTML = ask; SFX.p("mate.select");
+      ctx.t(() => { if (el.isConnected && el.dataset.sure === n) { delete el.dataset.sure; el.innerHTML = was; } }, 4000); return false;
+    };
+    // starting a new game drops a practice game that isn't finished: ask first (v178)
+    const dropAsk = el => !C.cur || C.cur.ranked || csSure(el, `Drop your game with ${esc(ccBot(C.cur.bot).name)}?<small>Tap again to start a new one</small>`);
+    // remember a game that is over or dropped, so another device's older copy can't bring it back (merge.js)
+    const curGone = () => { if (C.cur) C.gone = [C.cur.id].concat(C.gone || []).slice(0, 100); C.cur = null; };
     const coachAv = `<span class="ccoach-av" aria-hidden="true">${CC_FACE}</span>`;
     const clsMark = ccMark;
     // ---------- focus / habits ----------

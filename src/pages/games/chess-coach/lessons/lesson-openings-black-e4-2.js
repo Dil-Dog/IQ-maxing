@@ -58,7 +58,7 @@ Object.assign(CC_LES_OPEN, {
       ["Be3", "White guards d4."],
       ["e5", "Hit the center."],
       ["d5", "White pushes past and kicks your knight."],
-      ["Nce7", "The knight steps back and will go to f5. Next you play f5 too."],
+      ["Nce7", "The knight steps back. Next you push f5 and hit White's center."],
     ] },
   ] },
   alekhine: { side: "b", tags: ["Alekhine_Defense"], lines: [
@@ -164,7 +164,7 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White opens the center."],
       ["Nd6", "Hit the bishop."],
       ["Bxc6", "White trades."],
-      ["dxc6", "Take back toward the center."],
+      ["dxc6", "Take back and open the d-file for your queen."],
       ["dxe5", "White kicks your knight."],
       ["Nf5", "A good square."],
       ["Qxd8+", "White trades queens."],

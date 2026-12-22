@@ -28,7 +28,7 @@ function vSpoken(text) {
     .replace(/&quot;|[“”]/g, '"').replace(/&lt;|&gt;/g, " ").replace(/[–—]/g, ", ").replace(/…/g, ".");
   const chk = (c, rest) => !c || /^\s*(is|gives|was)?\s*(a\s)?(check|checkmate|mate)\b/i.test(rest) ? "" : c === "#" ? " checkmate" : " check";
   // move numbers are left out, the way players say moves out loud: "1.e4 e5 2.Nf3" -> "e4 e5 knight f3"
-  t = t.replace(/\b(\d+)\.(?:\.\.)?\s?(?=[KQRBNO]|[a-h][1-8x])/g, "").replace(/\be\.p\./g, "en passant");
+  t = t.replace(/\b(\d{1,3})\.(?:\.\.)?\s?(?=[KQRBN][a-h1-8x]|O-O|[a-h][1-8x])/g, "").replace(/\be\.p\./g, "en passant");
   t = t.replace(/\bwritten O-O-O\b/g, "written O O O").replace(/\bwritten O-O\b/g, "written O O");
   // castling
   t = t.replace(/\bO-O-O([+#])?/g, (m, c, i, s) => "castles long" + chk(c, s.slice(i + m.length)))

@@ -105,7 +105,7 @@ Object.assign(CC_LES_OPEN, {
       ["exd5", "White takes."],
       ["Qxd5", "Take back with the queen."],
       ["Nc3", "White develops with a hit on your queen."],
-      ["Qa5", "Out of the way, pinning the knight and eyeing e1."],
+      ["Qa5", "Out of the way. Once White plays d4, your queen pins the knight."],
       ["d4", "White takes the center."],
       ["Nf6", "Develop."],
       ["Nf3", "White develops."],

@@ -4,12 +4,13 @@
    file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= LESSONS: Try and Test ================= */
-    // pick n puzzles nearest a rating that this player hasn't had in this lesson lately, easiest first
+    // pick n puzzles near a rating, easiest first: new ones within 250 points, then the ones seen longest ago, then further away.
+    // The last 5 seen come back only when nothing else is left.
     function lesPick(id, n, target) {
-      const r = lesRec(id), pz = ccLesPz(id); let used = r.u || [];
-      let free = pz.filter(p => !used.includes(p.i)); if (free.length < n) { used = []; free = pz; }
-      const got = free.slice().sort((a, b) => Math.abs(a.r - target) - Math.abs(b.r - target)).slice(0, n).sort((a, b) => a.r - b.r);
-      r.u = used.concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
+      const r = lesRec(id), used = r.u || [], just = used.slice(-5);
+      const rank = p => { const off = Math.abs(p.r - target), ago = used.lastIndexOf(p.i); return just.includes(p.i) ? 3e6 + off : off > 250 ? 1e6 + off : ago < 0 ? off : 1e5 + ago; };
+      const got = ccLesPz(id).slice().sort((a, b) => rank(a) - rank(b)).slice(0, n).sort((a, b) => a.r - b.r);
+      r.u = used.filter(i => !got.some(p => p.i === i)).concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
     }
     function lesQuiz(id, mode) {
       if (mode !== "test" && CC_LES_OPEN[id]) return lesOpen(id, "try", 0); // opening lessons: Try means playing the lines
@@ -19,7 +20,7 @@
       const intro = () => {
         lesMeta(); window.scrollTo(0, 0);
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles</span><p>${test ? `${CC_LES_OPEN[id] ? `Five real puzzles from the first 12 moves of games that began with the ${esc(l.n)},` : `Five real puzzles`} near your level, about ${set[2] ? set[2].r : lvl}. No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one has a ${esc(l.n.toLowerCase())} idea in it. Miss and I'll point you the right way.`}</p></div></div>
+          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles${test ? ` · about ${set[2] ? set[2].r : lvl}` : ""}</span><p>${test ? `${CC_LES_OPEN[id] ? "Five real puzzles from the first 12 moves of games with this opening." : "Five real puzzles near your level."} No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one uses the idea from this lesson. Miss and I'll point you the right way.`}</p></div></div>
           <button class="btnC ccgo" data-q="go"><span>${test ? "Start the test" : "Start"}</span><i>→</i></button></div>`;
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); return; } if (e.target.closest("[data-q=go]")) { SFX.p("mate.select"); puzzle(0); } };
       };

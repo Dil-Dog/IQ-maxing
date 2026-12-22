@@ -38,7 +38,7 @@ const CG = [
   { id: "tee", p: 4, s: `<path d="M-30-30H30V-14H8V30H-8V-14H-30z" class="gi"/>` }, { id: "edge", p: 4, s: `<circle cx="0" cy="-30" r="11" class="gr"/>` },
   { id: "bar", p: 2, s: `<rect x="-34" y="-9" width="68" height="18" class="gr"/>` },
 ];
-const CG_NAME = { dot: "red dot", ring: "ring", plus: "plus sign", x: "diamond", sq: "red square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-red face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
+const CG_NAME = { dot: "big dot", ring: "ring", plus: "plus sign", x: "diamond", sq: "square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-filled face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
 const ISO = p => [(p[0] - p[2]) * 0.866, -p[1] + (p[0] + p[2]) * 0.5];
 const faceKey = (f, R) => { const g = f.g; if (g.p === 1) return g.id; const u = CV.k(R(f.u)); if (g.p === 2) { const w = CV.k(CV.neg(R(f.u))); return g.id + ":" + (u < w ? u : w); } return g.id + ":" + u; };
 function cubeDesc(model, R) { const out = []; for (const axis of ["0,1,0", "0,0,1", "1,0,0"]) { const f = model.find(f => CV.k(R(f.n)) === axis); out.push(faceKey(f, R)); } return out.join("|"); }

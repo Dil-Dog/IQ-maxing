@@ -27,3 +27,5 @@ html[data-fit="6"] .panel.result .pctl:not(.me) svg.bell,html[data-fit="7"] .pan
 html[data-fit="7"] .panel.result .pctl:not(.me) svg.bell{display:none}
 html[data-fit="7"] .panel.result{padding-top:10px;padding-bottom:10px;gap:6px}
 .panel.result .pctl b .msrc{font-family:var(--f-body,inherit);font-size:12px;font-weight:500;margin-left:6px;color:var(--red);white-space:nowrap}
+
+html[data-fit="5"] .panel.result .pctl.nil:not(.me),html[data-fit="6"] .panel.result .pctl.nil:not(.me),html[data-fit="7"] .panel.result .pctl.nil:not(.me){display:none}

@@ -15,7 +15,7 @@ G({
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
     function next() { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.textContent = w[0]; iw.style.setProperty("color", ink[2], "important"); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); shownAt = performance.now(); }
     $("#ib", stage).onclick = e => {
-      const b = e.target.closest("[data-c]"); if (!b) return;
+      const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
       if (b.dataset.c === cur) { ok++; FX.ring(b, getComputedStyle(iw).color, 1.25, 420); SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(b.dataset.c), n: combo.n + 1 }); pts += combo.hit(iw); rts.push(performance.now() - shownAt); } else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); iw.classList.remove("flash-bad"); void iw.offsetWidth; iw.classList.add("flash-bad"); const rb = $(`[data-c="${cur}"]`, $("#ib", stage)), col = getComputedStyle(iw).color; if (rb) { rb.style.setProperty("--ic", col); rb.classList.remove("inkans"); void rb.offsetWidth; rb.classList.add("inkans"); FX.ring(rb, col, 1.2, 420); } }
       is.textContent = `Score ${pts}`; next();
     };

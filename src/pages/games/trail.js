@@ -17,7 +17,7 @@ function hamPath(n) {
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
-  how: "Start on 1 and drag through the grid. Drag back along your line to undo a step, or tap a number on your line to go back to it. Fill every cell and finish on the last number. Stuck? Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
+  how: "Start on 1 and drag through the grid. Drag back along your line to undo a step, or tap a number on your line to go back to it. Fill every cell and finish on the last number. Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
   modes: [{ k: "5", label: "5×5" }, { k: "6", label: "6×6" }, { k: "7", label: "7×7" }],
   fmt: fmtTime, statLabel: "Best time",
   mount(stage, ctx) {

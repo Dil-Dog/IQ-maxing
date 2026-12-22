@@ -94,10 +94,16 @@ HOME_FILES = ["chess.js", "fonts/Archivo-400.woff2", "fonts/IBMPlexMono-400.woff
 
 def service_worker():
     blobs = [open(os.path.join(ROOT, f), "rb").read() for f in HOME_FILES]
-    ver = hashlib.sha1(b"".join(blobs)).hexdigest()[:10]  # changes whenever any file changes, so phones update
-    core = [["./", os.path.getsize(os.path.join(ROOT, "index.html"))]] + [[f, len(b)] for f, b in zip(HOME_FILES, blobs)]
+    worker = (read("home-app/sw.js") + read("home-app/sw-push.js")).encode()
+    ver = hashlib.sha1(b"".join(blobs) + worker).hexdigest()[:10]  # changes whenever any file, or the worker itself, changes
+    fp = lambda b: hashlib.sha1(b).hexdigest()[:12]  # each file's fingerprint: the worker checks what it downloads
+    # the page is saved once, as "./" (the worker answers index.html with it too)
+    core = [["./" if f == "index.html" else f, len(b), fp(b)] for f, b in zip(HOME_FILES, blobs)]
+    voice = re.search(r'VOICE_INDEX = "voice/([^"]+)"', read("components/voice/voice-files.js")).group(1)
+    hm = re.search(r'HM1_FILE = "hm/([^"]+)"', read("pages/games/chess-coach/human-net/hm-files.js")).group(1)
     sw = strip_about("home-app/sw.js", read("home-app/sw.js")).replace("%VERSION%", ver).replace("%CORE%", json.dumps(core))
-    return sw + strip_about("home-app/sw-push.js", read("home-app/sw-push.js"))  # evening streak reminder
+    sw = sw.replace("%VOICE%", voice).replace("%HM%", hm)
+    return sw + strip_about("home-app/sw-push.js", read("home-app/sw-push.js"))  # evening reminder
 
 
 def write(path, text):

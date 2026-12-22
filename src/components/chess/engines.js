@@ -41,6 +41,8 @@ const Eng = {
   },
   // slot: index of a preferred worker (keeps one worker for the live game)
   async run(q, slot) {
+    // a finished game (mate or stalemate) has no move to find, and Stockfish never answers: answer here (v178)
+    if (q.op === "think") { const g = new Chess(q.fen); if (!g.moves().length) return { best: null, score: g.in_check() ? -30000 : 0, pv: [], depth: 0 }; }
     if (q.op === "think" && (q.an || q.sf) && await SFE.init()) { try { return await SFE.go(q, slot); } catch (e) {} }
     await this.init();
     if (this.local) return this.runLocal(q);
@@ -83,18 +85,19 @@ const SFE = {
   go(q, slot) {
     const s = slot != null ? this.pool[slot % this.pool.length] : this.pool.reduce((a, b) => b.busy < a.busy ? b : a); s.busy++;
     const run = () => new Promise(res => {
-      let out = { best: null, score: 0, pv: [], depth: 0 }; const multi = q.multi || 1, mp = {};
+      let out = { best: null, score: 0, pv: [], depth: 0 }; const lines = {}, multi = q.multi || 1, mp = {};
       s.on = l => {
         if (multi > 1 && l.startsWith("info") && l.includes(" pv ") && !/bound/.test(l)) {
           const k = l.match(/ multipv (\d+)/), m = l.match(/ score (cp|mate) (-?\d+)/);
           if (k && m) { const v = +m[2]; mp[k[1]] = { uci: l.split(" pv ")[1].trim().split(/\s+/)[0], score: m[1] === "cp" ? Math.round(v * 0.65) : v > 0 ? 30000 - (2 * v - 1) : -30000 + (-2 * v) }; }
         }
+        if (l.startsWith("info") && l.includes(" pv ")) { const v = l.split(" pv ")[1].trim().split(/\s+/); lines[v[0]] = v; } // the last line seen for each first move
         if (l.startsWith("info") && l.includes(" pv ") && !/bound/.test(l) && (!/ multipv /.test(l) || / multipv 1 /.test(l))) {
           const m = l.match(/ score (cp|mate) (-?\d+)/), d = l.match(/ depth (\d+)/); if (!m) return;
           const v = +m[2]; out.score = m[1] === "cp" ? Math.round(v * 0.65) : v > 0 ? 30000 - (2 * v - 1) : -30000 + (-2 * v);
           out.pv = l.split(" pv ")[1].trim().split(/\s+/); out.depth = d ? +d[1] : 0;
         }
-        if (l.startsWith("bestmove")) { s.on = null; const b = l.split(" ")[1]; out.best = b && b !== "(none)" ? b : null; if (out.best && out.pv[0] !== out.best) out.pv = [out.best]; if (multi > 1) { out.moves = Object.values(mp).sort((a, b) => b.score - a.score); if (!out.moves.length && out.best) out.moves = [{ uci: out.best, score: out.score }]; } res(out); }
+        if (l.startsWith("bestmove")) { s.on = null; const b = l.split(" ")[1]; out.best = b && b !== "(none)" ? b : null; if (out.best && out.pv[0] !== out.best) out.pv = lines[out.best] || [out.best]; if (multi > 1) { out.moves = Object.values(mp).sort((a, b) => b.score - a.score); if (!out.moves.length && out.best) out.moves = [{ uci: out.best, score: out.score }]; } res(out); }
       };
       s.w.postMessage(q.root && q.moves && q.moves.length ? "position fen " + q.root + " moves " + q.moves.join(" ") : "position fen " + q.fen);
       let sm = "";

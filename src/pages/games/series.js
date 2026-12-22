@@ -11,6 +11,15 @@ function seriesRivals(s) {
   if (same(d3)) out.push(L + d1[d1.length - 1] + d2[d2.length - 1] + d3[0]);
   if (s.every(x => x) && s.slice(1).every((x, i) => x % s[i] === 0) && same(s.slice(1).map((x, i) => x / s[i]))) out.push(L * (s[1] / s[0]));
   if (s.slice(2).every((x, i) => x === s[i] + s[i + 1])) out.push(L + s[s.length - 2]);
+  // two gaps taking turns (+2, +4, +2...), gaps multiplied by the same amount, gaps that each add up the two before (v178)
+  if (d1.length >= 3 && d1.every((x, i) => i < 2 || x === d1[i - 2])) out.push(L + d1[d1.length - 2]);
+  const q = d1[1] / d1[0]; if (d1.length >= 3 && d1[0] && d1[1] && d1.every((x, i) => !i || x === d1[i - 1] * q)) out.push(L + d1[d1.length - 1] * q);
+  if (d1.length >= 3 && d1.every((x, i) => i < 2 || x === d1[i - 1] + d1[i - 2])) out.push(L + d1[d1.length - 1] + d1[d1.length - 2]);
+  // every number the same multiple of the one two places before (3, 4, 6, 8, 12) (v178)
+  const m2 = s[2] / s[0]; if (s.length >= 5 && m2 > 1 && Number.isFinite(m2) && s.slice(2).every((x, i) => x === s[i] * m2)) out.push(s[s.length - 2] * m2);
+  // two sequences taking turns, both adding a fixed amount
+  const odd = s.filter((_, i) => i % 2), even = s.filter((_, i) => !(i % 2)), turn = s.length % 2 ? odd : even;
+  if (even.length >= 3 && same(df(even)) && (odd.length < 3 || same(df(odd)))) out.push(2 * turn[turn.length - 1] - turn[turn.length - 2]);
   const r = s.slice(1).map((x, i) => x / s[i]); if (s.every(x => x > 0) && same(df(r)) && Number.isInteger(r[0]) && df(r)[0] === 1) out.push(L * (r[r.length - 1] + 1));
   return out;
 }
@@ -35,7 +44,7 @@ function makeSeries(round, mode) {
     /* 12 */ { lv: 0, f: "zig", g: () => { const p = rnd(3, 9), q = rnd(1, p - 1); let x = rnd(2, 20); const s = [x]; for (let i = 0; i < 5; i++) { x += i % 2 ? -q : p; s.push(x); } return { s, e: `alternately add ${p} and subtract ${q}` }; } },
     /* 13 */ { lv: 1, f: "gapgeo", g: () => { const r = level >= 6 ? pick([2, 3]) : 2, g0 = rnd(1, 3); let x = rnd(1, 9), d = g0; const s = [x]; for (let i = 0; i < 5; i++) { x += d; s.push(x); d *= r; } return { s, e: `the gap ${r === 2 ? "doubles" : "triples"} each step` }; } },
     /* 14 */ { lv: 1, f: "grow", g: () => { const x0 = rnd(1, 9), st = rnd(1, 2); let x = x0; const s = [x]; for (let i = 0; i < 5; i++) { const k = i + st; x += i % 2 ? -k : k; s.push(x); } return { s: s.map(v => v + 10), e: `add ${st}, subtract ${st + 1}, add ${st + 2}… the step grows by 1 and the sign flips` }; } },
-    /* 15 */ { lv: 2, f: "inter", n: 5, g: () => { const a = rnd(2, 12), d = rnd(3, 9), b = rnd(1, 3), r = 2; const s = []; for (let i = 0; i < 6; i++) s.push(i % 2 ? b * r ** ((i - 1) / 2) : a + d * (i / 2)); return { s, e: `two sequences interleaved: one adds ${d}, the other doubles` }; } },
+    /* 15 */ { lv: 2, f: "inter", n: 7, g: () => { const a = rnd(2, 12), d = rnd(3, 9), b = rnd(1, 3), r = 2; const s = []; for (let i = 0; i < 8; i++) s.push(i % 2 ? b * r ** ((i - 1) / 2) : a + d * (i / 2)); return { s, e: `two sequences interleaved: one adds ${d}, the other doubles` }; } },
     /* 16 */ { lv: 2, f: "gapsq", g: () => { const k = rnd(1, 2); let x = rnd(1, 10); const s = [x]; for (let i = 0; i < 5; i++) { x += (i + k) ** 2; s.push(x); } return { s, e: `the gaps are the square numbers ${k * k}, ${(k + 1) ** 2}, ${(k + 2) ** 2}…` }; } },
     /* 17 */ { lv: 2, f: "fib", n: 5, g: () => { const s = [rnd(0, 2), rnd(1, 3), rnd(2, 4)]; while (s.length < 6) s.push(s[s.length - 1] + s[s.length - 2] + s[s.length - 3]); return { s, e: "each term is the sum of the three before it" }; } },
     /* 18 */ { lv: 3, f: "gapP", g: () => { const o = rnd(0, 3); let x = rnd(1, 12); const s = [x]; for (let i = 0; i < 5; i++) { x += P[o + i]; s.push(x); } return { s, e: `the gaps are the prime numbers ${P[o]}, ${P[o + 1]}, ${P[o + 2]}…` }; } },
@@ -60,7 +69,7 @@ function makeSeries(round, mode) {
     const shown = g.s.slice(0, show), ans = g.s[show];
     if (!g.s.every(Number.isInteger) || g.s.some(x => Math.abs(x) > 99999)) continue;
     if (r.f !== "pair" && new Set(shown).size < shown.length - 1) continue;
-    if (t < 80 && seriesRivals(shown).some(x => x !== ans)) continue;
+    if (t < 600 && seriesRivals(shown).some(x => x !== ans)) continue; // a second fair answer: try another one
     H.push(gi);
     return { shown, ans, e: g.e, k: gi };
   }
@@ -84,8 +93,8 @@ G({
         else eg.innerHTML = s.slice(1).map((x, i) => `<i>${H.show === "ratio" && s[i] ? "×" + fmtR(x / s[i]) : (x - s[i] >= 0 ? "+" : "−") + Math.abs(x - s[i])}</i>`).join("") + `<i class="q">?</i>`;
         $$("i", eg).forEach((el, k) => FX.a(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * 50, fill: "backwards" }));
       }
-      const txt = hint === 1 ? H.a : hint === 2 ? (typeof H.b === "function" ? H.b(cur) : H.b) : `The rule: ${cur.e}.`;
-      if (hint === 1) ee.innerHTML = ""; ee.insertAdjacentHTML("beforeend", `<div class="hl${hint}"><b>Hint ${hint} of 3</b> ${txt}</div>`); FX.a(ee.lastElementChild, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
+      const say = x => typeof x === "function" ? x(cur) : x, txt = hint === 1 ? say(H.a) : hint === 2 ? say(H.b) : `The rule: ${cur.e}.`;
+      ee.innerHTML = ""; ee.insertAdjacentHTML("beforeend", `<div class="hl${hint}"><b>Hint ${hint} of 3</b> ${txt}</div>`); FX.a(ee.lastElementChild, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
       eh.textContent = hint >= 3 ? "No more hints" : "Another hint"; eh.disabled = hint >= 3; if (!matchMedia("(pointer:coarse)").matches) ea.focus({ preventScroll: true });
     }
     eh.onclick = showHint;
@@ -123,7 +132,7 @@ const SHINT = [
   { show: "diff", a: "The gaps grow by 2 each time. That is a sign of square numbers.", b: "Compare the numbers with the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Is there a constant difference?" },
   { show: null, a: "Try combining two neighbouring numbers to make the next one.", b: "Add the last two numbers together." },
   { show: "split", a: "Look at every other number. The underlines split the sequence into two groups.", b: c => `Two separate sequences are taking turns. The next number continues the ${c.shown.length % 2 ? "second" : "first"} group.` },
-  { show: "ratio", a: "Each number is roughly double the one before. Check how far off exact doubling it is.", b: "Double the previous number, then add or subtract the same small amount every time." },
+  { show: "ratio", a: c => c.e.startsWith("triple") ? "Each number is roughly triple the one before. Check how far off exact tripling it is." : "Each number is roughly double the one before. Check how far off exact doubling it is.", b: c => `${c.e.startsWith("triple") ? "Triple" : "Double"} the previous number, then add or subtract the same small amount every time.` },
   { show: "diff", a: "The steps alternate between two different kinds of move.", b: "One step adds a fixed amount, the next multiplies. Which kind comes next?" },
   { show: null, a: "None of these numbers follow an equal step. Think about a famous list of special numbers.", b: "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43. Is a constant added to each?" },
   { show: "diff", a: "The gaps grow very quickly. Think about powers of whole numbers.", b: "Compare with the cubes 1, 8, 27, 64, 125, 216, 343, 512, 729." },

@@ -51,7 +51,9 @@
     // the coach's line on a wrong move: what it allows or misses. want = the planned line (uci list) from fenBefore.
     function lesWhyBad(fenBefore, u, S, want) {
       if (!S || !S.b) return "";
-      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want) } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
+      const g = new Chess(fenBefore); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
+      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.";
+      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want), sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
       try { return ccBad(fenBefore, u, { pv: S.b.pv || [], score: S.b.score }, best, {}).t || ""; } catch (e) { return ""; }
     }
     // a score for a known winning line: mate if it ends in mate, else clearly winning
@@ -61,5 +63,5 @@
     }
     // the coach's line on a right move: what it does. line = the rest of the solution, starting with this move.
     function lesWhyGood(fen, line) {
-      try { return ccGood(fen, line[0], line, lesLineScore(fen, line), {}) || ""; } catch (e) { return ""; }
+      try { return ccGood(fen, line[0], line, lesLineScore(fen, line), { sure: 1 }) || ""; } catch (e) { return ""; }
     }

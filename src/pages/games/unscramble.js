@@ -3,12 +3,12 @@
 */
 /* ---------- Unscramble (anagrams) ---------- */
 // other real words made from the same letters as a word in the list: typing one of these also counts
-const ALT_WORDS = "hater bowel tones onset enlist tinsel inlets ranged gander hatred dearth master tamers prides melon sliver livers ramble hornet foster softer lanced cleats platen finder aligns latent cleric nicest raptor storey impure battle timbre mentors allergy wreathe rested theatre rancho twiner laciest".split(" ");
+const ALT_WORDS = "hater bowel tones onset enlist tinsel inlets ranged gander hatred dearth master tamers prides melon sliver livers ramble hornet foster softer lanced cleats platen finder aligns latent cleric nicest raptor storey impure battle timbre mentors allergy wreathe rested theatre rancho twiner laciest largely regally thicken bolster selves deters donator archon ambler addles larded onager lasing latices prised spired cutlers whereat thereat tandoor bolters odorant gracile flacon incest".split(" ");
 const WORDS = "planet garden silver bridge candle forest window market rocket castle pencil butter dragon throne marble mirror jungle saddle puzzle quartz anchor violin carpet orange lemon pirate spider winter summer autumn spring desert island valley harbor engine stream thread cotton velvet copper bronze timber meadow canyon glacier volcano thunder lantern compass captain fortune journey kingdom library monster network picture station theater victory weather balance blanket cabinet chicken crystal diamond eclipse feather gallery harvest insight justice kitchen lobster machine nucleus orchard pattern quarter rainbow shelter tornado uniform vampire whisper airport beneath biscuit cluster dolphin elastic falcon garlic hammer insect jacket kettle ladder magnet napkin oyster parrot rabbit saddle tablet umpire vessel walnut yellow zipper archer branch circle danger empire flight guitar honest invent jigsaw kidney legend mosaic narrow object palace quiver remedy sketch talent unlock vortex wisdom yogurt zenith signal friend listen silent stone notes heart earth night thing below elbow ocean canoe".split(" ");
 G({
   id: "anagram", name: "Unscramble", cat: "verbal", dir: "hi",
   blurb: "Rearrange scrambled letters into a word. Type or tap the letters. Streaks multiply your points over 90 seconds.",
-  how: "Type the word or tap the letter tiles, then press Enter. Hint reveals the next letter but resets your streak.",
+  how: "Type the word or tap the letter tiles, then press Enter. Hint reveals the next letter but resets your streak, and a word with more than one hint scores nothing.",
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, words = 0, hint = 0;
@@ -25,7 +25,10 @@ G({
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; $("#usl", stage).onclick = uFocus;
     ul.onclick = e => { const t = e.target.closest("span"); if (uSkip || !t || t.classList.contains("used")) return; ua.value += t.textContent; SFX.p("anagram.tile", ua.value.length); mark(); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
     $("#ub", stage).onclick = () => { SFX.p("anagram.back"); ua.value = ua.value.slice(0, -1); mark(); uFocus(); };
-    $("#uh", stage).onclick = () => { SFX.p("anagram.hint"); hint = Math.min(cur.length - 1, hint + 1); ua.value = cur.slice(0, hint); combo.miss(); mark(); uFocus(); };
+    $("#uh", stage).onclick = () => {
+      if (uSkip) return; let p = 0; while (p < ua.value.length && ua.value[p].toLowerCase() === cur[p]) p++; // letters already right stay
+      if (p >= cur.length - 1) { ua.value = cur.slice(0, p); mark(); uFocus(); return; }
+      SFX.p("anagram.hint"); hint++; ua.value = cur.slice(0, p + 1); combo.miss(); mark(); uFocus(); };
     function next() {
       cur = pool[k++ % pool.length]; let sc;
       let tries = 0; do sc = shuffle(cur.split("")).join(""); while ((sc === cur || WORDS.includes(sc) || ALT_WORDS.includes(sc)) && tries++ < 50);
@@ -40,7 +43,7 @@ G({
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
-      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { got += combo.hit(ul); words++; us.textContent = `${got} pts`; ue.textContent = ""; uWin(); }
+      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(ul); words++; us.textContent = `${got} pts`; ue.textContent = ""; uWin(); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(ul); ua.classList.remove("flash-bad"); void ua.offsetWidth; ua.classList.add("flash-bad"); }
     };
     let uSkip = false;

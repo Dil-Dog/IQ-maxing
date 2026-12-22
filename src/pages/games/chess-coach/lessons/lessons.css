@@ -104,3 +104,12 @@
 .cclesl{flex-wrap:wrap;justify-content:flex-start}
 @media (max-width:380px){.lesseg span{padding:4px 4px;letter-spacing:.04em;font-size:8px}.lespv{padding:9px 8px 11px}}
 html[data-skin=greek] .lespv b{font-size:12px;letter-spacing:0}
+/* small phones: a tighter coach card, so the board can stay big (fit-to-screen.js shrinks it to fit) */
+@media (max-width:699px) and (max-height:700px){
+html .stage .les{gap:8px}
+html .stage .les .coachcard{padding:9px 12px;gap:9px}
+html .stage .les .coachcard .ccoach-av{width:32px;height:32px}
+html .stage .les .coachcard p{margin-top:2px;font-size:13px;line-height:1.32}
+html .stage .les .status{margin:0;min-height:18px;padding:0}
+html .stage .les .lesnav .btn{padding-block:8px}
+}

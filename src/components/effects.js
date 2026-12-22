@@ -22,6 +22,7 @@ const FX = {
     const an = ov.animate([{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }], Object.assign({ duration: 420, easing: "ease-out" }, o, { fill: "backwards" }));
     const done = () => { ov.remove(); if (el._glow === ov) el._glow = null; }; an.finished.then(done, done); return an;
   },
+  accent: () => getComputedStyle(document.documentElement).getPropertyValue("--red-rgb").trim() || FX.RED, // the accent color picked in Settings
   RED: "229,36,43", GOOD: "31,170,105",
   ring(el, color = "var(--red)", size = 1.7, dur = 560) {
     if (!el || !this.ok()) return; const r = el.getBoundingClientRect(); if (!r.width) return;

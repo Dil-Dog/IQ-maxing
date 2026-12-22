@@ -38,7 +38,15 @@ const ccKey = fen => fen.split(" ").slice(0, 4).join(" ");
 let CC_BOOKMAP = null;
 function ccBookMap() {
   if (CC_BOOKMAP) return CC_BOOKMAP; CC_BOOKMAP = new Map();
-  for (const [name, line] of CC_BOOK) { const g = new Chess(); for (const u of line.split(" ")) { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const k = ccKey(g.fen()); const cur = CC_BOOKMAP.get(k); if (!cur || cur.d < g.history().length) CC_BOOKMAP.set(k, { name, d: g.history().length }); } }
+  // A position is named only for what has really been played (v178): the opening every book line through it shares, or
+  // the line that ends there, or their family ("Sicilian Defense"), or the last opening finished on the way. After 1.e4 alone: no name.
+  const at = new Map(), fam = n => ({ "Caro-Kann": "Caro-Kann Defense", "Two Knights": "Two Knights Defense", "Open Sicilian": "Sicilian Defense", English: "English Opening" })[n.split(",")[0]] || n.split(",")[0];
+  const walk = (line, f) => { const g = new Chess(), us = line.split(" "); us.forEach((u, i) => { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); f(ccKey(g.fen()), i === us.length - 1, i); }); };
+  const NAMED = CC_BOOK.concat([["Sicilian Defense", "e2e4 c7c5"], ["Queen's Gambit", "d2d4 d7d5 c2c4"], ["Benko Gambit", "d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6"]]);
+  // names that only become true at a later half-move than the one where the book line stands alone, and what to say until then ("" = nothing) (v178)
+  const FROM = { "Open Sicilian": [5, "Sicilian Defense"], "Sicilian Defense, Taimanov": [8, "Sicilian Defense"], "Nimzo-Indian Defense": [6, ""], "Queen's Indian Defense": [6, ""], "Four Knights Game": [6, ""], "Benko Gambit": [6, "Benoni Defense"] };
+  for (const [name, line] of NAMED) walk(line, (k, end, i) => { const p = at.get(k) || { all: new Set(), end: "" }, F = FROM[name]; p.all.add(F && i + 1 < F[0] ? F[1] : name); if (end) p.end = name; at.set(k, p); });
+  for (const [, line] of NAMED) { let last = ""; walk(line, k => { const p = at.get(k), f = new Set([...p.all].map(fam)); const name = p.end || ((p.all.size === 1 ? [...p.all][0] : f.size === 1 ? [...f][0] : "") || last); if (name) last = name; if (!CC_BOOKMAP.get(k) || name) CC_BOOKMAP.set(k, { name }); }); }
   // continuations for the bots
   CC_BOOKMAP.next = new Map();
   for (const [, line] of CC_BOOK) { const g = new Chess(); for (const u of line.split(" ")) { const k = ccKey(g.fen()); const a = CC_BOOKMAP.next.get(k) || []; if (!a.includes(u)) a.push(u); CC_BOOKMAP.next.set(k, a); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } }
@@ -58,22 +66,3 @@ function ccLineNum(fen, pv, k) {
   ccLineSan(fen, pv, k).forEach((s, j) => { out.push(j === 0 ? `${n}${b ? "…" : "."} ${s}` : b ? s : `${n}. ${s}`); if (b) n++; b = !b; });
   return out.join(" ");
 }
-// what a line wins for the side to move: { net (pawns), took: [pieces taken from the other side], lost: [...] }
-function ccLineGain(fen, pv, plies) {
-  const g = new Chess(fen), me = g.turn(), took = [], lost = [];
-  let n = Math.min(plies, pv.length); if (n > 1 && n % 2 === 1 && pv.length > n) n++;
-  for (let i = 0; i < n; i++) { const u = pv[i]; const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) break; if (m.captured) (m.color === me ? took : lost).push(m.captured); }
-  const v = a => a.reduce((s, p) => s + CC_PV[p], 0);
-  return { net: v(took) - v(lost), took, lost };
-}
-const ccArt = p => (p === "e" ? "an " : "a ") + CC_PN[p];
-function ccWinWord(gain, victim) { // gain from ccLineGain
-  const big = gain.took.slice().sort((a, b) => CC_PV[b] - CC_PV[a])[0];
-  const bigLost = gain.lost.slice().sort((a, b) => CC_PV[b] - CC_PV[a])[0];
-  if (gain.net >= 1.5 && big === "r" && bigLost && (bigLost === "n" || bigLost === "b") && gain.net < 3) return "wins a rook for a smaller piece";
-  if (big && CC_PV[big] >= 3 && (!bigLost || CC_PV[bigLost] < CC_PV[big])) return `wins ${victim ? victim + " " : "a "}${CC_PN[big]}`;
-  if (gain.net >= 2) return "wins material";
-  if (gain.net >= 1) return "wins a pawn";
-  return "";
-}
-

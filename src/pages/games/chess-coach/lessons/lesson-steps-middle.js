@@ -33,7 +33,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "It also keeps the enemy king stuck on the back rank." },
     { f: "r5k1/1p3ppp/p7/8/8/1P6/P4PPP/3R2K1 w - - 0 1", t: "Get there first. The rook comes up the open file to the seventh.", m: "d1d7", a2: "d7b7 d7f7",
       t2: "Rd7 hits b7 and f7. Black has to defend, and the black rook is still asleep in the corner." },
-    { f: "3r2k1/1R3ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1", t: "Your turn. One rook is on the seventh. Two are much stronger. Bring the other one.", y: "c1c7",
+    { f: "3r2k1/1R3ppp/8/8/8/7P/5PP1/2R3K1 w - - 0 1", t: "Your turn. One rook is on the seventh. Two are much stronger. Bring the other one.", y: "c1c7",
       t2: "Rcc7. Two rooks on the seventh eat pawns and threaten mate. Players call them pigs on the seventh." },
   ],
   outpost: [

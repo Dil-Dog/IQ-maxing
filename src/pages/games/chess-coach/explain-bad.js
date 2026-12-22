@@ -23,7 +23,7 @@ function ccBad(fen, u, R, best, o = {}) {
     if (k > 10) return res(`${bs} was winning.`, "endgame");
     return res(k <= 1 ? `${bs} was checkmate.` : `There was checkmate in ${k} moves, starting with ${bs}.`, "tactic");
   }
-  const LM = pv.length ? cxLine(fen, [u].concat(pv), 7) : null; // from your side, your move first
+  const LM = pv.length ? cxLine(fen, [u].concat(pv), 7, 1) : null; // from your side, your move first
   if (LM && LM.net <= -1 && LM.moves[1]) {
     const r0 = LM.moves[1], RM = cxMotifs(fen1, pv[0]) || {}, vic = LM.worst;
     const lostW = cxWins({ net: -LM.net, best: vic, worst: LM.best, took: LM.lost, lost: LM.took, promo: LM.lost.find(x => x.promo) }, poss);
@@ -54,7 +54,7 @@ function ccBad(fen, u, R, best, o = {}) {
   }
   // 3. missed a material win
   if (best && best.u && best.pv) {
-    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSan(fen, best.u);
+    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = best.sure || cxBacked(LB, fen, best.score) ? cxWins(LB, oppPoss) : "", bs = ccSan(fen, best.u);
     if (o.prev && best.u.slice(2, 4) === o.prev.sq && LB.net >= 1) return res(`It forgets to take back with ${bs}.`, "hang");
     if (bw && LB.net >= 2) { const BM = cxMotifs(fen, best.u) || {}; const how = BM.fork ? "attacks two pieces at once and " : ""; return res(`${bs} was better: it ${how}${bw}.`, BM.fork || BM.pin || BM.skewer || BM.disc ? "tactic" : "calc"); }
   }

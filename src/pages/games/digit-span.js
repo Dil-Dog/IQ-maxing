@@ -9,15 +9,18 @@ G({
   modes: [{ k: "fwd", label: "Forward" }, { k: "back", label: "Backward" }],
   fmt: s => s + " digits", statLabel: "Longest span",
   mount(stage, ctx) {
-    const back = ctx.mode === "back", LV = S().levels || (S().levels = {}), lk = "span." + ctx.mode; let len = 3, lives = 2, best = 0, cur = "";
+    const back = ctx.mode === "back"; let len = 3, lives = 2, best = 0, cur = "", run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="ds"></div><div class="digit plate" id="dd"></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form><div class="explain" id="de"></div>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     function round() {
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; dd.textContent = ""; // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
       df.hidden = true; ds.textContent = `${len} digits · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
-      [...cur].forEach((d, k) => { ctx.t(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); ctx.t(() => dd.textContent = "", 600 + k * 1000 + 750); });
-      ctx.t(() => { df.hidden = false; da.value = ""; da.focus(); dd.textContent = "?"; de.textContent = back ? "Type them in reverse order" : "Type them in order"; }, 600 + len * 1000);
+      [...cur].forEach((d, k) => { at(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); at(() => dd.textContent = "", 600 + k * 1000 + 750); });
+      at(() => { playing = false; df.hidden = false; da.value = ""; da.focus(); dd.textContent = "?"; de.textContent = back ? "Type them in reverse order" : "Type them in order"; }, 600 + len * 1000);
     }
+    // the app went to the background while digits were showing: new digits for the same try
+    ctx.away(() => { if (playing) unseen = true; }, () => { if (unseen) round(); });
     df.onsubmit = e => {
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true; dd.textContent = "";

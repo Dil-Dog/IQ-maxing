@@ -89,12 +89,6 @@ function countUp(el, score, fmt) {
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function enter() { const a = $("#app"); a.classList.remove("view-in"); void a.offsetWidth; a.classList.add("view-in"); }
-function decode(el) {
-  if (!el || reduced) return; const final = el.textContent, glyphs = "01<>/\\#$%&*+=?ABCDEFXZ";
-  let f = 0; const total = 14;
-  const tick = () => { f++; el.textContent = [...final].map((ch, i) => ch === " " || i < (f / total) * final.length ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]).join(""); if (f < total) requestAnimationFrame(tick); else el.textContent = final; };
-  requestAnimationFrame(tick);
-}
 function tilt() {
   if (reduced || !matchMedia("(hover: hover)").matches) return;
   let cur = null;

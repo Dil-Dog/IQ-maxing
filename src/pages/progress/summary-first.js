@@ -3,7 +3,6 @@
 */
 (() => {
   /* ---------- Progress: summary first, details on demand ---------- */
-  const NORM_KEYS = () => Object.keys(NORMS);
   function compactProgress() {
     const prog = document.querySelector("section.prog"); if (!prog || prog.dataset.v73) return;
     prog.dataset.v73 = 1;

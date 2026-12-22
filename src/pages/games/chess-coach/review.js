@@ -10,12 +10,13 @@
       let R = ccRevCache(rec.id);
       if (!R) {
         stage.innerHTML = `<div class="cc cc-rev"><div class="panel ccload"><span class="eyebrow">Reviewing · vs ${esc(bot.name)}</span>${coachAv}<p id="ccprog">Going through your game…</p><div class="timerbar"><i id="ccpb" style="width:0%"></i></div><small>Runs on your phone. No internet or Claude usage needed.</small></div></div>`;
-        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name);
+        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name, rec);
         if (!R || !live()) return;
         ccRevSave(rec.id, R);
         // fold results into the game record + habits + drills
+        const again = rec.acc != null; // reviewed before: its mistakes are already in Practice my mistakes, or solved
         rec.acc = R.acc[you]; rec.oppAcc = R.acc[you === "w" ? "b" : "w"]; rec.tags = R.tags; rec.counts = R.counts[you]; rec.ex = R.ex;
-        R.drills.forEach(d => { if (!C.drills.some(x => x.fen === d.fen)) C.drills.unshift(Object.assign({ gid: rec.id }, d)); });
+        if (!again) R.drills.forEach(d => { if (!C.drills.some(x => x.fen === d.fen)) C.drills.unshift(Object.assign({ gid: rec.id }, d)); });
         if (C.drills.length > 40) C.drills.length = 40;
         Store.commit();
       }
@@ -168,7 +169,7 @@
               if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: gpos.fen(), hist: fens.slice(0, idx + 1), ms: 500, depth: 12 }); const lossW = ccWin(ccCp(R.sc[idx])) - ccWin(ccCp(-r.score)); ok = lossW < 5; }
               if (!live() || at !== idx) return;
               const msg = $(".ccoach.rv .ctxt p:nth-child(2)", stage);
-              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
+              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
               else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; ctx.t(() => { gpos.undo(); redraw(); }, 650); if (tries >= 2) showBest(); }
               return;
             }

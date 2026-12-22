@@ -7,7 +7,7 @@ Object.assign(CC_LES_STEPS, {
     { f: "8/8/5k2/8/2P5/8/8/6K1 w - - 0 1", t: "Can the king catch the pawn? Picture a square from the pawn to its promotion square. If the king can step inside it, it catches the pawn.", h: "c4 c8 g8 g4",
       t2: "The black king on f6 is inside the square, so it catches the c-pawn in time." },
     { f: "7k/8/8/p7/8/8/8/5K2 w - - 0 1", t: "Your turn. Black's pawn is running to a1. Step into its square.", h: "a5 a1 e1 e5", y: "f1e2",
-      t2: "Now your king is inside the square and catches the pawn. Any other move and it queens." },
+      t2: "Now your king is inside the square and catches the pawn." },
     { f: "8/8/4k3/8/8/4K3/4P3/8 w - - 0 1", t: "When you have the pawn, lead with your king. A king in front of its pawn clears the way and fights for the squares the pawn needs.", a: "e3e4",
       t2: "Kings are strong in the endgame. Bring yours to the middle early." },
   ],
@@ -55,7 +55,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "Bxh7+! After Kxh7, Ng5+ and Qh5 bring a fierce attack. This sacrifice works when the knight can reach g5 and the queen can reach h5." },
   ],
   defense: [
-    { f: "6k1/5ppp/8/8/8/8/5PPP/1r4K1 w - - 0 1", t: "Good defense starts with one question: what does my opponent's last move threaten? Here Black's rook checks on the back rank.", a: "b1g1",
+    { f: "1r4k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1", t: "Good defense starts with one question: what does my opponent's last move threaten? Here Black's rook wants to come down and give mate on the back rank.", a: "b8b1",
       t2: "Know the threats before you make plans of your own." },
     { f: "r5k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", t: "Your turn. Black threatens nothing yet, but your back rank is weak. Make room for your king.", y: "h2h3", free: 1,
       t2: "h3 gives your king a square. Now a rook check on the back rank won't be mate." },

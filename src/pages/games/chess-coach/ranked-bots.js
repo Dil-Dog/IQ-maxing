@@ -109,5 +109,3 @@ function ccRkMatch(elo, recent) {
   }
   return out;
 }
-const ccRkExp = (me, opp) => 1 / (1 + Math.pow(10, (opp - me) / 400));
-const ccRkK = n => n < 20 ? 40 : 20;

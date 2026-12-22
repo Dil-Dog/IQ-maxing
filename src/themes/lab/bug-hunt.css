@@ -3,4 +3,4 @@
 */
 /* v127 bug hunt */
 /* the Greek streak torch stayed on Lab's Today after switching back from Greek */
-html:not([data-skin]) .gktorch{display:none!important}
+html:not([data-skin]) .gktorch,html:not([data-skin]) .gkcol,html:not([data-skin]) .gksay,html:not([data-skin]) .gkpod .rk svg{display:none!important}

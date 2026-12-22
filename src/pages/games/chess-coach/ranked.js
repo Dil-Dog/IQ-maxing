@@ -4,7 +4,7 @@
     /* ================= RANKED (v77) ================= */
     function rkState() { const R = C.rk || (C.rk = {}); if (R.elo == null) R.elo = Math.round(C.rating || 800); R.n = R.n || 0; R.wdl = R.wdl || [0, 0, 0]; R.hist = R.hist || []; R.recent = R.recent || []; return R; }
     function modeSw() { const m = C.set.mode === "ranked" || C.set.mode === "lessons" ? C.set.mode : "practice"; return `<div class="cstabs" role="group" aria-label="Mode"><button data-mode="practice" aria-pressed="${m === "practice"}">Practice</button><button data-mode="ranked" aria-pressed="${m === "ranked"}">Ranked</button><button data-mode="lessons" aria-pressed="${m === "lessons"}">Lessons</button></div>`; }
-    function rkMode(m) { if (C.cur && C.cur.ranked && m !== "ranked") return; C.set.mode = m; Store.saveLocal(); SFX.p("mate.select"); lobby(); }
+    function rkMode(m) { if (C.cur && C.cur.ranked && m !== "ranked") { const p = $(".csnote p", stage); if (p) p.textContent = "Finish or resign your ranked game first. Then Practice and Lessons open again."; return; } C.set.mode = m; Store.saveLocal(); SFX.p("mate.select"); lobby(); }
     let rkView = "main";
     function rkSpark(h) {
       const pts = h.slice(0, 40).reverse().map(x => x.after); if (pts.length < 2) return "";
@@ -24,7 +24,7 @@
       if (!R.opp || R.opp.length !== 3 || R.opp.some(id => !ccRkBot(id))) { R.opp = ccRkMatch(R.elo, R.recent); Store.saveLocal(); }
       if (!R.sel || !R.opp.includes(R.sel)) R.sel = R.opp[1];
       const left = ccGlLeft(ccGlRd(R));
-      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span><span class="cslbl">${left ? `Provisional · ${Math.min(R.n, 10)} of 10` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span>${rkSpark(R.hist)}</div>`;
+      const head = `<div class="rkhead"><span class="csbig">${Math.round(R.elo)}</span><span class="cslbl">${left ? `Provisional · about ${left} more game${left === 1 ? "" : "s"}` : `${R.wdl[0]}W ${R.wdl[1]}D ${R.wdl[2]}L`}</span>${rkSpark(R.hist)}</div>`;
       let body = "";
       if (rkView === "ladder") {
         const L = CC_RK_HEAD.map((x, i) => ccRkBot("rkh" + i)); let mine = false;
@@ -50,19 +50,19 @@
         const rv = e.target.closest("[data-rv]"); if (rv) { rkView = rv.dataset.rv; SFX.p("mate.select"); lobbyR(); window.scrollTo(0, 0); return; }
         const rr = e.target.closest("[data-rkrev]"); if (rr) { const g = C.games.find(x => x.id === +rr.dataset.rkrev); if (g) review(g); return; }
         const o = e.target.closest("[data-rk]");
-        if (o) { R.sel = o.dataset.rk; Store.saveLocal(); const nb = ccBot(R.sel); $$(".rkopp", stage).forEach(x => x.setAttribute("aria-pressed", String(x === o))); $("#rkspec", stage).innerHTML = rkSpec(R, nb); $("#rkgo", stage).innerHTML = `Play ${esc(nb.name)}<small>Ranked · 10 min · no help</small>`; SFX.p("mate.select"); return; }
+        if (o) { R.sel = o.dataset.rk; Store.saveLocal(); const nb = ccBot(R.sel); $$(".rkopp", stage).forEach(x => x.setAttribute("aria-pressed", String(x === o))); $("#rkspec", stage).innerHTML = rkSpec(R, nb); delete $("#rkgo", stage).dataset.sure; $("#rkgo", stage).innerHTML = `Play ${esc(nb.name)}<small>Ranked · 10 min · no help</small>`; SFX.p("mate.select"); return; }
         const cy = e.target.closest("[data-cyc]"); if (cy) { csCycle(cy.dataset.cyc); SFX.p("mate.select"); lobbyR(); return; }
         const a = e.target.closest("[data-a]")?.dataset.a;
         if (a === "reroll") { R.opp = ccRkMatch(R.elo, R.recent.concat(R.opp)); R.sel = R.opp[1]; Store.saveLocal(); SFX.p("mate.select"); lobbyR(); }
-        if (a === "rkplay") newGameR(R.sel);
+        if (a === "rkplay" && dropAsk($("#rkgo", stage))) newGameR(R.sel);
         if (a === "resume") play(C.cur);
-        if (a === "abandon") play(C.cur, true);
+        if (a === "abandon" && csSure(e.target.closest("[data-a]"), "Resign?")) play(C.cur, true);
       };
     }
     function newGameR(id) {
       const b = ccBot(id); if (!b) return;
       const set = C.set, color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
-      C.cur = { id: Date.now(), ranked: true, pace: set.rkpace === "fast" ? "fast" : "human", bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
+      curGone(); C.cur = { id: Date.now(), ranked: true, pace: set.rkpace === "fast" ? "fast" : "human", bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
       Store.commit(); play(C.cur);
     }
     function finishR(G0, bot, game, res, why, you) {
@@ -73,7 +73,7 @@
       const rec = { id: G0.id, t: Date.now(), rk: true, bot: bot.id, botR: G0.botR, color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(R.elo), hints: 0, takebacks: 0, saves: 0 };
       R.hist.unshift({ id: rec.id, t: rec.t, bot: bot.id, botR: G0.botR, res, why, before: rec.before, after: rec.after }); if (R.hist.length > 200) R.hist.length = 200;
       C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-      C.cur = null; record("coach", myElo(), "hi"); meta();
+      curGone(); record("coach", myElo(), "hi"); meta();
       return rec;
     }
     function overR(rec, bot, why, title) {

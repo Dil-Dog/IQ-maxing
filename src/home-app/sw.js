@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Home Screen app only: template for the offline worker. build.py fills in %VERSION% and %CORE% (the files to save on the phone).
+   Home Screen app only: template for the offline worker. build.py fills in %VERSION%, %CORE% (the files to save on the
+   phone: name, size, fingerprint), %VOICE% (the coach voice's index) and %HM% (the chess bots' network).
 */
 /* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
@@ -7,7 +8,7 @@ const V = "iqm-%VERSION%-n";
 const CORE = %CORE%;
 /* The coach's voice files: kept across versions (their names change when they change), but only the most recently
    used 5 MB stay on the phone, oldest dropped first, so the app never slowly fills up. */
-const VC = "iqm-voice2", VMAX = 5e6;
+const VC = "iqm-voice2", VMAX = 5e6, VIDX = "%VOICE%", nameOf = r => new URL(r.url).pathname.split("/").pop();
 async function voiceFetch(r) {
   const c = await caches.open(VC), hit = await c.match(r);
   if (hit) { const b = await hit.blob(), h = hit.headers; await c.delete(r); await c.put(r, new Response(b, { headers: h })); return new Response(b, { headers: h }); }
@@ -15,28 +16,44 @@ async function voiceFetch(r) {
   await c.put(r, res.clone()); trimVoice(c).catch(() => {}); return res;
 }
 async function trimVoice(c) {
-  const ks = await c.keys(), sz = []; let tot = 0;
+  const ks = [], sz = []; let tot = 0;
+  // the index says where every line is, so the current one always stays; older ones go
+  for (const k of await c.keys()) { const n = nameOf(k); if (n === VIDX) continue; if (n.startsWith("index-")) await c.delete(k); else ks.push(k); }
   for (const k of ks) { const x = await c.match(k); const n = x ? (await x.blob()).size : 0; sz.push(n); tot += n; }
   for (let i = 0; i < ks.length - 1 && tot > VMAX; i++) { await c.delete(ks[i]); tot -= sz[i]; }
 }
 /* The chess bots' human move network (hm/, about 5 MB; the game review's rating uses it too): fetched the first time a bot needs them and
    kept across versions (their names change when they change), so bots keep playing like people offline. */
-const HC = "iqm-hm";
+const HC = "iqm-hm", HM = "%HM%";
 async function hmFetch(r) {
   const c = await caches.open(HC), hit = await c.match(r); if (hit) return hit;
   const res = await fetch(r); if (!res.ok) return res;
   await c.put(r, res.clone());
-  const keep = new URL(r.url).pathname.split("/").pop().replace(/-[0-9a-f]+\.json$/, ""); // drop older copies of this band
-  for (const k of await c.keys()) { const n = new URL(k.url).pathname.split("/").pop(); if (n !== new URL(r.url).pathname.split("/").pop() && n.replace(/-[0-9a-f]+\.json$/, "") === keep) await c.delete(k); }
   return res;
 }
 const send = m => self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then(cs => cs.forEach(c => c.postMessage(m)));
+/* Each file is checked against its fingerprint (v178): a file that hasn't changed is copied from the version already on
+   the phone, and a web host still handing out the old page can't be saved under the new version. */
+const print = async b => self.crypto && crypto.subtle ? [...new Uint8Array(await crypto.subtle.digest("SHA-1", b))].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 12) : null;
+const pack = async (res, h) => { const b = await res.arrayBuffer(), p = await print(b); return p && p !== h ? null : new Response(b, { headers: res.headers }); };
+async function saved(u, h) {
+  if (!(self.crypto && crypto.subtle)) return null;
+  for (const k of await caches.keys()) { if (k === V || k === VC || k === HC) continue; const r = await (await caches.open(k)).match(u); const x = r && await pack(r, h); if (x) return x; }
+  return null;
+}
+async function fresh(u, h) {
+  const res = await fetch(new Request(u, { cache: "reload" })); if (!res.ok) throw new Error(u);
+  const x = await pack(res, h); if (!x) throw new Error("not the new version yet: " + u); return x;
+}
 self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });
-  for (const [u, n] of CORE) { const res = await fetch(new Request(u, { cache: "reload" })); if (!res.ok) throw new Error(u); await c.put(u, res); done += n; send({ t: "upd", p: done / total }); }
+  try {
+    for (const [u, n, h] of CORE) { await c.put(u, await saved(u, h) || await fresh(u, h)); done += n; send({ t: "upd", p: done / total }); }
+  } catch (err) { send({ t: "upd", p: 1, ready: 1, fail: 1 }); await caches.delete(V); throw err; } // the browser tries again at the next check
   send({ t: "upd", p: 1, ready: 1 }); await self.skipWaiting();
 })()); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== VC && k !== HC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== VC && k !== HC).map(k => caches.delete(k)))).then(async () => { // the bots' old per-rating networks (7 MB, unused since v176) and older copies go too
+  const c = await caches.open(HC); for (const k of await c.keys()) if (nameOf(k) !== HM) await c.delete(k); }).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url); if (u.origin !== location.origin) return;

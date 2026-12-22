@@ -56,6 +56,8 @@
       if (rg.closest(".h2inst")) localStorage.setItem(key, JSON.stringify({ d: today(), n: d.doneN })); } catch (e) {}
     draw(cv, performance.now());
   }
+  // hidden globes (the wide-screen panel's, on a phone) don't keep the loop running (v178)
+  const shown = () => [...live].some(cv => cv.isConnected && cv.offsetParent !== null);
   const scan = () => document.querySelectorAll(".h2inst .rg:not(.planet), #statp .rg:not(.planet)").forEach(mount);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
@@ -67,8 +69,9 @@
     running = false;
     const popping = pop.i >= 0 && now - pop.t0 < 1000;
     if (popping || now - last >= 32) { last = now; live.forEach(cv => { if (!cv.isConnected) { live.delete(cv); return; } if (cv.offsetParent === null) return; draw(cv, now); }); }
-    if (!reduced && live.size) { running = true; requestAnimationFrame(loop); }
+    if (!reduced && shown()) { running = true; requestAnimationFrame(loop); }
   };
+  addEventListener("resize", () => kick());
   kick = () => { if (!running && !reduced) { running = true; requestAnimationFrame(loop); } };
   kick();
 })();

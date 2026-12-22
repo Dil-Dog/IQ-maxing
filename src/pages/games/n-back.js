@@ -6,11 +6,11 @@ G({
   id: "nback", name: "N-Back", cat: "memory", dir: "hi",
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
   how: "Press Match (or the Space bar) when the position repeats from N steps back. A square every 3 seconds and 6 matches per round, as in the research version. Fewer than 3 mistakes moves you up a level, more than 5 moves you down (misses and false alarms both count).",
-  fmt: s => `${Math.floor(s)}-back · ${Math.round((s % 1) * 101)}%`, statLabel: "Best level",
+  fmt: s => `${Math.floor(s)}-back · ${Math.round((s % 1) * 101)}%`, statLabel: "Best level", avg: s => `about ${s.toFixed(1)}-back`,
   // a level only counts as reached at 50% or more: below that a round ranks under the level before it (3-back at 0% is not better than 2-back at 100%)
   rank: s => s % 1 * 101 < 49.5 ? s - 1 : s,
   mount(stage, ctx) {
-    const LV = S().levels || (S().levels = {}); const N = LV.nback || +(S().modes.nback || 1), T = 20 + N;
+    const N = LVL().nback || +(S().modes.nback || 1), T = 20 + N;
     // exactly 6 matches in the 20 scored trials, as in Jaeggi 2008 (a random 30% gave anywhere from 2 to 10)
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
@@ -20,9 +20,9 @@ G({
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} back`, "was"); } ns.textContent = tgt ? "Match!" : "No match there"; ns.className = "status " + (tgt ? "good" : "bad");
+      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} back`); } ns.textContent = tgt ? "Match!" : "No match there"; ns.className = "status " + (tgt ? "good" : "bad");
     }
-    function nbTag(k, txt, cls) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt " + cls; t.textContent = txt; c.appendChild(t); FX.ring(c, cls === "mis" ? "#1FAA69" : "#8A8A92", 1.3, 520); FX.a(c, FX.tint(cls === "mis" ? FX.GOOD : "140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
+    function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
     function score() {
@@ -32,14 +32,18 @@ G({
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
       score(); i++;
-      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LV.nback = nx; ctx.done(N + acc / 101, `${acc}% at ${N}-back · ${hits} of ${hits + miss} matches caught, ${fa} false alarm${fa === 1 ? "" : "s"} · ` + (nx > N ? `Level up: next round is ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
-      resp = false; ns.textContent = i < N ? "Memorize…" : "Same spot as " + N + " back?"; ns.className = "status";
+      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${acc}% at ${N}-back · ${hits} of ${hits + miss} matches caught, ${fa} false alarm${fa === 1 ? "" : "s"} · ` + (nx > N ? `Level up: next round is ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
+      resp = false;
+      const ask = () => { ns.textContent = i < N ? "Memorize…" : "Same spot as " + N + " back?"; ns.className = "status"; };
+      // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
+      if (missedLast) { const me = i; ns.textContent = "Missed a match"; ns.className = "status bad"; SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).textContent = `Trial ${i + 1} of ${T}` + (missedLast ? " · you missed the last match" : "");
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
-      if (i >= N && seq[i] === seq[i - N]) { const me = i; ctx.t(() => { if (resp || i !== me) return; ns.textContent = "Missed a match"; ns.className = "status bad"; nbTag(seq[i], `Same as ${N} back`, "mis"); SFX.p("nback.no"); }, 1650); }
       ctx.t(trial, 3000);
     }
+    // the app went to the background: squares went by unseen, so this round starts over
+    ctx.away(() => {}, () => { App.clean(); App.start(App.current); });
     ctx.t(trial, 1200);
   }
 });

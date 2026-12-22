@@ -21,7 +21,9 @@
     const k = d.querySelector(".k"), was = mem[attr];
     if (was !== undefined && was !== on && !matchMedia("(prefers-reduced-motion: reduce)").matches) settle(k, "transform", was ? "translateX(28px)" : "translateX(0)", "");
     mem[attr] = on;
-    d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr === "data-theme-set") fade(() => b.click(), 240); else b.click(); };
+    d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr !== "data-theme-set") { b.click(); return; }
+      // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
+      fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }, 240); };
   }
   function dial(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
@@ -37,7 +39,7 @@
       ind.style.transform = `rotate(${ang(i)}deg)`; rd.textContent = AC[i][1]; rs.textContent = `${String(i + 1).padStart(2, "0")} / ${String(AC.length).padStart(2, "0")}`;
       d.querySelectorAll(".tick").forEach(t => t.setAttribute("aria-checked", String(+t.dataset.i === i))); mem.dial = i;
       try { SFX.p("ui.pick"); } catch (e) {}
-      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); }), 320); };
+      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 320); };
     d.querySelectorAll(".tick").forEach(t => t.onclick = () => pick(+t.dataset.i));
     // drag the knob: snaps to the nearest detent, picks on release; a plain tap steps to the next color
     const face = d.querySelector(".face"), knob = d.querySelector(".knob"); let drag = null;

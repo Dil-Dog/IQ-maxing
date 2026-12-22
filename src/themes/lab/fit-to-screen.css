@@ -4,3 +4,20 @@
 /* v91 fit to screen */
 html body .kpad.fitk button,html body .cpad.fitk button{height:var(--fitk)!important;min-height:0!important}
 html body .stage .plate{position:relative}
+html body .cpad.fitk button{padding:0!important;line-height:1}
+/* very short screens, such as a small iPhone in a browser with its bars showing (v178) */
+@media (max-width:699px) and (max-height:600px){
+html .cstrip{height:88px}
+html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
+.stage .fnet svg{max-height:120px}
+.stage .opts button{max-height:74px}
+.stage input.ans.kin{height:46px}
+.stage .modes .mode,.gbar .modes .mode{padding-block:7px}
+.stage .kform{gap:6px}
+.stage .seq span{padding-block:4px}
+.stage:has(>.seq){gap:8px}
+.stage>.seq{padding-block:4px}
+}
+/* computers and tablets on their side: the whole game fits without scrolling */
+@media (min-width:1000px){.gwrap .stage .sd,.gwrap .stage .pad:not(.cpad){width:min(560px,calc(100vh - 320px))}.gwrap .stage>.board{width:min(560px,calc(100vh - 300px))}.gwrap .stage .mx{width:min(360px,calc(100vh - 530px))}}
+@media (min-width:1200px){.gwrap .stage .mx{width:min(360px,calc(100vh - 490px))}}

@@ -41,14 +41,14 @@
       stage.onclick = e => {
         const md = e.target.closest("[data-mode]"); if (md) { rkMode(md.dataset.mode); return; }
         const b = e.target.closest("[data-bot]");
-        if (b) { set.bot = b.dataset.bot; Store.saveLocal(); const nb = ccBot(set.bot); $$(".cspick", stage).forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lbhero", stage).innerHTML = hero(nb); $("#lbgo", stage).innerHTML = `Play ${esc(nb.name)}<small>${rec(nb)}</small>`; SFX.p("mate.select"); return; }
+        if (b) { set.bot = b.dataset.bot; Store.saveLocal(); const nb = ccBot(set.bot); $$(".cspick", stage).forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#lbhero", stage).innerHTML = hero(nb); delete $("#lbgo", stage).dataset.sure; $("#lbgo", stage).innerHTML = `Play ${esc(nb.name)}<small>${rec(nb)}</small>`; SFX.p("mate.select"); return; }
         const cy = e.target.closest("[data-cyc]");
         if (cy) { csCycle(cy.dataset.cyc); $("#csstrip", stage).innerHTML = cells(); SFX.p("mate.select"); return; }
         const rv = e.target.closest("[data-rev]"); if (rv) { review(C.games[+rv.dataset.rev]); return; }
         const a = e.target.closest("[data-a]")?.dataset.a;
-        if (a === "play") newGame();
+        if (a === "play" && dropAsk($("#lbgo", stage))) newGame();
         if (a === "resume") play(C.cur);
-        if (a === "abandon") { const g = C.cur; play(g, true); }
+        if (a === "abandon" && csSure(e.target.closest("[data-a]"), "Resign?")) { const g = C.cur; play(g, true); }
         if (a === "drills") drill();
       };
     }

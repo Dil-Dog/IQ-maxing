@@ -153,10 +153,10 @@ G({
       }, 550);
     }
     function showSolution() {
-      game = new Chess(P.f); last = null; draw(); locked = true; buttons(["next"]);
+      const g0 = game = new Chess(P.f); last = null; draw(); locked = true; buttons(["next"]);
       status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "));
       const step = FX.ok() ? 1300 : 900;
-      P.s.forEach((u, i) => { ctx.t(() => mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0), 400 + i * step); ctx.t(() => { last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * step + (FX.ok() ? 600 : 0)); });
+      P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * step); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * step + (FX.ok() ? 600 : 0)); });
     }
     function mvArrow(f, t, mine) {
       if (!FX.ok()) return; const a = sqEl(f), b = sqEl(t); if (!a || !b) return; const R = bd.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();

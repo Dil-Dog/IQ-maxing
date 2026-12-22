@@ -63,7 +63,7 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "Open the center while Black's king is still in the middle."],
       ["Nd6", "The knight retreats and hits your bishop."],
       ["Bxc6", "Give up the bishop to damage Black's pawns."],
-      ["dxc6", "Black takes toward the center."],
+      ["dxc6", "Black takes back and opens the d-file."],
       ["dxe5", "Win back the pawn and chase the knight."],
       ["Nf5", "The knight finds a good square."],
       ["Qxd8+", "Trade queens. Black's king can no longer castle."],

@@ -2,7 +2,7 @@
 
 Brain and memory training games. Open the site on an iPhone in Safari, tap Share, then Add to Home Screen. It runs full screen and works offline.
 
-Scores are saved only on your own device. Use Settings > Backup to keep a copy.
+Your progress is saved on your own device. If you join the leaderboard, your name, scores and chess games are also sent to its server. Use Settings > Backup to keep a copy.
 
 ## For developers
 

@@ -14,8 +14,8 @@ G({
   how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
-    const lvl = 1, N = 9; { const d = S(); if (!d.sdmt) { if (d.stats.coding) { d.stats.codingPts = d.stats.coding; delete d.stats.coding; } d.sdmt = 1; Store.commit(); } }
-    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [];
+    const lvl = 1, N = 9;
+    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0;
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
@@ -32,13 +32,15 @@ G({
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
       if (left <= 0 || d < 1 || d > N) return;
+      // the next symbol is never the same one, so the same digit again within 150 ms is a double tap
+      const now = performance.now(); if (d === lastD && now - lastAt < 150) return; lastD = d; lastAt = now;
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq.children[0], lvl); SFX.p("coding.ok", { d, n: combo.n });
         const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.pop(btn, 0.9, 150);
         queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 450); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
         queue.shift(); queue.push(newSym()); drawQ(true);
       }
