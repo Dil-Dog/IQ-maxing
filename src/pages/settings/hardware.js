@@ -16,10 +16,11 @@
     const bl = seg.querySelector(`[${attr}="${left[0]}"]`), br = seg.querySelector(`[${attr}="${right[0]}"]`);
     const on = br.getAttribute("aria-pressed") === "true", locked = br.getAttribute("aria-disabled") === "true";
     const d = document.createElement("div"); d.className = "hsw" + (locked ? " locked" : "");
-    d.innerHTML = `<span class="l${on ? "" : " on"}">${left[1]}</span><button type="button" role="switch" class="${opts.pow ? "pow" : ""}" aria-checked="${on}" aria-label="${row.firstElementChild.textContent}: ${on ? right[1] : left[1]}"><span class="k"></span></button><span class="l${on ? " on" : ""}">${locked ? '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : ""}${right[1]}</span>`;
+    d.innerHTML = `<span class="l${on ? "" : " on"}">${left[1]}</span><button type="button" role="switch" class="${opts.two ? "two" : ""}" aria-checked="${on}" aria-label="${row.firstElementChild.textContent}: ${on ? right[1] : left[1]}"><span class="k"></span></button><span class="l${on ? " on" : ""}">${locked ? '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : ""}${right[1]}</span>`;
+    if (opts.two) d.querySelector("button").innerHTML += [left, right].map((x, i) => `<i class="${on === !!i ? "on" : ""}">${x[1]}</i>`).join(""); // both words inside the switch
     seg.after(d);
     const k = d.querySelector(".k"), was = mem[attr];
-    if (was !== undefined && was !== on && !matchMedia("(prefers-reduced-motion: reduce)").matches) settle(k, "transform", was ? "translateX(28px)" : "translateX(0)", "");
+    if (was !== undefined && was !== on && !matchMedia("(prefers-reduced-motion: reduce)").matches) settle(k, "transform", was ? "translateX(var(--go))" : "translateX(0)", "");
     mem[attr] = on;
     d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr !== "data-theme-set") { b.click(); return; }
       // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
@@ -53,8 +54,8 @@
   Chrome.openSheet = function () { o.apply(this, arguments); const sh = document.getElementById("sheet");
     sh.querySelectorAll(".srow").forEach(row => {
       if (row.querySelector("[data-accent-set]")) dial(row);
-      else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"]);
-      else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"], { pow: 1 });
+      else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"], { two: 1 });
+      else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-voice-set]")) sw(row, "data-voice-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-rem-set]")) sw(row, "data-rem-set", ["off", "Off"], ["on", "On"]);

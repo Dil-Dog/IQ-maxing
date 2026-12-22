@@ -6,10 +6,10 @@
 #sheet .shp.fp>.srow,#sheet .shp.fp>.done{display:none!important}
 .fp .fph{display:flex;align-items:center;justify-content:space-between}
 .fp .fph h3{margin:0}
-.fp .donek{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;flex:none}
+.fp .donek{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;flex:none}
 .fp .donek svg{width:18px;height:18px}
-.fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.fp .ptl{font-family:var(--f-label);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 -8px 4px}
+html.kb .fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.fp .ptl{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 -8px 16px}
 .fp .fplate{background:var(--panel2);border-radius:16px;padding:4px 16px;min-width:0}
 .fp .frow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .fp .frow+.frow{box-shadow:0 -1px 0 var(--line)}
@@ -23,7 +23,7 @@
 .fp .dplate #bk>span:first-child{grid-column:1;grid-row:1;display:block;font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted)}
 .fp .dplate #bk>small[aria-live]{grid-column:2;grid-row:1;font-size:13px;color:var(--muted);text-align:right}
 .fp .dplate #bk>.bkrow{grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fp .dplate #bk>.bkrow button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;height:40px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fp .dplate #bk>.bkrow button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;height:44px;border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .fp .dplate #bk>.bkrow button:active{transform:scale(.97)}
 .fp .dplate #bk>.bkrow button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .fp .dplate #bk>.bkrow button[aria-expanded=true]{background:var(--ink);color:var(--panel);box-shadow:none}
@@ -43,11 +43,13 @@ html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:
 .fp .dbox .face{position:relative;width:156px;height:156px;flex:none;touch-action:none}
 .fp .lk.solo .dbox{width:0;opacity:0;transform:scale(.6) translateX(-40px);margin-right:-16px;pointer-events:none}
 .fp .cap{display:grid;justify-items:center;gap:4px;text-align:center}
-.fp .cap span{font-family:var(--f-label);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fp .cap span{font-size:13px;color:var(--muted)}
 .fp .cap b{color:var(--ink);font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:15px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
 .fp .dbox .cap b{color:var(--red)}
 .fp .tbox{flex:1;min-width:0;display:grid;justify-items:stretch;gap:8px}
-.fp .tkey{all:unset;cursor:pointer;position:relative;height:156px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),0 6px 16px rgba(0,0,0,.06);display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.fp .tkey{all:unset;cursor:pointer;position:relative;height:156px;border-radius:16px;background:var(--panel);display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+html:not([data-skin=greek]) .fp .tkey{background:none}
+html:not([data-skin=greek]) .fp .tkey .pv{height:148px;box-shadow:inset 0 0 0 1px var(--line)}
 .fp .tkey:active{transform:scale(.97)}
 .fp .tkey:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .fp .tkey .pv{height:120px}
