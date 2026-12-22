@@ -138,7 +138,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nxe4", "Take it. If White takes your knight, your bishop takes on d4. White's best is Nd5, with a sharp and level game."],
     ] },
   ] },
-  marshall: { side: "b", tags: ["Ruy_Lopez_Marshall_Attack"], lines: [
+  marshall: { side: "b", upto: 23, tags: ["Ruy_Lopez_Marshall_Attack"], lines: [
     { n: "The Marshall Attack", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["Nf3", "White hits e5."], ["Nc6", "Guard it."],

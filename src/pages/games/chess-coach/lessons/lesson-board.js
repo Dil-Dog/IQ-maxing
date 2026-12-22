@@ -23,6 +23,13 @@
         ctx.t(step, first);
       });
     }
+    // a pawn reached the last row: ask which piece it becomes, then go(piece). A tap beside the pieces takes the move back.
+    function lesPromo(B, go) {
+      const pp = document.createElement("div"); pp.className = "ccpromo"; B.lock = true;
+      pp.innerHTML = ["q", "r", "b", "n"].map(t => `<button data-pr="${t}" aria-label="${CC_PN[t]}"><svg viewBox="0 0 45 45">${PSVG[B.you + t]}</svg></button>`).join("");
+      pp.onclick = e => { const b = e.target.closest("[data-pr]"); pp.remove(); B.lock = false; if (b) go(b.dataset.pr); else { B.sel = null; lesDraw(B); } };
+      B.bd.parentElement.appendChild(pp);
+    }
     // taps and drags: select one of your pieces, then a square. Calls B.onMove(move) after the move is made.
     function lesInput(B) {
       ccDrag(B.bd, () => B.sel);
@@ -32,7 +39,7 @@
         const sq = ccCastle(B.game, B.sel, el.dataset.sq), p = B.game.get(sq);
         if (B.sel) {
           const mv = B.game.moves({ square: B.sel, verbose: true }).find(m => m.to === sq);
-          if (mv) { const m = lesPlay(B, ccUci(mv).slice(0, 4) + (mv.flags.includes("p") ? "q" : "")); if (m) B.onMove(m); return; }
+          if (mv) { const go = pr => { const m = lesPlay(B, mv.from + mv.to + pr); if (m) B.onMove(m); }; mv.promotion ? lesPromo(B, go) : go(""); return; }
         }
         B.sel = p && p.color === B.you && p.color === B.game.turn() ? (B.sel === sq ? null : sq) : null; lesDraw(B);
         if (B.sel) SFX.p("mate.select");

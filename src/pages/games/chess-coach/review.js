@@ -71,7 +71,9 @@
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
         const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}<em class="kw${who[i] === you ? "" : " op"}">${esc(sideName(who[i]))}</em></b><span>${keyTxt(i)}</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
         const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
-        const lesIds = [...new Set([...Array(n).keys()].map(lesAt).concat(ccLesOpening(sans, you)).filter(Boolean))].slice(0, 4);
+        // up to four lessons: the opening's always has a place, the costliest mistakes come first for the others
+        const lesOp = ccLesOpening(sans, you), lesM = [...Array(n).keys()].filter(lesAt).sort((a, b) => R.loss[b] - R.loss[a]).map(lesAt);
+        const lesIds = [...new Set(lesM)].filter(x => x !== lesOp).slice(0, lesOp ? 3 : 4).concat(lesOp || []);
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
           <div class="ccplate">
             <div class="top"><span class="eyebrow">Game review · vs ${esc(bot.name)} ${rec.botR}</span><span class="res ${rec.res}">${res}</span></div>

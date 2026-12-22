@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Chess lessons, Attack and defense: the teaching boards for the lessons added in v181. Step fields are explained in
-   lesson-steps-basics.js. Every position was checked with Stockfish 16. "giveback" is the lesson about answering a check
+   lesson-steps-basics.js. Every position was checked with Stockfish 16. "crosscheck" is the lesson about answering a check
    with a check: we found no Lichess puzzles that start with you ahead, so the first idea (give material back) was dropped.
 */
 Object.assign(CC_LES_STEPS, {
@@ -19,7 +19,7 @@ Object.assign(CC_LES_STEPS, {
     { f: "4r1k1/5p1p/p4Pp1/8/1b6/8/3Q1PPP/6K1 w - - 0 1", t: "Be careful, though. Now the bishop attacks White's queen, and White tries the same idea.", a: "b4d2", m: "d2h6 e8e1", t2: "Re1 is mate, and White's threat came too late. Before you let something go, check that they have no check that spoils your threat." },
     { f: "r3kb1r/pp1q1ppp/8/4p3/3N4/8/PPP1BPPP/R2Q1RK1 w kq - 0 1", t: "Your turn. A pawn attacks your knight. Don't save it. Look at Black's king and queen.", a: "e5d4", y: "e2b5", t2: "Bb5. The bishop pins the queen to the king. If Black takes your knight, you take the queen." },
   ],
-  giveback: [
+  crosscheck: [
     { f: "8/6pk/7p/3q4/Q7/3P4/P5KP/8 w - - 0 1", t: "Black's queen gives check. White could move the king, but there's a better answer.", a: "d5g2", m: "a4e4 d5e4 d3e4", t2: "The queen blocked the check and gave check itself, so Black had to trade queens. White is a pawn ahead in a simple ending." },
     { f: "4k3/8/8/8/4K1r1/8/8/4R3 w - - 0 1", t: "A king can never give check itself, but it can step out of the way of a piece that does. Watch it leave the e-file.", a: "g4e4", m: "e4f3 e8d7 f3g4", t2: "The king attacked the rook and opened the e-file with check. Black had to answer the check, so the rook was lost." },
     { f: "6k1/pp4pp/8/3R4/2B5/8/5PPP/1q4K1 w - - 0 1", t: "Your turn. Black's queen gives check. Block it with your rook, and see what opens behind it.", a: "b1g1", y: "d5d1", t2: "Rd1+. Your bishop now checks the king, and your rook attacks the queen. Black must answer the check, so the queen is lost." },

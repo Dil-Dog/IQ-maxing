@@ -22,7 +22,7 @@ const CC_LES_LV = {}, CC_LES_PATH = {};
   "chains budapest morphymate swindle kia killbox cornermate oldindian"],
  ["a", "zwischen evans mate3 nimzo sac kingattack kingsindian lucena dragon quiet vskid oppcastle kingsgambit greekgift isolani najdorf desperado catalan " +
   "dovetail morra minor grunfeld exchangesac pirc xray counterattack semislav hook vsenglish bishoppair reti queenvpawn berlin interference colorholes " +
-  "benoni boden queensindian underpromote dutch giveback trompowsky zugzwang prevent accdragon bishops modern rookvpawns alekhine hangingpawns benko " +
+  "benoni boden queensindian underpromote dutch crosscheck trompowsky zugzwang prevent accdragon bishops modern rookvpawns alekhine hangingpawns benko " +
   "windmill vsreti oppbishops regroup tarrasch vukovic marshall triangulation bird minorityattack sveshnikov swallowtail breakthrough ponziani twobishops " +
   "chigorin"],
 ].forEach(([k, ids]) => { CC_LES_PATH[k] = ids.split(" ").filter(ccLes); CC_LES_PATH[k].forEach(id => { CC_LES_LV[id] = k; }); });

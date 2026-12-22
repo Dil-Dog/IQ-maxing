@@ -43,7 +43,7 @@ const CC_LES = [
   { id: "kingsgambit", u: "openings", n: "King's Gambit", d: "2.f4. Give a pawn to rip open the f-file.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "evans", u: "openings", n: "Evans Gambit", d: "The Italian with 4.b4. A pawn for a fast attack.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "bishopsopening", u: "openings", n: "Bishop's Opening", d: "2.Bc4. Aim at f7 before anything else.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
-  { id: "danish", u: "openings", n: "Center Game and Danish Gambit", d: "2.d4. Open the center at once, or give pawns for speed.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "danish", u: "openings", n: "Danish Gambit", d: "2.d4. Open the center at once, or give pawns for speed.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "ponziani", u: "openings", n: "Ponziani Opening", d: "3.c3. Get ready to build a big center.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "slowitalian", u: "openings", n: "The slow Italian", d: "The Italian with d3 and c3. Build first, attack later.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "opensicilian", u: "openings", n: "Open Sicilian", d: "Nf3 and d4 against the Sicilian, for a sharp attacking game.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
@@ -216,7 +216,7 @@ const CC_LES = [
   { id: "openlines", u: "attack", n: "Opening lines at the king", d: "Trade or give a pawn so your rooks and queen can get in.", look: "Which capture or pawn move breaks the cover in front of the king?" },
   { id: "centerking", u: "attack", n: "A king stuck in the center", d: "It hasn't castled. Open the middle at once.", look: "The king is still in the middle. Which pawn move or capture opens a line to it?" },
   { id: "counterattack", u: "attack", n: "Counterattack", d: "Sometimes the best answer to a threat is a bigger threat.", look: "Something of yours is attacked. Before you save it, look for a bigger threat of your own." },
-  { id: "giveback", u: "attack", n: "Checking back", d: "When you're in check, look for an answer that checks them back.", look: "You're in check. Which answer gives check right back?" },
+  { id: "crosscheck", u: "attack", n: "Checking back", d: "When you're in check, look for an answer that checks them back.", look: "You're in check. Which answer gives check right back?" },
   { id: "swindle", u: "attack", n: "Never give up", d: "You're losing. Set problems and watch for one mistake.", look: "You're behind, but they just slipped. What does their last move allow? Try checks first." },
 ];
 const CC_LES_STEPS = {};

@@ -2,7 +2,7 @@
    Chess lessons, Openings unit (you play White): each opening's lines, move by move, with the coach's reason
    for every move. A line is a list of [move, note] pairs in plain chess notation, starting from move 1.
    The app writes "You play Nf3." or "They castle." in front of each note, so a note never repeats the move;
-   a plain castling move has an empty note. Checked with Stockfish 16 (only the gambits give a little away).
+   a plain castling move has an empty note. upto: the Test puzzles go up to this move (12 when left out). Checked with Stockfish 16 (only the gambits give a little away).
 */
 Object.assign(CC_LES_OPEN, {
   italian: { side: "w", tags: ["Italian_Game"], lines: [

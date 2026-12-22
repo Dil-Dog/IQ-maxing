@@ -14,7 +14,7 @@
     const CC_LES_FOCUS = {
       hang: ["safe", "hanging", "value", "attacktwice", "takeback", "bait", "trapped"],
       tactic: ["fork", "pin", "cct", "knightforks", "queenforks", "skewer", "pawnforks", "discovered", "removedef", "breakpin", "deflect", "overload", "backrankwins", "decoy", "double", "zwischen", "sac"],
-      king: ["backrank", "castle", "queenhelp", "defense", "backrankwins", "perpetual", "prevent", "counterattack", "giveback"],
+      king: ["backrank", "castle", "queenhelp", "defense", "backrankwins", "perpetual", "prevent", "counterattack", "crosscheck"],
       opening: ["opening", "center", "castle", "queenearly", "scholar", "f7", "traps", "centerking"],
       endgame: ["queenmate", "rookmate", "kpawn", "activeking", "opposition", "passed", "rook", "rookpawn", "connected", "outsidepasser", "pawnrace", "queen", "lucena", "minor", "rookvpawns", "queenvpawn", "zugzwang", "oppbishops", "triangulation", "breakthrough"],
       calc: ["cct", "mate2", "removedef", "bait", "worstpiece", "overload", "zwischen", "quiet", "mate3"],
@@ -87,11 +87,11 @@
         <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}
-          ${part("test", "Test", O ? `5 real puzzles from the first 12 moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
+          ${part("test", "Test", O ? `5 real puzzles from the first ${O.upto || 12} moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
           ${part("play", "Play it out", O ? "10 more moves against a bot from the end of a line" : CC_LES_DRILL[id] ? { keep: "Keep your win against a bot", even: "Hold the draw against a bot" }[CC_LES_DRILL[id].g] || "Give checkmate against a bot" : "Find the idea, then win it against a bot", r.w ? `Won ${r.w}` : "")}
         </div>
         ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : startK === "play" ? "Play it out" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
-        <p class="rknote">${O ? "Test puzzles are real positions from the first 12 moves of Lichess games that began with this opening, so they test the opening itself." : `${CC_LES_DRILL[id] ? "Try and Test" : "Try, Test and Play it out"} use real positions from the Lichess puzzle database, picked because they use this lesson's idea.`} Lessons don't change your rating.</p></div>`;
+        <p class="rknote">${O ? `Test puzzles are real positions from the first ${O.upto || 12} moves of Lichess games that began with this opening, so they test the opening itself.` : `${CC_LES_DRILL[id] ? "Try and Test" : "Try, Test and Play it out"} use real positions from the Lichess puzzle database, picked because they use this lesson's idea.`} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }
         const g = e.target.closest("[data-go]")?.dataset.go; if (!g) return; SFX.p("mate.select");

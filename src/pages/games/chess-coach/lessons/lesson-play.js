@@ -14,7 +14,8 @@
       // the starting position and the goal: "even" (openings, holding a draw), "mate" or "keep" (stay clearly winning)
       let fen0, pre = [], goal, N, intro, you, base = null, won = null, lineN = "", answer = null;
       if (O) {
-        const li = Math.floor(Math.random() * O.lines.length), ln = lesOpLine(O, li), g = new Chess();
+        const open = O.lines.map((x, i) => i).filter(i => !/#$/.test(O.lines[i].m[O.lines[i].m.length - 1][0])); // a trap line that ends in mate leaves nothing to play
+        const li = open[Math.floor(Math.random() * open.length)], ln = lesOpLine(O, li), g = new Chess();
         ln.u.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }));
         fen0 = g.fen(); you = O.side; lineN = ln.n; goal = "even"; N = 10;
         intro = `You're at the end of the line. Play 10 more moves against the bot. Pass if you haven't fallen behind by then.`;
