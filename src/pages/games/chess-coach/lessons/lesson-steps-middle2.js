@@ -7,7 +7,7 @@ Object.assign(CC_LES_STEPS, {
     { f: "6k1/5p2/2b1p1p1/3pP2p/3P1P1P/3B2P1/8/6K1 w - - 0 1", t: "Black's pawns all stand on light squares, and so does Black's bishop. They get in its way. Players call that a bad bishop.", h: "c6 d5 e6 f7 g6 h5",
       t2: "White's bishop is on light squares too, but White's pawns are on dark ones. That's a good bishop: nothing of its own blocks it." },
     { f: "rn1q1rk1/pb2nppp/1p2p3/2ppP3/3P4/2PB1N2/PP3PPP/RN1QR1K1 b - - 0 1", t: "Now you're Black. Your bishop on b7 is stuck behind your own pawns, and White's bishop on d3 is a good one. Offer a trade.", o: "b", a: "b7a6", m: "b7a6 d3a6 b8a6",
-      t2: "The bad bishop is gone, and it took White's good one with it. If you can't free a bad bishop, swap it." },
+      t2: "The bad bishop is gone, and it took White's good one with it. If you can't free a bad bishop, swap it. It hurts most in the endgame, when few pieces are left." },
     { f: "2b5/1p6/k3p1p1/3pPp2/BP1P1P1P/2K3P1/8/8 w - - 0 1", t: "Your turn. The other bishop is shut in behind its pawns. Enemy pawns on your bishop's color are targets, so go and get one.", h: "g6", y: "a4e8 a6b6 e8g6",
       t2: "Be8, then Bxg6. Your bishop went around behind the pawns and won one. Keep your own pawns on the other color, and your bishop stays this free." },
   ],
