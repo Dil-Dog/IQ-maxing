@@ -56,7 +56,7 @@ G({
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
     ctx.iv(() => {
-      left--; t++; $("#ct", stage).style.width = (left / 90 * 100) + "%";
+      left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
       if (lvl >= 4 && t === 15) { hidden = true; ck.classList.add("hid"); SFX.p("coding.hide"); ce.textContent = "The key is hidden now. A mistake shows it briefly."; ctx.t(() => ce.textContent = "", 2600); }
       if (left <= 0) {
@@ -65,7 +65,7 @@ G({
         ctx.done(ok, `${ok} right, ${bad} wrong · ${avg} ms each`, { raw: ok });
       }
     }, 1000);
-    queue = [newSym(), newSym(), newSym(), newSym()]; drawKey(); drawQ(false); stat();
+    queue = [newSym(), newSym(), newSym(), newSym()]; drawKey(); drawQ(false); stat(); roundClock(stage, left, 90);
     $$(".kc", ck).forEach((el, i) => FX.a(el, [{ transform: "translateY(-10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: i * 40, fill: "backwards" }));
     window.IQ_test = { get want() { return map.indexOf(queue[0]) + 1; }, input, lvl };
   }

@@ -67,7 +67,7 @@ G({
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
     const st = new Array(n * n).fill(0); let start = 0, done = false;
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc">Clear</button></div>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage);
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs);
     const B = (i, j) => reg[i] !== reg[j];
     cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; const bt = r ? B(i, i - n) : 0, bl = c ? B(i, i - 1) : 0; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? (bt ? 4 : 1) : 0}px 0 0 ${c ? (bl ? 4 : 1) : 0}px;border-top-color:${bt ? "var(--ink)" : "rgba(128,128,128,.35)"};border-left-color:${bl ? "var(--ink)" : "rgba(128,128,128,.35)"}"></div>`; }).join("");
     const els = $$(".cell", cb);
@@ -79,9 +79,9 @@ G({
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) { bad.add(a); bad.add(b); }
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? crownSVG : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) cs.textContent = `${crowns.length} of ${n} crowns placed` + (bad.size ? ". Some crowns clash." : ".");
+      if (!done) { cs.innerHTML = `${crowns.length} of ${n} crowns<span class="cq">${bad.size ? ". Some clash." : " placed."}</span>`; cue(bad.size ? "Some crowns clash" : "", `<span class="ccount">${Array.from({ length: n }, (_, k) => `<i class="${k < crowns.length ? "on" : ""}">${crownSVG}</i>`).join("")}</span>`, bad.size ? "bad" : ""); }
       if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cs.className = "status good";
+        done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
       }
     }

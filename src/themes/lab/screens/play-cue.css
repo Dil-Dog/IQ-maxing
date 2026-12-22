@@ -1,0 +1,89 @@
+/* ABOUT THIS FILE
+   The bold look (v180) while playing: the seconds left, the big cue above a board ("Find 7"), notes that appear on the
+   question's own plate, N-Back's Match key, Sudoku's two rows of numbers and Mate Finder's one-screen layout.
+   A part of play.css, which lists it. The words come from pages/games/readouts.js.
+*/
+.cue{display:none}
+[data-clock]::before{content:attr(data-clock) " \00B7  "}
+@media (max-width:699px){
+/* ---- the clock: first thing on the readout line of every timed game ---- */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage [data-clock]::before{content:attr(data-clock);display:inline-block;min-width:40px;margin-right:12px;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:800;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:left}
+/* the streak meter stands beside your best, clear of the clock and the points */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.timerbar)>.combo{left:auto;right:108px;transform:none}
+/* ---- the cue: what to do now, in the space above the board. Words you only read, so no box ---- */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.status .cq{display:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue{order:-1;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue small{font-size:15px;line-height:20px;color:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(26px,4.2dvh,36px);line-height:1.05;letter-spacing:-.02em}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue b.num{font-size:clamp(48px,9.4dvh,80px);line-height:.95;letter-spacing:-.04em}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue.good b{color:#11804B}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue.bad b,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue.bad small{color:var(--bad)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage>.cue.good b{color:#2FBF7A}
+/* Echo Grid: one dot for each square of the pattern, filled as you tap */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .cpips{display:flex;gap:8px;justify-content:center;margin-top:20px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .cpips i{width:12px;height:12px;border-radius:50%;background:var(--line);transition:background .15s}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .cpips i.on{background:var(--ink)}
+/* Crowns: one crown for each you need, dark once it is on the board */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount{display:flex;gap:8px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount i{display:block;width:32px;height:32px;opacity:.2}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount i.on{opacity:1}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount svg{display:block;width:100%;height:100%}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue.bad .ccount{color:var(--bad)}
+/* a board with a cue above it and nothing below sits on the bottom edge, in thumb reach */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.cue)>:is(.pgrid,.sch,.trail,.crowns,.board){margin:0 auto}
+/* ---- N-Back ---- */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.status.gsay{display:none!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm{min-height:clamp(64px,12dvh,104px);font-size:22px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;border-radius:var(--r)!important}
+/* ---- notes appear on the question's own plate; the plate makes room for them ---- */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>:is(.fnet,.veq,.digit,.seq,.uslots){transition:padding .2s}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.fnet,.veq,.digit,.seq,.uslots))>.explain{position:relative;z-index:1;pointer-events:none;box-sizing:border-box;min-height:0;height:64px;margin:-76px 0 0;padding:0 16px;color:#D3D3DA}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.fnet)>.explain{color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>:is(.fnet,.veq,.digit):has(~.explain:not(:empty)){padding-bottom:64px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.uslots)>.explain{order:-1}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.digit.plate:empty{padding-bottom:0}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.explain:has(.dcmp){height:88px;margin-top:-100px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .dcmp{margin:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .dcmp .dl{color:#D3D3DA}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .dcmp i{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .dcmp i.y{color:#4AD494;border-color:#4AD494}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .dcmp i.n{background:var(--bad)}
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.explain:has(.dcmp){--h:calc(17.6dvh + 52px);height:var(--h);margin-top:calc(-12px - var(--h))}}
+/* Series: the gaps under the numbers, then the clue */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps{display:flex!important;position:relative;z-index:1;height:28px;min-height:0;margin:-96px 0 0;flex:none;align-items:center}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.seq)>.explain{order:0;height:48px;max-width:none;margin:-8px 0 4px;font-size:14px!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.seq)>.explain b{font:600 14px/1.35 var(--f-body,inherit);color:#fff;letter-spacing:0!important;text-transform:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.q{background:none;border-color:#8A8A94;color:#D3D3DA}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.fin.okf{background:#11804B}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.fin.nof{background:var(--bad)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq:has(~.gaps:not(:empty)),html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq:has(~.explain:not(:empty)){padding-bottom:84px}
+/* ---- Mate Finder: rating line under the switch like every other game, the move wanted as the cue ---- */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.board)>.status:not(.gsay){color:transparent!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){position:absolute;left:0;right:0;top:112px;height:24px;margin:0;z-index:1}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rushbar{order:-3;width:100%;height:24px;margin:0;padding-bottom:12px;box-sizing:content-box;justify-content:flex-start;gap:16px;font:500 13px/24px var(--f-mono);text-transform:uppercase;letter-spacing:.02em;flex:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.board)>.cue:not(:has(small)) b{font-size:22px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.board)>.row .btn{white-space:nowrap;padding-inline:4px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rushbar #rs{font-weight:500}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rushbar .lives i{width:10px;height:10px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.rushbar)>.status{display:none}
+}
+/* ---- Sudoku: two rows of big number keys where there is room; one row of nine on a short phone ---- */
+@media (max-width:699px) and (min-height:741px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sd{--rest:420px;margin:0 auto}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad){flex:1 1 0;max-height:290px;max-width:none;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:1fr 1fr 56px;gap:8px 0!important;margin-inline:-4px;width:auto}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad)>button{grid-column:span 3;height:auto;font-size:26px;margin:0 4px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad)>button[data-left]::after{right:8px;top:6px;font-size:11px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools{display:contents}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button{grid-column:span 5;height:auto;margin:0 4px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button[data-d]{grid-column:13/16;grid-row:2;border-radius:var(--r-s)!important}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.pgrid)>.pgrid,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch{--rest:200px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.gsay)>.pgrid{--rest:252px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{--rest:296px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .cpips{margin-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue{gap:0}
+/* no room for the cue here: the readout line says it */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.trail,.crowns))>.cue{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.trail,.crowns))>.status .cq{display:inline}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){top:108px}
+/* Series and Digit Span: the plate is low, so numbers, gaps and clue sit tight */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.seq)>.kform .kpad button{height:36px!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq span{padding-block:4px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps{margin-top:-68px;height:22px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.seq)>.explain{margin:-8px 0 4px;height:38px;font-size:13px!important;line-height:1.25}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.digit:has(~.explain:not(:empty)){font-size:0;padding:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.explain{height:88px;margin-top:-96px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.q{background:none;border-color:#8A8A94;color:#D3D3DA}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.fin.okf{background:#11804B}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.gaps i.fin.nof{background:var(--bad)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq:has(~.gaps:not(:empty)),html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq:has(~.explain:not(:empty)){padding-bottom:58px}
+}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.trail)>.cue{gap:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.trail)>.cue b.num{font-size:44px}
+}
+/* dark Pairs: a card face up is clearly lighter than one face down */
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage>.pairs .fr{background:#3C3C46!important}
+/* while "?" is open the page scrolls, so the cue keeps its full height */
+html.lay-d.help[data-scr="game"]:not([data-skin="greek"]) .stage>.cue{flex:none;padding:12px 0}

@@ -53,9 +53,9 @@ G({
       ul.innerHTML = cur.split("").map(c => `<span class="skp">${c}</span>`).join(""); ua.value = "";
       $$("span", ul).forEach((el, k) => { const o = old.find(x => !x.used && x.ch === el.textContent); const r = el.getBoundingClientRect(); if (o) { o.used = true; FX.a(el, [{ transform: `translate(${o.r.left - r.left}px,${o.r.top - r.top}px)` }, { transform: "none" }], { duration: 520, delay: k * 35, easing: "cubic-bezier(.5,0,.2,1)", fill: "backwards" }); } });
       ctx.t(() => { uSkip = false; next(); }, 1300 + cur.length * 35); };
-    ctx.iv(() => { left--; $("#ut", stage).style.width = (left / 90 * 100) + "%"; if (left <= 0) ctx.done(got, `${words} word${words === 1 ? "" : "s"} · best streak ${combo.best}`); }, 1000);
+    ctx.iv(() => { left--; roundClock(stage, left, 90); if (left <= 0) ctx.done(got, `${words} word${words === 1 ? "" : "s"} · best streak ${combo.best}`); }, 1000);
     window.IQ_test = { get cur() { return cur; } };
-    next();
+    roundClock(stage, left, 90); next();
   }
 });
 

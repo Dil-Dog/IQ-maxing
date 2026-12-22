@@ -33,8 +33,15 @@ function polyNear(cs) {
 }
 // how many quarter turns leave the shape looking the same (1 = every turn looks different)
 const polyTurns = cs => { const f = polyForms(cs); return f.filter(x => x === f[0]).length; };
-function polySVG(cs, scale) {
-  const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5, s = scale;
+// the point to turn the shape around so that, once turned by a degrees, what you see sits dead centre in its tile
+function polyMid(cs, a) {
+  const t = a * Math.PI / 180, C = Math.cos(t), S = Math.sin(t), xs = [], ys = [];
+  for (const [x, y] of cs) for (const [p, q] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) { xs.push(p * C - q * S); ys.push(p * S + q * C); }
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return [mx * C + my * S, my * C - mx * S];
+}
+function polySVG(cs, scale, a = 0) {
+  const [cx, cy] = polyMid(cs, a), s = scale;
   return `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cs.map(([x, y]) => `<rect x="${((x - cx) * s).toFixed(1)}" y="${((y - cy) * s).toFixed(1)}" width="${s}" height="${s}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
 }
 const polyScale = cs => { const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5; let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
@@ -62,7 +69,7 @@ G({
       cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
       rg.innerHTML = polySVG(cs, sc);
-      ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs))}</div></button>`).join("");
+      ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a)}</div></button>`).join("");
       locked = false; SFX.p("rotate.deal");
       FX.a($("svg", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
       $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
@@ -101,9 +108,9 @@ G({
     }
     ro.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
     ctx.key(e => { if (/^[1-4]$/.test(e.key)) answer(+e.key - 1); });
-    ctx.iv(() => { if (paused) return; left--; $("#rt2", stage).style.width = (left / 60 * 100) + "%"; if (left <= 0) { ctx.done(got, `${solved} solved · reached level ${peak}`); } }, 1000);
+    ctx.iv(() => { if (paused) return; left--; roundClock(stage, left, 60); if (left <= 0) { ctx.done(got, `${solved} solved · reached level ${peak}`); } }, 1000);
     window.IQ_test = { get cur() { return cur; }, get lvl() { return lvl; }, answer };
-    stat(); make();
+    stat(); roundClock(stage, left, 60); make();
   }
 });
 

@@ -36,7 +36,7 @@ G({
     const wall = (a, b) => walls.has(Math.min(a, b) + "-" + Math.max(a, b));
     let path = [], start = 0, done = false, drawing = false, trPrev = 0, hints = 0;
     stage.innerHTML = `<div class="status" id="ts">Start on 1.</div><div class="trail" id="tb" style="--tn:${n}"><div class="cells" style="grid-template-columns:repeat(${n},1fr)"></div><svg viewBox="0 0 ${n * 100} ${n * 100}"></svg></div><div class="row"><button class="btn" id="tu">Undo</button><button class="btn" id="tc">Clear</button><button class="btn" id="th">Hint</button></div>`;
-    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $("svg", tb), ts = $("#ts", stage);
+    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $("svg", tb), ts = $("#ts", stage), cue = makeCue(ts);
     cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num">${num[i]}</span>` : ""}</div>`).join("");
     const cellEls = $$(".cell", cellsEl);
     const ctr = i => [(i % n) * 100 + 50, Math.floor(i / n) * 100 + 50];
@@ -54,7 +54,7 @@ G({
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
       const on = new Set(path); cellEls.forEach((el, i) => el.classList.toggle("on", on.has(i)));
-      if (!done) ts.textContent = path.length ? `${path.length} of ${n * n} cells${hints ? ` · +${hints * 10}s` : ""}. Next number: ${Math.min(nextNum(), K)}` : "Start on 1.";
+      if (!done) { ts.innerHTML = path.length ? `${path.length} of ${n * n} cells${hints ? ` · +${hints * 10}s` : ""}<span class="cq">. Next number: ${Math.min(nextNum(), K)}</span>` : `0 of ${n * n} cells<span class="cq">. Start on 1.</span>`; const nx = nextNum(); path.length ? nx > K ? cue("Fill every cell, end on", K) : cue("Next", nx) : cue("Start on", 1); }
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
@@ -135,12 +135,12 @@ G({
       path = s.slice(0, Math.min(n * n, k + 3)); hints++; trPrev = path.length;
       draw(); SFX.p("sudoku.hint");
       path.slice(k).forEach((c, j) => { const el = cellEls[c]; ctx.t(() => FX.ring(el, "var(--red)", 1.4, 480), j * 90); });
-      if (!done) ts.textContent = (back ? `Backed up ${back} · ` : "") + `Next number: ${Math.min(nextNum(), K)} · +${hints * 10}s`;
+      if (!done) ts.innerHTML = (back ? `Backed up ${back} · ` : "") + `<span class="cq">Next number: ${Math.min(nextNum(), K)} · </span>+${hints * 10}s`;
       check();
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good";
+        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; cue("", "Complete", "good"); ts.className = "status good";
         draw(); path.forEach((c, k) => FX.a(cellEls[c], FX.tint(FX.RED, 0.38), { duration: 420, delay: k * 16 }));
         $$(".num", tb).forEach((e, k) => FX.a(e, [{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 300, delay: 200 + k * 60 }));
         ctx.t(() => ctx.done((performance.now() - start) / 1000 + hints * 10, hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
