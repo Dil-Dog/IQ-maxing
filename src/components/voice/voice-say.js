@@ -17,7 +17,6 @@ function vMovePiece(m) {
   return p ? p[1].toLowerCase() : /^castles/i.test(m) ? "castling" : "pawn";
 }
 const vAMove = m => (vMovePiece(m) === "castling" ? "castling" : `a ${vMovePiece(m)} move`);
-const vCap = s => s.charAt(0).toUpperCase() + s.slice(1);
 // [pattern, replacement]: $M stands for a move; a function gets the match and the moves found in it
 const V_SAY = [
   [/\bIt allows \$M, checkmate on the back row\./, "It allows checkmate on the back row."],
@@ -50,7 +49,7 @@ const V_SAY = [
   [/^Tap to go through/, "Tap the arrow to go through"],
   // counts and move numbers: too many different ones to record
   [/^.+ moves changed this game\.$/, "Let's look at the moves that changed this game."],
-  [/ around move [\w ]+?(?=, but the| and fought)/, () => " at one point"],
+  [/ around move [\w ]+?(?=, but the|, then it| and fought)/, () => " at one point"],
   [/^Your opponent slipped [\w ]+ times without/, "Your opponent slipped more than once without"],
   [/^\$M[.!]?$/, ""],
   [/^\$M isn't it\./, "That isn't it."],
