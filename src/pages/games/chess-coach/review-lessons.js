@@ -107,7 +107,7 @@ const ccLesPassed = id => !!(((S().coach || {}).les || {})[id] || {}).p;
 // Several lessons can fit a mistake. ids go from the basic one to its refinements (for an opening: the closest one first).
 // The first one you haven't passed wins, if it's at your level or below. An Advanced player skips Beginner lessons when a
 // harder one fits too. All passed: the next level up, then the last one again. strict: null when all are two levels above you.
-// reach = 1: a lesson one level above you counts as yours (openings: better the one you really played).
+// reach = 1: a lesson one level above you counts as yours (openings, past Beginner: better the one you really played).
 function ccLesPick(ids, strict, reach = 0) {
   const me = ccLesMe(), lv = id => CC_LES_LVS.indexOf(ccLesLvOf(id)), have = [...new Set(ids)].filter(ccLes); if (!have.length) return null;
   let fits = have.filter(id => lv(id) <= me + reach); if (me === 2 && fits.some(id => lv(id))) fits = fits.filter(id => lv(id));
@@ -117,12 +117,12 @@ function ccLesPick(ids, strict, reach = 0) {
 }
 // the opening lesson for a game (sans = its moves), from the side you played
 function ccLesOpening(sans, you) {
-  const ids = ccLesOpeningIds(sans, you); if (ids.length) return ids.every(ccLesPassed) ? ids[ids.length - 1] : ccLesPick(ids.slice().reverse(), false, 1);
+  const ids = ccLesOpeningIds(sans, you); if (ids.length) return ids.every(ccLesPassed) ? ids[ids.length - 1] : ccLesPick(ids.slice().reverse(), false, ccLesMe() ? 1 : 0);
   // an opening without a row in review-openings.js: the lessons whose lines share the most first moves with the game
   let best = [], len = 3;
   for (const l of CC_LES) {
     const O = CC_LES_OPEN[l.id]; if (!O || O.side !== you) continue;
     for (const ln of O.lines) { let k = 0; while (k < ln.m.length && k < sans.length && ln.m[k][0] === sans[k]) k++; if (k > len) { best = [l.id]; len = k; } else if (k === len && k > 3 && !best.includes(l.id)) best.push(l.id); }
   }
-  return ccLesPick(best, false, 1);
+  return ccLesPick(best);
 }
