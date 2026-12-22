@@ -27,7 +27,6 @@ html[data-skin]:not(#x) .trc .start{background:var(--c-acc);box-shadow:inset 0 -
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
 html[data-skin]:not(#x) .lbp{gap:16px}
 html[data-skin]:not(#x) .lbseg{padding:0!important}
-html[data-skin]:not(#x) .lbmsg b{font-family:inherit!important}
 html[data-skin]:not(#x) .lbrows li.me.gkpod .rk b{color:var(--c-tile-ink)}
 html[data-skin]:not(#x) .mine{padding-bottom:16px;--red:var(--c-tacc)}
 /* today's six: only your own card is slate, with the accent line round it; the others are marble */

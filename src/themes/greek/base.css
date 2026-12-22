@@ -47,7 +47,7 @@ html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
 /* clip art, like the ruins picture: flat faces, one hard shade on the right, a darker base strip; no gradients or blur */
 html[data-skin]:not(#x){--c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
  --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
-html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate.me,.tdempty,.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
+html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate:is(.me,.tdempty),.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span,.pgrid button){background:var(--c-block)!important;color:var(--c-tile-ink)!important;border:0!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.pk,.skt,.pgrid button,.kpad button,.cpad button,.tiles span){border-radius:10px!important}
 html[data-skin]:not(#x) .pairs .bk{background:var(--c-wreath) center/50% no-repeat,linear-gradient(90deg,transparent calc(100% - 7px),#D2CAB9 0),#EFEADF!important;box-shadow:inset 0 -5px 0 #A39884!important;border-radius:10px!important}
