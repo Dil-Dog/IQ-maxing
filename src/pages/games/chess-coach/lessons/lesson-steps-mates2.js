@@ -25,7 +25,7 @@ Object.assign(CC_LES_STEPS, {
   ],
   swallowtail: [
     { f: "3r1b2/pp2k1pp/8/3P4/6Q1/8/PP3PPP/6K1 w - - 0 1", t: "Black's king has stepped forward. Behind it, its own rook and bishop fill two squares.", h: "d8 f8", m: "g4e6", t2: "Qe6 is mate. The pawn on d5 guards the queen, and she covers every other square around the king. The two blocked squares look like a swallow's tail." },
-    { f: "r4b2/pp2k1pp/8/3P4/6Q1/8/PP3PPP/6K1 w - - 0 1", t: "Here the rook is still on a8, so d8 is empty. Watch what changes.", h: "d8", m: "g4e6 e7d8", t2: "The king slipped away to d8. The queen can't reach the two squares diagonally behind the king, so check them first." },
+    { f: "r4b2/pp2k1pp/8/3P4/6Q1/8/PP3PPP/6K1 w - - 0 1", t: "Here the rook is still on a8, so d8 is empty. Watch what changes.", h: "d8", m: "g4e6 e7d8", t2: "The king slipped away to d8. The queen can't reach the two squares diagonally behind the king, so check them first. In a dovetail mate, she checks from a diagonal instead." },
     { f: "3r1r2/p3k1pp/1p6/2nP4/6Q1/4B3/PP4PP/5RK1 w - - 0 1", t: "Your turn. Your queen would mate on e6, but Black's knight guards that square. Deal with the knight first.", a: "c5e6", y: "e3c5 b6c5 g4e6", t2: "Bxc5+ and Qe6 mate. The knight was the only guard of e6. Once it was gone, the king's own rooks locked it in." },
   ],
   morphymate: [
