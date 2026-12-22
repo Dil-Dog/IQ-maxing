@@ -26,7 +26,7 @@ const V_SAY = [
   [/^\$M was checkmate\./, "There was checkmate in one."],
   [/^taking on [a-h][1-8] doesn't work\./i, x => (x[0] === "t" ? "t" : "T") + "aking there doesn't work."],
   [/^After \$M, a few moves later /, "After the best reply, "],
-  [/^After \$M, (?=(?:you|your opponent|[A-Z][a-z]+) (?:wins?|gets?) )/, () => "After the best reply, "],
+  [/^After \$M, (?=(?:you|your opponent|[A-Z][a-z]+) (?:wins?|gets?|lose) )/, () => "After the best reply, "],
   [/ \(\$M\)\./, "."],
   [/^\$M wins it\./, "It can be won."],
   [/, so \$M just takes it\./, ", so it can just be taken."],
@@ -72,16 +72,17 @@ const V_SAY = [
   [/\bgets ready for castles(?: long)?(?: check)?\b/, "gets ready to castle"],
   [/^The idea is \$M next\./, (x, m) => `The idea is ${vAMove(m[0])} next.`],
   [/\bgets ready for \$M/, (x, m) => `gets ready for ${vAMove(m[0])}`],
-  [/\bthreatens \$M\./, "threatens a capture."],
+  [/\bthreatens \$M/, (x, m) => `threatens ${vAMove(m[0])}`],
+  [/^The best reply is \$M\./, (x, m) => `The best reply is ${vAMove(m[0])}.`],
+  [/^It can be chased with \$M\./, (x, m) => `It can be chased with ${vAMove(m[0])}.`],
+  [/^Now \$M takes it\./, "Now it can be taken."],
   [/^Your best answer is \$M\./, (x, m) => `Your best answer is ${vAMove(m[0])}.`],
   [/^Still winning, but \$M was checkmate\./, "Still winning, but there was checkmate in one."],
-  // the same thing said two ways would need twice as many recordings
-  [/^A few moves later,? it ((?:wins|gets) .+)\.$/, "It $1 in a few moves."],
   // general ones last
   [/, starting with \$M\./, "."],
   [/\b(checkmate|start an attack|attacking it) with \$M\./, "$1."],
-  // "wins your knight on e5", "wins Black's rook on a1 for a bishop"
-  [new RegExp(`\\b(wins? (?:your|the|their|[A-Z][a-z]+'s|[A-Z][a-z]+ [A-Z][a-z]+'s) (?:${V_PC}|pawn)) on [a-h][1-8]`), "$1"],
+  // "wins your knight on e5", "you lose the rook on a1 for a bishop", "threatens to take the queen on d8"
+  [new RegExp(`\\b((?:wins?|loses?|take) (?:your|the|their|[A-Z][a-z]+'s|[A-Z][a-z]+ [A-Z][a-z]+'s) (?:${V_PC}|pawn)) on [a-h][1-8]`), "$1"],
 ].map(([re, to]) => {
   const src = re.source.split("\\$M").join(`(${V_MV})`);
   return [new RegExp(src, re.flags + (re.source.includes("\\$M") ? "i" : "")), to];
@@ -124,7 +125,7 @@ function vSayPart(t) {
 // "The turning point was a knight move: it allows checkmate." -> "The turning point was a knight move." "It allows checkmate."
 const V_TWO = [
   [/^((?:An? \w+ move|Castling) was better|The turning point was [^:]+|Your costliest move was [^:]+|The game turned on one move): (.+)$/, m => vCap(m)],
-  [/^(It allows (?:a \w+ move|castling)), which (.+)$/, m => "That " + m.replace(/ in a few moves\.$/, ".")],
+  [/^(It allows (?:a \w+ move|castling)), which (.+)$/, m => "That " + m],
   [/^(It allows (?:a \w+ move|castling)), attacking (.+)$/, m => "That attacks " + m],
   [/^((?:It|That) attacks .+ at once),? and ((?:wins|gets) .+)$/, m => "It " + m],
   [/^(It starts a chain of moves) that (.+)$/, m => "That " + m],
