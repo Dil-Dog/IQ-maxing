@@ -13,4 +13,8 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
 .stage .opts button{max-height:74px}
 .stage input.ans.kin{height:46px}
 .stage .modes .mode,.gbar .modes .mode{padding-block:7px}
+.stage .kform{gap:6px}
+.stage .seq span{padding-block:4px}
+.stage:has(>.seq){gap:8px}
+.stage>.seq{padding-block:4px}
 }

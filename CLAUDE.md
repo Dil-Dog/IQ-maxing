@@ -63,11 +63,14 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `data/store.js`: `Store` (load, save, cloud sync) and `S()` (the saved progress object)
 - `data/merge.js` (v175): `mergeProgress()` joins this device's progress with the cloud's. `Store` always reads the cloud copy before replacing it;
   erase and restore set `data.epoch` so older rounds don't come back. `betterScore()` compares two scores (a game can give its own `rank`, as N-Back does)
+- `data/migrations.js` (v178): the one-time fixes for old saves (`fixRules128`, `fixSdmt`, `fixNback`), run at start and on a cloud copy before a merge.
+  `data/other-copies.js` (`OtherCopies`): two open copies of the app keep each other's rounds
 - `data/history.js`: `record()` for a finished round, `daysPlayed()` and `daysThisWeek()` (v169: the app counts days played, not a streak; `streak()` is left only for friend profiles), `playedToday()`
+- `components/game-list.js` (v178): the game rows shared by the screens that list games; `pages/today/new-day.js` redraws Today after midnight
 - `components/router.js`: `App` (opens screens and games); games register with `G({...})`
 - `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)
 - `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`
-- `components/effects.js` (`FX`), `components/motion.js` (`go`, `buildIn`, `countUp`)
+- `components/effects.js` (`FX`; `FX.accent()` = the current accent color), `components/motion.js` (`go`, `buildIn`, `countUp`)
 - `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
 - `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
@@ -86,6 +89,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   attacking..."); the move stays in the text and on the board. Settings > Coach voice and the speaker key turn it off.
   **After changing coach text, re-record**: tools in `/mnt/project-files/app-src/voice/` (README there, Breeze in
   `breeze/`). A line with no recording of its own stays silent.
+- `pages/games/chess-coach/play-end.js` (v178): how a coach or ranked game ends (mate, draws, time out against a lone king)
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in
   `hm-bot.js`; tools in `/mnt/project-files/v173-one-net-kit.zip`; v174 set each rating level with
@@ -108,17 +112,19 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 
 Progress lives in `localStorage` key `iqmax.v1` (and other `iqmax.*` keys) and in the private cloud doc
 `data/users/<id>/progress`. Never rename or reshape saved fields without a one-time migration (see
-`boot.js` for an example), and never clear data a player did not ask to clear.
+`data/migrations.js` for examples), and never clear data a player did not ask to clear.
 
 ## Files made of parts
 
-Three pieces of code share many variables, so their files list their own parts with `@include` lines,
+Five pieces of code share many variables, so their files list their own parts with `@include` lines,
 the same way `src/app.html` does:
 
 - `components/chess/engine.js` (the chess engine): it must stay one function, because `engines.js`
   copies its source into a background worker. Parts are in `components/chess/engine/`.
 - `pages/games/chess-coach/coach.js` (Chess Coach): its screens share the saved coach data.
 - `data/cloud/online.js` (leaderboards, friends, saved chess games): its parts share the connection.
+- `pages/games/chess-coach/play.js` (a coach game on the board): the ending is in `play-end.js`.
+- `pages/games/chess-coach/human-net/hm-one.js` and `hm-bot.js` (the bots' network and how a bot picks a move).
 
 A part file's ABOUT note names the file that lists it. Every other file stands on its own.
 
