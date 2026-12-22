@@ -9635,6 +9635,8 @@ function polyNear(cs) {
   }
   return null;
 }
+// how many quarter turns leave the shape looking the same (1 = every turn looks different)
+const polyTurns = cs => { const f = polyForms(cs); return f.filter(x => x === f[0]).length; };
 function polySVG(cs, scale) {
   const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5, s = scale;
   return `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cs.map(([x, y]) => `<rect x="${((x - cx) * s).toFixed(1)}" y="${((y - cy) * s).toFixed(1)}" width="${s}" height="${s}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
@@ -9652,13 +9654,16 @@ G({
     const stat = () => rs2.innerHTML = `${got} pts · level ${lvl}`;
     function make() {
       const k = [5, 6, 7, 7, 8, 9][lvl - 1], step = lvl <= 2 ? 90 : lvl === 3 ? 45 : 15;
-      const cs = polyGen(k), sc = polyScale(cs), mir = polyMir(cs);
+      let cs = polyGen(k); while (step === 90 && polyTurns(cs) > 1) cs = polyGen(k); // with only three turns to pick from, each must look different
+      const sc = polyScale(cs), mir = polyMir(cs);
       const ang = () => { let a; do a = rnd(1, 360 / step - 1) * step; while (lvl >= 4 && a % 90 === 0); return a; };
       const items = [{ cs, ok: true }];
       const nNear = lvl >= 6 ? 2 : lvl >= 5 ? 1 : 0;
-      for (let i = 0; i < nNear; i++) { const nr = polyNear(i ? mir : cs); if (nr) items.push({ cs: nr, near: true }); }
+      for (let i = 0; i < nNear; i++) { const nr = polyNear(i ? mir : cs); if (nr && !items.some(o => polyForms(o.cs).includes(polyNorm(nr)))) items.push({ cs: nr, near: true }); }
       while (items.length < 4) items.push({ cs: mir });
-      cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: ang() })) };
+      // no two wrong answers may look the same: the same shape never gets the same turn twice
+      const seen = new Set(), turn = it => { const n = 360 / polyTurns(it.cs), id = polyNorm(it.cs); let a; do a = ang(); while (seen.has(id + a % n)); seen.add(id + a % n); return a; };
+      cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
       rg.innerHTML = polySVG(cs, sc);
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs))}</div></button>`).join("");
