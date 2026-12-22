@@ -41,10 +41,12 @@ function ccBookMap() {
   // A position is named only for what has really been played (v178): the opening every book line through it shares, or
   // the line that ends there, or their family ("Sicilian Defense"), or the last opening finished on the way. After 1.e4 alone: no name.
   const at = new Map(), fam = n => ({ "Caro-Kann": "Caro-Kann Defense", "Two Knights": "Two Knights Defense", "Open Sicilian": "Sicilian Defense", English: "English Opening" })[n.split(",")[0]] || n.split(",")[0];
-  const walk = (line, f) => { const g = new Chess(), us = line.split(" "); us.forEach((u, i) => { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); f(ccKey(g.fen()), i === us.length - 1); }); };
-  const NAMED = CC_BOOK.concat([["Sicilian Defense", "e2e4 c7c5"], ["Queen's Gambit", "d2d4 d7d5 c2c4"]]);
-  for (const [name, line] of NAMED) walk(line, (k, end) => { const p = at.get(k) || { all: new Set(), end: "" }; p.all.add(name); if (end) p.end = name; at.set(k, p); });
-  for (const [, line] of NAMED) { let last = ""; walk(line, k => { const p = at.get(k), f = new Set([...p.all].map(fam)); const name = p.end || (p.all.size === 1 ? [...p.all][0] : f.size === 1 ? [...f][0] : last); if (name) last = name; if (!CC_BOOKMAP.get(k) || name) CC_BOOKMAP.set(k, { name }); }); }
+  const walk = (line, f) => { const g = new Chess(), us = line.split(" "); us.forEach((u, i) => { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); f(ccKey(g.fen()), i === us.length - 1, i); }); };
+  const NAMED = CC_BOOK.concat([["Sicilian Defense", "e2e4 c7c5"], ["Queen's Gambit", "d2d4 d7d5 c2c4"], ["Benko Gambit", "d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6"]]);
+  // names that only become true at a later half-move than the one where the book line stands alone, and what to say until then ("" = nothing) (v178)
+  const FROM = { "Open Sicilian": [5, "Sicilian Defense"], "Sicilian Defense, Taimanov": [8, "Sicilian Defense"], "Nimzo-Indian Defense": [6, ""], "Queen's Indian Defense": [6, ""], "Four Knights Game": [6, ""], "Benko Gambit": [6, "Benoni Defense"] };
+  for (const [name, line] of NAMED) walk(line, (k, end, i) => { const p = at.get(k) || { all: new Set(), end: "" }, F = FROM[name]; p.all.add(F && i + 1 < F[0] ? F[1] : name); if (end) p.end = name; at.set(k, p); });
+  for (const [, line] of NAMED) { let last = ""; walk(line, k => { const p = at.get(k), f = new Set([...p.all].map(fam)); const name = p.end || ((p.all.size === 1 ? [...p.all][0] : f.size === 1 ? [...f][0] : "") || last); if (name) last = name; if (!CC_BOOKMAP.get(k) || name) CC_BOOKMAP.set(k, { name }); }); }
   // continuations for the bots
   CC_BOOKMAP.next = new Map();
   for (const [, line] of CC_BOOK) { const g = new Chess(); for (const u of line.split(" ")) { const k = ccKey(g.fen()); const a = CC_BOOKMAP.next.get(k) || []; if (!a.includes(u)) a.push(u); CC_BOOKMAP.next.set(k, a); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } }

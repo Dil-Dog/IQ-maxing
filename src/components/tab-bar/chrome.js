@@ -31,9 +31,10 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    const first = this.els.sheet.hidden; if (first) this.opener = document.activeElement;
+    const first = this.els.sheet.hidden, nm = x => (x.getAttribute("aria-label") || "").split(":")[0]; if (first) this.opener = document.activeElement;
+    const was = !first && this.els.sheet.contains(document.activeElement) ? nm(document.activeElement) : ""; // the control just used
     // opening it, or drawing it again after a setting changed, leaves the keyboard inside it
-    setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"), at = document.activeElement; if (d && (first || !at || at === document.body)) d.focus({ preventScroll: true }); }, 0);
+    setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"), at = document.activeElement; if (d && (first || !at || at === document.body)) ((was && $$("button,input", this.els.sheet).find(x => x.offsetParent && nm(x) === was)) || d).focus({ preventScroll: true }); }, 0);
     const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on", vc = S().voiceOff ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
@@ -46,7 +47,9 @@ const Chrome = {
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
   },
-  closeSheet() { this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; const o = this.opener; this.opener = null; if (o && o.isConnected && o !== document.body) o.focus({ preventScroll: true }); },
+  // open, and not already rolling shut (Greek takes a moment to close)
+  sheetOpen() { return !this.els.sheet.hidden && !this.els.sheet.classList.contains("closing"); },
+  closeSheet() { delete this.els.sheet.dataset.updating; this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; const o = this.opener; this.opener = null; if (o && o.isConnected && o !== document.body) o.focus({ preventScroll: true }); },
   paint() {
     if (!this.els) return;
     const scr = document.documentElement.dataset.scr, { picks, doneN, frac, next } = dayInfo();

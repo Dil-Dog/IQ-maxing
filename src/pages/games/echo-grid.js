@@ -15,7 +15,7 @@ G({
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cells = $$("button", qg);
     function round() {
-      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = false; // a restarted try drops the old timers
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
       qs.textContent = `${len} squares · ${tries ? "second try, new pattern" : "watch"}`; qs.className = "status";

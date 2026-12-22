@@ -90,6 +90,8 @@
       <div class="btns">${pass && !last ? `<button class="q">Quit trial</button><button class="pri nx">Next round</button>` : `<button class="pri tr">${pass ? "See your reward" : "Back to Trials"}</button>`}</div></div>`;
     document.body.appendChild(s); snd(pass ? "good" : "bad");
     s.onclick = e => {
+      // another copy of the app may have replaced the saved data while this card was up
+      const now = TR().run; if (now && now !== r && now.at === r.at) TR().run = r;
       if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; r.last = Date.now(); Store.commit(); goTrial(r.order[r.i], e.target); }
       else if (e.target.closest(".q")) { s.remove(); endRun(false); location.hash = "trials"; }
       else if (e.target.closest(".tr")) { s.remove(); endRun(pass); location.hash = "trials"; if (pass) { snd("win"); setTimeout(comingSoon, 350); } }

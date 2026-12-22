@@ -6,7 +6,7 @@
   function post(key, score, meta) {
     const body = ridOf({ game: key, score, lo: isLo(key), meta, day: todayKey() });
     if (!me()) return null;
-    const p = signed("/score", body).catch(e => { if (!e.status || e.status >= 500) enqueue({ p: "/score", b: body }); throw e; });
+    const p = signed("/score", body).catch(e => { if (later(e)) enqueue({ p: "/score", b: body }); throw e; });
     pend[key] = p; p.catch(() => {});
     flush();
     return p;

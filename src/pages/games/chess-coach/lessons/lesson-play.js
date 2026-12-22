@@ -17,7 +17,7 @@
       const l = ccLes(id), O = CC_LES_OPEN[id], r = lesRec(id), D0 = CC_LES_DRILL[id];
       lesMeta(); window.scrollTo(0, 0);
       // the starting position and the goal: "even" (openings), "mate" or "keep" (stay clearly winning)
-      let fen0, pre = [], goal, N, intro, you, base = null, lineN = "";
+      let fen0, pre = [], goal, N, intro, you, base = null, lineN = "", answer = null;
       if (O) {
         const li = Math.floor(Math.random() * O.lines.length), ln = lesOpLine(O, li), g = new Chess();
         ln.u.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }));
@@ -28,7 +28,7 @@
       } else {
         const p = lesPick(id, 1, lesLevel(id) - 150)[0]; if (!p) { lesHome(id); return; }
         const g = new Chess(p.f); p.m.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }));
-        fen0 = p.f; pre = [p.m[0]]; you = new Chess(p.f).turn() === "w" ? "b" : "w";
+        fen0 = p.f; pre = [p.m[0]]; answer = p.m[1]; you = new Chess(p.f).turn() === "w" ? "b" : "w";
         goal = g.in_checkmate() ? "mate" : "keep"; N = goal === "mate" ? Math.ceil(p.m.length / 2) + 4 : 10;
         intro = `A real position from a Lichess game. Use what you learned in this lesson, then ${goal === "mate" ? `give checkmate within ${N} moves` : "keep your advantage for 10 moves"} against the bot.`;
         // how good the position is once the idea is found: the bar for "kept it"
@@ -71,11 +71,14 @@
         if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you cash in an idea.") : end(false, w >= 50 ? "You're still a little better, but most of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
         return w >= 35 ? end(true, w >= 60 ? "You came out of the opening ahead. Nicely played." : "You came out of the opening fine. The game is level or better.") : end(false, "You fell behind in these 10 moves. Look back at the lesson's plan: develop, castle, and don't leave pieces loose.");
       };
-      const botTurn = async () => {
-        B.lock = true; const fen = B.game.fen(); const res = await think(fen); if (!live() || over) return;
+      // first = your first move, when you start: the bot hasn't thought yet, so the engine looks before and after that move
+      const botTurn = async first => {
+        B.lock = true; const fen = B.game.fen(), same = first ? await lesSame(first.fen, B.game) : null; if (!live() || over) return;
+        const res = await think(fen); if (!live() || over) return;
         const u = res && res.best || (B.game.moves({ verbose: true })[0] || {}).from; if (!u) return settled();
         // the coach speaks up when your last move gave a lot away
-        if (prev && res) { const was = ccWin(ccCp(prev.res.score)), now = ccWin(ccCp(-res.score)); if (was - now >= 20) { const why = lesWhyBad(prev.fen, prev.u, { a: prev.res, b: res }); say(`${why || "That move gave a lot away."} Keep going.`); } }
+        const chk = same && same.a && same.b ? { ...first, a: same.a, b: same.b } : prev && res ? { fen: prev.fen, u: prev.u, a: prev.res, b: res } : null;
+        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} Keep going.`); } }
         await new Promise(go => ctx.t(go, 350)); if (!live() || over) return;
         lesPlay(B, u); if (settled()) return;
         prev = res && res.pv && res.pv[1] ? { fen: B.game.fen(), res: { best: res.pv[1], pv: res.pv.slice(1), score: -res.score } } : null;
@@ -84,10 +87,11 @@
       };
       B.onMove = m => {
         if (over) return; k++; left();
+        let first = null; if (k === 1 && !prev && ccUci(m) !== answer) { B.game.undo(); first = { fen: B.game.fen(), u: ccUci(m) }; B.game.move(m); }
         if (prev) prev.u = ccUci(m); // prev.fen is the position before this move
         if (settled()) return;
         if (k >= N && goal !== "mate") { B.lock = true; return judge(); }
-        botTurn();
+        botTurn(first);
       };
       lesInput(B); lesDraw(B); left();
       if (pre.length) { await lesRun(B, pre, 0, 700); if (!live() || over) return; }

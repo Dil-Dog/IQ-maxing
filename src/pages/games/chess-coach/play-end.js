@@ -34,7 +34,7 @@
         C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
         const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: myElo(), after: myElo(), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
         C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-        C.cur = null; record("coach", myElo(), "hi"); meta();
+        curGone(); record("coach", myElo(), "hi"); meta();
         if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {

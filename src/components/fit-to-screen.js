@@ -4,7 +4,7 @@
 /* v91: fit every game to the phone screen. The main board, plates and number pads shrink when the game
    runs past the bottom of the screen, and the board (then the pad) grows to fill empty space below. */
 (() => {
-  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .mx, .fopts, .rot";
+  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .les .board, .mx, .fopts, .rot";
   const PLATE = ".digit.plate, .prob.plate, .inkword.plate, .stage > .seq";
   const PAD = ".kpad, .cpad";
   const HEAD = ".timerbar, .status, .combo, .lvstrip, .nbar, .modes, .gaps";

@@ -94,7 +94,8 @@ HOME_FILES = ["chess.js", "fonts/Archivo-400.woff2", "fonts/IBMPlexMono-400.woff
 
 def service_worker():
     blobs = [open(os.path.join(ROOT, f), "rb").read() for f in HOME_FILES]
-    ver = hashlib.sha1(b"".join(blobs)).hexdigest()[:10]  # changes whenever any file changes, so phones update
+    worker = (read("home-app/sw.js") + read("home-app/sw-push.js")).encode()
+    ver = hashlib.sha1(b"".join(blobs) + worker).hexdigest()[:10]  # changes whenever any file, or the worker itself, changes
     fp = lambda b: hashlib.sha1(b).hexdigest()[:12]  # each file's fingerprint: the worker checks what it downloads
     # the page is saved once, as "./" (the worker answers index.html with it too)
     core = [["./" if f == "index.html" else f, len(b), fp(b)] for f, b in zip(HOME_FILES, blobs)]

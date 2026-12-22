@@ -13,7 +13,7 @@ function ccGood(fen, u, pv, score, o = {}) {
     return k === 2 ? "Checkmate next move, whatever they do." : `It leads to checkmate in ${k} moves, whatever they do.`;
   }
   const line = pv && pv[0] === u ? pv : [u], M = cxMotifs(fen, u); if (!M) return "";
-  const L = cxLine(fen, line, 6), win = cxWins(L, opp), m = M.m;
+  const L = cxLine(fen, line, 6), win = o.sure || cxBacked(L, fen, score) ? cxWins(L, opp) : "", m = M.m;
   const g0 = new Chess(fen), B0 = cxGrid(g0), me = g0.turn();
   const after = new Chess(fen); cxPlay(after, u); const B1 = cxGrid(after);
   // a recapture only wins back what was just taken
@@ -25,7 +25,7 @@ function ccGood(fen, u, pv, score, o = {}) {
   if (M.pin && win && (vs === M.pin.sq || vp === M.pin.p) && hit(M.pin.p)) return `The ${CC_PN[M.pin.p]} can't move without exposing the ${CC_PN[M.pin.to]} behind it. It ${win}.`;
   if (M.disc && win && (M.disc.p === "k" || vs === M.disc.sq) && vp !== "p") return `It steps out of the way, so the ${CC_PN[M.disc.by]} behind it ${M.disc.p === "k" ? "gives check" : `hits the ${CC_PN[M.disc.p]}`}. It ${win}.`;
   if (M.took && win) {
-    if (M.took.loose && L.best && L.best.sq === M.took.sq) return `It takes the ${CC_PN[M.took.p]} for free.`;
+    if (L.best && L.best.sq === M.took.sq && L.net >= CX_V[M.took.p] && !after.moves({ verbose: true }).some(x => x.to === m.to)) return `It takes the ${CC_PN[M.took.p]} for free.`;
     if (L.best && L.best.sq !== M.took.sq && L.net >= 2) return `It starts a chain of moves that ${win}.`;
     return `It ${win}.`;
   }

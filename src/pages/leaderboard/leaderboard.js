@@ -60,8 +60,8 @@
       }));
       const P = Object.create(null); // no built-in names: a player can be called "constructor"
       d.rows.forEach(r => {
+        const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return; // not one of today's six (a rated Mate Finder puzzle)
         const p = P[r.name] || (P[r.name] = { name: r.name, me: r.me, fr: r.fr, g: {} });
-        const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return;
         const c = p.g[gi]; if (!c || r.place < c.place || (r.place === c.place && r.n > c.n)) p.g[gi] = r;
       });
       if (t0 === "fr" && m) { // friends with no scores today still get a plate (all dashes)

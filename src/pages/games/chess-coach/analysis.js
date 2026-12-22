@@ -4,6 +4,8 @@
 // general advice lines: said once per side in a review, not on every move
 const CC_ONCE = /^(It brings the king|It pushes the pawn toward|It trades|It's a check that|It castles)/;
 // full game analysis
+// how a won position ended in a draw by rule, said on the last two moves (true whoever made the final move)
+const DRAWN = { "Threefold repetition": "The same position came up three times, so the game is a draw.", "50-move rule": "There were fifty moves without a capture or a pawn move, so the game is a draw." };
 // end = { res, why }: how the game finished, for the story
 async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
   const n = movs.length, N = n + 1;
@@ -99,7 +101,8 @@ async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
       // what goes wrong, read off the board and the engine line
       const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
       let bad = BAD.t;
-      if (i === n - 1 && end && end.why === "Threefold repetition" && wB > 65) bad = "This repeats the position a third time, so the game is a draw.";
+      // the last move, or the one that let the other side make it: say the game was drawn (v178)
+      if (i >= n - 2 && end && wB > 65 && DRAWN[end.why]) bad = DRAWN[end.why];
       if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/ was better:|^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
       const said = / was better:|^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
@@ -141,7 +144,8 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, san
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
   const end = yv(ev[n]), res = fin && fin.res, over = fin && fin.why || "";
-  const last = res === "draw" && n ? yv(ev[n - 1]) : end; // a drawn position scores 0, so look one move earlier
+  // a drawn position scores 0, and so does the one before it when the next move can draw: look back up to two moves (v178)
+  const last = res === "draw" && n ? [ev[n - 1], ev[Math.max(0, n - 2)]].map(yv).sort((a, b) => Math.abs(b) - Math.abs(a))[0] : end;
   const by = { Stalemate: "by stalemate", "Threefold repetition": "because the same position came up three times", "50-move rule": "by the 50-move rule" }[over];
   if (res === "draw" && last > 250) parts.push(`You were winning, but the game was drawn${by ? " " + by : ""}.`);
   else if (res === "draw" && last < -250) parts.push("You were losing, but you saved a draw.");

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Settings > Data: "Reset all progress" (v169; it used to be a small link at the bottom of the Games list).
+   Settings > Data: "Erase all progress" (v169; it used to be a small link at the bottom of the Games list).
    Tapping it opens a confirm card that says exactly what will be erased; only "Erase everything" erases.
 */
 (() => {
@@ -16,7 +16,11 @@
       <p class="rsttip">Save a backup first if you might want it back.</p>
       <div class="rstkeys"><button type="button" data-rst="no">Cancel</button><button type="button" class="rstyes" data-rst="yes">Erase everything</button></div></div>`;
     const close = () => { removeEventListener("keydown", esc, true); box.remove(); };
-    const esc = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const esc = e => {
+      if (!box.isConnected) { close(); return; } // the card went away with its screen
+      if (e.key === "Escape") { e.stopPropagation(); close(); }
+      if (e.key === "Tab") { e.preventDefault(); const k = [...box.querySelectorAll("button")], i = k.indexOf(document.activeElement); k[i === 0 ? 1 : 0].focus(); } // the keyboard stays on the card
+    };
     addEventListener("keydown", esc, true);
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-rst]"); if (!b && e.target !== box) return;

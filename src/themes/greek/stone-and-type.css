@@ -34,3 +34,8 @@ html[data-skin]:not(#x) .grow{background:var(--wear,none),var(--panel)!important
 /* Dylan 2026-11-29 ("the font here hasn't changed"): body text in a classical serif too, Cinzel for small labels */
 html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Georgia,serif;--f-mono:"Alegreya",Georgia,serif}
 html[data-skin]:not(#x) body{font-family:var(--f-body)!important;font-variant-numeric:lining-nums tabular-nums}
+/* the plaques stay pale in dark mode, so their words stay dark (v178) */
+html[data-skin][data-theme="dark"]:not(#x) :is(.browse,.dkey) :is(b,span,.arw){color:#3B3428!important}
+/* Series: the two key bands sit nearer the edges, clear of the numbers; short screens drop the bands */
+html[data-skin]:not(#x):not(#y) .seq{background:var(--c-bandd) 0 3px/16px 10px repeat-x,var(--c-bandd) 0 calc(100% - 7px)/16px 10px repeat-x,var(--wear,none),var(--c-plaque)!important}
+@media (max-height:600px){html[data-skin]:not(#x):not(#y) :is(.plate,.seq){background:var(--wear,none),var(--c-plaque)!important}}

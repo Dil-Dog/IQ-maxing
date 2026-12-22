@@ -4,12 +4,13 @@
    file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= LESSONS: Try and Test ================= */
-    // pick n puzzles nearest a rating that this player hasn't had in this lesson lately, easiest first
+    // pick n puzzles near a rating, easiest first: new ones within 250 points, then the ones seen longest ago, then further away.
+    // The last 5 seen come back only when nothing else is left.
     function lesPick(id, n, target) {
-      const r = lesRec(id), pz = ccLesPz(id); let used = r.u || [];
-      let free = pz.filter(p => !used.includes(p.i)); if (free.length < n) { used = []; free = pz; }
-      const got = free.slice().sort((a, b) => Math.abs(a.r - target) - Math.abs(b.r - target)).slice(0, n).sort((a, b) => a.r - b.r);
-      r.u = used.concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
+      const r = lesRec(id), used = r.u || [], just = used.slice(-5);
+      const rank = p => { const off = Math.abs(p.r - target), ago = used.lastIndexOf(p.i); return just.includes(p.i) ? 3e6 + off : off > 250 ? 1e6 + off : ago < 0 ? off : 1e5 + ago; };
+      const got = ccLesPz(id).slice().sort((a, b) => rank(a) - rank(b)).slice(0, n).sort((a, b) => a.r - b.r);
+      r.u = used.filter(i => !got.some(p => p.i === i)).concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
     }
     function lesQuiz(id, mode) {
       if (mode !== "test" && CC_LES_OPEN[id]) return lesOpen(id, "try", 0); // opening lessons: Try means playing the lines

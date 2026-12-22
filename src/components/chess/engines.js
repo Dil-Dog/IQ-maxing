@@ -41,6 +41,8 @@ const Eng = {
   },
   // slot: index of a preferred worker (keeps one worker for the live game)
   async run(q, slot) {
+    // a finished game (mate or stalemate) has no move to find, and Stockfish never answers: answer here (v178)
+    if (q.op === "think") { const g = new Chess(q.fen); if (!g.moves().length) return { best: null, score: g.in_check() ? -30000 : 0, pv: [], depth: 0 }; }
     if (q.op === "think" && (q.an || q.sf) && await SFE.init()) { try { return await SFE.go(q, slot); } catch (e) {} }
     await this.init();
     if (this.local) return this.runLocal(q);

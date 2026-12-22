@@ -27,26 +27,28 @@
         show(); btns.onclick = e => { const n = e.target.closest("[data-n]")?.dataset.n; if (n === "again") { SFX.p("mate.select"); show(); } else go(n); };
       } else if (s.y) {
         // your turn: find the planned line; the replies play by themselves
-        const line = s.y.split(" "); let k = 0, miss = 0;
-        const done = () => { B.lock = true; st.className = "status good"; st.textContent = "Well found"; SFX.p("mate.mate"); after(); nav(); };
+        const line = s.y.split(" "), mateNow = line.length === 1 && ccMate(lesLineScore(s.f, line)); let k = 0, miss = 0;
+        const done = other => { B.lock = true; st.className = "status good"; st.textContent = "Well found"; SFX.p("mate.mate"); after(); if (other) say(other); nav(); };
         btns.innerHTML = `${i ? `<button class="btn" data-n="prev">Back</button>` : ""}<button class="btn" data-n="show">Show me</button>`;
         B.onMove = async m => {
           B.game.undo(); const fen0 = B.game.fen(); B.game.move(m);
           const exact = ccUci(m) === line[k] || (k === line.length - 1 && B.game.in_checkmate());
           if (exact) {
-            k++; if (k >= line.length) return done();
+            // a different mate than the lesson's is right too, but the lesson's words are about its own move
+            const other = ccUci(m) !== line[k] ? lesWhyGood(fen0, [ccUci(m)]) : "";
+            k++; if (k >= line.length) return done(other);
             B.lock = true; st.className = "status"; st.textContent = "";
             await lesRun(B, [line[k]], 0, 500); k++; B.lock = false; if (!live()) return;
             if (k >= line.length) return done(); return;
           }
           B.lock = true; st.className = "status"; st.textContent = "Checking…";
           const S = s.free ? { ok: false } : await lesSame(fen0, B.game); if (!live()) return;
-          if (S.ok && line.length === 1) return done();
-          if (S.ok) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
+          // the lesson's words are about its own move, so another good move is told so; on a mate board only mate counts
+          if (S.ok && !mateNow) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
           else {
             // the coach says what the move allows or misses, then points back to the lesson's idea
             miss++; SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not quite";
-            const why = lesWhyBad(fen0, ccUci(m), S, line.slice(k));
+            const why = S.ok ? "" : lesWhyBad(fen0, ccUci(m), S, line.slice(k));
             say(`${why ? why + " " : ""}${miss > 1 ? `${l.look} Start with the piece that's lit up.` : l.look}`);
           }
           ctx.t(() => { B.game.undo(); B.last = null; B.hl = miss > 1 ? [line[k].slice(0, 2)] : []; lesDraw(B); B.lock = false; }, 700);

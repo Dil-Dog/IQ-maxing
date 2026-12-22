@@ -67,9 +67,9 @@ document.addEventListener("click", e => {
 }, true);
 
 
-function progNote() { return Store.full ? "Not saving: this phone's storage is full. Free some space, then play a round." : Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
+function progNote() { return Store.unsaved ? "Not saving: this phone's storage is full. Free some space, then play a round." : Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
 function saveWarn() {
-  if (Store.full) return `<div class="swarn" role="note"><span><b>Progress isn't being saved.</b> This phone's storage is full. Free some space, then play a round.</span></div>`;
+  if (Store.unsaved) return `<div class="swarn" role="note"><span><b>Progress isn't being saved.</b> This phone's storage is full. Free some space, then play a round.</span></div>`;
   if (!Store.ro || window.IQM_HOME) return "";
   return `<div class="swarn" role="note"><span><b>Progress isn't saved here.</b> This shared view can't save to your account, so scores and days played can reset when you close it.</span><button type="button" class="btn" data-savewarn>Save backup</button></div>`;
 }

@@ -26,7 +26,7 @@
     set(v) { S().skin = v; Store.commit(); preview = false; G.paint(); },
     preview(v) { preview = v; G.paint(); },
     sheet() {
-      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet";
+      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet gksheet";
       s.innerHTML = `<div class="in" role="dialog" aria-label="Trial 01 reward"><span class="eb">Trial 01 · ${w ? "cleared" : "reward"}</span><h3>The Greek theme</h3><div class="gkrv" aria-hidden="true">${REWARD}</div>
         <p>${w ? "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. It's yours to keep. You can switch it any time in Settings under Theme."
                : "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. Clear Trial 01 to unlock it."}</p>

@@ -8,7 +8,7 @@
     let reg = null, had = !!navigator.serviceWorker.controller, want = false;
     const inGame = () => (typeof App !== "undefined" && !!App.current) || (typeof GAMES !== "undefined" && GAMES.some(g => g.id === location.hash.slice(1)));
     // typing something, or Settings open: the reload waits, so nothing typed is lost
-    const busy = () => { const s = document.getElementById("sheet"); return (s && !s.hidden) || [...document.querySelectorAll("input,textarea")].some(x => x === document.activeElement || (x.type !== "range" && x.type !== "checkbox" && !x.readOnly && x.value && x.offsetParent !== null)); };
+    const busy = () => { const s = document.getElementById("sheet"), asked = s && s.dataset.updating; return (s && !s.hidden && !asked) || !!document.querySelector(".rstask") || [...document.querySelectorAll("input,textarea")].some(x => x === document.activeElement || (x.type !== "range" && x.type !== "checkbox" && !x.readOnly && x.value && x.offsetParent !== null)); };
     let again = null;
     const go = () => { if (!want || inGame()) return; if (busy()) { clearTimeout(again); again = setTimeout(go, 2000); return; } want = false; location.reload(); };
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { want = true; setTimeout(go, bar ? 900 : 0); } had = true; });
@@ -41,9 +41,9 @@
         hideT = setTimeout(hide, 2600);
       }
     };
-    navigator.serviceWorker.addEventListener("message", e => { const d = e.data || {}; if (d.t !== "upd" || !had) return; if (d.fail) hide(); else show(Math.max(0, Math.min(1, d.p || 0)), !!d.ready); });
+    navigator.serviceWorker.addEventListener("message", e => { const d = e.data || {}; if (d.t !== "upd" || !had) return; if (d.fail) { hide(); const s = document.getElementById("sheet"), m = s && s.dataset.updating && s.querySelector("#ver .vermsg"); if (m) { delete s.dataset.updating; m.textContent = "The update didn't finish. Try again in a few minutes."; } } else show(Math.max(0, Math.min(1, d.p || 0)), !!d.ready); });
     addEventListener("hashchange", () => setTimeout(() => { if (inGame()) { if (bar) bar.hidden = true; } else if (now != null) show(now, false); go(); }, 50));
-    window.IQM_checkUpdate = () => reg ? reg.update().then(() => !!(reg.installing || reg.waiting)) : Promise.resolve(false);
+    window.IQM_checkUpdate = () => { if (!reg) return Promise.resolve(false); const was = reg.active; return reg.update().then(() => !!(reg.installing || reg.waiting) || want || reg.active !== was); }; // a quick update may be in already
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => { reg = r; }).catch(() => {}));
     document.addEventListener("visibilitychange", () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
   }

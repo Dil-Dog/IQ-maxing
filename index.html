@@ -1581,6 +1581,15 @@ html.lay-d .cat{margin-top:22px}
 .cclesl{flex-wrap:wrap;justify-content:flex-start}
 @media (max-width:380px){.lesseg span{padding:4px 4px;letter-spacing:.04em;font-size:8px}.lespv{padding:9px 8px 11px}}
 html[data-skin=greek] .lespv b{font-size:12px;letter-spacing:0}
+/* small phones: a tighter coach card, so the board can stay big (fit-to-screen.js shrinks it to fit) */
+@media (max-width:699px) and (max-height:700px){
+html .stage .les{gap:8px}
+html .stage .les .coachcard{padding:9px 12px;gap:9px}
+html .stage .les .coachcard .ccoach-av{width:32px;height:32px}
+html .stage .les .coachcard p{margin-top:2px;font-size:13px;line-height:1.32}
+html .stage .les .status{margin:0;min-height:18px;padding:0}
+html .stage .les .lesnav .btn{padding-block:8px}
+}
 .ccs{display:flex;flex-direction:column;gap:16px}
 .ccs .cslbl{font-family:var(--f-mono);font-size:12px;line-height:1.4;color:var(--muted);letter-spacing:0;text-transform:none}
 .ccs .cslbl i{font-style:normal;color:var(--red)}
@@ -2232,11 +2241,17 @@ function fixRules128(d) {
   ["sequence", "span.fwd", "span.back"].forEach(k => { const st = d.stats[k]; if (st && st.best != null) { st.oldBest = st.best; st.best = null; } });
   d.rs128 = 1; return true;
 }
-/* Symbol Code became the 90-second SDMT: its old points rounds move to their own key (codingPts). */
+/* Symbol Code became the 90-second SDMT in v88 (2026-11-28): the points rounds from before live under their own key
+   (codingPts). Sorted by date, so it can run any number of times, and it also brings back 90-second rounds that v177 moved away. */
+const SDMT_AT = 1795840354000;
 function fixSdmt(d) {
-  if (!d || !d.stats || d.sdmt) return false;
-  if (d.stats.coding) { d.stats.codingPts = d.stats.coding; delete d.stats.coding; }
-  d.sdmt = 1; return true;
+  if (!d || !d.stats) return false;
+  const st = d.stats, h = k => (st[k] && st[k].hist) || [], old = e => e[0] < SDMT_AT;
+  const wrong = h("coding").some(old) || h("codingPts").some(e => !old(e)), had = d.sdmt; d.sdmt = 1;
+  if (!wrong) return !had;
+  const all = [...new Map(h("codingPts").concat(h("coding")).map(e => [e[0], e])).values()].sort((x, y) => x[0] - y[0]);
+  const put = (k, es) => { if (es.length) st[k] = { plays: es.reduce((a, e) => a + histN(e), 0), best: Math.max(...es.map(histBest)), hist: es }; else delete st[k]; };
+  put("codingPts", all.filter(old)); put("coding", all.filter(e => !old(e))); return true;
 }
 /* v175: N-Back's best is the best round by rank (n-back.js), so a 3-back round at 0% no longer hides a perfect 2-back one.
    Bests saved before v175 are looked up again from the saved rounds. */
@@ -2267,17 +2282,20 @@ function mergeCoach(a, b, aNewer) {
   out.games = newestFirst(unionBy(hi.games, lo.games, g => g.id)).slice(0, 30);
   if (n(a) || n(b)) { const top = n(a) === n(b) ? hi : n(a) > n(b) ? a : b, other = top === a ? b : a; // more ranked games = further along
     out.rk = Object.assign({}, top.rk, { hist: newestFirst(unionBy(top.rk.hist, other.rk && other.rk.hist, g => g.id)).slice(0, 200) }); }
-  out.cur = mergeCur(a.cur, b.cur, new Set(out.games.concat(out.rk && out.rk.hist || []).map(g => g.id)));
+  if (a.gone || b.gone) out.gone = [...new Set((a.gone || []).concat(b.gone || []))].sort((x, y) => y - x).slice(0, 100); // games over or dropped
+  out.cur = mergeCur(a.cur, b.cur, new Set(out.games.concat(out.rk && out.rk.hist || []).map(g => g.id).concat(out.gone || [])));
   if (a.les || b.les) { out.les = {}; // lessons: keep every pass, whichever device it was on
     new Set(Object.keys(a.les || {}).concat(Object.keys(b.les || {}))).forEach(k => { const x = (hi.les || {})[k], y = (lo.les || {})[k], z = Object.assign({}, y, x);
       if (x && y) ["s", "t", "p", "n", "b", "w"].forEach(f => { if (x[f] != null || y[f] != null) z[f] = Math.max(+x[f] || 0, +y[f] || 0); }); out.les[k] = z; }); }
   return out;
 }
-function mergeProgress(local, cloud, since) {
+// recheck (v178): two devices can write to the cloud at the same moment, and the later one wipes the earlier one's round. So every single
+// round this device still has is compared with the cloud's list, also the ones it had already sent
+function mergeProgress(local, cloud, since, recheck) {
   const copy = o => JSON.parse(JSON.stringify(o)), L = copy(local), C = copy(cloud), ep = d => d.epoch || 0;
   // an older copy is brought up to date first (migrations.js), so joining it can't undo or repeat a one-time change
   if (L.rs128 || C.rs128) { fixRules128(L); fixRules128(C); }
-  if (L.sdmt || C.sdmt) { fixSdmt(L); fixSdmt(C); }
+  fixSdmt(L); fixSdmt(C);
   // epoch = the last time a player erased or restored everything: that copy is the base, and older rounds stay gone
   const flip = ep(L) > ep(C), base = flip ? L : C, add = flip ? C : L;
   const from = Math.max(flip ? 0 : since || 0, ep(base)), played = Object.keys(add.stats || {}).length > 0;
@@ -2285,21 +2303,25 @@ function mergeProgress(local, cloud, since) {
   // settings and small things: the copy changed last wins, but a brand-new device never overrules the account
   const KEEP = ["stats", "days", "act", "chess", "coach", "levels", "trials", "rs128", "sdmt", "epoch"], out = Object.assign({}, base);
   if (addWins) Object.keys(add).forEach(k => { if (!KEEP.includes(k)) out[k] = k === "modes" ? Object.assign({}, base.modes, add.modes) : add[k]; });
-  out.stats = base.stats || {}; out.act = base.act; const newer = {};
+  // Mate Finder: the copy with more rated puzzles is further along, so its rating stays (a tie: the one played last)
+  const rated = d => ((d.stats || {}).mate || {}).plays || 0, ahead = rated(add) - rated(base);
+  out.stats = base.stats || {}; out.act = base.act || (Object.keys(out.stats).length ? undefined : {}); const newer = {}, back = []; // back: the days of the rounds that are added
   Object.entries(add.stats || {}).forEach(([k, st]) => {
     const B = out.stats[k], have = new Set(((B && B.hist) || []).map(e => e[0]));
-    // a device that never synced has no "since": every round counts that the cloud doesn't already hold, alone or inside a merged block
-    const inBlock = e => since == null && ((B && B.hist) || []).some(h => h[2] && e[0] >= (h[4] || h[0]) && e[0] <= h[0]);
-    const fresh = (st.hist || []).filter(e => (e[4] || e[0]) > from && !have.has(e[0]) && !inBlock(e)); if (!fresh.length) return;
-    newer[k.split(".")[0]] = lastT(st) > lastT(B);
+    // is this round already in the cloud, inside a merged block? (a device that never synced has no "since", so every round is checked)
+    const inBlock = e => ((B && B.hist) || []).some(h => h[2] && e[0] >= (h[4] || h[0]) && e[0] <= h[0]);
+    // (an empty cloud copy without an epoch was erased by an old version: nothing goes back in)
+    const old = recheck && !flip && (ep(C) > 0 || Object.keys(C.stats || {}).length > 0);
+    const fresh = (st.hist || []).filter(e => !have.has(e[0]) && ((e[4] || e[0]) > from ? since != null || !inBlock(e) : old && !e[2] && e[0] > ep(base) && !inBlock(e))); if (!fresh.length) return;
+    newer[k] = lastT(st) > lastT(B);
     const T = out.stats[k] = B || { plays: 0, best: null, hist: [] }, dir = (gameById(k.split(".")[0]) || {}).dir;
     fresh.forEach(e => { T.plays += histN(e); if (betterScore(k, histBest(e), T.best)) T.best = histBest(e);
-      if (out.act) { const d = todayKey(new Date(e[0])); out.act[d] = (out.act[d] || 0) + histN(e); } });
+      const d = todayKey(new Date(e[0])); back.push(d); if (out.act) { out.act[d] = (out.act[d] || 0) + histN(e); } });
     T.hist = compactHist(T.hist.concat(fresh).sort((x, y) => x[0] - y[0]), dir, k);
   });
-  out.days = [...new Set((base.days || []).concat((add.days || []).filter(d => d >= todayKey(new Date(from)))))].sort();
+  out.days = [...new Set((base.days || []).concat(back, ep(L) !== ep(C) ? [] : (add.days || []).filter(d => d >= todayKey(new Date(from)))))].sort();
   if (ep(L) !== ep(C)) { out.updated = Math.max(L.updated || 0, C.updated || 0); return out; }
-  if (newer.mate) out.chess = add.chess;
+  if (ahead > 0 || (!ahead && newer.mate)) out.chess = add.chess;
   if (newer.nback) out.levels = add.levels;
   out.coach = mergeCoach(add.coach, base.coach, addWins || !!newer.coach);
   const a = add.trials || {}, b = base.trials || {}, t = Object.assign({}, b, addWins ? a : {});
@@ -2320,16 +2342,20 @@ const Store = {
   // full: the phone refused to save (its storage is full), so Settings and Today can say so
   full: false,
   saveLocal() {
+    if (OtherCopies.swapped()) return;
     OtherCopies.take(); // another open copy of the app may have saved since (other-copies.js)
     try { localStorage.setItem("iqmax.v1", JSON.stringify(this.data)); OtherCopies.mark(); this.setFull(false); } catch (e) { this.setFull(true); }
   },
+  // rounds that are nowhere but on this screen: the phone refused to save, and the account does not have them either
+  get unsaved() { return this.full && (!this.synced || this.dirty); },
   setFull(v) { if (this.full === v) return; this.full = v; App.renderSync(); },
   /* v175: the cloud copy is always read before it is replaced. If it changed since this device last saw it (another
      device, or a brand-new browser that hasn't loaded it yet), the two are merged (merge.js). Nothing is sent until that
      read works; a failed one is tried again later. "iqmax.sync" remembers the last copy both sides agreed on:
      seen = its "updated" stamp, at = when (rounds after it are the ones the cloud doesn't have). */
   sync: { seen: null, at: null, id: null }, busy: false, dirty: false, retry: null,
-  agreed(stamp, at) { this.sync = { seen: stamp, at, id: this.sync.id }; try { localStorage.setItem("iqmax.sync", JSON.stringify(this.sync)); } catch (e) {} },
+  mine: false, // true once this browser's progress is known to belong to this account
+  agreed(stamp, at) { this.mine = true; this.sync = { seen: stamp, at, id: this.sync.id }; try { localStorage.setItem("iqmax.sync", JSON.stringify(this.sync)); } catch (e) {} },
   push() {
     if (!this.ref) return;
     this.dirty = true; if (this.busy) return; this.busy = true;
@@ -2342,7 +2368,7 @@ const Store = {
       while (this.dirty) {
         this.dirty = false;
         const snap = await this.late(this.ref.get()), cloud = snap.exists ? snap.data() : null, stamp = cloud ? cloud.updated || 0 : null;
-        if (cloud && stamp !== this.sync.seen) this.adopt(mergeProgress(this.data, cloud, this.sync.at), cloud);
+        if (cloud && stamp !== this.sync.seen) this.adopt(mergeProgress(this.data, cloud, this.sync.at, this.mine), cloud);
         if (cloud && stamp === (this.data.updated || 0) && !this.ahead) { this.agreed(stamp, Date.now()); this.good(); continue; }
         const body = JSON.parse(JSON.stringify(this.data)), at = Date.now();
         await this.late(this.ref.set(body));
@@ -2351,10 +2377,10 @@ const Store = {
     } catch (e) {
       const c = e && e.code; this.dirty = true;
       if (c === "invalid_argument" || c === "not_granted" || c === "permission_denied" || c === "not_writer") { this.ro = true; this.synced = false; App.renderSync(); }
-      else this.retry = setTimeout(() => this.push(), 20000);
+      else { this.retry = setTimeout(() => this.push(), 20000); if (this.full) App.renderSync(); }
     }
   },
-  good() { const was = this.synced; this.ro = false; this.synced = true; if (!was) App.renderSync(); },
+  good() { const was = this.synced; this.ro = false; this.synced = true; if (!was || this.full) App.renderSync(); },
   // put a merged copy in place. A game on screen holds on to parts of the old one (the chess coach's data, a running
   // Trial), so those objects are refilled instead of swapped, and a game being played right now stays as it is.
   adopt(next, cloud) {
@@ -2383,7 +2409,8 @@ const Store = {
       const id = await user.id(); if (!id) { this.ro = true; App.renderSync(); return; }
       this.ref = db.collection("data/users/" + id).doc("progress");
       try { this.sync = JSON.parse(localStorage.getItem("iqmax.sync")) || this.sync; } catch (e) {}
-      if (OtherCopies.account(id)) return; // someone else's progress was here: swapped, and the page reloads
+      this.mine = this.sync.id === id;
+      if (OtherCopies.account(id)) { this.ref = null; return; } // someone else's progress was here: swapped, and the page reloads
       document.addEventListener("visibilitychange", () => { if (!document.hidden) this.push(); });
       this.push(); await this.q; App.renderSync();
     } catch (e) {}
@@ -2397,6 +2424,12 @@ const OtherCopies = {
   now() { try { return localStorage.getItem("iqmax.w"); } catch (e) { return null; } },
   // called right after this copy has saved
   mark() { this.w = this.me + "." + ++this.n; this.at = Date.now(); localStorage.setItem("iqmax.w", this.w); },
+  // another account was opened in this browser (another tab swapped the saved progress): start again as that person, save nothing
+  swapped() {
+    let id = null; try { id = (JSON.parse(localStorage.getItem("iqmax.sync")) || {}).id; } catch (e) {}
+    if (!id || !Store.sync.id || id === Store.sync.id) return false;
+    Store.ref = null; location.reload(); return true;
+  },
   // called before saving, when another copy saves, and when the app comes back to the front
   take() {
     const w = this.now(); if (this.busy || !w || w === this.w) return false;
@@ -2411,19 +2444,23 @@ const OtherCopies = {
   },
   account(id) {
     const was = Store.sync.id; Store.sync.id = id; if (!was || was === id) return false;
+    const mine = {}, clear = () => Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => localStorage.removeItem(k));
     try {
-      const all = JSON.parse(localStorage.getItem("iqmax-aside") || "{}"), mine = {};
-      Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => { mine[k] = localStorage.getItem(k); localStorage.removeItem(k); });
+      Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => { mine[k] = localStorage.getItem(k); });
+      const all = JSON.parse(localStorage.getItem("iqmax-aside") || "{}"); clear();
       const back = all[id]; delete all[id]; all[was] = mine;
       Object.entries(back || {}).forEach(([k, v]) => localStorage.setItem(k, v));
       if (!back) localStorage.setItem("iqmax.sync", JSON.stringify({ seen: null, at: null, id }));
       localStorage.setItem("iqmax-aside", JSON.stringify(all));
-    } catch (e) { return false; }
+    } catch (e) { // no room to put the first person's progress aside: put it back, and don't connect it to this account
+      try { if (mine["iqmax.v1"]) clear(); Object.entries(mine).forEach(([k, v]) => localStorage.setItem(k, v)); } catch (x) {}
+      Store.sync.id = was; Store.ref = null; Store.ro = true; App.renderSync(); return true;
+    }
     location.reload(); return true;
   },
   init() {
     this.w = this.now();
-    const look = () => { if (this.take()) { applyTheme(); if (!App.current) App.route(); } };
+    const look = () => { if (this.swapped()) return; if (this.take()) { applyTheme(); if (!App.current) App.route(); } };
     addEventListener("storage", e => { if (e.key === "iqmax.w") look(); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
   }
@@ -2673,10 +2710,10 @@ G({
       }, 550);
     }
     function showSolution() {
-      game = new Chess(P.f); last = null; draw(); locked = true; buttons(["next"]);
+      const g0 = game = new Chess(P.f); last = null; draw(); locked = true; buttons(["next"]);
       status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "));
       const step = FX.ok() ? 1300 : 900;
-      P.s.forEach((u, i) => { ctx.t(() => mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0), 400 + i * step); ctx.t(() => { last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * step + (FX.ok() ? 600 : 0)); });
+      P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * step); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * step + (FX.ok() ? 600 : 0)); });
     }
     function mvArrow(f, t, mine) {
       if (!FX.ok()) return; const a = sqEl(f), b = sqEl(t); if (!a || !b) return; const R = bd.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
@@ -3274,6 +3311,8 @@ const Eng = {
   },
   // slot: index of a preferred worker (keeps one worker for the live game)
   async run(q, slot) {
+    // a finished game (mate or stalemate) has no move to find, and Stockfish never answers: answer here (v178)
+    if (q.op === "think") { const g = new Chess(q.fen); if (!g.moves().length) return { best: null, score: g.in_check() ? -30000 : 0, pv: [], depth: 0 }; }
     if (q.op === "think" && (q.an || q.sf) && await SFE.init()) { try { return await SFE.go(q, slot); } catch (e) {} }
     await this.init();
     if (this.local) return this.runLocal(q);
@@ -3802,10 +3841,12 @@ function ccBookMap() {
   // A position is named only for what has really been played (v178): the opening every book line through it shares, or
   // the line that ends there, or their family ("Sicilian Defense"), or the last opening finished on the way. After 1.e4 alone: no name.
   const at = new Map(), fam = n => ({ "Caro-Kann": "Caro-Kann Defense", "Two Knights": "Two Knights Defense", "Open Sicilian": "Sicilian Defense", English: "English Opening" })[n.split(",")[0]] || n.split(",")[0];
-  const walk = (line, f) => { const g = new Chess(), us = line.split(" "); us.forEach((u, i) => { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); f(ccKey(g.fen()), i === us.length - 1); }); };
-  const NAMED = CC_BOOK.concat([["Sicilian Defense", "e2e4 c7c5"], ["Queen's Gambit", "d2d4 d7d5 c2c4"]]);
-  for (const [name, line] of NAMED) walk(line, (k, end) => { const p = at.get(k) || { all: new Set(), end: "" }; p.all.add(name); if (end) p.end = name; at.set(k, p); });
-  for (const [, line] of NAMED) { let last = ""; walk(line, k => { const p = at.get(k), f = new Set([...p.all].map(fam)); const name = p.end || (p.all.size === 1 ? [...p.all][0] : f.size === 1 ? [...f][0] : last); if (name) last = name; if (!CC_BOOKMAP.get(k) || name) CC_BOOKMAP.set(k, { name }); }); }
+  const walk = (line, f) => { const g = new Chess(), us = line.split(" "); us.forEach((u, i) => { g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); f(ccKey(g.fen()), i === us.length - 1, i); }); };
+  const NAMED = CC_BOOK.concat([["Sicilian Defense", "e2e4 c7c5"], ["Queen's Gambit", "d2d4 d7d5 c2c4"], ["Benko Gambit", "d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6"]]);
+  // names that only become true at a later half-move than the one where the book line stands alone, and what to say until then ("" = nothing) (v178)
+  const FROM = { "Open Sicilian": [5, "Sicilian Defense"], "Sicilian Defense, Taimanov": [8, "Sicilian Defense"], "Nimzo-Indian Defense": [6, ""], "Queen's Indian Defense": [6, ""], "Four Knights Game": [6, ""], "Benko Gambit": [6, "Benoni Defense"] };
+  for (const [name, line] of NAMED) walk(line, (k, end, i) => { const p = at.get(k) || { all: new Set(), end: "" }, F = FROM[name]; p.all.add(F && i + 1 < F[0] ? F[1] : name); if (end) p.end = name; at.set(k, p); });
+  for (const [, line] of NAMED) { let last = ""; walk(line, k => { const p = at.get(k), f = new Set([...p.all].map(fam)); const name = p.end || ((p.all.size === 1 ? [...p.all][0] : f.size === 1 ? [...f][0] : "") || last); if (name) last = name; if (!CC_BOOKMAP.get(k) || name) CC_BOOKMAP.set(k, { name }); }); }
   // continuations for the bots
   CC_BOOKMAP.next = new Map();
   for (const [, line] of CC_BOOK) { const g = new Chess(); for (const u of line.split(" ")) { const k = ccKey(g.fen()); const a = CC_BOOKMAP.next.get(k) || []; if (!a.includes(u)) a.push(u); CC_BOOKMAP.next.set(k, a); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } }
@@ -5623,13 +5664,16 @@ G({
     const CS_CHEV = `<svg class="cschev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
     const csKey = (a, label, sub, id) => `<button class="cskey" data-a="${a}"><span${id ? ` id="${id}"` : ""}>${label}${sub ? `<small>${sub}</small>` : ""}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></i></button>`;
     // a key that needs a second tap, for steps that can't be undone: the first tap shows the question, 4 s later it goes back
+    let sureN = 0; // each question has its own number, so an old timer can't undo a newer question
     const csSure = (el, ask) => {
       if (el.dataset.sure) return true;
-      const was = el.innerHTML; el.dataset.sure = 1; el.innerHTML = ask; SFX.p("mate.select");
-      ctx.t(() => { if (el.isConnected && el.dataset.sure) { delete el.dataset.sure; el.innerHTML = was; } }, 4000); return false;
+      const was = el.innerHTML, n = el.dataset.sure = String(++sureN); el.innerHTML = ask; SFX.p("mate.select");
+      ctx.t(() => { if (el.isConnected && el.dataset.sure === n) { delete el.dataset.sure; el.innerHTML = was; } }, 4000); return false;
     };
     // starting a new game drops a practice game that isn't finished: ask first (v178)
     const dropAsk = el => !C.cur || C.cur.ranked || csSure(el, `Drop your game with ${esc(ccBot(C.cur.bot).name)}?<small>Tap again to start a new one</small>`);
+    // remember a game that is over or dropped, so another device's older copy can't bring it back (merge.js)
+    const curGone = () => { if (C.cur) C.gone = [C.cur.id].concat(C.gone || []).slice(0, 100); C.cur = null; };
     const coachAv = `<span class="ccoach-av" aria-hidden="true">${CC_FACE}</span>`;
     const clsMark = ccMark;
     // ---------- focus / habits ----------
@@ -5755,7 +5799,7 @@ G({
     function newGameR(id) {
       const b = ccBot(id); if (!b) return;
       const set = C.set, color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
-      C.cur = { id: Date.now(), ranked: true, pace: set.rkpace === "fast" ? "fast" : "human", bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
+      curGone(); C.cur = { id: Date.now(), ranked: true, pace: set.rkpace === "fast" ? "fast" : "human", bot: b.id, botR: b.r, color, moves: [], clock: { w: 600000, b: 600000, inc: 0, k: "10" }, watch: false, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now(), ts: Date.now() };
       Store.commit(); play(C.cur);
     }
     function finishR(G0, bot, game, res, why, you) {
@@ -5766,7 +5810,7 @@ G({
       const rec = { id: G0.id, t: Date.now(), rk: true, bot: bot.id, botR: G0.botR, color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: Math.round(old), after: Math.round(R.elo), hints: 0, takebacks: 0, saves: 0 };
       R.hist.unshift({ id: rec.id, t: rec.t, bot: bot.id, botR: G0.botR, res, why, before: rec.before, after: rec.after }); if (R.hist.length > 200) R.hist.length = 200;
       C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-      C.cur = null; record("coach", myElo(), "hi"); meta();
+      curGone(); record("coach", myElo(), "hi"); meta();
       return rec;
     }
     function overR(rec, bot, why, title) {
@@ -5780,11 +5824,14 @@ G({
       const color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
       const clk = CC_CLOCKS.find(c => c.k === set.clock) || CC_CLOCKS[0];
       const botR = bot.id === "mirror" ? myElo() : bot.r;
-      C.cur = { id: Date.now(), bot: bot.id, botR, color, moves: [], clock: clk.t ? { w: clk.t * 1000, b: clk.t * 1000, inc: clk.inc * 1000, k: clk.k } : null, watch: set.watch, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now() };
-      Store.saveLocal(); play(C.cur);
+      curGone(); C.cur = { id: Date.now(), bot: bot.id, botR, color, moves: [], clock: clk.t ? { w: clk.t * 1000, b: clk.t * 1000, inc: clk.inc * 1000, k: clk.k } : null, watch: set.watch, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now() };
+      Store.commit(); play(C.cur);
     }
     function play(G0, resignNow) {
       const bot = ccBot(G0.bot), you = G0.color, them = you === "w" ? "b" : "w";
+      // left while the coach asked "Hold on": that move is taken back, so the question isn't answered for you
+      const held = G0.hold && G0.moves.length; delete G0.hold;
+      if (held) { G0.moves.pop(); G0.takebacks++; if (G0.clock && G0.moves.length) G0.clock[you] = Math.max(1000, G0.clock[you] - G0.clock.inc); }
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
       let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
@@ -5864,12 +5911,22 @@ G({
       function analyseMine() {
         const fen = game.fen(), q = { op: "think", an: true, fen, hist: hist(), ms: 700, depth: 14 };
         pre = null; hintStage = 0;
-        preP = Eng.run(q, 1).then(r => { if (game.fen() !== fen) return null; pre = r; pre.fen = fen; evbar(r.score); return r; }).catch(() => null);
+        // r.fen says which position r is about: after a quick move it is still right for the move just played, but not for the board now
+        preP = Eng.run(q, 1).then(r => { if (!r) return null; r.fen = fen; if (game.fen() === fen) { pre = r; evbar(r.score); } return r; }).catch(() => null);
         return preP;
+      }
+      // the score of the position on the board now, from your side, or null when there's none. If a move is made meanwhile, it looks again.
+      async function scoreNow() {
+        for (let i = 0; i < 3 && live() && !over; i++) {
+          const fen = game.fen(), mine = turn() === you; let r = mine ? await preP : null;
+          if (!r || r.fen !== fen) r = await Eng.run({ op: "think", an: true, fen, hist: hist(), ms: 450, depth: 12 }, 1).catch(() => null);
+          if (game.fen() === fen) return r ? (mine ? r.score : -r.score) : null;
+        }
+        return null;
       }
       async function nudge() {
         if (!G0.watch) return;
-        const r = await preP; if (!r || !live() || over) return;
+        const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
         if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
           const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
           G0.nudged = r.fen;
@@ -5923,7 +5980,7 @@ G({
         if (G0.watch) {
           const p0 = await Promise.race([preP, new Promise(r => setTimeout(() => r(null), SFE.ok ? 1500 : 5000))]); // the engine needs longer the first time
           if (moved()) return;
-          const u = ccUci(m);
+          const u = ccUci(m); lastEval = null;
           if (p0 && p0.fen === before && u !== p0.best) {
             pending = true;
             let r2 = null; try { r2 = await Eng.run({ op: "think", an: true, fen: game.fen(), hist: hist(), ms: 450, depth: 12 }, 1); } catch (e) {}
@@ -5935,19 +5992,19 @@ G({
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
                 const why = await ccWhy(before, u, r2, p0, bot.name, ccLastCap(game, 1));
                 if (moved()) return;
-                pending = true; holding = true; G0.saves = (G0.saves || 0) + 1;
+                pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
                 say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
-                  pending = false; holding = false; lastTick = Date.now(); arrows = [];
+                  pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
                   if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
-                  say(""); draw(); botTurn();
+                  say(""); save(); draw(); botTurn();
                 };
                 return;
               }
             }
-          } else if (p0 && u === p0.best) {
+          } else if (p0 && p0.fen === before) {
             lastEval = p0.score;
             const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
             if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
@@ -6002,7 +6059,7 @@ G({
         if ((a === "hint" || a === "back") && G0.ranked) return;
         if (a === "hint") {
           if (turn() !== you || locked) return;
-          const r = await preP; if (!r || !live()) return;
+          const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
           if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r, ccLastCap(game)), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
             say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can trap a piece in front of a bigger one." : ch.k === "skewer" ? "It can attack a big piece with another one behind it." : ch.k === "disc" ? "Moving it opens a line for the piece behind it." : ch.k === "danger" ? "It's under attack." : ch.k === "back" ? "It can take back what was just captured." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
           else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r, ccLastCap(game))}`); }
@@ -6012,15 +6069,15 @@ G({
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           step++; for (let i = 0; i < n; i++) undo1();
-          G0.takebacks++; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; delete G0.hold; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (holding) return; // the coach is waiting for an answer first
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
+          const sc = await scoreNow(); if (!live() || over || holding) return;
           drawOffered = game.history().length;
-          const r = pre || await preP; const sc = r ? r.score : 0; // your side
-          if (game.history().length >= 30 && sc >= -30 && Math.abs(sc) < 120) finish("draw", "Draw agreed");
-          else say(sc < -30 ? `${bot.name} declines. ${bot.name} thinks they're better.` : `${bot.name} declines and wants to play on.`);
+          if (sc != null && game.history().length >= 30 && sc >= -30 && sc < 120) finish("draw", "Draw agreed");
+          else say(sc != null && sc < -30 ? `${bot.name} declines. ${bot.name} thinks they're better.` : `${bot.name} declines and wants to play on.`);
         }
         if (a === "resign") {
           if (!resignArm) { resignArm = true; const b = $("[data-a=resign]", stage); b.classList.add("arm"); b.innerHTML = CC_IC.resign + "<span>Resign?</span>"; b.setAttribute("aria-label", "Tap again to resign"); ctx.t(disarm, 3000); return; }
@@ -6060,7 +6117,7 @@ G({
         C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
         const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: myElo(), after: myElo(), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
         C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-        C.cur = null; record("coach", myElo(), "hi"); meta();
+        curGone(); record("coach", myElo(), "hi"); meta();
         if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {
@@ -6073,7 +6130,7 @@ G({
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(G0.moves.length ? "Welcome back. Your move." : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();
@@ -6247,7 +6304,7 @@ G({
               if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: gpos.fen(), hist: fens.slice(0, idx + 1), ms: 500, depth: 12 }); const lossW = ccWin(ccCp(R.sc[idx])) - ccWin(ccCp(-r.score)); ok = lossW < 5; }
               if (!live() || at !== idx) return;
               const msg = $(".ccoach.rv .ctxt p:nth-child(2)", stage);
-              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
+              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
               else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; ctx.t(() => { gpos.undo(); redraw(); }, 650); if (tries >= 2) showBest(); }
               return;
             }
@@ -6435,7 +6492,9 @@ G({
     // the coach's line on a wrong move: what it allows or misses. want = the planned line (uci list) from fenBefore.
     function lesWhyBad(fenBefore, u, S, want) {
       if (!S || !S.b) return "";
-      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want) } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
+      const g = new Chess(fenBefore); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
+      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.";
+      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want), sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
       try { return ccBad(fenBefore, u, { pv: S.b.pv || [], score: S.b.score }, best, {}).t || ""; } catch (e) { return ""; }
     }
     // a score for a known winning line: mate if it ends in mate, else clearly winning
@@ -6445,7 +6504,7 @@ G({
     }
     // the coach's line on a right move: what it does. line = the rest of the solution, starting with this move.
     function lesWhyGood(fen, line) {
-      try { return ccGood(fen, line[0], line, lesLineScore(fen, line), {}) || ""; } catch (e) { return ""; }
+      try { return ccGood(fen, line[0], line, lesLineScore(fen, line), { sure: 1 }) || ""; } catch (e) { return ""; }
     }
     /* ================= LESSONS: Learn ================= */
     function lesLearn(id, i) {
@@ -6471,26 +6530,28 @@ G({
         show(); btns.onclick = e => { const n = e.target.closest("[data-n]")?.dataset.n; if (n === "again") { SFX.p("mate.select"); show(); } else go(n); };
       } else if (s.y) {
         // your turn: find the planned line; the replies play by themselves
-        const line = s.y.split(" "); let k = 0, miss = 0;
-        const done = () => { B.lock = true; st.className = "status good"; st.textContent = "Well found"; SFX.p("mate.mate"); after(); nav(); };
+        const line = s.y.split(" "), mateNow = line.length === 1 && ccMate(lesLineScore(s.f, line)); let k = 0, miss = 0;
+        const done = other => { B.lock = true; st.className = "status good"; st.textContent = "Well found"; SFX.p("mate.mate"); after(); if (other) say(other); nav(); };
         btns.innerHTML = `${i ? `<button class="btn" data-n="prev">Back</button>` : ""}<button class="btn" data-n="show">Show me</button>`;
         B.onMove = async m => {
           B.game.undo(); const fen0 = B.game.fen(); B.game.move(m);
           const exact = ccUci(m) === line[k] || (k === line.length - 1 && B.game.in_checkmate());
           if (exact) {
-            k++; if (k >= line.length) return done();
+            // a different mate than the lesson's is right too, but the lesson's words are about its own move
+            const other = ccUci(m) !== line[k] ? lesWhyGood(fen0, [ccUci(m)]) : "";
+            k++; if (k >= line.length) return done(other);
             B.lock = true; st.className = "status"; st.textContent = "";
             await lesRun(B, [line[k]], 0, 500); k++; B.lock = false; if (!live()) return;
             if (k >= line.length) return done(); return;
           }
           B.lock = true; st.className = "status"; st.textContent = "Checking…";
           const S = s.free ? { ok: false } : await lesSame(fen0, B.game); if (!live()) return;
-          if (S.ok && line.length === 1) return done();
-          if (S.ok) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
+          // the lesson's words are about its own move, so another good move is told so; on a mate board only mate counts
+          if (S.ok && !mateNow) { st.className = "status"; st.textContent = "That works too. Try this lesson's idea"; }
           else {
             // the coach says what the move allows or misses, then points back to the lesson's idea
             miss++; SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not quite";
-            const why = lesWhyBad(fen0, ccUci(m), S, line.slice(k));
+            const why = S.ok ? "" : lesWhyBad(fen0, ccUci(m), S, line.slice(k));
             say(`${why ? why + " " : ""}${miss > 1 ? `${l.look} Start with the piece that's lit up.` : l.look}`);
           }
           ctx.t(() => { B.game.undo(); B.last = null; B.hl = miss > 1 ? [line[k].slice(0, 2)] : []; lesDraw(B); B.lock = false; }, 700);
@@ -6506,12 +6567,13 @@ G({
       stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); } };
     }
     /* ================= LESSONS: Try and Test ================= */
-    // pick n puzzles nearest a rating that this player hasn't had in this lesson lately, easiest first
+    // pick n puzzles near a rating, easiest first: new ones within 250 points, then the ones seen longest ago, then further away.
+    // The last 5 seen come back only when nothing else is left.
     function lesPick(id, n, target) {
-      const r = lesRec(id), pz = ccLesPz(id); let used = r.u || [];
-      let free = pz.filter(p => !used.includes(p.i)); if (free.length < n) { used = []; free = pz; }
-      const got = free.slice().sort((a, b) => Math.abs(a.r - target) - Math.abs(b.r - target)).slice(0, n).sort((a, b) => a.r - b.r);
-      r.u = used.concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
+      const r = lesRec(id), used = r.u || [], just = used.slice(-5);
+      const rank = p => { const off = Math.abs(p.r - target), ago = used.lastIndexOf(p.i); return just.includes(p.i) ? 3e6 + off : off > 250 ? 1e6 + off : ago < 0 ? off : 1e5 + ago; };
+      const got = ccLesPz(id).slice().sort((a, b) => rank(a) - rank(b)).slice(0, n).sort((a, b) => a.r - b.r);
+      r.u = used.filter(i => !got.some(p => p.i === i)).concat(got.map(p => p.i)).slice(-40); Store.saveLocal(); return got;
     }
     function lesQuiz(id, mode) {
       if (mode !== "test" && CC_LES_OPEN[id]) return lesOpen(id, "try", 0); // opening lessons: Try means playing the lines
@@ -6704,7 +6766,7 @@ G({
       const l = ccLes(id), O = CC_LES_OPEN[id], r = lesRec(id), D0 = CC_LES_DRILL[id];
       lesMeta(); window.scrollTo(0, 0);
       // the starting position and the goal: "even" (openings), "mate" or "keep" (stay clearly winning)
-      let fen0, pre = [], goal, N, intro, you, base = null, lineN = "";
+      let fen0, pre = [], goal, N, intro, you, base = null, lineN = "", answer = null;
       if (O) {
         const li = Math.floor(Math.random() * O.lines.length), ln = lesOpLine(O, li), g = new Chess();
         ln.u.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }));
@@ -6715,7 +6777,7 @@ G({
       } else {
         const p = lesPick(id, 1, lesLevel(id) - 150)[0]; if (!p) { lesHome(id); return; }
         const g = new Chess(p.f); p.m.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }));
-        fen0 = p.f; pre = [p.m[0]]; you = new Chess(p.f).turn() === "w" ? "b" : "w";
+        fen0 = p.f; pre = [p.m[0]]; answer = p.m[1]; you = new Chess(p.f).turn() === "w" ? "b" : "w";
         goal = g.in_checkmate() ? "mate" : "keep"; N = goal === "mate" ? Math.ceil(p.m.length / 2) + 4 : 10;
         intro = `A real position from a Lichess game. Use what you learned in this lesson, then ${goal === "mate" ? `give checkmate within ${N} moves` : "keep your advantage for 10 moves"} against the bot.`;
         // how good the position is once the idea is found: the bar for "kept it"
@@ -6758,11 +6820,14 @@ G({
         if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you cash in an idea.") : end(false, w >= 50 ? "You're still a little better, but most of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
         return w >= 35 ? end(true, w >= 60 ? "You came out of the opening ahead. Nicely played." : "You came out of the opening fine. The game is level or better.") : end(false, "You fell behind in these 10 moves. Look back at the lesson's plan: develop, castle, and don't leave pieces loose.");
       };
-      const botTurn = async () => {
-        B.lock = true; const fen = B.game.fen(); const res = await think(fen); if (!live() || over) return;
+      // first = your first move, when you start: the bot hasn't thought yet, so the engine looks before and after that move
+      const botTurn = async first => {
+        B.lock = true; const fen = B.game.fen(), same = first ? await lesSame(first.fen, B.game) : null; if (!live() || over) return;
+        const res = await think(fen); if (!live() || over) return;
         const u = res && res.best || (B.game.moves({ verbose: true })[0] || {}).from; if (!u) return settled();
         // the coach speaks up when your last move gave a lot away
-        if (prev && res) { const was = ccWin(ccCp(prev.res.score)), now = ccWin(ccCp(-res.score)); if (was - now >= 20) { const why = lesWhyBad(prev.fen, prev.u, { a: prev.res, b: res }); say(`${why || "That move gave a lot away."} Keep going.`); } }
+        const chk = same && same.a && same.b ? { ...first, a: same.a, b: same.b } : prev && res ? { fen: prev.fen, u: prev.u, a: prev.res, b: res } : null;
+        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} Keep going.`); } }
         await new Promise(go => ctx.t(go, 350)); if (!live() || over) return;
         lesPlay(B, u); if (settled()) return;
         prev = res && res.pv && res.pv[1] ? { fen: B.game.fen(), res: { best: res.pv[1], pv: res.pv.slice(1), score: -res.score } } : null;
@@ -6771,10 +6836,11 @@ G({
       };
       B.onMove = m => {
         if (over) return; k++; left();
+        let first = null; if (k === 1 && !prev && ccUci(m) !== answer) { B.game.undo(); first = { fen: B.game.fen(), u: ccUci(m) }; B.game.move(m); }
         if (prev) prev.u = ccUci(m); // prev.fen is the position before this move
         if (settled()) return;
         if (k >= N && goal !== "mate") { B.lock = true; return judge(); }
-        botTurn();
+        botTurn(first);
       };
       lesInput(B); lesDraw(B); left();
       if (pre.length) { await lesRun(B, pre, 0, 700); if (!live() || over) return; }
@@ -7252,7 +7318,8 @@ function cxLoose(B, s) {
   return Math.min(...at.map(q => CX_V[B[q].type])) < CX_V[p.type];
 }
 function cxPlay(g, u) { return g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); }
-const cxNm = (p, s) => `${CC_PN[p]} on ${s}`;
+// "knight on e5" when that knight stands on e5 in the position on screen, else just "knight": the line often takes a piece after it has moved (v178)
+const cxNm = x => CC_PN[x.p] + (x.here ? ` on ${x.sq}` : "");
 const cxList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 
 // what a move does on the board: fork, pin, skewer, discovered attack, check, captures
@@ -7293,10 +7360,19 @@ function cxSwap(g, sq) {
   const m = g.move(c), r = cxSwap(g, sq); g.undo();
   const v = CX_V[m.captured] + (m.promotion ? CX_V[m.promotion] - 1 : 0) - r.v; return v > 0 ? { v, ms: [m].concat(r.ms) } : { v: 0, ms: [] };
 }
-// run the engine line and see who wins what
-function cxLine(fen, pv, plies = 6) {
-  const g = new Chess(fen), me = g.turn(), took = [], lost = [], moves = [];
-  const add = m => { const i = moves.length, to = m.color === me ? took : lost; moves.push(m); if (m.captured) to.push({ p: m.captured, sq: m.to, i }); if (m.promotion) to.push({ promo: m.promotion, i, sq: m.to }); };
+// may the coach say this line wins something? Yes if the move itself takes it and the recaptures don't win it back, or if the
+// engine's score backs it up: the line is only a sample, the other side may have a better reply (score: mover's side, 65 = a pawn) (v178)
+function cxBacked(L, fen, score) {
+  const g = new Chess(fen), me = g.turn(); let mat = 0;
+  if (L.best && L.best.i === 0) { const x = new Chess(fen); cxPlay(x, ccUci(L.moves[0])); if (CX_V[L.best.p] - cxSwap(x, L.best.sq).v >= L.net) return true; }
+  for (const row of g.board()) for (const p of row) if (p && p.type !== "k") mat += (p.color === me ? 1 : -1) * CX_V[p.type];
+  return score / 65 - mat >= L.net * 0.6;
+}
+// run the engine line and see who wins what. shown = how many moves of the line are already on the board the player sees
+function cxLine(fen, pv, plies = 6, shown = 0) {
+  const g = new Chess(fen), me = g.turn(), took = [], lost = [], moves = []; let S = cxGrid(g);
+  // here: the taken piece already stood on that square in the position on screen
+  const add = m => { const i = moves.length, to = m.color === me ? took : lost, s = S[m.to], here = !!s && s.type === m.captured && s.color !== m.color && !moves.slice(shown).some(x => x.to === m.to); moves.push(m); if (moves.length === shown) S = cxGrid(g); if (m.captured) to.push({ p: m.captured, sq: m.to, i, here }); if (m.promotion) to.push({ promo: m.promotion, i, sq: m.to }); };
   // play the line, and keep going while captures or checks are still being answered
   for (let i = 0; i < pv.length; i++) { if (i >= plies && !(moves[i - 1] && (moves[i - 1].captured || moves[i - 1].san.includes("+")) && i < plies + 4)) break; const m = cxPlay(g, pv[i]); if (!m) break; add(m); }
   // a line that stops right after a capture: play out the recaptures too, so an even trade isn't called a win (v178)
@@ -7313,12 +7389,12 @@ function cxWins(L, poss) { // "wins the knight on e5"
   if (!L.best || L.net < 1) return "";
   const lostBig = L.lost.filter(x => !x.promo).sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
   if (L.best.p === "r" && lostBig && "nb".includes(lostBig.p) && L.net < 3) return `wins a rook for a ${CC_PN[lostBig.p]}`;
-  if (CX_V[L.best.p] >= 3 && L.net >= CX_V[L.best.p] - 1) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)}`;
+  if (CX_V[L.best.p] >= 3 && L.net >= CX_V[L.best.p] - 1) return `wins ${poss} ${cxNm(L.best)}`;
   const give = L.worst || L.lost.filter(x => !x.promo && x.p !== "p").sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
-  if (CX_V[L.best.p] >= 5 && L.net >= 2 && give) return `wins ${poss} ${cxNm(L.best.p, L.best.sq)} for a ${CC_PN[give.p]}`;
+  if (CX_V[L.best.p] >= 5 && L.net >= 2 && give) return `wins ${poss} ${cxNm(L.best)} for a ${CC_PN[give.p]}`;
   if (L.net >= 2) return `wins ${["", "", "two", "three", "four", "five"][L.net] || L.net} pawns`;
   const pw = L.took.filter(x => x.p === "p" && !L.lost.some(y => y.p === "p"));
-  return pw.length === 1 ? `wins ${poss} pawn on ${pw[0].sq}` : "wins a pawn";
+  return pw.length === 1 ? `wins ${poss} ${cxNm(pw[0])}` : "wins a pawn";
 }
 // mate pattern words
 function cxMateWord(L) {
@@ -7347,7 +7423,7 @@ function cxWho(color, you, opp) {
 function ccBrief(fen, u, pv, score, prev) {
   if (!u) return "";
   if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : k > 10 ? "keeps a winning position" : `leads to checkmate in ${k} moves`; }
-  const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxWins(L, "the");
+  const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxBacked(L, fen, score) ? cxWins(L, "the") : "";
   if (!M) return "";
   if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return "takes back";
   if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "attacks two pieces at once and " : ""; return kind + w; }
@@ -7370,7 +7446,7 @@ function ccGood(fen, u, pv, score, o = {}) {
     return k === 2 ? "Checkmate next move, whatever they do." : `It leads to checkmate in ${k} moves, whatever they do.`;
   }
   const line = pv && pv[0] === u ? pv : [u], M = cxMotifs(fen, u); if (!M) return "";
-  const L = cxLine(fen, line, 6), win = cxWins(L, opp), m = M.m;
+  const L = cxLine(fen, line, 6), win = o.sure || cxBacked(L, fen, score) ? cxWins(L, opp) : "", m = M.m;
   const g0 = new Chess(fen), B0 = cxGrid(g0), me = g0.turn();
   const after = new Chess(fen); cxPlay(after, u); const B1 = cxGrid(after);
   // a recapture only wins back what was just taken
@@ -7382,7 +7458,7 @@ function ccGood(fen, u, pv, score, o = {}) {
   if (M.pin && win && (vs === M.pin.sq || vp === M.pin.p) && hit(M.pin.p)) return `The ${CC_PN[M.pin.p]} can't move without exposing the ${CC_PN[M.pin.to]} behind it. It ${win}.`;
   if (M.disc && win && (M.disc.p === "k" || vs === M.disc.sq) && vp !== "p") return `It steps out of the way, so the ${CC_PN[M.disc.by]} behind it ${M.disc.p === "k" ? "gives check" : `hits the ${CC_PN[M.disc.p]}`}. It ${win}.`;
   if (M.took && win) {
-    if (M.took.loose && L.best && L.best.sq === M.took.sq) return `It takes the ${CC_PN[M.took.p]} for free.`;
+    if (L.best && L.best.sq === M.took.sq && L.net >= CX_V[M.took.p] && !after.moves({ verbose: true }).some(x => x.to === m.to)) return `It takes the ${CC_PN[M.took.p]} for free.`;
     if (L.best && L.best.sq !== M.took.sq && L.net >= 2) return `It starts a chain of moves that ${win}.`;
     return `It ${win}.`;
   }
@@ -7453,7 +7529,7 @@ function ccBad(fen, u, R, best, o = {}) {
     if (k > 10) return res(`${bs} was winning.`, "endgame");
     return res(k <= 1 ? `${bs} was checkmate.` : `There was checkmate in ${k} moves, starting with ${bs}.`, "tactic");
   }
-  const LM = pv.length ? cxLine(fen, [u].concat(pv), 7) : null; // from your side, your move first
+  const LM = pv.length ? cxLine(fen, [u].concat(pv), 7, 1) : null; // from your side, your move first
   if (LM && LM.net <= -1 && LM.moves[1]) {
     const r0 = LM.moves[1], RM = cxMotifs(fen1, pv[0]) || {}, vic = LM.worst;
     const lostW = cxWins({ net: -LM.net, best: vic, worst: LM.best, took: LM.lost, lost: LM.took, promo: LM.lost.find(x => x.promo) }, poss);
@@ -7484,7 +7560,7 @@ function ccBad(fen, u, R, best, o = {}) {
   }
   // 3. missed a material win
   if (best && best.u && best.pv) {
-    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = cxWins(LB, oppPoss), bs = ccSan(fen, best.u);
+    const LB = cxLine(fen, best.pv[0] === best.u ? best.pv : [best.u], 6), bw = best.sure || cxBacked(LB, fen, best.score) ? cxWins(LB, oppPoss) : "", bs = ccSan(fen, best.u);
     if (o.prev && best.u.slice(2, 4) === o.prev.sq && LB.net >= 1) return res(`It forgets to take back with ${bs}.`, "hang");
     if (bw && LB.net >= 2) { const BM = cxMotifs(fen, best.u) || {}; const how = BM.fork ? "attacks two pieces at once and " : ""; return res(`${bs} was better: it ${how}${bw}.`, BM.fork || BM.pin || BM.skewer || BM.disc ? "tactic" : "calc"); }
   }
@@ -7588,6 +7664,8 @@ function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("i
 // general advice lines: said once per side in a review, not on every move
 const CC_ONCE = /^(It brings the king|It pushes the pawn toward|It trades|It's a check that|It castles)/;
 // full game analysis
+// how a won position ended in a draw by rule, said on the last two moves (true whoever made the final move)
+const DRAWN = { "Threefold repetition": "The same position came up three times, so the game is a draw.", "50-move rule": "There were fifty moves without a capture or a pawn move, so the game is a draw." };
 // end = { res, why }: how the game finished, for the story
 async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
   const n = movs.length, N = n + 1;
@@ -7683,7 +7761,8 @@ async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
       // what goes wrong, read off the board and the engine line
       const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
       let bad = BAD.t;
-      if (i === n - 1 && end && end.why === "Threefold repetition" && wB > 65) bad = "This repeats the position a third time, so the game is a draw.";
+      // the last move, or the one that let the other side make it: say the game was drawn (v178)
+      if (i >= n - 2 && end && wB > 65 && DRAWN[end.why]) bad = DRAWN[end.why];
       if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/ was better:|^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
       const said = / was better:|^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
@@ -7725,7 +7804,8 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, san
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
   const end = yv(ev[n]), res = fin && fin.res, over = fin && fin.why || "";
-  const last = res === "draw" && n ? yv(ev[n - 1]) : end; // a drawn position scores 0, so look one move earlier
+  // a drawn position scores 0, and so does the one before it when the next move can draw: look back up to two moves (v178)
+  const last = res === "draw" && n ? [ev[n - 1], ev[Math.max(0, n - 2)]].map(yv).sort((a, b) => Math.abs(b) - Math.abs(a))[0] : end;
   const by = { Stalemate: "by stalemate", "Threefold repetition": "because the same position came up three times", "50-move rule": "by the 50-move rule" }[over];
   if (res === "draw" && last > 250) parts.push(`You were winning, but the game was drawn${by ? " " + by : ""}.`);
   else if (res === "draw" && last < -250) parts.push("You were losing, but you saved a draw.");
@@ -7900,7 +7980,7 @@ function hamPath(n) {
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
-  how: "Start on 1 and drag through the grid. Drag back along your line to undo a step, or tap a number on your line to go back to it. Fill every cell and finish on the last number. Stuck? Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
+  how: "Start on 1 and drag through the grid. Drag back along your line to undo a step, or tap a number on your line to go back to it. Fill every cell and finish on the last number. Hint backs your line up if it can't finish, then draws the next 3 cells. Each hint adds 10 seconds.",
   modes: [{ k: "5", label: "5×5" }, { k: "6", label: "6×6" }, { k: "7", label: "7×7" }],
   fmt: fmtTime, statLabel: "Best time",
   mount(stage, ctx) {
@@ -8375,6 +8455,8 @@ function seriesRivals(s) {
   if (d1.length >= 3 && d1.every((x, i) => i < 2 || x === d1[i - 2])) out.push(L + d1[d1.length - 2]);
   const q = d1[1] / d1[0]; if (d1.length >= 3 && d1[0] && d1[1] && d1.every((x, i) => !i || x === d1[i - 1] * q)) out.push(L + d1[d1.length - 1] * q);
   if (d1.length >= 3 && d1.every((x, i) => i < 2 || x === d1[i - 1] + d1[i - 2])) out.push(L + d1[d1.length - 1] + d1[d1.length - 2]);
+  // every number the same multiple of the one two places before (3, 4, 6, 8, 12) (v178)
+  const m2 = s[2] / s[0]; if (s.length >= 5 && m2 > 1 && Number.isFinite(m2) && s.slice(2).every((x, i) => x === s[i] * m2)) out.push(s[s.length - 2] * m2);
   // two sequences taking turns, both adding a fixed amount
   const odd = s.filter((_, i) => i % 2), even = s.filter((_, i) => !(i % 2)), turn = s.length % 2 ? odd : even;
   if (even.length >= 3 && same(df(even)) && (odd.length < 3 || same(df(odd)))) out.push(2 * turn[turn.length - 1] - turn[turn.length - 2]);
@@ -8513,7 +8595,7 @@ SHINT.push(
 );
 /* ---------- Unscramble (anagrams) ---------- */
 // other real words made from the same letters as a word in the list: typing one of these also counts
-const ALT_WORDS = "hater bowel tones onset enlist tinsel inlets ranged gander hatred dearth master tamers prides melon sliver livers ramble hornet foster softer lanced cleats platen finder aligns latent cleric nicest raptor storey impure battle timbre mentors allergy wreathe rested theatre rancho twiner laciest largely regally thicken bolster selves deters donator archon ambler addles larded onager lasing latices".split(" ");
+const ALT_WORDS = "hater bowel tones onset enlist tinsel inlets ranged gander hatred dearth master tamers prides melon sliver livers ramble hornet foster softer lanced cleats platen finder aligns latent cleric nicest raptor storey impure battle timbre mentors allergy wreathe rested theatre rancho twiner laciest largely regally thicken bolster selves deters donator archon ambler addles larded onager lasing latices prised spired cutlers whereat thereat tandoor bolters odorant gracile flacon incest".split(" ");
 const WORDS = "planet garden silver bridge candle forest window market rocket castle pencil butter dragon throne marble mirror jungle saddle puzzle quartz anchor violin carpet orange lemon pirate spider winter summer autumn spring desert island valley harbor engine stream thread cotton velvet copper bronze timber meadow canyon glacier volcano thunder lantern compass captain fortune journey kingdom library monster network picture station theater victory weather balance blanket cabinet chicken crystal diamond eclipse feather gallery harvest insight justice kitchen lobster machine nucleus orchard pattern quarter rainbow shelter tornado uniform vampire whisper airport beneath biscuit cluster dolphin elastic falcon garlic hammer insect jacket kettle ladder magnet napkin oyster parrot rabbit saddle tablet umpire vessel walnut yellow zipper archer branch circle danger empire flight guitar honest invent jigsaw kidney legend mosaic narrow object palace quiver remedy sketch talent unlock vortex wisdom yogurt zenith signal friend listen silent stone notes heart earth night thing below elbow ocean canoe".split(" ");
 G({
   id: "anagram", name: "Unscramble", cat: "verbal", dir: "hi",
@@ -8611,6 +8693,8 @@ G({
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
       ctx.t(trial, 3000);
     }
+    // the app went to the background: squares went by unseen, so this round starts over
+    ctx.away(() => {}, () => { App.clean(); App.start(App.current); });
     ctx.t(trial, 1200);
   }
 });
@@ -8629,7 +8713,7 @@ G({
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cells = $$("button", qg);
     function round() {
-      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = false; // a restarted try drops the old timers
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
       qs.textContent = `${len} squares · ${tries ? "second try, new pattern" : "watch"}`; qs.className = "status";
@@ -8675,7 +8759,7 @@ G({
     stage.innerHTML = `<div class="status" id="ds"></div><div class="digit plate" id="dd"></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form><div class="explain" id="de"></div>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     function round() {
-      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = false; dd.textContent = ""; // a restarted try drops the old timers
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; dd.textContent = ""; // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
       df.hidden = true; ds.textContent = `${len} digits · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); at(() => dd.textContent = "", 600 + k * 1000 + 750); });
@@ -8803,7 +8887,7 @@ G({
     stage.innerHTML = `<div class="status" id="hs">Find 1</div><div class="sch" id="hg">${nums.map(x => `<button data-n="${x}">${x}</button>`).join("")}</div>`;
     const hs = $("#hs", stage);
     $("#hg", stage).onclick = e => {
-      const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n;
+      const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
       if (v !== next) { wrong++; SFX.p("schulte.no"); FX.shake(b); b.classList.add("bad"); ctx.t(() => b.classList.remove("bad"), 250); const nb = $(`[data-n="${next}"]`, $("#hg", stage)); if (nb && wrong >= 3) { wrong = 0; nb.classList.remove("want"); void nb.offsetWidth; nb.classList.add("want"); FX.ring(nb, "#1FAA69", 1.5, 520); } return; }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) hs.textContent = `Find ${next} · ${((performance.now() - start) / 1000).toFixed(1)}s`; }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); FX.ring(b, "var(--red)", 1.5, 420); FX.pop(b, 0.86, 200); b.classList.add("done"); next++;
@@ -9071,6 +9155,8 @@ function progSeries(g) {
 }
 // how much better the recent rounds are than the early ones, as a signed percentage (positive = improving)
 const trendK = hist => Math.min(10, Math.floor(hist.reduce((a, e) => a + histN(e), 0) / 2)); // how many rounds each side of the comparison has
+// scores as the game ranks them (N-Back: 3-back at 10% is a worse round than 2-back at 93%); a block's average stays as it is
+const rankHist = (g, h) => g.rank ? h.map(e => e[2] ? e : [e[0], g.rank(e[1])]) : h;
 function progTrend(hist, dir, pts) {
   // first k rounds vs last k rounds (k up to 10), weighted by game count so merged history blocks count properly
   const N = hist.reduce((a, e) => a + histN(e), 0); if (N < 4) return null;
@@ -9098,7 +9184,7 @@ function progChart(el, s, dir) {
   let bi = v.indexOf(s.best); if (bi < 0) bi = h.findIndex(e => histBest(e) === s.best);
   const day = t => PROG_DAY.format(t), rounds = h.reduce((a, e) => a + histN(e), 0);
   const val = i => histN(h[i]) > 1 ? s.avg(v[i]) : s.fmt(v[i]), top = v.indexOf(dir === "lo" ? Math.min(...v) : Math.max(...v)), low = v.indexOf(dir === "lo" ? Math.max(...v) : Math.min(...v));
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${rounds} round${rounds === 1 ? "" : "s"} from ${val(0)} to ${val(h.length - 1)}, best ${s.fmt(s.best)}">
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${rounds} round${rounds === 1 ? "" : "s"} from ${val(0)} to ${val(h.length - 1)}${s.best == null ? "" : ", best " + s.fmt(s.best)}">
     <line class="gl" x1="0" x2="${W}" y1="${T}" y2="${T}"/><line class="gl" x1="0" x2="${W}" y1="${(T + H - B) / 2}" y2="${(T + H - B) / 2}"/><line class="ax" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/>
     ${h.length > 1 ? `<path class="ar" d="${d} L${pts[pts.length - 1][0]} ${H - B} L${pts[0][0]} ${H - B}Z"/><path class="ln" d="${d}"/>` : ""}
     ${bi >= 0 ? `<circle class="bst" cx="${pts[bi][0]}" cy="${pts[bi][1]}" r="5"/>` : ""}
@@ -9133,19 +9219,20 @@ function weekRecap(total) {
     GAMES.filter(g => g.cat === c.k).forEach(g => progSeries(g).forEach(s => {
       s.hist.forEach(([t]) => { if (t < first) first = t; if (t >= wk) inWeek++; });
       if (s.legacy || s.rating) return;
-      const pre = s.hist.filter(h => h[0] < wk).slice(-5).map(h => h[1]), cur = s.hist.filter(h => h[0] >= wk).map(h => h[1]);
+      const hs = rankHist(g, s.hist), pre = hs.filter(h => h[0] < wk).slice(-5).map(h => h[1]), cur = hs.filter(h => h[0] >= wk).map(h => h[1]);
       if (!pre.length || !cur.length) return;
       const a = avg(pre), b = avg(cur); if (!a) return;
       const p = (b - a) / Math.abs(a) * 100; ch.push(PROG_DIR(g) === "lo" ? -p : p);
     }));
     return ch.length ? { c, p: Math.round(avg(ch)) } : null;
   }).filter(Boolean).sort((x, y) => y.p - x.p);
+  if (first === Infinity) return ""; // only rounds of retired games (old Symbol Code points)
   let t;
   if (first > wk) t = `Your weekly recap starts ${PROG_DAY.format(new Date(first + 7 * 864e5))}, a week after your first round.`;
   else if (!inWeek) t = "No rounds in the last 7 days. Play one to see which skill moved.";
-  else if (!rows.length) t = "Nothing to compare yet. Replay a game you played before this week to see which skill moved.";
-  else if (rows[0].p > 0) t = `This week <b>${rows[0].c.name}</b> went up most, ${rows[0].p}% better than your rounds before it.`;
-  else t = `No skill went up this week. <b>${rows[0].c.name}</b> held up best, ${rows[0].p === 0 ? "level with" : -rows[0].p + "% below"} your rounds before it.`;
+  else if (!rows.length) t = "Nothing to compare yet. Replay a game you last played over a week ago to see which skill moved.";
+  else if (rows[0].p > 0) t = `In the last 7 days <b>${rows[0].c.name}</b> went up most, ${rows[0].p}% better than your rounds before it.`;
+  else t = `No skill went up in the last 7 days. <b>${rows[0].c.name}</b> held up best, ${rows[0].p === 0 ? "level with" : -rows[0].p + "% below"} your rounds before it.`;
   return `<p class="wrecap">${t}</p>`;
 }
 
@@ -9166,7 +9253,7 @@ function renderProgress() {
   }
   const skills = CATS.map(c => {
     const games = GAMES.filter(g => g.cat === c.k).map(g => ({ g, ser: progSeries(g) }));
-    const tr = games.map(({ g, ser }) => { const ts = ser.filter(s => !s.legacy && !s.rating).map(s => progTrend(s.hist, PROG_DIR(g))).filter(x => x != null); return ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null; }).filter(x => x != null);
+    const tr = games.map(({ g, ser }) => { const ts = ser.filter(s => !s.legacy && !s.rating).map(s => progTrend(rankHist(g, s.hist), PROG_DIR(g))).filter(x => x != null); return ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null; }).filter(x => x != null);
     const plays = games.reduce((a, x) => a + x.ser.reduce((b, s) => b + s.plays, 0), 0);
     return { c, games, plays, trend: tr.length ? Math.round(tr.reduce((a, b) => a + b, 0) / tr.length) : null };
   });
@@ -9192,7 +9279,7 @@ function renderProgress() {
   const draw = card => {
     const g = gameById(card.dataset.g2), ser = progSeries(g), i = +(card.dataset.si || 0), s = ser[i], dir = PROG_DIR(g);
     const last = s.hist[s.hist.length - 1][1];
-    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(s.hist, dir, s.rating), s.rating, trendK(s.hist))}</p>`;
+    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.best == null ? "–" : s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(rankHist(g, s.hist), dir, s.rating), s.rating, trendK(s.hist))}</p>`;
     progChart(card.querySelector(".pch"), s, dir);
   };
   const cards = $$(".pg[data-g2]");
@@ -9350,7 +9437,7 @@ prologue novel overture|opera|finale song curtain|opens
 cartographer maps lexicographer|dictionaries|languages poems novels|compiles
 insomnia sleep amnesia|memory|dream forget brain|loss of
 arid desert humid|rainforest|ocean storm cloud|climate of
-germinate seed hatch|egg|bird nest chick|what does it
+germinate seed hatch|egg|wing nest feather|what does it
 mason stone carpenter|wood|hammer house saw|works with
 pseudonym name counterfeit|money|fake crime bank|a false
 abdicate throne resign|office|letter boss quit|give up
@@ -9442,7 +9529,7 @@ G({
         ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
-      if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
+      if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; ve.textContent = "";
       vs.innerHTML = `Question ${qi + 1} of 12 · ${pts} pts ${pips()}`; vs.className = "status";
       if (odd) { vq.className = "vq"; vq.innerHTML = `<span class="vlead">Which word doesn't belong?</span>`; opts = shuffle([...cur.fit, cur.ans]); }
@@ -9793,7 +9880,7 @@ G({
   how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
-    const lvl = 1, N = 9; if (fixSdmt(S())) Store.commit();
+    const lvl = 1, N = 9;
     let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0;
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
@@ -9819,7 +9906,7 @@ G({
         const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.pop(btn, 0.9, 150);
         queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 450); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
         queue.shift(); queue.push(newSym()); drawQ(true);
       }
@@ -9912,9 +9999,11 @@ function bellSvg(N, x, tag) {
 const normPct = (N, x) => { const z = normDist(N).z(x); return Math.max(1, Math.min(99, Math.round(normCdf(N.lo ? -z : z) * 100))); };
 const normCdf = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-// past = the earlier rounds as saved; an old entry can stand for a block of 10 or more rounds, so each counts histN() times
+// past = the earlier rounds as saved. Old entries can stand for a block of 10 or more rounds, where only the average is known,
+// so a player with blocks is compared with their last 100 rounds, which are always kept one by one (history.js)
 function normBlock(g, mode, score, extra, past) {
-  const rounds = past.reduce((a, e) => a + histN(e), 0);
+  const all = past.reduce((a, e) => a + histN(e), 0), cut = past.some(e => e[2]); if (cut) past = past.filter(e => !e[2]).slice(-100);
+  const rounds = past.length;
   const key = g.modes ? g.id + "." + mode : g.id, N = NORMS[key], out = [];
   if (N && (!N.maxLvl || !extra || extra.lvl <= N.maxLvl)) {
     const x = N.raw && extra ? extra.raw : score, p = normPct(N, x), S = NORM_SRC[N.src], better = N.lo ? x <= N.mean : x >= N.mean;
@@ -9924,9 +10013,9 @@ function normBlock(g, mode, score, extra, past) {
   else out.push(`<div class="pctl nil"><span>No published norms exist for this exact game, so here's how it compares with your own rounds.</span></div>`);
   // personal percentile: always, once there's history
   if (rounds >= 4) {
-    const sum = f => past.reduce((a, e) => a + (f(e[1]) ? histN(e) : 0), 0), beat = sum(v => betterScore(g.id, score, v)), lost = sum(v => betterScore(g.id, v, score));
+    const beat = past.filter(e => betterScore(g.id, score, e[1])).length, lost = past.filter(e => betterScore(g.id, e[1], score)).length;
     const pp = Math.round((beat + (rounds - beat - lost) / 2) / rounds * 100);
-    out.push(`<div class="pctl me"><b>Better than ${pp}% of your past rounds</b><span>${rounds} earlier rounds of ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === mode).label : ""}</span></div>`);
+    out.push(`<div class="pctl me"><b>Better than ${pp}% of your ${cut ? "last " + rounds : "past"} rounds</b><span>${cut ? `The newest ${rounds} of your ${all}` : rounds} earlier rounds of ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === mode).label : ""}</span></div>`);
   } else out.push(`<div class="pctl me nil"><span>Play ${4 - rounds} more round${4 - rounds === 1 ? "" : "s"} to see how this compares with your own history.</span></div>`);
   return `<div class="pctls">${out.join("")}</div>`;
 }
@@ -9997,7 +10086,7 @@ const App = {
   current: null, cleanups: [],
   clean() { this.cleanups.forEach(f => { try { f(); } catch (e) {} }); this.cleanups = []; window.IQ_test = null; },
   skip: null,
-  route() { if (this.skip !== null) { const s = this.skip; this.skip = null; if (s === location.hash.slice(1) && ((this.current && this.current.id === s) || (s === "progress" && $(".prog")))) return; } const id = location.hash.slice(1); const g = gameById(id); if (g && (g.id === "mate" || g.id === "coach") && !window.Chess) { const cs = document.getElementById("chessjs"); if (cs && !cs.dataset.wait) { cs.dataset.wait = 1; cs.addEventListener("load", () => { delete cs.dataset.wait; this.route(); }, { once: true }); } if (cs) return; } const H0 = document.documentElement.dataset.scr; if (g && H0 === "games") this.place = { id: this.shown, y: scrollY }; const from = this.current; this.clean(); const sv = id.startsWith("skill-") && catOf(id.slice(6)) ? id : ""; const gv = id === "games" || sv; if (!g) this.backTo = id === "" ? "" : gv ? id : id === "progress" ? "progress" : ""; const H = document.documentElement; H.classList.remove("help", "sheet-open"); H.dataset.scr = g ? "game" : id === "progress" ? "prog" : gv ? "games" : "home"; if (g) this.openGame(g); else if (id === "progress") { this.current = null; renderProgress(); } else { this.current = null; this.render(gv ? (sv || "games") : ""); } this.shown = id; window.scrollTo(0, from && !g && this.place && this.place.id === id ? this.place.y : 0); if (!g && pendingCat) { const el = document.getElementById("cat-" + pendingCat); pendingCat = null; if (el) el.scrollIntoView(); } Chrome.paint(); },
+  route() { if (this.skip !== null) { const s = this.skip; this.skip = null; if (s === location.hash.slice(1) && ((this.current && this.current.id === s) || (s === "progress" && $(".prog")))) return; } const id = location.hash.slice(1); const g = gameById(id); if (g && (g.id === "mate" || g.id === "coach") && !window.Chess) { const cs = document.getElementById("chessjs"); if (cs && !cs.dataset.wait) { cs.dataset.wait = 1; cs.addEventListener("load", () => { delete cs.dataset.wait; this.route(); }, { once: true }); } if (cs) return; } const H0 = document.documentElement.dataset.scr; if (g && H0 === "games") this.place = { id: this.shown, y: scrollY }; const from = this.current; this.clean(); const sv = id.startsWith("skill-") && catOf(id.slice(6)) ? id : ""; const gv = id === "games" || sv; if (!g) this.backTo = id === "" ? "" : gv ? id : id === "progress" ? "progress" : ""; const H = document.documentElement; H.classList.remove("help", "sheet-open"); H.dataset.scr = g ? "game" : id === "progress" ? "prog" : gv ? "games" : "home"; if (g) this.openGame(g); else if (id === "progress") { this.current = null; renderProgress(); } else { this.current = null; this.render(gv ? (sv || "games") : ""); } this.shown = id; window.scrollTo(0, from && !g && this.place && this.place.id === id ? this.place.y : 0); if (sv) { const c = $(".skchips .on"), r = c && c.parentNode; if (r) r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.offsetWidth) / 2; } if (!g && pendingCat) { const el = document.getElementById("cat-" + pendingCat); pendingCat = null; if (el) el.scrollIntoView(); } Chrome.paint(); },
   header() {
     const d = S(); const total = Object.values(d.stats).reduce((a, s) => a + s.plays, 0);
     const cur = this.current ? this.current.cat : null;
@@ -10005,7 +10094,7 @@ const App = {
       <nav class="links" aria-label="Skills"><button class="${cur || location.hash === "#progress" ? "" : "on"}" data-home="1">Train</button>${CATS.map(c => `<button data-cat="${c.k}" class="${cur === c.k ? "on" : ""}">${c.name}</button>`).join("")}<button data-prog="1" class="${location.hash === "#progress" ? "on" : ""}">Progress</button></nav>
       <div class="chips"><span class="chip">This week <b>${weekPlays(() => true)}</b></span><span class="chip">Total <b>${total}</b></span><span class="chip" id="sync" title="Where your progress is saved">${Store.synced ? "Synced" : Store.ro ? "Not saved" : "Saved here"}</span><button class="tgl" id="prg" data-prog="1" aria-label="Progress" title="Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></button><button class="tgl" id="snd" data-snd="1"></button><button class="tgl" id="tgl" data-tgl="1"></button></div></header>`;
   },
-  renderSync() { const el = $("#sync"); if (el) el.textContent = Store.full ? "Not saved" : Store.synced ? "Synced" : Store.ro ? "Not saved" : "Saved here"; const w = document.getElementById("savewarn"); if (w) w.innerHTML = saveWarn(); const sp = document.getElementById("sprog"); if (sp) sp.textContent = progNote(); },
+  renderSync() { const el = $("#sync"); if (el) el.textContent = Store.unsaved ? "Not saved" : Store.synced ? "Synced" : Store.ro ? "Not saved" : "Saved here"; const w = document.getElementById("savewarn"); if (w) w.innerHTML = saveWarn(); const sp = document.getElementById("sprog"); if (sp) sp.textContent = progNote(); },
   render(view) {
     const picks = dailyPicks(); const doneN = picks.filter(g => playedToday(g.id)).length;
     const next = picks.find(g => !playedToday(g.id)) || picks[0];
@@ -10059,7 +10148,7 @@ const App = {
         const burst = r.isBest && !r.first ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
         stage.innerHTML = `<div class="panel result"><div class="eyebrow">Round complete​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌ · ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === m).label : ""}</div><div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="54" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="score big" id="scoreN">${g.fmt(score)}</div></div>${note ? `<p style="margin:0;color:var(--muted)">${note}</p>` : ""}${normBlock(g, m, score, extra, past)}${r.isBest && !r.first ? `<span class="badge">New personal best</span>` : r.first ? `<span class="badge">First score logged</span>` : `<p style="margin:0;color:var(--muted)">Personal best: <b class="mono">${g.fmt(r.best)}</b></p>`}${prev.length ? `<p style="margin:0;color:var(--muted);font-size:13px">Last ${Math.min(5, prev.length)}: <span class="mono">${prev.slice(-5).map(g.fmt).join(" · ")}</span></p>` : ""}<div class="olb" data-olb></div><div class="row"><button class="btn pri" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
         const nl = stage.querySelector("[data-norms]"); if (nl) nl.onclick = () => { pendingNorms = true; };
-        $("#again").onclick = () => this.start(g); $("#home").onclick = e => go("", e.currentTarget);
+        $("#again").onclick = () => this.start(g); { const bk = App.backTo, h = $("#home"); h.textContent = !bk ? "Today" : bk === "progress" ? "Progress" : bk === "games" ? "All games" : catOf(bk.slice(6)).name; h.onclick = e => { if (bk) location.hash = bk; else go("", e.currentTarget); }; }
         $("#again").focus({ preventScroll: true });
         Sound.play(r.isBest && !r.first ? "win" : "end");
         countUp($("#scoreN"), score, g.fmt); if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
@@ -10297,9 +10386,9 @@ document.addEventListener("click", e => {
 }, true);
 
 
-function progNote() { return Store.full ? "Not saving: this phone's storage is full. Free some space, then play a round." : Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
+function progNote() { return Store.unsaved ? "Not saving: this phone's storage is full. Free some space, then play a round." : Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
 function saveWarn() {
-  if (Store.full) return `<div class="swarn" role="note"><span><b>Progress isn't being saved.</b> This phone's storage is full. Free some space, then play a round.</span></div>`;
+  if (Store.unsaved) return `<div class="swarn" role="note"><span><b>Progress isn't being saved.</b> This phone's storage is full. Free some space, then play a round.</span></div>`;
   if (!Store.ro || window.IQM_HOME) return "";
   return `<div class="swarn" role="note"><span><b>Progress isn't saved here.</b> This shared view can't save to your account, so scores and days played can reset when you close it.</span><button type="button" class="btn" data-savewarn>Save backup</button></div>`;
 }
@@ -10360,9 +10449,10 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    const first = this.els.sheet.hidden; if (first) this.opener = document.activeElement;
+    const first = this.els.sheet.hidden, nm = x => (x.getAttribute("aria-label") || "").split(":")[0]; if (first) this.opener = document.activeElement;
+    const was = !first && this.els.sheet.contains(document.activeElement) ? nm(document.activeElement) : ""; // the control just used
     // opening it, or drawing it again after a setting changed, leaves the keyboard inside it
-    setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"), at = document.activeElement; if (d && (first || !at || at === document.body)) d.focus({ preventScroll: true }); }, 0);
+    setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"), at = document.activeElement; if (d && (first || !at || at === document.body)) ((was && $$("button,input", this.els.sheet).find(x => x.offsetParent && nm(x) === was)) || d).focus({ preventScroll: true }); }, 0);
     const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on", vc = S().voiceOff ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
@@ -10375,7 +10465,9 @@ const Chrome = {
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
   },
-  closeSheet() { this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; const o = this.opener; this.opener = null; if (o && o.isConnected && o !== document.body) o.focus({ preventScroll: true }); },
+  // open, and not already rolling shut (Greek takes a moment to close)
+  sheetOpen() { return !this.els.sheet.hidden && !this.els.sheet.classList.contains("closing"); },
+  closeSheet() { delete this.els.sheet.dataset.updating; this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; const o = this.opener; this.opener = null; if (o && o.isConnected && o !== document.body) o.focus({ preventScroll: true }); },
   paint() {
     if (!this.els) return;
     const scr = document.documentElement.dataset.scr, { picks, doneN, frac, next } = dayInfo();
@@ -10433,7 +10525,7 @@ function gamesView(view) {
 tilt();
 Store.load(); OtherCopies.init();
 // saves from older versions: see data/migrations.js. No timestamp bump, so a stale local copy can't overwrite a newer cloud one
-{ const old = fixRules128(S()), nb = fixNback(S()); if (old || nb) Store.saveLocal(); }
+{ const old = fixRules128(S()), sd = fixSdmt(S()), nb = fixNback(S()); if (old || sd || nb) Store.saveLocal(); }
 applyTheme();
 setTimeout(() => sdPrep(S().modes.sudoku || "easy"), 2500);
 if (!Store.data.chess) Store.data.chess = { rating: 1000, seen: [] };
@@ -10446,7 +10538,7 @@ window.addEventListener("hashchange", () => {
 });
 App.route();
 // the cloud's copy can be an older one, so check again once it has arrived
-Store.connect().then(() => { const old = fixRules128(S()), nb = fixNback(S()); if (old || nb) Store.commit(); if (old && !App.current) App.route(); });
+Store.connect().then(() => { const old = fixRules128(S()), sd = fixSdmt(S()), nb = fixNback(S()); if (old || sd || nb) Store.commit(); if ((old || sd) && !App.current) App.route(); });
 
 </script>
 <script>document.documentElement.lang="en"</script><script>
@@ -11253,6 +11345,8 @@ html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;b
       <div class="btns">${pass && !last ? `<button class="q">Quit trial</button><button class="pri nx">Next round</button>` : `<button class="pri tr">${pass ? "See your reward" : "Back to Trials"}</button>`}</div></div>`;
     document.body.appendChild(s); snd(pass ? "good" : "bad");
     s.onclick = e => {
+      // another copy of the app may have replaced the saved data while this card was up
+      const now = TR().run; if (now && now !== r && now.at === r.at) TR().run = r;
       if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; r.last = Date.now(); Store.commit(); goTrial(r.order[r.i], e.target); }
       else if (e.target.closest(".q")) { s.remove(); endRun(false); location.hash = "trials"; }
       else if (e.target.closest(".tr")) { s.remove(); endRun(pass); location.hash = "trials"; if (pass) { snd("win"); setTimeout(comingSoon, 350); } }
@@ -11468,11 +11562,11 @@ window.IQM_VERSION = 178;
       last.insertAdjacentHTML("afterend", row());
       const b = sh.querySelector('[data-ver="check"]');
       if (b) b.addEventListener("click", () => {
-        const m = sh.querySelector("#ver .vermsg"); m.textContent = "Checking…"; b.disabled = true;
+        const m = sh.querySelector("#ver .vermsg"); delete sh.dataset.updating; m.textContent = "Checking…"; b.disabled = true;
         const t = setTimeout(() => { m.textContent = "Couldn't check. Are you offline?"; b.disabled = false; }, 8000);
         (window.IQM_checkUpdate ? IQM_checkUpdate() : Promise.resolve(false)).then(found => {
           clearTimeout(t); b.disabled = false;
-          m.textContent = found ? "New version found. Updating…" : "You're up to date.";
+          if (found) sh.dataset.updating = 1; m.textContent = found ? "New version found. Updating…" : "You're up to date.";
         }).catch(() => { clearTimeout(t); b.disabled = false; m.textContent = "Couldn't check. Are you offline?"; });
       });
     } catch (e) {}
@@ -11511,12 +11605,15 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
 .stage:has(>.seq){gap:8px}
 .stage>.seq{padding-block:4px}
 }
+/* computers and tablets on their side: the whole game fits without scrolling */
+@media (min-width:1000px){.gwrap .stage .sd,.gwrap .stage .pad:not(.cpad){width:min(560px,calc(100vh - 320px))}.gwrap .stage>.board{width:min(560px,calc(100vh - 300px))}.gwrap .stage .mx{width:min(360px,calc(100vh - 530px))}}
+@media (min-width:1200px){.gwrap .stage .mx{width:min(360px,calc(100vh - 490px))}}
 </style>
 <script>
 /* v91: fit every game to the phone screen. The main board, plates and number pads shrink when the game
    runs past the bottom of the screen, and the board (then the pad) grows to fill empty space below. */
 (() => {
-  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .mx, .fopts, .rot";
+  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .les .board, .mx, .fopts, .rot";
   const PLATE = ".digit.plate, .prob.plate, .inkword.plate, .stage > .seq";
   const PAD = ".kpad, .cpad";
   const HEAD = ".timerbar, .status, .combo, .lvstrip, .nbar, .modes, .gaps";
@@ -11680,13 +11777,15 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
   const queue = () => ls.get(K_Q) || [];
   const ridOf = b => (b.rid = b.rid || rnd(16), b); // v178: every round has its own id, so one sent twice is saved once
   function enqueue(item) { ridOf(item.b); const q = queue(); q.push(item); if (q.length > 300) q.splice(0, q.length - 300); ls.set(K_Q, q); }
+  // no answer, a server error or "too many requests": try again another time
+  const later = e => !e.status || e.status >= 500 || e.status === 429 || e.status === 408;
   let flushing = false;
   async function flush() {
     if (flushing || !me()) return; flushing = true;
     try {
       let q = queue();
       while (q.length) {
-        try { await signed(q[0].p, q[0].b); } catch (e) { if (!e.status || e.status >= 500) break; } // 4xx: drop that item
+        try { await signed(q[0].p, q[0].b); } catch (e) { if (later(e)) break; } // 4xx: drop that item
         q = queue(); q.shift(); ls.set(K_Q, q);
       }
     } finally { flushing = false; }
@@ -11697,7 +11796,7 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
   function post(key, score, meta) {
     const body = ridOf({ game: key, score, lo: isLo(key), meta, day: todayKey() });
     if (!me()) return null;
-    const p = signed("/score", body).catch(e => { if (!e.status || e.status >= 500) enqueue({ p: "/score", b: body }); throw e; });
+    const p = signed("/score", body).catch(e => { if (later(e)) enqueue({ p: "/score", b: body }); throw e; });
     pend[key] = p; p.catch(() => {});
     flush();
     return p;
@@ -11825,8 +11924,8 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
       }));
       const P = Object.create(null); // no built-in names: a player can be called "constructor"
       d.rows.forEach(r => {
+        const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return; // not one of today's six (a rated Mate Finder puzzle)
         const p = P[r.name] || (P[r.name] = { name: r.name, me: r.me, fr: r.fr, g: {} });
-        const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return;
         const c = p.g[gi]; if (!c || r.place < c.place || (r.place === c.place && r.n > c.n)) p.g[gi] = r;
       });
       if (t0 === "fr" && m) { // friends with no scores today still get a plate (all dashes)
@@ -12087,8 +12186,8 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .hset:active{color:var(--ink);background:var(--panel2)}
 .hset:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 @media (hover:hover){.hset:hover{color:var(--ink)}}
-.lbp{display:grid;gap:16px;max-width:640px;padding-bottom:24px}
-.lbc{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
+.lbp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px;padding-bottom:24px}
+.lbc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
 .lbc h3{margin:0;font-size:17px;line-height:1.25;color:var(--ink)}
 .lbc p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .lbc .eyebrow{display:block}
@@ -12173,8 +12272,8 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 <style>
 /* ===== v96: Today's Six board (S3 score plates, Dylan 2026-11-28) + friend profiles ===== */
 .lbview{flex:1 1 auto}
-.tdrows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.tdplate{background:linear-gradient(170deg,var(--plate1,#2A2A31),var(--plate2,#18181D));color:var(--plate-ink,#F4F4F6);border-radius:14px;padding:12px;display:grid;gap:10px;--pm:rgba(244,244,246,.55)}
+.tdrows{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.tdplate{background:linear-gradient(170deg,var(--plate1,#2A2A31),var(--plate2,#18181D));color:var(--plate-ink,#F4F4F6);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;--pm:rgba(244,244,246,.55)}
 .tdplate.me{box-shadow:inset 0 0 0 2px var(--red)}
 .tdp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px;-webkit-tap-highlight-color:transparent}
 .tdp:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
@@ -12230,13 +12329,15 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .sch button.bad{background:var(--bad-soft);border-color:var(--bad)}
 .vopts button.no,.ropts button.no,.fopts button.no{border-color:var(--bad);background:var(--bad-soft)}
 .ropts button.no rect{fill:var(--bad)}
-.cpad button.flash-bad{border-color:var(--bad)}
+html:root .cpad button.flash-bad{background:var(--bad)!important;color:#fff}
 .seq span.q.no{border-color:var(--bad);color:var(--bad)}
 .gaps i.fin.nof{background:var(--bad);border-color:var(--bad)}
 .rtag.bad{background:var(--bad)}
 .pips i.no{background:var(--bad)}
 .dcmp i.n{background:var(--bad);border-color:var(--bad)}
-html .pgrid button.bad{background:var(--bad)}
+html:root .pgrid button.bad,html:root .pgrid button.bad.lit{background:var(--bad)!important}
+html:root .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
+html:root .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important}
 </style>
 <script>
 /* v113 tab bar tap animations (Dylan 2026-11-29): a short, per-tab motion on the icon you tap.
@@ -12383,6 +12484,11 @@ html[data-skin]:not(#x) .grow{background:var(--wear,none),var(--panel)!important
 /* Dylan 2026-11-29 ("the font here hasn't changed"): body text in a classical serif too, Cinzel for small labels */
 html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Georgia,serif;--f-mono:"Alegreya",Georgia,serif}
 html[data-skin]:not(#x) body{font-family:var(--f-body)!important;font-variant-numeric:lining-nums tabular-nums}
+/* the plaques stay pale in dark mode, so their words stay dark (v178) */
+html[data-skin][data-theme="dark"]:not(#x) :is(.browse,.dkey) :is(b,span,.arw){color:#3B3428!important}
+/* Series: the two key bands sit nearer the edges, clear of the numbers; short screens drop the bands */
+html[data-skin]:not(#x):not(#y) .seq{background:var(--c-bandd) 0 3px/16px 10px repeat-x,var(--c-bandd) 0 calc(100% - 7px)/16px 10px repeat-x,var(--wear,none),var(--c-plaque)!important}
+@media (max-height:600px){html[data-skin]:not(#x):not(#y) :is(.plate,.seq){background:var(--wear,none),var(--c-plaque)!important}}
 /* Chess Coach as a Greek philosopher */
 html[data-skin]:not(#x) .ccoach-av{background:var(--c-philo) center/cover no-repeat,#CFE4F7!important;box-shadow:inset 0 -4px 0 #9DB5D3!important;border-radius:12px!important}
 html[data-skin]:not(#x) .ccoach-av svg{visibility:hidden}
@@ -12392,7 +12498,9 @@ html[data-skin]:not(#x) .gksay{margin:6px 0 0!important;font-family:var(--f-body
 html[data-skin]:not(#x) :is(.kpad button,.cpad button):nth-child(n){background:var(--wear,none),var(--c-plaque)!important}
 html[data-skin]:not(#x) .h2inst .stat span{white-space:nowrap;letter-spacing:.04em!important;font-size:11px!important}
 html[data-skin]:not(#x) .h2inst{max-width:100%;overflow:hidden}
-
+@media (max-width:380px){html[data-skin]:not(#x) .h2inst{gap:6px!important}html[data-skin]:not(#x) .h2inst .rg{display:none}html[data-skin]:not(#x) .h2inst .instr{grid-template-columns:1fr}}
+@media (min-width:1000px){html[data-skin]:not(#x) .h2inst{margin-bottom:26px}}
+@media (min-width:1000px){html[data-skin]:not(#x) .skt b{font-size:11px!important}html[data-skin]:not(#x) .gkban{height:312px!important}}
 /* round 5: no arrow glyphs; the whole row is the button, header link reads "Open" */
 html[data-skin="greek"] .cathead .more:not(#x){font-size:0}
 html[data-skin="greek"] .cathead .more:not(#x)::before{content:"Open";font-size:12.5px}
@@ -12449,6 +12557,9 @@ html[data-skin]:not(#x):not(#y) :is(.opts,.vopts,.ropts,.fopts) button.ok{backgr
 html[data-skin]:not(#x):not(#y) .cpad button.flash-bad{background:var(--bad)!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)!important;color:#fff!important}
 html[data-skin]:not(#x):not(#y) .inkbtns button.inkans{border-color:var(--ic)!important;box-shadow:inset 0 0 0 3px var(--ic)!important}
 html[data-skin]:not(#x):not(#y) .sch button.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+html[data-skin]:not(#x):not(#y) .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
+html[data-skin]:not(#x):not(#y) .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important}
+html[data-skin]:not(#x):not(#y) .prob.plate .mans{color:var(--bad)!important}
 /* Sudoku: the 3x3 boxes keep a darker line than the cells inside them */
 html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.br{border-right-color:#8F8571!important}
 html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.bb{border-bottom-color:#8F8571!important}
@@ -12583,7 +12694,7 @@ html[data-skin]:not(#x) #minibar .mm i::before{background:linear-gradient(90deg,
     set(v) { S().skin = v; Store.commit(); preview = false; G.paint(); },
     preview(v) { preview = v; G.paint(); },
     sheet() {
-      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet";
+      const w = won(), on = w && S().skin === "greek", s = document.createElement("div"); s.className = "tsheet gksheet";
       s.innerHTML = `<div class="in" role="dialog" aria-label="Trial 01 reward"><span class="eb">Trial 01 · ${w ? "cleared" : "reward"}</span><h3>The Greek theme</h3><div class="gkrv" aria-hidden="true">${REWARD}</div>
         <p>${w ? "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. It's yours to keep. You can switch it any time in Settings under Theme."
                : "Ruins under a blue sky, stone chess pieces and a Colosseum for the leaderboard. Clear Trial 01 to unlock it."}</p>
@@ -13051,6 +13162,8 @@ html[data-skin=greek] #sheet .hwhide{display:flex!important}
 html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
 .fplay{display:flex;justify-content:center;padding:4px 0 0}
 .fplay .btn{min-width:220px;min-height:52px;font-size:16px}
+/* no empty space under Start, so the card does not scroll when it fits */
+html.help .stage:has(.fplay){min-height:0}
 html.res .gwrap .modes, html.res #gmeta{display:none!important}
 .panel.result{gap:8px}
 .panel.result .pctls{gap:6px}
@@ -13101,7 +13214,7 @@ html[data-fit="5"] .panel.result .pctl.nil:not(.me),html[data-fit="6"] .panel.re
     mem[attr] = on;
     d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr !== "data-theme-set") { b.click(); return; }
       // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
-      fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); }, 240); };
+      fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }, 240); };
   }
   function dial(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
@@ -13117,7 +13230,7 @@ html[data-fit="5"] .panel.result .pctl.nil:not(.me),html[data-fit="6"] .panel.re
       ind.style.transform = `rotate(${ang(i)}deg)`; rd.textContent = AC[i][1]; rs.textContent = `${String(i + 1).padStart(2, "0")} / ${String(AC.length).padStart(2, "0")}`;
       d.querySelectorAll(".tick").forEach(t => t.setAttribute("aria-checked", String(+t.dataset.i === i))); mem.dial = i;
       try { SFX.p("ui.pick"); } catch (e) {}
-      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); }), 320); };
+      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 320); };
     d.querySelectorAll(".tick").forEach(t => t.onclick = () => pick(+t.dataset.i));
     // drag the knob: snaps to the nearest detent, picks on release; a plain tap steps to the next color
     const face = d.querySelector(".face"), knob = d.querySelector(".knob"); let drag = null;
@@ -13294,7 +13407,7 @@ html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box
   const mem = window.__fp = window.__fp || {};
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   // put the theme on directly: Settings may have been redrawn or closed while the dial was sliding
-  const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); };
+  const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); };
   const rowOf = (sh, sel) => { const x = sh.querySelector(sel); return x && x.closest(".srow"); };
   const frow = (label, ...els) => { const r = document.createElement("div"); r.className = "frow"; if (label != null) { const s = document.createElement("span"); s.className = "fl"; s.textContent = label; r.appendChild(s); } els.forEach(e => e && r.appendChild(e));
     // v170: a tap anywhere on a switch row flips its switch (the switch alone is a small target)
@@ -13328,7 +13441,7 @@ html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box
     const tn = (THEMES.find(t => t.k === cur) || THEMES[0]).n;
     const tb = document.createElement("div"); tb.className = "tbox";
     tb.innerHTML = `<button class="tkey" aria-haspopup="true" aria-label="Theme: ${tn}. Change theme">${pv(cur)}<span class="more">${DOTS}</span></button><span class="cap"><span>Theme</span><b>${tn}</b></span>`;
-    const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
+    const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme"); tl.inert = true; // out of the keyboard's way until it is open
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}><span class="k">${pv(t.k, !ok)}</span><span class="cap"><span>${on ? "In use" : ok ? "Ready" : t.req}</span><b>${t.n}</b></span></button>`; }).join("") + `<button class="x" aria-label="Close themes">${X}</button>`;
     lk.append(db, tb, tl);
     const look = plate("", lk);
@@ -13344,11 +13457,11 @@ html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
     // theme list
     const tkey = tb.querySelector(".tkey");
-    tkey.onclick = () => { lk.classList.add("list"); try { SFX.p("ui.more"); } catch (e) {} const c = tl.querySelector('[aria-checked="true"]'); if (c) tl.scrollLeft = 0; setTimeout(() => (c || tl.querySelector(".tc")).focus({ preventScroll: true }), 200); };
-    tl.querySelector(".x").onclick = () => { lk.classList.remove("list"); try { SFX.p("ui.less"); } catch (e) {} tkey.focus({ preventScroll: true }); };
+    tkey.onclick = () => { lk.classList.add("list"); tl.inert = false; try { SFX.p("ui.more"); } catch (e) {} const c = tl.querySelector('[aria-checked="true"]'); if (c) tl.scrollLeft = 0; setTimeout(() => (c || tl.querySelector(".tc")).focus({ preventScroll: true }), 200); };
+    tl.querySelector(".x").onclick = () => { lk.classList.remove("list"); tl.inert = true; try { SFX.p("ui.less"); } catch (e) {} tkey.focus({ preventScroll: true }); };
     tl.querySelectorAll(".tc").forEach(b => b.onclick = () => {
       const k = b.dataset.k, t = THEMES.find(x => x.k === k);
-      if (k === cur) { lk.classList.remove("list"); return; }
+      if (k === cur) { lk.classList.remove("list"); tl.inert = true; tkey.focus({ preventScroll: true }); return; }
       if (!open(t)) { if (t.soon) { b.animate && !RM.matches && b.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(0)" }], { duration: 260 }); return; } }
       const btn = keep.querySelector(`[data-skin-set="${k}"]`); if (!btn) return;
       if (!open(t)) { btn.click(); return; } // locked Greek: the existing handler takes you to Trials
@@ -13375,7 +13488,11 @@ html[data-skin=greek] #sheet #rstrow button{background:rgba(255,252,240,.55);box
       <p class="rsttip">Save a backup first if you might want it back.</p>
       <div class="rstkeys"><button type="button" data-rst="no">Cancel</button><button type="button" class="rstyes" data-rst="yes">Erase everything</button></div></div>`;
     const close = () => { removeEventListener("keydown", esc, true); box.remove(); };
-    const esc = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+    const esc = e => {
+      if (!box.isConnected) { close(); return; } // the card went away with its screen
+      if (e.key === "Escape") { e.stopPropagation(); close(); }
+      if (e.key === "Tab") { e.preventDefault(); const k = [...box.querySelectorAll("button")], i = k.indexOf(document.activeElement); k[i === 0 ? 1 : 0].focus(); } // the keyboard stays on the card
+    };
     addEventListener("keydown", esc, true);
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-rst]"); if (!b && e.target !== box) return;
@@ -13405,7 +13522,7 @@ html .tiles span.used{animation:none!important}
 html[data-skin]:not(#x) .inkword.plate{background:var(--wear,none),linear-gradient(175deg,#2A3542,#1B242F)!important;box-shadow:inset 0 -5px 0 #10161D!important}
 /* v127 bug hunt */
 /* the Greek streak torch stayed on Lab's Today after switching back from Greek */
-html:not([data-skin]) .gktorch,html:not([data-skin]) .gkcol,html:not([data-skin]) .gksay{display:none!important}
+html:not([data-skin]) .gktorch,html:not([data-skin]) .gkcol,html:not([data-skin]) .gksay,html:not([data-skin]) .gkpod .rk svg{display:none!important}
 .ccoach, .ccard.coachcard { position: relative; }
 .ccoach > .ctxt, .ccard.coachcard > div:not(.vtgl) { padding-right: 30px; }
 .vtgl { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0;
@@ -13718,7 +13835,7 @@ Voice.init();
     let reg = null, had = !!navigator.serviceWorker.controller, want = false;
     const inGame = () => (typeof App !== "undefined" && !!App.current) || (typeof GAMES !== "undefined" && GAMES.some(g => g.id === location.hash.slice(1)));
     // typing something, or Settings open: the reload waits, so nothing typed is lost
-    const busy = () => { const s = document.getElementById("sheet"); return (s && !s.hidden) || [...document.querySelectorAll("input,textarea")].some(x => x === document.activeElement || (x.type !== "range" && x.type !== "checkbox" && !x.readOnly && x.value && x.offsetParent !== null)); };
+    const busy = () => { const s = document.getElementById("sheet"), asked = s && s.dataset.updating; return (s && !s.hidden && !asked) || !!document.querySelector(".rstask") || [...document.querySelectorAll("input,textarea")].some(x => x === document.activeElement || (x.type !== "range" && x.type !== "checkbox" && !x.readOnly && x.value && x.offsetParent !== null)); };
     let again = null;
     const go = () => { if (!want || inGame()) return; if (busy()) { clearTimeout(again); again = setTimeout(go, 2000); return; } want = false; location.reload(); };
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { want = true; setTimeout(go, bar ? 900 : 0); } had = true; });
@@ -13751,9 +13868,9 @@ Voice.init();
         hideT = setTimeout(hide, 2600);
       }
     };
-    navigator.serviceWorker.addEventListener("message", e => { const d = e.data || {}; if (d.t !== "upd" || !had) return; if (d.fail) hide(); else show(Math.max(0, Math.min(1, d.p || 0)), !!d.ready); });
+    navigator.serviceWorker.addEventListener("message", e => { const d = e.data || {}; if (d.t !== "upd" || !had) return; if (d.fail) { hide(); const s = document.getElementById("sheet"), m = s && s.dataset.updating && s.querySelector("#ver .vermsg"); if (m) { delete s.dataset.updating; m.textContent = "The update didn't finish. Try again in a few minutes."; } } else show(Math.max(0, Math.min(1, d.p || 0)), !!d.ready); });
     addEventListener("hashchange", () => setTimeout(() => { if (inGame()) { if (bar) bar.hidden = true; } else if (now != null) show(now, false); go(); }, 50));
-    window.IQM_checkUpdate = () => reg ? reg.update().then(() => !!(reg.installing || reg.waiting)) : Promise.resolve(false);
+    window.IQM_checkUpdate = () => { if (!reg) return Promise.resolve(false); const was = reg.active; return reg.update().then(() => !!(reg.installing || reg.waiting) || want || reg.active !== was); }; // a quick update may be in already
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(r => { reg = r; }).catch(() => {}));
     document.addEventListener("visibilitychange", () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
   }

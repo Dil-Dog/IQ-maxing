@@ -10,6 +10,9 @@ html[data-skin]:not(#x):not(#y) :is(.opts,.vopts,.ropts,.fopts) button.ok{backgr
 html[data-skin]:not(#x):not(#y) .cpad button.flash-bad{background:var(--bad)!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)!important;color:#fff!important}
 html[data-skin]:not(#x):not(#y) .inkbtns button.inkans{border-color:var(--ic)!important;box-shadow:inset 0 0 0 3px var(--ic)!important}
 html[data-skin]:not(#x):not(#y) .sch button.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+html[data-skin]:not(#x):not(#y) .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
+html[data-skin]:not(#x):not(#y) .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important}
+html[data-skin]:not(#x):not(#y) .prob.plate .mans{color:var(--bad)!important}
 /* Sudoku: the 3x3 boxes keep a darker line than the cells inside them */
 html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.br{border-right-color:#8F8571!important}
 html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.bb{border-bottom-color:#8F8571!important}

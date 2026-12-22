@@ -42,6 +42,8 @@ G({
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
       ctx.t(trial, 3000);
     }
+    // the app went to the background: squares went by unseen, so this round starts over
+    ctx.away(() => {}, () => { App.clean(); App.start(App.current); });
     ctx.t(trial, 1200);
   }
 });

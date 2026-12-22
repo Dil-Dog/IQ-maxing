@@ -25,7 +25,7 @@ G({
         ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
-      if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
+      if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; ve.textContent = "";
       vs.innerHTML = `Question ${qi + 1} of 12 · ${pts} pts ${pips()}`; vs.className = "status";
       if (odd) { vq.className = "vq"; vq.innerHTML = `<span class="vlead">Which word doesn't belong?</span>`; opts = shuffle([...cur.fit, cur.ans]); }

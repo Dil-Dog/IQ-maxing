@@ -7,11 +7,14 @@
       const color = set.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : set.color;
       const clk = CC_CLOCKS.find(c => c.k === set.clock) || CC_CLOCKS[0];
       const botR = bot.id === "mirror" ? myElo() : bot.r;
-      C.cur = { id: Date.now(), bot: bot.id, botR, color, moves: [], clock: clk.t ? { w: clk.t * 1000, b: clk.t * 1000, inc: clk.inc * 1000, k: clk.k } : null, watch: set.watch, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now() };
-      Store.saveLocal(); play(C.cur);
+      curGone(); C.cur = { id: Date.now(), bot: bot.id, botR, color, moves: [], clock: clk.t ? { w: clk.t * 1000, b: clk.t * 1000, inc: clk.inc * 1000, k: clk.k } : null, watch: set.watch, adj: 0, hints: 0, takebacks: 0, saves: 0, t: Date.now() };
+      Store.commit(); play(C.cur);
     }
     function play(G0, resignNow) {
       const bot = ccBot(G0.bot), you = G0.color, them = you === "w" ? "b" : "w";
+      // left while the coach asked "Hold on": that move is taken back, so the question isn't answered for you
+      const held = G0.hold && G0.moves.length; delete G0.hold;
+      if (held) { G0.moves.pop(); G0.takebacks++; if (G0.clock && G0.moves.length) G0.clock[you] = Math.max(1000, G0.clock[you] - G0.clock.inc); }
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
       let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
@@ -91,12 +94,22 @@
       function analyseMine() {
         const fen = game.fen(), q = { op: "think", an: true, fen, hist: hist(), ms: 700, depth: 14 };
         pre = null; hintStage = 0;
-        preP = Eng.run(q, 1).then(r => { if (game.fen() !== fen) return null; pre = r; pre.fen = fen; evbar(r.score); return r; }).catch(() => null);
+        // r.fen says which position r is about: after a quick move it is still right for the move just played, but not for the board now
+        preP = Eng.run(q, 1).then(r => { if (!r) return null; r.fen = fen; if (game.fen() === fen) { pre = r; evbar(r.score); } return r; }).catch(() => null);
         return preP;
+      }
+      // the score of the position on the board now, from your side, or null when there's none. If a move is made meanwhile, it looks again.
+      async function scoreNow() {
+        for (let i = 0; i < 3 && live() && !over; i++) {
+          const fen = game.fen(), mine = turn() === you; let r = mine ? await preP : null;
+          if (!r || r.fen !== fen) r = await Eng.run({ op: "think", an: true, fen, hist: hist(), ms: 450, depth: 12 }, 1).catch(() => null);
+          if (game.fen() === fen) return r ? (mine ? r.score : -r.score) : null;
+        }
+        return null;
       }
       async function nudge() {
         if (!G0.watch) return;
-        const r = await preP; if (!r || !live() || over) return;
+        const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
         if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
           const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
           G0.nudged = r.fen;
@@ -150,7 +163,7 @@
         if (G0.watch) {
           const p0 = await Promise.race([preP, new Promise(r => setTimeout(() => r(null), SFE.ok ? 1500 : 5000))]); // the engine needs longer the first time
           if (moved()) return;
-          const u = ccUci(m);
+          const u = ccUci(m); lastEval = null;
           if (p0 && p0.fen === before && u !== p0.best) {
             pending = true;
             let r2 = null; try { r2 = await Eng.run({ op: "think", an: true, fen: game.fen(), hist: hist(), ms: 450, depth: 12 }, 1); } catch (e) {}
@@ -162,19 +175,19 @@
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
                 const why = await ccWhy(before, u, r2, p0, bot.name, ccLastCap(game, 1));
                 if (moved()) return;
-                pending = true; holding = true; G0.saves = (G0.saves || 0) + 1;
+                pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
                 say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
-                  pending = false; holding = false; lastTick = Date.now(); arrows = [];
+                  pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
                   if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
-                  say(""); draw(); botTurn();
+                  say(""); save(); draw(); botTurn();
                 };
                 return;
               }
             }
-          } else if (p0 && u === p0.best) {
+          } else if (p0 && p0.fen === before) {
             lastEval = p0.score;
             const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
             if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
@@ -229,7 +242,7 @@
         if ((a === "hint" || a === "back") && G0.ranked) return;
         if (a === "hint") {
           if (turn() !== you || locked) return;
-          const r = await preP; if (!r || !live()) return;
+          const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
           if (!hintStage) { hintStage = 1; G0.hints++; draw(); const ch = ccChance(game.fen(), r, ccLastCap(game)), sq0 = r.best.slice(0, 2), pn = CC_PN[game.get(sq0).type];
             say(`Look at your ${pn} on ${sq0}. ${!ch ? "Find its best square." : ch.k === "mate" ? "There's a checkmate." : ch.k === "fork" ? "It can attack two things at once." : ch.k === "pin" ? "It can trap a piece in front of a bigger one." : ch.k === "skewer" ? "It can attack a big piece with another one behind it." : ch.k === "disc" ? "Moving it opens a line for the piece behind it." : ch.k === "danger" ? "It's under attack." : ch.k === "back" ? "It can take back what was just captured." : ch.k === "loose" ? `It can win a loose ${CC_PN[ch.p]}.` : "It can win material."}`); SFX.p("mate.hint"); }
           else { hintStage = 2; arrows = [{ f: r.best.slice(0, 2), t: r.best.slice(2, 4), c: "var(--good)" }]; draw(); say(`Try <b>${ccSan(game.fen(), r.best)}</b>. ${await ccWhyGood(game.fen(), r, ccLastCap(game))}`); }
@@ -239,15 +252,15 @@
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           step++; for (let i = 0; i < n; i++) undo1();
-          G0.takebacks++; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; delete G0.hold; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (holding) return; // the coach is waiting for an answer first
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
+          const sc = await scoreNow(); if (!live() || over || holding) return;
           drawOffered = game.history().length;
-          const r = pre || await preP; const sc = r ? r.score : 0; // your side
-          if (game.history().length >= 30 && sc >= -30 && Math.abs(sc) < 120) finish("draw", "Draw agreed");
-          else say(sc < -30 ? `${bot.name} declines. ${bot.name} thinks they're better.` : `${bot.name} declines and wants to play on.`);
+          if (sc != null && game.history().length >= 30 && sc >= -30 && sc < 120) finish("draw", "Draw agreed");
+          else say(sc != null && sc < -30 ? `${bot.name} declines. ${bot.name} thinks they're better.` : `${bot.name} declines and wants to play on.`);
         }
         if (a === "resign") {
           if (!resignArm) { resignArm = true; const b = $("[data-a=resign]", stage); b.classList.add("arm"); b.innerHTML = CC_IC.resign + "<span>Resign?</span>"; b.setAttribute("aria-label", "Tap again to resign"); ctx.t(disarm, 3000); return; }
@@ -259,7 +272,7 @@
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(G0.moves.length ? "Welcome back. Your move." : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();

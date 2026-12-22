@@ -24,6 +24,8 @@ function progSeries(g) {
 }
 // how much better the recent rounds are than the early ones, as a signed percentage (positive = improving)
 const trendK = hist => Math.min(10, Math.floor(hist.reduce((a, e) => a + histN(e), 0) / 2)); // how many rounds each side of the comparison has
+// scores as the game ranks them (N-Back: 3-back at 10% is a worse round than 2-back at 93%); a block's average stays as it is
+const rankHist = (g, h) => g.rank ? h.map(e => e[2] ? e : [e[0], g.rank(e[1])]) : h;
 function progTrend(hist, dir, pts) {
   // first k rounds vs last k rounds (k up to 10), weighted by game count so merged history blocks count properly
   const N = hist.reduce((a, e) => a + histN(e), 0); if (N < 4) return null;
@@ -51,7 +53,7 @@ function progChart(el, s, dir) {
   let bi = v.indexOf(s.best); if (bi < 0) bi = h.findIndex(e => histBest(e) === s.best);
   const day = t => PROG_DAY.format(t), rounds = h.reduce((a, e) => a + histN(e), 0);
   const val = i => histN(h[i]) > 1 ? s.avg(v[i]) : s.fmt(v[i]), top = v.indexOf(dir === "lo" ? Math.min(...v) : Math.max(...v)), low = v.indexOf(dir === "lo" ? Math.max(...v) : Math.min(...v));
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${rounds} round${rounds === 1 ? "" : "s"} from ${val(0)} to ${val(h.length - 1)}, best ${s.fmt(s.best)}">
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${rounds} round${rounds === 1 ? "" : "s"} from ${val(0)} to ${val(h.length - 1)}${s.best == null ? "" : ", best " + s.fmt(s.best)}">
     <line class="gl" x1="0" x2="${W}" y1="${T}" y2="${T}"/><line class="gl" x1="0" x2="${W}" y1="${(T + H - B) / 2}" y2="${(T + H - B) / 2}"/><line class="ax" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/>
     ${h.length > 1 ? `<path class="ar" d="${d} L${pts[pts.length - 1][0]} ${H - B} L${pts[0][0]} ${H - B}Z"/><path class="ln" d="${d}"/>` : ""}
     ${bi >= 0 ? `<circle class="bst" cx="${pts[bi][0]}" cy="${pts[bi][1]}" r="5"/>` : ""}

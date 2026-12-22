@@ -3,8 +3,8 @@
 */
 /* ===== v96: Today's Six board (S3 score plates, Dylan 2026-11-28) + friend profiles ===== */
 .lbview{flex:1 1 auto}
-.tdrows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.tdplate{background:linear-gradient(170deg,var(--plate1,#2A2A31),var(--plate2,#18181D));color:var(--plate-ink,#F4F4F6);border-radius:14px;padding:12px;display:grid;gap:10px;--pm:rgba(244,244,246,.55)}
+.tdrows{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.tdplate{background:linear-gradient(170deg,var(--plate1,#2A2A31),var(--plate2,#18181D));color:var(--plate-ink,#F4F4F6);border-radius:14px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;--pm:rgba(244,244,246,.55)}
 .tdplate.me{box-shadow:inset 0 0 0 2px var(--red)}
 .tdp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px;-webkit-tap-highlight-color:transparent}
 .tdp:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}

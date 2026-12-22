@@ -30,9 +30,11 @@ function bellSvg(N, x, tag) {
 const normPct = (N, x) => { const z = normDist(N).z(x); return Math.max(1, Math.min(99, Math.round(normCdf(N.lo ? -z : z) * 100))); };
 const normCdf = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-// past = the earlier rounds as saved; an old entry can stand for a block of 10 or more rounds, so each counts histN() times
+// past = the earlier rounds as saved. Old entries can stand for a block of 10 or more rounds, where only the average is known,
+// so a player with blocks is compared with their last 100 rounds, which are always kept one by one (history.js)
 function normBlock(g, mode, score, extra, past) {
-  const rounds = past.reduce((a, e) => a + histN(e), 0);
+  const all = past.reduce((a, e) => a + histN(e), 0), cut = past.some(e => e[2]); if (cut) past = past.filter(e => !e[2]).slice(-100);
+  const rounds = past.length;
   const key = g.modes ? g.id + "." + mode : g.id, N = NORMS[key], out = [];
   if (N && (!N.maxLvl || !extra || extra.lvl <= N.maxLvl)) {
     const x = N.raw && extra ? extra.raw : score, p = normPct(N, x), S = NORM_SRC[N.src], better = N.lo ? x <= N.mean : x >= N.mean;
@@ -42,9 +44,9 @@ function normBlock(g, mode, score, extra, past) {
   else out.push(`<div class="pctl nil"><span>No published norms exist for this exact game, so here's how it compares with your own rounds.</span></div>`);
   // personal percentile: always, once there's history
   if (rounds >= 4) {
-    const sum = f => past.reduce((a, e) => a + (f(e[1]) ? histN(e) : 0), 0), beat = sum(v => betterScore(g.id, score, v)), lost = sum(v => betterScore(g.id, v, score));
+    const beat = past.filter(e => betterScore(g.id, score, e[1])).length, lost = past.filter(e => betterScore(g.id, e[1], score)).length;
     const pp = Math.round((beat + (rounds - beat - lost) / 2) / rounds * 100);
-    out.push(`<div class="pctl me"><b>Better than ${pp}% of your past rounds</b><span>${rounds} earlier rounds of ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === mode).label : ""}</span></div>`);
+    out.push(`<div class="pctl me"><b>Better than ${pp}% of your ${cut ? "last " + rounds : "past"} rounds</b><span>${cut ? `The newest ${rounds} of your ${all}` : rounds} earlier rounds of ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === mode).label : ""}</span></div>`);
   } else out.push(`<div class="pctl me nil"><span>Play ${4 - rounds} more round${4 - rounds === 1 ? "" : "s"} to see how this compares with your own history.</span></div>`);
   return `<div class="pctls">${out.join("")}</div>`;
 }

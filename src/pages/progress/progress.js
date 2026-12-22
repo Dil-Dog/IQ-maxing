@@ -18,7 +18,7 @@ function renderProgress() {
   }
   const skills = CATS.map(c => {
     const games = GAMES.filter(g => g.cat === c.k).map(g => ({ g, ser: progSeries(g) }));
-    const tr = games.map(({ g, ser }) => { const ts = ser.filter(s => !s.legacy && !s.rating).map(s => progTrend(s.hist, PROG_DIR(g))).filter(x => x != null); return ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null; }).filter(x => x != null);
+    const tr = games.map(({ g, ser }) => { const ts = ser.filter(s => !s.legacy && !s.rating).map(s => progTrend(rankHist(g, s.hist), PROG_DIR(g))).filter(x => x != null); return ts.length ? ts.reduce((a, b) => a + b, 0) / ts.length : null; }).filter(x => x != null);
     const plays = games.reduce((a, x) => a + x.ser.reduce((b, s) => b + s.plays, 0), 0);
     return { c, games, plays, trend: tr.length ? Math.round(tr.reduce((a, b) => a + b, 0) / tr.length) : null };
   });
@@ -44,7 +44,7 @@ function renderProgress() {
   const draw = card => {
     const g = gameById(card.dataset.g2), ser = progSeries(g), i = +(card.dataset.si || 0), s = ser[i], dir = PROG_DIR(g);
     const last = s.hist[s.hist.length - 1][1];
-    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(s.hist, dir, s.rating), s.rating, trendK(s.hist))}</p>`;
+    card.querySelector(".pstat").innerHTML = `<div><span>Best</span><b>${s.best == null ? "–" : s.fmt(s.best)}</b></div><div><span>Last</span><b>${s.fmt(last)}</b></div><div><span>Rounds</span><b>${s.plays}</b></div><p>${s.legacy ? `<span class="tr nil">Scored the old way</span>` : trendTxt(progTrend(rankHist(g, s.hist), dir, s.rating), s.rating, trendK(s.hist))}</p>`;
     progChart(card.querySelector(".pch"), s, dir);
   };
   const cards = $$(".pg[data-g2]");

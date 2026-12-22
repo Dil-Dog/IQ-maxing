@@ -66,7 +66,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `data/migrations.js` (v178): the one-time fixes for old saves (`fixRules128`, `fixSdmt`, `fixNback`), run at start and on a cloud copy before a merge.
   `data/other-copies.js` (`OtherCopies`): two open copies of the app keep each other's rounds
 - `data/history.js`: `record()` for a finished round, `daysPlayed()` and `daysThisWeek()` (v169: the app counts days played, not a streak; `streak()` is left only for friend profiles), `playedToday()`
-- `components/game-list.js` (v178): the game rows shared by the screens that list games; `pages/today/new-day.js` redraws Today after midnight
+- `components/game-list.js` (v178): `GAMES` and `G({...})`, how every game adds itself to the app; `pages/today/new-day.js` redraws Today after midnight
 - `components/router.js`: `App` (opens screens and games); games register with `G({...})`
 - `components/tab-bar/chrome.js`: `Chrome` (header, tab bar, Settings sheet)
 - `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`

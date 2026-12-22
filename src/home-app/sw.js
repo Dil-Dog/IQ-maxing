@@ -49,7 +49,7 @@ self.addEventListener("install", e => { e.waitUntil((async () => {
   const c = await caches.open(V), total = CORE.reduce((a, f) => a + f[1], 0); let done = 0; send({ t: "upd", p: 0 });
   try {
     for (const [u, n, h] of CORE) { await c.put(u, await saved(u, h) || await fresh(u, h)); done += n; send({ t: "upd", p: done / total }); }
-  } catch (err) { send({ t: "upd", fail: 1 }); await caches.delete(V); throw err; } // the browser tries again at the next check
+  } catch (err) { send({ t: "upd", p: 1, ready: 1, fail: 1 }); await caches.delete(V); throw err; } // the browser tries again at the next check
   send({ t: "upd", p: 1, ready: 1 }); await self.skipWaiting();
 })()); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== VC && k !== HC).map(k => caches.delete(k)))).then(async () => { // the bots' old per-rating networks (7 MB, unused since v176) and older copies go too

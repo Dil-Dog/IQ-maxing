@@ -13,7 +13,7 @@ G({
     stage.innerHTML = `<div class="status" id="ds"></div><div class="digit plate" id="dd"></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form><div class="explain" id="de"></div>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     function round() {
-      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = false; dd.textContent = ""; // a restarted try drops the old timers
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; dd.textContent = ""; // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
       df.hidden = true; ds.textContent = `${len} digits · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); at(() => dd.textContent = "", 600 + k * 1000 + 750); });

@@ -18,3 +18,6 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
 .stage:has(>.seq){gap:8px}
 .stage>.seq{padding-block:4px}
 }
+/* computers and tablets on their side: the whole game fits without scrolling */
+@media (min-width:1000px){.gwrap .stage .sd,.gwrap .stage .pad:not(.cpad){width:min(560px,calc(100vh - 320px))}.gwrap .stage>.board{width:min(560px,calc(100vh - 300px))}.gwrap .stage .mx{width:min(360px,calc(100vh - 530px))}}
+@media (min-width:1200px){.gwrap .stage .mx{width:min(360px,calc(100vh - 490px))}}

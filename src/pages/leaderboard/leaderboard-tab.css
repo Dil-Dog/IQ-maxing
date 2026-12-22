@@ -10,8 +10,8 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
 .hset:active{color:var(--ink);background:var(--panel2)}
 .hset:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 @media (hover:hover){.hset:hover{color:var(--ink)}}
-.lbp{display:grid;gap:16px;max-width:640px;padding-bottom:24px}
-.lbc{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
+.lbp{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px;padding-bottom:24px}
+.lbc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
 .lbc h3{margin:0;font-size:17px;line-height:1.25;color:var(--ink)}
 .lbc p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .lbc .eyebrow{display:block}

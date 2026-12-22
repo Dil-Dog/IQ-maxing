@@ -10,4 +10,6 @@ html[data-skin]:not(#x) .gksay{margin:6px 0 0!important;font-family:var(--f-body
 html[data-skin]:not(#x) :is(.kpad button,.cpad button):nth-child(n){background:var(--wear,none),var(--c-plaque)!important}
 html[data-skin]:not(#x) .h2inst .stat span{white-space:nowrap;letter-spacing:.04em!important;font-size:11px!important}
 html[data-skin]:not(#x) .h2inst{max-width:100%;overflow:hidden}
-
+@media (max-width:380px){html[data-skin]:not(#x) .h2inst{gap:6px!important}html[data-skin]:not(#x) .h2inst .rg{display:none}html[data-skin]:not(#x) .h2inst .instr{grid-template-columns:1fr}}
+@media (min-width:1000px){html[data-skin]:not(#x) .h2inst{margin-bottom:26px}}
+@media (min-width:1000px){html[data-skin]:not(#x) .skt b{font-size:11px!important}html[data-skin]:not(#x) .gkban{height:312px!important}}

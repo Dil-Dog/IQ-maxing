@@ -15,11 +15,11 @@ window.IQM_VERSION = 178;
       last.insertAdjacentHTML("afterend", row());
       const b = sh.querySelector('[data-ver="check"]');
       if (b) b.addEventListener("click", () => {
-        const m = sh.querySelector("#ver .vermsg"); m.textContent = "Checking…"; b.disabled = true;
+        const m = sh.querySelector("#ver .vermsg"); delete sh.dataset.updating; m.textContent = "Checking…"; b.disabled = true;
         const t = setTimeout(() => { m.textContent = "Couldn't check. Are you offline?"; b.disabled = false; }, 8000);
         (window.IQM_checkUpdate ? IQM_checkUpdate() : Promise.resolve(false)).then(found => {
           clearTimeout(t); b.disabled = false;
-          m.textContent = found ? "New version found. Updating…" : "You're up to date.";
+          if (found) sh.dataset.updating = 1; m.textContent = found ? "New version found. Updating…" : "You're up to date.";
         }).catch(() => { clearTimeout(t); b.disabled = false; m.textContent = "Couldn't check. Are you offline?"; });
       });
     } catch (e) {}

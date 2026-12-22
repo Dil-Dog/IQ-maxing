@@ -169,7 +169,7 @@
               if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: gpos.fen(), hist: fens.slice(0, idx + 1), ms: 500, depth: 12 }); const lossW = ccWin(ccCp(R.sc[idx])) - ccWin(ccCp(-r.score)); ok = lossW < 5; }
               if (!live() || at !== idx) return;
               const msg = $(".ccoach.rv .ctxt p:nth-child(2)", stage);
-              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
+              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
               else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; ctx.t(() => { gpos.undo(); redraw(); }, 650); if (tries >= 2) showBest(); }
               return;
             }

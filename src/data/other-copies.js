@@ -11,6 +11,12 @@ const OtherCopies = {
   now() { try { return localStorage.getItem("iqmax.w"); } catch (e) { return null; } },
   // called right after this copy has saved
   mark() { this.w = this.me + "." + ++this.n; this.at = Date.now(); localStorage.setItem("iqmax.w", this.w); },
+  // another account was opened in this browser (another tab swapped the saved progress): start again as that person, save nothing
+  swapped() {
+    let id = null; try { id = (JSON.parse(localStorage.getItem("iqmax.sync")) || {}).id; } catch (e) {}
+    if (!id || !Store.sync.id || id === Store.sync.id) return false;
+    Store.ref = null; location.reload(); return true;
+  },
   // called before saving, when another copy saves, and when the app comes back to the front
   take() {
     const w = this.now(); if (this.busy || !w || w === this.w) return false;
@@ -25,19 +31,23 @@ const OtherCopies = {
   },
   account(id) {
     const was = Store.sync.id; Store.sync.id = id; if (!was || was === id) return false;
+    const mine = {}, clear = () => Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => localStorage.removeItem(k));
     try {
-      const all = JSON.parse(localStorage.getItem("iqmax-aside") || "{}"), mine = {};
-      Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => { mine[k] = localStorage.getItem(k); localStorage.removeItem(k); });
+      Object.keys(localStorage).filter(k => k.startsWith("iqmax.")).forEach(k => { mine[k] = localStorage.getItem(k); });
+      const all = JSON.parse(localStorage.getItem("iqmax-aside") || "{}"); clear();
       const back = all[id]; delete all[id]; all[was] = mine;
       Object.entries(back || {}).forEach(([k, v]) => localStorage.setItem(k, v));
       if (!back) localStorage.setItem("iqmax.sync", JSON.stringify({ seen: null, at: null, id }));
       localStorage.setItem("iqmax-aside", JSON.stringify(all));
-    } catch (e) { return false; }
+    } catch (e) { // no room to put the first person's progress aside: put it back, and don't connect it to this account
+      try { if (mine["iqmax.v1"]) clear(); Object.entries(mine).forEach(([k, v]) => localStorage.setItem(k, v)); } catch (x) {}
+      Store.sync.id = was; Store.ref = null; Store.ro = true; App.renderSync(); return true;
+    }
     location.reload(); return true;
   },
   init() {
     this.w = this.now();
-    const look = () => { if (this.take()) { applyTheme(); if (!App.current) App.route(); } };
+    const look = () => { if (this.swapped()) return; if (this.take()) { applyTheme(); if (!App.current) App.route(); } };
     addEventListener("storage", e => { if (e.key === "iqmax.w") look(); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) look(); });
   }

@@ -17,7 +17,7 @@
   const mem = window.__fp = window.__fp || {};
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   // put the theme on directly: Settings may have been redrawn or closed while the dial was sliding
-  const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); };
+  const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); };
   const rowOf = (sh, sel) => { const x = sh.querySelector(sel); return x && x.closest(".srow"); };
   const frow = (label, ...els) => { const r = document.createElement("div"); r.className = "frow"; if (label != null) { const s = document.createElement("span"); s.className = "fl"; s.textContent = label; r.appendChild(s); } els.forEach(e => e && r.appendChild(e));
     // v170: a tap anywhere on a switch row flips its switch (the switch alone is a small target)
@@ -51,7 +51,7 @@
     const tn = (THEMES.find(t => t.k === cur) || THEMES[0]).n;
     const tb = document.createElement("div"); tb.className = "tbox";
     tb.innerHTML = `<button class="tkey" aria-haspopup="true" aria-label="Theme: ${tn}. Change theme">${pv(cur)}<span class="more">${DOTS}</span></button><span class="cap"><span>Theme</span><b>${tn}</b></span>`;
-    const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
+    const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme"); tl.inert = true; // out of the keyboard's way until it is open
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}><span class="k">${pv(t.k, !ok)}</span><span class="cap"><span>${on ? "In use" : ok ? "Ready" : t.req}</span><b>${t.n}</b></span></button>`; }).join("") + `<button class="x" aria-label="Close themes">${X}</button>`;
     lk.append(db, tb, tl);
     const look = plate("", lk);
@@ -67,11 +67,11 @@
     if (mem.dialIn && cur === "lab") { mem.dialIn = false; lk.classList.add("solo", "noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { lk.classList.remove("noanim"); lk.classList.remove("solo"); })); }
     // theme list
     const tkey = tb.querySelector(".tkey");
-    tkey.onclick = () => { lk.classList.add("list"); try { SFX.p("ui.more"); } catch (e) {} const c = tl.querySelector('[aria-checked="true"]'); if (c) tl.scrollLeft = 0; setTimeout(() => (c || tl.querySelector(".tc")).focus({ preventScroll: true }), 200); };
-    tl.querySelector(".x").onclick = () => { lk.classList.remove("list"); try { SFX.p("ui.less"); } catch (e) {} tkey.focus({ preventScroll: true }); };
+    tkey.onclick = () => { lk.classList.add("list"); tl.inert = false; try { SFX.p("ui.more"); } catch (e) {} const c = tl.querySelector('[aria-checked="true"]'); if (c) tl.scrollLeft = 0; setTimeout(() => (c || tl.querySelector(".tc")).focus({ preventScroll: true }), 200); };
+    tl.querySelector(".x").onclick = () => { lk.classList.remove("list"); tl.inert = true; try { SFX.p("ui.less"); } catch (e) {} tkey.focus({ preventScroll: true }); };
     tl.querySelectorAll(".tc").forEach(b => b.onclick = () => {
       const k = b.dataset.k, t = THEMES.find(x => x.k === k);
-      if (k === cur) { lk.classList.remove("list"); return; }
+      if (k === cur) { lk.classList.remove("list"); tl.inert = true; tkey.focus({ preventScroll: true }); return; }
       if (!open(t)) { if (t.soon) { b.animate && !RM.matches && b.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(0)" }], { duration: 260 }); return; } }
       const btn = keep.querySelector(`[data-skin-set="${k}"]`); if (!btn) return;
       if (!open(t)) { btn.click(); return; } // locked Greek: the existing handler takes you to Trials

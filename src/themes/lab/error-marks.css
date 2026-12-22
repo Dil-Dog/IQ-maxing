@@ -8,10 +8,12 @@
 .sch button.bad{background:var(--bad-soft);border-color:var(--bad)}
 .vopts button.no,.ropts button.no,.fopts button.no{border-color:var(--bad);background:var(--bad-soft)}
 .ropts button.no rect{fill:var(--bad)}
-.cpad button.flash-bad{border-color:var(--bad)}
+html:root .cpad button.flash-bad{background:var(--bad)!important;color:#fff}
 .seq span.q.no{border-color:var(--bad);color:var(--bad)}
 .gaps i.fin.nof{background:var(--bad);border-color:var(--bad)}
 .rtag.bad{background:var(--bad)}
 .pips i.no{background:var(--bad)}
 .dcmp i.n{background:var(--bad);border-color:var(--bad)}
-html .pgrid button.bad{background:var(--bad)}
+html:root .pgrid button.bad,html:root .pgrid button.bad.lit{background:var(--bad)!important}
+html:root .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
+html:root .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important}

@@ -61,7 +61,7 @@ prologue novel overture|opera|finale song curtain|opens
 cartographer maps lexicographer|dictionaries|languages poems novels|compiles
 insomnia sleep amnesia|memory|dream forget brain|loss of
 arid desert humid|rainforest|ocean storm cloud|climate of
-germinate seed hatch|egg|bird nest chick|what does it
+germinate seed hatch|egg|wing nest feather|what does it
 mason stone carpenter|wood|hammer house saw|works with
 pseudonym name counterfeit|money|fake crime bank|a false
 abdicate throne resign|office|letter boss quit|give up
