@@ -4,7 +4,8 @@
 // general advice lines: said once per side in a review, not on every move
 const CC_ONCE = /^(It brings the king|It pushes the pawn toward|It trades|It's a check that|It castles)/;
 // full game analysis
-async function ccAnalyse(fens, movs, you, prog, live, opp) {
+// end = { res, why }: how the game finished, for the story
+async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
   const n = movs.length, N = n + 1;
   const sc = new Array(N), best = new Array(N), pv = new Array(N);
   let done = 0; const MS = n > 120 ? 300 : 420; await SFE.init();
@@ -53,7 +54,7 @@ async function ccAnalyse(fens, movs, you, prog, live, opp) {
     if (isBest) L = 0;
     const key = ccKey(fens[i + 1]), bk = bm.get(key);
     let k;
-    if (inBook && bk && i < 24) { k = "book"; opening = bk.name; }
+    if (inBook && bk && i < 24) { k = "book"; opening = bk.name || opening; }
     else {
       inBook = false;
       const mo = MO[i];
@@ -83,7 +84,7 @@ async function ccAnalyse(fens, movs, you, prog, live, opp) {
     const fresh = s => { if (!s || s === lastSaid[c] || CC_ONCE.test(s) && saidOnce[c].has(s)) return ""; lastSaid[c] = s; saidOnce[c].add(s); return s; };
     line.push(best[i] ? ccLineNum(fens[i], pv[i], 5) : "");
     let t = "";
-    if (k === "book") t = `A known opening move${bk ? `: the ${bk.name}` : ""}.`;
+    if (k === "book") t = `A known opening move${bk && bk.name ? `: the ${bk.name}` : ""}.`;
     else if (k === "brilliant") {
       const bg = ccGood(fens[i], movs[i], pv[i], sc[i], WO);
       const deep = /^(It's a check|The idea|It gets ready|It trades|It keeps|It attacks|It brings|It takes a share|It puts|It aims|It pushes)/.test(bg);
@@ -98,6 +99,7 @@ async function ccAnalyse(fens, movs, you, prog, live, opp) {
       // what goes wrong, read off the board and the engine line
       const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
       let bad = BAD.t;
+      if (i === n - 1 && end && end.why === "Threefold repetition" && wB > 65) bad = "This repeats the position a third time, so the game is a draw.";
       if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/ was better:|^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
       const said = / was better:|^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
@@ -129,17 +131,23 @@ async function ccAnalyse(fens, movs, you, prog, live, opp) {
   const yEnd = you === "w" ? ev[n] : -ev[n];
   const opSlip = opBad.filter(i => cls[i] !== "miss"), turn = yEnd > 250 && opSlip.length ? opSlip[0] : myBad.length ? myBad[0] : null;
   // story
-  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex, why });
+  const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex, why, end });
   return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, turn, opening, story, ex, brief };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex, why }) {
+function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex, why, end: fin }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
   const first = s => { s = ccFirst(s); return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
   const parts = [];
   if (opening) parts.push(`You played the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
-  const end = yv(ev[n]);
-  if (yv(ev[peak]) > 250 && end < 100) parts.push(`You were clearly better around move ${Math.ceil(peak / 2)}, but the advantage slipped away.`);
+  const end = yv(ev[n]), res = fin && fin.res, over = fin && fin.why || "";
+  const last = res === "draw" && n ? yv(ev[n - 1]) : end; // a drawn position scores 0, so look one move earlier
+  const by = { Stalemate: "by stalemate", "Threefold repetition": "because the same position came up three times", "50-move rule": "by the 50-move rule" }[over];
+  if (res === "draw" && last > 250) parts.push(`You were winning, but the game was drawn${by ? " " + by : ""}.`);
+  else if (res === "draw" && last < -250) parts.push("You were losing, but you saved a draw.");
+  else if (res === "loss" && end > 250) parts.push(/time/.test(over) ? "You were winning, but your clock ran out." : "You were winning when you resigned.");
+  else if (res === "win" && end < -250) parts.push("You were losing on the board, but your opponent's clock ran out.");
+  else if (yv(ev[peak]) > 250 && end < 100) parts.push(`You were clearly better around move ${Math.ceil(peak / 2)}, but the advantage slipped away.`);
   else if (yv(ev[low]) < -250 && end > -50) parts.push(`You were in trouble around move ${Math.ceil(low / 2)} and fought your way back.`);
   else if (end > 250) parts.push("You took control and kept it.");
   else if (end < -250) parts.push("Your opponent got on top and stayed there.");

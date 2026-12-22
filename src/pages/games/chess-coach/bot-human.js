@@ -2,7 +2,7 @@
    What a human notices about a move (captures, checks, escaping an attack, developing...), used to pick bot moves the way real players do.
 */
 // One row of numbers per legal move. The human move model (bot-lapses.js) weighs these against the engine's score.
-const CC_HF = ["capture", "gain", "recapture", "check", "castle", "pawn", "knight", "bishop", "rook", "queen", "king", "develop", "back", "edge", "again", "promote", "earlyQ", "escape", "intoAttack", "far"];
+// the features, in order: ["capture", "gain", "recapture", "check", "castle", "pawn", "knight", "bishop", "rook", "queen", "king", "develop", "back", "edge", "again", "promote", "earlyQ", "escape", "intoAttack", "far"];
 function ccSquaresHit(game) { // squares the side NOT to move attacks (as if it were its turn)
   const f = game.fen().split(" "); f[1] = f[1] === "w" ? "b" : "w"; f[3] = "-";
   let g; try { g = new Chess(f.join(" ")); } catch (e) { return new Set(); }

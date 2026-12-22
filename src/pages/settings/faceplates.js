@@ -16,6 +16,8 @@
   const pv = (k, lk) => `<span class="pv${lk ? " locked" : ""}" data-t="${k}">${lk ? LOCK : "<i></i><i></i><i></i><i></i><b></b>"}</span>`;
   const mem = window.__fp = window.__fp || {};
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
+  // put the theme on directly: Settings may have been redrawn or closed while the dial was sliding
+  const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); };
   const rowOf = (sh, sel) => { const x = sh.querySelector(sel); return x && x.closest(".srow"); };
   const frow = (label, ...els) => { const r = document.createElement("div"); r.className = "frow"; if (label != null) { const s = document.createElement("span"); s.className = "fl"; s.textContent = label; r.appendChild(s); } els.forEach(e => e && r.appendChild(e));
     // v170: a tap anywhere on a switch row flips its switch (the switch alone is a small target)
@@ -74,8 +76,8 @@
       const btn = keep.querySelector(`[data-skin-set="${k}"]`); if (!btn) return;
       if (!open(t)) { btn.click(); return; } // locked Greek: the existing handler takes you to Trials
       lk.classList.remove("list");
-      if (k !== "lab") { lk.classList.add("solo"); setTimeout(() => fade(() => btn.click()), RM.matches ? 0 : 380); }
-      else { mem.dialIn = true; setTimeout(() => fade(() => btn.click()), RM.matches ? 0 : 300); }
+      if (k !== "lab") { lk.classList.add("solo"); setTimeout(() => fade(() => wear(k)), RM.matches ? 0 : 380); }
+      else { mem.dialIn = true; setTimeout(() => fade(() => wear(k)), RM.matches ? 0 : 300); }
     });
   }
   const o = Chrome.openSheet;

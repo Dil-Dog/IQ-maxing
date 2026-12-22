@@ -44,12 +44,6 @@ function aimDemo() {
   if (c1) { const px = fig.offsetLeft - fig.offsetWidth / 2 + x / 40 * fig.offsetWidth; c1.style.left = px.toFixed(0) + "px"; c1.style.setProperty("--lh", Math.max(0, fig.offsetTop + y / 40 * fig.offsetHeight - 30).toFixed(0) + "px"); }
   red.forEach(e => e.classList.add("bpred"));
 }
-function gaugeSvg(f) {
-  f = Math.max(0, Math.min(1, isFinite(f) ? f : 0));
-  const ticks = Array.from({ length: 31 }, (_, i) => { const a = (-135 + i * 9) * Math.PI / 180, r1 = i % 5 ? 50 : 46, r2 = 54;
-    return `<line x1="${(60 + r1 * Math.sin(a)).toFixed(1)}" y1="${(60 - r1 * Math.cos(a)).toFixed(1)}" x2="${(60 + r2 * Math.sin(a)).toFixed(1)}" y2="${(60 - r2 * Math.cos(a)).toFixed(1)}" stroke-width="${i % 5 ? 1 : 1.6}"/>`; }).join("");
-  return `<svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><g class="gt">${ticks}</g><g class="gp" style="--ga:${(-135 + f * 270).toFixed(1)}deg"><path d="M60 14 L65 3 L55 3 Z" fill="var(--red)" stroke="none"/></g></svg><span class="gpct mono">${Math.round(f * 100)}% of best</span>`;
-}
 function tileStat(g) {
   if (g.id === "mate") return `Rating ${Math.round(S().chess.rating)}`;
   const st = S().stats[statKey(g.id, modeOf(g))];
@@ -67,20 +61,23 @@ document.addEventListener("click", e => {
   const rx = 720 + f[0] - 24, ry = 360 + f[1] + 32;
   die.dataset.busy = 1; die.classList.add("roll"); die.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
   try { Sound.play("tap"); } catch (er) {}
-  const g = GAMES[Math.floor(Math.random() * GAMES.length)];
-  setTimeout(() => go(g.id, key), reduced ? 0 : 1100);
+  const g = GAMES[Math.floor(Math.random() * GAMES.length)], at = location.hash;
+  // gone somewhere else while the die rolled (another game, a tab, Settings)? then stay there
+  setTimeout(() => { if (key.isConnected && location.hash === at && Chrome.els.sheet.hidden) go(g.id, key); else { delete die.dataset.busy; die.classList.remove("roll"); die.style.transform = ""; } }, reduced ? 0 : 1100);
 }, true);
 
 
-function progNote() { return Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
+function progNote() { return Store.full ? "Not saving: this phone's storage is full. Free some space, then play a round." : Store.synced ? "Synced to your account." : Store.ro ? "Not saved to an account in this view. It can be lost when you close the app, so save a backup." : "Saved on this device."; }
 function saveWarn() {
+  if (Store.full) return `<div class="swarn" role="note"><span><b>Progress isn't being saved.</b> This phone's storage is full. Free some space, then play a round.</span></div>`;
   if (!Store.ro || window.IQM_HOME) return "";
   return `<div class="swarn" role="note"><span><b>Progress isn't saved here.</b> This shared view can't save to your account, so scores and days played can reset when you close it.</span><button type="button" class="btn" data-savewarn>Save backup</button></div>`;
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-savewarn]")) { Chrome.openSheet(); setTimeout(() => { const b = document.getElementById("bk"); if (b) b.scrollIntoView({ block: "center" }); }, 60); } });
 
 // the Settings gear key (Today and Progress headers); any .hset opens Settings
-const gearKey = () => `<button type="button" class="hset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button>`;
+const GEAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.64 9.64 L22.41 10.00 L22.41 14.00 L19.64 14.36 L19.08 15.73 L20.78 17.94 L17.94 20.78 L15.73 19.08 L14.36 19.64 L14.00 22.41 L10.00 22.41 L9.64 19.64 L8.27 19.08 L6.06 20.78 L3.22 17.94 L4.92 15.73 L4.36 14.36 L1.59 14.00 L1.59 10.00 L4.36 9.64 L4.92 8.27 L3.22 6.06 L6.06 3.22 L8.27 4.92 L9.64 4.36 L10.00 1.59 L14.00 1.59 L14.36 4.36 L15.73 4.92 L17.94 3.22 L20.78 6.06 L19.08 8.27ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg>`;
+const gearKey = () => `<button type="button" class="hset" aria-label="Settings" title="Settings">${GEAR}</button>`;
 function hero2() {
   const { picks, doneN, frac, next } = dayInfo();
   const nxId = doneN < picks.length ? next.id : null;
@@ -103,4 +100,3 @@ function hero2() {
     </div></section>`;
 }
 const catIco = k => ICON[k].replace(/stroke="#EDEDED"/g, 'stroke="currentColor"').replace("<svg ", '<svg class="cico" aria-hidden="true" ');
-const gamesHead = () => `<section class="gtitle"><span class="eyebrow">${GAMES.length} games · ${CATS.length} skills</span><h2>All games</h2><div class="chips2">${CATS.map(c => `<button data-cat="${c.k}">${catIco(c.k)}${c.name}</button>`).join("")}</div></section>`;

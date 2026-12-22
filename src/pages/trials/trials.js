@@ -15,7 +15,7 @@
   const Hd = document.documentElement;
   const TR = () => S().trials || (S().trials = {});
   const snd = n => { try { Sound.play(n); } catch (e) {} };
-  const pct = x => Math.round(x * 100) + "%";
+  const pct = x => Math.floor(x * 100 + 1e-9) + "%";
   const fmtDate = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
   /* ---- progress toward the three conditions ---- */
@@ -31,13 +31,6 @@
   }
   // once all three are full the trial stays open for good
   const isOpen = P => { const t = TR(); if (!t.g1open && P.met) { t.g1open = Date.now(); Store.commit(); } return !!t.g1open; };
-
-  const conds = P => `<ul class="gcond">
-    <li class="${P.f[0] >= 1 ? "ok" : ""}">Days played<em><b>${Math.min(P.st, GOAL.days)}</b> / ${GOAL.days}</em><span class="gbar2"><i style="--f:${P.f[0]}"></i></span></li>
-    <li class="${P.f[1] >= 1 ? "ok" : ""}">Rounds played<em><b>${Math.min(P.total, GOAL.rounds)}</b> / ${GOAL.rounds}</em><span class="gbar2"><i style="--f:${P.f[1]}"></i></span></li>
-    <li class="${P.done >= 6 ? "ok" : ""}">Every skill at Level ${GOAL.lvl}<em><b>${P.done}</b> / 6</em>
-      <span class="gsegs">${P.skills.map(s => { const f = Math.min(1, s.r / (GOAL.per * GOAL.lvl)); return `<span class="${f >= 1 ? "ok" : ""}" style="--f:${f}"><i></i>${s.c.name.slice(0, 3)} ${s.lvl}</span>`; }).join("")}</span></li>
-  </ul>`;
 
   /* ---- the ending: a new theme, not made yet ---- */
   function comingSoon() { Greek.sheet(); }
@@ -60,27 +53,34 @@
     TR().run = { order, i: 0, res: [], at: Date.now() }; Store.commit();
     goTrial(order[0], document.querySelector(".trc .start") || document.body);
   }
+  const won = () => { const t = TR(); if (!(t.g1 && t.g1.done)) t.g1 = { done: Date.now() }; };
+  // an attempt left alone for 6 hours is over
+  const stale = r => Date.now() - (r.last || r.at || 0) > 216e5;
   function endRun(cleared) {
     const t = TR(), r = t.run; if (!r) return;
     t.last = { at: Date.now(), n: r.res.filter(x => x.pass).length, cleared };
-    if (cleared && !(t.g1 && t.g1.done)) t.g1 = { done: Date.now() };
+    if (cleared) won();
     delete t.run; Store.commit();
   }
   const rec0 = record;
   record = function (key, score, dir) {
-    const r = TR().run, id = String(key).split(".")[0];
+    if (TR().run && !TR().run.wait && stale(TR().run)) endRun(false);
+    const r = TR().run, id = String(key).split(".")[0], rank = (gameById(id) || {}).rank || (x => x); // rank: N-Back at 0% doesn't clear a round (v178)
     const mine = r && !r.wait && r.order[r.i] === id && (id !== "mate" || key === "mate.rush") && Hd.dataset.scr === "game";
-    const med = mine ? median(((S().stats[key] || {}).hist || []).map(h => h[1])) : null;
+    const med = mine ? median(((S().stats[key] || {}).hist || []).map(h => rank(h[1]))) : null;
     const out = rec0.apply(this, arguments);
     if (mine) {
-      const pass = med == null || (dir === "lo" ? score <= med : score >= med);
-      r.res.push({ id, pass }); r.wait = 1; Store.commit();
-      setTimeout(() => roundSheet(pass), 1500);
+      const pass = med == null || (dir === "lo" ? rank(score) <= med : rank(score) >= med);
+      r.res.push({ id, pass }); r.wait = 1; r.last = Date.now();
+      if (pass && r.i === r.order.length - 1 && r.res.every(x => x.pass)) won(); // the win counts from this moment, even if the app closes now
+      Store.commit();
+      setTimeout(roundSheet, 1500);
     }
     return out;
   };
-  function roundSheet(pass) {
-    const r = TR().run; if (!r) return;
+  function roundSheet() {
+    const r = TR().run; if (!r || !r.wait || document.querySelector(".tsheet")) return;
+    const pass = !!(r.res[r.res.length - 1] || {}).pass;
     const g = gameById(r.order[r.i]), last = r.i === r.order.length - 1, s = document.createElement("div"); s.className = "tsheet";
     const next = !last && gameById(r.order[r.i + 1]);
     s.innerHTML = `<div class="in" role="dialog" aria-label="Trial round"><span class="eb">Trial 01 · round ${r.i + 1} of ${r.order.length}</span>
@@ -90,7 +90,7 @@
       <div class="btns">${pass && !last ? `<button class="q">Quit trial</button><button class="pri nx">Next round</button>` : `<button class="pri tr">${pass ? "See your reward" : "Back to Trials"}</button>`}</div></div>`;
     document.body.appendChild(s); snd(pass ? "good" : "bad");
     s.onclick = e => {
-      if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; Store.commit(); goTrial(r.order[r.i], e.target); }
+      if (e.target.closest(".nx")) { s.remove(); r.i++; delete r.wait; r.last = Date.now(); Store.commit(); goTrial(r.order[r.i], e.target); }
       else if (e.target.closest(".q")) { s.remove(); endRun(false); location.hash = "trials"; }
       else if (e.target.closest(".tr")) { s.remove(); endRun(pass); location.hash = "trials"; if (pass) { snd("win"); setTimeout(comingSoon, 350); } }
     };
@@ -98,6 +98,7 @@
   // leaving the trial game for anything other than Trials ends the attempt
   addEventListener("hashchange", () => {
     const r = TR().run; if (!r) return; const h = location.hash.slice(1);
+    if (r.wait) { roundSheet(); return; } // left before the round card came up: show it now
     if (h === r.order[r.i] || document.querySelector(".tsheet")) return;
     endRun(false);
   });
@@ -127,7 +128,7 @@
         <div class="acts">${done ? "" : open ? `<button class="start pri">Start the trial</button>` : `<button class="seal" aria-disabled="true">${LOCK}Sealed · ${pct(P.p)}</button>`}<button class="pv">Reward · Greek theme</button></div></article>`;
     $("#app").innerHTML = App.header() + `<div class="gbar"><h2>Trials</h2></div><section class="trp">
       <p class="intro">Trials open when you've earned them. Each one ends with a reward you keep.</p>${card}
-      <div class="trghost"><span>Trial 02</span><b>Sealed</b><p>Revealed after you clear Trial 01.</p></div></section>`;
+      <div class="trghost"><span>Trial 02</span><b>Sealed</b><p>${done ? "Coming later." : "Revealed after you clear Trial 01."}</p></div></section>`;
     applyTheme(); try { enter(); } catch (e) {}
     const gp = $("#app .trc .gap"); if (gp && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => gp.style.setProperty("--gap", gap)));
     $("#app").onclick = e => {
@@ -159,4 +160,6 @@
   };
   new MutationObserver(strip).observe(document.getElementById("app"), { childList: true });
   if (location.hash === "#trials") App.route(); else Chrome.paint();
+  // an attempt that was open when the app closed: end it if it is old, show its round card again, or put its strip back
+  { const r = TR().run; if (r) { if (stale(r) || !r.order) endRun(!!r.wait && r.res.length === r.order.length && r.res.every(x => x.pass)); else if (r.wait) roundSheet(); else strip(); } }
 })();

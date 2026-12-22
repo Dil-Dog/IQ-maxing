@@ -11,19 +11,23 @@ G({
   how: "Works like the Corsi block test. Starts at 2 squares, one flash a second. Each length gives you two tries with new patterns: get either one right to move up, miss both and the game ends. Your score is the longest pattern you repeated.",
   fmt: s => s + " steps", statLabel: "Longest",
   mount(stage, ctx) {
-    let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false;
+    let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cells = $$("button", qg);
     function round() {
+      const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = false; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
       qs.textContent = `${len} squares · ${tries ? "second try, new pattern" : "watch"}`; qs.className = "status";
-      const w = 600, on = 500, ioi = 1000;
-      seq.forEach((k, j) => { ctx.t(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.RED, 0.16), { duration: 380 }); }, w + j * ioi); ctx.t(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
-      ctx.t(() => { input = true; qs.textContent = `${len} squares · your turn`; }, w + (len - 1) * ioi + on);
+      const w = 600, on = 500, ioi = 1000; playing = true;
+      seq.forEach((k, j) => { at(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.accent(), 0.16), { duration: 380 }); }, w + j * ioi); at(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
+      at(() => { input = true; playing = false; qs.textContent = `${len} squares · your turn`; }, w + (len - 1) * ioi + on);
     }
+    // the app went to the background while the squares were flashing: show a new pattern for the same try
+    ctx.away(() => { if (playing) unseen = true; }, () => { if (unseen) round(); });
     qg.onclick = e => {
       const b = e.target.closest("[data-k]"); if (!b || !input) return; const k = +b.dataset.k;
+      if (pos && k === seq[pos - 1]) return; // the second half of a double tap (no square is used twice)
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => b.classList.remove("lit"), 180);
       if (k !== seq[pos]) { input = false; tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
         const last = tries >= 2; qs.textContent = last ? "Missed both tries. Here's the pattern" : "Wrong square. Here's the pattern"; qs.className = "status bad";

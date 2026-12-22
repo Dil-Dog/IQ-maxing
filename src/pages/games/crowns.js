@@ -15,7 +15,6 @@ function crownsFind(n, reg, limit = 2) {
   })(0, -9);
   return sols;
 }
-function crownsCount(n, reg, limit = 2) { return crownsFind(n, reg, limit).length; }
 function genCrowns(n) {
   const nb = i => { const r = Math.floor(i / n), c = i % n, o = []; if (r) o.push(i - n); if (r < n - 1) o.push(i + n); if (c) o.push(i - 1); if (c < n - 1) o.push(i + 1); return o; };
   const connectedWithout = (reg, g, skip, seed) => {

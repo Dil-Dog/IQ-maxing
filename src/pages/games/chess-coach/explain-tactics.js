@@ -64,11 +64,20 @@ function cxMotifs(fen, u) {
   }
   return out;
 }
+// the recaptures on one square that are worth making, cheapest piece first
+function cxSwap(g, sq) {
+  const c = g.moves({ verbose: true }).filter(m => m.to === sq && m.captured).sort((a, b) => CX_V[a.piece] - CX_V[b.piece])[0]; if (!c) return { v: 0, ms: [] };
+  const m = g.move(c), r = cxSwap(g, sq); g.undo();
+  const v = CX_V[m.captured] + (m.promotion ? CX_V[m.promotion] - 1 : 0) - r.v; return v > 0 ? { v, ms: [m].concat(r.ms) } : { v: 0, ms: [] };
+}
 // run the engine line and see who wins what
 function cxLine(fen, pv, plies = 6) {
   const g = new Chess(fen), me = g.turn(), took = [], lost = [], moves = [];
+  const add = m => { const i = moves.length, to = m.color === me ? took : lost; moves.push(m); if (m.captured) to.push({ p: m.captured, sq: m.to, i }); if (m.promotion) to.push({ promo: m.promotion, i, sq: m.to }); };
   // play the line, and keep going while captures or checks are still being answered
-  for (let i = 0; i < pv.length; i++) { if (i >= plies && !(moves[i - 1] && (moves[i - 1].captured || moves[i - 1].san.includes("+")) && i < plies + 4)) break; const m = cxPlay(g, pv[i]); if (!m) break; moves.push(m); if (m.captured) (m.color === me ? took : lost).push({ p: m.captured, sq: m.to, i }); if (m.promotion) (m.color === me ? took : lost).push({ promo: m.promotion, i, sq: m.to }); }
+  for (let i = 0; i < pv.length; i++) { if (i >= plies && !(moves[i - 1] && (moves[i - 1].captured || moves[i - 1].san.includes("+")) && i < plies + 4)) break; const m = cxPlay(g, pv[i]); if (!m) break; add(m); }
+  // a line that stops right after a capture: play out the recaptures too, so an even trade isn't called a win (v178)
+  const end = moves[moves.length - 1]; if (end && end.captured) cxSwap(g, end.to).ms.forEach(m => { const x = g.move({ from: m.from, to: m.to, promotion: m.promotion }); if (x) add(x); });
   const v = a => a.reduce((s, x) => s + (x.promo ? CX_V[x.promo] - 1 : CX_V[x.p]), 0);
   // cancel even trades, so "wins" names what is left over
   const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = rest.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest.splice(j, 1); }
@@ -100,7 +109,6 @@ function cxMateWord(L) {
 }
 // "Black wins" / "you win"
 const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
-const cxLineTxt = (fen, pv, n) => ccLineNum(fen, pv, n);
 // the move just before, if it was a capture: {sq, p}. Lets the coach say "takes back" instead of "wins"
 function ccPrevCap(fenPrev, uPrev) { if (!fenPrev || !uPrev) return null; const m = cxPlay(new Chess(fenPrev), uPrev); return m && m.captured ? { sq: m.to, p: m.captured } : null; }
 const ccLastCap = (g, back = 0) => { const h = g.history({ verbose: true }), m = h[h.length - 1 - back]; return m && m.captured ? { sq: m.to, p: m.captured } : null; };

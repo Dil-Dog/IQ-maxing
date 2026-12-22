@@ -16,7 +16,7 @@ fish swim bird|fly|sing nest wing|moves by
 eye see ear|hear|sound nose head|sense of
 tree forest star|galaxy|sky moon night|many make up
 finger hand toe|foot|nail leg shoe|part of
-pilot plane captain|ship|sea crew anchor|in charge of
+pilot plane captain|ship|sea harbor anchor|in charge of
 wet dry full|empty|big glass water|opposites
 teacher school doctor|hospital|nurse medicine patient|works in
 bark dog meow|cat|mouse lion purr|sound made by
@@ -103,7 +103,7 @@ violin cello viola harp|trumpet|has no strings
 oak maple pine birch|ivy|is a vine, not a tree
 sparrow eagle owl robin|bat|is a mammal, not a bird
 triangle square pentagon hexagon|circle|has no straight sides
-inch foot yard mile|litre|measures volume, not length
+inch foot yard mile|liter|measures volume, not length
 lion tiger leopard cheetah|wolf|is not a cat
 ankle knee elbow wrist|shin|is not a joint
 brave bold daring fearless|timid|means the opposite

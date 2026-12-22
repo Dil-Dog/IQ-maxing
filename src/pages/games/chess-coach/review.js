@@ -10,12 +10,13 @@
       let R = ccRevCache(rec.id);
       if (!R) {
         stage.innerHTML = `<div class="cc cc-rev"><div class="panel ccload"><span class="eyebrow">Reviewing · vs ${esc(bot.name)}</span>${coachAv}<p id="ccprog">Going through your game…</p><div class="timerbar"><i id="ccpb" style="width:0%"></i></div><small>Runs on your phone. No internet or Claude usage needed.</small></div></div>`;
-        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name);
+        R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name, rec);
         if (!R || !live()) return;
         ccRevSave(rec.id, R);
         // fold results into the game record + habits + drills
+        const again = rec.acc != null; // reviewed before: its mistakes are already in Practice my mistakes, or solved
         rec.acc = R.acc[you]; rec.oppAcc = R.acc[you === "w" ? "b" : "w"]; rec.tags = R.tags; rec.counts = R.counts[you]; rec.ex = R.ex;
-        R.drills.forEach(d => { if (!C.drills.some(x => x.fen === d.fen)) C.drills.unshift(Object.assign({ gid: rec.id }, d)); });
+        if (!again) R.drills.forEach(d => { if (!C.drills.some(x => x.fen === d.fen)) C.drills.unshift(Object.assign({ gid: rec.id }, d)); });
         if (C.drills.length > 40) C.drills.length = 40;
         Store.commit();
       }

@@ -50,7 +50,7 @@
       if (!box.isConnected || B.view !== "today" || B.tab !== t0) return;
       // S3 score plates (Dylan 2026-11-28): real score big, place under it (among-player percentile once a game key has 10+ players today);
       // ranked by average place over the six, a skipped game counts as last place (number of players on this board)
-      const byKey = {}; d.rows.forEach(r => (byKey[r.game] = byKey[r.game] || []).push(r));
+      const byKey = Object.create(null); d.rows.forEach(r => (byKey[r.game] = byKey[r.game] || []).push(r));
       Object.values(byKey).forEach(rs => rs.forEach(r => {
         const n = rs.length, better = rs.filter(o => betterScore(r.game, o.best, r.best, r.lo ? "lo" : "hi")).length;
         const worse = rs.filter(o => betterScore(r.game, r.best, o.best, r.lo ? "lo" : "hi")).length, tie = n - 1 - better - worse;
@@ -58,7 +58,7 @@
         r.pct = n > 1 ? Math.round(100 * (worse + tie / 2) / (n - 1)) : 100;
         r.meter = n >= 10 ? r.pct : n > 1 ? Math.round(100 * (n - r.place) / (n - 1)) : 100;
       }));
-      const P = {};
+      const P = Object.create(null); // no built-in names: a player can be called "constructor"
       d.rows.forEach(r => {
         const p = P[r.name] || (P[r.name] = { name: r.name, me: r.me, fr: r.fr, g: {} });
         const gi = picks.findIndex(g => dayKeyOk(g.id, r.game)); if (gi < 0) return;
@@ -105,11 +105,12 @@
       const self = me() && r.name.toLowerCase() === me().name.toLowerCase();
       const Y = self ? null : profileData(), them = r.name;
       const pct = (k, v) => { try { const N = NORMS[k]; return N && !N.raw && !N.cur && v != null ? normPct(N, v) : null; } catch (e) { return null; } };
-      const rounds = X => Object.values(X.stats || {}).reduce((a, s) => a + (s.plays || 0), 0);
+      const num0 = v => +v || 0; // a profile comes from someone else's app: only real numbers go on the page
+      const rounds = X => Object.values(X.stats || {}).reduce((a, s) => a + num0(s && s.plays), 0);
       const live = X => Object.keys(X.stats || {}).filter(k => liveKey(k, X.stats[k]));
       const keys = [...new Set(live(D).concat(Y ? live(Y) : []))].sort((a, b) => label(a).localeCompare(label(b)));
       const win = (k, a, b) => a == null ? (b == null ? 0 : -1) : b == null ? 1 : a === b ? 0 : betterScore(k, a, b) ? 1 : -1;
-      const cell = (k, s, w) => s && s.plays && liveKey(k, s) ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${s.plays}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
+      const cell = (k, s, w) => s && s.plays && liveKey(k, s) ? `<span class="cv${w > 0 ? " w" : ""}"><b>${esc(fmt(k, s.best))}</b><i>${pct(k, s.best) != null ? pct(k, s.best) + " pct · " : ""}${num0(s.plays)}×</i></span>` : `<span class="cv no"><b>–</b><i>not played</i></span>`;
       if (!Y) {
         box.innerHTML = `<p class="olmsg">This is how your profile looks to friends.</p><ol class="cmp">${keys.map(k => { const a = D.stats[k]; return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, 0)}</li>`; }).join("")}</ol>`;
         return;
@@ -119,7 +120,7 @@
         return `<li><span class="cg">${esc(label(k))}</span>${cell(k, a, w)}${cell(k, b, -w)}</li>`; }).join("");
       const sr = (l, a, b) => `<li><span class="cg">${l}</span><span class="cv${a > b ? " w" : ""}"><b>${a}</b></span><span class="cv${b > a ? " w" : ""}"><b>${b}</b></span></li>`;
       box.innerHTML = `<div class="cmphd"><span></span><span>You</span><span>${esc(them)}</span></div>
-        <ol class="cmp cmps">${sr("Days played", Y.days || 0, D.days || 0)}${sr("Rounds", rounds(Y), rounds(D))}</ol>
+        <ol class="cmp cmps">${sr("Days played", num0(Y.days), num0(D.days))}${sr("Rounds", rounds(Y), rounds(D))}</ol>
         <p class="cmpsum"><b>${lead}</b> game${lead === 1 ? "" : "s"} you lead · <b>${trail}</b> ${esc(them)} leads</p>
         <ol class="cmp">${rows}</ol>
         <p class="olmsg">Best score in each game, all time. ${esc(them)} last played ${D.last ? fd(D.last + "T12:00") : "–"}.</p>`;

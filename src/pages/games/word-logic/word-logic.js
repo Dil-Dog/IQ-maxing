@@ -15,7 +15,7 @@ G({
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
-    const used = new Set(S().vbSeen || []);
+    const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     stage.innerHTML = `<div class="status" id="vs"></div><div class="vq" id="vq"></div><div class="vopts${odd ? " odd" : ""}" id="vo"></div><div class="explain" id="ve"></div>`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
     const pips = () => `<span class="tiers" aria-label="Tier ${tier} of 3">${[1, 2, 3].map(k => `<i class="${k <= tier ? "on" : ""}"></i>`).join("")}</span>`;
@@ -25,8 +25,8 @@ G({
         ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
-      if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1]; }
-      cur = pick(pool); used.add(cur.id); locked = false; ve.textContent = "";
+      if (!pool.length) { bank[tier - 1].forEach(x => used.delete(x.id)); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
+      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; ve.textContent = "";
       vs.innerHTML = `Question ${qi + 1} of 12 · ${pts} pts ${pips()}`; vs.className = "status";
       if (odd) { vq.className = "vq"; vq.innerHTML = `<span class="vlead">Which word doesn't belong?</span>`; opts = shuffle([...cur.fit, cur.ans]); }
       else { const [a, b, c] = cur.q; vq.className = "vq veq"; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`); vq.innerHTML = `<div class="vp"><span class="w">${a}</span><b class="colon">:</b><span class="w">${b}</span></div><b class="eq">as</b><div class="vp"><span class="w">${c}</span><b class="colon">:</b><span class="w q" id="vblank">?</span></div>`; opts = shuffle([cur.ans, ...cur.ds]); }

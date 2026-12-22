@@ -13,7 +13,7 @@ const Voice = {
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
-    if (!on) VoicePlayer.stop(); else { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
+    if (!on) VoicePlayer.stop(); else if (this.on()) { if (this.cur && this.cur.isConnected) VoicePlayer.speak(this.cur.textContent); }
     document.querySelectorAll("[data-voice-tgl]").forEach(b => this.paintBtn(b));
   },
   paintBtn(b) { const on = this.on(); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Coach voice on. Turn it off" : "Coach voice off. Turn it on"); b.innerHTML = on ? VOICE_ICO.on : VOICE_ICO.off; },
@@ -43,7 +43,9 @@ const Voice = {
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
-    document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); this.set(!this.on()); } }, true);
+    document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); const on = !this.on(); if (on && !Sound.on()) { S().muted = false; Sound.paint(); } this.set(on); } }, true); // while the app is muted, the key turns the sound back on too
+    // sound turned off anywhere (Settings, the header key): stop talking at once
+    document.addEventListener("click", () => setTimeout(() => { if (!Sound.on() && VoicePlayer.nodes.length) VoicePlayer.stop(); document.querySelectorAll("[data-voice-tgl]").forEach(b => { if (b.getAttribute("aria-pressed") !== String(this.on())) this.paintBtn(b); }); }, 0));
     // wake the audio engine on a tap, so the line that follows the tap can be heard (phones only allow sound after a tap)
     document.addEventListener("pointerdown", () => { if (this.on() && document.querySelector(this.SEL)) Sound.ctx(); }, true);
     document.addEventListener("visibilitychange", () => { if (document.hidden) VoicePlayer.stop(); });

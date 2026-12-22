@@ -14,7 +14,7 @@
       const bot = ccBot(G0.bot), you = G0.color, them = you === "w" ? "b" : "w";
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
-      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
+      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
@@ -79,8 +79,8 @@
         if (!clockOn || window.__ccPlay !== G0 || !live() || !$("#clkT", stage)) return;
         const now = Date.now(), gap = now - lastTick, dt = turn() === them ? Math.min(gap, 2000) : gap; lastTick = now;
         if (over || pending || !G0.moves.length && turn() === "w" && you === "w") { clocks(); return; } // clock starts after White's first move
-        G0.clock[turn()] -= dt; clocks();
-        if (G0.clock[turn()] <= 0) finish(turn() === you ? "loss" : "win", turn() === you ? "You ran out of time" : `${bot.name} ran out of time`);
+        G0.clock[turn()] -= dt; G0.ts = now; clocks(); // ts: resuming a ranked game only charges time not counted yet (v178)
+        if (G0.clock[turn()] <= 0) flagged(turn());
       }
       if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
@@ -146,29 +146,29 @@
         sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = "";
         if (clockOn && G0.moves.length) G0.clock[you] += G0.clock.inc; save(); draw();
         if (checkEnd()) return;
-        locked = true;
+        locked = true; const my = ++step, moved = () => !live() || over || step !== my; // moved: this move was taken back meanwhile
         if (G0.watch) {
-          const p0 = await Promise.race([preP, new Promise(r => setTimeout(() => r(null), 1500))]);
-          if (!live()) return;
+          const p0 = await Promise.race([preP, new Promise(r => setTimeout(() => r(null), SFE.ok ? 1500 : 5000))]); // the engine needs longer the first time
+          if (moved()) return;
           const u = ccUci(m);
           if (p0 && p0.fen === before && u !== p0.best) {
             pending = true;
             let r2 = null; try { r2 = await Eng.run({ op: "think", an: true, fen: game.fen(), hist: hist(), ms: 450, depth: 12 }, 1); } catch (e) {}
+            if (moved()) return;
             pending = false; lastTick = Date.now();
-            if (!live() || over) return;
             if (r2) {
               const after = -r2.score, drop = ccWin(ccCp(p0.score)) - ccWin(ccCp(after));
               lastEval = after; evbar(after);
               if (drop >= 18 && ccWin(ccCp(after)) < 62 && !ccMate(p0.score) || (ccMate(r2.score) && r2.score > 0 && !(ccMate(p0.score) && p0.score < 0))) {
                 const why = await ccWhy(before, u, r2, p0, bot.name, ccLastCap(game, 1));
-                if (!live()) return;
+                if (moved()) return;
                 pending = true; holding = true; G0.saves = (G0.saves || 0) + 1;
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
                 say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; game.undo(); fens.pop(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); draw(); botTurn();
                 };
                 return;
@@ -220,6 +220,8 @@
         }, wait);
       }
       // ---------- buttons ----------
+      // take one move back, and the bonus seconds it earned with it
+      function undo1() { const m = game.undo(); fens.pop(); if (clockOn && m && (m.color === them || game.history().length)) G0.clock[m.color] = Math.max(1000, G0.clock[m.color] - G0.clock.inc); }
       function disarm() { resignArm = false; const b = $("[data-a=resign]", stage); if (b && b.classList.contains("arm")) { b.classList.remove("arm"); b.innerHTML = CC_IC.resign; b.setAttribute("aria-label", "Resign"); } }
       $("#ccbtns", stage).onclick = async e => {
         const a = e.target.closest("[data-a]")?.dataset.a; if (!a || over) return;
@@ -236,10 +238,11 @@
           if (locked && !pending) return;
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
-          for (let i = 0; i < n; i++) { game.undo(); fens.pop(); }
+          step++; for (let i = 0; i < n; i++) undo1();
           G0.takebacks++; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
+          if (holding) return; // the coach is waiting for an answer first
           if (game.history().length - drawOffered < 10) { say(`${bot.name} just turned down a draw. Play on a bit first.`); return; }
           drawOffered = game.history().length;
           const r = pre || await preP; const sc = r ? r.score : 0; // your side
@@ -251,43 +254,7 @@
           finish("loss", "You resigned");
         }
       };
-      function checkEnd() {
-        if (!game.game_over()) return false;
-        if (game.in_checkmate()) finish(turn() === you ? "loss" : "win", "Checkmate");
-        else if (game.in_stalemate()) finish("draw", "Stalemate");
-        else if (game.in_threefold_repetition()) finish("draw", "Threefold repetition");
-        else if (game.insufficient_material()) finish("draw", "Not enough material to mate");
-        else finish("draw", "50-move rule");
-        return true;
-      }
-      function finish(res, why) {
-        if (over) return; over = true; locked = true; draw();
-        if (G0.ranked) {
-          const rec = finishR(G0, bot, game, res, why, you);
-          if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
-          const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
-          ctx.t(() => {
-            if (!live()) return;
-            stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", overR(rec, bot, why, title));
-            $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "next") lobby(); };
-          }, res === "win" && game.in_checkmate() ? 1100 : 500);
-          return;
-        }
-        const sc = res === "win" ? 1 : res === "draw" ? 0.5 : 0;
-        const oppR = bot.id === "mirror" ? G0.botR + (G0.adj || 0) / 2 : G0.botR;
-        // practice games are unrated (v132): no rating moves (before/after = your ranked Elo, for the saved-games record); the old C.rating is kept only as the starting estimate
-        C.wdl[res === "win" ? 0 : res === "draw" ? 1 : 2]++;
-        const rec = { id: G0.id, t: Date.now(), bot: bot.id, botR: Math.round(oppR), color: you, res, why, moves: game.history({ verbose: true }).map(ccUci).join(" "), before: myElo(), after: myElo(), hints: G0.hints, takebacks: G0.takebacks, saves: G0.saves || 0 };
-        C.games.unshift(rec); if (C.games.length > 30) C.games.length = 30; if (window.Online) Online.chess(rec, G0);
-        C.cur = null; record("coach", myElo(), "hi"); meta();
-        if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
-        const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
-        ctx.t(() => {
-          if (!live()) return;
-          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><p class="rknote">Practice game, unrated. Play Ranked to move your Elo.</p><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
-          $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "again") newGame(); if (o === "lobby") lobby(); };
-        }, res === "win" && game.in_checkmate() ? 1100 : 500);
-      }
+@include pages/games/chess-coach/play-end.js
       // start
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       draw(); evbar(0);

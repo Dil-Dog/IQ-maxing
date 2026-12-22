@@ -120,8 +120,8 @@ input.ans:focus{border-color:var(--accent);outline:none}
 .crowns .cell.bad{box-shadow:inset 0 0 0 3px var(--bad)}
 .crowns .cell svg{width:62%;height:62%}
 /* sudoku */
-.sd{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);width:min(94vw,470px);max-width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:6px;overflow:hidden;user-select:none;background:var(--panel)}
-.sd .c{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:clamp(16px,5vw,26px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.sd{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));container-type:inline-size;width:min(94vw,470px);max-width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:6px;overflow:hidden;user-select:none;background:var(--panel)}
+.sd .c{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:clamp(11px,5.4cqw,26px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;position:relative}
 .sd .c.br{border-right:2px solid var(--ink)} .sd .c.bb{border-bottom:2px solid var(--ink)}
 .sd .c.given{font-weight:600}
 .sd .c.user{color:var(--accent)}
@@ -129,7 +129,7 @@ input.ans:focus{border-color:var(--accent);outline:none}
 .sd .c.same{background:var(--accent-soft)}
 .sd .c.sel{background:var(--accent);color:var(--accent-ink)}
 .sd .c.wrong{color:var(--bad)}
-.sd .notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(7px,1.7vw,10px);color:var(--muted);line-height:1}
+.sd .notes{position:absolute;inset:2px;display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(5px,2.5cqw,11px);color:var(--muted);line-height:1}
 .sd .notes span{display:flex;align-items:center;justify-content:center}
 .pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:min(94vw,470px);max-width:100%}
 .pad button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 0;font-family:var(--f-mono);font-size:20px;font-weight:600}

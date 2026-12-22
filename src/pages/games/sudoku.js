@@ -72,13 +72,15 @@ G({
       const left = val.filter(v => !v).length;
       if (!done) ss.textContent = `${left} cells left · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
     }
+    // a right digit removes itself from the pencil marks in its row, column and box
+    const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
     function input(d) {
       if (done || sel < 0 || puzzle[sel]) return;
       if (noteMode && d) { if (val[sel]) return; snap(); SFX.p("sudoku.note"); notes[sel].has(d) ? notes[sel].delete(d) : notes[sel].add(d); draw(); return; }
-      if (val[sel] === d && !d) return;
+      if (!d && !val[sel] && !notes[sel].size) return;
       snap();
       if (d && d !== sol[sel] && val[sel] !== d) mistakes++;
-      val[sel] = d; if (d) { notes[sel].clear(); const p = peers(sel); if (d === sol[sel]) notes.forEach((s, j) => p(j) && s.delete(d)); }
+      val[sel] = d; notes[sel].clear(); if (d === sol[sel]) clearNotes(sel, d);
       draw(); sdFx(sel, d); complete();
     }
     function sdFx(i, d, hint) {
@@ -99,7 +101,7 @@ G({
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.u) { if (hist.length && !done) SFX.p("sudoku.undo"); undo(); return; }
       if (b.dataset.n) { noteMode = !noteMode; draw(); return; }
-      if (b.dataset.h) { if (done) return; const empt = val.map((v, i) => v !== sol[i] ? i : -1).filter(i => i >= 0); if (!empt.length) return; if (sel < 0 || val[sel] === sol[sel]) sel = pick(empt); snap(); val[sel] = sol[sel]; notes[sel].clear(); hints++; draw(); sdFx(sel, sol[sel], true); complete(); return; }
+      if (b.dataset.h) { if (done) return; const empt = val.map((v, i) => v !== sol[i] ? i : -1).filter(i => i >= 0); if (!empt.length) return; if (sel < 0 || val[sel] === sol[sel]) sel = pick(empt); snap(); val[sel] = sol[sel]; notes[sel].clear(); clearNotes(sel, sol[sel]); hints++; draw(); sdFx(sel, sol[sel], true); complete(); return; }
       input(+b.dataset.d);
     };
     ctx.key(e => {

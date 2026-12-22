@@ -20,11 +20,18 @@ const Chrome = {
       if (navClick(e)) this.paint();
     };
     Object.values(this.els).forEach(el => el.addEventListener("click", handler));
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && !this.els.sheet.hidden) this.closeSheet(); });
+    document.addEventListener("keydown", e => {
+      if (this.els.sheet.hidden || document.querySelector(".rstask")) return; // the erase card has its own keys
+      if (e.key === "Escape") this.closeSheet();
+      if (e.key !== "Tab") return; // the keyboard stays inside Settings while it is open
+      const f = $$("button,input,textarea,a[href]", this.els.sheet).filter(x => !x.disabled && x.offsetParent !== null), i = f.indexOf(document.activeElement); if (!f.length) return;
+      if (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    });
     let tick = false;
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
+    if (this.els.sheet.hidden) { this.opener = document.activeElement; setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"); if (d) d.focus({ preventScroll: true }); }, 0); }
     const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on", vc = S().voiceOff ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
@@ -37,7 +44,7 @@ const Chrome = {
       <button class="done" data-close>Done</button></div>`;
     this.els.sheet.hidden = false;
   },
-  closeSheet() { this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; },
+  closeSheet() { this.els.sheet.hidden = true; this.els.sheet.innerHTML = ""; const o = this.opener; this.opener = null; if (o && o.isConnected && o !== document.body) o.focus({ preventScroll: true }); },
   paint() {
     if (!this.els) return;
     const scr = document.documentElement.dataset.scr, { picks, doneN, frac, next } = dayInfo();
@@ -50,7 +57,7 @@ const Chrome = {
     this.els.side.innerHTML = `<a class="brand" href="#" data-tab="" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">IQ Maxing</span></a>`
       + it('data-tab=""', LICO.home, "Today", scr === "home", `${doneN}/${picks.length}`) + it('data-tab="games"', LICO.grid, "All games", scr === "games" && !cur, GAMES.length) + it('data-tab="progress"', LICO.chart, "Progress", scr === "prog")
       + `<span class="grp">Skills</span>` + CATS.map(c => it(`data-cat="${c.k}"`, catIco(c.k), c.name, cur === c.k, GAMES.filter(g => g.cat === c.k).length)).join("")
-      + `<div class="sbot"><button class="tgl" data-snd="1" aria-label="${Sound.on() ? "Mute sound" : "Turn sound on"}">${Sound.on() ? LICO.sndOn : LICO.sndOff}</button><button class="tgl" data-tgl="1" aria-label="${themeNow() === "dark" ? "Switch to light mode" : "Switch to dark mode"}">${themeNow() === "dark" ? SUN : MOON}</button><button class="tgl" data-settings="1" aria-label="Settings">${LICO.gear}</button><span class="chip">Days played <b>${daysPlayed()}</b></span></div>`;
+      + `<div class="sbot"><button class="tgl" data-snd="1" aria-label="${Sound.on() ? "Mute sound" : "Turn sound on"}">${Sound.on() ? LICO.sndOn : LICO.sndOff}</button><button class="tgl" data-tgl="1" aria-label="${themeNow() === "dark" ? "Switch to light mode" : "Switch to dark mode"}">${themeNow() === "dark" ? SUN : MOON}</button><button class="tgl" data-settings="1" aria-label="Settings">${GEAR}</button><span class="chip">Days played <b>${daysPlayed()}</b></span></div>`;
     const date = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
     this.els.stat.innerHTML = `<span class="eyebrow">Status · ${date}</span>${ringGlobe(frac, 200)}<div class="readout"><b>SKILL READOUT · 7 DAYS</b><div class="bars">${CATS.map(c => { const n = weekPlays(id => (gameById(id) || {}).cat === c.k); return `<span>${c.name}</span><i style="--w:${Math.min(100, n / 7 * 100)}%"></i><em>${n}/7</em>`; }).join("")}</div></div><div class="three"><div class="stat"><b>${daysPlayed()}</b><span>days played</span></div><div class="stat"><b>${weekPlays(() => true)}</b><span>this week</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzles</span></div></div><button class="btnC" data-g="${next.id}">${doneN === picks.length ? "PLAY AGAIN" : "START NEXT"} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
     this.els.mini.innerHTML = `${ringGlobe(frac, 34)}<b>${doneN}/${picks.length}<small>today</small></b>${miniMeters()}`;

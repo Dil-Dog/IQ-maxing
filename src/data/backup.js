@@ -5,6 +5,8 @@
    Works in the claude.ai artifact (downloads capability, synced db) and in the Home Screen copy (Web Share, plain download). */
 (() => {
   const LAST = "iqmax.lastbackup";
+  // these belong to this phone only: sync marks, scores waiting to be sent, a half-finished join, the reminder
+  const SKIP = [LAST, "iqmax.sync", "iqmax.w", "iqmax.oq", "iqmax.dayfill", "iqmax.remind", "iqmax.joining"];
   const HOME = !!window.IQM_HOME;
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,7 +19,7 @@
 
   function payload() {
     const keys = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && k !== LAST && k !== "iqmax.sync") { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("iqmax.") && !SKIP.includes(k)) { const v = localStorage.getItem(k); try { keys[k] = JSON.parse(v); } catch (e) { keys[k] = v; } } } } catch (e) {}
     keys["iqmax.v1"] = JSON.parse(JSON.stringify(Store.data));
     return { app: "IQ Maxing", kind: "backup", format: 1, saved: new Date().toISOString(), summary: summary(Store.data), keys };
   }
@@ -51,11 +53,14 @@
     const ta = document.querySelector("#bk .bkout"); if (ta) { ta.focus(); ta.select(); }
   }
 
+  // a damaged file must not be restored: the app couldn't open with it
+  const whole = d => !!d && typeof d === "object" && !!d.stats && typeof d.stats === "object" && !Array.isArray(d.stats) && Array.isArray(d.days)
+    && Object.values(d.stats).every(s => s && Array.isArray(s.hist) && s.hist.every(Array.isArray));
   function parse(raw) {
     let o; try { o = JSON.parse(String(raw).trim()); } catch (e) { return null; }
     if (!o || typeof o !== "object") return null;
-    if (o.kind === "backup" && o.keys && o.keys["iqmax.v1"] && typeof o.keys["iqmax.v1"].stats === "object") return o;
-    if (o.stats && typeof o.stats === "object" && Array.isArray(o.days)) return { saved: o.updated ? new Date(o.updated).toISOString() : null, keys: { "iqmax.v1": o } };
+    if (o.kind === "backup" && o.keys && whole(o.keys["iqmax.v1"])) return o;
+    if (whole(o)) return { saved: o.updated ? new Date(o.updated).toISOString() : null, keys: { "iqmax.v1": o } };
     return null;
   }
   function check(raw) {
@@ -66,7 +71,7 @@
   async function apply() {
     const b = ui.pending; if (!b) return;
     const DEF = { v: 1, updated: 0, stats: {}, modes: {}, chess: { rating: 1000, seen: [] }, days: [] };
-    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && k !== LAST && k !== "iqmax.sync") ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
+    Object.entries(b.keys).forEach(([k, v]) => { if (k.startsWith("iqmax.") && k !== "iqmax.v1" && !SKIP.includes(k)) ls.set(k, typeof v === "string" ? v : JSON.stringify(v)); });
     Store.data = Object.assign(DEF, JSON.parse(JSON.stringify(b.keys["iqmax.v1"])), { epoch: Date.now() });
     Store.commit();
     try { await Promise.race([Store.q, new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
@@ -121,7 +126,7 @@
       if (!sh.dataset.bkwired) { sh.dataset.bkwired = 1; sh.addEventListener("click", onClick, true); sh.addEventListener("change", onChange); }
       const prog = [...sh.querySelectorAll(".srow")].find(r => /Progress/.test(r.firstElementChild && r.firstElementChild.textContent));
       if (prog) {
-        if (HOME) { const sm = prog.querySelector("small"); if (sm) sm.textContent = "Saved on this phone. Works offline."; }
+        if (HOME) { const sm = prog.querySelector("small"); if (sm && !Store.full) sm.textContent = "Saved on this phone. Works offline."; }
         prog.insertAdjacentHTML("afterend", rowHTML());
       }
     } catch (e) {}

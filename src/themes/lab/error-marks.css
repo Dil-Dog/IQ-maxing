@@ -13,3 +13,5 @@
 .gaps i.fin.nof{background:var(--bad);border-color:var(--bad)}
 .rtag.bad{background:var(--bad)}
 .pips i.no{background:var(--bad)}
+.dcmp i.n{background:var(--bad);border-color:var(--bad)}
+html .pgrid button.bad{background:var(--bad)}

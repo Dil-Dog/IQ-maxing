@@ -21,7 +21,9 @@
     const k = d.querySelector(".k"), was = mem[attr];
     if (was !== undefined && was !== on && !matchMedia("(prefers-reduced-motion: reduce)").matches) settle(k, "transform", was ? "translateX(28px)" : "translateX(0)", "");
     mem[attr] = on;
-    d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr === "data-theme-set") fade(() => b.click(), 240); else b.click(); };
+    d.querySelector("button").onclick = () => { const b = on ? bl : br; if (attr !== "data-theme-set") { b.click(); return; }
+      // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
+      fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (!Chrome.els.sheet.hidden) Chrome.openSheet(); }, 240); };
   }
   function dial(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
