@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Test look: the shared rules. Colors, the header every tab uses, and the tab bar.
+   One rule for red: it fills one big thing on a screen (what to do now); everywhere else it is a small mark.
+*/
+html:not([data-skin="greek"]){--bg:#F1F1F3;--panel:#FFF;--panel2:#E9E9EC;--line:#D9D9DE;--muted:#5C5C64;--dim:#5C5C64;
+  --tile:#17171B;--tile-done:#2B2B31;--tile-line:transparent;--tile-ink:#F4F4F6;--tile-muted:#A6A6AF;--heat0:#DFDFE3;
+  --hero:var(--red);--hero-ink:#fff;--hero-soft:#FFE3E4;--hero-mark:#17171B;
+  --r:12px;--r-in:8px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px}
+html[data-theme="dark"]:not([data-skin="greek"]){--bg:#0E0E11;--panel:#18181C;--panel2:#202026;--line:#2B2B32;--muted:#9A9AA3;--dim:#9A9AA3;
+  --tile:#26262C;--tile-done:#17171B;--tile-line:rgba(255,255,255,.07);--heat0:#232329}
+html:not([data-skin="greek"]) body{background:var(--bg)!important}
+/* the home key is graphite, so red on a screen always means the thing to do now */
+html:not([data-skin="greek"]) #tabbar{background:var(--panel)!important}
+html:not([data-skin="greek"]) #tabbar button{font-size:11px}
+html:not([data-skin="greek"]) #tabbar .startk b{background:var(--ink)!important;box-shadow:0 0 0 5px var(--panel)!important}
+html:not([data-skin="greek"]) #tabbar .homek b svg{color:var(--panel)!important;stroke-width:2}
+/* small agreements between screens */
+html:not([data-skin="greek"]) .lhd h2,html:not([data-skin="greek"]) .tabhead h2{position:relative;top:2px}
+html:not([data-skin="greek"]) .skt b{letter-spacing:-.01em}
+html:not([data-skin="greek"]) .lbrows li.me{border-bottom-color:transparent!important}
+html:not([data-skin="greek"]) .rnext .gico [stroke-dasharray]{display:none}

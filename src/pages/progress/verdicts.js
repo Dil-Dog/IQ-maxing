@@ -1,0 +1,42 @@
+/* ABOUT THIS FILE
+   "Am I getting better?" worked out honestly. Each game is compared only with the player's own earlier rounds,
+   in one mode (the one played most in the last 30 days): the last 5 rounds against up to 20 before them.
+   Up or down is only said when the difference is too big to be luck (Mann-Whitney test, two-sided 5%).
+   Used by Progress and the skill pages.
+*/
+const VD_RECENT = 5, VD_USUAL = 20, VD_MIN = 5, VD_SKIP = 3; // 5 recent rounds, 5 to 20 usual ones, and the first 3 rounds never count
+const VD_NEED = VD_RECENT + VD_MIN + VD_SKIP; // 13 rounds before a game gets a verdict
+const VD_LIMIT = { 5: 2, 6: 3, 7: 5, 8: 6, 9: 7, 10: 8, 11: 9, 12: 11, 13: 12, 14: 13, 15: 14, 16: 15, 17: 17, 18: 18, 19: 19, 20: 20 };
+// the rounds that are still saved one by one, without the first 3 ever played
+const vdRounds = s => s.hist.slice(VD_SKIP).filter(e => !e[2]);
+function vdOf(g, s) {
+  const rounds = rankHist(g, vdRounds(s)).map(e => e[1]);
+  if (rounds.length < VD_RECENT + VD_MIN) return { v: "wait", need: Math.max(1, VD_NEED - s.plays) };
+  const now = rounds.slice(-VD_RECENT), usual = rounds.slice(-VD_RECENT - VD_USUAL, -VD_RECENT), lo = PROG_DIR(g) === "lo";
+  let win = 0, lose = 0;
+  now.forEach(a => usual.forEach(b => { if (a === b) { win += .5; lose += .5; } else if (lo ? a < b : a > b) win++; else lose++; }));
+  const c = VD_LIMIT[usual.length];
+  return { v: lose <= c ? "up" : win <= c ? "down" : "level", beat: Math.round(win / (win + lose) * 100) };
+}
+// the middle of the last five rounds, always a score that was really made
+function vdUsual(g, s) {
+  const r = rankHist(g, s.hist).map((e, i) => [e[1], s.hist[i][1]]).slice(-VD_RECENT).sort((a, b) => a[0] - b[0]);
+  return r[Math.floor((r.length - 1) / 2)][1];
+}
+const vdLast = s => s.hist[s.hist.length - 1][0];
+// everything Progress says about one game
+function gameReport(g) {
+  const all = progSeries(g); if (!all.length) return { g, all };
+  const since = Date.now() - 30 * 864e5, recent = s => s.hist.filter(e => e[0] >= since).length;
+  const byPlay = l => l.slice().sort((a, b) => recent(b) - recent(a) || (recent(a) ? 0 : b.plays - a.plays) || vdLast(b) - vdLast(a))[0];
+  const own = all.filter(s => !s.legacy), rating = own.find(s => s.rating), test = byPlay(own.filter(s => !s.rating));
+  const shown = rating || test || all[0], out = { g, all, s: shown, rating: !!rating, stale: vdLast(shown) < since };
+  out.test = test && test !== shown ? test : null;
+  if (test) Object.assign(out, vdOf(g, test));
+  if (rating) {
+    const now = g.id === "coach" && coachElo() ? Math.round(coachElo()) : shown.hist[shown.hist.length - 1][1], old = shown.hist.filter(e => e[0] <= since).pop();
+    out.value = now; out.gain = old ? Math.round(now - old[1]) : null;
+  } else out.value = vdUsual(g, shown);
+  return out;
+}
+const skillReport = rs => ({ up: rs.filter(r => r.v === "up"), down: rs.filter(r => r.v === "down"), level: rs.filter(r => r.v === "level"), wait: rs.filter(r => r.v === "wait") });

@@ -34,6 +34,8 @@
     raf = 0; set = set.filter(x => x[0].isConnected);
     const stage = document.getElementById("stage");
     if (!stage || !phone() || busy || stage.querySelector(".panel.result") || document.documentElement.classList.contains("help")) return;
+    // the Lab look lays out every game but the chess boards by itself (themes/lab/next/play.css)
+    if (document.documentElement.dataset.skin !== "greek" && !stage.querySelector(".cc, .board, .les")) return;
     if (document.querySelector(".morph, .ghost") || (typeof wiping !== "undefined" && wiping)) { setTimeout(soon, 250); return; }
     busy = true;
     try {

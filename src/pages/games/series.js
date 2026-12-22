@@ -103,13 +103,13 @@ G({
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; ee.textContent = ""; eg.innerHTML = ""; eh.textContent = "Hint"; eh.disabled = false;
-      es.textContent = `Round ${qi + 1} of 12 · ${right} correct`; es.className = "status";
+      es.textContent = `Question ${qi + 1}/12 · ${right} correct`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
       eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; seriesFit(eq); seriesFitAns(ea); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true;
-      es.textContent = ok ? (hint ? "Correct, with a hint (half point)" : "Correct") : `The answer was ${cur.ans}`; es.className = "status " + (ok ? "good" : "bad");
+      es.textContent = ok ? (hint ? "Correct, half a point" : "Correct") : `The answer was ${cur.ans}`; es.className = "status " + (ok ? "good" : "bad");
       const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$("span", eq), st = FX.ok() ? 200 : 0;
       if (H.show === "split") { eg.innerHTML = ""; spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop(el, 1.1, 220); }, k * st); }); }
       else { eg.innerHTML = sq.slice(1).map((x, k) => `<i class="${k === sq.length - 2 ? "fin " + (ok ? "okf" : "nof") : ""}">${H.show === "ratio" && sq[k] ? "×" + fmtR(x / sq[k]) : (x - sq[k] >= 0 ? "+" : "−") + Math.abs(x - sq[k])}</i>`).join("");

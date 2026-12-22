@@ -15,12 +15,12 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
-    stage.innerHTML = lvStrip(N, 8) + `<div class="status" id="ns">Level ${N}: ${N}-back. Get ready…</div><div class="nbar"><i></i></div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" style="min-width:200px;padding:14px">Match</button></div><div class="explain" id="ne">Trial 0 of ${T}</div>`;
+    stage.innerHTML = `<div class="status" id="ne">Level ${N}/8 · Trial 0/${T}</div><div class="nbar"><i></i></div><div class="status gsay" id="ns">${N}-back. Get ready…</div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" >Match</button></div>`;
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage);
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} back`); } ns.textContent = tgt ? "Match!" : "No match there"; ns.className = "status " + (tgt ? "good" : "bad");
+      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} back`); } ns.textContent = tgt ? "Match!" : "No match there"; ns.className = "status gsay " + (tgt ? "good" : "bad");
     }
     function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
@@ -32,12 +32,12 @@ G({
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
       score(); i++;
-      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${acc}% at ${N}-back · ${hits} of ${hits + miss} matches caught, ${fa} false alarm${fa === 1 ? "" : "s"} · ` + (nx > N ? `Level up: next round is ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
+      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${hits} of ${hits + miss} matches, ${fa} false alarm${fa === 1 ? "" : "s"}. ` + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
       resp = false;
-      const ask = () => { ns.textContent = i < N ? "Memorize…" : "Same spot as " + N + " back?"; ns.className = "status"; };
+      const ask = () => { ns.textContent = i < N ? "Memorize…" : "Same spot as " + N + " back?"; ns.className = "status gsay"; };
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
-      if (missedLast) { const me = i; ns.textContent = "Missed a match"; ns.className = "status bad"; SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
-      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).textContent = `Trial ${i + 1} of ${T}` + (missedLast ? " · you missed the last match" : "");
+      if (missedLast) { const me = i; ns.textContent = "Missed a match"; ns.className = "status gsay bad"; SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
+      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).textContent = `Level ${N}/8 · Trial ${i + 1}/${T}`;
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
       ctx.t(trial, 3000);

@@ -42,17 +42,20 @@
       g.fillStyle = hex(tl.ink, L ? (.2 + .8 * lit) * (.6 + .4 * z) : (.08 + .22 * lit) * (.6 + .4 * z)); g.beginPath(); g.arc(C + x0 * R, C - y * R, S * (L ? .012 : .0075) * sc * (.6 + .4 * z) * 1.4, 0, 7); g.fill(); }
     layer(true);
   }
+  const size = (cv, S) => { cv._s = S; cv._dpr = Math.min(3, devicePixelRatio || 1); cv.width = S * cv._dpr; cv.height = S * cv._dpr; cv.style.width = cv.style.height = S + "px"; };
+  // the first globe is made before the page's last styles have loaded: draw it again at its final size
+  const refit = () => live.forEach(cv => { const S = cv.isConnected ? cv.parentElement.offsetWidth : 0; if (S && S !== cv._s) { size(cv, S); cv._bg = col = null; draw(cv, performance.now()); } });
   function mount(rg) {
     if (rg.classList.contains("planet")) return;
     const S = Math.round(rg.getBoundingClientRect().width) || parseFloat(getComputedStyle(rg).width) || 76;
     if (!S) return;
     rg.classList.add("planet"); rg.innerHTML = "";
     const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true");
-    cv._s = S; cv._dpr = Math.min(3, devicePixelRatio || 1); cv.width = S * cv._dpr; cv.height = S * cv._dpr; cv.style.width = cv.style.height = S + "px";
+    size(cv, S);
     rg.appendChild(cv); live.add(cv); kick();
     // pop the newest moon if a game was just finished
     try { const d = dayInfo(), key = "iqmax.moons", prev = JSON.parse(localStorage.getItem(key) || "{}"), was = prev.d === today() ? prev.n : 0;
-      if (d.doneN > was && rg.closest(".h2inst")) { pop = { i: d.doneN - 1, t0: performance.now() + 450 }; }
+      if (d.doneN > was && !reduced && rg.closest(".h2inst")) { pop = { i: d.doneN - 1, t0: performance.now() + 450 }; }
       if (rg.closest(".h2inst")) localStorage.setItem(key, JSON.stringify({ d: today(), n: d.doneN })); } catch (e) {}
     draw(cv, performance.now());
   }
@@ -71,7 +74,7 @@
     if (popping || now - last >= 32) { last = now; live.forEach(cv => { if (!cv.isConnected) { live.delete(cv); return; } if (cv.offsetParent === null) return; draw(cv, now); }); }
     if (!reduced && shown()) { running = true; requestAnimationFrame(loop); }
   };
-  addEventListener("resize", () => kick());
+  addEventListener("resize", () => { refit(); kick(); }); addEventListener("load", refit);
   kick = () => { if (!running && !reduced) { running = true; requestAnimationFrame(loop); } };
   kick();
 })();
