@@ -18,16 +18,18 @@
     // play a list of moves one after another; resolves when done (or the screen changed)
     function lesRun(B, moves, gap = 850, first = 450) {
       return new Promise(res => {
+        if (B.promo) B.promo.remove(); // "Show me" pressed while the picker is open
         let i = 0; const tk = B.tk = {};
         const step = () => { if (!live() || B.tk !== tk) return res(false); if (i >= moves.length) return res(true); lesPlay(B, moves[i++]); ctx.t(step, gap); };
         ctx.t(step, first);
       });
     }
     // a pawn reached the last row: ask which piece it becomes, then go(piece). A tap beside the pieces takes the move back.
+    // It covers the board, so the board needs no lock and "Show me" still works.
     function lesPromo(B, go) {
-      const pp = document.createElement("div"); pp.className = "ccpromo"; B.lock = true;
+      const pp = B.promo = document.createElement("div"); pp.className = "ccpromo";
       pp.innerHTML = ["q", "r", "b", "n"].map(t => `<button data-pr="${t}" aria-label="${CC_PN[t]}"><svg viewBox="0 0 45 45">${PSVG[B.you + t]}</svg></button>`).join("");
-      pp.onclick = e => { const b = e.target.closest("[data-pr]"); pp.remove(); B.lock = false; if (b) go(b.dataset.pr); else { B.sel = null; lesDraw(B); } };
+      pp.onclick = e => { const b = e.target.closest("[data-pr]"); pp.remove(); if (b) go(b.dataset.pr); else { B.sel = null; lesDraw(B); } };
       B.bd.parentElement.appendChild(pp);
     }
     // taps and drags: select one of your pieces, then a square. Calls B.onMove(move) after the move is made.

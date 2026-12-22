@@ -128,7 +128,7 @@ const CC_LES = [
   { id: "interference", u: "tactics", n: "Interference", d: "Put a piece on the line between a guard and what it guards.", look: "Which enemy piece guards the target from far away? Put something on the line between them." },
   { id: "xray", u: "tactics", n: "X-ray attacks", d: "Your piece works through an enemy piece on the same line.", look: "Is an enemy piece standing between your piece and its target? Start the trades on that line." },
   { id: "windmill", u: "tactics", n: "The windmill", d: "Check, take, check, take: a rook and bishop machine.", look: "Can your rook give check, then step away and let the bishop give check too?" },
-  { id: "desperado", u: "tactics", n: "Desperado pieces", d: "Your piece is lost anyway, so take something with it.", look: "Which of your pieces can't be saved? See what it can take before it goes." },
+  { id: "desperado", u: "tactics", n: "Desperado pieces", d: "Your piece is lost anyway, so take something with it.", look: "Which of your pieces is about to be taken? See what it can take first." },
   { id: "backrankwins", u: "tactics", n: "Back-rank threats", d: "The threat of mate on the last row wins pieces.", look: "The enemy king is stuck on its back row. What can't they take, because it would allow mate there?" },
   { id: "promotetactics", u: "tactics", n: "Promotion tactics", d: "Force a pawn through to become a queen.", look: "Which check, capture or sacrifice gets your pawn through?" },
   { id: "underpromote", u: "tactics", n: "Underpromotion", d: "Sometimes a knight or a rook is better than a queen.", look: "When your pawn promotes, would another piece do more than a queen? Think knight first." },
