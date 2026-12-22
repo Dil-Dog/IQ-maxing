@@ -67,7 +67,7 @@ function ccLesFor(t, fen, ply, mv, best) {
   const x = ccLesSee(t || "", fen, ply, mv, best), take = ids => ccLesPick(ids, true); // never a lesson two levels above you
   if (x) for (const [see, ids] of CC_LES_IDEAS) if (see(x)) { const id = take(ids(x)); if (id) return id; }
   const quiet = mv && best ? take(ccLesQuiet(fen, mv, best, ply)) : null; if (quiet) return quiet;
-  if (x && ply >= 20 && /It's a check that keeps/.test(x.good)) return take(["cct", "kingattack"]);
+  if (x && ply >= 20 && /It's a check that keeps/.test(x.good)) return take(["cct"]);
   return take(ply < 20 ? ["opening"] : ccLesEnding(fen)) || (/misses a chance/.test(t || "") ? take(["cct"]) : null);
 }
 // everything the ideas above looks at

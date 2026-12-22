@@ -65,7 +65,7 @@ function ccLesQuiet(fen, mv, best, ply) {
   // the better move put a knight on an outpost
   if (pb.type === "n" && cqOutpost(gb, to, c)) return ["outpost"];
   // kings on opposite wings and the better move storms pawns at theirs
-  if (pb.type === "p" && kc && ko && Math.abs(cqF(kc) - cqF(ko)) >= 4 && Math.abs(cqF(to) - cqF(ko)) <= 1) return ["oppcastle"];
+  if (pb.type === "p" && kc && ko && Math.abs(cqF(kc) - cqF(ko)) >= 4 && Math.abs(cqF(to) - cqF(ko)) <= 1) return ["oppcastle", "openlines"];
   if (pb.type === "p" && !take && ply >= 14 && left > 4) {
     // the f-pawn runs at a king castled on that side
     if (to[0] === "f" && [3, 4].includes(rel(cqR(to))) && cqF(ko) >= 6 && queens && rel(cqR(ko)) === 7) return ["fpawn"];
