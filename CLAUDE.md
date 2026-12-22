@@ -104,7 +104,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   thinks per move is `bot-think-time.js` (`ccRkPace`; v167 longer on hard positions, `CC_THINK`, tools and README in
   `/mnt/project-files/app-src/think-time/`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
-- `pages/games/chess-coach/explain-quiet.js` (v179): what the coach says about a quiet move (no win, no threat), from the board itself
+- `pages/games/chess-coach/explain-quiet.js` (v179): why a move is bad when nothing is lost (king safety, blocked pieces, pawns), from the board itself
 - `pages/games/chess-coach/game-rating.js` (`ccGameRatings`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating, which moves were chosen (`game-rating-net.js`, the bots' one network) and who won (v176) (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
 - `pages/games/results-fit.js` (+ `.css`): results screens shrink step by step until they fit one phone screen (v170, no-scroll rule)
