@@ -107,7 +107,7 @@ G({
     function next() {
       if (qi >= 10) { ctx.done(pts, `${right} of 10 correct · reached level ${peak}`); return; }
       cur = makeFold(lvl); locked = false; fe.textContent = "";
-      fs.innerHTML = `Puzzle ${qi + 1}/10 · ${pts} pts ${pips()}`; fs.className = "status"; stage.style.setProperty("--qp", qi / 10);
+      fs.innerHTML = `Puzzle ${qi + 1}/10 · <b>${pts} pts</b> ${pips()}`; fs.className = "status"; stage.style.setProperty("--qp", qi / 10);
       fn.innerHTML = netSVG(cur.cells, cur.model);
       fo.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="cube ${i + 1}">${cubeSVG(o.m, o.R)}</button>`).join("");
       SFX.p("fold.deal");
@@ -124,7 +124,7 @@ G({
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
       } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); fe.textContent = cur.opts[i].why || ""; ctx.t(() => FX.pop(good, 1.06, 320), 300); const c0 = cur; ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, c0.opts[c0.ans].R); }, 550); }
       { const R = cur.opts[cur.ans].R, show = new Set(cur.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1)); $$(".nf", fn).forEach(g => g.classList.toggle("hl", show.has(+g.dataset.f))); }
-      fs.innerHTML = `${ok ? "Correct" : "Not that one"} · ${pts} pts ${pips()}`; fs.className = "status " + (ok ? "good" : "bad");
+      fs.innerHTML = `${ok ? "Correct" : "Not that one"} · <b>${pts} pts</b> ${pips()}`; fs.className = "status " + (ok ? "good" : "bad");
       qi++; ctx.t(next, ok ? 1100 : FX.ok() ? 5600 : 2600);
     }
     fo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };

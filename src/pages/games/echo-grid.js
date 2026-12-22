@@ -20,10 +20,10 @@ G({
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
-      qs.innerHTML = tries ? `${len} squares · second try` : `${len} squares<span class="cq"> · watch</span>`; say("", "Watch", 0); qs.className = "status";
+      qs.innerHTML = tries ? `<b>${len} squares</b> · second try` : `<b>${len} squares</b><span class="cq"> · watch</span>`; say("", "Watch", 0); qs.className = "status";
       const w = 600, on = 500, ioi = 1000; playing = true;
       seq.forEach((k, j) => { at(() => { say("", "Watch", j + 1); cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.accent(), 0.16), { duration: 380 }); }, w + j * ioi); at(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
-      at(() => { input = true; playing = false; qs.innerHTML = `${len} squares<span class="cq"> · your turn</span>`; say("Same order", "Your turn", 0); }, w + (len - 1) * ioi + on);
+      at(() => { input = true; playing = false; qs.innerHTML = `<b>${len} squares</b><span class="cq"> · your turn</span>`; say("Same order", "Your turn", 0); }, w + (len - 1) * ioi + on);
     }
     // the app went to the background while the squares were flashing: show a new pattern for the same try
     ctx.away(() => { if (playing) unseen = true; }, () => { if (unseen) round(); });

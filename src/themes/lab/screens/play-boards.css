@@ -9,11 +9,14 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx,html.lay-d[data-
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pairs{width:100%!important;max-width:none;aspect-ratio:auto;flex:1 1 0;min-height:0;max-height:calc((100vw - 32px) * 1.84);margin:auto 0;gap:8px;grid-auto-rows:minmax(0,1fr)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pgrid button,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pairs button,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch button{aspect-ratio:auto;min-height:0;height:auto}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch{gap:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pgrid{gap:8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch button{font-size:26px;background:var(--panel)!important;border:0;box-shadow:none!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch button{font-size:26px;background:var(--key)!important;border:0;box-shadow:none!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch button.done{background:none!important;color:var(--line);transform:none}
 /* dark: answers you tap stand a step above the page */
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage :is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button:not(.ok):not(.no){background:var(--panel2)!important}
 /* Matrix */
+/* shapes are graphite, so the one accent on the board is the missing cell. Where color is the rule: graphite, blue, amber */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>:is(.mx,.opts){--c1:var(--ink);--c2:#2A66D9;--c3:#E39A22}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage>:is(.mx,.opts){--c2:#6C9BF5}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--red-hi);border-color:var(--red-hi)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx{--rest:400px;padding:8px;background:var(--tile)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.opts{width:100%;max-width:none;flex:1 1 0;min-height:0;max-height:300px;grid-auto-rows:minmax(0,1fr);gap:8px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.opts button{aspect-ratio:auto;height:auto;max-height:none;box-sizing:border-box;border-width:2px;border-color:transparent}
@@ -22,17 +25,20 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.mx)>.explain{o
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.mx)>.opts{order:1}
 /* Quick Math */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate{flex:1 1 0;min-height:72px;margin-top:0;border-radius:var(--r) var(--r) 0 0!important;height:auto;font-size:clamp(44px,15.5vw,64px);display:flex;align-items:center;justify-content:center;gap:12px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate+input.ans.kin{border-radius:0 0 var(--r) var(--r)!important;margin-top:-12px;flex:none;box-shadow:inset 0 0 0 2px var(--tile)!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate+input.ans.kin{border-radius:0 0 var(--r) var(--r)!important;margin-top:-12px;flex:none;--eq:linear-gradient(var(--muted),var(--muted));background-image:var(--eq),var(--eq);background-size:20px 4px;background-position:calc(50% - 78px) calc(50% - 5px),calc(50% - 78px) calc(50% + 5px);background-repeat:no-repeat}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate+input.ans.kin:placeholder-shown{background-image:var(--eq),var(--eq),linear-gradient(var(--red),var(--red));background-size:20px 4px,20px 4px,3px 32px;background-position:calc(50% - 78px) calc(50% - 5px),calc(50% - 78px) calc(50% + 5px),50%;animation-name:kcureq}
+@keyframes kcureq{50%{background-size:20px 4px,20px 4px,0 32px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate:has(.mans){font-size:clamp(30px,10.4vw,44px)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate .mans{color:var(--red-hi)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate~.kpad{margin-top:auto;flex:none}
-/* Series and Digit Span */
+/* Series and Digit Span: the answer strip is the bottom of the plate */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.kform)>:is(.seq,.digit.plate){border-radius:var(--r) var(--r) 0 0!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform input.ans.kin{border-radius:0 0 var(--r) var(--r)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq{flex:1 1 0;min-height:64px;align-items:center;flex-wrap:nowrap}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.seq span{flex:1 1 auto;min-width:0;font-size:26px;padding:12px 6px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.explain.shint)>.kform{order:1;margin-top:0}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.explain.shint)>.kform{order:1;margin-top:-12px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.digit.plate{flex:1 1 0;min-height:88px;height:auto;font-size:clamp(48px,14dvh,120px);display:flex;align-items:center;justify-content:center}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.kform{order:1;margin-top:0;transition:opacity .2s}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.kform[hidden]{display:flex!important;opacity:.28;pointer-events:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.kform{order:1;margin-top:-12px;transition:opacity .2s}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.digit)>.kform[hidden]{display:flex!important;opacity:.4;pointer-events:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform[hidden] input.ans.kin{background-image:none;animation:none;box-shadow:none!important}
 /* Rotation */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rot .rtgt .rdeg{bottom:12px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rot{width:100%;flex:1;min-height:0;gap:12px;flex-direction:column}
@@ -68,8 +74,8 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button.ok{bor
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w.q:not(.ok):not(.no){border:2px dashed var(--red-hi)}
 /* Unscramble */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:auto;flex:none}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span{width:auto;height:clamp(56px,11.5dvh,96px);font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;font-size:clamp(22px,7.6vw,30px);background:var(--tile)!important}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span.win,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span.skp{background:#11804B!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span{width:auto;height:clamp(56px,11.5dvh,96px);font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;font-size:clamp(22px,7.6vw,30px);color:var(--ink);background:var(--key)!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span.win,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.tiles span.skp{background:#11804B!important;color:#fff}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.uslots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-content:center;min-height:0;box-sizing:border-box;padding:0 16px;flex:1 1 0;order:-1;margin:0;border-radius:var(--r);background:var(--tile)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.uslots i{width:auto;height:clamp(52px,10.5dvh,88px);font-size:clamp(20px,7vw,28px);border-color:transparent;background:rgba(255,255,255,.1);color:#fff}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.uslots i.f{background:#F4F4F6;color:#17171B}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.uslots i.cur{border-color:var(--red-hi)}
@@ -80,7 +86,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.ckey{width:100%;box
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cstrip{justify-content:center;flex:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cstrip .cs:not(.nx){border-radius:var(--r)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad{width:100%!important;margin-top:0!important;gap:8px!important;max-height:none}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad button{background:var(--tile)!important;border-radius:var(--r)!important;font-size:30px;min-height:44px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad button{border-radius:var(--r)!important;font-size:30px;font-weight:600;min-height:44px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad button:not(.flash-bad){background:var(--key)!important;color:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.cpad)>.explain{display:none}
 /* Sudoku, Trail, Crowns */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sd{--rest:326px}
@@ -94,7 +100,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button{h
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx{--rest:372px}
 }
 @media (max-height:740px){
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.kform){gap:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform .kpad{gap:6px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.kform){gap:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.seq,.digit))>.kform{margin-top:-8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform .kpad{gap:6px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform input.ans.kin{height:44px;font-size:28px}
 }
 /* a small phone in a browser with its bars showing */
@@ -106,7 +112,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.les)):not(
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .btn,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>#uf .btn{min-height:44px!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .kpad{gap:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .kpad button{height:44px!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform .kpad button{height:40px!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.kform input.ans.kin{height:40px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx{--rest:308px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.mx{--rest:308px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate+input.ans.kin{margin-top:-8px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rot .ropts button,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.fopts button{height:104px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button{height:44px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sd{--rest:280px}

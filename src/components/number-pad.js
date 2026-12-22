@@ -5,7 +5,7 @@
 function keypad(inp, box, o = {}) {
   if (!inp || !box) return;
   if (matchMedia("(pointer:coarse)").matches) inp.setAttribute("inputmode", "none");
-  inp.classList.add("kin");
+  inp.classList.add("kin"); inp.placeholder = " "; // an empty box can then show a cursor (:placeholder-shown)
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", o.neg ? "±" : "C", "0", "⌫"], lab = { "⌫": "Delete", C: "Clear", "±": "Plus or minus" };
   box.innerHTML = keys.map(k => `<button type="button" class="${/\d/.test(k) ? "" : "fn"}" data-k="${k}" aria-label="${lab[k] || k}">${k === "⌫" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>' : k}</button>`).join("");
   box.addEventListener("pointerdown", e => { if (e.target.closest("[data-k]")) e.preventDefault(); });

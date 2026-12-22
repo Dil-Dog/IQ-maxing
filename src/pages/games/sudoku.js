@@ -55,6 +55,7 @@ G({
     sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button data-u="1">Undo</button><button data-d="0">Erase</button><button data-n="1" id="nb">Notes</button><button data-h="1">Hint</button></div>`;
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
+    const secs = () => (performance.now() - start) / 1000 + hints * 30; runClock(stage, ctx, secs); // each hint adds 30 seconds
     let fullPrev = new Set(), justDone = new Set();
     const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
     function draw() {
@@ -70,7 +71,7 @@ G({
       }).join("");
       $("#nb", sp).classList.toggle("on", noteMode);
       const left = val.filter(v => !v).length;
-      if (!done) ss.textContent = `${left} cells left · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
+      if (!done) ss.innerHTML = `<b>${left} left</b> · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
@@ -94,7 +95,7 @@ G({
       if (fin.size) FX.wave([...fin].map(j => sg.children[j]), cell, 34, FX.tint(FX.GOOD, 0.32));
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done((performance.now() - start) / 1000 + hints * 30, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(secs(), (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {

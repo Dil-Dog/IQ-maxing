@@ -4,6 +4,7 @@
    pages/games/chess-coach/lobby-sheet.css and play-screen.css.
 */
 /* ---- lobby ---- */
+html:not([data-skin="greek"]) .cstabs{margin:0;padding:0}
 html:not([data-skin="greek"]) .ccs .cslbl{font-family:var(--f-body);font-size:13px}
 html:not([data-skin="greek"]) .ccs .csname{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-size:30px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-top:4px}
 html:not([data-skin="greek"]) .ccs .csbig{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;margin-top:4px}
@@ -28,7 +29,8 @@ html:not([data-skin="greek"]) .cskey i{display:none}
 html:not([data-skin="greek"]) .ccs:has([data-a="resume"]) .cskey{background:var(--tile)}
 html:not([data-skin="greek"]) :is(.csnote,.ccover) .btn.pri{background:var(--hero)!important;color:var(--hero-ink)!important;border:0!important;font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 112}
 html:not([data-skin="greek"]) .csnote p{font-size:15px}
-/* ---- the game ---- */
+/* ---- the game: board and score bar end on the same margins as everything else ---- */
+@media (max-width:699px){html:not([data-skin="greek"]) .cc-play .ccbwrap{margin:0}}
 html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-size:15px}
 html:not([data-skin="greek"]) .cc-play .ccbar .nm em{font-family:var(--f-body);font-size:13px}
 html:not([data-skin="greek"]) .cc-play .ccbar .clk{font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;border:0;border-radius:var(--r-in);font-variant-numeric:tabular-nums}

@@ -25,7 +25,7 @@ function usualRange(g, past, now, old) {
   if (!prev.length) return { n: 0, html: "" };
   let mn = Math.min(...prev, now, old ?? now), mx = Math.max(...prev, now, old ?? now); if (mn === mx) { mn -= 1; mx += 1; }
   const X = v => { const t = (v - mn) / (mx - mn); return +((lo ? 1 - t : t) * 100).toFixed(2); };
-  const a = urCut(prev, .25), b = urCut(prev, .75), ready = prev.length >= UR_NEED;
+  const rd = v => g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, a = rd(urCut(prev, .25)), b = rd(urCut(prev, .75)) /* drawn where its words say */, ready = prev.length >= UR_NEED;
   let l = Math.min(X(a), X(b)), r = Math.max(X(a), X(b)); if (r - l < 5) { const c = Math.max(2.5, Math.min(97.5, (l + r) / 2)); l = c - 2.5; r = c + 2.5; }
   const na = urNum(g, a), nb = urNum(g, b), lvl = na.split(" ")[0], mid = g.id === "nback" && nb.startsWith(lvl + " ") && na !== nb ? `usually ${na.replace("%", "")}–${nb.split(" ")[1]}` : na === nb ? `usually ${na}` : `usually ${lo ? nb : na}–${lo ? na : nb}`;
   // words under the line: the range under its band, the two ends only where they don't run into it (7.9px a letter on a 345px line)
@@ -35,7 +35,7 @@ function usualRange(g, past, now, old) {
   const x = X(now), verdict = !ready ? 0 : x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   return { n: prev.length, ready, verdict, html: `<div class="urng${ready ? "" : " few"}" role="img" aria-label="${ready ? `Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.` : `This round next to your ${prev.length} earlier.`}">
     <span class="urh">${prev.length > 1 ? `Your last ${prev.length} rounds` : "Your last round"}${old != null && bestGain(g, old, now) ? `<b class="urg">${bestGain(g, old, now)}</b>` : ""}</span>
-    <div class="urx">${ready ? `<i class="urb" style="left:${l}%;width:${(r - l).toFixed(2)}%"></i>` : ""}${prev.map(v => `<i class="urt" style="left:${X(v)}%"></i>`).join("")}${old != null ? `<i class="uro" style="left:${X(old)}%;width:${(x - X(old)).toFixed(2)}%"></i>` : ""}<i class="urd" style="left:${x}%"></i></div>
+    <div class="urx">${ready ? `<i class="urb" style="left:${l < 1 ? "-12px" : l.toFixed(2) + "%"};right:${r > 99 ? "-12px" : (100 - r).toFixed(2) + "%"}"></i>` : ""}${prev.map(v => `<i class="urt" style="left:${X(v)}%"></i>`).join("")}${old != null ? `<i class="uro" style="left:${X(old)}%;width:${(x - X(old)).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%"></i></div>
     <div class="url">${fit1 ? `<span>${e1}</span>` : ""}${ready ? `<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>` : ""}${fit2 ? `<span class="ue">${e2}</span>` : ""}</div></div>` };
 }
 // games with a published test: one line, a small curve and where this round sits on it
