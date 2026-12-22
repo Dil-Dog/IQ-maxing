@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Test look: the Today screen. One red tile (Up Next), graphite tiles for the rest, a big planet beside the days played.
+   The bold look (v180): the Today screen. One red tile (Up Next), graphite tiles for the rest, a big planet beside the days played.
    --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen.
 */
 @media (max-width:999px){

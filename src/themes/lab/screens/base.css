@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Test look: the shared rules. Colors, the header every tab uses, and the tab bar.
+   The bold look (v180), shared rules for every screen. Colors, the header every tab uses, and the tab bar.
    One rule for red: it fills one big thing on a screen (what to do now); everywhere else it is a small mark.
 */
 html:not([data-skin="greek"]){--bg:#F1F1F3;--panel:#FFF;--panel2:#E9E9EC;--line:#D9D9DE;--muted:#5C5C64;--dim:#5C5C64;

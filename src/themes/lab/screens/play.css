@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Test look: the game screen. Header (back, name, help), one readout line under it, the ruler, and the keys.
+   The bold look (v180): the game screen. Header (back, name, help), one readout line under it, the ruler, and the keys.
    Every game takes exactly the screen: its board fills the width, its keys sit on the bottom edge in thumb reach.
    Each game's own board and answers are in play-boards.css, the results screen in results.css.
 */
@@ -64,5 +64,5 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .plate,html.lay-d[da
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage input.ans.kin{width:100%;height:clamp(52px,8.4dvh,72px);box-sizing:border-box;border:0;border-radius:var(--r)!important;background:var(--panel);font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;padding:0 12px;caret-color:var(--red);box-shadow:inset 0 0 0 2px var(--line)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage input.ans.kin.flash-bad{box-shadow:inset 0 0 0 3px var(--bad)!important}
 }
-@include themes/lab/next/play-boards.css
-@include themes/lab/next/results.css
+@include themes/lab/screens/play-boards.css
+@include themes/lab/screens/results.css
