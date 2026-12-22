@@ -12,7 +12,7 @@ Object.assign(CC_LES_STEPS, {
   outofcheck: [
     { f: "4r1k1/5ppp/8/1B6/8/8/5PPP/4K2R w K - 0 1", t: "Black's rook gives check. There are three ways out: take the piece, put something in between, or move the king.", a: "b5e8 b5e2 e1d2", m: "b5e8", t2: "White took the rook, and that was the best answer here. A block or a king move would have let it get away." },
     { f: "6k1/5ppp/8/8/8/5n2/5PPP/3R2K1 w - - 0 1", t: "A knight jumps, so nothing can block its check. You have to take it or move the king.", a: "f3g1", m: "g2f3", t2: "The pawn took the knight. If two pieces ever give check at once, the king has to move." },
-    { f: "r3kb1r/pp3ppp/2n1p3/q5B1/3P4/5Q2/PP2PPPP/R3KB1R w KQkq - 0 1", t: "Your turn. The queen on a5 checks your king and attacks your bishop too. Find the one move that answers both.", a: "a5e1 a5g5", y: "g5d2", t2: "Bd2. The bishop blocked the check, got out of danger, and now attacks the queen. Try all three ways out before you choose." },
+    { f: "rn2kb1r/pp3ppp/4p3/q5B1/3P4/5Q2/PP2PPPP/R3KB1R w KQkq - 0 1", t: "Your turn. The queen on a5 checks your king and attacks your bishop too. Find the one move that answers both.", a: "a5e1 a5g5", y: "g5d2", t2: "Bd2. The bishop blocked the check, got out of danger, and now attacks the queen. Try all three ways out before you choose." },
   ],
   scholar: [
     { f: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", t: "This is the quick mate many beginners lose to. Watch White's bishop and queen both aim at f7.", h: "f7", m: "e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7", t2: "Mate on move four. The bishop guards the queen, so the king can't take it. Black's knight attacked the queen but forgot about f7." },
@@ -34,7 +34,7 @@ Object.assign(CC_LES_STEPS, {
     { f: "rnbqkb1r/ppp1pppp/3p1n2/8/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3", o: "w", t: "Nothing guards White's pawn on e4. Black's knight takes it. Is it really free?", a: "f6e4", m: "f6e4 d1a4 c7c6 a4e4", t2: "The queen gave check on a4 and then took the knight. Black won a pawn and lost a knight." },
     { f: "6k1/5ppp/8/8/8/8/q4PPP/3R2K1 w - - 0 1", t: "Your turn. Black's queen just took a pawn on a2. Look at what it left behind.", y: "d1d8", t2: "Rd8 is mate. The queen went far away for a pawn, and nobody was home to guard the back rank." },
     { f: "4r1k1/p4ppp/8/8/8/8/1P3PPP/R5K1 w - - 0 1", t: "Now you're offered something. The pawn on a7 looks free, but see what happens if your rook takes it.", a: "a1a7", m: "a1a7 e8e1", t2: "Mate. The rook was guarding the first rank. Before you take, ask what they will do next." },
-    { f: "4r1k1/p4ppp/8/8/8/8/1P3PPP/R5K1 w - - 0 1", t: "Your turn. Don't take the bait yet. First give your king a way out with the h-pawn.", y: "h2h3", t2: "h3. Now a rook check on e1 isn't mate, and you really do threaten to take the pawn." },
+    { f: "4r1k1/5ppp/8/n2b4/8/2N5/5PPP/R5K1 w - - 0 1", t: "Your turn. Black's bishop just took a pawn on d5. Now two pieces look free, but one of them is bait. Take the right one.", a: "a1a5 c3d5", y: "c3d5", t2: "Nxd5. Your rook stayed home and guards the first rank. If it takes the knight on a5, Black's rook gives mate on e1." },
   ],
   center: [
     { f: "4k3/8/8/8/3N4/8/8/N3K3 w - - 0 1", t: "The center is the four squares in the middle. From d4 this knight can go to eight squares. From the corner a knight has only two.", h: "d4 e4 d5 e5", a: "d4b3 d4b5 d4c6 d4e6 d4f5 d4f3 d4e2 d4c2 a1b3 a1c2", t2: "Most pieces do more from the middle of the board." },
