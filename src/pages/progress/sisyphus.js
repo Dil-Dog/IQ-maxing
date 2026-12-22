@@ -6,7 +6,7 @@
    He leans in on a 7s loop; the stone rolls a little way up and slips back. Reduce Motion stops the loop. */
 (() => {
   const IMG = { rock: "data:image/webp;base64,{{base64 assets/sisyphus/sis-rock.webp}}", man: "data:image/webp;base64,{{base64 assets/sisyphus/sis-man.webp}}", stone: "data:image/webp;base64,{{base64 assets/sisyphus/sis-stone.webp}}", red: "data:image/webp;base64,{{base64 assets/sisyphus/sis-red.webp}}" };
-  const ST = .0076, SB = .5816; // stone top/bottom as fractions of image height
+  const ST = .0055, SB = .5816; // stone top/bottom as fractions of image height
   const css = document.createElement("style"); document.head.appendChild(css);
   css.textContent = `
 .sisy{margin:0;display:grid;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;gap:12px}
