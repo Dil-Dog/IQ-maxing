@@ -1,0 +1,47 @@
+/* ABOUT THIS FILE
+   Greek theme: figures that line up, one joined switch look, a drawn back arrow, and the Progress, Today and results pages
+   without boxes in boxes. Listed by list-screens.css.
+*/
+/* every number: the same height and the same width, so scores stand in straight columns */
+html[data-skin]:not(#x) body :where(*,*::before,*::after){font-variant-numeric:lining-nums tabular-nums!important}
+/* one switch: a single trough with the chosen side in slate (Leaderboard, game difficulty, Progress cards) */
+html[data-skin]:not(#x){--c-trough:#DDE4EA}
+html[data-skin][data-theme="dark"]:not(#x){--c-trough:#1D2B3A}
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0!important;box-sizing:border-box;padding:4px!important;border-radius:12px!important;background:var(--c-trough)!important}
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex!important;align-items:center;justify-content:center;min-height:40px;padding:0 12px!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font:500 15px/1.1 var(--f-body)!important;text-align:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button::before{content:"";position:absolute;inset:-4px 0} /* the whole trough answers a tap */
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button:is([aria-pressed="true"],.on){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;font-weight:700!important}
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button:focus-visible{outline:2px solid var(--c-acc);outline-offset:2px}
+html[data-skin]:not(#x):not(#y) .psel button{min-height:36px;font-size:13px!important}
+html[data-skin].res:not(#x):not(#y) .gwrap .modes{display:none!important}
+@media (max-width:899px){html[data-skin]:not(#x):not(#y) .gwrap .modes{width:100%;max-width:440px;margin-inline:auto}}
+/* back: a drawn arrow in place of the thin typed one */
+html[data-skin]:not(#x) .back{font-size:0!important}
+html[data-skin]:not(#x) .back::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4.500M11 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4.500M11 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Today: the tick sits in the middle of its disc, and the heading stands clear of the ruins */
+html[data-skin]:not(#x) .pk .ok svg{position:static;width:12px!important;height:12px!important;margin:0!important;transform:none}
+html[data-skin]:not(#x) .h2x .h2sub{margin:8px 0 -8px!important}
+/* Progress is a tab, so it has no back key; its four totals are one quiet row */
+html[data-skin]:not(#x) .gbar:has(+.prog) .back{display:none}
+html[data-skin]:not(#x) .gbar:has(+.prog){margin-bottom:12px}
+@media (max-width:899px){
+html[data-skin]:not(#x) .ptiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:4px}
+html[data-skin]:not(#x):not(#y) .ptiles .pt{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:0 8px 0 12px!important;border:0!important;border-left:1px solid var(--c-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-skin]:not(#x):not(#y) .ptiles .pt:first-child{padding-left:0!important;border-left:0!important}
+html[data-skin]:not(#x) .ptiles .pt b{font-size:24px;line-height:1.1}
+html[data-skin]:not(#x):not(#y) .ptiles .pt span{font:400 13px/1.2 var(--f-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)}
+}
+/* the little column stands under the end of the skill's name, not on it */
+html[data-skin]:not(#x) .pskills .psk{min-height:92px}
+html[data-skin]:not(#x) .gkcol{top:30px}
+html[data-skin]:not(#x) .gkcol small{font-size:11px}
+/* results: the wreath stands on the page; the facts under it are lines, not boxes; two full keys */
+html[data-skin]:not(#x):not(#y) .panel.result{background:none!important;border:0!important;box-shadow:none!important;padding-inline:0}
+html[data-skin]:not(#x) .panel.result .eyebrow{color:var(--muted)}
+html[data-skin]:not(#x):not(#y) .panel.result .pctl{background:none!important;border:0!important;border-top:1px solid var(--c-line)!important;border-radius:0!important;box-shadow:none!important;padding:12px 0}
+html[data-skin]:not(#x) .panel.result .pctls{width:100%}
+html[data-skin]:not(#x):not(#y) .panel.result .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}
+html[data-skin]:not(#x):not(#y) .panel.result .row .btn{min-height:52px;border-radius:12px!important;font-size:17px;outline-offset:3px}
+html[data-skin]:not([data-fit]):not(#x) .panel.result .pctl svg.bell{max-height:120px}
+/* Word Logic: the words and the empty box stay inside the two key bands */
+@media (min-height:601px){html[data-skin]:not(#x):not(#y) .vq.veq{padding-block:28px}}

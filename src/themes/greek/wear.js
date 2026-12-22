@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: cracks, chips and moss on Today's tiles and the stone keys.
+   Greek theme: cracks, chips and moss on Today's tiles and the number keys, never over an icon or words.
    Skill tiles and lists are read, so they only wear at an outer corner: wear-corners.js.
 */
 /* Greek theme wear (Dylan 2026-11-29): every Today tile and stone key gets its own cracks, chips and moss.
@@ -80,22 +80,34 @@
       if (r() < .4) L.push(mossAt(r, [["t", [.1, .9]], ["b", [.1, .9]], ["l", [.2, .8]], ["r", [.2, .8]]], W, H, .7));
       return L;
     }
-    // tiles: labels fill the lower half and the icon sits top-left, so marks stay in the top band area and the upper right
-    const rh = Math.round(Math.min(H * .3, 46));
-    L.push(`${crack(r, 34, rh, 34, rh * (.2 + r() * .3), -1, .3 + r() * .5, 3 + Math.floor(r() * 3))} right 0 top ${px(H * (.16 + r() * .18))}/34px ${px(rh)} no-repeat`);
-    L.push(`${crack(r, 30, 30, 4 + r() * 18, 2, (r() - .3) * .8, 1, 2 + Math.floor(r() * 3))} left ${px(W * (.45 + r() * .3))} top 16px/30px 30px no-repeat`);
-    // one or two chipped corners on every tile
+    // Today's tiles: every mark is tried in a few seeded places and kept only where it is clear of the icon, tick and words
+    const taken = busy(el), clear = (x, y, w, h) => !taken.some(b => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + h > b.y);
+    const put = (n, fn) => { for (let i = 0; i < 14 && n; i++) { const m = fn(); if (clear(m.x, m.y, m.w, m.h)) { L.push(m.css); taken.push(m); n--; } } };
     const cs = ["tr", "br", "tl", "bl"].sort(() => r() - .5);
-    L.push(chipAt(r, cs[0])); if (r() < .5) L.push(chipAt(r, cs[1]));
-    // one or two moss clumps anywhere the labels are not: under the key band, down the right side, along the bottom right
-    const me = [["t", [.15, .9], 16], ["r", [.1, .9]], ["b", [.55, .95]], ["l", [.08, .3]]];
-    L.push(mossAt(r, me, W, H, 1)); if (r() < .55) L.push(mossAt(r, me, W, H, .8));
+    let k = 0;
+    put(r() < .5 ? 2 : 1, () => { const c = cs[k++ % 4], [u, z] = chip(r, c, Math.round(18 + r() * 16)), rt = c[1] === "r", lo = c[0] === "b";
+      return { x: rt ? W - z * .7 : 0, y: lo ? H - z * .7 : 0, w: z * .7, h: z * .7, css: `${u} ${rt ? "right" : "left"} ${lo ? "bottom" : "top"}/${z}px ${z}px no-repeat` }; });
+    put(1, () => { const h = Math.round(24 + r() * 16), y = Math.round(18 + r() * (H - h - 26)); // a crack running in from the right edge
+      return { x: W - 34, y, w: 34, h, css: `${crack(r, 34, h, 34, h * (.2 + r() * .3), -1, .3 + r() * .5, 3 + Math.floor(r() * 3))} right 0 top ${y}px/34px ${h}px no-repeat` }; });
+    put(1, () => { const x = Math.round(W * (.4 + r() * .4)); // a crack down from the key band
+      return { x, y: 16, w: 30, h: 30, css: `${crack(r, 30, 30, 4 + r() * 18, 2, (r() - .3) * .8, 1, 2 + Math.floor(r() * 3))} left ${x}px top 16px/30px 30px no-repeat` }; });
+    put(r() < .55 ? 2 : 1, () => { const e = "trb"[Math.floor(r() * 3)], along = e !== "r", len = Math.round(18 + r() * 30), th = Math.round(8 + r() * 8), w = along ? len : th, h = along ? th : len;
+      const x = Math.round(along ? W * .1 + r() * (W * .85 - w) : W - w), y = Math.round(e === "t" ? 16 : e === "b" ? H - h : 20 + r() * (H - h - 30));
+      return { x, y, w, h, css: `${moss(r, e, w, h)} left ${x}px top ${y}px/${w}px ${h}px no-repeat` }; });
     return L;
+  }
+  // the parts of a tile that are read: its icon, tick and arrow, and each line of words, with a little air round them
+  function busy(el) {
+    const o = el.getBoundingClientRect(), k = el.offsetWidth / (o.width || 1), out = [], pad = 5;
+    const add = b => { if (b.width) out.push({ x: (b.left - o.left) * k - pad, y: (b.top - o.top) * k - pad, w: b.width * k + 2 * pad, h: b.height * k + 2 * pad }); };
+    [...el.children].forEach(c => { if (c.matches("svg,.ok")) return add(c.getBoundingClientRect()); const g = document.createRange(); g.selectNodeContents(c); [...g.getClientRects()].forEach(add); });
+    if (el.classList.contains("nx")) out.push({ x: el.offsetWidth - 60, y: el.offsetHeight - 60, w: 60, h: 60 }); // the arrow key
+    return out;
   }
   const done = new WeakMap();
   function wear() {
     if (document.documentElement.dataset.skin !== "greek") return;
-    document.querySelectorAll("#app .pk, #app .kpad button, #app .cpad button, #app .tiles span, #app .btn:not(.pri), #app .mode, #app .seg2 button, #app .ghelp, #app .plate, #app .seq").forEach((el, i) => {
+    document.querySelectorAll("#app .pk, #app .kpad button, #app .cpad button, #app .tiles span, #app .plate, #app .seq").forEach((el, i) => {
       const kind = el.classList.contains("pk") ? "tile" : el.matches(".plate,.seq") ? "plate" : "key";
       const key = el.dataset.g || (kind === "key" || kind === "plate" ? location.hash + ":" + (kind === "plate" ? "plate" : el.textContent.trim() + ":" + i) : el.textContent.slice(0, 20));
       const sig = key + "|" + el.offsetWidth + "x" + el.offsetHeight;
