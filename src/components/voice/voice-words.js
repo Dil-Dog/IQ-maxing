@@ -4,8 +4,8 @@
      "1.e4" -> "e4"), numbers into words, HTML tags removed.
    - vWritten(text): the spoken text split into sentences, word for word (squares and moves are said).
    - vSentences(text, has): what the coach really says, each sentence one recording. A sentence recorded word for word
-     (has(sentence) is true: lesson lines) is said as written; any other goes through vSay and vCut (voice-say.js),
-     which leave the move itself out, so game comments never say a square.
+     (has(sentence) is true: lesson lines) is said as written; any other goes through vSay (voice-say.js),
+     which leaves the move itself out, so game comments never say a square.
    - vKey(sentence): the sentence in plain lowercase words, used to look up its recording.
    - vPlan(words, has): for a sentence with no recording of its own, the fewest recorded pieces that make it up.
    The recording tool (app-src/voice/) runs this same file, so the app and the recordings always agree.
@@ -67,7 +67,7 @@ function vSentences(text, has) {
   for (const s of vWritten(text)) {
     if (has && has(s)) { out.push(s); continue; }
     if (s === "It castles." && /castling\.$/.test(out[out.length - 1])) continue; // "Try castling. It castles."
-    out.push(...vCut(vSay(s, vNames())).filter(x => /[a-z0-9]/i.test(x)));
+    const x = vSay(s, vNames()); if (/[a-z0-9]/i.test(x)) out.push(x);
   }
   return out;
 }
@@ -91,5 +91,5 @@ function vPlan(words, has, maxLen = 14) {
   const out = []; for (let j = n; j > 0; j = from[j]) out.unshift([from[j], j]);
   return out;
 }
-if (typeof module !== "undefined" && typeof vSay === "undefined") { const vs = require("./voice-say.js"); global.vSay = vs.vSay; global.vNames = vs.vNames; global.vCut = vs.vCut; global.V_MV = vs.V_MV; }
+if (typeof module !== "undefined" && typeof vSay === "undefined") { const vs = require("./voice-say.js"); global.vSay = vs.vSay; global.vNames = vs.vNames; global.V_MV = vs.V_MV; }
 if (typeof module !== "undefined") module.exports = { vSpoken, vWritten, vSentences, vKey, vNum, vPlan, vHash };

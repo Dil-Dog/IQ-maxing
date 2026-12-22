@@ -5,7 +5,6 @@
      That keeps every spoken line a fixed sentence, so every line is recorded whole (no joining).
    - vSay(sentence): one spoken sentence (from vSpoken) in, the sentence the coach says out.
      Lesson lines keep their moves: they are recorded word for word and never get here (vSentences, voice-words.js).
-   - vCut(sentence): a long one with several blanks becomes two whole sentences, so all of them can be recorded.
    - Ranked opponents' full names become "your opponent"; the short practice-bot names stay.
 */
 const V_PC = "(?:king|queen|rook|bishop|knight)";
@@ -24,23 +23,14 @@ const V_SAY = [
   [/\bIt allows \$M, checkmate on the back row\./, "It allows checkmate on the back row."],
   [/^\$M was winning\./, "There was a winning move."],
   [/^\$M was checkmate\./, "There was checkmate in one."],
-  [/^taking on [a-h][1-8] doesn't work\./i, x => (x[0] === "t" ? "t" : "T") + "aking there doesn't work."],
-  [/^After \$M, a few moves later /, "After the best reply, "],
   [/^After \$M, (?=(?:you|your opponent|[A-Z][a-z]+) (?:wins?|gets?|lose) )/, () => "After the best reply, "],
   [/ \(\$M\)\./, "."],
   [/^\$M wins it\./, "It can be won."],
   [/, so \$M just takes it\./, ", so it can just be taken."],
   [/^\$M takes it\./, "It gets taken."],
-  [/, and \$M takes it\./, ", and it gets taken."],
-  [/ was guarding (?:your opponent's|your|the|[A-Z]\w+'s) /, " was guarding the "],
   [/ on [a-h][1-8] was under attack/, " was under attack"],
   [/\bIt forgets to take back with \$M\./, "It forgets to take back."],
-  [/^\$M was better:/, (x, m) => vCap(vAMove(m[0])) + " was better:"],
-  [/^(.+?) (has|have) \$M, /, (x, m, a, b) => `${a} ${b} ${vAMove(m[0])}, `],
   [/\bIt allows \$M([,.])(?= |$)/, (x, m, p) => `It allows ${vAMove(m[0])}${p}`],
-  [/Watch for \$M\./, (x, m) => vMovePiece(m[0]) === "castling" ? "Watch for castling." : `Watch for the ${vMovePiece(m[0])}.`],
-  [/^Not a disaster, but \$M makes life harder\./, "Not a disaster, but the best reply makes life harder."],
-  [/^The best answer is \$M\./, "There's a strong reply."],
   [/^Your best moment: \$M, /, (x, m) => `Your best moment: ${vAMove(m[0])}, `],
   [/^The game turned at \$M, and you punished it with \$M\./, "The game turned on one of their moves, and you punished it."],
   [/^The game turned at \$M([:.])/, (x, m, p) => `The game turned on one move${p}`],
@@ -67,16 +57,14 @@ const V_SAY = [
   [/^(Best|Better) was \$M([,.])/, (x, m, a, p) => `${a} was ${vAMove(m[0])}${p}`],
   [/^The punishing move was \$M\./, (x, m) => `The punishing move was ${vAMove(m[0])}.`],
   [/^A good move, but \$M was a little stronger\./, "A good move, but there was a slightly stronger one."],
-  [/^(.+?) (?:has|have) castling, /, "$1 can castle, "],
   [/^The idea is castles(?: long)?(?: check)? next\./, "The idea is to castle next."],
   [/\bgets ready for castles(?: long)?(?: check)?\b/, "gets ready to castle"],
   [/^The idea is \$M next\./, (x, m) => `The idea is ${vAMove(m[0])} next.`],
   [/\bgets ready for \$M/, (x, m) => `gets ready for ${vAMove(m[0])}`],
-  [/\bthreatens \$M/, (x, m) => `threatens ${vAMove(m[0])}`],
+  [/\bthreatens \$M/, (x, m) => `threatens ${vAMove(m[0])}`], // only in saved "Practice my mistakes" positions from before v179
   [/^The best reply is \$M\./, (x, m) => `The best reply is ${vAMove(m[0])}.`],
   [/^It can be chased with \$M\./, (x, m) => `It can be chased with ${vAMove(m[0])}.`],
   [/^Now \$M takes it\./, "Now it can be taken."],
-  [/^Your best answer is \$M\./, (x, m) => `Your best answer is ${vAMove(m[0])}.`],
   [/^Still winning, but \$M was checkmate\./, "Still winning, but there was checkmate in one."],
   // general ones last
   [/, starting with \$M\./, "."],
@@ -100,16 +88,7 @@ function vSay(s, names) {
   // "The turning point was Nf3: Bxc2 was winning." Each part after a colon is its own clause
   return vSayPart(t).split(/(?<=:) /).map((part, i) => (i && !new RegExp(`^${V_MV}[.!]?$`, "i").test(part) ? vSayPart(part) : part)).join(" ");
 }
-// "attacking your rook and king at once" -> "attacking the king and rook at once": always in the same order, so each pair
-// needs one recording. Three pieces or more are only counted.
-const V_RANK = ["king", "queen", "rook", "bishop", "knight"], V_HIT = `(?:two |three )?${V_PC}s?`;
-const vPair = t => t.replace(new RegExp(`\\b(attacks|attacking) (?:your opponent's|your|their|the|[A-Z]\\w+'s) (${V_HIT}(?:(?:, | and )${V_HIT})*) at once`), (m, verb, list) => {
-  const a = list.split(/, | and /).flatMap(x => { const p = V_RANK.find(r => x.includes(r)); return Array(/^two /.test(x) ? 2 : /^three /.test(x) ? 3 : 1).fill(p); })
-    .sort((x, y) => V_RANK.indexOf(x) - V_RANK.indexOf(y));
-  return `${verb} ${a.length > 2 ? `${a.length === 3 ? "three" : "several"} pieces` : a[0] === a[1] ? `two ${a[0]}s` : `the ${a.join(" and ")}`} at once`;
-});
 function vSayPart(t) {
-  t = vPair(t);
   for (const [re, to] of V_SAY) {
     t = t.replace(re, (...a) => {
       if (typeof to === "string") return a[0].replace(re, to);
@@ -121,19 +100,4 @@ function vSayPart(t) {
   }
   return t;
 }
-// one long line with a move in front becomes two whole sentences, so a small set of recordings covers them all:
-// "The turning point was a knight move: it allows checkmate." -> "The turning point was a knight move." "It allows checkmate."
-const V_TWO = [
-  [/^((?:An? \w+ move|Castling) was better|The turning point was [^:]+|Your costliest move was [^:]+|The game turned on one move): (.+)$/, m => vCap(m)],
-  [/^(It allows (?:a \w+ move|castling)), which (.+)$/, m => "That " + m],
-  [/^(It allows (?:a \w+ move|castling)), attacking (.+)$/, m => "That attacks " + m],
-  [/^((?:It|That) attacks .+ at once),? and ((?:wins|gets) .+)$/, m => "It " + m],
-  [/^(It starts a chain of moves) that (.+)$/, m => "That " + m],
-  [/^(.+ (?:(?:has|have) a \w+ move|can castle)), ((?:attacking|hitting|opening|and the) .+)$/, m =>
-    m.replace(/^attacking/, "It attacks").replace(/^hitting/, "It hits").replace(/^opening/, "It opens").replace(/^and the/, "The")],
-];
-function vCut(s) {
-  for (const [re, rest] of V_TWO) { const m = s.match(re); if (m) return [m[1] + ".", ...vCut(rest(m[2]))]; }
-  return [s];
-}
-if (typeof module !== "undefined") module.exports = { vSay, vNames, vMovePiece, vCut, V_MV };
+if (typeof module !== "undefined") module.exports = { vSay, vNames, vMovePiece, V_MV };
