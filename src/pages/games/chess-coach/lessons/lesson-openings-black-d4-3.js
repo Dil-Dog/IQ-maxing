@@ -71,7 +71,8 @@ Object.assign(CC_LES_OPEN, {
       ["dxc5", "White grabs a pawn. You get quick play for it."], ["d4", "Push past and chase the knight."],
       ["Na4", "The knight guards c5, but it's stuck at the edge."], ["b5", "Hit it again."],
       ["cxb6", "White takes your b-pawn in passing."], ["axb6", "Take back. Now your rook on a8 attacks the knight."],
-      ["e3", "White hits your d4 pawn."], ["Bd7", "A second attacker on the knight. You gave a pawn, and White must spend time while your pieces come out."],
+      ["e3", "White hits your d4 pawn."], ["Bd7", "A second attacker on the knight. Now White has to save it."],
+      ["b3", "White guards the knight with a pawn."], ["Nf6", "Develop. You're a pawn down, but White's knight is out of play. Next, b5 chases it again."],
     ] },
   ] },
   bogo: { side: "b", tags: ["Bogo-Indian_Defense"], lines: [
@@ -184,7 +185,7 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White builds a big center."], ["Bg4", "Pin the knight that guards d4."],
       ["Be3", "White guards d4 again."], ["e6", "Open your dark bishop."],
       ["Bxc4", "White wins the pawn back."], ["Bb4", "Pin the other knight and put pressure on e4."],
-      ["Qc2", "White guards e4."], ["O-O", "White has the big center, but both your knights and both your bishops are out and aiming at it."],
+      ["Qc2", "White guards e4."], ["O-O", "White has the big center, but all your knights and bishops are out. Next, take on c3 to damage White's pawns, then Na5 hits the bishop."],
     ] },
     { n: "White plays Nf3", m: [
       ["d4", "White takes the center."], ["d5", "Answer in the center."],

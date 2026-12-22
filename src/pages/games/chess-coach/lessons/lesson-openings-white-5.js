@@ -96,7 +96,7 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "Hit d5. Black's e-pawn is gone, so it can't help."], ["dxc4", "Black takes."],
       ["Bxc4", "Take back with an active bishop."], ["O-O", ""],
       ["Nc3", "Develop."], ["c6", "Black covers d5."],
-      ["Nge2", "Develop, ready to castle. Your pawns are healthier, and Black has none left in the center."],
+      ["Nf3", "Develop, ready to castle. Your pawns are healthier, and Black has none left in the center."],
     ] },
     { n: "Black plays e6", m: [
       ["d4", "Queen's pawn."], ["Nf6", "Black waits to choose a setup."],
