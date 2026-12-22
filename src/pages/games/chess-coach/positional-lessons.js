@@ -80,7 +80,7 @@ function ccLesQuiet(fen, mv, best, ply) {
   // it pushed the pawns in front of your own king
   if (type(mv.slice(0, 2)) === "p" && cqShield(gm, c) < cqShield(g0, c) && ply >= 14) return ["defense"];
   // a full board, and the better move brings a piece off the back row (the king and the queen don't count)
-  if (ply >= 20 && left >= 7 && "nb".includes(pb.type) && rel(cqR(from)) === 0 && rel(cqR(to)) > 0 && !take && !gb.in_check() && rel(cqR(mv.slice(0, 2))) > 0) return ["worstpiece"];
+  if (ply >= 20 && left >= 7 && "nb".includes(pb.type) && rel(cqR(from)) === 0 && rel(cqR(to)) > 0 && !take && !g0.in_check() && !gb.in_check() && rel(cqR(mv.slice(0, 2))) > 0) return ["worstpiece"];
   return [];
 }
 // the pawn on sq attacks a pawn of side o

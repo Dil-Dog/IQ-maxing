@@ -12,13 +12,13 @@ const CC_LES_OPENINGS = {
   w: [
     ["italian", "e4 Nf3 Bc4", "e5 Nc6"], ["evans", "e4 Nf3 Bc4 b4", "e5 Nc6 Bc5", "", "italian"], ["slowitalian", "e4 Nf3 Bc4 d3", "e5 Nc6", "w:d4 w:Nc3", "italian"],
     ["ruylopez", "e4 Nf3 Bb5", "e5 Nc6", "w:Nc3>Bb5"], ["scotch", "e4 Nf3 d4", "e5 Nc6", "w:Nc3>d4 w:c3>d4"], ["ponziani", "e4 Nf3 c3", "e5 Nc6", "w:Bc4>c3 w:Bb5>c3 w:d4>c3"],
-    ["fourknights", "e4 Nf3 Nc3", "e5 Nc6"], ["vienna", "e4 Nc3", "e5", "w:Nf3 w:d4>Nc3"], ["vienna", "e4 Nc3 f4", "e5", "w:Nf3>f4 w:d4>f4"], ["vienna", "e4 Nc3 Bc4", "e5", "w:Nf3>Bc4 w:d4>Bc4"], ["kingsgambit", "e4 f4", "e5", "w:Nc3>f4 w:Bc4>f4 w:Nf3>f4 w:d4>f4 w:d3>f4"],
+    ["fourknights", "e4 Nf3 Nc3", "e5 Nc6"], ["vienna", "e4 Nc3", "e5", "w:Nf3 w:d4>Nc3"], ["vienna", "e4 Nc3 f4", "e5", "w:Nf3>f4 w:d4>f4"], ["vienna", "e4 Nc3 Bc4", "e5", "w:Nf3>Bc4 w:Nf3>Nc3 w:d4>Bc4"], ["kingsgambit", "e4 f4", "e5", "w:Nc3>f4 w:Bc4>f4 w:Nf3>f4 w:d4>f4 w:d3>f4"],
     ["bishopsopening", "e4 Bc4", "e5", "w:Nf3 w:Nc3 w:d4>Bc4"], ["bishopsopening", "e4 Bc4", "e5", "w:Nf3>Bc4 w:Nc3>Bc4 w:d4>Bc4", "~"], ["danish", "e4 d4 c3", "e5 exd4", "w:Nf3>c3 b:Nc6>c3"], ["danish", "e4 d4 Qxd4", "e5 exd4", "w:Nf3>Qxd4 b:Nc6>d4"], ["danish", "e4 d4", "e5", "w:Nf3 b:d6>d4 b:Nc6>d4 w:Bc4>d4 w:Nc3>d4"], ["danish", "e4 d4", "e5", "w:Nf3>d4 b:d6>d4 b:Nc6>d4 w:Bc4>d4 w:Nc3>d4", "~"],
-    ["alapin", "e4", "c5"], ["closedsicilian", "e4 Nc3", "c5", "w:d4", "alapin"], ["morra", "e4 d4 c3", "c5 cxd4", "w:Nf3>c3", "alapin"], ["opensicilian", "e4 Nf3 d4", "c5 cxd4", "", "alapin"],
-    ["vsfrench", "e4", "e6 d5", "b:d6>d5"], ["vsfrench", "e4 d4", "e6 d5", "w:c4>e4 w:Nf3>e4 w:Bf4>e4"], ["vscarokann", "e4", "c6"], ["vscarokann", "e4 d4", "c6 d5", "w:c4>e4 w:Nf3>e4 w:Bf4>e4"], ["vsscandi", "e4", "d5"],
-    ["queensgambit", "d4 c4", "", "w:Bf4>c4 b:c5>c4 b:f5>c4 b:e5>c4"], ["qgexchange", "d4 c4 cxd5", "d5 e6 exd5", "", "queensgambit"], ["catalan", "d4 c4 g3", "Nf6 e6", "w:Nc3>g3", "queensgambit"], ["catalan", "d4 c4 g3", "d5 e6", "w:Nc3>g3", "queensgambit"], ["vskid", "d4 c4", "Nf6 g6", "b:d5 b:c5 b:f5 b:e5>g6", "queensgambit"],
+    ["alapin", "e4", "c5"], ["closedsicilian", "e4 Nc3", "c5", "w:d4", "alapin"], ["morra", "e4 d4 c3", "c5 cxd4", "w:Nf3>c3 w:c3>d4", "alapin"], ["opensicilian", "e4 Nf3 d4", "c5 cxd4", "w:c3", "alapin"], ["kia", "e4 Nf3 d3 g3", "c5", "w:d4", "alapin"],
+    ["vsfrench", "e4", "e6 d5", "b:d6>d5"], ["vsfrench", "e4 d4", "e6 d5", "w:c4>e4 w:Nf3>e4 w:Bf4>e4"], ["kia", "e4 d3 g3", "e6 d5", "w:d4", "vsfrench"], ["vscarokann", "e4", "c6"], ["vscarokann", "e4 d4", "c6 d5", "w:c4>e4 w:Nf3>e4 w:Bf4>e4"], ["vsscandi", "e4", "d5"],
+    ["queensgambit", "d4 c4", "", "w:Bf4>c4 b:c5>c4 b:f5>c4 b:e5>c4"], ["qgexchange", "d4 c4 cxd5", "d5 e6 exd5", "", "queensgambit"], ["qgexchange", "d4 c4 cxd5", "d5 e6 Nxd5", "", "queensgambit"], ["catalan", "d4 c4 g3", "Nf6 e6", "w:Nc3>g3", "queensgambit"], ["catalan", "d4 c4 g3", "d5 e6", "w:Nc3>g3", "queensgambit"], ["vskid", "d4 c4", "Nf6 g6", "b:d5 b:c5>d6 b:f5 b:e5>g6", "queensgambit"],
     ["london", "d4 Bf4", "", "w:c4>Bf4 w:Nc3>Bf4"], ["trompowsky", "d4 Bg5", "Nf6", "w:Nf3>Bg5 w:c4>Bg5 w:Nc3>Bg5"], ["torre", "d4 Nf3 Bg5", "", "w:c4>Bg5 w:Nc3>Bg5"], ["colle", "d4 Nf3 e3 Bd3", "", "w:c4 w:Bf4 w:Bg5 w:b3>Bd3"],
-    ["english", "c4", "", "w:d4 w:e4"], ["english", "c4", "", "w:e4>d4", "~"], ["reti", "Nf3", "", "w:d4 w:e4 w:Nc3"], ["kia", "Nf3 g3 Bg2 d3", "", "w:c4 w:d4"], ["bird", "f4", "", "w:e4"],
+    ["english", "c4", "", "w:d4 w:e4"], ["english", "c4", "", "w:e4>d4", "~"], ["reti", "Nf3", "", "w:d4 w:e4 w:Nc3"], ["kia", "Nf3 g3 Bg2 d3", "", "w:c4 w:d4", "reti"], ["bird", "f4", "", "w:e4"],
   ],
   // lessons where you play Black
   b: [
@@ -31,7 +31,7 @@ const CC_LES_OPENINGS = {
     ["vsruylopez", "e4 Nf3 Bb5", "e5 Nc6", "w:Nc3>Bb5"], ["berlin", "e4 Nf3 Bb5", "e5 Nc6 Nf6", "b:a6>Nf6 b:d6>Nf6 b:Bc5>Nf6 w:Nc3>Bb5", "vsruylopez"], ["marshall", "e4 Nf3 Bb5 O-O c3", "e5 Nc6 a6 Nf6 b5 d5", "b:d6", "vsruylopez", 9],
     ["vsscotch", "e4 Nf3 d4", "e5 Nc6", "w:Nc3>d4 w:Bc4>d4 w:Bb5>d4 w:c3>d4"], ["vskingsgambit", "e4 f4", "e5", "w:Nc3>f4 w:Bc4>f4 w:Nf3>f4 w:d4>f4 w:d3>f4"], ["vsvienna", "e4 Nc3", "e5", "w:Nf3>Nc3 w:d4>Nc3 w:d3>Nc3"],
     ["qgd", "d4 c4", "d5 e6", "b:c6>e6 b:dxc4>e6 b:Nc6>e6"], ["qgd", "d4 c4", "e6 d5", "b:Bb4>d5 b:f5>d5"], ["qgd", "d4 c4", "Nf6 e6 d5", "b:Bb4>d5 b:c5>d5 b:b6>d5 b:c6>d5"], ["tarrasch", "d4 c4", "d5 e6 c5", "b:Nf6>c5", "qgd"],
-    ["slav", "d4 c4", "d5 c6", "b:e6>c6"], ["slav", "d4 c4", "c6 d5", "b:e6>d5"], ["semislav", "d4 c4", "d5 c6 e6 Nf6", "b:dxc4 b:f5", "slav"], ["semislav", "d4 c4 Nc3", "d5 e6 c6 Nf6", "b:dxc4 b:f5 b:Be7>c6", "qgd"],
+    ["slav", "d4 c4", "d5 c6", "b:e6>c6"], ["slav", "d4 c4", "c6 d5", "b:e6>d5"], ["semislav", "d4 c4", "d5 c6 e6 Nf6", "b:dxc4>e6 b:f5", "slav"], ["semislav", "d4 c4 Nc3", "d5 e6 c6 Nf6", "b:dxc4>c6 b:f5 b:Be7>c6", "qgd"],
     ["qga", "d4 c4", "d5 dxc4", "b:c6>dxc4 b:e6>dxc4 b:Nc6>dxc4 b:Nf6>dxc4 b:c5>dxc4"], ["chigorin", "d4 c4", "d5 Nc6", "b:e6>Nc6 b:c6 b:Nf6>Nc6 b:dxc4>Nc6"],
     ["kingsindian", "d4", "Nf6 g6 Bg7", "b:d5 b:c5>Bg7"], ["kingsindian", "d4", "Nf6 g6", "b:d5", "~"], ["grunfeld", "d4 c4", "Nf6 g6 d5", "b:d6"], ["nimzo", "d4 c4 Nc3", "Nf6 e6 Bb4", "w:Nf3>Bb4 b:d5>Bb4"], ["bogo", "d4 c4 Nf3", "Nf6 e6 Bb4", "w:Nc3>Bb4 b:d5>Bb4"],
     ["queensindian", "d4 c4 Nf3", "Nf6 e6 b6", "b:d5>b6 b:Bb4>b6"], ["oldindian", "d4 c4", "Nf6 d6", "b:g6 b:c5>d6 b:e6"], ["budapest", "d4 c4", "Nf6 e5", "b:d6>e5"],

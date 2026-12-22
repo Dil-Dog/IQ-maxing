@@ -40,6 +40,7 @@ const CC_LES_IDEAS = [
   [x => x.loses, () => ["safe", "hanging"]],
   // what you missed
   [x => x.wins && x.guard, x => ["removedef", x.guard]],
+  [x => x.wins && x.M.pin && !x.M.took && !x.M.check, () => ["pin"]],
   [x => x.wins && x.M.fork && !x.M.took, x => ["fork", CL_FORKS[x.M.piece]]],
   [x => x.wins && !x.M.took && ctTrapped(x.gb, x.me), () => ["trapped", "hanging"]],
   [x => x.wins && ctTwice(x.g0, x.best, x.good), () => ["attacktwice", "hanging"]],
@@ -58,6 +59,7 @@ const CC_LES_IDEAS = [
   [x => /It attacks the/.test(x.bad), x => ["safe", /must spend a move/.test(x.bad) ? "tempo" : ""]],
   [x => /It attacks the \w+(?<!pawn)[.,]/.test(x.good), () => ["tempo"]],
   [x => /Trades help the side/.test(x.t), () => ["trade"]],
+  [x => x.g0.in_check() && !ccLesMe(), () => ["outofcheck"]], // only for beginners
   [x => /It castles/.test(x.good), () => ["castle"]],
   [x => x.gives && x.M.piece === "r" && "nb".includes(x.M.took.p), () => ["exchangesac"]],
 ];
@@ -67,10 +69,10 @@ function ccLesFor(t, fen, ply, mv, best) {
   const x = ccLesSee(t || "", fen, ply, mv, best), take = ids => ccLesPick(ids, true); // never a lesson two levels above you
   if (x) for (const [see, ids] of CC_LES_IDEAS) if (see(x)) { const id = take(ids(x)); if (id) return id; }
   const quiet = mv && best ? take(ccLesQuiet(fen, mv, best, ply)) : null; if (quiet) return quiet;
-  if (x && ply >= 20 && /It's a check that keeps/.test(x.good)) return take(["cct"]);
-  return take(ply < 20 ? ["opening"] : ccLesEnding(fen)) || (/misses a chance/.test(t || "") ? take(["cct"]) : null);
+  const last = take(ply < 20 ? ["opening"] : ccLesEnding(fen)); if (last) return last;
+  return /misses a chance|It's a check that keeps/.test(t || "") ? take(["cct"]) : null;
 }
-// everything the ideas above looks at
+// everything the ideas above look at
 function ccLesSee(t, fen, ply, mv, best) {
   const at = t.search(/(?:Better was|The punishing move was) /), bad = at < 0 ? t : t.slice(0, at), good = at < 0 ? "" : t.slice(at);
   const g0 = new Chess(fen), g1 = new Chess(fen), gb = new Chess(fen), m = mv && cxPlay(g1, mv), b = best && cxPlay(gb, best); if (!m || !b) return null;
