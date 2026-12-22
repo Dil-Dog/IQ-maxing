@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The bold look (v180): the Today screen. One red tile (Up Next), graphite tiles for the rest, a big planet beside the days played.
-   --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen.
+   --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen. All six done: today-done.css.
 */
 @media (max-width:999px){
 html[data-scr="home"]:not([data-skin="greek"]) #app{padding-bottom:0!important}
@@ -31,7 +31,6 @@ html.lay-d:not([data-skin="greek"]) .h2x .picks{grid-template-rows:repeat(3,minm
 /* the "not saved here" note takes room, so the tiles tighten up */
 html:not([data-skin="greek"]) .h2x:has(.swarn){--fix:518px!important}
 html:not([data-skin="greek"]) .h2x:has(.swarn) .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
-html.lay-d:not([data-skin="greek"]) .h2x.six .picks{grid-template-rows:repeat(2,minmax(0,1fr))!important}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:12px;height:56px}
 html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;padding-block:0!important}
 }
@@ -40,7 +39,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk{background:var(--tile)!important;co
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done{background:var(--tile-done)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:40px!important;height:40px!important;margin:-2px 0 auto -2px!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 118;line-height:1.12;letter-spacing:0;order:2}
-html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
+html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-family:var(--f-body,inherit)!important;font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pcat,html:not([data-skin="greek"]) .h2x .pk .pcat i,html:not([data-skin="greek"]) .h2x .pk .pst i{display:none}
 /* never played: its skill, not the word New */
 html:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst.new{display:none}
@@ -64,13 +63,6 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk.nx b{margin-top:auto;font-size:30px
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx .pst{color:#fff;font-size:15px!important;margin-top:8px}
 /* Cube Fold: its faint fold lines turn muddy over black */
 html:not([data-skin="greek"]) .h2x .pk.nx[data-g="fold"] .gico path:last-child{display:none}
-/* all six done: a board of today's scores */
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk{background:var(--tile)!important}
-html:not([data-skin="greek"]) .h2x.six .pk .ok{display:none}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk svg.gico{width:72px!important;height:72px!important;margin-left:-4px!important}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk b{color:var(--tile-ink)}
-html:not([data-skin="greek"]) .h2x.six .pbest{display:block;order:4;margin-top:4px;font:400 13px/1.2 var(--f-mono);color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x.six .pbest.nb{color:var(--red-hi);font-weight:600}
 /* all games, and the die */
 html:not([data-skin="greek"]) .h2x .browse,html:not([data-skin="greek"]) .h2x .dkey{border:0;border-radius:var(--r)!important}
 html:not([data-skin="greek"]) .h2x .brx .bt b{font-size:15px;white-space:nowrap}
@@ -90,10 +82,10 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx){padding:10px 11px!importan
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:32px!important;height:32px!important}
 html:not([data-skin="greek"]) .h2x .pk .pst em{font-size:22px}
 html.lay-d:not([data-skin="greek"]) .h2x .pk .pst,html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx):has(.pst.new) .pcat{margin-top:2px}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk svg.gico{width:52px!important;height:52px!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:8px;height:44px}
 html:not([data-skin="greek"]) .h2x .dkey .dlab{display:none}
 }
 /* very narrow phones: the title needs the date's room */
 @media (max-width:359px){html:not([data-skin="greek"]) .hdate{display:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst{font-size:11px!important}}
+@include themes/lab/screens/today-done.css

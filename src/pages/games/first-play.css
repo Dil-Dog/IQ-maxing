@@ -1,7 +1,0 @@
-/* ABOUT THIS FILE
-   The Start key under the how-to card on a game's first play (first-play.js).
-*/
-.fplay{display:flex;justify-content:center;padding:4px 0 0}
-.fplay .btn{min-width:220px;min-height:52px;font-size:16px}
-/* no empty space under Start, so the card does not scroll when it fits */
-html.help .stage:has(.fplay){min-height:0}

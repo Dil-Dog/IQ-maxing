@@ -12,8 +12,13 @@
     if (g.id === "coach" || !g.how || played(g.id) || seen().includes(g.id) || !document.querySelector(".gwrap .howto")) return s0.apply(this, arguments);
     const H = document.documentElement, m = modeOf(g);
     $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-    H.classList.add("help"); try { aimDemo(); } catch (e) {}
-    $("#stage").innerHTML = `<div class="fplay"><button type="button" class="btn pri" id="fpgo">Start</button></div>`;
-    $("#fpgo").onclick = () => { try { localStorage.setItem(KEY, JSON.stringify(seen().concat(g.id))); } catch (e) {} H.classList.remove("help"); s0.call(this, g); };
+    H.classList.add("help", "first"); $("#stage").innerHTML = "";
+    const b = $(".manual .mgo"); b.textContent = "Start"; b.removeAttribute("onclick");
+    $("#ghelp").style.visibility = "hidden"; // the card is already open
+    b.onclick = () => {
+      b.onclick = () => $("#ghelp").click(); b.textContent = "Back to the game"; $("#ghelp").style.visibility = "";
+      try { localStorage.setItem(KEY, JSON.stringify(seen().concat(g.id))); } catch (e) {}
+      H.classList.remove("help", "first"); s0.call(this, g);
+    };
   };
 })();

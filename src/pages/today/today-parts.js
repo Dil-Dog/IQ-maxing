@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Pieces of the Today screen: day info, meters, manual card, tiles, hero, dice.
+   Pieces of the Today screen: day info, meters, tiles, hero, dice.
 */
 /* ===== layout D (the only layout) ===== */
 const LICO = {
@@ -20,30 +20,6 @@ const meters = () => `<div class="mtr" aria-label="Rounds per skill in the last 
 const megaHead = doneN => doneN === 6 ? `<span class="ln"><span>All six</span></span><span class="ln ind"><span>done</span></span>` : `<span class="ln"><span>Sharpen</span></span><span class="ln ind"><span>your mind</span></span>`;
 const CODE_PFX = { logic: "LG", reasoning: "RS", verbal: "VB", spatial: "SP", memory: "MM", speed: "SD" };
 function gcode(g) { const same = GAMES.filter(x => x.cat === g.cat); return `${CODE_PFX[g.cat] || "GM"}-${String(same.indexOf(g) + 1).padStart(2, "0")}`; }
-function manual(g) {
-  const c = catOf(g.cat), steps = g.how.split(/(?<=[.?!])\s+/).filter(Boolean).slice(0, 4);
-  const m = g.modes ? (g.modes.find(x => x.k === modeOf(g)) || g.modes[0]).label : c.name;
-  const big = gameIco(g.id, "bpico");
-  return `<section class="manual" aria-label="How to play ${g.name}">
-    <div class="mhead"><b>${gcode(g)} · Operating manual</b><span>Fig. 1</span></div>
-    <div class="bp" aria-hidden="true">
-      <div class="bpfig">${big}<i class="finger"></i><i class="tapring"></i></div>
-      <span class="dimh"><em>${m}</em></span><span class="dimv"><em>${g.statLabel || c.name}</em></span>
-      <span class="call c1">1</span>
-    </div>
-    <ol class="msteps">${steps.map((s, i) => `<li${i === 0 ? ' class="on"' : ""}>${s}</li>`).join("")}</ol>
-  </section>`;
-}
-function aimDemo() {
-  const fig = document.querySelector(".bpfig"), svg = fig && fig.querySelector("svg"); if (!svg) return;
-  const red = [...svg.querySelectorAll("*")].filter(e => /var\(--red\)/.test((e.getAttribute("fill") || "") + (e.getAttribute("stroke") || "")));
-  let x = 20, y = 20;
-  if (red.length) { try { const b = red[red.length - 1].getBBox(); x = b.x + b.width / 2; y = b.y + b.height / 2; } catch (e) {} }
-  fig.style.setProperty("--fx", (x / 40 * 100).toFixed(1) + "%"); fig.style.setProperty("--fy", (y / 40 * 100).toFixed(1) + "%");
-  const bp = fig.parentElement, c1 = bp.querySelector(".c1");
-  if (c1) { const px = fig.offsetLeft - fig.offsetWidth / 2 + x / 40 * fig.offsetWidth; c1.style.left = px.toFixed(0) + "px"; c1.style.setProperty("--lh", Math.max(0, fig.offsetTop + y / 40 * fig.offsetHeight - 30).toFixed(0) + "px"); }
-  red.forEach(e => e.classList.add("bpred"));
-}
 /* v67: dice key on Today opens a random game after one tumble */
 const DIE_PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const dieHtml = () => `<span class="die">${[1, 6, 2, 5, 3, 4].map(n => `<i>${Array.from({ length: 9 }, (_, j) => DIE_PIPS[n].includes(j) ? `<u class="${n === 1 ? "r" : ""}" style="grid-area:${1 + Math.floor(j / 3)}/${1 + j % 3}"></u>` : "").join("")}</i>`).join("")}</span>`;
@@ -80,7 +56,7 @@ function hero2() {
   const cta = doneN === picks.length ? "PLAY AGAIN" : doneN ? "CONTINUE" : "START TRAINING";
   const jd = window.__jd; window.__jd = null; window.__glNew = !!(jd && picks.some(p => p.id === jd) && playedToday(jd));
   if (window.__glNew) setTimeout(() => Sound.play("tap"), 650);
-  const sk = daysPlayed(), all = doneN === picks.length;
+  const sk = daysPlayed(), all = doneN === picks.length, top = all && S().skin !== "greek" ? bestToday(picks) : null;
   const inst = `<div class="bigst"><b>${sk || 1}</b><span>${sk ? `day${sk === 1 ? "" : "s"}<br> played` : "your<br> first day"}</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
   window.__glNew = false
   return `<section class="h2x${all ? " six" : ""}"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>${gearKey()}</span></div>
@@ -89,7 +65,7 @@ function hero2() {
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button><div class="stat"><b>${sk}</b><span>days played</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div><button class="stat seeprog" data-prog="1"><b><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></b><span>your progress</span></button></div>
       ${meters()}
       <div class="h2sub"><h3>${all ? "All six done" : "Today's six"}</h3><span>${all ? "Today's scores" : sk ? `${doneN} of ${picks.length} done` : "One for each skill"}</span></div>
-      <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg></span>` : ""}<span class="pcat">${nx ? "Up next<i> · " : ""}${c.name}${nx ? "</i>" : ""}</span><b>${g.name}</b>${tileStat(g, nx, all)}</button>`; }).join("")}</div>
+      <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId, tp = top && top.id === g.id ? top : null; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}${tp ? " dbest" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg></span>` : ""}<span class="pcat">${nx ? "Up next<i> · " : ""}${tp ? "Today's best round" : c.name}${nx ? "</i>" : ""}</span><b>${g.name}</b>${tileStat(g, nx, all, tp)}</button>`; }).join("")}</div>
       <div id="savewarn">${saveWarn()}</div>
       <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>All ${GAMES.length} games</b></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
     </div></section>`;
