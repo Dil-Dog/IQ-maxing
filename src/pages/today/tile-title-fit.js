@@ -36,5 +36,5 @@
   if (app) new MutationObserver(soon).observe(app, { childList: true });
   addEventListener("resize", soon);
   try { document.fonts.ready.then(soon); document.fonts.addEventListener("loadingdone", soon); } catch (e) {}
-  soon();
+  soon(); setTimeout(soon, 900); // once more, in case the wide letters arrived late
 })();

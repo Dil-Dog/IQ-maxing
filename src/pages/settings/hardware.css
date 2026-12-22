@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Hardware-style Settings: slide switches and the accent dial.
+   Hardware-style Settings: slide switches and the accent colors.
 */
 /* v123 hardware Settings */
 
@@ -24,27 +24,19 @@
 .hsw button[aria-checked=true] .k{transform:translateX(var(--go))}
 .hsw.locked button{opacity:.45;cursor:not-allowed}
 /* Appearance is a choice between two, not on or off: both words stay, the chosen one is raised */
-.hsw button.two{display:grid;grid-template-columns:1fr 1fr;width:144px;height:36px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--panel2))}
+.hsw button.two{display:grid;grid-template-columns:1fr 1fr;width:144px;height:36px;border-radius:999px;background:color-mix(in srgb,var(--ink) 11%,var(--panel2))}
 .hsw .two i{position:relative;font:600 13px/36px var(--f-body);text-align:center;color:var(--muted)}
-.hsw .two i.on{color:var(--panel)}
-.hsw .two .k{--go:100%;width:69px;height:30px;border-radius:999px;background:var(--ink);transition-timing-function:cubic-bezier(.2,.8,.2,1)}
-/* rotary dial */
-.hdial{display:flex;align-items:center;gap:24px}
-.hdial .face{position:relative;width:156px;height:156px;flex:none;touch-action:none}
-.hdial .tick{all:unset;cursor:pointer;position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.hdial .tick i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.hdial .tick[aria-checked=true] i{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--c)}
-.hdial .tick:focus-visible{outline:2px solid var(--ink);border-radius:50%}
-.hdial .knob{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;cursor:grab;
-  background:var(--panel);box-shadow:0 0 0 1px var(--line)}
-.hdial .knob .ind{position:absolute;inset:0;transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
-.hdial .knob .ind::after{content:"";position:absolute;left:50%;top:9px;width:3px;height:18px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
-.hdial.drag .knob{cursor:grabbing}.hdial.drag .knob .ind{transition:none}
-.hdial .read{display:grid;gap:8px;min-width:0}
-.hdial .read b{font-family:var(--f-wide,inherit);font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--red);line-height:1}
-.hdial .read small{font:600 11px/1 var(--f-label,ui-monospace,monospace)!important;letter-spacing:.14em;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.hsw .k,.hdial .knob .ind{transition:none}}
-html[data-skin=greek] .hsw,html[data-skin=greek] .hdial{display:none}
+.hsw .two i.on{color:var(--ink)}
+.hsw .two .k{--go:100%;width:69px;height:30px;border-radius:999px;background:var(--panel);transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+/* accent colors: 28px dots, each in a full-height key */
+.swts{display:flex;margin:0 -8px}
+.swts button{all:unset;cursor:pointer;flex:1;max-width:52px;height:48px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.swts i{width:28px;height:28px;border-radius:50%;background:var(--c);transition:box-shadow .2s}
+.swts button[aria-checked=true] i{box-shadow:0 0 0 3px var(--panel2),0 0 0 5px var(--ink)}
+.swts button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.hsw .k{transition:none}}
+html[data-skin=greek] :is(.hsw,.swts){display:none}
 html[data-skin=greek] #sheet .hwhide{display:flex!important}
 
 html.acfade::view-transition-old(root),html.acfade::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
+html[data-theme=dark]:not([data-skin=greek]) .hsw .two .k{background:#44444D}

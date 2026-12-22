@@ -1,9 +1,9 @@
 /* ABOUT THIS FILE
-   The bold look: Today once all six are done, a board of today's scores. The day's best round (bestToday() in pages/today/tile-score.js)
-   is the one big accent tile; without one (too few earlier rounds) the six are equal. A part of today.css, which lists it.
+   The bold look: Today once all six are done, a board of today's scores. Nothing is left to do, so nothing is filled with the accent.
+   The day's best round (bestToday() in pages/today/tile-score.js) is the big tile, with a tick for each earlier round, lit for the ones it beat;
+   without one (too few earlier rounds) the six are equal. The row below offers one more game (oneMore()). A part of today.css, which lists it.
 */
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk{background:var(--tile)!important}
-html:not([data-skin="greek"]) .h2x.six .pk .ok{display:none}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk b{color:var(--tile-ink)!important}
 html:not([data-skin="greek"]) .h2x.six .pbest{display:block;order:4;margin-top:4px;font:400 13px/1.2 var(--f-body,inherit);color:var(--tile-muted)}
 html:not([data-skin="greek"]) .h2x.six .pbest.nb{color:var(--tile-ink);font-weight:700}
@@ -12,18 +12,30 @@ html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(:has(.dbest)) .pk svg.gi
 /* beside the day's best the other five keep to score and name, like tiles played earlier in the day */
 html:not([data-skin="greek"]) .h2x.six .picks:has(.dbest) .pk:not(.dbest) .pbest:not(.nb){display:none}
 /* the day's best round */
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest{grid-column:span 2;grid-row:span 2;order:-1;background:var(--hero)!important;color:#fff;padding:16px!important;box-shadow:none!important}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest>*{--red:var(--hero-mark);--panel:var(--hero-mark)}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pcat{display:block;position:absolute;left:16px;top:16px;font:700 15px/1 var(--f-body,inherit)!important;letter-spacing:0!important;text-transform:none;color:#fff}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{position:absolute!important;right:14px;top:44px!important;left:auto;width:108px!important;height:108px!important;margin:0!important;color:#fff}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest{grid-column:span 2;grid-row:span 2;order:-1;padding:16px!important}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pcat{display:block;position:absolute;left:16px;top:16px;font:700 15px/1 var(--f-body,inherit)!important;letter-spacing:0!important;text-transform:none;color:var(--tile-ink)}
+html:not([data-skin="greek"]) .h2x.six .pk.dbest .ok{top:14px;right:14px;width:24px;height:24px}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{position:absolute!important;left:16px;top:48px!important;width:88px!important;height:88px!important;margin:0!important}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pst{margin:auto 0 12px}
-html:not([data-skin="greek"]) .h2x.six .pk.dbest .pst em{font-size:80px;line-height:.74;letter-spacing:-.04em;color:#fff}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest b{font-size:22px!important;font-variation-settings:"wdth" 125;font-weight:900;line-height:1;letter-spacing:-.01em;color:#fff!important}
-html:not([data-skin="greek"]) .h2x.six .pk.dbest .pbest{margin-top:6px;font-size:15px;font-weight:500;color:#fff}
+html:not([data-skin="greek"]) .h2x.six .pk.dbest .pst em{font-size:80px;line-height:.74;letter-spacing:-.04em}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest b{font-size:22px!important;font-variation-settings:"wdth" 125;font-weight:900;line-height:1;letter-spacing:-.01em}
+html:not([data-skin="greek"]) .h2x.six .pk.dbest .pbest{margin-top:6px;font-size:15px;color:var(--tile-ink);font-weight:400}
+/* one tick for each earlier round, lit when today beat it */
+html:not([data-skin="greek"]) .h2x .beat{order:5;display:flex;gap:3px;margin-top:12px;height:14px}
+html:not([data-skin="greek"]) .h2x .beat i{flex:1;border-radius:1px;background:rgba(255,255,255,.18)}
+html:not([data-skin="greek"]) .h2x .beat i.on{background:var(--red)}
+/* one more, if you like */
+@media (max-width:389px){html:not([data-skin="greek"]) .h2x .browse.more .ar{display:none}}
+html:not([data-skin="greek"]) .h2x .browse.more svg.gico{flex:none;width:32px!important;height:32px!important}
+html:not([data-skin="greek"]) .h2x .browse.more .bt{display:grid;gap:3px;min-width:0;flex:1;text-align:left}
+html:not([data-skin="greek"]) .h2x .browse.more :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not([data-skin="greek"]) .h2x .browse.more :is(b,small){line-height:1.2}
+html:not([data-skin="greek"]) .h2x .browse.more small{font-size:13px;color:var(--muted)}
 @media (max-width:999px) and (max-height:700px){
 html:not([data-skin="greek"]) .h2x.six .pk .pst em{font-size:22px}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .pst em{font-size:56px}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{width:52px!important;height:52px!important;top:12px!important;right:12px}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{width:44px!important;height:44px!important;top:42px!important}
+html:not([data-skin="greek"]) .h2x .beat{margin-top:8px;height:10px}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .pbest{font-size:13px}
 html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(:has(.dbest)) .pk svg.gico{width:52px!important;height:52px!important}
 }

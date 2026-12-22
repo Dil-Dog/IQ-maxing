@@ -5,6 +5,7 @@
 #sheet .vol{display:grid;grid-template-columns:20px 1fr 30px;align-items:center;gap:10px;min-height:44px}
 #sheet .vol .vi{display:flex;color:var(--muted)}
 #sheet .vol .vi svg{width:18px;height:18px}
+#sheet .vol[data-waves="0"] :is(.w1,.w2),#sheet .vol[data-waves="1"] .w2{display:none}
 #sheet .vol b{font:500 13px var(--f-body);color:var(--muted);text-align:right}
 #sheet .vol.off{opacity:.45}
 #sheet .vol input{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:none}
