@@ -27,9 +27,9 @@ G({
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };
-    ctx.iv(() => { left--; $("#mt", stage).style.width = (left / 60 * 100) + "%"; if (left <= 0) ctx.done(got, `${solved} solved · best streak ${combo.best}`); }, 1000);
+    ctx.iv(() => { left--; roundClock(stage, left, 60); if (left <= 0) ctx.done(got, `${solved} solved · best streak ${combo.best}`); }, 1000);
     window.IQ_test = { get cur() { return cur; } };
-    make();
+    roundClock(stage, left, 60); make();
   }
 });
 

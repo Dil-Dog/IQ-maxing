@@ -163,7 +163,6 @@ input.ans:focus{border-color:var(--ink)}
 .seq span{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.05);animation:rise .4s backwards}
 .seq span:nth-child(2){animation-delay:.05s}.seq span:nth-child(3){animation-delay:.1s}.seq span:nth-child(4){animation-delay:.15s}.seq span:nth-child(5){animation-delay:.2s}.seq span:nth-child(6){animation-delay:.25s}
 .seq span.q{border:2px dashed var(--red);color:var(--red);background:transparent}
-.pgrid,.sch,.pairs{transform:perspective(1000px) rotateX(10deg);transform-origin:50% 100%}
 .pgrid button{background:linear-gradient(170deg,#1D1D22,#0F0F12);border:0;border-radius:14px;box-shadow:0 10px 18px rgba(0,0,0,.18);transition:background .12s,transform .12s,box-shadow .12s}
 .pgrid button.lit{background:var(--red);transform:translateY(-4px);box-shadow:0 16px 26px rgba(var(--red-rgb),.35)}
 .pgrid button.bad{background:#8A8A92}

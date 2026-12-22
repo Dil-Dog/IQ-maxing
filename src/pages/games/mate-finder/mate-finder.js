@@ -15,7 +15,7 @@ G({
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage);
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms);
     const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b></span><span class="chip" title="${NORMS.mate.note}">≈ <b>${ordinal(normPct(NORMS.mate, ch.rating))}</b> pct</span><span class="chip">Solved <b>${ch.solved || 0}</b></span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
     function choose() {
@@ -43,7 +43,8 @@ G({
       if (rush) { bd.classList.remove("pop"); void bd.offsetWidth; bd.classList.add("pop"); }
     }
     function reset() { game = new Chess(P.f); sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
-    function status(t, cls = "") { ms.textContent = t; ms.className = "status " + cls; }
+    function status(t, cls = "") { ms.textContent = t; ms.className = "status " + cls;
+      const m = t.match(/^(.*?)[.,] (Mate in \d)\.$/); m ? cue(m[1], m[2]) : cue("", t.replace(/\.$/, ""), cls); }
     function buttons(list) {
       const B = { hint: `<button class="btn" data-a="hint">Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
@@ -130,7 +131,7 @@ G({
         locked = true; SFX.p("mate.wrong"); bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
         if (rush) { rMiss++; lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad"); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
-        status(game.in_check() ? "Check, but not mate. Not quite." : "Not the winning move.", "bad");
+        status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad");
         ctx.t(() => { game.undo(); last = null; draw(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
         return;
       }
@@ -168,8 +169,9 @@ G({
       FX.a(a, FX.tint(mine ? FX.RED : "120,120,130", 0.35), { duration: 600 });
     }
     function endRush(why) { if (over) return; over = true; locked = true; ctx.done(rSolved, `${why} · ${rSolved} solved, ${rMiss} mistake${rMiss === 1 ? "" : "s"}`); }
-    if (rush) ctx.iv(() => { if (over) return; rLeft--; $("#rt", stage).style.width = (rLeft / 180 * 100) + "%"; if (rLeft <= 0) endRush("Time's up"); }, 1000);
+    if (rush) ctx.iv(() => { if (over) return; rLeft--; roundClock(stage, rLeft, 180); if (rLeft <= 0) endRush("Time's up"); }, 1000);
     window.IQ_test = { get P() { return P; }, mate: () => mateMove(), get step() { return step; } };
+    if (rush) roundClock(stage, rLeft, 180);
     load(choose());
   }
 });
