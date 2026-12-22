@@ -79,7 +79,7 @@ const CC_LES = [
   { id: "dragon", u: "counter", n: "Sicilian Dragon", d: "The Sicilian with g6. A race to attack the kings.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "vsscotch", u: "counter", n: "Against the Scotch", d: "How to meet 3.d4 when White opens the center early.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "najdorf", u: "counter", n: "Sicilian Najdorf", d: "5...a6. The most famous Sicilian, flexible and sharp.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
-  { id: "sveshnikov", u: "counter", n: "Sicilian Sveshnikov", d: "...e5 early. Accept a weak square for active pieces.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "sveshnikov", u: "counter", n: "Sicilian Sveshnikov", d: "An early e5. Accept a weak square for active pieces.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "accdragon", u: "counter", n: "Accelerated Dragon", d: "The Dragon setup, one move faster.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "marshall", u: "counter", n: "Marshall Attack", d: "Give a pawn in the Ruy Lopez to attack the king.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "vsitalian", u: "counter", n: "Against the Italian", d: "3...Bc5. Match White's bishop and hit the center.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
