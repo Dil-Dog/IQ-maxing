@@ -26,7 +26,7 @@ html[data-skin][data-scr="home"]:not(#x) .pk{--c-tile:#4FA83A;--c-edge:#367C25;-
  --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
 
 /* Dylan 2026-11-29: animated scenes (clouds, birds, swaying trees and grass, pennants); static copies when the device asks for less motion */
-@media (prefers-reduced-motion:reduce){html[data-skin]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static.svg}}")}}
+@media (prefers-reduced-motion:reduce){html[data-skin]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-static.svg}}")}}
 
 /* Dylan 2026-11-29 ("the font here hasn't changed"): body text in a classical serif too, Cinzel for small labels */
 html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Georgia,serif;--f-mono:"Alegreya",Georgia,serif}
