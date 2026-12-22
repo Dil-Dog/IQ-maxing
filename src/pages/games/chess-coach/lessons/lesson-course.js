@@ -1,10 +1,11 @@
 /* ABOUT THIS FILE
-   Chess lessons: the course outline. Nine units, 82 lessons. Each lesson has a name, a one-line summary and
+   Chess lessons: the course outline. Nine units, 98 lessons. Each lesson has a name, a one-line summary and
    "look" (what to look for, said when a Try move misses). The teaching boards for each lesson are in the
-   lesson-steps-*.js files, the opening lines in lesson-openings-*.js, and the practice puzzles in lesson-puzzles.js.
+   lesson-steps-*.js files, the opening lines in lesson-openings-*.js, the practice puzzles in lesson-puzzles.js and
+   lesson-puzzles-new.js, and the bot drills in lesson-drills.js. "end" (rare) is said after a puzzle's last right move.
 */
 const CC_LES_UNITS = [
-  { id: "basics", n: "The basics", d: "Checkmate, the special moves, and how to start a game." },
+  { id: "basics", n: "The basics", d: "How the pieces move, checkmate, the special moves, and how to start a game." },
   { id: "openings", n: "Openings as White", d: "Twelve openings to play as White, every move explained." },
   { id: "counter", n: "Against 1.e4", d: "How to answer as Black when White starts with 1.e4." },
   { id: "counter2", n: "Against 1.d4", d: "How to answer as Black against 1.d4, the English (1.c4) and the Reti (1.Nf3)." },
@@ -15,10 +16,13 @@ const CC_LES_UNITS = [
   { id: "attack", n: "Attack and defense", d: "Going after the king, and holding on when it's yours." },
 ];
 const CC_LES = [
+  { id: "pieces", u: "basics", n: "How the pieces move", d: "Six kinds of piece, and how each one moves and takes.", look: "Which of your pieces can take something for free?" },
+  { id: "value", u: "basics", n: "What pieces are worth", d: "Count what you give and what you get before you trade.", look: "Count it up. What do you take, and what do they take back?" },
   { id: "check", u: "basics", n: "Check and checkmate", d: "Attack the king so it has no way out.", look: "Look for a check that leaves the king no square." },
   { id: "castle", u: "basics", n: "Castling", d: "Tuck the king away and bring a rook out in one move.", look: "Is castling part of the answer here?" },
   { id: "enpassant", u: "basics", n: "En passant", d: "A pawn that jumps past yours can still be taken.", look: "Did a pawn just jump two squares past one of yours?" },
   { id: "promote", u: "basics", n: "Promotion", d: "A pawn that reaches the last rank becomes a queen.", look: "Which pawn is closest to promoting, and what stops it?" },
+  { id: "stalemate", u: "basics", n: "Stalemate and draws", d: "No check and no legal move: the game is a draw.", look: "Will the other side still have a move? Check that before you play." },
   { id: "opening", u: "basics", n: "Opening principles", d: "Take the center, develop, castle early.", look: "Your opponent broke a rule of the opening. How do you punish it?" },
   { id: "italian", u: "openings", n: "Italian Game", d: "1.e4 e5 2.Nf3 Nc6 3.Bc4. The bishop aims straight at f7.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "ruylopez", u: "openings", n: "Ruy Lopez", d: "3.Bb5. Pressure on the knight that guards e5, for a long, rich game.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
@@ -59,10 +63,13 @@ const CC_LES = [
   { id: "vsenglish", u: "counter2", n: "Against the English", d: "How to answer 1.c4.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "vsreti", u: "counter2", n: "Against the Reti", d: "How to answer 1.Nf3.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "hanging", u: "tactics", n: "Hanging pieces", d: "Take what's free, and keep your own pieces guarded.", look: "Find a piece that is attacked and not defended." },
+  { id: "safe", u: "tactics", n: "Is it safe?", d: "Before every move, look at what they can take.", look: "What is your opponent attacking, and what can they take after your move?" },
   { id: "fork", u: "tactics", n: "Forks", d: "One piece attacks two at once.", look: "Which of your pieces can attack two things at once?" },
   { id: "pin", u: "tactics", n: "Pins", d: "A piece that can't move without exposing a bigger one.", look: "Look for two enemy pieces on one line, the bigger one behind." },
   { id: "skewer", u: "tactics", n: "Skewers", d: "Attack the big piece so it moves and exposes the one behind.", look: "Look for two enemy pieces on one line, the bigger one in front." },
+  { id: "tempo", u: "tactics", n: "Winning time", d: "Attack a bigger piece, and they must spend a move saving it.", look: "Which move attacks the queen and helps you at the same time?" },
   { id: "discovered", u: "tactics", n: "Discovered attacks", d: "Move one piece and unmask the one behind it.", look: "Which of your pieces is blocking another one's line?" },
+  { id: "clearance", u: "tactics", n: "Clearing the way", d: "Your own piece can be in the way. Move it with a threat.", look: "Is one of your own pieces standing in the way? Move it with a check or a threat." },
   { id: "double", u: "tactics", n: "Double check", d: "Two checks at once. Only a king move helps.", look: "Can you give check with two pieces at once?" },
   { id: "removedef", u: "tactics", n: "Removing the defender", d: "Capture the piece that guards the target.", look: "What defends the piece you want, and can you take it?" },
   { id: "deflect", u: "tactics", n: "Deflection", d: "Drag a defender away from its job.", look: "Which enemy piece has an important job? Make it leave." },
@@ -72,13 +79,18 @@ const CC_LES = [
   { id: "sac", u: "tactics", n: "Sacrifices", d: "Give material to get more back.", look: "What if you gave something up? Try checks and captures first." },
   { id: "weakpawns", u: "middle", n: "Weak pawns", d: "Isolated and doubled pawns can't guard each other. Attack them.", look: "Which enemy pawn has no pawn able to guard it?" },
   { id: "passedmid", u: "middle", n: "Passed pawns in the middlegame", d: "A free pawn ties down the enemy pieces. Push it.", look: "Which pawn has a free road ahead, and what stands in its way?" },
+  { id: "trade", u: "middle", n: "Trading when you're ahead", d: "Ahead in pieces? Swap pieces and keep your pawns.", look: "Which trade leaves you with an easy win?" },
   { id: "openfile", u: "middle", n: "Open files", d: "Rooks belong on files with no pawns.", look: "Which file has no pawns, and can your rook use it?" },
   { id: "seventh", u: "middle", n: "Rook on the seventh", d: "A rook on the enemy's second row eats pawns and traps the king.", look: "Can a rook reach the row where the enemy pawns start?" },
   { id: "outpost", u: "middle", n: "Knight outposts", d: "A square no enemy pawn can attack is a home for a knight.", look: "Which strong square can your knight reach?" },
   { id: "f7", u: "middle", n: "Attacking f7", d: "Early on, f7 is guarded only by the king.", look: "Look at f7 (or f2). What attacks it, and what guards it?" },
   { id: "exposed", u: "middle", n: "Hunting an exposed king", d: "A king with no pawns around it can be chased with checks.", look: "The king is out in the open. Which checks bring more pieces in?" },
   { id: "oppcastle", u: "middle", n: "Pawn storms", d: "Kings on opposite sides: race your pawns at theirs.", look: "Which pawn push opens a line at the enemy king?" },
+  { id: "ladder", u: "mates", n: "Ladder mate", d: "Two rooks push the king to the edge, one row at a time.", look: "Can one piece hold the line next to the king while the other gives check?" },
+  { id: "queenhelp", u: "mates", n: "Queen and helper mate", d: "The queen lands next to the king, and a friend guards it.", look: "Can your queen land right next to the king, with another piece guarding it?" },
   { id: "backrank", u: "mates", n: "Back-rank mate", d: "A king stuck behind its own pawns.", look: "Is the king boxed in on the back rank?" },
+  { id: "opera", u: "mates", n: "Opera mate", d: "A rook mates right beside the king, guarded by a bishop.", look: "Can a rook land next to the king, guarded by your bishop?" },
+  { id: "pillsbury", u: "mates", n: "Pillsbury's mate", d: "A rook checks down an open file while a bishop covers the way out.", look: "Is there an open file to the king? Check with the rook and let the bishop cover the way out." },
   { id: "smothered", u: "mates", n: "Smothered mate", d: "A knight mates a king hemmed in by its own pieces.", look: "Is the king surrounded by its own pieces? Think knight." },
   { id: "anastasia", u: "mates", n: "Anastasia's mate", d: "Knight and rook trap the king on the edge.", look: "Can a knight close the escape squares while a rook checks on the edge?" },
   { id: "arabian", u: "mates", n: "Arabian mate", d: "Rook and knight in the corner.", look: "Look at the corner: a knight guarding a rook next to the king." },
@@ -88,14 +100,19 @@ const CC_LES = [
   { id: "dovetail", u: "mates", n: "Dovetail mate", d: "The queen checks up close and the king's own pieces block it in.", look: "Can your queen check from right next to the king, with backup?" },
   { id: "mate2", u: "mates", n: "Mate in two", d: "A check or a threat, then the finish.", look: "Start with checks. Which one leaves the fewest replies?" },
   { id: "mate3", u: "mates", n: "Mate in three", d: "Keep checking and threatening until the king runs out of squares.", look: "Checks first, then captures, then threats." },
+  { id: "queenmate", u: "endgames", n: "Mate with the queen", d: "King and queen against a lone king.", look: "Is the king on the edge yet? Then let your own king help the queen give mate." },
+  { id: "rookmate", u: "endgames", n: "Mate with the rook", d: "King and rook against a lone king.", look: "Is the king on the edge, with your king close in front of it? Then check with the rook." },
   { id: "kpawn", u: "endgames", n: "King and pawn", d: "The king becomes a fighter in the endgame.", look: "Count the moves: who gets there first?" },
   { id: "opposition", u: "endgames", n: "Opposition", d: "When kings face off, the side to move gives way.", look: "Put your king opposite theirs and make them move." },
+  { id: "rookpawn", u: "endgames", n: "Edge pawns and the wrong bishop", d: "A pawn on the edge is the hardest one to win with.", look: "Who gets to the corner first, the pawn or the king?" },
   { id: "passed", u: "endgames", n: "Passed pawns", d: "A pawn with no pawns in its way wants to run.", look: "Which pawn can run, and what stops it?" },
   { id: "rook", u: "endgames", n: "Rook endgames", d: "Keep your rook busy, behind pawns that are racing to promote.", look: "Where is your rook most active?" },
+  { id: "lucena", u: "endgames", n: "Rook and pawn against rook", d: "The bridge that wins, and the defense that draws.", look: "The pawn decides it. How can your rook or your king help it through?" },
   { id: "queen", u: "endgames", n: "Queen endgames", d: "Checks, mates, and stalemate traps.", look: "Look at every check, and watch out for stalemate." },
   { id: "minor", u: "endgames", n: "Bishop and knight endings", d: "Small pieces, big differences.", look: "Knights fork, bishops cover long lines. Use yours." },
   { id: "kingattack", u: "attack", n: "Attacking the king", d: "Open lines and bring more attackers than defenders.", look: "Count attackers and defenders near the king." },
   { id: "defense", u: "attack", n: "Defending", d: "Find the move that stops every threat.", look: "What does your opponent threaten? Stop it first." },
+  { id: "perpetual", u: "attack", n: "Perpetual check", d: "You're losing? Checks that never end save the game.", look: "You're behind. Which checks can the king never get away from?", end: "The checks never stop, so the game is a draw." },
   { id: "quiet", u: "attack", n: "Quiet moves", d: "Sometimes the best move is not a check or a capture.", look: "No check or capture works here. Look for a calm move with a big threat." },
 ];
 const CC_LES_STEPS = {};
