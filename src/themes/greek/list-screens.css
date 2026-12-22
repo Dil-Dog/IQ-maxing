@@ -2,27 +2,16 @@
    Greek theme: the Games list, skill pages, Trials and Leaderboard. Their layout is shared with Lab (themes/lab/screens/);
    this file gives it marble, slate tiles, Greek lettering and green instead of red.
 */
-html[data-skin]:not(#x){--tile:var(--c-tile);--tile-done:var(--c-edge);--tile-ink:var(--c-tile-ink);--tile-muted:var(--c-tile-mute);--tile-line:transparent;--heat0:var(--c-line);--hero:var(--c-acc);--hero-ink:#fff;--r:12px;--r-in:8px}
+html[data-skin]:not(#x){--tile:var(--c-tile);--tile-done:var(--c-edge);--tile-ink:var(--c-tile-ink);--tile-muted:var(--c-tile-mute);--tile-line:transparent;--heat0:var(--c-line);--hero:var(--c-btn);--hero-ink:#fff;--r:12px;--r-in:8px}
 html[data-skin]:not(#x) :is(.lhd h2,.cathead h3,.grow .gn b,.grow .gv b,.trc h3,.lbc h3,.lbnote h3,.lbjoin h3,.mine h3,.mc b,.tdp .rk,.tdp .nm,.tdp .av b,.lbrows .rk,.lbrows .bs,.lbsel select){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:0!important}
 html[data-skin]:not(#x) .hmark{box-shadow:0 3px 0 var(--c-edge)}
-/* skill keys: the key band stays above the icon and name */
-html[data-skin]:not(#x) .skt:nth-child(n){height:58px;padding:16px 0 4px 9px!important;border-radius:10px!important}
-html[data-skin]:not(#x) .skt b{font-size:min(10.5px,2.6vw)!important;letter-spacing:0!important}
-html[data-skin]:not(#x) .skt{gap:5px;padding-right:0!important}
-html[data-skin]:not(#x) .skt .cico{width:22px;height:22px}
-html[data-skin]:not(#x) .skt.on{box-shadow:inset 0 0 0 3px var(--c-tacc)!important}
-/* one clean marble panel per skill; age shows only at an outer corner of the panel or tile (wear-corners.js) */
-html[data-skin]:not(#x) .rows{position:relative;box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}
-html[data-skin]:not(#x) .skt{position:relative}
-html[data-skin]:not(#x) :is(.rows,.skt:not(.on,:focus-visible)){clip-path:var(--cut,none)}
-html[data-skin]:not(#x) .skt::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--mossy,none);pointer-events:none}
-html[data-skin]:not(#x) :is(.rows,.skt)::after{content:"";position:absolute;inset:0;background:var(--chipped,none);pointer-events:none}
-html[data-skin]:not(#x) .skt.on::after{display:none}
+/* one clean marble panel per skill */
+html[data-skin]:not(#x) .rows{box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}
 html[data-skin]:not(#x):not(#y) .grow{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 /* Trials: a slate plate under the laurel. The wreath is drawn at 42% of the picture, so a wider picture puts it in the middle */
-html[data-skin]:not(#x) .trc{background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}
+html[data-skin]:not(#x) .trc{--red:var(--c-tacc);background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}
 html[data-skin]:not(#x) .trc .gap{width:119.2%!important;margin-left:0!important}
-html[data-skin]:not(#x) .trc .start{background:var(--c-acc);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
+html[data-skin]:not(#x) .trc .start{background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
 /* Leaderboard */
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
 html[data-skin]:not(#x) .lbp{gap:16px}
@@ -40,3 +29,5 @@ html[data-skin]:not(#x) .tdplate.me .tdc b:not(.win){font-weight:500;color:var(-
 html[data-skin]:not(#x) .pk .pst :is(i,em){font:inherit;font-style:normal;color:inherit}
 html[data-skin]:not(#x) .pk .pst em{font-weight:700}
 @include themes/greek/switches-and-pages.css
+@include themes/greek/frieze.css
+@include themes/greek/stone-screens.css
