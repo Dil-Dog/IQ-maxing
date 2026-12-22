@@ -56,8 +56,8 @@ G({
     const names = { const: "stays the same", row: "is fixed within each row", latin: "cycles through three values in each row", prog: "steps up or down along each row", alt: "alternates in a checkerboard" };
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
-      cur = make(qi); locked = false; xe.textContent = "";
-      xs.textContent = `Question ${qi + 1} of 12 · ${right} correct`; xs.className = "status";
+      cur = make(qi); locked = false; xe.textContent = "Which tile completes the grid?"; stage.style.setProperty("--qp", qi / 12);
+      xs.textContent = `Question ${qi + 1}/12 · ${right} correct`; xs.className = "status";
       xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
     }

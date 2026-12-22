@@ -13,33 +13,38 @@
   }
   const here = () => document.documentElement.dataset.scr === "boards";
 
-  function offHtml() {
-    if (window.IQM_HOME) return `<div class="lbc lbnote"><h3>Can't reach the leaderboards</h3><p>Check your connection, then try again. Your scores wait on this phone and go up when you're back online.</p><div class="lbrow"><button type="button" class="lbbtn" data-lb="retry">Try again</button></div></div>`;
-    return `<div class="lbc lbnote"><h3>Leaderboards live in the Home Screen app</h3><p>This copy runs inside Claude, which can't reach the leaderboard server. Open the app in Safari and add it to your Home Screen to join, see the boards and add friends.</p><div class="lbrow"><a class="lbbtn pri" href="${HOME_URL}" target="_blank" rel="noopener">Open the app <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></a></div></div>`;
+  // no server here: show today's six with your own scores from this phone, then how to reach the boards
+  function mineHtml() {
+    const t = todayKey(), dir = g => g.dir || "hi";
+    const best = g => Object.entries(S().stats || {}).filter(([k]) => dayKeyOk(g.id, k)).flatMap(([k, s]) => (s.hist || []).filter(h => !h[2] && todayKey(new Date(h[0])) === t).map(h => [k, h[1]]))
+      .reduce((a, x) => !a || betterScore(x[0], x[1], a[1], dir(g)) ? x : a, null);
+    const got = dailyPicks().map(g => [g, best(g)]), n = got.filter(x => x[1]).length;
+    return `<section class="mine"><h3>Your scores today<span>${n} of ${got.length} played</span></h3><div class="mineg">${got.map(([g, b]) => `<button type="button" class="mc${b ? "" : " no"}" data-play="${g.id}">${gameIco(g.id, "mico")}<b>${b ? esc(justNum(b[0], b[1])) : "Play"}</b><span>${esc(g.name)}</span></button>`).join("")}</div></section>`;
   }
-  function youHtml() {
-    const m = me();
-    if (!m) return `<div class="lbc" id="lbyou"><h3>Join the boards</h3><p>Pick a name. No email or account. Your best scores so far go on the boards too.</p>
-      <form class="lbform" data-lbf="join"><input name="n" maxlength="20" autocomplete="nickname" autocapitalize="words" placeholder="Your name" aria-label="Your name"><button class="lbbtn pri">Join</button></form><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div>`;
-    return `<div class="lbc lbme" id="lbyou"><div class="lbid"><span class="eyebrow">Playing as</span><b>${esc(m.name)}</b></div><button type="button" class="lbcode" data-lb="copy" aria-label="Copy my friend code ${esc(m.code)}"><span class="eyebrow">Friend code</span><code>${esc(m.code)}</code></button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div>`;
+  function offHtml() {
+    if (window.IQM_HOME) return mineHtml() + `<div class="lbnote"><h3>Can't reach the ranks</h3><p>Check your connection, then try again. Your scores go up when you're back online.</p><button type="button" class="lbbtn pri" data-lb="retry">Try again</button></div>`;
+    return mineHtml() + `<div class="lbnote"><h3>See where you rank</h3><p>The leaderboard is in the Home Screen app. Open it in Safari and add it to your Home Screen to play against friends.</p><a class="lbbtn pri" href="${HOME_URL}" target="_blank" rel="noopener">Open the app</a></div>`;
+  }
+  function joinHtml() {
+    return me() ? "" : `<div class="lbjoin" id="lbyou"><h3>Pick a name to join</h3>
+      <form class="lbform" data-lbf="join"><input name="n" maxlength="20" autocomplete="nickname" autocapitalize="words" placeholder="Your name" aria-label="Your name"><button class="lbbtn pri">Join</button></form><small class="lbm" aria-live="polite">${esc(B.msg)}</small><p class="lbfine">No email or account. Your best scores so far go up too.</p></div>`;
   }
   function boardHtml() {
     const { played, rest } = keysAll();
     if (!B.key || !(played.includes(B.key) || rest.includes(B.key))) B.key = played[0] || rest[0];
     const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
     const views = `<div class="lbseg lbview" role="group" aria-label="View"><button type="button" data-v="today" aria-pressed="${B.view === "today"}">Today's Six</button><button type="button" data-v="game" aria-pressed="${B.view === "game"}">Every game</button></div>`;
-    const seg = `<div class="lbseg" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div>`;
-    if (B.view === "today") return `<div class="lbc" id="lbboard"><div class="lbhd">${views}${seg}</div><div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
-    return `<div class="lbc" id="lbboard"><div class="lbhd">${views}</div><div class="lbhd"><label class="lbsel"><span class="eyebrow">Game</span><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>
-      <div class="lbseg" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div></div>
-      <div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
+    const who = `<div class="lbwho" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div>`;
+    const sel = B.view === "today" ? "" : `<label class="lbsel"><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>`;
+    return `<div class="lbboard" id="lbboard">${views}${who}${sel}<div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
   }
   function friendsHtml() {
-    if (!me()) return "";
+    const m = me(); if (!m) return "";
     return `<div class="lbc" id="lbfr"><h3>Friends</h3><div class="lbchips"></div>
-      <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form>
-      <small class="lbm" aria-live="polite"></small><p class="lbfine">Send them your code and add theirs. Tap a friend to see their progress.</p></div>`;
+      <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form><small class="lbm" aria-live="polite"></small>
+      <div class="lbme" id="lbyou"><span>You play as <b>${esc(m.name)}</b></span><button type="button" class="lbcode" data-lb="copy" aria-label="Copy my friend code ${esc(m.code)}"><span>Your code</span><code>${esc(m.code)}</code></button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div></div>`;
   }
+  const justNum = (k, v) => { const s = String(fmt(k, v)), m = s.match(/-?\d[\d.,:]*/); return m ? m[0] : s; }; // just the number: units sit in the profile
   const short = g => g.name.replace(/^The /, "");
   async function paintToday(box) {
     const m = me(), t0 = B.tab, picks = dailyPicks(), day = todayKey();
@@ -74,14 +79,14 @@
       list.sort((a, b) => a.ap - b.ap || b.done - a.done || a.name.localeCompare(b.name));
       let rk = 0; list.forEach((p, i) => { if (!i || p.apS !== list[i - 1].apS) rk = i + 1; p.rank = rk; });
       const ico = g => (typeof gameIco === "function" ? gameIco(g.id, "tdico") : "") || `<span class="tdab">${esc(short(g)).slice(0, 4)}</span>`;
-      const num = c => { const s = String(fmt(c.game, c.best)), m = s.match(/-?\d[\d.,:]*/); return m ? m[0] : s; }; // just the number: units sit in the profile
       const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-      const cell = (g, c) => c ? `<span class="tdc" title="${esc(g.name)}">${ico(g)}<b>${esc(num(c))}</b><i style="--p:${c.meter}"></i><em>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em></span>`
+      const cell = (g, c) => c ? `<span class="tdc" title="${esc(g.name)}">${ico(g)}<b>${esc(justNum(c.game, c.best))}</b><i style="--p:${c.meter}"></i><em>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em></span>`
         : `<span class="tdc no" title="${esc(g.name)}: not played">${ico(g)}<b>–</b><i style="--p:0"></i><em>&nbsp;</em></span>`;
-      if (!list.length) { box.innerHTML = `<div class="tdplate tdempty"><div class="tdg">${picks.map(g => cell(g, null)).join("")}</div></div><p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p>`; return; }
-      box.innerHTML = `<ol class="tdrows">${list.map(p => `<li class="tdplate${p.me ? " me" : ""}"><button type="button" class="tdp" data-pl="${esc(p.name)}" data-ok="${p.me || p.fr ? 1 : 0}"><span class="nm">${p.rank} · ${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><span class="av">avg place <b>${p.apS}</b></span></button>
+      const head = `<div class="tdg tdhead" aria-hidden="true">${picks.map(g => `<span>${ico(g)}</span>`).join("")}</div>`; // the six games once, above their columns
+      if (!list.length) { box.innerHTML = `${head}<div class="tdplate tdempty"><div class="tdg">${picks.map(g => cell(g, null)).join("")}</div></div><p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p>`; return; }
+      box.innerHTML = `${head}<ol class="tdrows">${list.map(p => `<li class="tdplate${p.me ? " me" : ""}"><button type="button" class="tdp" data-pl="${esc(p.name)}" data-ok="${p.me || p.fr ? 1 : 0}"><b class="rk">${p.rank}</b><span class="nm">${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><span class="av">average place <b>${p.apS}</b></span></button>
         <div class="tdg">${picks.map((g, i) => cell(g, p.g[i])).join("")}</div></li>`).join("")}</ol>
-        <p class="lbmsg">Big number is the score, small is the place in that game today (a percentile once 10 or more people play it). Ranked by average place; a game not played counts as last. Tap a friend to see their profile.</p><small class="lbm tdmsg" aria-live="polite"></small>`;
+        <p class="lbmsg">Ranked by average place. A game not played counts as last.</p><small class="lbm tdmsg" aria-live="polite"></small>`;
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
 
@@ -141,7 +146,7 @@
       if (!b.top.length) { box.innerHTML = `<p class="lbmsg">${t0 === "fr" ? "No friends on this board yet." : "Nobody has played this one online yet. Be the first."}</p>`; return; }
       const rows = b.top.slice(); if (b.me && !rows.some(r => r.me)) rows.push(Object.assign({ gap: 1 }, b.me));
       box.innerHTML = `<ol class="lbrows">${rows.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>
-        <p class="lbmsg">${b.players} player${b.players === 1 ? "" : "s"} · best round each${b.pct != null && b.players > 1 ? ` · you're ahead of <b>${b.pct}%</b>` : ""}</p>`;
+        <p class="lbmsg">${b.players} player${b.players === 1 ? "" : "s"}.${b.pct != null && b.players > 1 ? ` You're ahead of <b>${b.pct}%</b>.` : ""}</p>`;
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
   async function paintFriends() {
@@ -157,9 +162,9 @@
     const app = $("#app");
     let body;
     if (up === false) body = offHtml();
-    else if (up == null) body = `<div class="lbc"><p class="lbmsg">Connecting…</p></div>`;
-    else body = youHtml() + boardHtml() + friendsHtml();
-    app.innerHTML = App.header() + `<div class="gbar"><h2>Leaderboard</h2></div><section class="lbp">${body}</section>`;
+    else if (up == null) body = `<div><p class="lbmsg">Connecting…</p></div>`;
+    else body = joinHtml() + boardHtml() + friendsHtml();
+    app.innerHTML = App.header() + `<div class="gbar lhd"><h2>Leaderboard</h2></div><section class="lbp">${body}</section>`;
     applyTheme(); try { enter(); } catch (e) {}
     if (up == null) { pingP.then(() => { if (here()) renderBoards(); }); return; }
     if (up === false) return;
@@ -185,6 +190,7 @@
   /* clicks on the page (set once; renderBoards replaces #app.onclick-less content) */
   document.addEventListener("click", async e => {
     if (!here()) return;
+    const mp = e.target.closest(".mine [data-play]"); if (mp) { if (mp.dataset.play === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(mp.dataset.play, mp); return; }
     const v = e.target.closest("#lbboard [data-v]"); if (v) { if (B.view !== v.dataset.v) { B.view = v.dataset.v; renderBoards(); } return; }
     const fp = e.target.closest("#lbfr [data-fp]"); if (fp) { openProfile(fp.dataset.fp); return; }
     const pl = e.target.closest("#lbboard [data-pl]"); if (pl) {

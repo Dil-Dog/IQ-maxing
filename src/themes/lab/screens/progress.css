@@ -1,0 +1,111 @@
+/* ABOUT THIS FILE
+   The bold look (v180): the Progress screen (pages/progress/progress-lab.js): the freed statue, the answer, skill tiles,
+   percentile rows, activity and the game rows. Only used outside the Greek look.
+*/
+/* header: 30px title at the left edge, gear at the right */
+html:not([data-skin="greek"]) .tabhead{display:flex!important;align-items:center;height:44px;margin:0!important;padding-top:0}
+html:not([data-skin="greek"]) .tabhead h2{margin:0;flex:1;text-align:left;font:900 30px/44px var(--f-wide)!important;font-variation-settings:"wdth" 125!important;letter-spacing:-.02em;text-transform:uppercase}
+html:not([data-skin="greek"]) .prog.lab{display:block;margin:0;padding:0 0 24px}
+html:not([data-skin="greek"]) .prog.lab :is(h3,h4,b,em,dt,dd,p,small){font-style:normal}
+html:not([data-skin="greek"]) .prog.lab :is(.pcts,.acts,.everyg)>h3,html:not([data-skin="greek"]) .prog.lab .plab{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .cap{margin:4px 0 12px;font-size:13px;line-height:18px;color:var(--muted)}
+/* the statue: no box, the screen edge cuts the stone */
+html:not([data-skin="greek"]) .prog.lab .sisy.free{--aw:min(112vw,540px);position:relative;display:block;margin:0 -16px;padding:0;background:none;border:0;border-radius:0;height:calc(var(--aw)*.7);overflow-x:clip;pointer-events:none}
+html:not([data-skin="greek"]) .prog.lab .sisy.free .art{position:absolute;right:0;top:0;width:var(--aw)}
+html:not([data-skin="greek"]) .prog.lab .sisy.free .big{transform:scale(1.02);transform-origin:20% 58.6%}
+html:not([data-skin="greek"]) .prog.lab .days{position:absolute;right:16px;top:0;z-index:1;text-align:right}
+html:not([data-skin="greek"]) .prog.lab .days p{margin:0;font:900 66px/56px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.03em;margin-right:.03em;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .days span{color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .days small{display:block;margin-top:4px;font-size:13px;line-height:16px;color:var(--muted)}
+/* the answer */
+html:not([data-skin="greek"]) .prog.lab .answer h3{margin:16px 0 8px;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .answer p{margin:0;font-size:15px;line-height:21px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .answer p b{font-weight:600;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .firstplay{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--hero);color:var(--hero-ink);font:900 15px/52px var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;text-align:center}
+/* six skills, graphite */
+html:not([data-skin="greek"]) .prog.lab .sktop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 32px}
+html:not([data-skin="greek"]) .prog.lab .sktile{display:flex;flex-direction:column;min-height:92px;box-sizing:border-box;padding:12px;border-radius:var(--r);background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--tile-ink);text-decoration:none}
+html:not([data-skin="greek"]) .prog.lab .sktile .cico{width:28px;height:28px;margin:0 0 auto -2px;color:var(--tile-ink)}
+html:not([data-skin="greek"]) .prog.lab .sktile .cico *{stroke-width:2}
+html:not([data-skin="greek"]) .prog.lab .sktile b{font:800 13px/16px var(--f-wide);font-variation-settings:"wdth" 108;text-transform:uppercase}
+html:not([data-skin="greek"]) .prog.lab .sktile em{font-size:13px;line-height:17px;color:var(--tile-muted)}
+html:not([data-skin="greek"]) .prog.lab .sktile em.up{color:#3CCB87;font-weight:600}
+html:not([data-skin="greek"]) .prog.lab .sktile em.down{color:#FF7478;font-weight:600}
+html:not([data-skin="greek"]) .prog.lab :is(.sktile,.prhead,.nrow button,.nmore,.firstplay,.playgame):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* percentiles: the dot is now, the ring is the best */
+html:not([data-skin="greek"]) .prog.lab .pcts .cap span{white-space:nowrap;margin-right:12px}
+html:not([data-skin="greek"]) .prog.lab .pt5{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red)}
+html:not([data-skin="greek"]) .prog.lab .ring{display:inline-block;box-sizing:border-box;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .pcts ul:not(.nlist,.nsrc){list-style:none;margin:0;padding:4px 12px;background:var(--panel);border-radius:var(--r)}
+html:not([data-skin="greek"]) .prog.lab .nrow+.nrow{border-top:1px solid var(--line)}
+html:not([data-skin="greek"]) .prog.lab .nrow button,html:not([data-skin="greek"]) .prog.lab .nrow.nil{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) 132px 28px;align-items:center;gap:12px}
+html:not([data-skin="greek"]) .prog.lab .nrow button{cursor:pointer}
+html:not([data-skin="greek"]) .prog.lab .nrow.nil{display:flex;justify-content:space-between;border-top:1px solid var(--line)}
+html:not([data-skin="greek"]) .prog.lab .nrow b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .nrow b span{margin-left:5px;font-weight:400;font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .nrow button em{font:700 18px/1 var(--f-mono);text-align:right;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .nrow.nil em{font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .trk{position:relative;height:12px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+html:not([data-skin="greek"]) .prog.lab .trk::before{content:"";position:absolute;left:50%;top:0;width:2px;height:12px;margin-left:-1px;background:var(--muted);opacity:.55}
+html:not([data-skin="greek"]) .prog.lab .trk i{position:absolute;top:0;width:12px;height:12px;margin-left:-6px}
+html:not([data-skin="greek"]) .prog.lab .trk .ring{background:var(--panel)}
+html:not([data-skin="greek"]) .prog.lab .ncv{padding:4px 0 12px}
+html:not([data-skin="greek"]) .prog.lab .ncv p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .nmore{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+html:not([data-skin="greek"]) .prog.lab .nbody{font-size:13px;line-height:19px}
+/* activity beside its totals */
+html:not([data-skin="greek"]) .prog.lab .acts{margin-top:24px}
+html:not([data-skin="greek"]) .prog.lab .actrow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}
+html:not([data-skin="greek"]) .prog.lab .actg{flex:0 1 240px;min-width:0}
+html:not([data-skin="greek"]) .prog.lab .mo{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:3px;height:18px;font-size:11px;line-height:14px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .mo span{grid-row:1;width:0;white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .hgrid{gap:3px;max-width:none}
+html:not([data-skin="greek"]) .prog.lab .hgrid i{border-radius:3px}
+html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h0{background:var(--heat0)}
+html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin-top:8px}
+html:not([data-skin="greek"]) .prog.lab .hkey span:first-child{margin-left:0}
+html:not([data-skin="greek"]) .prog.lab .acts dl{margin:14px 0 0;display:grid;gap:16px;flex:0 0 96px}
+html:not([data-skin="greek"]) .prog.lab .acts dl div{display:flex;flex-direction:column}
+html:not([data-skin="greek"]) .prog.lab .acts dd{margin:0;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .acts dt{font-size:13px;line-height:18px;color:var(--muted)}
+/* every game */
+html:not([data-skin="greek"]) .prog.lab .everyg{margin-top:32px}
+html:not([data-skin="greek"]) .prog.lab .everyg h4{display:flex;align-items:center;gap:8px;margin:20px 0 8px;scroll-margin-top:16px;font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .everyg .cap+h4{margin-top:0}
+html:not([data-skin="greek"]) .prog.lab .everyg h4 .cico{width:20px;height:20px}
+html:not([data-skin="greek"]) .prog.lab .everyg h4 .cico *{stroke-width:2}
+html:not([data-skin="greek"]) .prog.lab .rowpanel{background:var(--panel);border-radius:var(--r);overflow:hidden}
+html:not([data-skin="greek"]) .prog.lab .prow{position:relative}
+html:not([data-skin="greek"]) .prog.lab .prow+.prow::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--line)}
+html:not([data-skin="greek"]) .prog.lab .prhead{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:60px;padding:0 12px;display:grid;grid-template-columns:38px minmax(0,1fr) 44px 86px;align-items:center;gap:10px}
+html:not([data-skin="greek"]) .prog.lab .prhead .gi{width:38px;height:38px;border-radius:var(--r-in);background:var(--panel2);display:grid;place-items:center;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .prhead .gico{width:26px;height:26px}
+html:not([data-skin="greek"]) .prog.lab .prhead .nm{display:grid;gap:1px}
+html:not([data-skin="greek"]) .prog.lab .prhead .nm b{font:800 13px/18px var(--f-wide);font-variation-settings:"wdth" 112;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .prhead .nm small{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-skin="greek"]) .prog.lab .prhead .spark{width:48px;height:20px;color:var(--muted);overflow:visible}
+html:not([data-skin="greek"]) .prog.lab .prhead .spark path:first-child{display:none}
+html:not([data-skin="greek"]) .prog.lab .prhead .spark path{stroke-width:2.4}
+html:not([data-skin="greek"]) .prog.lab .prhead .spark circle{fill:var(--red);r:4.5px}
+html:not([data-skin="greek"]) .prog.lab .prhead .sc{display:grid;gap:1px;justify-items:end}
+html:not([data-skin="greek"]) .prog.lab .prhead .sc b{font:900 18px/20px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .prhead .sc em{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .prhead .sc em.up{color:var(--good);font-weight:600}
+html:not([data-skin="greek"]) .prog.lab .prhead .sc em.down{color:var(--bad);font-weight:600}
+html:not([data-skin="greek"]) .prog.lab .prow.stale .sc b{color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .prow.new .prhead{grid-template-columns:38px minmax(0,1fr) auto}
+html:not([data-skin="greek"]) .prog.lab .playlab{font-size:13px;font-weight:600;color:var(--ink)}
+@media (max-width:385px){html:not([data-skin="greek"]) .prog.lab .actrow .actg{flex-basis:216px;max-width:216px}html:not([data-skin="greek"]) .prog.lab .prhead{grid-template-columns:38px minmax(0,1fr) 34px 82px}html:not([data-skin="greek"]) .prog.lab .prhead .spark{width:34px}}
+/* an opened row */
+html:not([data-skin="greek"]) .prog.lab .prmore{padding:4px 12px 16px}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel{margin-bottom:12px;gap:8px}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel button{min-height:36px;box-sizing:border-box;padding:0 14px;font-size:13px;line-height:34px;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel button[aria-pressed="true"]{color:var(--bg)}
+html:not([data-skin="greek"]) .prog.lab .prmore dl{display:flex;gap:24px;margin:0 0 12px}
+html:not([data-skin="greek"]) .prog.lab .prmore dt{font-size:12px;line-height:16px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .prmore dd{margin:0;font:700 17px/22px var(--f-mono);color:var(--ink);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .prmore .pch .tk{font-size:11px}
+html:not([data-skin="greek"]) .prog.lab .playgame{all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:12px;border-radius:999px;background:var(--ink);color:var(--panel);text-align:center;font-size:15px;font-weight:600;line-height:44px}
+/* the chess lessons card keeps its parts */
+html:not([data-skin="greek"]) .prog.lab .plab{margin:24px 0 12px}
+html:not([data-skin="greek"]) .prog.lab .ples{border:0;border-radius:var(--r)}

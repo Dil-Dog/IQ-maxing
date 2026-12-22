@@ -107,7 +107,7 @@ G({
     function next() {
       if (qi >= 10) { ctx.done(pts, `${right} of 10 correct · reached level ${peak}`); return; }
       cur = makeFold(lvl); locked = false; fe.textContent = "";
-      fs.innerHTML = `Puzzle ${qi + 1} of 10 · ${pts} pts ${pips()}`; fs.className = "status";
+      fs.innerHTML = `Puzzle ${qi + 1}/10 · ${pts} pts ${pips()}`; fs.className = "status"; stage.style.setProperty("--qp", qi / 10);
       fn.innerHTML = netSVG(cur.cells, cur.model);
       fo.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="cube ${i + 1}">${cubeSVG(o.m, o.R)}</button>`).join("");
       SFX.p("fold.deal");

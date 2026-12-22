@@ -44,11 +44,6 @@ function aimDemo() {
   if (c1) { const px = fig.offsetLeft - fig.offsetWidth / 2 + x / 40 * fig.offsetWidth; c1.style.left = px.toFixed(0) + "px"; c1.style.setProperty("--lh", Math.max(0, fig.offsetTop + y / 40 * fig.offsetHeight - 30).toFixed(0) + "px"); }
   red.forEach(e => e.classList.add("bpred"));
 }
-function tileStat(g) {
-  if (g.id === "mate") return `Rating ${Math.round(S().chess.rating)}`;
-  const st = S().stats[statKey(g.id, modeOf(g))];
-  return st && st.best != null ? `Best ${g.fmt(st.best)}` : "New";
-}
 /* v67: dice key on Today opens a random game after one tumble */
 const DIE_PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const dieHtml = () => `<span class="die">${[1, 6, 2, 5, 3, 4].map(n => `<i>${Array.from({ length: 9 }, (_, j) => DIE_PIPS[n].includes(j) ? `<u class="${n === 1 ? "r" : ""}" style="grid-area:${1 + Math.floor(j / 3)}/${1 + j % 3}"></u>` : "").join("")}</i>`).join("")}</span>`;
@@ -85,18 +80,18 @@ function hero2() {
   const cta = doneN === picks.length ? "PLAY AGAIN" : doneN ? "CONTINUE" : "START TRAINING";
   const jd = window.__jd; window.__jd = null; window.__glNew = !!(jd && picks.some(p => p.id === jd) && playedToday(jd));
   if (window.__glNew) setTimeout(() => Sound.play("tap"), 650);
-  const sk = daysPlayed();
-  const inst = `<div class="bigst"><b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br>played</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
+  const sk = daysPlayed(), all = doneN === picks.length;
+  const inst = `<div class="bigst"><b>${sk || 1}</b><span>${sk ? `day${sk === 1 ? "" : "s"}<br> played` : "your<br> first day"}</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
   window.__glNew = false
-  return `<section class="h2x"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>${gearKey()}</span></div>
+  return `<section class="h2x${all ? " six" : ""}"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>${gearKey()}</span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
     <div class="h2main"><span class="eyebrow">001 / Today's workout · ${date}</span><h2 class="mega">${megaHead(doneN)}</h2>
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button><div class="stat"><b>${sk}</b><span>days played</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div><button class="stat seeprog" data-prog="1"><b><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></b><span>your progress</span></button></div>
       ${meters()}
-      <div class="h2sub"><h3>Today's six</h3><span>${doneN} of ${picks.length} done</span></div>
-      <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true">✓</span>` : ""}<span class="pcat">${nx ? "Up next · " : ""}${c.name}</span><b>${g.name}</b><span class="pst">${tileStat(g)}</span></button>`; }).join("")}</div>
+      <div class="h2sub"><h3>${all ? "All six done" : "Today's six"}</h3><span>${all ? "Today's scores" : sk ? `${doneN} of ${picks.length} done` : "One for each skill"}</span></div>
+      <div class="picks">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}">${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg></span>` : ""}<span class="pcat">${nx ? "Up next<i> · " : ""}${c.name}${nx ? "</i>" : ""}</span><b>${g.name}</b>${tileStat(g, nx, all)}</button>`; }).join("")}</div>
       <div id="savewarn">${saveWarn()}</div>
-      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>Browse all ${GAMES.length} games</b><span>${CATS.length} skills</span></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
+      <div class="brx"><button class="browse" data-tab="games">${tickHtml()}<span class="bt"><b>All ${GAMES.length} games</b></span><span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
     </div></section>`;
 }
 const catIco = k => ICON[k].replace(/stroke="#EDEDED"/g, 'stroke="currentColor"').replace("<svg ", '<svg class="cico" aria-hidden="true" ');
