@@ -91,7 +91,7 @@
           ${part("play", "Play it out", O ? "10 more moves against a bot from the end of a line" : CC_LES_DRILL[id] ? { keep: "Keep your win against a bot", even: "Hold the draw against a bot" }[CC_LES_DRILL[id].g] || "Give checkmate against a bot" : "Find the idea, then win it against a bot", r.w ? `Won ${r.w}` : "")}
         </div>
         ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : startK === "play" ? "Play it out" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
-        <p class="rknote">${O ? `Test puzzles are real positions from the first ${O.upto || 12} moves of Lichess games that began with this opening, so they test the opening itself.` : `${CC_LES_DRILL[id] ? "Try and Test" : "Try, Test and Play it out"} use real positions from the Lichess puzzle database, picked because they use this lesson's idea.`} Lessons don't change your rating.</p></div>`;
+        <p class="rknote">${O ? "Test puzzles come from real Lichess games with this opening." : "The puzzles are real positions from Lichess games."} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }
         const g = e.target.closest("[data-go]")?.dataset.go; if (!g) return; SFX.p("mate.select");

@@ -82,11 +82,14 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `pages/games/results-page.js` (`resultPage()`, results with your usual range), `themes/greek/list-screens.css` (those lists in Greek)
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
-- `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
+- `pages/games/chess-coach/lessons/`: 200 chess lessons in 11 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
   with a coach note on every move in `lesson-openings-*.js`, Lichess puzzles by theme or by opening);
-  v179: 98 lessons; the newer boards are in `lesson-steps-new.js`, their puzzles in `lesson-puzzles-new.js`, the Play it out
-  drills in `lesson-drills.js`; the scripts that pick the puzzles and check every teaching board with Stockfish are in
-  `/mnt/project-files/app-src/lessons/`
+  v181: `lesson-course.js` is the outline (one row per lesson), `lesson-data.js` lists every file with boards, lines and puzzles
+  (add new ones there, not in app.html), `lesson-drills.js` has the Play it out drills. A row's `upto` = how many moves into the
+  game its opening puzzles may come from (12 if left out). When a pawn promotes, `lesPromo` in `lesson-board.js` asks which piece.
+  **After adding or changing lessons** (all in `/mnt/project-files/swarm-voice/lessons-200/`): check boards, lines and puzzles with
+  `check.py`, prove with `rec-test/` that no real game loses its recommended lesson, open every part with `screens/`, and make the
+  recording list again
 - `pages/games/chess-coach/bot-face.js` (`ccBotFace(bot)`): a drawn face for every chess bot, seeded by its id;
   `bot-face-looks.js` nudges it by first name and hand-picks the named bots. Show bots with `avatar(b, cls)` in `setup.js`
 - `components/voice/` (`Voice`, `VoicePlayer`, `vSpoken`, `vSay`): the Chess Coach talks. It watches the coach's text

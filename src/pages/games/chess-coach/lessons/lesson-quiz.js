@@ -64,7 +64,8 @@
             st.className = "status"; st.textContent = "Good, but there's something stronger"; txt.textContent = "That move is fine, but this puzzle has a sharper answer. Look again.";
             ctx.t(() => { if (over) return; game.undo(); B.last = null; lesDraw(B); B.lock = false; }, 900); return;
           }
-          const why = lesWhyBad(f0, ccUci(m), S, p.m.slice(at));
+          let why = lesWhyBad(f0, ccUci(m), S, p.m.slice(at));
+          if (!test && why.includes(ccSan(f0, p.m[at]))) why = ""; // in Try the hints come first, so don't name the answer
           SFX.p("mate.wrong"); miss++;
           if (test) {
             const ans = ccSan(f0, p.m[at]), g = lesWhyGood(f0, p.m.slice(at));

@@ -20,8 +20,8 @@ Object.assign(CC_LES_STEPS, {
   ],
   breakpin: [
     { f: "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 1", t: "Black's bishop pins your knight to your queen. One way out is to push your pawns at the bishop.", a: "g4d1", m: "h2h3 g4h5 g2g4", t2: "The bishop has to back off to g6, and the knight is free again. Be careful, though: those pawns were guarding your king." },
-    { f: "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5", t: "The knight on f3 is pinned to the queen, but it isn't frozen. It may move if the threat is big enough.", a: "g4d1", m: "f3e5 g4d1 c4f7 e8e7 c3d5", t2: "Black took the queen and got checkmated. It's called Legal's mate. Taking the knight on e5 instead costs Black only a pawn." },
-    { f: "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6", t: "Your turn. White took a pawn on d5, thinking your knight is pinned to your queen. Take back anyway, and find the check that follows.", a: "g5d8", y: "f6d5 g5d8 f8b4", t2: "Bb4+ is the point. White must block with the queen, so you win her back and stay a knight ahead." },
+    { f: "r1bqkbnr/ppp2ppp/2np4/1B2p3/3PP3/5N2/PPP2PPP/RNBQK2R b KQkq - 0 4", t: "Black's knight is pinned to the king, so it isn't allowed to move at all. Another way out is to put a piece in between.", a: "b5e8", m: "c8d7", t2: "The bishop stepped in front of the king. The knight is free to move again, and it has one more guard." },
+    { f: "r3r1k1/ppq2ppp/2p2n2/5b2/4N3/4B3/PPQ2PPP/3R1RK1 w - - 0 1", t: "Your turn. The bishop on f5 pins your knight to your queen. The knight may still move, so find a move with check.", a: "f5c2", y: "e4f6 g7f6 c2f5", t2: "Nxf6+ took a knight with check, so Black had no time to take your queen. Then you took the bishop too, and you're a whole piece ahead." },
   ],
   overload: [
     { f: "6k1/pp1q1ppp/8/1b6/3P2n1/1PN5/PB3PPP/3Q2K1 w - - 0 1", t: "Black's queen guards the bishop on b5 and the knight on g4. That's two jobs for one piece.", a: "d7b5 d7g4", m: "c3b5 d7b5 d1g4", t2: "White took one, and the queen took back. That left the other one with no guard. White came out a whole piece ahead." },

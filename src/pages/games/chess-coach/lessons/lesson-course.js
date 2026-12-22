@@ -213,7 +213,7 @@ const CC_LES = [
   { id: "defense", u: "attack", n: "Defending", d: "Find the move that stops every threat.", look: "What does your opponent threaten? Stop it first." },
   { id: "perpetual", u: "attack", n: "Perpetual check", d: "You're losing? Checks that never end save the game.", look: "You're behind. Which checks can the king never get away from?", end: "The checks never stop, so the game is a draw." },
   { id: "quiet", u: "attack", n: "Quiet moves", d: "Sometimes the best move is not a check or a capture.", look: "No check or capture works here. Look for a calm move with a big threat." },
-  { id: "openlines", u: "attack", n: "Opening lines at the king", d: "Trade or give a pawn so your rooks and queen can get in.", look: "Which capture or pawn move breaks the cover in front of the king?" },
+  { id: "openlines", u: "attack", n: "Open a line to their king", d: "Trade or give a pawn so your rooks and queen can get in.", look: "Which capture or pawn move breaks the cover in front of the king?" },
   { id: "centerking", u: "attack", n: "A king stuck in the center", d: "It hasn't castled. Open the middle at once.", look: "The king is still in the middle. Which pawn move or capture opens a line to it?" },
   { id: "counterattack", u: "attack", n: "Counterattack", d: "Sometimes the best answer to a threat is a bigger threat.", look: "Something of yours is attacked. Before you save it, look for a bigger threat of your own." },
   { id: "crosscheck", u: "attack", n: "Checking back", d: "When you're in check, look for an answer that checks them back.", look: "You're in check. Which answer gives check right back?" },

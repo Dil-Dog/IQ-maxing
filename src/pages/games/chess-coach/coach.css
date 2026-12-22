@@ -87,6 +87,8 @@
 .ccpromo{position:absolute;inset:0;z-index:6;background:rgba(17,17,20,.55);display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px}
 .ccpromo[hidden]{display:none}
 .ccpromo button{all:unset;cursor:pointer;width:19%;aspect-ratio:1;background:var(--panel);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+/* the four choices stay a mid gray in dark mode, so black pieces can be told from the button */
+:root[data-theme="dark"] .ccpromo button{background:#8E8E96}
 .ccpromo svg{width:80%;height:80%}
 .ccoach{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:56px}
 .ccoach .ctxt{flex:1;min-width:0}

@@ -45,10 +45,10 @@ Object.assign(CC_LES_STEPS, {
   f7: [
     { f: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", t: "At the start, the f7 pawn is guarded only by the king. That makes it the weakest square in Black's camp. For White, it's f2.", h: "f7 f2",
       t2: "Many early attacks aim right at it, usually with the bishop on c4 and the queen or a knight." },
-    { f: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", t: "The queen and the bishop both hit f7, and only the king guards it.", a: "h5f7 c4f7", m: "h5f7",
-      t2: "Qxf7 is checkmate. This is the Scholar's Mate. Black forgot to guard f7." },
-    { f: "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4", t: "Your turn. Black just developed the bishop and left f7 weak. Punish it.", y: "f3f7",
-      t2: "Qxf7 is checkmate. The bishop on c4 guards the queen, so the king can't take it." },
+    { f: "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", t: "The bishop on c4 already points at f7. White brings the knight to help, and Black doesn't notice.", a: "c4f7", m: "f3g5 h7h6 g5f7", a2: "f7d8 f7h8",
+      t2: "The knight took on f7 and attacks the queen and the rook at once. The king can't take it, because the bishop guards it." },
+    { f: "rnbqkb1r/ppp1pp1p/5np1/8/2B5/2N2N2/PPP2PPP/R1BQK2R w KQkq - 0 1", t: "Your turn. The two queens face each other, and only the king guards Black's. Use the weak f7 square to pull the king away.", a: "d1d8 e8d8", y: "c4f7 e8f7 d1d8",
+      t2: "Bxf7+ gave up the bishop to drag the king to f7. Then nothing guarded the black queen, and White took her." },
   ],
   exposed: [
     { f: "r6r/ppp2ppp/8/3k4/8/8/PPP2PPP/R3KB1R w KQ - 0 1", t: "This black king has walked into the middle with no pawns around it. An exposed king is a target: every check wins time to bring another piece.", h: "d5",
