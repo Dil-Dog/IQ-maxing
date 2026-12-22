@@ -26,7 +26,7 @@
         if (!live()) return; delete R.grn; R.grm = net; if (net) ccRevSave(rec.id, R);
         const row = $(".ccgr", stage); if (row) { row.outerHTML = grHtml(); grCount(); }
       });
-      let at = -1; // index of the move shown (-1 = start position)
+      let at = -1, told = false; // at: index of the move shown (-1 = start position). told: the coach has read the story out
       const sideName = c => c === you ? "You" : bot.name;
       // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
@@ -65,7 +65,7 @@
       }
       const grCount = () => stage.querySelectorAll(".ccgr b[data-count]:not([data-count='0'])").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x))));
       function summary() {
-        stop(); at = -1;
+        stop(); at = -1; const again = told; told = true; // the story is said once
         const me = you, op = you === "w" ? "b" : "w";
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
@@ -78,7 +78,7 @@
             <div class="dials">${dial(R.acc[me], "You", true)}<div class="mid"><span class="ccbig">${res}</span><small>${esc(rec.why || "")}</small><small>${Math.ceil(n / 2)} moves</small></div>${dial(R.acc[op], esc(bot.name), false)}</div>
             ${grHtml()}
           </div>
-          <div class="ccard coachcard lg">${coachAv}<div><span class="eyebrow">Coach</span><p>${R.story}</p></div></div>
+          <div class="ccard coachcard lg">${coachAv}<div><span class="eyebrow">Coach</span><p${again ? " data-told" : ""}>${R.story}</p></div></div>
           ${ccGraph(R.ev, you, -1, R.cls)}
           ${keysH ? `<span class="eyebrow ccsec">Moves that changed the game</span><div class="cckeys">${keysH}</div>` : ""}
           ${lesIds.length ? `<span class="eyebrow ccsec">Lessons for this game</span><div class="row cclesl">${lesIds.map(x => lesBtn(x)).join("")}</div>` : ""}
@@ -89,7 +89,7 @@
         </div>`;
         stage.querySelectorAll(".ccdial b").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x)))); grCount();
         stage.onclick = e => {
-          const go = e.target.closest("[data-go]"); if (go) { if (go.dataset.go === "play") { build(); render(-1); ctx.t(() => next(), 350); } else { build(); render(+go.dataset.go); } return; }
+          const go = e.target.closest("[data-go]"); if (go) { if (go.dataset.go === "play") { build(); render(-1, false, true); ctx.t(() => next(), 350); } else { build(); render(+go.dataset.go); } return; }
           const gx = e.target.closest("[data-gi]"); if (gx) { build(); render(+gx.dataset.gi); return; }
           const lb = e.target.closest("[data-les]"); if (lb) { SFX.p("mate.select"); lesHome(lb.dataset.les); return; }
           if (e.target.closest("[data-x=lobby]")) lobby();
@@ -144,7 +144,7 @@
         if (anim && uci && !back) { const mm = { from: uci.slice(0, 2), to: uci.slice(2, 4), captured: /x/.test(sans[at]) }; ccMoveFx(bd, mm, ctx, gpos); }
         $(".ccevbar i", stage).style.height = ccWin(ccCp(you === "w" ? ev : -ev)) + "%";
         const rv = $("#ccrv", stage); rv.style.setProperty("--mc", c ? c.c : "var(--line)"); rv.classList.toggle("quick", !!quick);
-        if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> and I'll play straight to the first one.` : "Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to go through the game."}</p></div>`;
+        if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p${quick ? ' class="dim"' : ""}>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> and I'll play straight to the first one.` : "Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to go through the game."}</p></div>`;
         else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to skip ahead.</p></div>`;
         else rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span><span class="ev">${ccEvTxt(ev)}</span></p><p>${R.text[at]}</p>${bestDiff && R.line[at] ? `<p class="ln"><span class="eyebrow">Best line</span> ${R.line[at]}</p>` : ""}<div class="row" id="ccact"></div></div>`;
         if (!quick) { rv.classList.remove("in"); void rv.offsetWidth; rv.classList.add("in"); }

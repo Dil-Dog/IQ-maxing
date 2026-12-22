@@ -18,7 +18,7 @@
           let ok = ccUci(m) === d.best;
           if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: g.fen(), ms: 500, depth: 12 }); ok = ccWin(ccCp(d.sc)) - ccWin(ccCp(-r.score)) < 5; }
           if (!live()) return;
-          if (ok) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = `${m.san}. That's it. ${ccUci(m) === d.best && d.w ? d.w : ""}`.trim(); done(true); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">${C.drills.length ? "Next position" : "Done"}</button><button class="btn" data-d="lobby">Lobby</button>`; }
+          if (ok) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = `That's it. ${m.san} works. ${ccUci(m) === d.best && d.w ? d.w : ""}`.trim(); done(true); bd.onclick = null; $("#ccdb", stage).innerHTML = `<button class="btn pri" data-d="next">${C.drills.length ? "Next position" : "Done"}</button><button class="btn" data-d="lobby">Lobby</button>`; }
           else { SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = `${m.san} isn't it. Try again.`; ctx.t(() => { g.undo(); redraw(); }, 650); }
           return; } }
         selq = p && p.color === you ? (selq === sq ? null : sq) : null; redraw();

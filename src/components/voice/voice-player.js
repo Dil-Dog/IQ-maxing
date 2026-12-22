@@ -7,6 +7,7 @@
    - A sentence with its own recording plays whole. Since v172 (Breeze "Veteran" voice) every line is recorded whole
      and the index has no pieces, so a sentence with no recording of its own is skipped. (The piece-joining code is
      kept: an older index with pieces still works.)
+   - Lesson lines are recorded word for word; a sentence without such a recording is said in its game form (voice-say.js).
    - Plays through Sound's audio engine, so it mixes with music, follows the volume and stays quiet on silent.
    VoicePlayer.speak(text) says it, after stopping anything already being said. VoicePlayer.after(text) waits for the
    current words to finish first. VoicePlayer.stop() stops.
@@ -65,7 +66,7 @@ const VoicePlayer = {
   },
   async play(ac, g, text) {
     let I; try { I = await this.index(); } catch (e) { return; }
-    const plan = vSentences(text).map(s => this.clips(I, s)).filter(c => c && c.length);
+    const plan = vSentences(text, s => I.w[vHash(vKey(s))] != null).map(s => this.clips(I, s)).filter(c => c && c.length);
     if (!plan.length || g !== this.gen) return;
     // keep the audio engine awake while talking (it naps after a few quiet seconds)
     this.keep = setInterval(() => { if (this.busy()) Sound.ctx(); }, 2000);
