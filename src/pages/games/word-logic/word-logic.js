@@ -27,7 +27,7 @@ G({
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; ve.textContent = "";
-      vs.innerHTML = `Question ${qi + 1} of 12 · ${pts} pts ${pips()}`; vs.className = "status";
+      vs.innerHTML = `Question ${qi + 1}/12 · ${pts} pts ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12);
       if (odd) { vq.className = "vq"; vq.innerHTML = `<span class="vlead">Which word doesn't belong?</span>`; opts = shuffle([...cur.fit, cur.ans]); }
       else { const [a, b, c] = cur.q; vq.className = "vq veq"; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`); vq.innerHTML = `<div class="vp"><span class="w">${a}</span><b class="colon">:</b><span class="w">${b}</span></div><b class="eq">as</b><div class="vp"><span class="w">${c}</span><b class="colon">:</b><span class="w q" id="vblank">?</span></div>`; opts = shuffle([cur.ans, ...cur.ds]); }
       vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("");

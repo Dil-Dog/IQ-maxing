@@ -119,18 +119,17 @@
     const P = prog(), t = TR(), open = isOpen(P), done = t.g1 && t.g1.done;
     const gap = done ? 0 : ((1 - (open ? 1 : P.p)) * 26).toFixed(1);
     const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.g}" alt=""><img class="r" src="${IMG.g}" alt="The hands from The Creation of Adam, apart"><span class="gm"></span></div>`;
-    const card = `<article class="grc trc"><div class="head"><span class="eb">Trial 01 · ${done ? "cleared " + fmtDate(done) : open ? "open" : "sealed"}</span><h3>Greatness</h3></div>
-        ${art}
-        ${done ? `<blockquote>Greatness comes through discipline</blockquote>` : `<div class="lab"><span>Discipline</span><b>${pct(open ? 1 : P.p)}</b></div>
-        <p class="rule">The gap closes as you train.</p>
-        <div class="row3"><span><b>${Math.min(P.st, GOAL.days)}</b>/${GOAL.days} days</span><span><b>${Math.min(P.total, GOAL.rounds)}</b>/${GOAL.rounds} rounds</span><span><b>${P.done}</b>/6 skills</span></div>
-        <ol class="rules"><li>One round from each of the six skills, picked at random, back to back.</li><li>Each round has to land at or above your own median for that game.</li><li>Clear all six to unlock the Greek theme.</li></ol>
-        ${open ? "" : `<p class="rule">It opens at ${GOAL.days} days played, ${GOAL.rounds} rounds and every skill at Level ${GOAL.lvl} (${GOAL.per} rounds per level).</p>`}`}
-        ${!done && t.last && !t.last.cleared ? `<p class="rule">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}
-        <div class="acts">${done ? "" : open ? `<button class="start pri">Start the trial</button>` : `<button class="seal" aria-disabled="true">${LOCK}Sealed · ${pct(P.p)}</button>`}<button class="pv">Reward · Greek theme</button></div></article>`;
-    $("#app").innerHTML = App.header() + `<div class="gbar"><h2>Trials</h2></div><section class="trp">
-      <p class="intro">Trials open when you've earned them. Each one ends with a reward you keep.</p>${card}
-      <div class="trghost"><span>Trial 02</span><b>Sealed</b><p>${done ? "Coming later." : "Revealed after you clear Trial 01."}</p></div></section>`;
+    const bar = (l, v, m) => `<li><span>${l}</span><b>${Math.min(v, m)}<em> of ${m}</em></b><i style="--f:${Math.min(1, v / m)}"></i></li>`;
+    const body = done ? `<blockquote>Greatness comes through discipline</blockquote><p class="say">Cleared ${fmtDate(done)}. The reward is yours to keep.</p>`
+      : open ? `<p class="say">Six rounds in a row, one from each skill. Match your usual score or better every time.</p>
+        <div class="six" aria-hidden="true">${CATS.map(c => `<span>${catIco(c.k)}${c.name}</span>`).join("")}</div>
+        ${t.last && !t.last.cleared ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start pri">Start the trial</button>`
+      : `<p class="say"><b class="far">${pct(P.p)}</b>The gap closes as you train. The trial opens when the fingers touch.</p>
+        <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>`;
+    const card = `<article class="grc trc ${done ? "done" : open ? "open" : "sealed"}">${art}<div class="tin"><h3>Greatness</h3>${body}</div>
+        <button class="pv"><span>Reward</span><b>Greek theme</b><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
+    $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span></div><section class="trp">${card}
+      <div class="trghost">${LOCK}<b>Trial 02</b><span>${done ? "Coming later" : "Clear Greatness first"}</span></div></section>`;
     applyTheme(); try { enter(); } catch (e) {}
     const gp = $("#app .trc .gap"); if (gp && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => gp.style.setProperty("--gap", gap)));
     $("#app").onclick = e => {

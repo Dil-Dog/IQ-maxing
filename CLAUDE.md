@@ -28,6 +28,7 @@ src/pages/            screens: today/, games-list/, progress/, trials/, leaderbo
 src/components/       shared pieces used by several screens (chess/, percentiles/, tab-bar/, ...)
 src/data/             saving and loading: store.js, history.js, backup.js, cloud/
 src/themes/lab/       the Lab Instruments look (white page, graphite, red accent, dark mode)
+src/themes/lab/screens/  the bold look (v180), one file per screen; Greek shares its Games, skill, Trials and Leaderboard layouts
 src/themes/greek/     the Greek look (Trial 01 reward)
 src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
@@ -74,6 +75,11 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
 - `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
+- The bold look (v180), rule: the accent color fills one big thing per screen (what to do now); things you only read get no box.
+  `pages/progress/verdicts.js` (`gameReport()`): is a game clearly up, steady or down (last 5 rounds vs up to 20 before);
+  `pages/progress/progress-lab.js` lists the new Progress parts (Greek keeps the older Progress and results);
+  `pages/today/tile-score.js` (a Today tile's score line), `pages/games-list/skill-page.js` (one skill's games with trend lines),
+  `pages/games/results-page.js` (`resultPage()`, results with your usual range), `themes/greek/list-screens.css` (those lists in Greek)
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines

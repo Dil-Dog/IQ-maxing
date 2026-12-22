@@ -18,7 +18,7 @@ G({
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; input = false;
-      qs.textContent = `${len} squares · ${tries ? "second try, new pattern" : "watch"}`; qs.className = "status";
+      qs.textContent = `${len} squares · ${tries ? "second try" : "watch"}`; qs.className = "status";
       const w = 600, on = 500, ioi = 1000; playing = true;
       seq.forEach((k, j) => { at(() => { cells[k].classList.add("lit"); SFX.p("sequence.note", k); FX.wave(cells.filter(c => c !== cells[k]), cells[k], 70, FX.tint(FX.accent(), 0.16), { duration: 380 }); }, w + j * ioi); at(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
       at(() => { input = true; playing = false; qs.textContent = `${len} squares · your turn`; }, w + (len - 1) * ioi + on);
@@ -30,7 +30,7 @@ G({
       if (pos && k === seq[pos - 1]) return; // the second half of a double tap (no square is used twice)
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => b.classList.remove("lit"), 180);
       if (k !== seq[pos]) { input = false; tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
-        const last = tries >= 2; qs.textContent = last ? "Missed both tries. Here's the pattern" : "Wrong square. Here's the pattern"; qs.className = "status bad";
+        const last = tries >= 2; qs.textContent = last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"; qs.className = "status bad";
         const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 500);
         seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; c.classList.add("lit"); if (j === pos) c.classList.add("miss");
           let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }

@@ -61,3 +61,8 @@ html.lay-d .cat{margin-top:22px}
   .h2x .picks .pk{aspect-ratio:5/4}
   .h2x .browse{padding:10px 16px}
 }
+
+/* the best-score line on a finished tile shows only on the Lab results board */
+.pbest{display:none}
+.pst i,.pst em,.pcat i{font-style:normal}
+#savewarn:empty{display:none}

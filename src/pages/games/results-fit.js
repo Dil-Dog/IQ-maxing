@@ -22,7 +22,7 @@
   }
   // the score keeps to one line inside a smaller ring: shrink its font to the final text's width
   function fitScore(pn) {
-    const g = App.current, el = pn.querySelector("#scoreN"), wrap = pn.querySelector(".scorewrap"); if (!g || !el || !wrap) return;
+    const g = App.current, el = pn.querySelector("#scoreN"), wrap = pn.querySelector(".scorewrap"); if (!g || !el || !wrap || pn.matches(".rpage")) return; // the Lab page sizes its own score
     const st = S().stats[statKey(g.id, modeOf(g))], h = st && st.hist[st.hist.length - 1]; if (!h) return;
     const probe = el.cloneNode(); probe.textContent = g.fmt(h[1]); probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap"; wrap.appendChild(probe);
     let fs = parseFloat(getComputedStyle(probe).fontSize); const room = wrap.offsetWidth * (H.dataset.skin === "greek" ? 0.6 : 0.8); // Greek: inside the laurel wreath

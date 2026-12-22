@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The Games list and its rows (with progress sparklines).
+   The Games list: six skill keys, then one panel of games per skill. A skill's own page is in skill-page.js.
 */
 function applyLay() {
   const h = document.documentElement;
@@ -13,26 +13,29 @@ function rowStat(g, st) {
   all.sort((a, b) => b[1].hist[b[1].hist.length - 1][0] - a[1].hist[a[1].hist.length - 1][0]);
   return all.length ? all[0][1] : st;
 }
-function rowSpark(g, st) {
-  const hist = st && st.hist && st.hist.length ? st.hist : null;
-  if (!hist) return `<svg class="spark sp0" viewBox="0 0 84 26" aria-hidden="true"><path d="M3 23 H81" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/></svg>`;
-  return spark(hist.length === 1 ? [hist[0], hist[0]] : hist, g.dir, "var(--red)", true);
-}
-function gameRow(g) {
-  const m = modeOf(g), st = rowStat(g, S().stats[statKey(g.id, m)]);
+// what a row shows for a game: the best score as a bare number, what that number is, and rounds played
+function rowFacts(g) {
+  const st = rowStat(g, S().stats[statKey(g.id, modeOf(g))]);
   const plays = Object.entries(S().stats).filter(([k]) => k === g.id || k.startsWith(g.id + ".")).reduce((a, [, v]) => a + v.plays, 0);
-  const best = g.id === "mate" ? `Rating ${Math.round(S().chess.rating)}` : g.id === "coach" && coachElo() ? `Rating ${Math.round(coachElo())}` : st && st.best != null ? `${g.statLabel} ${g.fmt(st.best)}` : "Not played yet";
-  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${best}${plays ? ` · ${plays} played` : ""}</small></span>${rowSpark(g, st)}<i class="ga" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
+  if (g.id === "mate" && plays) return { st, plays, val: String(Math.round(S().chess.rating)), cap: "Rating" };
+  if (g.id === "coach" && plays && coachElo()) return { st, plays, val: String(Math.round(coachElo())), cap: "Rating" };
+  if (!st || st.best == null) return { st: null, plays, val: "", cap: "" };
+  // "12 moves" reads 12, "3-back · 79%" reads 3-back; a time or a score out of 12 stays whole
+  const val = String(g.fmt(st.best)).split(" · ")[0].replace(/ [a-z]+$/, "");
+  return { st, plays, val, cap: g.id === "sequence" ? "Longest run" : g.statLabel };
+}
+const roundsTxt = n => n ? `${n} round${n === 1 ? "" : "s"}` : "Not played yet";
+const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
+function gameRow(g) {
+  const f = rowFacts(g);
+  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
+// the six keys: on the Games list they jump down to that skill (data-cat), on a skill's page they switch skill (data-skill)
+const skillKeys = (attr, on) => `<div class="sktiles">${CATS.map((c, i) => `<button class="skt${c.k === on ? " on" : ""}" ${attr}="${c.k}"${c.k === on ? ' aria-current="page"' : ""} style="--i:${i}">${catIco(c.k)}<b>${c.name}</b></button>`).join("")}</div>`;
 function gamesView(view) {
-  const k = view.startsWith("skill-") ? view.slice(6) : null;
-  if (!k) return `<section class="gtitle"><span class="eyebrow">${GAMES.length} games · ${CATS.length} skills</span><h2>All games</h2></section>
-    <div class="sktiles">${CATS.map((c, i) => { const n = skillWeek(c.k); return `<button class="skt" data-skill="${c.k}" style="--i:${i}"><span class="ski">${ICON[c.k]}</span><b>${c.name}</b><span>${GAMES.filter(g => g.cat === c.k).length} games</span><em>${n ? `${n} this week` : "0 this week"}</em></button>`; }).join("")}</div>
-    ${CATS.map((c, ci) => `<section class="cat" id="cat-${c.k}"><div class="cathead" style="--ci:${ci}"><span class="n">0${ci + 1}</span>${catIco(c.k)}<h3>${c.name}</h3><button class="more" data-skill="${c.k}">Open</button></div><div class="rows">${GAMES.filter(g => g.cat === c.k).map(gameRow).join("")}</div></section>`).join("")}`;
-  const c = catOf(k), ci = CATS.indexOf(c), n = skillWeek(k), gs = GAMES.filter(g => g.cat === k);
-  return `<section class="skhead"><button class="back" data-tab="games" aria-label="All games">←</button><span class="ski">${ICON[k]}</span><div><span class="eyebrow">Skill 0${ci + 1} · ${gs.length} games</span><h2>${c.name}</h2><p>${c.sub}</p></div></section>
-    <div class="chips2 skchips">${CATS.map(x => `<button data-skill="${x.k}" class="${x.k === k ? "on" : ""}">${catIco(x.k)}${x.name}</button>`).join("")}</div>
-    <div class="rows">${gs.map(gameRow).join("")}</div>`;
+  if (view.startsWith("skill-")) return skillPage(view.slice(6));
+  return `<div class="gbar lhd"><h2>Games</h2><span class="hfact">${GAMES.length} games</span></div>${skillKeys("data-cat")}
+    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="rows">${gs.map(gameRow).join("")}</div></section>`; }).join("")}`;
 }
-
+@include pages/games-list/skill-page.js

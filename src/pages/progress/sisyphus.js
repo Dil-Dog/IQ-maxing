@@ -12,7 +12,7 @@
 .sisy{margin:0;display:grid;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;gap:12px}
 .sisy .wrecap{padding:0!important}
 .sisy .art{position:relative;aspect-ratio:1100/778}
-.sisy .art img,.sisy .art .st,.sisy .art .spin,.sisy .art .red{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sisy .art img,.sisy .art .big,.sisy .art .st,.sisy .art .spin,.sisy .art .red{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sisy .art .red{clip-path:inset(var(--cut,100%) 0 0 0);transition:clip-path 1.8s cubic-bezier(.2,.7,.2,1)}
 .sisy .art .st{animation:sxRoll 7s cubic-bezier(.45,0,.55,1) infinite}
 .sisy .art .spin{transform-origin:20.4% 29.5%;animation:sxSpin 7s cubic-bezier(.45,0,.55,1) infinite}
@@ -29,21 +29,26 @@
 @media (prefers-reduced-motion: reduce){.sisy .art .st,.sisy .art .spin,.sisy .art .man,.sisy .art .dust i{animation:none}.sisy .art .red{transition:none}}
 `;
   const cut = p => ((ST + (SB - ST) * (1 - p)) * 100).toFixed(2) + "%";
+  // the layers of the statue; .big lets the Lab look bring the stone right up to his hands (one wrapper, no change in Greek)
+  const ART = `<div class="art"><img src="${IMG.rock}" alt=""><div class="big"><div class="st"><div class="spin"><img src="${IMG.stone}" alt=""></div><div class="red"><div class="spin"><img src="${IMG.red}" alt=""></div></div></div></div><img class="man" src="${IMG.man}" alt=""><span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`;
+  // the red rises once, when the statue first comes into view
+  const fill = (fig, n) => {
+    const red = fig.querySelector(".red"); if (!n) { red.remove(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => red.style.setProperty("--cut", cut(n / 7)), 300); } }, { threshold: .4 });
+    io.observe(fig);
+  };
+  window.SisyArt = { html: ART, fill };
   const mount = () => {
     const prog = document.querySelector(".prog"); if (!prog || prog.querySelector(".sisy")) return;
     const n = Math.min(7, daysThisWeek()), fig = document.createElement("figure");
     fig.className = "sisy";
     fig.setAttribute("aria-label", `Sisyphus statue: the stone is ${n} of 7 parts red, one for each day trained this week`);
-    fig.innerHTML = `<div class="art"><img src="${IMG.rock}" alt=""><div class="st"><div class="spin"><img src="${IMG.stone}" alt=""></div><div class="red"><div class="spin"><img src="${IMG.red}" alt=""></div></div></div><img class="man" src="${IMG.man}" alt=""><span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><figcaption class="lab"><span>Sisyphus</span><span><b>${n} of 7</b> days this week</span></figcaption>`;
+    fig.innerHTML = `${ART}<figcaption class="lab"><span>Sisyphus</span><span><b>${n} of 7</b> days this week</span></figcaption>`;
     const rc = prog.querySelector(".wrecap"), tiles = prog.querySelector(".ptiles");
     if (rc) { rc.replaceWith(fig); fig.appendChild(rc); }
     else if (tiles) tiles.after(fig);
     else prog.prepend(fig);
-    const red = fig.querySelector(".red"); if (!n) red.remove();
-    if (!n) return;
-    // the red rises once, when the card first comes into view
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(() => red.style.setProperty("--cut", cut(n / 7)), 300); } }, { threshold: .4 });
-    io.observe(fig);
+    fill(fig, n);
   };
   const orig = renderProgress;
   renderProgress = function () { const r = orig.apply(this, arguments); try { mount(); } catch (e) {} return r; };
