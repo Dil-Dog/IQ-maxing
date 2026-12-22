@@ -1,7 +1,8 @@
 /* ABOUT THIS FILE
-   Greek theme: cracks, chips and moss on tiles and rows.
+   Greek theme: cracks, chips and moss on Today's tiles and the stone keys.
+   Skill tiles and lists are read, so they only wear at an outer corner: wear-corners.js.
 */
-/* Greek theme wear (Dylan 2026-11-29): every Today tile, skill tile and game row gets its own cracks, chips and moss.
+/* Greek theme wear (Dylan 2026-11-29): every Today tile and stone key gets its own cracks, chips and moss.
    Shapes are drawn from a seed made from the element's game or skill, so no two look the same and each stays the same between visits. */
 (() => {
   const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -79,19 +80,9 @@
       if (r() < .4) L.push(mossAt(r, [["t", [.1, .9]], ["b", [.1, .9]], ["l", [.2, .8]], ["r", [.2, .8]]], W, H, .7));
       return L;
     }
-    if (kind === "row") {
-      // wide game rows: icon left, title and stats middle, sparkline and arrow right; short cracks only bite in from the top and bottom edges
-      const h1 = Math.round(H * (.18 + r() * .08)), h2 = Math.round(H * (.2 + r() * .08));
-      L.push(`${crack(r, 26, h1, 13, 0, (r() - .5) * .8, 1, 2 + Math.floor(r() * 2), true)} left ${px(W * (.25 + r() * .5))} top 0/26px ${px(h1)} no-repeat`);
-      if (r() < .7) L.push(`${crack(r, 30, h2, 15, h2, (r() - .5) * .8, -1, 2 + Math.floor(r() * 2), true)} left ${px(W * (.3 + r() * .45))} bottom 0/30px ${px(h2)} no-repeat`);
-      if (r() < .75) L.push(chipAt(r, ["tl", "bl", "br", "tr"][Math.floor(r() * 4)]));
-      if (r() < .6) L.push(mossAt(r, [["t", [.25, .8]], ["b", [.2, .85]], ["l", [.15, .85]]], W, H, .8));
-      return L;
-    }
     // tiles: labels fill the lower half and the icon sits top-left, so marks stay in the top band area and the upper right
-    const skill = kind === "skill";
     const rh = Math.round(Math.min(H * .3, 46));
-    L.push(`${crack(r, 34, rh, 34, rh * (.2 + r() * .3), -1, .3 + r() * .5, 3 + Math.floor(r() * 3))} right 0 top ${px(H * (.16 + r() * (skill ? .08 : .18)))}/34px ${px(rh)} no-repeat`);
+    L.push(`${crack(r, 34, rh, 34, rh * (.2 + r() * .3), -1, .3 + r() * .5, 3 + Math.floor(r() * 3))} right 0 top ${px(H * (.16 + r() * .18))}/34px ${px(rh)} no-repeat`);
     L.push(`${crack(r, 30, 30, 4 + r() * 18, 2, (r() - .3) * .8, 1, 2 + Math.floor(r() * 3))} left ${px(W * (.45 + r() * .3))} top 16px/30px 30px no-repeat`);
     // one or two chipped corners on every tile
     const cs = ["tr", "br", "tl", "bl"].sort(() => r() - .5);
@@ -104,9 +95,9 @@
   const done = new WeakMap();
   function wear() {
     if (document.documentElement.dataset.skin !== "greek") return;
-    document.querySelectorAll("#app .pk, #app .skt, #app .grow, #app .kpad button, #app .cpad button, #app .tiles span, #app .btn:not(.pri), #app .mode, #app .seg2 button, #app .lbseg button, #app .ghelp, #app .plate, #app .seq").forEach((el, i) => {
-      const kind = el.classList.contains("grow") ? "row" : el.classList.contains("skt") ? "skill" : el.classList.contains("pk") ? "tile" : el.matches(".plate,.seq") ? "plate" : "key";
-      const key = el.dataset.g || el.dataset.skill || (kind === "key" || kind === "plate" ? location.hash + ":" + (kind === "plate" ? "plate" : el.textContent.trim() + ":" + i) : el.textContent.slice(0, 20));
+    document.querySelectorAll("#app .pk, #app .kpad button, #app .cpad button, #app .tiles span, #app .btn:not(.pri), #app .mode, #app .seg2 button, #app .ghelp, #app .plate, #app .seq").forEach((el, i) => {
+      const kind = el.classList.contains("pk") ? "tile" : el.matches(".plate,.seq") ? "plate" : "key";
+      const key = el.dataset.g || (kind === "key" || kind === "plate" ? location.hash + ":" + (kind === "plate" ? "plate" : el.textContent.trim() + ":" + i) : el.textContent.slice(0, 20));
       const sig = key + "|" + el.offsetWidth + "x" + el.offsetHeight;
       if (!el.offsetWidth || done.get(el) === sig) return;
       done.set(el, sig);

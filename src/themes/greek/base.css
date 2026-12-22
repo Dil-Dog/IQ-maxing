@@ -11,7 +11,6 @@ html[data-skin]:not(#x) body{background:var(--c-bg)!important}
 /* tiles: flat fill + solid ledge */
 html[data-skin]:not(#x) :is(.pk,.pk.done,.skt){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 5px 0 var(--c-edge)!important;--red:var(--c-tacc);--red-hi:var(--c-tacc);--muted:var(--c-tile-mute)}
 html[data-skin]:not(#x) :is(.pk .pcat,.pk small,.pk .st,.pk .pst,.skt small,.skt span){color:var(--c-tile-mute)!important}
-html[data-skin]:not(#x) .tdplate{box-shadow:0 5px 0 var(--c-edge)}
 html[data-skin]:not(#x) :is(.brand .mk,span.mk){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 3px 0 var(--c-edge)!important}
 html[data-skin]:not(#x) :is(.btnC,.back,.btn.pri,.lbbtn.pri,.tsheet .pri){background:var(--c-acc)!important;color:#fff!important;border-color:var(--c-acc)!important;box-shadow:0 4px 0 var(--c-acc-edge)!important}
 html[data-skin]:not(#x) :is(.pad button,.kpad button,.opts button,.pgrid button,.ropts button,.mode,.seg2,.browse,.dkey,.card,.pcard,.psk,.pt,.sisy,.grow,.panel,.lbc,.chip,.tgl,.trc,.trghost,.ccard,.plate){box-shadow:0 3px 0 var(--c-line)!important;border-color:var(--c-line)!important}
@@ -24,7 +23,7 @@ html[data-skin]:not(#x) .h2inst .rg{visibility:hidden}
 html[data-skin]:not(#x) .h2inst :is(b,span,.stat b,.stat span){color:#fff!important;text-shadow:0 2px 0 rgba(16,52,104,.45)}
 /* Leaderboard = the Colosseum */
 .gkban{display:none}
-html[data-skin]:not(#x) .gkban{display:block;height:196px;border-radius:16px;background:var(--c-colo) center bottom/cover no-repeat;box-shadow:0 5px 0 var(--c-scene-edge);margin:0 0 16px}
+html[data-skin]:not(#x) .gkban{display:block;height:104px;border-radius:16px;background:var(--c-colo) center 15%/cover no-repeat;margin:0}
 html[data-skin][data-theme="dark"]:not(#x) :is(.h2inst,.gkban){filter:var(--c-scene-f)}
 /* Sisyphus redrawn as clip art (same frame and layers, so the push animation still runs) */
 html[data-skin]:not(#x) .sisy .art>img:not(.man){content:var(--c-sis-rock)}
@@ -33,7 +32,7 @@ html[data-skin]:not(#x) .sisy .art .red img{content:var(--c-sis-red);filter:var(
 html[data-skin]:not(#x) .sisy .art img.man{content:var(--c-sis-man)}
 html[data-skin]:not(#x) .sisy .art img{filter:none}
 /* tab bar: Greek icons, green wreath round the current tab */
-html[data-skin]:not(#x) #tabbar{background:color-mix(in srgb,var(--c-panel) 92%,transparent)}
+html[data-skin]:not(#x) #tabbar{background:var(--c-panel);backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-skin]:not(#x) #tabbar button[data-tab]:not(.startk){position:relative}
 html[data-skin]:not(#x) #tabbar button.on:not(.startk)::before{content:"";position:absolute;left:50%;top:-6px;width:38px;height:38px;margin-left:-19px;background:var(--c-wreath) center/contain no-repeat;pointer-events:none}
 html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
@@ -48,7 +47,7 @@ html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
 /* clip art, like the ruins picture: flat faces, one hard shade on the right, a darker base strip; no gradients or blur */
 html[data-skin]:not(#x){--c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
  --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
-html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate,.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
+html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate.me,.tdempty,.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span,.pgrid button){background:var(--c-block)!important;color:var(--c-tile-ink)!important;border:0!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.pk,.skt,.pgrid button,.kpad button,.cpad button,.tiles span){border-radius:10px!important}
 html[data-skin]:not(#x) .pairs .bk{background:var(--c-wreath) center/50% no-repeat,linear-gradient(90deg,transparent calc(100% - 7px),#D2CAB9 0),#EFEADF!important;box-shadow:inset 0 -5px 0 #A39884!important;border-radius:10px!important}
