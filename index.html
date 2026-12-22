@@ -1770,6 +1770,7 @@ html .seq span.ga{box-shadow:inset 0 -3px 0 var(--red)}html .seq span.gb{box-sha
 /* Quick Math and Ink: the problem sits on a plate */
 html .prob.plate{color:#F4F4F6;padding:22px 26px;box-sizing:border-box;min-width:min(86vw,320px);text-align:center}
 html .inkword.plate{width:min(92vw,380px);height:130px;justify-content:center;padding:0 14px}
+@media (min-width:1000px){html .inkword.plate{font-size:62px}} /* YELLOW fits its plate on a computer */
 html .prob.plate .mans{color:#FF6B70}
 /* Digit Span display */
 html .digit.plate{width:min(80vw,280px);height:150px;justify-content:center;font-size:104px;color:#F4F4F6;text-shadow:0 0 22px rgba(255,255,255,.22)}
@@ -11672,7 +11673,7 @@ function gameRowHtml(r) {
   if (!r.s) return `<div class="prow new"><button class="prhead" data-play="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="nm"><b>${g.name}</b><small>Not played yet</small></span><span class="playlab">Play</span></button></div>`;
   const s = r.s, [val, unit] = rowScore(g, s, r.value), hist = rankHist(g, s.hist.slice(-12)), one = r.all.length === 1 && /^All rounds$/.test(s.label);
   const best = s.best != null ? `best ${rowScore(g, s, s.best)[0]}${unit && unit !== "points" ? " " + unit : ""}` : "";
-  const sub = r.rating ? "Rating" + (r.gain == null ? "" : `, ${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : [one ? "" : s.label, best].filter(Boolean).join(", ");
+  const sub = r.rating ? "Rating" + (r.gain == null ? "" : `, ${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : [one ? "" : s.label, best].filter(Boolean).join(", ") || `${s.plays} round${s.plays === 1 ? "" : "s"}`; // no best: cleared when the rules changed
   const day = PROG_DAY.format(vdLast(s)), rush = r.test ? r.test.label.replace("Puzzle ", "") + " " : "";
   const say = r.stale ? `<em>${day}</em>` : r.v === "up" ? `<em class="up">${trArw(true)}${PROG_DIR(g) === "lo" ? "better" : "up"}</em>` : r.v === "down" ? `<em class="down">${trArw(false)}${rush}down</em>` : r.v === "level" ? `<em>steady</em>` : r.v === "wait" ? `<em>Needs ${r.need} more</em>` : "";
   return `<div class="prow${r.stale ? " stale" : ""}" data-row="${g.id}" data-si="${r.all.indexOf(s)}"><button class="prhead" aria-expanded="false"><span class="gi">${gameIco(g.id)}</span><span class="nm"><b>${g.name}</b><small>${sub[0].toUpperCase() + sub.slice(1)}</small></span>${hist.length > 1 ? spark(hist, g.dir, "currentColor") : "<i></i>"}<span class="sc"><b>${val}</b>${say}</span></button><div class="prmore" hidden></div></div>`;
@@ -12524,6 +12525,7 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{f
   /* too wide? first a narrower cut of the letters (Archivo's width axis), then a smaller size */
   function shrink(b) {
     b.style.removeProperty("font-size"); b.style.removeProperty("font-variation-settings");
+    if (!b.clientWidth) return; // not laid out as a block (yet): measuring it would shrink it to nothing
     const cs = getComputedStyle(b), room = b.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
     const over = () => { const r = document.createRange(); r.selectNodeContents(b); return Math.max(0, ...[...r.getClientRects()].map(x => x.width)) > room + 0.5; };
     let w = parseFloat((cs.fontVariationSettings.match(/"wdth" ([\d.]+)/) || [])[1]) || 0, fs = parseFloat(cs.fontSize); const min = fs * 0.6;
@@ -12957,7 +12959,9 @@ html[data-skin]:not(#x) :is(.lhd h2,.cathead h3,.grow .gn b,.grow .gv b,.trc h3,
 html[data-skin]:not(#x) .hmark{box-shadow:0 3px 0 var(--c-edge)}
 /* skill keys: the key band stays above the icon and name */
 html[data-skin]:not(#x) .skt:nth-child(n){height:58px;padding:16px 0 4px 9px!important;border-radius:10px!important}
-html[data-skin]:not(#x) .skt b{font-size:12px!important}
+html[data-skin]:not(#x) .skt b{font-size:min(10.5px,2.6vw)!important;letter-spacing:0!important}
+html[data-skin]:not(#x) .skt{gap:5px;padding-right:0!important}
+html[data-skin]:not(#x) .skt .cico{width:22px;height:22px}
 html[data-skin]:not(#x) .skt.on{box-shadow:inset 0 0 0 3px var(--c-tacc)!important}
 /* one marble panel per skill; the cracks and moss stay on each row */
 html[data-skin]:not(#x) .rows{box-shadow:0 3px 0 var(--c-line);background:var(--panel)}
@@ -12970,6 +12974,9 @@ html[data-skin]:not(#x) .trc .start{background:var(--c-acc);box-shadow:inset 0 -
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
 html[data-skin]:not(#x) .mine{padding-bottom:16px;--red:var(--c-tacc)}
 html[data-skin]:not(#x) .tdplate{--red:var(--c-tacc)}
+/* Today: a finished tile says today's score at a readable size */
+html[data-skin]:not(#x) .pk .pst :is(i,em){font:inherit;font-style:normal;color:inherit}
+html[data-skin]:not(#x) .pk .pst em{font-weight:700}
 </style>
 <script>
 /* Greek theme (Dylan 2026-11-29): the Trial 01 reward. Locked until S().trials.g1.done; Settings > Theme switches Lab/Greek
@@ -14102,7 +14109,7 @@ html:root .sktr i{position:absolute;left:100%;width:10px;height:10px;margin:-5px
 html:root .sktr.none{align-self:center;height:0;border-top:2px dashed var(--line)}
 html:root .foot{display:none}
 @media (max-width:385px){html:root .skt b{font-size:11px!important}html:root .grow.big .gv b{font-size:24px}html:root .grow.big em{margin-left:4px}html:root .grow.big{column-gap:10px}html:root .grow.big small{font-size:12px}}
-@media (min-width:1000px){html:root .sktiles{grid-template-columns:repeat(6,minmax(0,1fr))}html:root .rows{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1000px){html:root .rows{grid-template-columns:minmax(0,1fr)}}
 html:root .trp{grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px}
 html:root .trc{grid-template-columns:minmax(0,1fr);gap:0;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--tile);color:var(--tile-ink);--ink:var(--tile-ink)}
 /* the picture is drawn wider than the plate, so the hands fill it; the gap keeps its own measurements in % */
@@ -14321,8 +14328,9 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.inkbtns{width:100%;
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.inkbtns button{height:clamp(80px,13dvh,112px);font-size:20px;border:2px solid transparent;border-radius:var(--r)!important}
 /* Word Logic */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq{width:100%;max-width:none;box-sizing:border-box;margin:auto 0;flex:0 1 auto}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{flex:1 1 0;max-height:300px;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{flex:1 1 0;flex-wrap:nowrap;max-height:300px;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:72px;box-sizing:border-box;border-radius:var(--r-in)}
+@media (max-height:640px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{padding:10px 16px;gap:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:52px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq b.eq{font:500 15px/1 var(--f-body,inherit);letter-spacing:0!important;color:var(--tile-muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq:not(.veq) .vlead{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1.05;color:var(--ink);letter-spacing:-.01em!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts{order:1;width:100%;gap:8px;flex:none}
@@ -14446,6 +14454,8 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rkeys .
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext .rkeys .btn{min-height:48px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.kb) .rpage :is(.btn,.rnext):focus-visible{outline:none!important;box-shadow:none!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]).kb .rnext:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* a computer window: the game's title and side card leave less height */
+@media (min-width:1000px) and (max-height:980px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--ring:min(18dvh,calc(38dvh - 180px))}}
 @media (max-height:740px){
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin-top:14px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsub{margin-top:6px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{padding-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{margin-bottom:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{height:36px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{top:17px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{top:11px;bottom:11px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urd{top:8px;width:20px;height:20px;margin-left:-10px}
@@ -14455,6 +14465,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:48px
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage .scorewrap:has(~.rnorm){--ring:150px}
 }
 @media (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rnorm) .scorewrap{--ring:104px!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm{padding-top:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell{height:32px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm span{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm a{padding:8px 0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{height:28px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{top:8px;bottom:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urd{top:4px;width:20px;height:20px;margin-left:-10px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{top:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--ring:132px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage .scorewrap{--ring:116px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin-top:8px;font-size:22px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:empty{height:24px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline{min-height:24px;height:24px}

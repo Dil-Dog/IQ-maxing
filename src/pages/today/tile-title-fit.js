@@ -7,6 +7,7 @@
   /* too wide? first a narrower cut of the letters (Archivo's width axis), then a smaller size */
   function shrink(b) {
     b.style.removeProperty("font-size"); b.style.removeProperty("font-variation-settings");
+    if (!b.clientWidth) return; // not laid out as a block (yet): measuring it would shrink it to nothing
     const cs = getComputedStyle(b), room = b.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
     const over = () => { const r = document.createRange(); r.selectNodeContents(b); return Math.max(0, ...[...r.getClientRects()].map(x => x.width)) > room + 0.5; };
     let w = parseFloat((cs.fontVariationSettings.match(/"wdth" ([\d.]+)/) || [])[1]) || 0, fs = parseFloat(cs.fontSize); const min = fs * 0.6;

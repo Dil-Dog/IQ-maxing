@@ -61,8 +61,9 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.inkbtns{width:100%;
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.inkbtns button{height:clamp(80px,13dvh,112px);font-size:20px;border:2px solid transparent;border-radius:var(--r)!important}
 /* Word Logic */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq{width:100%;max-width:none;box-sizing:border-box;margin:auto 0;flex:0 1 auto}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{flex:1 1 0;max-height:300px;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{flex:1 1 0;flex-wrap:nowrap;max-height:300px;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:72px;box-sizing:border-box;border-radius:var(--r-in)}
+@media (max-height:640px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{padding:10px 16px;gap:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:52px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq b.eq{font:500 15px/1 var(--f-body,inherit);letter-spacing:0!important;color:var(--tile-muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq:not(.veq) .vlead{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1.05;color:var(--ink);letter-spacing:-.01em!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts{order:1;width:100%;gap:8px;flex:none}
