@@ -10,18 +10,27 @@ const VD_LIMIT = { 5: 2, 6: 3, 7: 5, 8: 6, 9: 7, 10: 8, 11: 9, 12: 11, 13: 12, 1
 // the rounds that are still saved one by one, without the first 3 ever played
 const vdRounds = s => s.hist.slice(VD_SKIP).filter(e => !e[2]);
 function vdOf(g, s) {
-  const rounds = rankHist(g, vdRounds(s)).map(e => e[1]);
+  const kept = vdRounds(s), rounds = rankHist(g, kept).map(e => e[1]);
   if (rounds.length < VD_RECENT + VD_MIN) return { v: "wait", need: Math.max(1, VD_NEED - s.plays) };
   const now = rounds.slice(-VD_RECENT), usual = rounds.slice(-VD_RECENT - VD_USUAL, -VD_RECENT), lo = PROG_DIR(g) === "lo";
   let win = 0, lose = 0;
   now.forEach(a => usual.forEach(b => { if (a === b) { win += .5; lose += .5; } else if (lo ? a < b : a > b) win++; else lose++; }));
   const c = VD_LIMIT[usual.length];
-  return { v: lose <= c ? "up" : win <= c ? "down" : "level", beat: Math.round(win / (win + lose) * 100) };
+  return { v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)) };
 }
 // the middle of the last five rounds, always a score that was really made
-function vdUsual(g, s) {
-  const r = rankHist(g, s.hist).map((e, i) => [e[1], s.hist[i][1]]).slice(-VD_RECENT).sort((a, b) => a[0] - b[0]);
+const vdUsual = (g, s) => vdMiddle(g, s.hist.slice(-VD_RECENT));
+function vdMiddle(g, hist) {
+  const r = rankHist(g, hist).map((e, i) => [e[1], hist[i][1]]).sort((a, b) => a[0] - b[0]);
   return r[Math.floor((r.length - 1) / 2)][1];
+}
+// how far the middle of the last five rounds is from the middle of the earlier ones: "3.2s faster", "2 fewer", "4 higher"
+function vdGap(g, r) {
+  const d = Math.round(Math.abs(r.now - r.before) * 10) / 10, up = r.v === "up", lo = PROG_DIR(g) === "lo";
+  if (g.id === "nback") { const [a, b] = [r.now, r.before].map(x => g.fmt(x).split(" · ")); return a[0] === b[0] ? `${a[1]}, was ${b[1]}` : `was ${b[0]}`; }
+  if (!d || (r.now > r.before) !== (up !== lo)) return up ? "better" : "worse"; // the middles can tie while the rounds around them moved
+  if (g.id === "pairs") return d + (up ? " fewer" : " more");
+  return lo ? `${d < 60 ? d + "s" : g.fmt(d)} ${up ? "faster" : "slower"}` : d + (up ? " higher" : " lower");
 }
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game

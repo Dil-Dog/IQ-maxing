@@ -45,11 +45,11 @@ html:root .grow .gv{flex:none;display:grid;gap:3px;justify-items:end;text-align:
 html:root .grow .gv b{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}
 html:root .grow .gv.new b{font-size:14px;letter-spacing:0;color:var(--muted)}
 /* a skill's page: bigger rows, each with its trace */
-html:root .sksub{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;margin:0;font-size:15px;color:var(--ink)}
+html:root .sksub{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;margin:0;font-size:15px;color:var(--ink)}
 html:root .sksub span{flex:none;font-size:13px;color:var(--muted)}
-html:root .rows.sk{grid-auto-rows:minmax(134px,1fr);height:calc(100dvh - 312px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:max-content}
+html:root .rows.sk{grid-auto-rows:minmax(134px,1fr);height:calc(100dvh - 308px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:max-content}
 html:root .rows.sk.n2{max-height:340px}
-html:root .grow.big{display:grid;grid-template:auto minmax(28px,1fr)/52px minmax(0,1fr) auto;gap:10px 12px;height:100%;padding:12px 16px 14px 12px}
+html:root .grow.big{display:grid;grid-template:auto minmax(28px,1fr)/52px minmax(0,1fr) auto;gap:8px 12px;height:100%;padding:10px 16px 11px 12px}
 html:root .grow.big+.grow.big::before{left:0}
 html:root .grow.big .gi,html:root .grow.big .gi .gico{width:48px;height:48px}
 html:root .grow.big .gn b{font-size:17px;line-height:26px;font-variation-settings:"wdth" 118}
@@ -60,10 +60,10 @@ html:root .grow.big .gv.new b{font-size:17px}
 html:root .grow.big em.dn{color:var(--bad)}
 @include themes/lab/screens/round-trace.css
 html:root .sktr.none{align-self:center;height:0;border-top:2px dashed var(--line)}
-html:not([data-skin="greek"]) .rows.sk{height:calc(100dvh - 268px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html:not([data-skin="greek"]) .rows.sk{height:calc(100dvh - 258px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 @media (max-width:360px){html:root:not([data-skin="greek"]) .sktiles{margin:0 -12px}}
 html:root .foot{display:none}
-@media (max-width:385px){html:root .skt b,html:root:not([data-skin="greek"]) .skt b{font-size:11px!important}html:root .grow.big .gv b{font-size:24px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}html:root .grow.big em{margin-left:4px}html:root .grow.big{column-gap:10px}html:root .grow.big small{font-size:12px}}
+@media (max-width:385px){html:root .sksub{font-size:13px;white-space:nowrap}html:root .skt b,html:root:not([data-skin="greek"]) .skt b{font-size:11px!important}html:root .grow.big .gv b{font-size:24px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}html:root .grow.big em{margin-left:4px}html:root .grow.big{column-gap:10px}html:root .grow.big small{font-size:12px}}
 @media (min-width:1000px){html:root .rows{grid-template-columns:minmax(0,1fr)}}
 @include components/tab-bar/scroll-header.css
 @include themes/lab/screens/trials.css

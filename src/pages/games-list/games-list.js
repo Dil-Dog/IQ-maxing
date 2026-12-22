@@ -22,7 +22,7 @@ function rowFacts(g) {
   if (!st || st.best == null) return { st: null, plays, val: "", cap: "" };
   // "12 moves" reads 12, "3-back · 79%" reads 3-back; a time or a score out of 12 stays whole
   const val = String(g.fmt(st.best)).split(" · ")[0].replace(/ [a-z]+$/, "");
-  return { st, plays, val, cap: g.id === "sequence" ? "Longest run" : g.statLabel };
+  return { st, plays, val, cap: g.id === "sequence" ? "Longest run" : g.id === "nback" ? "Best, " + g.fmt(st.best).split(" · ")[1] : g.statLabel };
 }
 const roundsTxt = n => n ? `${n} round${n === 1 ? "" : "s"}` : "Not played yet";
 const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
