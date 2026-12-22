@@ -65,7 +65,7 @@
       function moveList() {
         const h = game.history(); let s = "";
         for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${h[i]}${h[i + 1] ? " " + h[i + 1] : ""}</span>`;
-        const el = $("#ccmv", stage); el.innerHTML = s || `<span class="dim">Moves appear here.</span>`; el.scrollLeft = el.scrollWidth;
+        const el = $("#ccmv", stage); el.innerHTML = s; el.scrollLeft = el.scrollWidth;
       }
       function clocks() {
         if (!live() || !$("#clkT", stage) || window.__ccPlay !== G0) return;

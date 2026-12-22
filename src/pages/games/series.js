@@ -103,7 +103,7 @@ G({
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; ee.textContent = ""; eg.innerHTML = ""; eh.textContent = "Hint"; eh.disabled = false;
-      es.textContent = `Question ${qi + 1}/12 · ${right} correct`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
+      es.innerHTML = `Question ${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
       eq.innerHTML = cur.shown.map(x => `<span>${x}</span>`).join("") + `<span class="q">?</span>`; seriesFit(eq); seriesFitAns(ea); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {

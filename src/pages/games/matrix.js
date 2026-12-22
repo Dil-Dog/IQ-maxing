@@ -29,7 +29,7 @@ G({
         else if (vary.includes(a)) kind = a === "count" && Math.random() < 0.4 ? "prog" : "latin";
         else kind = Math.random() < 0.5 ? "const" : "row";
         const v = a === "count" ? vals.count : a === "fill" ? vals.fill : vals[a];
-        const s = rnd(1, 2), cv = pick(v), rv = a === "count" ? shuffle([1, 2, 3]) : shuffle(v.slice());
+        const s = rnd(1, 2), cv = a === "color" ? 0 : pick(v), rv = a === "count" ? shuffle([1, 2, 3]) : shuffle(v.slice());
         const pr = Math.random() < 0.5 ? [1, 2, 3] : [3, 2, 1];
         for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
           let x;
@@ -57,7 +57,7 @@ G({
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
       cur = make(qi); locked = false; xe.textContent = "Which tile completes the grid?"; stage.style.setProperty("--qp", qi / 12);
-      xs.textContent = `Question ${qi + 1}/12 · ${right} correct`; xs.className = "status";
+      xs.innerHTML = `Question ${qi + 1}/12 · <b>${right} correct</b>`; xs.className = "status";
       xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
     }

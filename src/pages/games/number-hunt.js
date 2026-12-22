@@ -10,8 +10,8 @@ G({
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
     stage.innerHTML = `<div class="status" id="hs">Find 1</div><div class="sch" id="hg">${nums.map(x => `<button data-n="${x}">${x}</button>`).join("")}</div>`;
-    const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((performance.now() - start) / 1000).toFixed(1) + "s";
-    const say = () => hs.innerHTML = `<span class="cq">Find ${next} · </span>${start ? secs() : "0.0s"}`;
+    const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
+    const say = () => { hs.dataset.clock = secs(); hs.innerHTML = `<span class="cq">Find ${next} · </span><b>${next - 1}</b> of 25`; };
     cue("Find", 1); say();
     $("#hg", stage).onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake

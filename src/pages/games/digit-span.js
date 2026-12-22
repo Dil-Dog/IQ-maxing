@@ -15,7 +15,7 @@ G({
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; dd.textContent = ""; // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
-      df.hidden = true; ds.textContent = `${len} digits · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
+      df.hidden = true; ds.innerHTML = `<b>${len} digits</b> · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { dd.textContent = d; SFX.p("span.flap"); FX.a(dd, [{ transform: "perspective(400px) rotateX(-90deg)", opacity: 0.2 }, { transform: "perspective(400px) rotateX(12deg)", offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 280 }); }, 600 + k * 1000); at(() => dd.textContent = "", 600 + k * 1000 + 750); });
       at(() => { playing = false; df.hidden = false; da.value = ""; da.focus(); dd.textContent = "?"; de.textContent = back ? "Type them in reverse order" : "Type them in order"; }, 600 + len * 1000);
     }

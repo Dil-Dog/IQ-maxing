@@ -29,6 +29,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{content:"";pos
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urb{position:absolute;top:0;bottom:0;border-radius:var(--r-in);background:var(--heat0)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{position:absolute;top:16px;bottom:16px;width:2px;margin-left:-1px;border-radius:1px;background:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urd{position:absolute;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--bg);animation:urin .5s 1.05s var(--spring) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urb~.urd.in{box-shadow:0 0 0 4px var(--heat0)}
 @keyframes urin{from{transform:scale(0)}to{transform:none}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url{position:relative;height:18px;margin:8px 8px 0;font:500 13px/18px var(--f-body,inherit);color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url span{position:absolute;left:-8px;white-space:nowrap}
@@ -73,7 +74,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rscore :is(b,span,
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rnext{background:var(--tile)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rnext>*{--red:var(--red-hi);--panel:var(--tile)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{position:relative}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urg{position:absolute;right:0;bottom:-4px;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urg{position:absolute;right:0;bottom:-4px;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;color:#11804B}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .urg{color:#2FBF7A}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .uro{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--red)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .uro::before{content:"";position:absolute;left:-2px;top:-12px;width:4px;height:28px;border-radius:2px;background:var(--ink)}
 /* the keys */

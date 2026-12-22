@@ -28,7 +28,7 @@ G({
       if (slide) $$(".cs", cq).forEach((el, i) => FX.a(el, [{ transform: `translateX(${i ? 56 : 70}px)`, opacity: i ? 0.2 : 0.4 }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }));
       shownAt = performance.now();
     };
-    const stat = () => cs2.innerHTML = `${ok} correct`;
+    const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
       if (left <= 0 || d < 1 || d > N) return;
