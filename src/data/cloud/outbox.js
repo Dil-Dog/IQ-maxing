@@ -3,7 +3,8 @@
 */
   /* ---- outbox: anything that couldn't be sent waits here (chess games wait even before joining) ---- */
   const queue = () => ls.get(K_Q) || [];
-  function enqueue(item) { const q = queue(); q.push(item); if (q.length > 300) q.splice(0, q.length - 300); ls.set(K_Q, q); }
+  const ridOf = b => (b.rid = b.rid || rnd(16), b); // v178: every round has its own id, so one sent twice is saved once
+  function enqueue(item) { ridOf(item.b); const q = queue(); q.push(item); if (q.length > 300) q.splice(0, q.length - 300); ls.set(K_Q, q); }
   let flushing = false;
   async function flush() {
     if (flushing || !me()) return; flushing = true;

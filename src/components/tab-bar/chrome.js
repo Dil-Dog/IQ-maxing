@@ -31,7 +31,9 @@ const Chrome = {
     window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
   },
   openSheet() {
-    if (this.els.sheet.hidden) { this.opener = document.activeElement; setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"); if (d) d.focus({ preventScroll: true }); }, 0); }
+    const first = this.els.sheet.hidden; if (first) this.opener = document.activeElement;
+    // opening it, or drawing it again after a setting changed, leaves the keyboard inside it
+    setTimeout(() => { const d = this.els.sheet.querySelector(".donek,.done"), at = document.activeElement; if (d && (first || !at || at === document.body)) d.focus({ preventScroll: true }); }, 0);
     const t = themeNow(), on = Sound.on(), hap = S().haptics === false ? "off" : "on", vc = S().voiceOff ? "off" : "on";
     const b = (attr, v, cur, label) => `<button ${attr}="${v}" aria-pressed="${v === cur}">${label}</button>`;
     this.els.sheet.innerHTML = `<div class="shbg" data-close></div><div class="shp"><span class="grab"></span><h3>Settings</h3>
