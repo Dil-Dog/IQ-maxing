@@ -25,7 +25,7 @@ const V_SAY = [
   [/^\$M was winning\./, "There was a winning move."],
   [/^\$M was checkmate\./, "There was checkmate in one."],
   [/^taking on [a-h][1-8] doesn't work\./i, x => (x[0] === "t" ? "t" : "T") + "aking there doesn't work."],
-  [/^After \$M, a few moves later /, "A few moves later, "],
+  [/^After \$M, a few moves later /, "After the best reply, "],
   [/^After \$M, (?=(?:you|your opponent|[A-Z][a-z]+) (?:wins?|gets?) )/, () => "After the best reply, "],
   [/ \(\$M\)\./, "."],
   [/^\$M wins it\./, "It can be won."],
@@ -72,7 +72,11 @@ const V_SAY = [
   [/\bgets ready for castles(?: long)?(?: check)?\b/, "gets ready to castle"],
   [/^The idea is \$M next\./, (x, m) => `The idea is ${vAMove(m[0])} next.`],
   [/\bgets ready for \$M/, (x, m) => `gets ready for ${vAMove(m[0])}`],
-  [/\bthreatens \$M, and they can't stop it/, "makes a threat that can't be stopped"],
+  [/\bthreatens \$M\./, "threatens a capture."],
+  [/^Your best answer is \$M\./, (x, m) => `Your best answer is ${vAMove(m[0])}.`],
+  [/^Still winning, but \$M was checkmate\./, "Still winning, but there was checkmate in one."],
+  // the same thing said two ways would need twice as many recordings
+  [/^A few moves later,? it ((?:wins|gets) .+)\.$/, "It $1 in a few moves."],
   // general ones last
   [/, starting with \$M\./, "."],
   [/\b(checkmate|start an attack|attacking it) with \$M\./, "$1."],
@@ -120,7 +124,7 @@ function vSayPart(t) {
 // "The turning point was a knight move: it allows checkmate." -> "The turning point was a knight move." "It allows checkmate."
 const V_TWO = [
   [/^((?:An? \w+ move|Castling) was better|The turning point was [^:]+|Your costliest move was [^:]+|The game turned on one move): (.+)$/, m => vCap(m)],
-  [/^(It allows (?:a \w+ move|castling)), which (.+)$/, m => "That " + m],
+  [/^(It allows (?:a \w+ move|castling)), which (.+)$/, m => "That " + m.replace(/ in a few moves\.$/, ".")],
   [/^(It allows (?:a \w+ move|castling)), attacking (.+)$/, m => "That attacks " + m],
   [/^((?:It|That) attacks .+ at once),? and ((?:wins|gets) .+)$/, m => "It " + m],
   [/^(It starts a chain of moves) that (.+)$/, m => "That " + m],
