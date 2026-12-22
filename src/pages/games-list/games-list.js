@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The Games list: six skill keys, then one panel of games per skill. A skill's own page is in skill-page.js.
+   The Games list: a row of six skill keys, then one panel of games per skill. A skill's own page is in skill-page.js.
 */
 function applyLay() {
   const h = document.documentElement;

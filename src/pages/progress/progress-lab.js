@@ -24,6 +24,7 @@
       const fold = at(".skhead"); if (fold) { toggleSkill(fold.parentElement); SFX.p(fold.getAttribute("aria-expanded") === "true" ? "ui.more" : "ui.less"); return; }
       const mode = at(".prow .psel button"); if (mode) { const row = mode.closest(".prow"); row.dataset.si = mode.dataset.s; drawRow(row); return; }
       const norm = at("[data-norm]"); if (norm) { normCurve(norm); return; }
+      const every = at(".nall button"); if (every) { const ul = every.closest("ul"); ul.classList.remove("cut"); ul.querySelector(".hid button")?.focus({ preventScroll: true }); SFX.p("ui.more"); return; }
       const more = at(".nmore"); if (more) { const b = more.nextElementSibling, on = b.hidden; b.hidden = !on; more.setAttribute("aria-expanded", on); SFX.p(on ? "ui.more" : "ui.less"); return; }
       const row = at(".prhead"); if (row) toggleRow(row.closest(".prow"));
     };

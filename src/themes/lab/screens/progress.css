@@ -13,27 +13,33 @@ html:not([data-skin="greek"]) .prog.lab .cap{margin:4px 0 12px;font-size:13px;li
 html:not([data-skin="greek"]) .prog.lab .sisy.free{--aw:min(112vw,540px);position:relative;display:block;margin:0 -16px;padding:0;background:none;border:0;border-radius:0;height:calc(var(--aw)*.7);overflow-x:clip;pointer-events:none}
 html:not([data-skin="greek"]) .prog.lab .sisy.free .art{position:absolute;right:0;top:0;width:var(--aw)}
 html:not([data-skin="greek"]) .prog.lab .sisy.free .big{transform:scale(1.02);transform-origin:20% 58.6%}
-html:not([data-skin="greek"]) .prog.lab .days{position:absolute;right:16px;top:0;z-index:1;text-align:right}
+html:not([data-skin="greek"]) .prog.lab .days{position:absolute;right:16px;top:12px;z-index:1;text-align:right}
 html:not([data-skin="greek"]) .prog.lab .days p{margin:0;font:900 66px/56px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.03em;margin-right:.03em;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .days i{font-style:normal;font-weight:700;font-variation-settings:"wdth" 100;margin:0 .07em 0 .05em;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .days span{color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .days small{display:block;margin-top:4px;font-size:13px;line-height:16px;color:var(--muted)}
-html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask:linear-gradient(195deg,#000 60%,transparent 88%),linear-gradient(#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(195deg,#000 60%,transparent 88%),linear-gradient(#000 92%,transparent);mask-composite:intersect}
-@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab .sisy.free{height:calc(var(--aw)*.7 - 24px)}html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%);mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%)}html:not([data-skin="greek"]) .prog.lab .answer h3{margin-top:8px}html:not([data-skin="greek"]) .prog.lab .sktop{margin-top:12px}}
+html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask:linear-gradient(195deg,#000 56%,transparent 84%),linear-gradient(#000 88%,transparent 98%),linear-gradient(90deg,#000 72%,transparent 91%);-webkit-mask-composite:source-in;mask:linear-gradient(195deg,#000 56%,transparent 84%),linear-gradient(#000 88%,transparent 98%),linear-gradient(90deg,#000 72%,transparent 91%);mask-composite:intersect}
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab .sisy.free{height:calc(var(--aw)*.7 - 24px)}html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%),linear-gradient(90deg,#000 72%,transparent 91%);mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%),linear-gradient(90deg,#000 72%,transparent 91%)}html:not([data-skin="greek"]) .prog.lab .answer h3{margin-top:8px}html:not([data-skin="greek"]) .prog.lab .sktop{margin-top:12px}}
 /* the answer */
 html:not([data-skin="greek"]) .prog.lab .answer h3{margin:16px 0 8px;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .answer p{margin:0;font-size:15px;line-height:21px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .answer p b{font-weight:600;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .firstplay{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--hero);color:var(--hero-ink);font:900 17px/60px var(--f-wide);font-variation-settings:"wdth" 118;text-align:center}
-/* six skills, graphite */
+/* six skills */
 html:not([data-skin="greek"]) .prog.lab .sktop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 32px}
-html:not([data-skin="greek"]) .prog.lab .sktile{display:flex;flex-direction:column;min-height:92px;box-sizing:border-box;padding:12px;border-radius:var(--r);background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--tile-ink);text-decoration:none}
-html:not([data-skin="greek"]) .prog.lab .sktile .cico{width:28px;height:28px;margin:0 0 auto -2px;color:var(--tile-ink)}
+html:not([data-skin="greek"]) .prog.lab .sktile{display:flex;flex-direction:column;min-height:108px;box-sizing:border-box;padding:12px;border-radius:var(--r);background:var(--panel);color:var(--ink);text-decoration:none}
+html:not([data-skin="greek"]) .prog.lab .sktile .cico{width:28px;height:28px;margin:0 0 auto -2px}
 html:not([data-skin="greek"]) .prog.lab .sktile .cico *{stroke-width:2}
-html:not([data-skin="greek"]) .prog.lab .sktile b{font:800 13px/16px var(--f-wide);font-variation-settings:"wdth" 108;text-transform:uppercase}
-html:not([data-skin="greek"]) .prog.lab .sktile em{font-size:13px;line-height:17px;color:var(--tile-muted)}
-html:not([data-skin="greek"]) .prog.lab .sktile em.up{color:#3CCB87;font-weight:600}
-html:not([data-skin="greek"]) .prog.lab .sktile em.down{color:#FF7478;font-weight:600}
-html:not([data-skin="greek"]) .prog.lab :is(.sktile,.nrow button,.nmore,.firstplay,.playgame):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+html:not([data-skin="greek"]) .prog.lab .sktile b{margin-bottom:2px;font:800 13px/16px var(--f-wide);font-variation-settings:"wdth" 108;text-transform:uppercase}
+html:not([data-skin="greek"]) .prog.lab .sktile em{font-size:13px;line-height:17px;font-weight:600}
+html:not([data-skin="greek"]) .prog.lab .sktile small{font-size:13px;line-height:17px;color:var(--muted);white-space:nowrap}
+/* a skill with news is graphite, the others stay light */
+html:not([data-skin="greek"]) .prog.lab .sktile:is(.up,.down){background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--tile-ink)}
+html:not([data-skin="greek"]) .prog.lab .sktile:is(.up,.down) small{color:var(--tile-muted)}
+html:not([data-skin="greek"]) .prog.lab .sktile.up em{color:#3CCB87}
+html:not([data-skin="greek"]) .prog.lab .sktile.down em{color:#FF7478}
+html:not([data-skin="greek"]) .prog.lab.fresh .sktile{min-height:92px}
+html:not([data-skin="greek"]) .prog.lab :is(.sktile,.nrow button,.nall button,.nmore,.firstplay,.playgame):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 html:not([data-skin="greek"]) .prog.lab :is(.prhead,.skhead):focus-visible{outline:2px solid var(--red);outline-offset:-3px;border-radius:var(--r-in)}
 /* percentiles: the dot is now, the ring is the best */
 html:not([data-skin="greek"]) .prog.lab .pcts .cap span{white-space:nowrap;margin-right:12px}
@@ -43,6 +49,12 @@ html:not([data-skin="greek"]) .prog.lab .pcts ul:not(.nlist,.nsrc){list-style:no
 html:not([data-skin="greek"]) .prog.lab .nrow+.nrow{border-top:1px solid var(--line)}
 html:not([data-skin="greek"]) .prog.lab .nrow button,html:not([data-skin="greek"]) .prog.lab .nrow.nil{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) 132px 28px;align-items:center;gap:12px}
 html:not([data-skin="greek"]) .prog.lab .nrow button{cursor:pointer}
+html:not([data-skin="greek"]) .prog.lab .nrow b small{display:block;font-size:12px;line-height:15px;font-weight:400;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .pcts ul.cut .hid{display:none}
+html:not([data-skin="greek"]) .prog.lab .nall button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .nall svg{width:12px;height:8px;margin-right:2px}
+html:not([data-skin="greek"]) .prog.lab ul:not(.cut) .nall{display:none}
+html:not([data-skin="greek"]) .prog.lab .nall{border-top:1px solid var(--line)}
 html:not([data-skin="greek"]) .prog.lab .nrow.nil{display:flex;justify-content:space-between;border-top:1px solid var(--line)}
 html:not([data-skin="greek"]) .prog.lab .nrow b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .nrow b span{margin-left:5px;font-weight:400;font-size:13px;color:var(--muted)}
@@ -108,13 +120,15 @@ html:not([data-skin="greek"]) .prog.lab .playlab{font-size:13px;font-weight:600;
 @media (max-width:385px){html:not([data-skin="greek"]) .prog.lab .sktile b{font-variation-settings:"wdth" 98}html:not([data-skin="greek"]) .prog.lab .actrow .actg{flex-basis:216px;max-width:216px}html:not([data-skin="greek"]) .prog.lab .prhead{grid-template-columns:38px minmax(0,1fr) 34px 82px}html:not([data-skin="greek"]) .prog.lab .prhead .spark{width:34px}}
 /* an opened row */
 html:not([data-skin="greek"]) .prog.lab .prmore{padding:4px 12px 16px}
-html:not([data-skin="greek"]) .prog.lab .prmore .psel{margin-bottom:12px;gap:8px}
-html:not([data-skin="greek"]) .prog.lab .prmore .psel button{min-height:36px;box-sizing:border-box;padding:0 14px;font-size:13px;line-height:34px;color:var(--ink)}
-html:not([data-skin="greek"]) .prog.lab .prmore .psel button[aria-pressed="true"]{color:var(--bg)}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel{display:flex;flex-wrap:nowrap;gap:0;margin-bottom:12px;padding:3px;border-radius:999px;background:var(--heat0)}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel button{flex:1 1 auto;min-height:38px;box-sizing:border-box;padding:0 6px;border:0;text-align:center;font-size:13px;line-height:16px;display:grid;place-items:center;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .prmore .psel button[aria-pressed="true"]{background:var(--panel);font-weight:600}
+html[data-theme="dark"]:not([data-skin="greek"]) .prog.lab .prmore .psel button[aria-pressed="true"]{background:#44444D}
 html:not([data-skin="greek"]) .prog.lab .prmore dl{display:flex;gap:24px;margin:0 0 12px}
 html:not([data-skin="greek"]) .prog.lab .prmore dt{font-size:12px;line-height:16px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .prmore dd{margin:0;font:800 17px/22px var(--f-wide);font-variation-settings:"wdth" 112;color:var(--ink);white-space:nowrap}
-html:not([data-skin="greek"]) .prog.lab .prmore .pch .tk{font-size:11px}
+html:not([data-skin="greek"]) .prog.lab .prmore .pch .tip b{font-family:var(--f-body)}
+html:not([data-skin="greek"]) .prog.lab .prmore .pch .tk{font:400 11px var(--f-body);font-variant-numeric:tabular-nums}
 html:not([data-skin="greek"]) .prog.lab .playgame{all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:12px;border-radius:999px;background:var(--panel2);color:var(--ink);text-align:center;font-size:15px;font-weight:600;line-height:44px}
 /* the chess lessons card keeps its parts */
 html:not([data-skin="greek"]) .prog.lab .plab{margin:24px 0 12px}

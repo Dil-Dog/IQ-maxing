@@ -7,7 +7,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 function statueTop() {
   const n = Math.min(7, daysThisWeek());
   return `<figure class="sisy free" aria-label="Sisyphus statue: the stone is ${n} of 7 parts red, one for each day trained this week">
-    <div class="days"><p><b>${n}</b><span>/7</span></p><small>days this week</small></div>${SisyArt.html}</figure>`;
+    <div class="days"><p><b>${n}</b><i>/</i><span>7</span></p><small>days this week</small></div>${SisyArt.html}</figure>`;
 }
 function answerText(rs) {
   const k = skillReport(rs), names = l => { const a = l.map(r => `<b>${r.g.name}</b>`); return a.length < 2 ? a.join("") : a.length > 4 ? a.slice(0, 3).join(", ") + ` and ${a.length - 3} more` : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
@@ -16,10 +16,17 @@ function answerText(rs) {
   if (k.level.length) return ["All steady", "No game has moved beyond your normal ups and downs."];
   return ["Still learning <br>your usual", `${VD_NEED} rounds of one game in one mode sets it. After that, this page says when you clearly improve.`];
 }
+// one plain word for a skill, then what the rest of its games are doing
+function skillVerdict(k, n) {
+  const up = k.up.length, down = k.down.length, level = k.level.length, wait = k.wait.length, news = up || down;
+  if (!news && !level) return wait ? ["", "Too early", `${wait > 1 ? "all need" : "needs"} rounds`] : ["", "Not played", plural(n, "game")];
+  const rest = up && down ? `${down} slipping` : wait ? `${wait} need${wait > 1 ? "" : "s"} rounds` : news && level ? `other${level > 1 ? " " + level : ""} steady` : n === 1 ? "1 game" : n === 2 ? "both games" : `all ${n} games`;
+  return [up ? "up" : down ? "down" : "", up ? "Improving" : down ? "Slipping" : "Steady", rest];
+}
 function skillTiles(rs, total) {
   return `<div class="sktop">${CATS.map(c => {
     const mine = rs.filter(r => r.g.cat === c.k), k = skillReport(mine), n = mine.length;
-    const say = !total ? plural(n, "game") : k.up.length ? `${trArw(true)}${k.up.length} of ${n} up` : k.down.length ? `${trArw(false)}${k.down.length} of ${n} down` : k.level.length ? `${k.level.length} of ${n} steady` : k.wait.length ? "Needs rounds" : "Not played";
-    return `<a class="sktile" ${total ? `data-jump="skillrows-${c.k}" href="#progress"` : `href="#skill-${c.k}"`}>${catIco(c.k)}<b>${c.name}</b><em class="${total && k.up.length ? "up" : total && k.down.length ? "down" : ""}">${say}</em></a>`;
+    const [cls, say, rest] = total ? skillVerdict(k, n) : ["", "", plural(n, "game")];
+    return `<a class="sktile ${cls}" ${total ? `data-jump="skillrows-${c.k}" href="#progress"` : `href="#skill-${c.k}"`}>${catIco(c.k)}<b>${c.name}</b>${say ? `<em>${cls ? trArw(cls === "up") : ""}${say}</em>` : ""}<small>${rest}</small></a>`;
   }).join("")}</div>`;
 }
