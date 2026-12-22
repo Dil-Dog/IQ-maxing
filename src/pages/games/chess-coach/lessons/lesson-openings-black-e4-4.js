@@ -104,8 +104,8 @@ Object.assign(CC_LES_OPEN, {
       ["Bc4", "White guards it and looks at f7."],
       ["Nxd5", "Win it back. This knight also guards your pawn on f4."],
       ["O-O", ""], ["Be7", "Get ready to castle."],
-      ["d4", "White takes the center and hits f4 again."],
-      ["O-O", "Your king is safe and your pieces come out easily. That's all you wanted."],
+      ["d4", "White takes the center and hits f4."],
+      ["O-O", "Your king is safe. Next bring out your other knight and your light bishop. White's king has less cover than yours."],
     ] },
     { n: "The bishop comes first", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
@@ -146,7 +146,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bd3", "White hits your knight."],
       ["f5", "Guard it with a pawn and open your rook's file."],
       ["exf6", "White takes in passing."],
-      ["Bxf6", "Take back. Your bishop hits d4, your rook has the f-file, and your knight stands strong."],
+      ["Bxf6", "Take back. Your bishop hits d4 and your rook has the f-file. Next play Nc6 and put more pressure on d4."],
     ] },
     { n: "The bishop to c4", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
