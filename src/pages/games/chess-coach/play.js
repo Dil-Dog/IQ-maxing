@@ -23,10 +23,10 @@
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
         <div class="ccbwrap"><div class="ccevbar" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
-        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><b>You</b></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
+        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
         <div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
-        <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}</button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}</button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}</button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}</button></div>
         <div class="ccmoves" id="ccmv"></div>
+        <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
       const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); if (co) co.classList.toggle("alert", alert); };
@@ -235,7 +235,7 @@
       // ---------- buttons ----------
       // take one move back, and the bonus seconds it earned with it
       function undo1() { const m = game.undo(); fens.pop(); if (clockOn && m && (m.color === them || game.history().length)) G0.clock[m.color] = Math.max(1000, G0.clock[m.color] - G0.clock.inc); }
-      function disarm() { resignArm = false; const b = $("[data-a=resign]", stage); if (b && b.classList.contains("arm")) { b.classList.remove("arm"); b.innerHTML = CC_IC.resign; b.setAttribute("aria-label", "Resign"); } }
+      function disarm() { resignArm = false; const b = $("[data-a=resign]", stage); if (b && b.classList.contains("arm")) { b.classList.remove("arm"); b.innerHTML = CC_IC.resign + "<span>Resign</span>"; b.setAttribute("aria-label", "Resign"); } }
       $("#ccbtns", stage).onclick = async e => {
         const a = e.target.closest("[data-a]")?.dataset.a; if (!a || over) return;
         if (a !== "resign") disarm();

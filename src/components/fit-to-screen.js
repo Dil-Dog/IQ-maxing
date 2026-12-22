@@ -38,6 +38,7 @@
     if (document.documentElement.dataset.skin !== "greek" && !stage.querySelector(".cc, .board, .les")) return;
     if (document.querySelector(".morph, .ghost") || (typeof wiping !== "undefined" && wiping)) { setTimeout(soon, 250); return; }
     busy = true;
+    if (stage.querySelector(".cc-play")) undo(); // the coach's words come and go: always measure from the full-size board
     try {
       let pad = 0; for (let el = stage; el && el !== document.documentElement; el = el.parentElement) { const cs = getComputedStyle(el); pad += parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + (el === stage ? 0 : parseFloat(cs.marginBottom) || 0); }
       stage.querySelectorAll("[data-ctr]").forEach(c => { c.style.marginTop = ""; delete c.dataset.ctr; });
