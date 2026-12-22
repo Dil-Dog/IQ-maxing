@@ -1,9 +1,41 @@
 /* ABOUT THIS FILE
-   Chess lessons, Openings unit (you play White), part 2: King's Gambit, Evans Gambit, Catalan and Reti.
+   Chess lessons, Openings unit (you play White), part 2: English, King's Gambit, Evans Gambit,
+   Catalan and Reti.
    Same format as lesson-openings-white.js: each line is [move, coach's reason] pairs from move 1.
    Checked with Stockfish 16.
 */
 Object.assign(CC_LES_OPEN, {
+  english: { side: "w", tags: ["English_Opening"], lines: [
+    { n: "Reversed Sicilian", m: [
+      ["c4", "The English. Control d5 from the side and keep the center flexible."],
+      ["e5", "Black takes the center."],
+      ["Nc3", "Control d5."],
+      ["Nf6", "Black develops."],
+      ["g3", "Get ready to put your bishop on g2. That setup is called a fianchetto."],
+      ["d5", "Black strikes in the center."],
+      ["cxd5", "Take."],
+      ["Nxd5", "Black takes back."],
+      ["Bg2", "The bishop on the long diagonal hits the d5 knight, with b7 behind it."],
+      ["Nb6", "The knight steps away."],
+      ["Nf3", "Develop and attack e5."],
+      ["Nc6", "Black defends."],
+      ["O-O", "You'll play d3, a3 and b4 to push on the queenside."],
+    ] },
+    { n: "Symmetrical", m: [
+      ["c4", "The English."],
+      ["c5", "Black copies you."],
+      ["Nc3", "Develop and control d5."],
+      ["Nc6", "Black does the same."],
+      ["g3", "Fianchetto."],
+      ["g6", "Black too."],
+      ["Bg2", "The long diagonal."],
+      ["Bg7", "Black matches it."],
+      ["Nf3", "Develop."],
+      ["Nf6", "Black too."],
+      ["O-O", ""],
+      ["O-O", "Next you break with d4 to open the position on your terms."],
+    ] },
+  ] },
   kingsgambit: { side: "w", tags: ["Kings_Gambit", "Kings_Gambit_Accepted", "Kings_Gambit_Declined"], lines: [
     { n: "Accepted", m: [
       ["e4", "Take the center."],
@@ -16,10 +48,10 @@ Object.assign(CC_LES_OPEN, {
       ["Nf6", "Black develops and hits d5."],
       ["Bc4", "Guard d5 and aim at f7."],
       ["Nxd5", "Black takes back the pawn."],
-      ["O-O", "King safe, and the rook is already on the open f-file."],
+      ["O-O", "King safe, and the rook is already on the f-file."],
       ["Be7", "Black develops."],
       ["d4", "Grab the center. Next you'll win back the f4 pawn."],
-      ["O-O", "Black castles. Material is level and your pieces are active."],
+      ["O-O", "Next, trade your bishop for the d5 knight, then take the f4 pawn."],
     ] },
     { n: "Declined", m: [
       ["e4", "Take the center."], ["e5", "Black does the same."],
@@ -31,8 +63,8 @@ Object.assign(CC_LES_OPEN, {
       ["Nf6", "Black develops too."],
       ["Bc4", "Aim at f7."],
       ["Nc6", "Black develops."],
-      ["d3", "Open your dark bishop. Next you castle and push f5 or take on e5."],
-      ["O-O", "Black castles. A sharp, balanced game."],
+      ["d3", "Open your dark bishop. Next, Na4 trades off the c5 bishop, and then you can castle."],
+      ["O-O", "A sharp, balanced game."],
     ] },
   ] },
   evans: { side: "w", tags: ["Italian_Game_Evans_Gambit"], lines: [
@@ -46,7 +78,7 @@ Object.assign(CC_LES_OPEN, {
       ["Ba5", "The bishop steps back but keeps an eye on c3."],
       ["d4", "Build the big center. Your pieces will come fast."],
       ["exd4", "Black takes."],
-      ["O-O", "Castle first. Your lead in development is worth the pawn."],
+      ["O-O", "King safety first. Your lead in development is worth the pawn."],
       ["Nge7", "Black develops and covers d5."],
       ["cxd4", "Take back and rule the center."],
       ["d5", "Black hits back in the center to free the game."],
@@ -75,8 +107,8 @@ Object.assign(CC_LES_OPEN, {
       ["dxc4", "Black grabs the c4 pawn."],
       ["Nf3", "Develop. You'll win the pawn back soon."],
       ["Be7", "Black develops."],
-      ["O-O", "Castle."],
-      ["O-O", "Black castles too."],
+      ["O-O", ""],
+      ["O-O", ""],
       ["Qc2", "Head for c4 to take back the pawn."],
       ["a6", "Black wants b5 to hold the pawn."],
       ["Qxc4", "Take it back."],
@@ -90,14 +122,14 @@ Object.assign(CC_LES_OPEN, {
       ["g3", "Bishop to g2 next."], ["d5", "Black takes a share of the center."],
       ["Bg2", "The long diagonal."],
       ["Be7", "Black keeps the pawn chain and develops."],
-      ["Nf3", "Develop."], ["O-O", "Black castles."],
-      ["O-O", "Castle."], ["c6", "Black makes d5 rock solid."],
+      ["Nf3", "Develop."], ["O-O", ""],
+      ["O-O", ""], ["c6", "Black makes d5 rock solid."],
       ["Qc2", "Get ready for e4."], ["Nbd7", "Black develops."],
       ["Nbd2", "Back up e4."], ["b6", "Black prepares Bb7. A slow, safe game where you have more space."],
     ] },
   ] },
   reti: { side: "w", tags: ["Reti_Opening", "Zukertort_Opening"], lines: [
-    { n: "Against ...e6", m: [
+    { n: "Black plays e6", m: [
       ["Nf3", "The Reti. Develop first and choose your plan later."],
       ["d5", "Black takes the center."],
       ["c4", "Hit the d5 pawn from the side."],
@@ -106,14 +138,14 @@ Object.assign(CC_LES_OPEN, {
       ["Nf6", "Black develops."],
       ["Bg2", "The bishop aims down the long diagonal."],
       ["Be7", "Black develops."],
-      ["O-O", "Castle."],
-      ["O-O", "Black castles."],
+      ["O-O", ""],
+      ["O-O", ""],
       ["b3", "The second bishop goes to b2. Both bishops point at the center."],
       ["c5", "Black grabs space."],
       ["Bb2", "Two bishops on long diagonals."],
       ["Nc6", "Black develops. You'll fight for the center with your pieces."],
     ] },
-    { n: "Against ...d4", m: [
+    { n: "Black plays d4", m: [
       ["Nf3", "Develop first."], ["d5", "Black takes the center."],
       ["c4", "Hit d5."],
       ["d4", "Black pushes past and grabs space."],
@@ -121,7 +153,7 @@ Object.assign(CC_LES_OPEN, {
       ["c5", "Black backs up the d4 pawn."],
       ["Bg2", "The long diagonal."],
       ["Nc6", "Black develops."],
-      ["O-O", "Castle."],
+      ["O-O", ""],
       ["e5", "Black builds a big center."],
       ["d3", "Open your bishop. Next you'll strike with e3 or b4."],
       ["Nf6", "Black develops."],
