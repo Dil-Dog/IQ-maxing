@@ -19,6 +19,6 @@ function skillRow(g) {
 }
 function skillPage(k) {
   const c = catOf(k) || CATS[0], gs = GAMES.filter(g => g.cat === c.k), n = skillWeek(c.k);
-  return `<div class="gbar lhd"><span class="hmark">${catIco(c.k)}</span><h2>${c.name}</h2><span class="hfact">${gamesTxt(gs.length)}</span></div>${skillKeys("data-skill", c.k)}
+  return `<div class="gbar lhd"><span class="hmark">${catIco(c.k)}</span><h2>${c.name}</h2>${gearKey()}</div>${skillKeys("data-skill", c.k)}
     <p class="sksub">${c.sub}<span>${roundsTxt(n)} this week</span></p><div class="rows sk n${gs.length}">${gs.map(skillRow).join("")}</div>`;
 }

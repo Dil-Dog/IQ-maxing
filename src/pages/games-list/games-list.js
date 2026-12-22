@@ -35,7 +35,7 @@ const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 const skillKeys = (attr, on) => `<div class="sktiles">${CATS.map((c, i) => `<button class="skt${c.k === on ? " on" : ""}" ${attr}="${c.k}"${c.k === on ? ' aria-current="page"' : ""} style="--i:${i}">${catIco(c.k)}<b>${c.name}</b></button>`).join("")}</div>`;
 function gamesView(view) {
   if (view.startsWith("skill-")) return skillPage(view.slice(6));
-  return `<div class="gbar lhd"><h2>Games</h2><span class="hfact">${GAMES.length} games</span></div>${skillKeys("data-cat")}
+  return `<div class="gbar lhd"><h2>Games</h2>${gearKey()}</div>${skillKeys("data-cat")}
     ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="rows">${gs.map(gameRow).join("")}</div></section>`; }).join("")}`;
 }
 @include pages/games-list/skill-page.js

@@ -20,7 +20,8 @@
     $("#app").onclick = e => {
       if (navClick(e)) return;
       const at = s => e.target.closest(s), play = at("[data-play]"); if (play) { go(play.dataset.play, play); return; }
-      const jump = at("[data-jump]"); if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); return; }
+      const jump = at("[data-jump]"); if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) { toggleSkill(el, true); el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); } return; }
+      const fold = at(".skhead"); if (fold) { toggleSkill(fold.parentElement); SFX.p(fold.getAttribute("aria-expanded") === "true" ? "ui.more" : "ui.less"); return; }
       const mode = at(".prow .psel button"); if (mode) { const row = mode.closest(".prow"); row.dataset.si = mode.dataset.s; drawRow(row); return; }
       const norm = at("[data-norm]"); if (norm) { normCurve(norm); return; }
       const more = at(".nmore"); if (more) { const b = more.nextElementSibling, on = b.hidden; b.hidden = !on; more.setAttribute("aria-expanded", on); SFX.p(on ? "ui.more" : "ui.less"); return; }

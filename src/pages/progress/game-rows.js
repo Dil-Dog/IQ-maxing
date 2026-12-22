@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Progress, every game as one row: icon, name, last 12 rounds as a line, usual score and a verdict.
-   One white panel per skill. Tapping a row opens its chart with Best, Last, Rounds and the mode buttons.
+   Games that clearly changed come first; the rest is folded by skill. Tapping a row opens its chart with Best, Last, Rounds and the mode buttons.
    A part of progress-lab.js.
 */
 // a score without its unit ("16 moves" gives ["16", "moves"]); N-Back shows its level only
@@ -15,11 +15,16 @@ function gameRowHtml(r) {
   const best = s.best != null ? `best ${rowScore(g, s, s.best)[0]}${unit && unit !== "points" ? " " + unit : ""}` : "";
   const sub = r.rating ? "Rating" + (r.gain == null ? "" : `, ${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : [one ? "" : s.label, best].filter(Boolean).join(", ") || `${s.plays} round${s.plays === 1 ? "" : "s"}`; // no best: cleared when the rules changed
   const day = PROG_DAY.format(vdLast(s)), rush = r.test ? r.test.label.replace("Puzzle ", "") + " " : "";
-  const say = r.stale ? `<em>${day}</em>` : r.v === "up" ? `<em class="up">${trArw(true)}${PROG_DIR(g) === "lo" ? "better" : "up"}</em>` : r.v === "down" ? `<em class="down">${trArw(false)}${rush}down</em>` : r.v === "level" ? `<em>steady</em>` : r.v === "wait" ? `<em>Needs ${r.need} more</em>` : "";
+  const say = r.stale ? `<em>${day}</em>` : r.v === "up" ? `<em class="up">${trArw(true)}${PROG_DIR(g) === "lo" ? "better" : "up"}</em>` : r.v === "down" ? `<em class="down">${trArw(false)}${rush}down</em>` : r.v === "level" ? `<em>steady</em>` : r.v === "wait" ? `<em>${r.need} more round${r.need === 1 ? "" : "s"}</em>` : "";
   return `<div class="prow${r.stale ? " stale" : ""}" data-row="${g.id}" data-si="${r.all.indexOf(s)}"><button class="prhead" aria-expanded="false"><span class="gi">${gameIco(g.id)}</span><span class="nm"><b>${g.name}</b><small>${sub[0].toUpperCase() + sub.slice(1)}</small></span>${hist.length > 1 ? spark(hist, g.dir, "currentColor") : "<i></i>"}<span class="sc"><b>${val}</b>${say}</span></button><div class="prmore" hidden></div></div>`;
 }
 function gameRowsHtml(rs) {
-  return `<section class="everyg"><h3>Every game</h3><p class="cap">The score is the middle of your last five rounds. An arrow means they clearly beat, or fell below, the rounds before.</p>${CATS.map(c => `<h4 id="skillrows-${c.k}">${catIco(c.k)}${c.name}</h4><div class="rowpanel">${rs.filter(r => r.g.cat === c.k).map(gameRowHtml).join("")}</div>`).join("")}</section>`;
+  const moved = rs.filter(r => r.v === "up").concat(rs.filter(r => r.v === "down")), first = moved.length ? `<div class="rowpanel moved">${moved.map(gameRowHtml).join("")}</div>` : "";
+  const folds = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return `<div class="skfold" id="skillrows-${c.k}"><button class="skhead" aria-expanded="false">${catIco(c.k)}<b>${c.name}</b><span>${plural(mine.length, "game")}</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="skrows" hidden>${mine.map(gameRowHtml).join("")}</div></div>`; }).join("");
+  return `<section class="everyg"><h3>Every game</h3><p class="cap">Your usual score: the middle of your last five rounds.</p>${first}<div class="rowpanel">${folds}</div></section>`;
+}
+function toggleSkill(fold, on = fold.querySelector(".skrows").hidden) {
+  fold.querySelector(".skrows").hidden = !on; fold.querySelector(".skhead").setAttribute("aria-expanded", on);
 }
 function drawRow(row) {
   const g = gameById(row.dataset.row), all = progSeries(g), i = +row.dataset.si, s = all[i], box = row.querySelector(".prmore");

@@ -128,7 +128,7 @@
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>`;
     const card = `<article class="grc trc ${done ? "done" : open ? "open" : "sealed"}">${art}<div class="tin"><h3>Greatness</h3>${body}</div>
         <button class="pv"><span>Reward</span><b>Greek theme</b><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
-    $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span></div><section class="trp">${card}
+    $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span>${gearKey()}</div><section class="trp">${card}
       <div class="trghost">${LOCK}<b>Trial 02</b><span>${done ? "Coming later" : "Clear Greatness first"}</span></div></section>`;
     applyTheme(); try { enter(); } catch (e) {}
     const gp = $("#app .trc .gap"); if (gp && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => gp.style.setProperty("--gap", gap)));

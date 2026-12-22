@@ -61,7 +61,6 @@
         const worse = rs.filter(o => betterScore(r.game, r.best, o.best, r.lo ? "lo" : "hi")).length, tie = n - 1 - better - worse;
         r.n = n; r.place = better + 1;
         r.pct = n > 1 ? Math.round(100 * (worse + tie / 2) / (n - 1)) : 100;
-        r.meter = n >= 10 ? r.pct : n > 1 ? Math.round(100 * (n - r.place) / (n - 1)) : 100;
       }));
       const P = Object.create(null); // no built-in names: a player can be called "constructor"
       d.rows.forEach(r => {
@@ -80,13 +79,13 @@
       let rk = 0; list.forEach((p, i) => { if (!i || p.apS !== list[i - 1].apS) rk = i + 1; p.rank = rk; });
       const ico = g => (typeof gameIco === "function" ? gameIco(g.id, "tdico") : "") || `<span class="tdab">${esc(short(g)).slice(0, 4)}</span>`;
       const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-      const cell = (g, c) => c ? `<span class="tdc" title="${esc(g.name)}">${ico(g)}<b>${esc(justNum(c.game, c.best))}</b><i style="--p:${c.meter}"></i><em>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em></span>`
-        : `<span class="tdc no" title="${esc(g.name)}: not played">${ico(g)}<b>–</b><i style="--p:0"></i><em>&nbsp;</em></span>`;
-      const head = `<div class="tdg tdhead" aria-hidden="true">${picks.map(g => `<span>${ico(g)}</span>`).join("")}</div>`; // the six games once, above their columns
-      if (!list.length) { box.innerHTML = `${head}<div class="tdplate tdempty"><div class="tdg">${picks.map(g => cell(g, null)).join("")}</div></div><p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p>`; return; }
-      box.innerHTML = `${head}<ol class="tdrows">${list.map(p => `<li class="tdplate${p.me ? " me" : ""}"><button type="button" class="tdp" data-pl="${esc(p.name)}" data-ok="${p.me || p.fr ? 1 : 0}"><b class="rk">${p.rank}</b><span class="nm">${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><span class="av">average place <b>${p.apS}</b></span></button>
+      const cell = (g, c) => c ? `<span class="tdc" title="${esc(g.name)}">${ico(g)}<b${c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${esc(justNum(c.game, c.best))}</b><em>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em></span>`
+        : `<span class="tdc no" title="${esc(g.name)}: not played">${ico(g)}<b>–</b><em>&nbsp;</em></span>`;
+      const head = `<div class="tdg tdhead" aria-hidden="true">${picks.map(g => `<span>${ico(g)}<b>${esc(short(g))}</b></span>`).join("")}</div>`; // the six games once, above their columns
+      if (!list.length) { box.innerHTML = `${head}<div class="tdline tdempty"><div class="tdg">${picks.map(g => cell(g, null)).join("")}</div></div><p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p>`; return; }
+      box.innerHTML = `${head}<ol class="tdrows">${list.map((p, i) => `<li class="${p.me ? "tdplate me" : "tdline"}"><button type="button" class="tdp" data-pl="${esc(p.name)}" data-ok="${p.me || p.fr ? 1 : 0}"><b class="rk">${p.rank}</b><span class="nm">${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><span class="av">${i ? "" : "average place "}<b aria-label="average place ${p.apS}">${p.apS}</b></span></button>
         <div class="tdg">${picks.map((g, i) => cell(g, p.g[i])).join("")}</div></li>`).join("")}</ol>
-        <p class="lbmsg">Ranked by average place. A game not played counts as last.</p><small class="lbm tdmsg" aria-live="polite"></small>`;
+        <p class="lbmsg">${N > 1 ? "Bold is the best score today. " : ""}Not played counts as last.</p><small class="lbm tdmsg" aria-live="polite"></small>`;
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
 
@@ -164,7 +163,7 @@
     if (up === false) body = offHtml();
     else if (up == null) body = `<div><p class="lbmsg">Connecting…</p></div>`;
     else body = joinHtml() + boardHtml() + friendsHtml();
-    app.innerHTML = App.header() + `<div class="gbar lhd"><h2>Leaderboard</h2></div><section class="lbp">${body}</section>`;
+    app.innerHTML = App.header() + `<div class="gbar lhd"><h2>Leaderboard</h2>${gearKey()}</div><section class="lbp">${body}</section>`;
     applyTheme(); try { enter(); } catch (e) {}
     if (up == null) { pingP.then(() => { if (here()) renderBoards(); }); return; }
     if (up === false) return;

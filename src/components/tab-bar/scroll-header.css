@@ -1,0 +1,14 @@
+/* ABOUT THIS FILE
+   Look of the slim header that slides in when you scroll down (scroll-header.js). Greek adds its sky in themes/greek/scroll-header.css.
+*/
+#minibar{color:var(--ink)}
+#minibar .mtop{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:44px;font:900 17px/44px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+#minibar .mfact{flex:none;font-size:13px}
+#minibar .mjump{flex:none;display:flex}
+#minibar .mjump button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:44px;height:44px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#minibar .mjump .cico{width:24px;height:24px;opacity:.62;transition:opacity .2s}
+#minibar .mjump .on .cico{opacity:1}
+#minibar .mjump button::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:currentColor;transform:scaleX(0);transition:transform .2s var(--ease)}
+#minibar .mjump .on::after{transform:none}
+#minibar button:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:8px}
+@media (max-width:360px){#minibar:has(.mjump) .mtop{display:none}#minibar .mjump{flex:1;justify-content:space-between}}

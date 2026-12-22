@@ -1,13 +1,15 @@
 /* ABOUT THIS FILE
    Chrome: header, tab bar and Settings sheet around every screen.
 */
+@include components/tab-bar/scroll-header.js
 const Chrome = {
   els: null,
   init() {
     const mk = (tag, id, attrs = {}) => { const e = document.createElement(tag); e.id = id; Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); document.documentElement.appendChild(e); return e; };
-    this.els = { tab: mk("nav", "tabbar", { "aria-label": "Main" }), side: mk("aside", "side", { "aria-label": "Main" }), stat: mk("aside", "statp", { "aria-label": "Today's status" }), sheet: mk("div", "sheet", { hidden: "", role: "dialog", "aria-modal": "true", "aria-label": "Settings" }), mini: mk("div", "minibar", { "data-tab": "progress", role: "button", tabindex: "0", "aria-label": "Open progress" }) };
+    this.els = { tab: mk("nav", "tabbar", { "aria-label": "Main" }), side: mk("aside", "side", { "aria-label": "Main" }), stat: mk("aside", "statp", { "aria-label": "Today's status" }), sheet: mk("div", "sheet", { hidden: "", role: "dialog", "aria-modal": "true", "aria-label": "Settings" }), mini: mk("nav", "minibar", { "aria-label": "Jump to" }) };
     const handler = e => {
       if (e.target.closest("[data-close]")) { this.closeSheet(); return; }
+      if (ScrollHeader.click(e)) return;
       const ac = e.target.closest("[data-accent-set]"); if (ac) { S().accent = ac.dataset.accentSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const th = e.target.closest("[data-theme-set]"); if (th) { S().theme = th.dataset.themeSet; Store.commit(); applyTheme(); this.paint(); this.openSheet(); return; }
       const sn = e.target.closest("[data-snd-set]"); if (sn) { S().muted = sn.dataset.sndSet === "off"; Store.commit(); Sound.paint(); if (!S().muted) Sound.play("good"); this.paint(); this.openSheet(); return; }
@@ -28,7 +30,7 @@ const Chrome = {
       if (i < 0 || (e.shiftKey ? i === 0 : i === f.length - 1)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     });
     let tick = false;
-    window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const h = document.getElementById("h2inst"); document.documentElement.classList.toggle("mini", scrollY > 56); }); }, { passive: true });
+    window.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; document.documentElement.classList.toggle("mini", scrollY > 56); ScrollHeader.mark(); }); }, { passive: true });
   },
   openSheet() {
     const first = this.els.sheet.hidden, nm = x => (x.getAttribute("aria-label") || "").split(":")[0]; if (first) this.opener = document.activeElement;
@@ -65,6 +67,6 @@ const Chrome = {
       + `<div class="sbot"><button class="tgl" data-snd="1" aria-label="${Sound.on() ? "Mute sound" : "Turn sound on"}">${Sound.on() ? LICO.sndOn : LICO.sndOff}</button><button class="tgl" data-tgl="1" aria-label="${themeNow() === "dark" ? "Switch to light mode" : "Switch to dark mode"}">${themeNow() === "dark" ? SUN : MOON}</button><button class="tgl" data-settings="1" aria-label="Settings">${GEAR}</button><span class="chip">Days played <b>${daysPlayed()}</b></span></div>`;
     const date = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
     this.els.stat.innerHTML = `<span class="eyebrow">Status · ${date}</span>${ringGlobe(frac, 200)}<div class="readout"><b>SKILL READOUT · 7 DAYS</b><div class="bars">${CATS.map(c => { const n = weekPlays(id => (gameById(id) || {}).cat === c.k); return `<span>${c.name}</span><i style="--w:${Math.min(100, n / 7 * 100)}%"></i><em>${n}/7</em>`; }).join("")}</div></div><div class="three"><div class="stat"><b>${daysPlayed()}</b><span>days played</span></div><div class="stat"><b>${weekPlays(() => true)}</b><span>this week</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzles</span></div></div><button class="btnC" data-g="${next.id}">${doneN === picks.length ? "PLAY AGAIN" : "START NEXT"} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`;
-    this.els.mini.innerHTML = `${ringGlobe(frac, 34)}<b>${doneN}/${picks.length}<small>today</small></b>${miniMeters()}`;
+    ScrollHeader.paint(this.els.mini, doneN, picks.length);
   }
 };

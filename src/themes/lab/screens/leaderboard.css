@@ -14,11 +14,17 @@ html:root .lbwho button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 html:root .lbwho button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;border-radius:2px;background:var(--red)}
 html:root .lbwho button:focus-visible{outline:2px solid var(--red);border-radius:6px}
 html[data-theme="dark"] .lbseg button[aria-pressed="true"]{background:#44444D}
-/* today's six: the plates */
-html:root .tdhead{padding:4px 12px 8px}
-html:root .tdhead span{display:grid;justify-items:center}
+/* today's six: your own plate is graphite, everyone else is a quiet line (no box) */
+html:root .tdhead{padding:8px 12px 4px;align-items:start}
+html:root .tdhead span{display:grid;justify-items:center;gap:6px;min-width:0}
+html:root .tdhead b{max-width:100%;text-align:center;font:600 11px/13px var(--f-body,inherit);font-variation-settings:"wdth" 78;color:var(--muted)}
 html:root .tdhead .tdico{width:32px;height:32px;color:var(--ink)}
-html:root .tdrows{margin:0}
+html:root .tdrows{margin:0;gap:0}
+html:root .tdline{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;--pm:var(--muted);--plate-ink:var(--ink)}
+html:root .tdline+.tdline{border-top:1px solid var(--line)}
+html:root .tdline .tdc em{display:none}
+html:root .tdline .tdc b{font-weight:500;color:var(--muted)}
+html:root .tdline .tdc b.win{font-weight:800;color:var(--ink)}
 html:root .tdrows .tdc .tdico,html:root .tdempty .tdico{display:none}
 html:root .tdplate{background:var(--tile);border-radius:var(--r);padding:10px 12px 12px;gap:10px;--pm:var(--tile-muted)}
 html:root .tdp{justify-content:flex-start;align-items:center;gap:10px}
@@ -28,8 +34,8 @@ html:root :is(.tdp,.lbrows) .nm em{font:600 13px var(--f-body,inherit);text-tran
 html:root .tdp .av{margin-left:auto;display:flex;align-items:center;gap:8px;font:400 12px var(--f-body,inherit);white-space:nowrap}
 html:root .tdp .av b{margin:0;font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 112}
 html:root .tdc{gap:6px}
-html:root .tdc b{font-size:17px}
-html:root .tdc i{height:4px}
+html:root .tdc b{font:700 17px/1.1 var(--f-body,inherit);font-feature-settings:"tnum"}
+html:root .tdc em{font:400 12px/1.2 var(--f-body,inherit)}
 html:root .lbmsg b{font-family:inherit}
 html:root .lbboard .lbmsg{margin:12px 4px 0;font-size:13px;color:var(--muted)}
 /* one game: the ranking, a list you only read, so no box */
@@ -40,7 +46,7 @@ html:root .lbrows li{grid-template-columns:34px minmax(0,1fr) auto;min-height:60
 html:root .lbrows .rk{font:900 24px/1 var(--f-wide)!important;font-variation-settings:"wdth" 112!important;color:var(--muted)}
 html:root .lbrows li:nth-child(-n+3) .rk{color:var(--ink)!important}
 html:root .lbrows .bs{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em}
-html:root .lbrows li.me{background:var(--tile);color:var(--tile-ink);border-radius:var(--r);border-color:transparent!important;box-shadow:inset 0 0 0 2px var(--red);--pm:var(--tile-muted)}
+html:root .lbrows li.me{border-bottom:0!important;background:var(--tile);color:var(--tile-ink);border-radius:var(--r);border-color:transparent!important;box-shadow:inset 0 0 0 2px var(--red);--pm:var(--tile-muted)}
 html:root .lbrows li.me :is(.rk,.bs){color:var(--tile-ink)!important}
 /* friends, then your own name and code */
 html:root .lbc{border:0;border-radius:var(--r);padding:16px}
@@ -66,5 +72,5 @@ html:root .mc.no b{font-size:17px;line-height:30px;letter-spacing:0}
 html:root .mc span{font-size:13px;color:var(--tile-muted)}
 html:root .lbnote{display:grid;gap:12px;padding:0}
 html:root .lbnote p{margin:0;font-size:15px;line-height:1.45;color:var(--muted);text-wrap:pretty}
-html:root .lbnote .lbbtn{height:56px;margin:4px 0 0;font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118}
+html:root .lbnote .lbbtn{height:60px;margin:4px 0 0;font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118}
 @media (max-height:700px){html:root .mc{padding:8px 0;gap:6px}html:root .mine{padding:16px 12px 8px}html:root .mico{width:38px;height:38px}}

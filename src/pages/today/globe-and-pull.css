@@ -7,14 +7,6 @@ html,body{overscroll-behavior-y:none}
 /* pull-down progress bar */
 html.lay-d #minibar{background:var(--panel)!important;backdrop-filter:none;-webkit-backdrop-filter:none;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 html.mini[data-scr="home"] #minibar,html.mini[data-scr="games"] #minibar{visibility:visible;transition:transform .35s var(--ease),visibility 0s}
-#minibar>b{display:grid;line-height:1;gap:3px;font-size:18px!important}
-#minibar>b small{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-variation-settings:normal}
-#minibar .mm{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-width:0}
-#minibar .mm div{display:grid;grid-template-columns:1fr auto;gap:4px 2px;align-items:center;min-width:0}
-#minibar .mm span{font:500 11px var(--f-mono)!important;color:var(--muted);letter-spacing:.02em;width:auto!important}
-#minibar .mm em{font:600 11px var(--f-mono);font-style:normal;color:var(--ink);text-align:right}
-#minibar .mm i{grid-column:1/3;display:block;height:4px;border-radius:2px;background:var(--track);position:relative;overflow:hidden}
-#minibar .mm i::before{content:"";position:absolute;inset:0;width:var(--w);min-width:0;background:var(--red)}
 /* living globe: meridians turn, a satellite orbits the ring */
 .gsv.liv ellipse[ry="40"]{display:none}
 .gsv .mer{transform-box:view-box;transform-origin:50px 50px;animation:x61mer 9s linear infinite}
