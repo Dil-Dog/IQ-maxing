@@ -1,10 +1,9 @@
 /* ABOUT THIS FILE
-   Hardware-style Settings controls.
+   Settings controls: the slide switches and the row of accent colors.
 */
 
 (() => {
   const AC = [["red", "Red", "#E5242C"], ["orange", "Orange", "#CF4F0B"], ["green", "Green", "#16794A"], ["teal", "Teal", "#0F766E"], ["navy", "Navy", "#1E3A8A"], ["violet", "Violet", "#6D28D9"], ["magenta", "Magenta", "#BE1F67"]];
-  const SWEEP = 270, A0 = -135, ang = i => A0 + i * SWEEP / (AC.length - 1);
   const mem = window.__hw = window.__hw || {};
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
   // whole-app crossfade (View Transitions where supported, instant otherwise)
@@ -26,34 +25,23 @@
       // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
       fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }, 240); };
   }
-  function dial(row) {
+  // the seven colors in a row: tap one and the whole app fades to it
+  function swatches(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
     const cur = Math.max(0, AC.findIndex(a => a[0] === (S().accent || "red")));
-    const d = document.createElement("div"); d.className = "hdial";
-    const R = 66, C = 78;
-    d.innerHTML = `<div class="face" role="radiogroup" aria-label="Accent color">${AC.map(([k, n, c], i) => { const a = ang(i) * Math.PI / 180; return `<button type="button" class="tick" role="radio" aria-checked="${i === cur}" aria-label="${n}" data-i="${i}" style="left:${(C + R * Math.sin(a)).toFixed(1)}px;top:${(C - R * Math.cos(a)).toFixed(1)}px;--c:${c}"><i></i></button>`; }).join("")}<div class="knob" aria-hidden="true"><span class="ind"></span></div></div><div class="read"><b>${AC[cur][1]}</b><small>${String(cur + 1).padStart(2, "0")} / ${String(AC.length).padStart(2, "0")}</small></div>`;
+    const d = document.createElement("div"); d.className = "swts"; d.dataset.name = AC[cur][1]; d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", "Accent color");
+    d.innerHTML = AC.map(([k, n, c], i) => `<button type="button" role="radio" aria-checked="${i === cur}" aria-label="${n}" style="--c:${c}"><i></i></button>`).join("");
     seg.after(d);
-    const ind = d.querySelector(".ind"), rd = d.querySelector(".read b"), rs = d.querySelector(".read small");
-    const was = mem.dial; if (was !== undefined && was !== cur && !matchMedia("(prefers-reduced-motion: reduce)").matches) settle(ind, "transform", `rotate(${ang(was)}deg)`, `rotate(${ang(cur)}deg)`); else ind.style.transform = `rotate(${ang(cur)}deg)`;
-    mem.dial = cur;
-    const pick = i => { if (i === cur) return;
-      ind.style.transform = `rotate(${ang(i)}deg)`; rd.textContent = AC[i][1]; rs.textContent = `${String(i + 1).padStart(2, "0")} / ${String(AC.length).padStart(2, "0")}`;
-      d.querySelectorAll(".tick").forEach(t => t.setAttribute("aria-checked", String(+t.dataset.i === i))); mem.dial = i;
+    d.querySelectorAll("button").forEach((b, i) => b.onclick = () => { if (b.getAttribute("aria-checked") === "true") return;
+      d.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+      const nm = document.querySelector("#sheet .cname"); if (nm) nm.textContent = AC[i][1];
       try { SFX.p("ui.pick"); } catch (e) {}
-      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 320); };
-    d.querySelectorAll(".tick").forEach(t => t.onclick = () => pick(+t.dataset.i));
-    // drag the knob: snaps to the nearest detent, picks on release; a plain tap steps to the next color
-    const face = d.querySelector(".face"), knob = d.querySelector(".knob"); let drag = null;
-    const at = e => { const r = face.getBoundingClientRect(), x = e.clientX - r.left - C, y = e.clientY - r.top - C; let a = Math.atan2(x, -y) * 180 / Math.PI; a = Math.max(A0, Math.min(A0 + SWEEP, a)); return Math.round((a - A0) / (SWEEP / (AC.length - 1))); };
-    knob.style.pointerEvents = "auto";
-    knob.addEventListener("pointerdown", e => { drag = { i: cur, moved: false, x: e.clientX, y: e.clientY }; knob.setPointerCapture(e.pointerId); d.classList.add("drag"); });
-    knob.addEventListener("pointermove", e => { if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.moved = true; if (!drag.moved) return; const i = at(e); if (i !== drag.i) { drag.i = i; ind.style.transform = `rotate(${ang(i)}deg)`; rd.textContent = AC[i][1]; rs.textContent = `${String(i + 1).padStart(2, "0")} / ${String(AC.length).padStart(2, "0")}`; try { SFX.p("ui.tab"); } catch (er) {} } });
-    knob.addEventListener("pointerup", () => { if (!drag) return; d.classList.remove("drag"); const mv = drag.moved, i = mv ? drag.i : (cur + 1) % AC.length; drag = null; mem.dial = mv ? i : cur; if (mv && i === cur) { ind.style.transform = `rotate(${ang(cur)}deg)`; rd.textContent = AC[cur][1]; } pick(i); });
+      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 160); });
   }
   const o = Chrome.openSheet;
   Chrome.openSheet = function () { o.apply(this, arguments); const sh = document.getElementById("sheet");
     sh.querySelectorAll(".srow").forEach(row => {
-      if (row.querySelector("[data-accent-set]")) dial(row);
+      if (row.querySelector("[data-accent-set]")) swatches(row);
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"], { two: 1 });
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);

@@ -23,18 +23,18 @@ html:root .tdrows{margin:0;gap:0}
 html:root .tdline{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;--pm:var(--muted);--plate-ink:var(--ink)}
 html:root .tdline+.tdline{border-top:1px solid var(--line)}
 html:root .tdline .tdc em{display:none}
-html:root .tdline .tdc b{font-weight:500;color:var(--muted)}
-html:root .tdline .tdc b.win{font-weight:800;color:var(--ink)}
+/* bold = the day's best score in that game, on every row, yours too */
+html:root .tdc b.win{font-weight:800;color:var(--plate-ink)}
 html:root .tdrows .tdc .tdico,html:root .tdempty .tdico{display:none}
-html:root .tdplate{background:var(--tile);border-radius:var(--r);padding:10px 12px 12px;gap:10px;--pm:var(--tile-muted)}
+html:root .tdplate{background:var(--tile);border-radius:var(--r);padding:10px 12px 12px;gap:10px;--pm:var(--tile-muted);--plate-ink:var(--tile-ink)}
 html:root .tdp{justify-content:flex-start;align-items:center;gap:10px}
 html:root .tdp .rk{flex:none;min-width:26px;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;padding-left:4px}
-html:root .tdp .nm{font:800 17px/1.2 var(--f-wide);font-variation-settings:"wdth" 112}
+html:root :is(.tdp,.lbrows) .nm{font:700 17px/1.2 var(--f-body,inherit);text-transform:none;letter-spacing:0}
 html:root :is(.tdp,.lbrows) .nm em{font:600 13px var(--f-body,inherit);text-transform:none;letter-spacing:0;color:var(--pm,var(--muted));margin-left:4px}
 html:root .tdp .av{margin-left:auto;display:flex;align-items:center;gap:8px;font:400 12px var(--f-body,inherit);white-space:nowrap}
 html:root .tdp .av b{margin:0;font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 112}
 html:root .tdc{gap:6px}
-html:root .tdc b{font:700 17px/1.1 var(--f-body,inherit);font-feature-settings:"tnum"}
+html:root .tdc b{color:var(--pm);font:400 17px/1.1 var(--f-body,inherit);font-feature-settings:"tnum"}
 html:root .tdc em{font:400 12px/1.2 var(--f-body,inherit)}
 html:root .lbmsg b{font-family:inherit}
 html:root .lbboard .lbmsg{margin:12px 4px 0;font-size:13px;color:var(--muted)}
@@ -51,10 +51,18 @@ html:root .lbrows li.me :is(.rk,.bs){color:var(--tile-ink)!important}
 /* friends, then your own name and code */
 html:root .lbc{border:0;border-radius:var(--r);padding:16px}
 html:root :is(.lbc,.lbjoin,.lbnote) h3{margin:0;font:900 22px/1.1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase}
-html:root .lbme{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin:4px 0 -8px;border-top:1px solid var(--line);padding-top:8px;font-size:15px;color:var(--muted)}
+html:root .lbme{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin:4px 0 0;border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--muted)}
 html:root .lbme b{color:var(--ink)}
-html:root .lbcode{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-html:root .lbcode code{font-size:17px;color:var(--ink)}
+html:root .lbcode{display:flex;align-items:baseline;gap:8px;grid-column:1}
+html:root .lbcode code{font:600 17px/1.2 var(--f-mono);letter-spacing:.06em;color:var(--ink);-webkit-user-select:all;user-select:all}
+html:root .lbme .lbbtn{grid-column:2;grid-row:1/span 2}
+html:root .lbme .lbm:not(:empty){grid-column:1/-1;margin-top:8px}
+/* words and numbers in the reading face; only a friend code keeps the typewriter one */
+html:root .lbform input{font-family:var(--f-body,inherit)}
+html:root .lbform input[name=c]:not(:placeholder-shown){font-family:var(--f-mono);letter-spacing:.06em}
+html:root :is(.olline b,.olfoot b,.cmpsum b,.cv b,.cv i,.cmphd span){font-family:var(--f-body,inherit);font-variant-numeric:tabular-nums;letter-spacing:0}
+html:root .cv i{font-size:11px}
+html:root .cmphd span{font-size:13px;text-transform:none}
 html:root .lbjoin{display:grid;gap:12px}
 html:root .lbjoin input{background:var(--panel)}
 html:root .lbjoin p{margin:0;font-size:13px;color:var(--muted)}

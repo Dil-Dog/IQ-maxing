@@ -6,9 +6,9 @@ html:root .trp{grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px}
 html:root .trc{grid-template-columns:minmax(0,1fr);gap:0;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--tile);color:var(--tile-ink);--ink:var(--tile-ink)}
 /* the picture is drawn wider than the plate, so the hands fill it; the gap keeps its own measurements in % */
 html:root .trc .gap{width:176%;margin-left:-26%;aspect-ratio:670/187;border-radius:0}
-html:root .trc .gap img{top:0;max-width:none}
-html:root .trc .gap .gm{top:77%;height:2px}
-html:root .trc.sealed .gap{width:124%;margin-left:-10%}
+html:root .trc .gap img{max-width:none}
+html:not([data-skin="greek"]) .trc .gap{aspect-ratio:670/158}
+html:not([data-skin="greek"]) .trc.sealed .gap{width:138%;margin-left:-16%}
 html:root .trc .tin{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 20px 16px}
 html:root .trc h3{font-size:min(44px,calc((100vw - 72px)/8.05));line-height:.8;letter-spacing:-.03em;color:var(--tile-ink);white-space:nowrap}
 html:root .trc .say{margin:0;font-size:15px;line-height:1.45;color:var(--tile-ink);text-wrap:pretty}
@@ -21,12 +21,11 @@ html:root .trc :is(.start,.pv):focus-visible{outline:2px solid #fff;outline-offs
 html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:var(--tile-muted);-webkit-tap-highlight-color:transparent}
 html:root .trc .pv b{margin-left:auto;font-weight:600;color:var(--tile-ink)}
 html:root .trc .pv svg{width:7px;height:12px}
-html:root .trc blockquote{font-size:17px;line-height:1.25;text-transform:none;color:var(--tile-ink)}
 /* before it opens: how far along you are */
 html:root .trc .far{float:left;margin-right:14px;font:900 44px/44px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em}
 html:root .trc .need{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 html:root .trc .need li{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:baseline;font-size:15px}
-html:root .trc .need b{font:600 15px var(--f-mono)}
+html:root .trc .need b{font-weight:700;font-variant-numeric:tabular-nums}
 html:root .trc .need em{font-style:normal;font-weight:400;color:var(--tile-muted)}
 html:root .trc .need i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(255,255,255,.16) 0)}
 /* the next trial: one quiet line */
@@ -34,3 +33,11 @@ html:root .trghost{display:flex;align-items:center;gap:10px;height:56px;padding:
 html:root .trghost svg{width:18px;height:18px}
 html:root .trghost b{font-size:15px;font-weight:800}
 html:root .trghost span{margin-left:auto;font:400 13px var(--f-body,inherit);text-transform:none}
+/* cleared: the six rounds that did it */
+html:root .trc .wins{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}
+html:root .trc .wins li{display:grid;justify-items:center;gap:8px;min-width:0;text-align:center;font-size:13px;color:var(--tile-muted)}
+html:root .trc .wins svg{width:40px;height:40px;color:var(--tile-ink)}
+html:root .trc .wins b{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;color:var(--tile-ink)}
+/* once cleared, another go is only an option, so it is not the red one */
+html:root:not(#x) .trc .start.again{background:none;box-shadow:inset 0 0 0 2px var(--tile-ink);color:var(--tile-ink)}
+@media (max-height:700px){html:root .trc .wins{gap:14px 8px;margin:0}html:root .trc .wins li{gap:6px}html:root .trc .wins svg{width:32px;height:32px}html:root .trc .start{height:52px;line-height:52px}}

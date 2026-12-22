@@ -42,7 +42,7 @@
     const m = me(); if (!m) return "";
     return `<div class="lbc" id="lbfr"><h3>Friends</h3><div class="lbchips"></div>
       <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form><small class="lbm" aria-live="polite"></small>
-      <div class="lbme" id="lbyou"><span>You play as <b>${esc(m.name)}</b></span><button type="button" class="lbcode" data-lb="copy" aria-label="Copy my friend code ${esc(m.code)}"><span>Your code</span><code>${esc(m.code)}</code></button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div></div>`;
+      <div class="lbme" id="lbyou"><span>You play as <b>${esc(m.name)}</b></span><span class="lbcode"><span>Your code</span><code>${esc(m.code)}</code></span><button type="button" class="lbbtn" data-lb="share">${navigator.share ? "Share" : "Copy"}</button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div></div>`;
   }
   const justNum = (k, v) => { const s = String(fmt(k, v)), m = s.match(/-?\d[\d.,:]*/); return m ? m[0] : s; }; // just the number: units sit in the profile
   const short = g => g.name.replace(/^The /, "");
@@ -200,9 +200,11 @@
     const t = e.target.closest("#lbboard [data-t]"); if (t) { B.tab = t.dataset.t; document.querySelectorAll("#lbboard [data-t]").forEach(b => b.setAttribute("aria-pressed", b === t)); paintList(); return; }
     const a = e.target.closest("[data-lb]"); if (!a) return;
     if (a.dataset.lb === "retry") { a.textContent = "Trying…"; up = null; pingP = ping(); await pingP; if (here()) renderBoards(); return; }
-    if (a.dataset.lb === "copy") {
+    if (a.dataset.lb === "share") {
       const s = document.querySelector("#lbyou .lbm"), say = x => { if (s) s.textContent = x; };
-      try { await navigator.clipboard.writeText(me().code); say("Copied. Send it to a friend."); } catch (err) { say("Your code is " + me().code); }
+      // the phone's share sheet; without one (or if it fails) the code goes to the clipboard
+      if (navigator.share) try { await navigator.share({ text: `Add me on IQ Maxing. My friend code is ${me().code}`, url: HOME_URL }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(me().code); say("Copied. Send it to a friend."); } catch (err) { say("Couldn't copy. Hold the code to select it."); }
     }
   });
   function openBoard(key) { if (key) { B.key = key; B.view = "game"; } B.tab = "all"; if (location.hash === "#boards") App.route(); else location.hash = "boards"; }

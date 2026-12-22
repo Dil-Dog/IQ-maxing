@@ -6,9 +6,11 @@
    Trials page with Trial 01 "Greatness" (gap card, Dylan pick): opens at 10 days played (any days, not in a row; a 10-day streak until v169) + 100 rounds (300 until v114) + every skill at Level 1 (Level 3 until v157, 5 until v115)
    (a skill gains a level every 10 rounds, 8 until v157); the trial = one round from each skill, back to back,
    each at or above your own median for that game; clearing it will unlock a new theme (not made yet, shown as "coming soon"). */
+@include pages/trials/trial-facts.js
 (() => {
   const GOAL = { days: 10, rounds: 100, lvl: 1, per: 10 };
-  const IMG = { g: "data:image/webp;base64,{{base64 assets/trials/hands.webp}}" };
+  // the Creation hands, cut out and redrawn as dots of light (from assets/trials/hands.webp), one picture each so the space between them is real
+  const IMG = { l: "data:image/webp;base64,{{base64 assets/trials/hand-left.webp}}", r: "data:image/webp;base64,{{base64 assets/trials/hand-right.webp}}" };
   const WREATH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4A8 8 0 0 1 5.4 6.6M13.4 20.4A8 8 0 0 0 18.6 6.6"/><path d="M8.0 5.1Q10.1 3.9 9.8 1.5Q7.6 2.7 8.0 5.1zM4.7 8.6Q5.8 6.4 4.2 4.7Q3.1 6.8 4.7 8.6zM4.1 13.4Q3.8 11.0 1.4 10.5Q1.7 12.9 4.1 13.4zM6.1 17.4Q4.5 15.5 2.2 16.4Q3.8 18.2 6.1 17.4zM16.0 5.1Q13.9 3.9 14.2 1.5Q16.4 2.7 16.0 5.1zM19.3 8.6Q18.2 6.4 19.8 4.7Q20.9 6.8 19.3 8.6zM19.9 13.4Q20.2 11.0 22.6 10.5Q22.3 12.9 19.9 13.4zM17.9 17.4Q19.5 15.5 21.8 16.4Q20.2 18.2 17.9 17.4z" fill="currentColor" stroke-width="1"/></svg>`;
   const HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`;
   const LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
@@ -118,14 +120,19 @@
   function renderTrials() {
     const P = prog(), t = TR(), open = isOpen(P), done = t.g1 && t.g1.done;
     const gap = done ? 0 : ((1 - (open ? 1 : P.p)) * 26).toFixed(1);
-    const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.g}" alt=""><img class="r" src="${IMG.g}" alt="The hands from The Creation of Adam, apart"><span class="gm"></span></div>`;
+    const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.l}" alt=""><img class="r" src="${IMG.r}" alt="The hands from The Creation of Adam${+gap === 0 ? ", touching" : ", apart"}"><span class="gm"></span></div>`;
     const bar = (l, v, m) => `<li><span>${l}</span><b>${Math.min(v, m)}<em> of ${m}</em></b><i style="--f:${Math.min(1, v / m)}"></i></li>`;
-    const body = done ? `<blockquote>Greatness comes through discipline</blockquote><p class="say">Cleared ${fmtDate(done)}. The reward is yours to keep.</p>`
+    const six = `<div class="six" aria-hidden="true">${CATS.map(c => `<span>${catIco(c.k)}${c.name}</span>`).join("")}</div>`;
+    const wins = done && trialRounds(done), step = !open && !done && gapStep(P.skills, P.total, GOAL);
+    const body = done ? `<p class="say">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
+        ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
+        ${t.last && !t.last.cleared && t.last.at > done ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start again">Take it again</button>`
       : open ? `<p class="say">Six rounds in a row, one from each skill. Match your usual score or better every time.</p>
-        <div class="six" aria-hidden="true">${CATS.map(c => `<span>${catIco(c.k)}${c.name}</span>`).join("")}</div>
+        ${six}
         ${t.last && !t.last.cleared ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start pri">Start the trial</button>`
-      : `<p class="say"><b class="far">${pct(P.p)}</b>The gap closes as you train. The trial opens when the fingers touch.</p>
-        <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>`;
+      : `<p class="say"><b class="far">${pct(P.p)}</b>The gap closes as you train. At 100% the trial opens.</p>
+        <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>
+        ${step.note ? `<p class="say last">${step.note}</p>` : ""}${step.id ? `<button class="start step" data-id="${step.id}">${step.label}</button>` : ""}`;
     const card = `<article class="grc trc ${done ? "done" : open ? "open" : "sealed"}">${art}<div class="tin"><h3>Greatness</h3>${body}</div>
         <button class="pv"><span>Reward</span><b>Greek theme</b><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
     $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span>${gearKey()}</div><section class="trp">${card}
@@ -135,6 +142,7 @@
     $("#app").onclick = e => {
       if (navClick(e)) return;
       if (e.target.closest(".pv")) comingSoon();
+      else if (e.target.closest(".step")) { const b = e.target.closest(".step"); if (b.dataset.id === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(b.dataset.id, b); }
       else if (e.target.closest(".start")) startRun();
     };
   }
