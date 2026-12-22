@@ -18,7 +18,7 @@ html[data-skin]:not(#x) :is(.plate,.seq,.vq.veq){background:var(--c-bandd) 0 8px
 html[data-skin]:not(#x) :is(.plate,.seq,.vq.veq) *{color:inherit}
 html[data-skin]:not(#x) .plate{font-family:"Cinzel",Georgia,serif!important;text-shadow:0 1px 0 #fff}
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span){background:var(--wear,none),var(--c-plaque)!important;color:#2F2920!important;font-family:"Cinzel",Georgia,serif!important;font-weight:800!important;box-shadow:inset 0 -5px 0 #A39884!important}
-html[data-skin]:not(#x) .skt:nth-child(n){padding-top:22px!important;background:var(--c-band) 0 6px/16px 10px repeat-x,var(--wear,none),var(--c-block)!important}
+html[data-skin]:not(#x) .skt:nth-child(n){padding-top:22px!important;background:var(--c-band) 0 6px/16px 10px repeat-x,var(--c-block)!important}
 
 /* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today */
 html[data-skin][data-scr="home"]:not(#x) .pk{--c-tile:#4FA83A;--c-edge:#367C25;--c-tile-mute:#E3F5DA;--c-tacc:#1F5FB8;--red:#1F5FB8;--red-hi:#1F5FB8;--muted:#E3F5DA;
@@ -27,9 +27,6 @@ html[data-skin][data-scr="home"]:not(#x) .pk{--c-tile:#4FA83A;--c-edge:#367C25;-
 
 /* Dylan 2026-11-29: animated scenes (clouds, birds, swaying trees and grass, pennants); static copies when the device asks for less motion */
 @media (prefers-reduced-motion:reduce){html[data-skin]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static.svg}}")}}
-
-/* game rows in All games: worn stone too (cracks, chips and moss from wear.js) */
-html[data-skin]:not(#x) .grow{background:var(--wear,none),var(--panel)!important}
 
 /* Dylan 2026-11-29 ("the font here hasn't changed"): body text in a classical serif too, Cinzel for small labels */
 html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Georgia,serif;--f-mono:"Alegreya",Georgia,serif}

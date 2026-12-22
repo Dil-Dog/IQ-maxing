@@ -12,4 +12,4 @@ html[data-skin]:not(#x) .h2inst .stat span{white-space:nowrap;letter-spacing:.04
 html[data-skin]:not(#x) .h2inst{max-width:100%;overflow:hidden}
 @media (max-width:380px){html[data-skin]:not(#x) .h2inst{gap:6px!important}html[data-skin]:not(#x) .h2inst .rg{display:none}html[data-skin]:not(#x) .h2inst .instr{grid-template-columns:1fr}}
 @media (min-width:1000px){html[data-skin]:not(#x) .h2inst{margin-bottom:26px}}
-@media (min-width:1000px){html[data-skin]:not(#x) .skt b{font-size:11px!important}html[data-skin]:not(#x) .gkban{height:312px!important}}
+@media (min-width:1000px){html[data-skin]:not(#x) .skt b{font-size:11px!important}html[data-skin]:not(#x) .gkban{height:200px!important}}
