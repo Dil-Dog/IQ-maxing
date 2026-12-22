@@ -16,7 +16,8 @@ Object.assign(CC_LES_OPEN, {
       ["Bc4", "Develop and hit the d5 knight."], ["Nb6", "The knight steps back and hits your bishop."],
       ["Bb5", "Move with a purpose: pin the c6 knight to the king."], ["dxe5", "Black takes."],
       ["Nxe5", "Take back with the knight. Now two pieces attack the pinned knight."],
-      ["Bd7", "Black breaks the pin. Castle next. Your knight on e5 stands well, and your king will be safe."],
+      ["Bd7", "Black breaks the pin."],
+      ["Nxd7", "Trade knight for bishop before you castle. If you castle at once, Black takes your knight on e5 and wins a piece. Next, play Nc3, and then castle."],
     ] },
     { n: "Black plays d5", m: [
       ["e4", "Take the center."], ["c5", "The Sicilian."], ["c3", "Get ready for d4."],
@@ -131,7 +132,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nc6", "Black develops and hits e5."], ["Nf3", "Guard e5."], ["Bg4", "Black pins the knight that guards e5."],
       ["c3", "Get ready for b4, to hold on to your c5 pawn."], ["e6", "Black attacks c5 with the bishop."],
       ["Be3", "Guard c5."], ["Bxf3", "Black takes the guard of e5."], ["Qxf3", "Take back."],
-      ["Nxe5", "Black wins a pawn and hits your queen."],
+      ["Nxe5", "Black wins the pawn back and hits your queen."],
       ["Bb5+", "Check first, and your queen gets time to move. You still have both bishops, and your pieces come out faster."],
     ] },
   ] },

@@ -43,7 +43,7 @@ const CC_LES = [
   { id: "kingsgambit", u: "openings", n: "King's Gambit", d: "2.f4. Give a pawn to rip open the f-file.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "evans", u: "openings", n: "Evans Gambit", d: "The Italian with 4.b4. A pawn for a fast attack.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "bishopsopening", u: "openings", n: "Bishop's Opening", d: "2.Bc4. Aim at f7 before anything else.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
-  { id: "danish", u: "openings", n: "Danish Gambit", d: "2.d4. Open the center at once, or give pawns for speed.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
+  { id: "danish", u: "openings", n: "Danish Gambit", d: "2.d4. Give pawns for speed, or just take back with the queen.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "ponziani", u: "openings", n: "Ponziani Opening", d: "3.c3. Get ready to build a big center.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "slowitalian", u: "openings", n: "The slow Italian", d: "The Italian with d3 and c3. Build first, attack later.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
   { id: "opensicilian", u: "openings", n: "Open Sicilian", d: "Nf3 and d4 against the Sicilian, for a sharp attacking game.", look: "Look for checks, captures and threats first. Games out of this opening often hinge on one." },
