@@ -10,10 +10,18 @@
     const lesDone = id => !!(C.les && C.les[id] && C.les[id].p);
     const lesPassed = () => CC_LES.filter(l => lesDone(l.id)).length;
     // the coach's pick: a lesson about what your own games keep getting wrong, else the next one in the course
-    const CC_LES_FOCUS = { hang: ["safe", "hanging", "value", "trapped"], tactic: ["fork", "pin", "skewer", "discovered", "removedef"], king: ["backrank", "defense", "perpetual"], opening: ["opening", "castle", "f7"], endgame: ["queenmate", "rookmate", "kpawn", "opposition", "passed", "rook", "lucena"], calc: ["mate2", "removedef", "zwischen", "mate3"] };
+    // for each habit, the lessons that work on it, from basic to harder (an id that isn't in the course is passed over)
+    const CC_LES_FOCUS = {
+      hang: ["safe", "hanging", "value", "attacktwice", "takeback", "bait", "trapped"],
+      tactic: ["fork", "pin", "cct", "knightforks", "queenforks", "skewer", "pawnforks", "discovered", "removedef", "breakpin", "deflect", "overload", "backrankwins", "decoy", "double", "zwischen", "sac"],
+      king: ["backrank", "castle", "queenhelp", "defense", "backrankwins", "perpetual", "prevent", "counterattack", "giveback"],
+      opening: ["opening", "center", "castle", "queenearly", "scholar", "f7", "traps", "centerking"],
+      endgame: ["queenmate", "rookmate", "kpawn", "activeking", "opposition", "passed", "rook", "rookpawn", "connected", "outsidepasser", "pawnrace", "queen", "lucena", "minor", "rookvpawns", "queenvpawn", "zugzwang", "oppbishops", "triangulation", "breakthrough"],
+      calc: ["cct", "mate2", "removedef", "bait", "worstpiece", "overload", "zwischen", "quiet", "mate3"],
+    };
     // (one at your own level first, never one above it), then the next lesson on your level's path, then the levels below it, then anything left
     function lesNext() {
-      const me = ccLesLvFor(myElo()), f = focus(), left = f ? (CC_LES_FOCUS[f.k] || []).filter(id => !lesDone(id) && ccLesLvOf(id).top <= me.top) : [];
+      const me = ccLesLvFor(myElo()), f = focus(), left = f ? (CC_LES_FOCUS[f.k] || []).filter(id => ccLes(id) && !lesDone(id) && ccLesLvOf(id).top <= me.top) : [];
       const want = left.find(id => ccLesLvOf(id) === me) || left[0];
       if (want) return { l: ccLes(want), why: f };
       const order = [me].concat(CC_LES_LVS.filter(v => v !== me && v.top < me.top).reverse(), CC_LES_LVS);
