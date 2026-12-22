@@ -37,8 +37,8 @@ function ccLesQuiet(fen, mv, best, ply) {
   const pb = g0.get(best.slice(0, 2)), to = best.slice(2, 4), rel = r => c === "w" ? r : 7 - r;
   // the better move hit f7 / f2 early
   if (ply < 24 && to === (c === "w" ? "f7" : "f2")) return "f7";
-  // the better move checks a king with no pawns around it
-  if (gb.in_check() && cqShield(g0, o) === 0) return "exposed";
+  // the better move checks a king with no pawns around it, while there is a queen to hunt it with
+  if (gb.in_check() && cqShield(g0, o) === 0 && fen.split(" ")[0].includes(c === "w" ? "Q" : "q")) return "exposed";
   // the better move pushed a passed pawn
   if (pb.type === "p" && cqPassed(g0, best.slice(0, 2), c) && ply >= 20) return "passedmid";
   // the better move put a rook on the seventh row, or on an open file
