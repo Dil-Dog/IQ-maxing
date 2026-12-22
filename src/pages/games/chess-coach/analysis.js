@@ -79,7 +79,7 @@ async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
     accs[c].push(k === "book" ? 100 : ccAcc(L));
     // coach text
     const san = ccSan(fens[i], movs[i]), bestSan = best[i] ? ccSanN(fens[i], best[i]) : "";
-    const WH = cxWho(c, you, opp), WO = { poss: WH.poss, oppPoss: WH.oppPoss, prev };
+    const WH = cxWho(c, you, opp), WO = { mine, prev };
     let good = best[i] ? ccGood(fens[i], best[i], pv[i], sc[i], WO) : "";
     why.push(good); brief.push(best[i] && best[i] !== movs[i] ? ccBrief(fens[i], best[i], pv[i], sc[i], prev) : "");
     // don't repeat a side's last explanation word for word (long endgames say the same thing every move)
@@ -89,22 +89,24 @@ async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
     if (k === "book") t = `A known opening move${bk && bk.name ? `: the ${bk.name}` : ""}.`;
     else if (k === "brilliant") {
       const bg = ccGood(fens[i], movs[i], pv[i], sc[i], WO);
-      const deep = /^(It's a check|The idea|It gets ready|It trades|It keeps|It attacks|It brings|It takes a share|It puts|It aims|It pushes)/.test(bg);
+      const deep = /^(It takes the \w+ for free|It's a check|The idea|It gets ready|It trades|It keeps|It attacks|It brings|It takes a share|It puts|It aims|It pushes)/.test(bg);
       const L = cxLine(fens[i], pv[i] && pv[i][0] === movs[i] ? pv[i] : [movs[i]], 10);
-      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to checkmate." : L.net >= 1 ? `A few moves later it ${cxWins(L, WH.oppPoss)}.` : "You don't get the piece back right away, but the attack is worth more.";
-      t = `You gave up material on purpose, and it works. ${deep ? pay : bg}`;
+      const pay = ccMate(sc[i]) && sc[i] > 0 ? "It leads to checkmate." : L.net >= 1 ? `It ${cxWins(L, mine ? "the" : "your") || `wins ${CX_MORE}`}. That takes a few moves.` : "The piece doesn't come back right away, but the attack is worth more.";
+      t = `${WH.mover} gave up material on purpose, and it works. ${deep || !bg ? pay : bg}`;
     }
     else if (k === "only") t = `Great move. It's the only good move here. ${good}`;
     else if (k === "best") t = `The best move. ${fresh(good)}`;
+    else if ((k === "strong" || k === "fine") && ccMate(sc[i]) && sc[i] > 0 && ccMateIn(sc[i]) <= 5 && !(ccMate(after) && after > 0))
+      t = ccMateIn(sc[i]) <= 1 ? `Still winning, but ${bestSan} was checkmate.` : `Still winning, but there was checkmate in ${ccMateIn(sc[i])} moves, starting with ${bestSan}.`;
     else if (k === "strong" || k === "fine") t = k === "strong" ? `Excellent. One of the best moves. ${fresh(ccGood(fens[i], movs[i], [movs[i]].concat(pv[i + 1] || []), -sc[i + 1], WO))}` : `A good move, but ${bestSan} was a little stronger. ${fresh(good)}`;
     else {
       // what goes wrong, read off the board and the engine line
-      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { poss: WH.poss, Opp: WH.Opp, oppPoss: WH.oppPoss, prev });
+      const BAD = ccBad(fens[i], movs[i], { pv: pv[i + 1] || [], score: sc[i + 1] }, best[i] ? { u: best[i], pv: pv[i], score: sc[i] } : null, { mine, Opp: WH.Opp, prev });
       let bad = BAD.t;
       // the last move, or the one that let the other side make it: say the game was drawn (v178)
       if (i >= n - 2 && end && wB > 65 && DRAWN[end.why]) bad = DRAWN[end.why];
-      if (k === "miss") bad = `${mine ? opp || (c === "w" ? "Black" : "White") : "You"} just made a mistake, and this move doesn't punish it. ${/ was better:|^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
-      const said = / was better:|^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
+      if (k === "miss") bad = `${WH.other} just made a mistake, and this move doesn't punish it. ${/^There was|was checkmate|was winning/.test(bad) ? "" : bad}`.trim();
+      const said = /^It forgets to take back|^There was checkmate|was checkmate\.$|was winning\.$/.test(bad);
       t = `${bad} ${bestSan && !said ? `${k === "miss" ? "The punishing move was" : "Better was"} ${bestSan}. ${good}` : ""}`;
       badTag[i] = BAD.tag;
       if (mine) {
@@ -137,11 +139,12 @@ async function ccAnalyse(fens, movs, you, prog, live, opp, end) {
   const story = ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans: movs.map((u, i) => ccSan(fens[i], u)), tags, text, ex, why, end });
   return { sc, best, ev, cls, loss, text, why, line, counts, acc, tags, drills, key, turn, opening, story, ex, brief };
 }
-function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex, why, end: fin }) {
+function ccStory({ you, cls, loss, ev, n, opening, acc, key, mineIdx, turn, myBad, sans, tags, text, ex, why, end: fin }) {
   const yv = s => you === "w" ? s : -s, mv = i => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${sans[i]}`;
-  const first = s => { s = ccFirst(s); return /^(It|This|After|Moving|Taking|There|The|Your|Not|A) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+  // the first sentence of a move's comment says what went wrong; a few need the second one too
+  const first = s => { const f = ccFirst(s), r = s.slice(f.length).trim(); return r && /^A small slip|^It allows [^,]*$/.test(f) ? `${f} ${ccFirst(r)}` : f; };
   const parts = [];
-  if (opening) parts.push(`You played the ${opening}.`);
+  if (opening) parts.push(`This was the ${opening}.`);
   const peak = ev.reduce((b, s, i) => yv(s) > yv(ev[b]) ? i : b, 0), low = ev.reduce((b, s, i) => yv(s) < yv(ev[b]) ? i : b, 0);
   const end = yv(ev[n]), res = fin && fin.res, over = fin && fin.why || "";
   // a drawn position scores 0, and so does the one before it when the next move can draw: look back up to two moves (v178)
@@ -151,21 +154,23 @@ function ccStory({ you, cls, ev, n, opening, acc, key, mineIdx, turn, myBad, san
   else if (res === "draw" && last < -250) parts.push("You were losing, but you saved a draw.");
   else if (res === "loss" && end > 250) parts.push(/time/.test(over) ? "You were winning, but your clock ran out." : "You were winning when you resigned.");
   else if (res === "win" && end < -250) parts.push("You were losing on the board, but your opponent's clock ran out.");
-  else if (yv(ev[peak]) > 250 && end < 100) parts.push(`You were clearly better around move ${Math.ceil(peak / 2)}, but the advantage slipped away.`);
-  else if (yv(ev[low]) < -250 && end > -50) parts.push(`You were in trouble around move ${Math.ceil(low / 2)} and fought your way back.`);
+  else if (yv(ev[peak]) > 250 && end < 100) parts.push(`You were clearly better around move ${Math.ceil(peak / 2)}, ${res === "win" ? "then it got close again, but you won" : "but the advantage slipped away"}.`);
+  else if (yv(ev[low]) < -250 && end > -50) parts.push(`You were in trouble around move ${Math.ceil(low / 2)} and fought your way back${res === "loss" ? ", but it wasn't enough" : ""}.`);
   else if (end > 250) parts.push("You took control and kept it.");
   else if (end < -250) parts.push("Your opponent got on top and stayed there.");
   else parts.push("It stayed close for most of the game.");
-  const bl = mineIdx.filter(i => cls[i] === "blunder"), br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only");
+  const bl = mineIdx.filter(i => cls[i] === "blunder");
+  // a plain recapture is nobody's best moment
+  const br = mineIdx.filter(i => cls[i] === "brilliant" || cls[i] === "only" && !/takes back|out of check|gave check/.test(text && text[i] || "")).sort((a, b) => (cls[b] === "brilliant") - (cls[a] === "brilliant") || a - b);
   const miss = mineIdx.filter(i => cls[i] === "miss");
-  if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only move that held"}.`);
-  const worst = bl.length ? bl.slice().sort((a, b) => yv(ev[a]) - yv(ev[a + 1]) - (yv(ev[b]) - yv(ev[b + 1])))[bl.length - 1] : (myBad || [])[0];
+  if (br.length) parts.push(`Your best moment: ${mv(br[0])}${cls[br[0]] === "brilliant" ? ", a sacrifice that works" : ", the only good move"}.`);
+  const worst = bl.length ? bl.slice().sort((a, b) => loss[b] - loss[a])[0] : (myBad || [])[0];
   const theirs = turn != null && !mineIdx.includes(turn);
   // when you punished the slip, say how; otherwise say what the slip allowed
   const hit = theirs && ["best", "only", "brilliant"].includes(cls[turn + 1]), how = hit && why ? ccFirst(why[turn + 1] || "") : "";
   if (hit) parts.push(`The game turned at ${mv(turn)}, and you punished it with ${mv(turn + 1)}.${how ? " " + how : ""}`);
-  else if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}: ${first(text[turn])}`);
-  if (worst != null && text && text[worst]) parts.push(theirs ? `Your costliest move was ${mv(worst)}: ${first(text[worst])}` : `The turning point was ${mv(worst)}: ${first(text[worst])}`);
+  else if (theirs && text && text[turn]) parts.push(`The game turned at ${mv(turn)}. ${first(text[turn])}`);
+  if (worst != null && text && text[worst]) parts.push(theirs ? `Your costliest move was ${mv(worst)}. ${first(text[worst])}` : `The turning point was ${mv(worst)}. ${first(text[worst])}`);
   else if (worst != null) parts.push(`Your costliest move was ${mv(worst)}.`);
   else if (!theirs) parts.push("No big mistakes from you in this one.");
   if (miss.length >= 2) parts.push(`Your opponent slipped ${miss.length} times without being punished. After every enemy move, check whether something just came loose.`);

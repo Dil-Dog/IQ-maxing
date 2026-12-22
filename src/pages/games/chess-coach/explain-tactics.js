@@ -31,7 +31,17 @@ function cxLoose(B, s) {
 function cxPlay(g, u) { return g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); }
 // "knight on e5" when that knight stands on e5 in the position on screen, else just "knight": the line often takes a piece after it has moved (v178)
 const cxNm = x => CC_PN[x.p] + (x.here ? ` on ${x.sq}` : "");
-const cxList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+// two pieces hit at once, biggest first: "king and rook", "two knights". vp = the one that is won, always named
+function cxPair(list, vp) {
+  const rank = (a, b) => "kqrbn".indexOf(a) - "kqrbn".indexOf(b), t = list.map(x => x.p).sort(rank), i = Math.max(0, t.indexOf(vp)), two = [t[i], t.find((p, j) => j !== i)].sort(rank);
+  return two[0] === two[1] ? `two ${CC_PN[two[0]]}s` : `${CC_PN[two[0]]} and ${CC_PN[two[1]]}`;
+}
+// the game after move u
+const cxNext = (fen, u) => { const g = new Chess(fen); cxPlay(g, u); return g; };
+// what the side that just moved could win on sq if it were allowed to move again (its threat there)
+function cxThreat(g, sq) { const f = g.fen().split(" "); f[1] = cxOpp(f[1]); f[3] = "-"; const x = new Chess(); return !g.in_check() && x.load(f.join(" ")) ? cxSwap(x, sq).v : CX_V.q; }
+// can nobody take the piece that move u just moved?
+const cxSafe = (fen, u) => !cxNext(fen, u).moves({ verbose: true }).some(x => x.to === u.slice(2, 4));
 
 // what a move does on the board: fork, pin, skewer, discovered attack, check, captures
 function cxMotifs(fen, u) {
@@ -71,13 +81,15 @@ function cxSwap(g, sq) {
   const m = g.move(c), r = cxSwap(g, sq); g.undo();
   const v = CX_V[m.captured] + (m.promotion ? CX_V[m.promotion] - 1 : 0) - r.v; return v > 0 ? { v, ms: [m].concat(r.ms) } : { v: 0, ms: [] };
 }
-// may the coach say this line wins something? Yes if the move itself takes it and the recaptures don't win it back, or if the
-// engine's score backs it up: the line is only a sample, the other side may have a better reply (score: mover's side, 65 = a pawn) (v178)
-function cxBacked(L, fen, score) {
+// may the coach say this line wins something? The gain must still be there when the whole line (pv) is played out, and the
+// engine's score must back it up, a little less strictly when the move itself takes it: the line is only a sample, the other side may
+// have a better reply (score: mover's side, 65 = a pawn) (v178)
+function cxBacked(L, fen, score, pv) {
   const g = new Chess(fen), me = g.turn(); let mat = 0;
-  if (L.best && L.best.i === 0) { const x = new Chess(fen); cxPlay(x, ccUci(L.moves[0])); if (CX_V[L.best.p] - cxSwap(x, L.best.sq).v >= L.net) return true; }
+  if (pv && !L.promo && cxLine(fen, pv, 12).net < L.net * 0.5) return false;
   for (const row of g.board()) for (const p of row) if (p && p.type !== "k") mat += (p.color === me ? 1 : -1) * CX_V[p.type];
-  return score / 65 - mat >= L.net * 0.6;
+  const now = L.best && L.best.i === 0 && CX_V[L.best.p] - cxSwap(cxNext(fen, ccUci(L.moves[0])), L.best.sq).v >= L.net;
+  return score / 65 - mat >= L.net * (now ? 0.4 : L.net === 1 ? 0.8 : 0.6);
 }
 // run the engine line and see who wins what. shown = how many moves of the line are already on the board the player sees
 function cxLine(fen, pv, plies = 6, shown = 0) {
@@ -93,19 +105,23 @@ function cxLine(fen, pv, plies = 6, shown = 0) {
   const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = rest.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest.splice(j, 1); }
   const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = rest2.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest2.splice(j, 1); }
   const net = v(took) - v(lost), best = rest.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0], worst = rest2.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
-  return { net, took, lost, moves, best, worst, promo: took.find(x => x.promo), mateEnd: g.in_checkmate() ? g : null };
+  return { net, took, lost, moves, best, worst, rest, rest2, promo: took.find(x => x.promo), mateEnd: g.in_checkmate() ? g : null };
+}
+// what a line wins, as one short phrase: "the knight on e5", "the queen for a rook", "two pawns". poss = "your" or "the" (whose pieces).
+// Few words on purpose: every sentence the coach can say has its own recording. "" = nothing sure to say
+const CX_MORE = "more than it gives up";
+function cxGain(L, poss) {
+  if (!L.best || L.net < 1 || L.took.concat(L.lost).some(x => x.promo)) return "";
+  const a = L.rest, b = L.rest2, top = a[0].p, back = b.reduce((s, x) => s + CX_V[x.p], 0), big = b[0] && b[0].p;
+  if (top === "p" && !b.length) return a.length > 1 ? `${["", "", "two", "three", "four", "five"][a.length] || "many"} pawns` : `${poss} ${cxNm(a[0])}`;
+  if (top !== "p" && back <= 1) return `${poss} ${cxNm(a[0])}`;
+  if (top === "r" && "nb".includes(big) && back <= 4) return `a rook for a ${CC_PN[big]}`;
+  if (top === "q" && "nbr".includes(big) && back <= CX_V[big] + 1) return `${poss} queen for a ${CC_PN[big]}`;
+  return L.net >= 2 ? CX_MORE : "";
 }
 function cxWins(L, poss) { // "wins the knight on e5"
-  if (L.promo && L.net >= 3) return "gets a pawn through to promote";
-  if (!L.best || L.net < 1) return "";
-  const lostBig = L.lost.filter(x => !x.promo).sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
-  if (L.best.p === "r" && lostBig && "nb".includes(lostBig.p) && L.net < 3) return `wins a rook for a ${CC_PN[lostBig.p]}`;
-  if (CX_V[L.best.p] >= 3 && L.net >= CX_V[L.best.p] - 1) return `wins ${poss} ${cxNm(L.best)}`;
-  const give = L.worst || L.lost.filter(x => !x.promo && x.p !== "p").sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
-  if (CX_V[L.best.p] >= 5 && L.net >= 2 && give) return `wins ${poss} ${cxNm(L.best)} for a ${CC_PN[give.p]}`;
-  if (L.net >= 2) return `wins ${["", "", "two", "three", "four", "five"][L.net] || L.net} pawns`;
-  const pw = L.took.filter(x => x.p === "p" && !L.lost.some(y => y.p === "p"));
-  return pw.length === 1 ? `wins ${poss} ${cxNm(pw[0])}` : "wins a pawn";
+  if (L.promo && L.net >= 3 && !L.lost.some(x => x.promo)) return "gets a pawn through to promote";
+  const w = cxGain(L, poss); return w ? `wins ${w}` : "";
 }
 // mate pattern words
 function cxMateWord(L) {
@@ -117,31 +133,28 @@ function cxMateWord(L) {
   if (last.piece === "n" && [-1, 0, 1].every(x => [-1, 0, 1].every(y => { const q = cxS(f + x, r + y); return !q || q === ks || B[q] && B[q].color === c; }))) return "smothered";
   return "";
 }
-// "Black wins" / "you win"
-const cxSV = (who, verb) => who === "You" || who === "you" ? `you ${({ has: "have", gets: "get", wins: "win", gains: "gain" })[verb] || verb.replace(/s$/, "")}` : `${who} ${verb}`;
 // the move just before, if it was a capture: {sq, p}. Lets the coach say "takes back" instead of "wins"
 function ccPrevCap(fenPrev, uPrev) { if (!fenPrev || !uPrev) return null; const m = cxPlay(new Chess(fenPrev), uPrev); return m && m.captured ? { sq: m.to, p: m.captured } : null; }
 const ccLastCap = (g, back = 0) => { const h = g.history({ verbose: true }), m = h[h.length - 1 - back]; return m && m.captured ? { sq: m.to, p: m.captured } : null; };
 const ccIsBack = (M, prev) => !!(prev && M && M.took && M.took.sq === prev.sq);
-// who's who in the sentences
+// who's who in the sentences: is it your move, what to call the mover's side, and what to call the other side
 function cxWho(color, you, opp) {
-  const mine = color === you, side = color === "w" ? "White" : "Black", other = color === "w" ? "Black" : "White";
-  return { mine, poss: mine ? "your" : `${opp || side}'s`, oppPoss: mine ? `${opp || other}'s` : "your", Opp: mine ? (opp || other) : "You", side, other, oppName: mine ? (opp || other) : "you" };
+  const mine = color === you, side = opp || (color === "w" ? "White" : "Black"), other = opp || (color === "w" ? "Black" : "White");
+  return { mine, mover: mine ? "You" : side, Opp: mine ? other : "you", other: mine ? other : "You" };
 }
 
-
-// short reason for a best move, for the key-move cards: "wins the knight on f6", "forces mate in 3"
+// short reason for a best move, for the key-move cards: "wins the knight on f6". "It ..." in front makes a sentence ccGood also says
 function ccBrief(fen, u, pv, score, prev) {
   if (!u) return "";
   if (ccMate(score) && score > 0) { const k = ccMateIn(score); return k <= 1 ? "is checkmate" : k > 10 ? "keeps a winning position" : `leads to checkmate in ${k} moves`; }
-  const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxBacked(L, fen, score) ? cxWins(L, "the") : "";
+  const M = cxMotifs(fen, u), L = cxLine(fen, pv && pv[0] === u ? pv : [u], 6), w = cxBacked(L, fen, score, pv) ? cxWins(L, "the") : "";
   if (!M) return "";
   if (ccIsBack(M, prev) && L.net - CX_V[prev.p] < 1) return "takes back";
-  if (w) { const kind = M.fork && M.fork.some(x => x.p === (L.best && L.best.p)) ? "attacks two pieces at once and " : ""; return kind + w; }
+  if (w) return w;
   const g = new Chess(fen), B0 = cxGrid(g), me = g.turn(), m = M.m;
   if (Object.keys(B0).some(q => q === m.from && B0[q].type !== "p" && cxLoose(B0, q))) return `saves the ${CC_PN[m.piece]}`;
   if (m.flags.includes("k") || m.flags.includes("q")) return "castles to safety";
-  if (M.hits && M.hits.length) return `attacks the ${CC_PN[M.hits[0].p]}`;
+  if (M.hits && M.hits.length && !m.captured && cxSwap(cxNext(fen, u), m.to).v <= 0) return `attacks the ${CC_PN[M.hits[0].p]}`;
   const nx = L.moves[2]; if (nx && !nx.captured && !(L.moves[1] && L.moves[1].captured)) return `gets ready for ${nx.san}`;
   return "";
 }

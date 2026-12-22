@@ -4,23 +4,29 @@
    Quiet mistakes with no tactic are read off the board (positional-lessons.js). Also finds the opening lesson
    whose lines the game followed.
 */
-// [pattern in the coach's words, lesson id], checked in order
+// [pattern in the coach's words (see explain-*.js), lesson id], checked in order; an id that isn't in the course is passed over
 const CC_LES_HINTS = [
-  [/back row/, "backrank"], [/checkmate in [3-9]|mate in [3-9]/i, "mate3"], [/checkmate/i, "mate2"],
-  [/ at once/, "fork"], [/can't move without exposing|It pins the/, "pin"], [/When it moves, the/, "skewer"],
-  [/steps out of the way|opens a line for/, "discovered"], [/It promotes|pawn run through/, "passed"],
-  [/was guarding/, "removedef"], [/for free|Nothing guards|isn't guarded enough|A cheaper piece can take|forgets to take back|doesn't work\. After/, "hanging"],
-  [/shield .* king|start an attack/, "defense"], [/queen comes out early/, "opening"], [/threatens .*can't stop it/, "quiet"],
+  [/back row/, "backrank"], [/checkmate in ([3-9]|10)\b/i, "mate3"], [/checkmate/i, "mate2"],
+  [/ at once/, "fork"], [/can't move without exposing/, "pin"], [/When it moves, the|, with the \w+ behind it/, "skewer"],
+  [/steps out of the way|opens a line for/, "discovered"], [/It promotes|pawn run through|pawn through to promote/, "passed"],
+  [/stops guarding/, "removedef"], [/a rook for a|queen for a|capture doesn't work|with the wrong piece/, "value"],
+  [/was under attack|A cheaper piece can take|isn't guarded enough|Nothing guards|you lose the (?:queen|rook|bishop|knight)/, "safe"],
+  [/for free|was under attack|guard|cheaper piece|forgets to take back|you lose the (?:queen|rook|bishop|knight)|(?:It wins|to take) the (?:queen|rook|bishop|knight)/, "hanging"],
+  [/shield .* king|start an attack/, "defense"], [/king in the middle|can't castle anymore/, "castle"], [/queen comes out early|a new piece into|shuts in|edge of the board/, "opening"],
+  [/pawns on the same line|a pawn alone,/, "weakpawns"], [/The best reply is .* It attacks the|you lose (?:the|two|three|four) pawn/, "safe"], [/Trades help the side/, "trade"],
 ];
 // the lesson for one mistake: t = what the coach said, fen = the position before it, ply = move index from 0,
 // mv = the move played and best = the better move (uci), for the quiet, positional ones
 function ccLesFor(t, fen, ply, mv, best) {
-  for (const [re, id] of CC_LES_HINTS) if (re.test(t || "")) return id;
+  for (const [re, id] of CC_LES_HINTS) if (re.test(t || "") && ccLes(id)) return id;
   const quiet = mv && best ? ccLesQuiet(fen, mv, best, ply) : null; if (quiet) return quiet;
   if (ply < 20) return "opening";
   // no tactic named: an endgame lesson that fits the material left
-  let n = 0, q = 0, r = 0, m = 0;
-  for (const row of new Chess(fen).board()) for (const p of row) if (p && p.type !== "k" && p.type !== "p") { n++; if (p.type === "q") q++; else if (p.type === "r") r++; else m++; }
+  let n = 0, q = 0, r = 0, m = 0; const g = new Chess(fen), side = { w: "", b: "" }; // side: each side's pieces, pawns too, without the king
+  for (const row of g.board()) for (const p of row) if (p && p.type !== "k") { side[p.color] += p.type; if (p.type === "p") continue; n++; if (p.type === "q") q++; else if (p.type === "r") r++; else m++; }
+  const me = side[g.turn()], op = side[g.turn() === "w" ? "b" : "w"];
+  const id = !op && me.includes("q") ? "queenmate" : !op && me.includes("r") ? "rookmate" : n === 2 && me.includes("r") && op.includes("r") && me.length + op.length <= 5 ? "lucena" : "";
+  if (id && ccLes(id)) return id;
   if (!n) return "kpawn";
   if (n <= 4 && r && !q && !m) return "rook";
   if (n <= 4 && q && !r && !m) return "queen";
