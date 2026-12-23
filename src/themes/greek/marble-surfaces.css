@@ -13,7 +13,7 @@ html[data-skin]:not(#x) .mx{background:var(--c-tile)!important}
 html[data-skin]:not([data-theme="dark"]):not(#x) .mx .tile{background:var(--c-plaque)!important}
 html[data-skin]:not([data-theme="dark"]):not(#x) .pad button:not(.on){background:var(--c-plaque)!important;border-color:#D2CAB9!important}
 /* Trials card: a laurel crown closes instead of the two hands */
-html[data-skin]:not(#x) .gap{background:#D9EAF2}
+html[data-skin]:not(#x) .gap{background:#E3DDCF}
 html[data-skin]:not(#x) .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}")}
 html[data-skin][data-theme="dark"]:not(#x) .gap img{filter:brightness(.82) saturate(.95)}
 /* results: the red ring becomes a laurel wreath that grows up both sides from the ribbon; same timing as the ring, count-up kept */

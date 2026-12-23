@@ -23,8 +23,8 @@ html[data-skin]:not(#x) .tdplate{--red:var(--c-tacc);--track:rgba(255,255,255,.1
 html[data-skin]:not(#x) .tdplate:not(.me,.tdempty){--plate-ink:var(--ink);--tile-ink:var(--ink);--tile-muted:var(--muted);--pm:var(--muted);--red:var(--c-acc);--track:var(--c-line);background:var(--panel)!important;color:var(--ink);box-shadow:inset 0 -3px 0 var(--c-line)!important}
 html[data-skin]:not(#x) .tdplate:not(.me,.tdempty) .tdc i{display:none}
 html[data-skin]:not(#x) :is(.tdplate,.lbrows li).me{box-shadow:inset 0 0 0 3px var(--c-tacc)!important}
-/* bold means best today, on your own card too */
-html[data-skin]:not(#x) .tdplate.me .tdc b:not(.win){font-weight:500;color:var(--c-tile-mute)}
+/* every score is the same weight; a first place has a white place beside it */
+html[data-skin]:not(#x) .tdc b{font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
 /* Today: a finished tile says today's score at a readable size */
 html[data-skin]:not(#x) .pk .pst :is(i,em){font:inherit;font-style:normal;color:inherit}
 html[data-skin]:not(#x) .pk .pst em{font-weight:700}

@@ -13,9 +13,9 @@
   sky(); setInterval(sky, 300000); document.addEventListener("visibilitychange", () => { if (!document.hidden) sky(); });
 
   /* small art */
-  const CROWN = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="${c[0]}">${[0, 1, 2, 3].map(i => { const a = 200 - i * 26, r = 11.5, x = 16 + r * Math.cos(a * Math.PI / 180), y = 17 - r * Math.sin(a * Math.PI / 180);
-      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.2" transform="rotate(${(90 - a + 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(32 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.1" ry="4.2" transform="rotate(${(-(90 - a + 20)).toFixed(0)} ${(32 - x).toFixed(1)} ${y.toFixed(1)})" fill="${c[1]}"/>`; }).join("")}</g>
-      <path d="M9 27.5c3 1.6 11 1.6 14 0" stroke="${c[1]}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+  const CROWN = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="${c[0]}">${[0, 1, 2, 3, 4].map(i => { const a = 222 - i * 24, r = 13, x = 16 + r * Math.cos(a * Math.PI / 180), y = 16.5 - r * Math.sin(a * Math.PI / 180);
+      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.9" ry="3.7" transform="rotate(${(90 - a + 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(32 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="1.9" ry="3.7" transform="rotate(${(-(90 - a + 20)).toFixed(0)} ${(32 - x).toFixed(1)} ${y.toFixed(1)})" fill="${c[1]}"/>`; }).join("")}</g>
+      <path d="M11 28.6c2.600 1.200 7.400 1.200 10 0" stroke="${c[1]}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
   const MET = { 1: ["#E2B24A", "#B8862B"], 2: ["#C9CCD2", "#9EA3AC"], 3: ["#C98A55", "#9C6436"] };
   const COL = `<svg viewBox="0 0 24 60" preserveAspectRatio="none" aria-hidden="true" class="sh"><rect x="4" y="0" width="16" height="60" fill="#EFEADF"/><rect x="14" y="0" width="6" height="60" fill="#D2CAB9"/><path d="M8 0v60M12 0v60M16 0v60" stroke="#C2BAA9" stroke-width="1"/></svg>`;
   const CAP = `<svg viewBox="0 0 28 10" aria-hidden="true" class="cap"><rect x="0" y="0" width="28" height="4" rx="1" fill="#EFEADF"/><rect x="20" y="0" width="8" height="4" fill="#D2CAB9"/><path d="M3 4h22l-3 6H6z" fill="#E6E1D5"/><path d="M18 4h7l-3 6h-4z" fill="#CFC8B8"/></svg>`;
@@ -27,7 +27,7 @@
   const deco = () => {
     if (H.dataset.skin !== "greek") return;
     /* 2. podium */
-    document.querySelectorAll(".lbrows li:not([data-gkp])").forEach(li => {
+    document.querySelectorAll("#app :is(.lbrows li,.tdline,.tdplate):not([data-gkp])").forEach(li => {
       li.dataset.gkp = 1; const rk = li.querySelector(".rk"), n = rk && +rk.textContent.trim();
       if (MET[n]) { li.classList.add("gkpod", "gkp" + n); rk.innerHTML = CROWN(MET[n]) + `<b>${n}</b>`; rk.setAttribute("aria-label", "Rank " + n); }
     });

@@ -2,7 +2,7 @@
    Greek theme: colors, scenes, tiles, tab bar icons.
 */
 /* Greek theme, cartoon ruins (Trial 01 reward). Tokens come from takes.json via fix.py (--c-bg:#F2F5F7;--c-panel:#FFFFFF;--c-panel2:#E8EDF1;--c-ink:#1F2A36;--c-muted:#5D6B78;--c-line:#D5DDE4;--c-acc:#35862A;--c-acc-rgb:53,134,42;--c-acc-edge:#256A1C;--c-btn:var(--c-acc);--c-tile:#4A5764;--c-edge:#313B45;--c-tile-ink:#FFFFFF;--c-tile-mute:#C9D2DB;--c-tacc:#6CCB4F;--c-redf:hue-rotate(100deg) saturate(.6) brightness(1.2), --c-bg:#0E1826;--c-panel:#16222F;--c-panel2:#1D2B3A;--c-ink:#E8F0F8;--c-muted:#93A6BA;--c-line:#2A3B4E). Art is our own (art/*.py). */
-html[data-skin]:not(#x){--c-bg:#F2F5F7;--c-panel:#FFFFFF;--c-panel2:#E8EDF1;--c-ink:#1F2A36;--c-muted:#5D6B78;--c-line:#D5DDE4;--c-acc:#35862A;--c-acc-rgb:53,134,42;--c-acc-edge:#256A1C;--c-btn:var(--c-acc);--c-tile:#4A5764;--c-edge:#313B45;--c-tile-ink:#FFFFFF;--c-tile-mute:#C9D2DB;--c-tacc:#6CCB4F;--c-redf:hue-rotate(100deg) saturate(.6) brightness(1.2);--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre.svg}}");--c-wreath:url("data:image/svg+xml,{{svg-url assets/greek/wreath.svg}}");--c-philo:url("data:image/svg+xml,{{svg-url assets/greek/philo.svg}}");--c-scene-edge:#657340;--c-scene-f:none;--c-sis-rock:url("data:image/svg+xml,{{svg-url assets/greek/sis-rock.svg}}");--c-sis-stone:url("data:image/svg+xml,{{svg-url assets/greek/sis-stone.svg}}");--c-sis-red:url("data:image/svg+xml,{{svg-url assets/greek/sis-red.svg}}");--c-sis-man:url("data:image/svg+xml,{{svg-url assets/greek/sis-man.svg}}");--c-band:url("data:image/svg+xml,{{svg-url assets/greek/keyband.svg}}");--c-bandd:url("data:image/svg+xml,{{svg-url assets/greek/keyband-d.svg}}")}
+html[data-skin]:not(#x){--c-bg:#F2F5F7;--c-panel:#FFFFFF;--c-panel2:#E8EDF1;--c-ink:#1F2A36;--c-muted:#5D6B78;--c-line:#D5DDE4;--c-acc:#35862A;--c-acc-rgb:53,134,42;--c-acc-edge:#256A1C;--c-btn:var(--c-acc);--c-tile:#4A5764;--c-edge:#313B45;--c-tile-ink:#FFFFFF;--c-tile-mute:#C9D2DB;--c-tacc:#6CCB4F;--c-redf:hue-rotate(100deg) saturate(.6) brightness(1.2);--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo.svg}}");--c-wreath:url("data:image/svg+xml,{{svg-url assets/greek/wreath.svg}}");--c-philo:url("data:image/svg+xml,{{svg-url assets/greek/philo.svg}}");--c-scene-edge:#657340;--c-scene-f:none;--c-sis-rock:url("data:image/svg+xml,{{svg-url assets/greek/sis-rock.svg}}");--c-sis-stone:url("data:image/svg+xml,{{svg-url assets/greek/sis-stone.svg}}");--c-sis-red:url("data:image/svg+xml,{{svg-url assets/greek/sis-red.svg}}");--c-sis-man:url("data:image/svg+xml,{{svg-url assets/greek/sis-man.svg}}");--c-band:url("data:image/svg+xml,{{svg-url assets/greek/keyband.svg}}");--c-bandd:url("data:image/svg+xml,{{svg-url assets/greek/keyband-d.svg}}")}
 html[data-skin][data-theme="dark"]:not(#x){--c-bg:#0E1826;--c-panel:#16222F;--c-panel2:#1D2B3A;--c-ink:#E8F0F8;--c-muted:#93A6BA;--c-line:#2A3B4E;--c-acc:#4FA83A;--c-acc-rgb:79,168,58;--c-btn:#35862A;--c-scene-f:brightness(.82) saturate(.95)}
 html[data-skin]:not(#x){--bg:var(--c-bg);--panel:var(--c-panel);--panel2:var(--c-panel2);--ink:var(--c-ink);--muted:var(--c-muted);--dim:var(--c-muted);--line:var(--c-line);--red:var(--c-acc);--red-rgb:var(--c-acc-rgb);--red-hi:var(--c-acc);--track:var(--c-line);
  --plate1:var(--c-tile);--plate2:var(--c-tile);--plate-ink:var(--c-tile-ink);--key1:var(--c-tile);--key2:var(--c-tile);--key-edge:var(--c-edge);--key-ink:var(--c-tile-ink);
@@ -21,9 +21,9 @@ html[data-skin]:not(#x) header.top{border-bottom-color:transparent!important}
 html[data-skin]:not(#x) .h2inst{position:relative;border:0!important;border-radius:16px!important;min-height:232px;align-items:start!important;padding:16px!important;background:var(--c-scene) center bottom/cover no-repeat!important;box-shadow:0 5px 0 var(--c-scene-edge)!important;color:#fff}
 html[data-skin]:not(#x) .h2inst .rg{visibility:hidden}
 html[data-skin]:not(#x) .h2inst :is(b,span,.stat b,.stat span){color:#fff!important;text-shadow:0 2px 0 rgba(16,52,104,.45)}
-/* Leaderboard = a Greek theatre in its hillside; the whole picture shows on a phone */
+/* Leaderboard = the Colosseum, whole, in a short banner */
 .gkban{display:none}
-html[data-skin]:not(#x) .gkban{display:block;width:100%;aspect-ratio:400/116;max-height:160px;border-radius:16px;background:var(--c-theatre) center bottom/cover no-repeat;margin:0}
+html[data-skin]:not(#x) .gkban{display:block;width:100%;aspect-ratio:400/128;border-radius:16px;background:var(--c-colo) center bottom/cover no-repeat;margin:0}
 html[data-skin][data-theme="dark"]:not(#x) :is(.h2inst,.gkban){filter:var(--c-scene-f)}
 /* Sisyphus redrawn as clip art (same frame and layers, so the push animation still runs) */
 html[data-skin]:not(#x) .sisy .art>img:not(.man){content:var(--c-sis-rock)}
@@ -44,9 +44,10 @@ html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
 #skinrow [aria-disabled="true"]{opacity:.7}
 
 
-/* clip art, like the ruins picture: flat faces, one hard shade on the right, a darker base strip; no gradients or blur */
+/* clip art, like the ruins picture: flat faces and a darker base strip; no gradients or blur.
+   The hard shade on the right is only for small stone keys: down a wide card it read as a scroll bar (Dec 2026)  */
 html[data-skin]:not(#x){--c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
- --c-block:linear-gradient(90deg,transparent calc(100% - 8px),var(--c-lo) 0) ,linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
+ --c-block:linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
 html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate:is(.me,.tdempty),.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span,.pgrid button){background:var(--c-block)!important;color:var(--c-tile-ink)!important;border:0!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.pk,.skt,.pgrid button,.kpad button,.cpad button,.tiles span){border-radius:10px!important}

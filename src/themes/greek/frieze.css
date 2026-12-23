@@ -1,11 +1,16 @@
 /* ABOUT THIS FILE
-   Greek theme: the six skills carved as one frieze, the one olive vine a screen may have, and Today's tiles
-   (up next leads, finished ones step back). Listed by list-screens.css.
+   Greek theme: the six skills carved as one frieze, the Greek key band on slabs, worn corners, and Today's tiles. Listed by list-screens.css.
 */
-html[data-skin]:not(#x){--c-vine:url("data:image/svg+xml,{{svg-url assets/greek/vine.svg}}")}
 /* one slate beam: the Greek key runs along its top, six skills stand under it, the one you are in is cut deeper */
-html[data-skin]:not(#x) .sktiles{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:20px 4px 9px;border-radius:10px;background:var(--c-band) 4px 6px/16px 10px repeat-x,var(--c-block);box-shadow:var(--c-blocksh)}
-html[data-skin]:not(#x) .sktiles::after{content:"";position:absolute;right:-5px;top:-7px;width:99px;height:51px;background:var(--c-vine) center/contain no-repeat;pointer-events:none}
+html[data-skin]:not(#x) .sktiles{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:20px 4px 9px;border-radius:10px;background:var(--wear,none),var(--c-block);box-shadow:var(--c-blocksh)}
+/* the key band is a whole number of keys, and stops short of the corners */
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)::before{content:"";position:absolute;inset:6px 12px auto;height:10px;background:var(--c-band) 0 0/16px 10px round no-repeat;pointer-events:none}
+html[data-skin]:not(#x) .sktiles::before{inset-inline:10px}
+html[data-skin]:not(#x):not(#y) .pk.done::before{right:42px}
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)[data-moss="tl"]::before{left:30px}
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)[data-moss="tr"]::before{right:30px}
+/* a chipped corner is really cut away (wear.js says where) */
+html[data-skin]:not(#x) :is(.sktiles,.pk):not(:focus-visible){clip-path:var(--cut,none)}
 html[data-skin]:not(#x):not(#y) .skt:nth-child(n){flex-direction:column;justify-content:center;gap:5px;height:54px;padding:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important}
 html[data-skin]:not(#x):not(#y) .skt .cico{width:25px;height:25px}
 html[data-skin]:not(#x):not(#y) .skt b{font:500 12.5px/14px var(--f-body)!important;letter-spacing:0!important;text-transform:none;color:var(--c-tile-mute)}
@@ -13,22 +18,21 @@ html[data-skin]:not(#x):not(#y) .skt.on:nth-child(n){background:var(--c-edge)!im
 html[data-skin]:not(#x):not(#y) .skt.on b{color:#fff;font-weight:700!important}
 html[data-skin]:not(#x):not(#y) .skt:active{background:var(--c-lo)!important}
 html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-/* Today: olive green deep enough for white words; a finished tile goes to slate, so the green ones are what is left to do */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#467A32;--c-edge:#30571F;--c-tacc:#A9CBF2;--red:#A9CBF2;--red-hi:#A9CBF2;padding:22px 12px 11px!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-tile:#4A5764;--c-edge:#313B45;--c-tile-mute:#D3DAE1;--muted:#D3DAE1;--c-tacc:#8BD070;--red:#8BD070;--red-hi:#8BD070}
-html[data-skin]:not(#x) .h2x .pk .ok{background:var(--c-tacc)!important;color:#1F2A36!important}
+/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one is a shade deeper with a blue tick */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-tile:#2B6B22;--c-edge:#1B4A15}
+html[data-skin]:not(#x) .h2x .pk .ok{background:var(--c-blue)!important;color:#fff!important}
 /* up next: the drawing fills the slab, like Lab's */
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{padding:28px 16px 16px!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx svg.gico{position:absolute!important;top:32px!important;left:16px!important;right:auto;width:auto!important;height:calc(100% - 146px)!important;max-width:70%;margin:0!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pcat{margin-top:auto}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx b{font-size:27px!important;line-height:1!important;max-width:calc(100% - 52px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pst{font-size:15px!important}
-html[data-skin]:not(#x):not(#y) .pk.nx::before{content:"";position:absolute;right:-4px;top:4px;left:auto;bottom:auto;width:132px;height:68px;background:var(--c-vine) center/contain no-repeat;pointer-events:none}
-html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:#26303A!important}
+html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:var(--c-blue)!important}
 /* the whole of Today on one phone screen: a shallower picture and shorter tiles */
 @media (max-width:899px){
-html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,left 76%!important}
-html[data-skin]:not(#x):not(#y) .h2x.six .h2inst{height:238px;background-position:0 0,left 100%!important}
+html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,-30px 76%!important}
+html[data-skin]:not(#x):not(#y) .h2x.six .h2inst{height:238px;background-size:auto,116% auto!important;background-position:0 0,-26px 100%!important}
 html[data-skin]:not(#x):not(#y) .h2x .brx{margin-top:0!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks{grid-auto-rows:minmax(118px,auto)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks .pk{aspect-ratio:auto;min-height:0}
@@ -39,5 +43,6 @@ html[data-skin]:not(#x):not(#y) .h2inst .bigst{display:grid!important;justify-it
 html[data-skin]:not(#x):not(#y) .h2inst .bigst span{display:flex!important;align-items:center;gap:7px;font:600 15px/1 var(--f-body)!important;letter-spacing:0!important;text-transform:none!important}
 html[data-skin]:not(#x):not(#y) .h2inst .bigst br{display:none}
 html[data-skin]:not(#x):not(#y) .h2inst .gktorch{position:absolute;left:calc(100% + 6px);top:4px;width:20px;height:37px;margin:0}
-html[data-skin]:not(#x):not(#y) .h2inst{background-image:linear-gradient(90deg,rgba(30,40,50,.5),transparent 48%),var(--c-scene)!important}
+html[data-skin]:not(#x):not(#y) .h2inst{background-image:linear-gradient(90deg,rgba(14,26,58,.42),transparent 52%),var(--c-scene)!important}
+html[data-skin]:not(#x) .h2x .pk svg.gico text[fill="#fff"]{fill:#17430F}
 html[data-skin]:not(#x) .h2head .bn{font-size:30px;line-height:1}
