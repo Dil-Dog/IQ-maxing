@@ -36,6 +36,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:clamp
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{height:100%;scale:1.1}
 }
 @media (max-width:699px) and (max-height:620px){
+html[data-skin="greek"][data-scr="game"] .stage .rtgt .rdeg.rdeg{border-radius:10px 10px 0 0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--sy) + var(--voice) + 7px) 0 13px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:92px}
 }
 /* a computer: the table beside its four keys, tall enough for the message strip and the counter over it */

@@ -2,7 +2,7 @@
    How a game says "right", the same way everywhere, all inside 350ms and never holding up the next question: the key you pressed turns green,
    what is on it goes to its place, "+4" pops up on the key and flies into the score, and the display's rim flashes green. A run of right
    answers fills five notches, then rolls the counter on: x2, x3, x4.
-   The one rule for answers: right = green with a tick, yours = red with a cross.
+   The one rule for answers: solid green with a tick = you got it right; yours, wrong = red with a cross; an answer the game shows you = answer-shown.css.
    Made in components/combo-streaks.js and FX.lit(), FX.yes() (components/effects.js). A part of play.css, which lists it.
 */
 .fxedge{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px #1FAA69}
@@ -28,6 +28,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .stage 
 /* Matrix: its colors are part of the puzzle, so the tile keeps its white face inside the green */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .opts>button.ok svg{background:#FFF;border-radius:8px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-theme="dark"] .stage .opts>button.ok svg{background:#24242A}
 @include themes/lab/screens/round-lamps.css
+@include themes/lab/screens/answer-shown.css
 /* the marks on an answer key */
 :is(.opts,.ropts,.fopts,.vopts)>button{position:relative}
 :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{content:"";position:absolute;z-index:2;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--mk) center/15px no-repeat,var(--c);animation:none}

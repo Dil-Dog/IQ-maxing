@@ -27,7 +27,7 @@ G({
       cq.innerHTML = gone.join("") + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
       if (slide) { // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
         const L = $$(".cpv", cq), Q = $$(".cs", cq), from = (el, x, s) => FX.a(el, [{ transform: `translateX(${x}px) scale(${s})` }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" });
-        L.forEach((el, k) => k === L.length - 1 ? from(el, 84, 1.7) : from(el, 46, 1.35)); Q.forEach((el, k) => k ? from(el, 40, .8) : from(el, 84, .44));
+        L.forEach((el, k) => k === L.length - 1 ? from(el, 91, 1.7) : from(el, 45, 1.3)); Q.forEach((el, k) => from(el, ...[[94, .41], [50, .83], [42, .8], [36, .8]][k]));
       }
       shownAt = performance.now();
     };

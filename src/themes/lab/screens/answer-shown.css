@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Rotation and Cube Fold: the right answer after a wrong pick. You did not earn it, so it is not solid green: the key stays as it is,
+   with a green outline and no tick. A key you got right yourself is solid green all over, its picture still on it, a small tick in the corner.
+   Both looks. Listed by success.css.
+*/
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage :is(.ropts,.fopts):has(>.no)>button.ok{background:var(--key-bg)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px #1FAA69,var(--key-sh)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q)[data-skin="greek"] .stage :is(.ropts,.fopts):has(>.no)>button.ok{box-shadow:inset 0 0 0 3px #3E9B2F,var(--key-sh)!important}
+:is(.ropts,.fopts):has(>.no)>button.ok.ok::after{display:none}
+/* the blocks stay graphite on a white key, white on a dark one */
+html:not([data-skin="greek"]):not([data-theme="dark"]) .ropts.ropts:has(>.no)>button.ok{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.35)}
+html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#m):not(#n):not(#o):not(#p):not(#q) .ropts:has(>.no)>button.ok rect{fill:#1F2A36!important}
+html .stage .ropts:has(>.no)>button.ok .rtag{background:#11804B;color:#FFF}
+/* earned: Cube Fold's tray is green as well */
+.fopts:not(:has(>.no))>button.ok.ok::before{background:linear-gradient(#0E6B40,#11804B);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.25)}
+html[data-skin="greek"][data-scr="game"] .fopts:not(:has(>.no))>button.ok.ok::before{background:#266A1B;box-shadow:inset 0 3px 0 #1D4E14}

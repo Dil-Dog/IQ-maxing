@@ -18,6 +18,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .gwrap .ghelp,html.lay-d[data-scr="gam
 html.lay-d[data-scr="game"]:not([data-x]).help .gwrap .ghelp,html.lay-d[data-scr="game"]:not([data-x]).help .gwrap:has(.ccs) .gbar .ghelp{background:var(--ink);color:var(--bg)}
 html.lay-d[data-scr="game"]:not([data-x]).help .gwrap .gmeta{display:none}
 @media (max-width:389px){html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar h2,html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.ccs) .gbar h2{font-size:20px!important}html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar{gap:0 10px}}
+/* a long name is one step smaller, so it stays clear of the "?" key */
+html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar h2.glong.glong{font-size:20px!important}@media (max-width:389px){html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar h2.glong.glong{font-size:min(18px,5vw)!important}}
 /* the narrowest phones: the picture gives its room to the name */
 @media (max-width:365px){html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar h2,html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.ccs) .gbar h2{font-size:min(20px,5.4vw)!important}html.lay-d[data-scr="game"]:not([data-x]) .gwrap .gbar h2 .gico.gico.gh{display:none}}
 }
