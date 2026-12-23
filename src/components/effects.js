@@ -37,8 +37,10 @@ const FX = {
   lit(el) {
     if (!el || !this.ok()) return; if (el._lit) el._lit.remove();
     const d = el._lit = document.createElement("i"); d.className = "fxedge"; d.setAttribute("aria-hidden", "true"); el.appendChild(d);
-    const off = () => d.remove(); d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 260, easing: "ease-out" }).finished.then(off, off);
+    const off = () => d.remove(); d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: 340 }).finished.then(off, off);
   },
+  // the key you pressed turns green for a blink, in games where the next question is already up
+  yes(el, ms = 220) { if (!el) return; el.classList.add("gotit"); clearTimeout(el._yes); el._yes = setTimeout(() => el.classList.remove("gotit"), ms); },
   // cascade a keyframe set across elements by distance from an origin element
   wave(els, origin, step = 26, kf, o) {
     if (!this.ok() || !origin) return; const R = origin.getBoundingClientRect(), ox = R.left + R.width / 2, oy = R.top + R.height / 2;

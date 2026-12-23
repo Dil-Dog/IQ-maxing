@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The things that stand in the question's display, drawn like Today's pictures: thick white blocks and the holes they drop into.
-   Here are their two materials and four games: Quick Math's number blocks, Digit Span's counter flap, Ink's wet word and
-   Word Logic's plates. Series is in question-box.css, Unscramble in word-and-code.css. A part of play.css, which lists it.
+   Here are their two materials, and Digit Span's counter flap. Every other game's thing has a file of its own
+   (listed in question-box.css). A part of play.css, which lists it.
 */
 /* block: white, light on its top edge, a gray side you can see. ok and no: the same block in green or red. hole: cut into the glass */
 .qbox,.inkbox{--up-bg:linear-gradient(#FFF,#ECECF0);--up-bg2:linear-gradient(#CBCBD3,#B6B6C0);--up-ink:#17171B;--up-sh:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 6px 0 #5C5C67,0 10px 12px rgba(0,0,0,.55);
@@ -13,21 +13,7 @@ html[data-skin="greek"] :is(.qbox,.inkbox){--up-bg:linear-gradient(#F6F2E9,#F6F2
 /* the answer you gave: red, crossed, struck out */
 .qbox s,.qbox .was{color:var(--q-no)!important}.qbox s{text-decoration-thickness:2px}
 .say.no>b s{margin-left:4px}
-/* ---- Quick Math: two number blocks, and the slot the answer drops into ---- */
-.mbox{justify-content:center;container-type:inline-size;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;--s:clamp(34px,7.6dvh,64px)}
-.qbox.mbox>.sum,.qbox.mbox>.ansl{flex:none;display:flex;align-items:center;justify-content:center}
-.mbox em{font-style:normal;color:var(--q)}
-.mbox>.sum{gap:.24em;font-size:min(var(--s),calc(92cqw/(var(--n)*.78 + 2.1)))}
-.mbox>.sum span{padding:.24em .26em .22em;border-radius:12px;background:var(--up-bg);box-shadow:var(--up-sh);color:var(--up-ink)}
-.mbox>.ansl{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;margin-top:clamp(12px,3.4dvh,30px);font-size:var(--s)}
-.ansl>em{justify-self:end}
-.aslot{position:relative;grid-area:1/2;box-sizing:border-box;min-width:2.9em;height:1.4em;padding:0 .3em;display:flex;align-items:center;justify-content:center;gap:.06em;border-radius:12px;background:var(--hole-bg);box-shadow:inset 0 0 0 2px var(--q-line),var(--hole-sh);color:var(--q)}
-.aslot u{text-decoration:none}.aslot .mans{color:#FFF!important;font-weight:inherit}
-.aslot:is(.ok,.lock){background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.aslot.lock{z-index:1}
-.aslot>svg{position:absolute;right:9px;top:9px;width:16px;height:16px}
-.was{grid-column:3;display:flex;align-items:center;gap:5px;font-size:20px;min-width:0}.was svg{width:14px;height:14px;flex:none}
 /* ---- Digit Span: one flap of a counter, as tall as the display allows ---- */
-.qbox:has(>.dig){--voice:50px}
 .dig{display:flex;align-items:center;justify-content:center;container-type:size;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .flap{--h:calc(100cqh - 24px);position:relative;width:calc(var(--h)*.86);height:var(--h);margin-top:2px;font-size:calc(var(--h)*.98);color:var(--up-ink);perspective:900px}
 /* the axle it turns on */
@@ -38,45 +24,22 @@ html[data-skin="greek"] :is(.qbox,.inkbox){--up-bg:linear-gradient(#F6F2E9,#F6F2
 .flap b{position:absolute;left:0;right:0;height:var(--h);display:flex;align-items:center;justify-content:center;font-weight:inherit;letter-spacing:-.02em}.flap .t b{top:0}.flap .u b{bottom:0}
 html[data-skin="greek"] .flap>.t{background:#F6F2E9}html[data-skin="greek"] .flap>.u{background:#EDE7DA;box-shadow:0 5px 0 #A99F8A}
 /* then a hole for each digit; what you type stands in it */
-.cells{--w:min(64px,calc((min(100vw,520px) - 64px - (min(var(--n),8) - 1)*6px)/min(var(--n),8)));display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;width:100%}
+.cells{--w:min(84px,calc((min(100vw,520px) - 64px - (min(var(--n),8) - 1)*6px)/min(var(--n),8)));display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;width:100%}
 .cells i{width:var(--w);height:calc(var(--w)*1.2);display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-style:normal;font-size:calc(var(--w)*.66);line-height:1}
 .cells i.f{background:var(--up-bg);box-shadow:var(--up-sh);color:var(--up-ink)}.cells i.cur{box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)}
 .cells i.y{background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.cells i.n{background:var(--no-bg);box-shadow:var(--no-sh);color:#FFF}
 .twice{display:grid;gap:6px;width:100%;justify-items:center}.twice small{display:flex;align-items:center;gap:6px;font:600 13px/18px var(--f-body);letter-spacing:0}.twice small svg{width:13px;height:13px}.twice .ok{color:var(--q-ok)}.twice .no{color:var(--q-no)}
-.twice .cells{--w:min(48px,calc((min(100vw,520px) - 64px - (min(var(--n),12) - 1)*4px)/min(var(--n),12)));gap:4px}.twice .cells i{height:calc(var(--w)*1.12)}.twice .cells+small{margin-top:12px}
-/* ---- Ink: the word is wet and runs. Its color is one flat color, exactly the answer's ---- */
-html .inkbox{display:flex;align-items:center;justify-content:center;width:min(92vw,520px);min-height:150px}
-html .inkword{height:auto;font-variation-settings:"wdth" 112;letter-spacing:-.03em;line-height:1;font-size:clamp(48px,14vw,76px)}
-.inkword span{position:relative;display:block}
-.inkword i{position:absolute;top:.8em;width:.12em;margin-left:-.06em;background:currentColor;border-radius:0 0 .06em .06em}
-.inkword i::after{content:"";position:absolute;left:-.02em;bottom:-.07em;width:.16em;height:.19em;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:currentColor}
-/* ---- Word Logic: enamel plates in two pairs; the missing word's place is a hole ---- */
-html[data-scr="game"]:not(#m):not(#n):not(#o) .qbox :is(.veq,.fnet){background:none!important;box-shadow:none!important;padding-block:12px 6px}
-html[data-scr="game"] .qbox .vq{width:100%;max-width:none;margin:0;padding:12px 0 6px;border:0}
-html[data-scr="game"] .qbox .vq .w{box-sizing:border-box;border:0;border-radius:var(--r-in);background:var(--up-bg);box-shadow:var(--up-sh);color:var(--up-ink)}
-html[data-scr="game"] .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .qbox .vq .w.q.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
-html[data-scr="game"] .qbox .veq b.colon{color:var(--q);font-size:30px}
-html[data-scr="game"] .qbox .veq b.eq{font:500 15px/1 var(--f-body);letter-spacing:0!important;color:var(--q-soft)}
-/* odd one out: four plates that belong together, not written yet, and the odd word's own place */
-html .vq.vodd{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:14px 10px;align-items:stretch}
-.vodd .w{display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px;max-height:84px}.vodd .w.q{grid-column:1/-1}
-html[data-scr="game"] .qbox .vodd .w.e{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 0 rgba(255,255,255,.05)}
+.twice .cells{--w:min(60px,calc((min(100vw,520px) - 64px - (min(var(--n),12) - 1)*4px)/min(var(--n),12)));gap:4px}.twice .cells i{height:calc(var(--w)*1.12)}.twice .cells+small{margin-top:12px}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbox{flex:1 1 0;min-height:0;padding-top:calc(var(--voice) + 6px)}
-html.lay-d[data-scr="game"]:not([data-x]) .inkword{font-size:clamp(48px,16.8vw,74px);margin-top:-.2em}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts.odd button{height:clamp(48px,11.6dvh,104px)}
 /* the flap gets a little of the keys' height */
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(.dig) .kpad button{height:clamp(44px,calc((100dvh - 530px)/5.4),64px)!important}
 }
 @media (max-width:699px) and (max-height:740px){
 .twice{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:10px}.twice small{justify-self:end}.twice .cells{--w:min(34px,calc((100vw - 130px - (min(var(--n),12) - 1)*4px)/min(var(--n),12)));width:auto;flex-wrap:nowrap}.twice .cells+small{margin:0}
-.vq.vodd{gap:9px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts.odd button{height:62px}
 }
 @media (max-width:699px) and (max-height:620px){
-.qbox:has(>.dig){--voice:38px}.flap{--h:calc(100cqh - 14px)}.flap::before{height:14px;top:calc(50% - 7px)}
+.flap{--h:calc(100cqh - 14px)}.flap::before{height:14px;top:calc(50% - 7px)}
 .cells{--w:min(40px,calc((100vw - 64px - (min(var(--n),8) - 1)*6px)/min(var(--n),8)));gap:8px 6px}.twice .cells{--w:min(24px,calc((100vw - 130px - (var(--n) - 1)*4px)/var(--n)))}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(.dig) .kpad button{height:40px!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts.odd button{height:52px}
 .qbox,.inkbox{--up-sh:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 6px 8px rgba(0,0,0,.5)}
 }

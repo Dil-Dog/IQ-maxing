@@ -49,11 +49,13 @@ function cubeSVG(model, R) {
     const pu = ISO(R(f.u)), pv = ISO(R(f.v)), pn = ISO(n), m = [pu[0] * S / 50, pu[1] * S / 50, pv[0] * S / 50, pv[1] * S / 50, pn[0] * S, pn[1] * S];
     out += `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"><rect x="-50" y="-50" width="100" height="100" class="cf ${sh}"/>${f.g.s}</g>`;
   }
-  return `<svg viewBox="-56 -64 112 128" aria-hidden="true">${out}</svg>`;
+  return `<svg viewBox="-56 -64 112 128" aria-hidden="true">${out}<path class="ce" d="M0 0L-52-30M0 0L52-30M0 0V60"/></svg>`; // the last line: light on the three edges that face you
 }
 function netSVG(cells, model) {
   const W = Math.max(...cells.map(c => c[1])) + 1, H = Math.max(...cells.map(c => c[0])) + 1, s = 40;
-  return `<svg viewBox="-4 -4 ${W * s + 8} ${H * s + 8}" style="aspect-ratio:${(W * s + 8) / (H * s + 8)}" aria-hidden="true">${cells.map(([r, c], i) => `<g class="nf" data-f="${i}" transform="translate(${c * s + s / 2} ${r * s + s / 2}) scale(${s / 100})"><rect x="-50" y="-50" width="100" height="100" class="cf n"/>${model[i].g.s}</g>`).join("")}</svg>`;
+  // a sheet of thick card: its side below, the creases between the squares, the squares on top
+  const under = (cls, dy) => `<g class="${cls}">${cells.map(([r, c]) => `<rect x="${c * s}" y="${r * s + dy}" width="${s}" height="${s}" rx="2.5"/>`).join("")}</g>`;
+  return `<svg viewBox="-2 -2 ${W * s + 4} ${H * s + 7}" style="aspect-ratio:${(W * s + 4) / (H * s + 7)}" aria-hidden="true">${under("nside", 3.5)}${under("ncrease", 0)}${cells.map(([r, c], i) => `<g class="nf" data-f="${i}" transform="translate(${c * s + s / 2} ${r * s + s / 2}) scale(${s / 100})"><rect x="-48.500" y="-48.500" width="97" height="97" rx="5" class="cf n"/>${model[i].g.s}</g>`).join("")}</svg>`;
 }
 function makeFold(level) {
   const nets = level === 1 ? NETS.slice(0, 6) : NETS, cells0 = pick(nets);
@@ -120,7 +122,7 @@ G({
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
         right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
-        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl);
+        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, null, .22);
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
       } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); const c0 = cur; ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, c0.opts[c0.ans].R); }, 550); }
       { const R = cur.opts[cur.ans].R, show = new Set(cur.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1)); $$(".nf", fn).forEach(g => g.classList.toggle("hl", show.has(+g.dataset.f))); }

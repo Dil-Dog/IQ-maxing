@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   The lettering on number keys (the wide face, everywhere a digit is a key), and the commit key (Check, Enter): wide and dark, the biggest
+   key of its row. While there is nothing to check yet it rests: the same solid key, dimmed. A part of play.css, listed after materials.css.
+*/
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les)) :is(.kpad button:not(.fn),.cpad button,.pad:not(.cpad)>button:not(.er),.sch button){font-family:var(--f-wide)!important;font-variation-settings:"wdth" 112;font-weight:800!important;letter-spacing:-.02em}
+@media (max-width:699px){
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les)) :is(.kpad button:not(.fn),.cpad button,.sch button){font-size:28px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les)) .pad:not(.cpad)>button:not(.er){font-size:26px}
+}
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les)) :is(.kpad button:not(.fn),.sch button){font-size:25px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les)) .pad:not(.cpad)>button:not(.er){font-size:23px}}
+/* the commit key at rest */
+html{--rest-bg:linear-gradient(#B7B7C1,#ABABB6);--rest-sh:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #90909C;--rest-ink:#2C2C33}
+html[data-theme="dark"]{--rest-bg:linear-gradient(#5C5C68,#4E4E59);--rest-sh:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507;--rest-ink:#D5D5DC}
+html[data-skin="greek"]{--rest-bg:linear-gradient(#A9C3A2,#A9C3A2);--rest-sh:inset 0 2px 0 #C3D8BD,0 4px 0 #84A07C;--rest-ink:#1F3A18}html[data-skin="greek"][data-theme="dark"]{--rest-bg:linear-gradient(#34503A,#34503A);--rest-sh:inset 0 2px 0 #46654C,0 4px 0 #060C13;--rest-ink:#D3E2CE}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.kform[hidden] .btn.pri,.kform:has(input:placeholder-shown) .btn.pri,#uf .btn.pri:disabled){background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;opacity:1!important;transform:none!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .kform[hidden]:not(:has(.gone)) .btn.pri{opacity:.5!important}
+@media (max-width:699px){html.lay-d[data-scr="game"]:not([data-x]) .stage .kform>.row:has(#eh){grid-auto-flow:row;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}html.lay-d[data-scr="game"]:not([data-x]) .stage .kform .btn.pri{font-size:17px;font-weight:700}html.lay-d[data-scr="game"]:not([data-x]) .stage #eh{padding-inline:4px;white-space:nowrap}}
