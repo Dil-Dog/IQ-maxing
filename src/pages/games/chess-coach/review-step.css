@@ -51,6 +51,7 @@ html:root .cc-step .rv.f3 p.hd{margin-bottom:2px}html:root .cc-step .rv.f3 p:not
 /* the list of moves */
 .rvlist{grid-row:rv-start/gr-end;grid-column:1/-1;z-index:3;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-radius:var(--r);padding:8px 8px 0 16px}
 .rvlist[hidden]{display:none}
+.cc-step:has(.rvlist:not([hidden])) #ccgr{visibility:hidden}
 .rvlh{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px}
 .rvlh .rvk{min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
 html:root .cc-step .ccmoves.rv{position:relative;display:grid;grid-template-columns:32px 1fr 1fr;gap:0 8px;align-content:start;flex:1 1 200px;min-height:0;max-height:none;overflow:auto;padding:0 0 8px;border:0;background:none;font:500 15px/20px var(--f-body);font-variant-numeric:tabular-nums}
