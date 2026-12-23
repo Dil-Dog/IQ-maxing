@@ -35,3 +35,4 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--s
 }
 /* a computer: the table beside its four keys, tall enough for the message strip and the counter over it */
 @media (min-width:700px){html[data-scr="game"] .stage>.rot{align-items:stretch}html[data-scr="game"] .stage>.rot .rtgt{box-sizing:border-box;flex:none;width:300px;height:330px;aspect-ratio:auto;padding:calc(var(--sy) + var(--voice) + 10px) 0 16px}html[data-scr="game"] .stage>.rot .rtab{height:100%}html[data-scr="game"] .stage>.rot .ropts{grid-template-columns:1fr 1fr;width:300px}.rot>.combo{right:auto;left:225px}}
+@include themes/lab/screens/studio.css

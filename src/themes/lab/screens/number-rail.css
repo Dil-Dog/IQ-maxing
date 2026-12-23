@@ -39,3 +39,4 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin{gap:28px;padding
 @media (min-height:741px){html[data-skin="greek"] .cue.drum{--dh:96px}}
 /* a computer: the pad and Skip must fit under it */
 @media (min-width:700px){.mbox{--s:min(7.2dvh,78px);gap:12px;min-height:300px}}
+@include themes/lab/screens/machine-body.css
