@@ -18,7 +18,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{transition:sc
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{height:clamp(80px,18.5dvh,164px);font-size:22px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button .vw{font-size:24px}
 /* ---- Number Hunt: taller keys, less empty space above them ---- */
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{aspect-ratio:1/1.24}}
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{aspect-ratio:1/1.34}}
 /* ---- Sudoku: the picked cell is tinted and ringed, so it reads as open. A number that is used up steps back ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd .c.sel:not(.wrong){background:color-mix(in srgb,var(--red) 14%,var(--panel));color:var(--ink);box-shadow:inset 0 0 0 3px var(--red)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button.full{opacity:1;color:var(--muted);background:none!important;text-decoration:none}

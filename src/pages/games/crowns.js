@@ -56,6 +56,7 @@ function genCrowns(n) {
   }
   return best;
 }
+@include pages/games/crown-piece.js
 G({
   id: "crowns", name: "Crowns", cat: "logic", dir: "lo",
   blurb: "Place one crown in every row, column and color region. No two crowns may touch, even diagonally.",
@@ -66,35 +67,37 @@ G({
     const n = +ctx.mode; const { reg, q } = genCrowns(n);
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
     const st = new Array(n * n).fill(0); let start = 0, done = false;
-    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc">Clear</button></div>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs);
+    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button></div>`;
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts();
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     const B = (i, j) => reg[i] !== reg[j];
     cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; const bt = r ? B(i, i - n) : 0, bl = c ? B(i, i - 1) : 0; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? (bt ? 4 : 1) : 0}px 0 0 ${c ? (bl ? 4 : 1) : 0}px;border-top-color:${bt ? "var(--ink)" : "rgba(128,128,128,.35)"};border-left-color:${bl ? "var(--ink)" : "rgba(128,128,128,.35)"}"></div>`; }).join("");
     const els = $$(".cell", cb), order = [...new Set(reg)]; // regions in reading order: their own numbers would give away the rows
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
-      const bad = new Set(); let why = "", clash = () => false;
+      const bad = new Set(); let why = "", clash = () => false, rule = -1;
       for (const a of crowns) for (const b of crowns) if (a < b) {
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); if (why) continue;
           // the first clash is explained: the row, column or region the two crowns share is tinted
-          const [w, same] = ra === rb ? ["Two crowns in one row", i => Math.floor(i / n) === ra] : ca === cb2 ? ["Two crowns in one column", i => i % n === ca] : reg[a] === reg[b] ? ["Two crowns in one region", i => reg[i] === reg[a]] : ["Two crowns touch", i => i === a || i === b];
-          why = w; clash = same;
+          const [w, same, r] = ra === rb ? ["Two crowns in one row", i => Math.floor(i / n) === ra, 0] : ca === cb2 ? ["Two crowns in one column", i => i % n === ca, 1] : reg[a] === reg[b] ? ["Two crowns in one region", i => reg[i] === reg[a], 2] : ["Two crowns touch", i => i === a || i === b, 3];
+          why = w; clash = same; rule = r;
         }
       }
-      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? crownSVG : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<b>${crowns.length} of ${n}</b> crowns<span class="cq">${bad.size ? ". Some clash." : " placed."}</span>`; cue(why || "One crown in each region", "", bad.size ? "bad" : ""); }
-      cue.foot("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "on" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), own.length ? crownSVG : "", `--rc:var(--rg${rgp[order[k] % 8]})`]; });
+      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue(why || "For every crown", "", bad.size ? "bad" : ""); }
+      // the four rules as lamps on the stage: the broken one lights up. A crown waits on each region's color in the rack and leaves it once placed
+      cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", CROWN_RULES[k]]);
+      cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });
       if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cue("Solved", "", "good"); cs.className = "status good";
+        done = true; cs.textContent = "Solved!"; cue("Solved", "", "good"); cue.foot("rules", 4, k => ["on", CROWN_RULES[k]]); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
       }
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
-      if (done) { FX.wave(els, el, 24, FX.tint(FX.GOOD, 0.4), { duration: 600 }); $$("svg", cb).forEach((s, k) => FX.a(s, [{ transform: "scale(1)" }, { transform: "scale(1.35) rotate(-8deg)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 420, delay: 150 + k * 70 })); return; }
+      if (done) { FX.wave(els, el, 22, FX.tint(FX.GOOD, 0.4), { duration: 260 }); FX.wave($$(".cast,svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); return; }
       if (st[i] !== 2) return;
       if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });

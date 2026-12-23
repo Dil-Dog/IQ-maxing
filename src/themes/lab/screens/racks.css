@@ -1,0 +1,61 @@
+/* ABOUT THIS FILE
+   Trail, Crowns, Mate Finder, Echo Grid and Pairs on a tall phone: a low stage, the board, a rack under it and big keys at the bottom.
+   What lies on the rack: the numbers in order (Trail), a crown for each region (Crowns), your moves (Mate Finder), the pattern's lamps (Echo Grid).
+   On shorter phones there is no rack: the same row stands in the stage (stage.css). Built by makeCue() in pages/games/readouts.js. Listed by play.css.
+*/
+.rack{display:none}
+.ki{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn:has(.ki){display:flex;align-items:center;justify-content:center;gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn .ki{width:20px;height:20px}
+/* the low stage: small words and a big value side by side, the row on the right */
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.caught) :is(small,b){display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.caught) .cfoot{grid-row:1/4}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules{gap:8px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-style:normal;color:var(--tile-muted)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules svg{width:30px;height:30px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules rect{fill:rgba(255,255,255,.13)}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules :is(.s,.t){fill:#C9C9D2}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules small{grid-row:auto;font-size:11px;line-height:12px;color:inherit}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad{color:#FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad :is(.s,.t){fill:#FF8E92}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.on{color:#4AD494}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.on :is(.s,.t){fill:#4AD494}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules){padding:14px 12px;grid-template-rows:20px minmax(0,1fr)}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules) .cfoot{grid-row:2/4;align-self:end}
+/* ---- the switch keeps its place, quietly, once you have begun ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .modes{background:none;box-shadow:inset 0 0 0 1px var(--line)}html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .mode[aria-pressed="true"]{background:var(--heat0)}
+/* a very low stage: the words on the left, the four pictures alone on the right */
+@container (max-height:95px){html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules){display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules)>small{white-space:normal;line-height:18px;flex:1 1 0}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules) .cfoot{flex:none;width:auto;align-self:center;gap:10px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules small{display:none}}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.row:empty{display:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .cue .rules small{font-size:13px!important;line-height:14px!important}
+}
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack{--k:64px;box-sizing:border-box;flex:none;display:flex;align-items:center;width:100%;height:var(--k);padding:8px;border-radius:var(--r);background:var(--well-bg);box-shadow:var(--well-sh)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cfoot:is(.lamps,.moves){display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .cfoot{height:100%;align-items:stretch}
+/* sizes: --rest is everything on the screen but the board */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.trail,.crowns,.board){--rest:463px;--bw:min(100vw - 32px,100dvh - var(--rest))!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.crowns,.board){--rest:471px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.crowns)>.rack{--k:88px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.rack{--k:72px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.row .btn{min-height:64px;font-size:17px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn:not(:only-child){font-size:15px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.row .btn{min-height:72px;flex-direction:column;gap:6px;font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.row .ki{width:24px;height:24px}
+/* a stage without a row: one small line, one big one */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cin:is(:has(.moves),:has(.lamps)){display:grid;grid-template:20px minmax(0,1fr)/minmax(0,1fr);justify-items:center;padding:14px 16px;text-align:center}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cin:is(:has(.moves),:has(.lamps)) b{font-size:clamp(30px,24cqh,42px)}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cin:is(:has(.moves),:has(.lamps))>small{display:block!important;order:0;font-size:15px;line-height:20px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cin .cking{margin-right:8px}
+/* ---- Trail: the numbers in order, joined as far as the line has got ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i+i::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:4px;margin-top:-2px;background:rgba(120,120,135,.32)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i+i:is(.on)::before{height:8px;margin-top:-4px;background:var(--red)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain b{position:relative;z-index:1;box-sizing:border-box;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px/1 var(--f-wide);background:var(--piece-bg);box-shadow:var(--piece-sh);color:var(--piece-ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain[data-n="6"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not([data-x]) .stage .chain[data-n="10"] b{width:26px;height:26px;font-size:11px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i.now b{outline:3px solid var(--red);outline-offset:2px}
+/* ---- Echo Grid ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .lamps i{height:100%;max-width:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rack .lamps i{background:rgba(23,23,40,.07);box-shadow:inset 0 2px 3px rgba(23,23,40,.2),0 1px 0 #FFF}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.rack .lamps i{background:rgba(255,255,255,.05);box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.07)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.rack .lamps i.on:not(.now){background:linear-gradient(#FFF,#D2D2D9)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rack .lamps i.on:not(.now){background:linear-gradient(#3A3A43,#1B1B20)}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rack .lamps i.now{background:linear-gradient(transparent,rgba(0,0,0,.1)),var(--red)}html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.rack .lamps i.miss{background:none;box-shadow:inset 0 0 0 3px var(--bad)}
+html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.cue.good~.rack .lamps i{background:#1FAA69;box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .lamps i.on:not(.now){background:var(--piece-bg);box-shadow:var(--piece-sh)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .lamps i.now{background:var(--red)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack:has(.lamps:empty){visibility:hidden}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{--rest:320px}
+/* ---- Mate Finder: a place for each of your moves ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .moves i{max-width:none;height:100%;font-size:17px;color:var(--muted);background:rgba(120,120,135,.13);box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .moves i.now{color:var(--ink);background:none;box-shadow:inset 0 0 0 2px var(--red-hi)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .moves i.on{background:var(--key-bg);box-shadow:var(--key-sh);color:var(--ink);font-size:20px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .moves i.bad{background:none;box-shadow:inset 0 0 0 2px var(--bad)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .moves i.bad::before{background:linear-gradient(45deg,transparent 43%,var(--bad) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--bad) 43% 57%,transparent 57%)}
+/* ---- Pairs: cards of a real deck, 57 by 88 ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:307px;--ca:.648}
+}
