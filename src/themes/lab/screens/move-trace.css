@@ -8,6 +8,8 @@ html:root .mvt svg{position:absolute;left:0;top:0;width:100%;overflow:visible;fi
 html:root .mvt .ln{stroke:var(--ink);stroke-width:3}
 /* "usual before" runs under the whole line as the reference */
 html:root .mvt .ub{position:absolute;left:0;right:-6px;border-radius:4px;background:var(--band,var(--heat0))}
+/* your usual score, the middle of that band */
+html:root .mvt .um{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--ink) 34%,transparent)}
 /* green over the band: soft at the band, gone before the line ends */
 html:root .mvt .gain{overflow:hidden;fill:var(--gain,var(--good));opacity:.75;-webkit-mask:linear-gradient(#000,rgba(0,0,0,.35)),linear-gradient(90deg,#000 60%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(#000,rgba(0,0,0,.35)),linear-gradient(90deg,#000 60%,transparent 98%);mask-composite:intersect}
 html:root .mvt .mte{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}

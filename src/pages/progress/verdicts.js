@@ -16,7 +16,7 @@ function vdOf(g, s) {
   let win = 0, lose = 0;
   now.forEach(a => usual.forEach(b => { if (a === b) { win += .5; lose += .5; } else if (lo ? a < b : a > b) win++; else lose++; }));
   const c = VD_LIMIT[usual.length];
-  return { v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)) };
+  return { v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)), n: usual.length };
 }
 // where a line of moving middles starts: at its first full five, and past the first 3 rounds ever as long as enough line is left
 const vdStart = n => n >= VD_NEED ? VD_SKIP + VD_RECENT - 1 : Math.min(n - 1, VD_RECENT - 1);
@@ -42,18 +42,29 @@ function vdGap(g, r) {
   if (g.id === "pairs") return d + (up ? " fewer" : " more");
   return lo ? `${d < 60 ? d + "s" : g.fmt(d)} ${up ? "faster" : "slower"}` : d + (up ? " higher" : " lower");
 }
-// where the marker stands, in % of a rail (a lane of Progress, a steady row of a skill's page): the usual segment is always the same stretch.
-// Inside it the marker is wholly inside, past it wholly outside, and further out the way gets slowly longer, so nothing runs off
-const LANE_LO = 22, LANE_HI = 62, LANE_IN = 9, LANE_OUT = 10;
+// a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
+const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
+// a lane's rail, in %: the thick segment (your usual range) is always the same stretch, and inside it everything is drawn to scale: a score equal to one end stands on that end.
+// Past the segment the way gets slowly longer, so nothing runs off. A range of one single score is a short segment with that score in its middle
+const LANE_LO = 22, LANE_HI = 62, LANE_ONE = 6;
+const laneSeg = (g, band) => vdShown(g, band[0]) === vdShown(g, band[1]) ? [42 - LANE_ONE, 42 + LANE_ONE] : [LANE_LO, LANE_HI];
 function lanePlace(g, v, band) {
-  const k = g.rank || (x => x), [a, b] = band.map(k), w = Math.max(b - a, Math.abs(b) * .06, .1), mid = (a + b) / 2, t = (k(v) - mid) / w * (PROG_DIR(g) === "lo" ? -1 : 1) + .5;
-  const far = e => e / (e + .8), up = LANE_HI + LANE_OUT, low = LANE_LO - LANE_OUT; // 0 at the edge of the segment, 1 never reached
-  return t > 1 ? up + far(t - 1) * (96 - up) : t < 0 ? low - far(-t) * (low - 4) : LANE_LO + LANE_IN + t * (LANE_HI - LANE_LO - 2 * LANE_IN);
+  const levels = new Set([v, ...band].map(Math.floor)).size > 1, k = x => g.rank && levels ? g.rank(x) : vdShown(g, x); // N-Back: one level is a scale in %, two levels need the game's own order
+  const [a, b] = band.map(k), x = k(v), w = Math.max(b - a, Math.abs(b) * .06, .1), [l, r] = laneSeg(g, band), far = d => d / (d + .8 * w), hi = PROG_DIR(g) !== "lo";
+  if (x > b || x < a) { const d = x > b ? x - b : a - x; return x > b === hi ? r + far(d) * (96 - r) : l - far(d) * (l - 4); }
+  const t = a === b ? .5 : (x - a) / (b - a); return l + (hi ? t : 1 - t) * (r - l);
 }
-// a verdict in two words. r = { v } from vdOf(), x = where the marker stands (lanePlace); for times and counts "above usual" would point the wrong way, so they say it plainly
-function laneWord(g, r, x) {
+// what a verdict means, in one sentence: said when a lane is opened. r = vdOf(), x and band as below
+function vdMeans(r, g, x, band) {
+  if (r.v === "up") return `Clearly up: your last five rounds beat the ${r.n} before them by more than luck would explain.`;
+  if (r.v === "down") return `Down: your last five rounds fell below the ${r.n} before them by more than bad luck would explain.`;
+  const [l, h] = laneSeg(g, band);
+  return x > h + .01 || x < l - .01 ? `${x > h ? "Better" : "Worse"} than usual, but five rounds can still do that by luck.` : "Steady: your last five rounds are inside your normal ups and downs.";
+}
+// a verdict in two words. r = { v } from vdOf(), x = where the marker stands (lanePlace) on the rail of this band; for times and counts "above usual" would point the wrong way, so they say it plainly
+function laneWord(g, r, x, band) {
   if (r.v === "up") return trArw(true) + "Clearly up"; if (r.v === "down") return trArw(false) + "Down";
-  const off = x > LANE_HI ? 1 : x < LANE_LO ? -1 : 0; if (!off) return "Steady";
+  const [l, h] = band ? laneSeg(g, band) : [LANE_LO, LANE_HI], off = x > h + .01 ? 1 : x < l - .01 ? -1 : 0; if (!off) return "Steady";
   if (PROG_DIR(g) !== "lo") return off > 0 ? "Above usual" : "Below usual";
   return g.id === "pairs" ? off > 0 ? "Fewer moves" : "More moves" : off > 0 ? "A bit faster" : "A bit slower";
 }

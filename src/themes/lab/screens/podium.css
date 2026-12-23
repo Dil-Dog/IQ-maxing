@@ -1,56 +1,41 @@
 /* ABOUT THIS FILE
-   The podium at the top of the Leaderboard (pages/leaderboard/podium.js) and the base it stands on, which holds one player's six scores.
-   Listed by leaderboard.css. Both themes use this layout; Greek's stone and wreaths are in themes/greek/leaderboard-rows.css.
+   The podium at the top of the Leaderboard (pages/leaderboard/podium.js) and the panel under it, which holds one player's six scores.
+   Listed by leaderboard.css. Both themes use this layout; Greek's colors and wreaths are in themes/greek/leaderboard-rows.css.
 */
 /* the one line that says where you stand */
 html:root .lblead{margin:4px 0 0}
 html:root .lblead h3{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
 html:root .lblead p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted);text-wrap:pretty}
-/* three blocks, first in the middle, seen a little from above, all from one place in front of the first: every top runs back toward it by the same
-   share (5% of a step at each edge), and the higher a top, the less of it shows (--top) */
-html:root .pod{--pf:linear-gradient(#3E3E47,#26262C);--pt:linear-gradient(#7C7C88,#5E5E69);--pn:#F4F4F6;--pd:var(--piece-bg);--pdi:var(--piece-ink);--top:16px;position:relative;z-index:1;list-style:none;margin:12px 0 0;padding:0 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
-html[data-theme="dark"]:not([data-skin="greek"]) .pod{--pf:linear-gradient(#4A4A54,#2E2E35);--pt:linear-gradient(#8A8A96,#6A6A76)}
-html:root .pod .pc0{order:2;z-index:1;position:relative}html:root .pod .pc1{order:1}html:root .pod .pc2{order:3}
-html:root .pod li{--h:102px;min-width:0}
-html:root .pod .ph1{--h:136px;--top:12px}html:root .pod .ph3{--h:74px;--top:19px}
-html:root .pod .pst0{--h:28px}
-html:root .pds{all:unset;box-sizing:border-box;width:100%;display:grid;justify-items:center;-webkit-tap-highlight-color:transparent}
+/* the podium is one drawn object (podium-art.js); each player stands on it as a disc, name and score above, placed where the drawing says */
+html:root .pod{--hero-acc:var(--red);--pd:var(--piece-bg);--pdi:var(--piece-ink);--room:78px;position:relative;z-index:1;container-type:inline-size;margin:8px 0 0;padding:var(--room) 0 0}
+html:root .pod.units{--room:90px}
+html:root .pod.bare{--room:12px}
+html:root .podart{display:block;width:100%;height:auto;overflow:visible}
+html[data-theme="dark"]:not([data-skin="greek"]) .podart{filter:brightness(1.16)}
+html:root .podart .pdt{fill:none}
+html:root .podart .cut{fill:rgba(0,0,0,.72)}html:root .podart .lo{fill:rgba(255,255,255,.4)}html:root .podart .in{fill:#F4F4F6}
+html:root .podart .bare .cut{fill:#6E6E7A}html:root .podart .bare .lo{fill:#fff}html:root .podart .bare .in{fill:#A9A9B5}
+html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .cut{fill:#000}html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .lo{fill:rgba(255,255,255,.3)}html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .in{fill:#8A8A96}
+html[data-skin]:not(#x) .podart .bare .cut{fill:#8C7F66}html[data-skin]:not(#x) .podart .bare .in{fill:#B9AC90}
+html:root .pod ol{list-style:none;margin:0;padding:0;position:absolute;inset:var(--room) 0 0}
+html:root .pod li{position:absolute;width:31%;margin-left:-15.500%;margin-bottom:-5px}
+html:root .pds{all:unset;box-sizing:border-box;position:relative;width:100%;display:grid;justify-items:center;-webkit-tap-highlight-color:transparent}
 html:root button.pds{cursor:pointer}
+/* the step under a player belongs to the same button */
+html:root button.pds::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--ph)*1cqw)}
 html:root .pdn{max-width:100%;box-sizing:border-box;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:600;color:var(--muted)}
 html:root .pdv{margin:0 0 6px;display:grid;justify-items:center;font:900 22px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:var(--ink);white-space:nowrap}
 html:root .pdv small{font:400 11px/14px var(--f-body,inherit);letter-spacing:0;color:var(--muted)}
-/* the player: a disc standing on the top face, with its own small shadow there */
-html:root .pdc{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;margin-bottom:calc(var(--top)/-2);border-radius:50%;background:var(--pd);color:var(--pdi);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25);font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 112}
-html:root .pdc::after{content:"";position:absolute;z-index:-1;left:5px;right:5px;bottom:-3px;height:7px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(1.5px)}
-html:root .pdb{position:relative;box-sizing:border-box;width:100%;height:var(--h);margin-top:var(--top);display:grid;align-content:center;justify-items:center;gap:8px;background:var(--pf);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-html:root .pdb::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--top);background:var(--pt);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
-html:root .pc1 .pdb::before{clip-path:polygon(15% 0,105% 0,100% 100%,0 100%)}
-html:root .pc2 .pdb::before{clip-path:polygon(-5% 0,85% 0,100% 100%,0 100%)}
-/* the tall block stands forward and throws its shade on the two beside it */
-html:root .pod .pc1 .pdb{background:linear-gradient(270deg,rgba(0,0,0,var(--ps,.36)),transparent 16%),var(--pf)}
-html:root .pod .pc2 .pdb{background:linear-gradient(90deg,rgba(0,0,0,var(--ps,.36)),transparent 16%),var(--pf)}
-/* numbers cut into the front: dark on their upper edge, light on the lower */
-html:root .pdb .rk{font:900 36px/.76 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.03em;color:var(--pn);text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.28)}
-html:root .ph1 .pdb .rk{font-size:92px}
-html:root .ph2 .pdb .rk{font-size:56px}
-html:root .pdb em{max-width:100%;box-sizing:border-box;padding:0 6px;font:600 11px/13px var(--f-body,inherit);color:#fff;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
-html:root .pst0 .pdb{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
-html:root .pst0 .pdb::before{content:none}
-html:root .pst0 .pdb b{font:700 15px/1 var(--f-body,inherit)}
-/* one game's podium stands on the page: a shadow on the floor */
-html:root .pod:not(.base)::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-7px;height:14px;border-radius:50%;background:rgba(23,23,40,.45);filter:blur(5px)}
-/* nobody yet: the three steps stand empty at their real heights */
-html:root .pod:not(:has(.pds)) .pc0{--h:136px}html:root .pod:not(:has(.pds)) .pc1{--h:102px}html:root .pod:not(:has(.pds)) .pc2{--h:74px}
-html:root .pod:not(:has(.pds)):not(#x) .pdb{background:var(--well-bg,var(--heat0));box-shadow:var(--well-sh,none)}
-html:root .pod:not(:has(.pds))::after{content:none}
-html:root .pod:not(:has(.pds)) .pdb b{font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 125}
-/* yours is the accent one */
-html:root .pod .me{--pf:linear-gradient(transparent,rgba(0,0,0,.16)),var(--red);--pt:linear-gradient(color-mix(in srgb,var(--red) 58%,#fff),color-mix(in srgb,var(--red) 74%,#fff));--pn:#fff;--pd:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--red) 80%,#fff),var(--red) 72%);--pdi:#fff}
+/* the player: a disc standing on the top, with its own small shadow there */
+html:root .pdc{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pd);color:var(--pdi);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25);font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 112}
+html:root .pdc::after{content:"";position:absolute;z-index:-1;left:3px;right:-3px;bottom:-4px;height:9px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(2px)}
+/* the number is cut into the drawing; the written one is only for Greek's wreaths (themes/greek/leaderboard-rows.css) */
+html:root .pdb{display:none}
+html:root .pod .me{--pd:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--red) 80%,#fff),var(--red) 72%);--pdi:#fff}
 html:root .pod :is(.me .pdn,[aria-pressed="true"] .pdn){color:var(--ink);font-weight:700}
 html:root .pds:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:var(--r-in)}
-/* the base the blocks stand on: its top face takes their shadow, its front holds one player's six in one row */
-html:root .podbox .tdplate{--tdon:var(--tile);--ink:var(--tile-ink);--pm:var(--tile-muted);--ledge:linear-gradient(#2A2A30,#3C3C45);position:relative;margin-top:10px;padding:0 16px 14px;border-radius:0 0 var(--r) var(--r);background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 12px -4px rgba(23,23,40,.4)}
-html:root .podbox .tdplate::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:var(--ledge);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+/* under it one player's six in one row */
+html:root .podbox .tdplate{--tdon:var(--tile);--ink:var(--tile-ink);--pm:var(--tile-muted);position:relative;margin-top:8px;padding:0 16px 14px;border-radius:var(--r);background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 12px -4px rgba(23,23,40,.4)}
 html:root .tdhd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
 html:root .tdhd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase}
 html:root .tdhd :is(span,button){flex:none;font-size:13px;color:var(--pm)}
@@ -67,6 +52,6 @@ html:root .tds .no b{color:var(--pm)}
 html:root .tds .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* everyone after the third */
 html:root .pod+.lbrows{margin-top:12px}
-/* the steps rise one after another: third, second, first */
-@keyframes podup{from{transform:translateY(28px);opacity:0}}
-@media (prefers-reduced-motion:no-preference){html:root .pod li{animation:podup .28s cubic-bezier(.2,.8,.3,1) calc((2 - var(--i))*70ms) backwards}}
+/* the podium comes up from the floor, then the players land on it: third, second, first */
+@keyframes podup{from{transform:translateY(20px);opacity:0}}@keyframes podon{from{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){html:root .podart{animation:podup .24s cubic-bezier(.2,.8,.3,1) backwards}html:root .pod li{animation:podon .2s cubic-bezier(.3,.7,.4,1) calc(.12s + (2 - var(--i))*70ms) backwards}}
