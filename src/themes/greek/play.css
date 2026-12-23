@@ -1,0 +1,39 @@
+/* ABOUT THIS FILE
+   Greek theme: the game screens. Header keys on both margins, readable readouts, and boards, tablets and keys that keep one
+   outer line and clear of the key bands. Listed by list-screens.css.
+*/
+/* header: back and help are the same size and stand on the page margins */
+@media (max-width:899px){html[data-skin]:not(#x):not(#y) .gwrap:not(:has(.ccs,.les)) .gbar{grid-template-columns:44px minmax(0,1fr) 44px!important}}
+/* readouts: figures and labels heavy enough to read at a glance; you only read them, so they get no box */
+html[data-skin]:not(#x):not(#y) .gbar .chip{font-size:12px!important;padding:4px 12px 7px;letter-spacing:.02em}
+html[data-skin]:not(#x):not(#y) .gbar .chip,html[data-skin]:not(#x):not(#y) .gbar .chip b{font-family:var(--f-body)!important;text-transform:none!important}
+html[data-skin]:not(#x):not(#y) .gbar .chip b{font-size:14px;font-weight:700}
+html[data-skin]:not(#x):not(#y) .stage:not(:has(.les,.cc)) .status{display:block!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:24px;font-family:"Cinzel",Georgia,serif;font-size:14px!important;line-height:24px;font-weight:500;letter-spacing:.03em}
+html[data-skin]:not(#x):not(#y) .stage:not(:has(.les,.cc)) .status b{font-weight:800}
+html[data-skin]:not(#x):not(#y) .stage .status#hs{color:var(--ink)!important;font-size:18px!important;font-weight:800}
+/* the board, the symbol key and the switch end on the same margins as the keys below */
+html[data-skin]:not(#x) .stage :is(.ckey,.kpad,.cpad){box-sizing:border-box;max-width:100%}
+html[data-skin]:not(#x):not(#y) .stage .cpad{gap:8px!important}
+/* Matrix in the dark: night-blue squares, not black ones */
+html[data-skin][data-theme="dark"]:not(#x):not(#y) .mx .tile{background:var(--c-panel)!important}
+/* Series: the bands run clear above and below the numbers, and small dots stand between them (a dash read as a minus) */
+html[data-skin]:not(#x):not(#y) .seq{padding-block:19px 22px}
+html[data-skin]:not(#x):not(#y) .seq[style*="padding-top"]{background:var(--wear,none),var(--c-plaque)!important}
+html[data-skin]:not(#x):not(#y) .seq span:not(.q){background:none!important;border-color:transparent!important}
+html[data-skin]:not(#x):not(#y) .seq span+span::before{left:-8px;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#A39884;opacity:1}
+/* Word Logic: words cut straight into the tablet, without a faint plate behind each */
+html[data-skin]:not(#x):not(#y) .vq.veq .w:not(.q){background:none!important;border-color:transparent!important;box-shadow:none!important}
+html[data-skin]:not(#x):not(#y) .vq.veq b.eq{font-size:13px;font-weight:600;letter-spacing:.06em;color:#6A5F4C}
+/* the chosen Sudoku square in the dark: deep green, so its digit and its neighbours keep one brightness */
+html[data-skin][data-theme="dark"]:not(#x):not(#y) .sd .c.sel{background:#24482A!important;color:#fff!important}
+/* the pale letters of the letter tiles stay free of cracks (they read as serifs) */
+html[data-skin]:not(#x) .tiles span{--wear:none!important}
+/* the shortest phones: the readouts take one line's height less, and the number row gives up its bands and their room */
+@media (max-height:600px){
+html[data-skin]:not(#x):not(#y) .gbar .chip{padding:1px 12px 4px;line-height:1.2}
+html[data-skin]:not(#x):not(#y) .gwrap:not(:has(.les,.cc)) .gbar{margin-bottom:4px}
+html[data-skin]:not(#x):not(#y) #app:has(.gwrap):not(:has(.les,.cc)){padding-bottom:8px}
+html[data-skin]:not(#x):not(#y) .seq{padding-block:8px 12px}
+html[data-skin]:not(#x):not(#y) .stage:not(:has(.les,.cc)) .status{min-height:20px;line-height:20px;font-size:13px!important}
+}
+@media (min-width:900px){html[data-skin]:not(#x):not(#y) .gbar .chip{padding:2px 12px 5px}}

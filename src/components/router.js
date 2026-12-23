@@ -64,14 +64,13 @@ const App = {
         const r = record(key, score, g.dir); bestChip(); window.__jd = g.id;
         const past = S().stats[key].hist.slice(0, -1), prev = past.map(h => h[1]); // past = saved entries, prev = just the scores
         const show = () => { if (!stage.isConnected) return; stage.classList.remove("out");
-        const burst = r.isBest && !r.first ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
-        const lab = document.documentElement.dataset.skin !== "greek", sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";
-        if (lab) stage.innerHTML = resultPage(g, m, score, note, extra, past, r, sig); else stage.innerHTML = `<div class="panel result"><div class="eyebrow">Round complete${sig} · ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === m).label : ""}</div><div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="54" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="score big" id="scoreN">${g.fmt(score)}</div></div>${note ? `<p style="margin:0;color:var(--muted)">${note}</p>` : ""}${normBlock(g, m, score, extra, past)}${r.isBest && !r.first ? `<span class="badge">New personal best</span>` : r.first ? `<span class="badge">First score logged</span>` : `<p style="margin:0;color:var(--muted)">Personal best: <b class="mono">${g.fmt(r.best)}</b></p>`}${prev.length ? `<p style="margin:0;color:var(--muted);font-size:13px">Last ${Math.min(5, prev.length)}: <span class="mono">${prev.slice(-5).map(g.fmt).join(" · ")}</span></p>` : ""}<div class="olb" data-olb></div><div class="row"><button class="btn pri" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
+        const sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";
+        stage.innerHTML = resultPage(g, m, score, note, extra, past, r, sig); // both looks
         const nl = stage.querySelector("[data-norms]"); if (nl) nl.onclick = () => { pendingNorms = true; };
         $("#again").onclick = () => this.start(g); { const bk = App.backTo, h = $("#home"); h.textContent = h.classList.contains("pri") ? "Back to Today" : !bk ? "Today" : bk === "progress" ? "Progress" : bk === "games" ? "All games" : catOf(bk.slice(6)).name; h.onclick = e => { if (bk && !h.classList.contains("pri")) location.hash = bk; else go("", e.currentTarget); }; }
-        if (lab) wireResult(stage, g, score); else $("#again").focus({ preventScroll: true });
+        wireResult(stage, g, score);
         Sound.play(r.isBest && !r.first ? "win" : "end");
-        if (!lab) countUp($("#scoreN"), score, g.fmt); if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
+        if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
         };
         if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
       },

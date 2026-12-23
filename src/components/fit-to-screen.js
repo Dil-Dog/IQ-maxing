@@ -44,7 +44,7 @@
       stage.querySelectorAll("[data-ctr]").forEach(c => { c.style.marginTop = ""; delete c.dataset.ctr; });
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
-      const maxW = innerWidth - 24;
+      const maxW = innerWidth - 32; // 16px on both sides, like everything else
       for (let pass = 0; pass < 3; pass++) {
         let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
         if (over > 0) {

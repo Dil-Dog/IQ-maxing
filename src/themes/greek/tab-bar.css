@@ -2,7 +2,7 @@
    Greek theme: rows and tab-bar tap animations.
 */
 /* the whole row is the button, so rows have no arrow */
-html[data-skin="greek"] .grow .ga:not(#x){display:none}
+html[data-skin="greek"] .grow :is(.ga,.go):not(#x){display:none}
 /* tab bar tap animations, Greek: things made of stone and clay settle, tip and rise, with a puff of dust */
 html[data-skin="greek"] #tabbar [data-tab]{position:relative}
 html[data-skin="greek"] #tabbar [data-tab].tap::after{content:"";position:absolute;left:50%;top:26px;width:34px;height:8px;margin-left:-17px;border-radius:50%;pointer-events:none;
@@ -11,7 +11,7 @@ html[data-skin="greek"] #tabbar [data-tab].tap::after{content:"";position:absolu
 @keyframes gkDust{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.5) translateY(-3px);opacity:0}}
 html[data-skin="greek"] #tabbar [data-tab="games"].tap svg{transform-origin:50% 95%;animation:gkTip .55s ease-in-out}
 @keyframes gkTip{0%,100%{transform:none}25%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}}
-html[data-skin="greek"] #tabbar [data-tab="trials"].tap svg{animation:gkLaurel .55s cubic-bezier(.3,1.4,.5,1)}
+html[data-skin="greek"] #tabbar [data-tab="trials"].tap svg,html[data-skin="greek"] #tabbar [data-tab="trials"].on.tap::before{animation:gkLaurel .55s cubic-bezier(.3,1.4,.5,1)}
 @keyframes gkLaurel{0%{transform:rotate(0) scale(1)}40%{transform:rotate(25deg) scale(1.15)}100%{transform:none}}
 html[data-skin="greek"] #tabbar [data-tab="trials"].tap::after{display:none}
 html[data-skin="greek"] #tabbar [data-tab="progress"].tap svg{transform-origin:50% 100%;animation:gkRise .42s cubic-bezier(.2,.9,.3,1.2) both}

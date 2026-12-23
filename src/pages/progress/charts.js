@@ -39,7 +39,7 @@ function progTrend(hist, dir, pts) {
 }
 // drawn up/down arrows for trends (the ▲▼ text glyphs can look like emoji on iPhone, v170)
 const trArw = up => `<svg class="trarw" viewBox="0 0 10 10" aria-hidden="true"><path d="${up ? "M5 1.5 9.2 8.5H.8z" : "M5 8.5 .8 1.5h8.4z"}" fill="currentColor"/></svg>`;
-const trendTxt = (t, pts, k) => t == null ? `<span class="tr nil">${k >= 2 ? "No trend yet: your first rounds scored 0" : "Play 4+ rounds for a trend"}</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? trArw(true) + t + (pts ? " points" : "% better") : t < 0 ? trArw(false) + (-t) + (pts ? " points" : "% worse") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last ${k} vs first ${k} ${pts ? "games" : "rounds"}</span>`;
+const trendTxt = (t, pts, k) => t == null ? `<span class="tr nil">${k >= 2 ? "No trend yet: your first rounds scored 0" : "Play 8+ rounds for a trend"}</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? trArw(true) + t + (pts ? " points" : "% better") : t < 0 ? trArw(false) + (-t) + (pts ? " points" : "% worse") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last ${k} vs first ${k} ${pts ? "games" : "rounds"}</span>`;
 const PROG_DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
 function progChart(el, s, dir) {
   const h = s.hist, W = Math.max(220, el.clientWidth), H = 150, L = 8, R = 8, T = 16, B = 22;
