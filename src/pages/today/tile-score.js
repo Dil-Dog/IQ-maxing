@@ -29,14 +29,16 @@ function bestToday(picks) {
   }
   return top;
 }
-/* all six done: in how many of the six today's round beat your usual score (the middle of the last 20 before it, 8 at least) */
-function beatUsual(picks) {
-  return picks.filter(g => {
-    const r = todayRound(g), prev = r ? r.hist.slice(0, -1).filter(e => !e[2]).slice(-20).map(e => e[1]) : []; if (prev.length < 8) return false;
-    const worse = prev.filter(v => betterScore(r.key, r.v, v, g.dir)).length, better = prev.filter(v => betterScore(r.key, v, r.v, g.dir)).length;
-    return worse > prev.length / 2 && worse > better;
-  }).length;
+/* did today's round beat your usual score (the middle of the last 20 before it, 8 at least)? */
+function beatsUsual(g) {
+  const r = todayRound(g), prev = r ? r.hist.slice(0, -1).filter(e => !e[2]).slice(-20).map(e => e[1]) : []; if (prev.length < 8) return false;
+  const worse = prev.filter(v => betterScore(r.key, r.v, v, g.dir)).length, better = prev.filter(v => betterScore(r.key, v, r.v, g.dir)).length;
+  return worse > prev.length / 2 && worse > better;
 }
+/* in how many of the six it did */
+const beatUsual = picks => picks.filter(beatsUsual).length;
+/* the mark for it: a green arrow up, on the tile and beside the count (Lab, all six done) */
+const UP_MARK = `<span class="upm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1"/></svg></span>`;
 /* one tick for each earlier round, lit for the ones today's round beat */
 const beatTicks = top => `<span class="beat" aria-hidden="true">${Array.from({ length: top.n }, (_, i) => `<i${i < top.beat ? ' class="on"' : ""}></i>`).join("")}</span>`;
 /* all six done, something optional: Trial 01 if it is open and not cleared, else a game not played today from the skill with the fewest rounds this week */

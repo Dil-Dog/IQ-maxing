@@ -1,0 +1,26 @@
+/* ABOUT THIS FILE
+   Colors and lettering of the small theme pictures in Settings (theme-pictures.js). Listed by faceplates.css.
+*/
+.fp .pv .tp{position:static;display:block;width:100%;height:100%;transform:none}
+.tp .t1{font-size:10px}.tp .t2{font-size:22px;letter-spacing:-1px}.tp .t3{font-size:6px}
+.tp :is(.wd,.ky,.ob){fill:none;stroke-width:1.8;stroke-linecap:round}
+.tp .wd{stroke:#fff;opacity:.62}
+.tp .cu{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.tp .hi{fill:#fff}
+/* Lab */
+.tp.lab{--b:#F1F1F3;--i:#111114;--t:#17171B;--w:#FFF;--d:#8A8A93}
+html[data-theme=dark] .tp.lab{--b:#0E0E11;--i:#F4F4F6;--t:#2C2C33;--w:#1C1C21;--d:#8A8A93}
+.tp.lab text{font-family:var(--lab-wide,"Archivo",sans-serif);font-variation-settings:"wdth" 125;font-weight:900;fill:var(--i)}
+.tp.lab .bg{fill:var(--b)}.tp.lab .ti{fill:var(--t)}.tp.lab .ac{fill:var(--red)}.tp.lab .br{fill:var(--w)}
+.tp.lab :is(.pl,.tb){fill:var(--d)}.tp.lab .ob{stroke:var(--d);stroke-width:.6}
+.tp.lab .hk{fill:var(--i);stroke:var(--w);stroke-width:1.5}.tp.lab .hi{fill:var(--w)}
+html[data-skin=greek] .tp.lab .ac{fill:#E5242C}
+/* Greek: a temple under a blue sky, green tiles and slate ones */
+.tp.greek{--b:#EEF3F7;--i:#1E2A36;--w:#FFF;--d:#55636F}
+html[data-theme=dark] .tp.greek{--b:#101A28;--i:#EEF3F7;--w:#1A2635;--d:#9DB0C2}
+.tp.greek text{font-family:"Cinzel",Georgia,serif;font-weight:800;fill:var(--i)}
+.tp.greek .t2{font-size:16px;letter-spacing:0;fill:#fff}
+.tp.greek .bg{fill:var(--b)}.tp.greek .br{fill:var(--w)}.tp.greek .tb{fill:var(--d)}
+.tp .sk{fill:#5E9CC8}.tp .m1{fill:#47789E}.tp .gr{fill:#7FA043}.tp .mb{fill:#F4EEDD}.tp .ms{fill:#D3C7A8}
+.tp .mg{fill:#3F7D2B}.tp .st{fill:#4B5866}.tp .bl{fill:#A9CDF2}
+.tp .ky{stroke:#fff;stroke-width:1.2;stroke-dasharray:1.4 1.4;stroke-linecap:butt;opacity:.55}

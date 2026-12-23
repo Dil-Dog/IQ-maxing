@@ -20,7 +20,7 @@
     const best = g => Object.entries(S().stats || {}).filter(([k]) => dayKeyOk(g.id, k)).flatMap(([k, s]) => (s.hist || []).filter(h => !h[2] && todayKey(new Date(h[0])) === t).map(h => [k, h[1]]))
       .reduce((a, x) => !a || betterScore(x[0], x[1], a[1], dir(g)) ? x : a, null);
     const got = dailyPicks().map(g => [g, best(g)]), n = got.filter(x => x[1]).length;
-    return `<section class="mine"><h3>Your scores today<span>${n} of ${got.length} played</span></h3><div class="mineg">${got.map(([g, b]) => `<button type="button" class="mc${b ? "" : " no"}" data-play="${g.id}">${gameIco(g.id, "mico")}${b ? `<b>${esc(justNum(b[0], b[1]))}</b>` : `<i>Play</i>`}<span>${esc(g.name)}</span></button>`).join("")}</div></section>`;
+    return `<section class="mine"><h3>Your scores today<span>${n} of ${got.length} played</span></h3><div class="mineg">${got.map(([g, b]) => `<button type="button" class="mc${b ? "" : " no"}" data-play="${g.id}">${gameIco(g.id, "mico")}${b ? `<b>${esc(shortNum(b[0], b[1]))}</b>` : `<i>Play</i>`}<span>${esc(g.name)}</span></button>`).join("")}</div></section>`;
   }
   function offHtml() {
     if (window.IQM_HOME) return mineHtml() + `<div class="lbnote"><h3>Can't reach the ranks</h3><p>Check your connection, then try again. Your scores go up when you're back online.</p><button type="button" class="lbbtn pri" data-lb="retry">Try again</button></div>`;
@@ -36,9 +36,10 @@
     const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
     const views = `<div class="lbseg lbview" role="group" aria-label="View"><button type="button" data-v="today" aria-pressed="${B.view === "today"}">Today's Six</button><button type="button" data-v="game" aria-pressed="${B.view === "game"}">Every game</button></div>`;
     const who = `<div class="lbwho" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button><span class="lbcol" aria-hidden="true"></span></div>`;
-    const sel = B.view === "today" ? "" : `<label class="lbsel"><select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select></label>`;
+    const sel = B.view === "today" ? "" : `<label class="lbsel">${keyIco()}<select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select>${TDV}</label>`;
     return `<div class="lbboard" id="lbboard">${views}${sel}${who}<div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
   }
+  const keyIco = () => gameIco(B.key.split(".")[0], "gico");
   function friendsHtml() {
     const m = me(); if (!m) return "";
     return `<div class="lbc" id="lbfr"><h3>Friends</h3><div class="lbchips"></div>
@@ -128,7 +129,7 @@
     if (up == null) { pingP.then(() => { if (here()) renderBoards(); }); return; }
     if (up === false) return;
     paintList(); paintFriends();
-    const sel = app.querySelector("#lbboard select"); if (sel) sel.onchange = () => { B.key = sel.value; paintList(); };
+    const sel = app.querySelector("#lbboard select"); if (sel) sel.onchange = () => { B.key = sel.value; sel.parentNode.querySelector(".gico").outerHTML = keyIco(); paintList(); };
     app.querySelectorAll("form[data-lbf]").forEach(f => f.onsubmit = async e => {
       e.preventDefault(); if (B.busy) return;
       const say = t => { const s = f.parentNode.querySelector(".lbm"); if (s) s.textContent = t; };

@@ -16,4 +16,6 @@
 html[data-theme="dark"] #sheet .vol input::-webkit-slider-thumb{background:#F4F4F6;border-color:#2A2A30}
 html[data-theme="dark"] #sheet .vol input::-moz-range-thumb{background:#F4F4F6;border-color:#2A2A30}
 #sheet .vol input:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:6px}
-
+/* Lab: graphite like the switches (white in dark), so the accent marks only the chosen color */
+html:not([data-skin=greek]) #sheet .vol input{--red:var(--ink)}
+html:not([data-skin=greek]) #sheet .vol input::-webkit-slider-thumb{background:var(--ink);box-shadow:none}

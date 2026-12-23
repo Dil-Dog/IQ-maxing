@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Settings controls: the slide switches and the row of accent colors.
+   Settings controls: the slide switches and the seven-color accent dial.
 */
 
 (() => {
@@ -25,23 +25,35 @@
       // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
       fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }, 240); };
   }
-  // the seven colors in a row: tap one and the whole app fades to it
-  function swatches(row) {
+  // the accent dial: seven colors around a knob. Tap a color, or turn the knob: it clicks to the nearest one and the whole app fades to it
+  const SWEEP = 270, A0 = -135, STEP = SWEEP / (AC.length - 1), ang = i => A0 + i * STEP;
+  function dial(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
-    const cur = Math.max(0, AC.findIndex(a => a[0] === (S().accent || "red")));
-    const d = document.createElement("div"); d.className = "swts"; d.dataset.name = AC[cur][1]; d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", "Accent color");
-    d.innerHTML = AC.map(([k, n, c], i) => `<button type="button" role="radio" aria-checked="${i === cur}" aria-label="${n}" style="--c:${c}"><i></i></button>`).join("");
+    const saved = () => Math.max(0, AC.findIndex(a => a[0] === (S().accent || "red")));
+    let cur = saved(), drag = null;
+    const d = document.createElement("div"); d.className = "hdial"; d.dataset.name = AC[cur][1]; d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", "Accent color");
+    d.innerHTML = AC.map(([k, n, c], i) => { const a = ang(i) * Math.PI / 180; return `<button type="button" class="tick" role="radio" aria-checked="${i === cur}" aria-label="${n}" style="--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--c:${c}"><i></i></button>`; }).join("") + `<div class="knob" aria-hidden="true"><span class="ind"></span></div>`;
     seg.after(d);
-    d.querySelectorAll("button").forEach((b, i) => b.onclick = () => { if (b.getAttribute("aria-checked") === "true") return;
-      d.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", String(x === b)));
-      const nm = document.querySelector("#sheet .cname"); if (nm) nm.textContent = AC[i][1];
+    const ind = d.querySelector(".ind"), knob = d.querySelector(".knob"), ticks = [...d.querySelectorAll(".tick")];
+    // where the knob points, the lit color and its name beside the dial
+    const show = i => { ind.style.transform = `rotate(${ang(i)}deg)`; ticks.forEach((t, k) => t.setAttribute("aria-checked", String(k === i))); const b = document.querySelector("#sheet .cn b"); if (b) { b.textContent = AC[i][1]; b.style.color = i === saved() ? "" : AC[i][2]; } };
+    const was = mem.dial; if (was !== undefined && was !== cur && !RM.matches) settle(ind, "transform", `rotate(${ang(was)}deg)`, `rotate(${ang(cur)}deg)`); else ind.style.transform = `rotate(${ang(cur)}deg)`;
+    mem.dial = cur;
+    const pick = i => { show(i); cur = i; mem.dial = i; clearTimeout(mem.ft); if (i === saved()) return;
       try { SFX.p("ui.pick"); } catch (e) {}
-      clearTimeout(mem.ft); mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 160); });
+      mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 320); };
+    ticks.forEach((t, i) => t.onclick = () => pick(i));
+    const at = e => { const r = knob.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; return Math.round((Math.max(A0, Math.min(A0 + SWEEP, a)) - A0) / STEP); };
+    knob.onpointerdown = e => { clearTimeout(mem.ft); drag = { i: cur, moved: false, x: e.clientX, y: e.clientY }; try { knob.setPointerCapture(e.pointerId); } catch (er) {} d.classList.add("drag"); };
+    knob.onpointermove = e => { if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.moved = true; if (!drag.moved) return; const i = at(e); if (i !== drag.i) { drag.i = i; show(i); try { SFX.p("ui.tab"); } catch (er) {} } };
+    // a plain tap on the knob steps to the next color
+    knob.onpointerup = () => { if (!drag) return; const g = drag; drag = null; d.classList.remove("drag"); pick(g.moved ? g.i : (cur + 1) % AC.length); };
+    knob.onpointercancel = () => { if (!drag) return; drag = null; d.classList.remove("drag"); pick(cur); };
   }
   const o = Chrome.openSheet;
   Chrome.openSheet = function () { o.apply(this, arguments); const sh = document.getElementById("sheet");
     sh.querySelectorAll(".srow").forEach(row => {
-      if (row.querySelector("[data-accent-set]")) swatches(row);
+      if (row.querySelector("[data-accent-set]")) dial(row);
       else if (row.querySelector("[data-theme-set]")) sw(row, "data-theme-set", ["light", "Light"], ["dark", "Dark"], { two: 1 });
       else if (row.querySelector("[data-snd-set]")) sw(row, "data-snd-set", ["off", "Off"], ["on", "On"]);
       else if (row.querySelector("[data-hap-set]")) sw(row, "data-hap-set", ["off", "Off"], ["on", "On"]);

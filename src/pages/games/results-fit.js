@@ -7,7 +7,15 @@
 */
 (() => {
   const H = document.documentElement;
-  const over = () => { const pn = document.querySelector(".panel.result"); if (!pn) return 0; let y = 0, e = pn; while (e) { y += e.offsetTop; e = e.offsetParent; } return Math.max(y + pn.offsetHeight + 12, H.scrollHeight) - innerHeight; };
+  const topOf = e => { let y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+  // how far the results run past the screen. The Lab page is measured by its last row of keys and the padding below it: its parts move
+  // while they come in, and scrollHeight would count that movement
+  const over = () => {
+    const pn = document.querySelector(".panel.result"); if (!pn) return 0;
+    if (!pn.matches(".rpage")) return Math.max(topOf(pn) + pn.offsetHeight + 12, H.scrollHeight) - innerHeight;
+    let pad = 0; for (let e = pn; e; e = e.parentElement) pad += parseFloat(getComputedStyle(e).paddingBottom) || 0;
+    const last = pn.lastElementChild; return Math.ceil(topOf(last) + last.offsetHeight + Math.max(12, pad) - innerHeight);
+  };
   const tighten = pn => { const was = +(H.dataset.fit || 0); let lv = was; while (lv < 7 && over() > 0) H.dataset.fit = ++lv; if (pn && lv !== was) fitScore(pn); }; // a smaller ring needs a smaller score
   function fit(pn) {
     if (pn.dataset.fit) return; pn.dataset.fit = 1;
