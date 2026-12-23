@@ -90,7 +90,7 @@ G({
     }
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
-      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); const p = peers(i); [...sg.children].forEach((el, j) => { if (j !== i && p(j) && val[j] === d) { FX.a(el, FX.tint(FX.RED, 0.55), { duration: 900, delay: 120 }); FX.ring(el, "var(--red)", 1.5, 560); } }); return; }
+      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); const p = peers(i); [...sg.children].forEach((el, j) => { if (j !== i && p(j) && val[j] === d) { FX.a(el, FX.tint(FX.RED, 0.55), { duration: 900, delay: 120 }); FX.ring(el, "var(--bad)", 1.5, 560); } }); return; }
       FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
@@ -118,6 +118,7 @@ G({
     });
     window.IQ_test = { sol, input, setSel: i => sel = i };
     draw();
+    if (innerHeight < 621) ctx.t(() => SwitchFold.fold(), 0); // a low phone starts with the switch folded: the keys need its height
   }
 });
 

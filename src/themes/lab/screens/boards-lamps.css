@@ -14,8 +14,9 @@ html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{order:3;width:auto;
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{box-sizing:border-box;flex:none;width:16px;height:16px;max-width:none;border-radius:50%;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.34);transition:none}
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.on{background:#F4F4F6;box-shadow:none}html.lay-d:not([data-x]) #stage#stage#stage>.cue.good .cin .lamps i{background:#4AD494;box-shadow:none}
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.miss{border-radius:0;box-shadow:none;background:linear-gradient(45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%)}
-/* ---- the pads ---- */
-html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 330px - var(--room-lip));flex:none;width:var(--bw)!important;height:auto;aspect-ratio:1;box-sizing:border-box;margin:auto;padding:0!important;gap:12px;background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
+/* ---- the pads. --ew: how wide the nine are; on a tall phone they are a little taller than wide ---- */
+html.lay-d:not([data-x]) #stage#stage#stage{--ew:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 372px - var(--room-lip))}@media (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage{--eas:.89}}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:var(--ew);flex:none;width:var(--bw)!important;height:auto;aspect-ratio:var(--eas,1);box-sizing:border-box;margin:auto;padding:0!important;gap:12px;background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
 html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button{border-radius:var(--r)!important;animation:none}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage{--lit:linear-gradient(color-mix(in srgb,var(--red) 88%,#FFF),var(--red));--lit-core:radial-gradient(circle at 50% 50%,#FFF 58%,color-mix(in srgb,var(--red) 16%,#FFF));--throw:radial-gradient(closest-side,rgba(var(--red-rgb),.72) 30%,rgba(var(--red-rgb),.3) 50%,rgba(var(--red-rgb),.09) 74%,transparent)}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button{background:linear-gradient(#484852,#383841)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.26),0 3px 0 #131317,0 4px 0 #000!important;transform:none!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
@@ -35,7 +36,7 @@ html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button.bad::after{content:"";
 }
 @media (max-width:699px) and (max-height:779px){
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:36px;line-height:36px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{font-size:15px!important;line-height:20px!important}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{margin-top:8px}
-html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 280px - var(--room-lip))}
+html.lay-d:not([data-x]) #stage#stage#stage{--ew:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 292px - var(--room-lip))}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{flex-direction:row;align-items:center;gap:14px;height:36px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:26px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{display:none}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{flex:1 1 0;margin:0;justify-content:flex-end;gap:6px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{width:16px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{height:16px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{align-items:center}

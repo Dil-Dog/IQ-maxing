@@ -1,7 +1,8 @@
 /* ABOUT THIS FILE
-   Boards under a stage: where they stand and how much height each leaves for the rest (--rest), and Number Hunt's found keys.
+   Boards under a stage: where they stand and how much height each leaves for the rest (--rest), and Number Hunt's found keys; and the red of a mistake, darker than the accent (which means "now").
    Their own looks: trail-look.css, crowns-look.css, mate-look.css, pairs-look.css. Listed by play.css.
 */
+html[data-scr="game"]:not([data-skin="greek"]):not([data-theme="dark"]) .stage>:is(.sd,.crowns,.lgline:has(~.crowns),.crowns+.lgrail,.trail,.board,.pgrid,.nbx,.nbx~.row){--bad:#B3131C}html[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage>:is(.crowns,.crowns+.lgrail,.board,.pgrid,.nbx,.nbx~.row){--bad:#C81E27}
 @media (max-width:699px){
 /* a board stands under its stage, on the bottom edge, in thumb reach */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.sch,.trail,.crowns,.board){margin:0 auto!important}

@@ -26,10 +26,12 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.sel.sel:not
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.noting .c.sel.sel:not(.wrong){box-shadow:0 3px 0 1px var(--pick-side),0 5px 7px 1px rgba(23,23,40,.4);outline:2.5px dashed var(--red);outline-offset:-2px}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .notes{inset:2px 3px 3px 2px;font-size:clamp(8px,2.9cqw,14px);font-weight:600;color:color-mix(in srgb,var(--pen) 78%,var(--ink))}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong{color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 16%,var(--sq))!important}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong>b{display:grid;place-items:center;position:absolute;inset:3px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--bad)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong::after{content:"";position:absolute;z-index:1;left:24%;right:24%;top:calc(50% - 2px);height:2px;background:currentColor;transform:rotate(-24deg)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:var(--bad)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong>b{display:grid;place-items:center;position:absolute;inset:0}
+/* a wrong number: a red cell with an X in its corner */
+.sd .c.wrong::after{content:"";position:absolute;z-index:3;right:1px;top:1px;bottom:auto;left:auto;width:14px;height:14px;transform:none;border-radius:50%;background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50%/60% 60% no-repeat,linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50%/60% 60% no-repeat,#B3131C}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:#B3131C!important}.sd .c.wrong.sel::after{box-shadow:0 0 0 1px #FFF}
 @media (prefers-reduced-motion:reduce){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:none}}
+html[data-theme="dark"] .sd .c.wrong::after{background-color:#D8262D;box-shadow:0 0 0 1px #15151A}
 /* ---- the keys: under each number how many are still to place ("×4"). A number that is used up is pressed into the page ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
@@ -42,7 +44,13 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){flex:1 1 0;min-height:0;margin-top:auto;max-height:272px!important;grid-template-rows:minmax(0,10fr) minmax(0,10fr) minmax(52px,7fr)}
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:6px;font-size:30px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{font-size:15px;line-height:16px}
 }
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:0;font-size:20px}}
+/* low phones: the numbers stand in two rows too (5, then 4 and Erase), the count beside the number */
+@media (max-width:699px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){grid-template-columns:repeat(15,minmax(0,1fr));gap:8px 0;margin-inline:-3px;width:auto}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button{grid-column:span 3;margin:0 3px;height:48px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools{display:contents}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button{grid-column:span 5;margin:0 3px;height:44px!important}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button[data-d]{grid-column:13/16;grid-row:2;height:auto!important}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{flex-direction:row;gap:5px;font-size:23px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd{--rest:352px}html.lay-d[data-scr="game"]:not(#m) .gwrap.going .stage>.sd.sd{--rest:352px}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){gap:6px 0}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button{height:44px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd,html.lay-d[data-scr="game"]:not(#m) .gwrap.going .stage>.sd.sd{--rest:342px}}
 /* the tools: a small picture and a word */
 .pad .tools .ki{display:none}
 @media (max-width:699px){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((var(--bw) - 28px)/9)}}
