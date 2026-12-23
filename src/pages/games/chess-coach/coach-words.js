@@ -19,6 +19,7 @@
       if (room() < 0) say.classList.remove("short");
       if (room() < 0) box.classList.add("nomv");
       if (room() < 0) box.classList.add("t2");
+      const mv = $("#ccmv", stage); if (mv) mv.scrollLeft = mv.scrollWidth; // the newest move stays in view when the sheet changes size
       if (room() >= 0) return;
       p.insertAdjacentHTML("afterend", `<button type="button" class="ccmore" aria-expanded="false">More</button>`);
       const line = parseFloat(getComputedStyle(p).lineHeight);

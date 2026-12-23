@@ -128,7 +128,10 @@ function ccBotFace(b) {
   const rx = { oval: 11.5, round: 12.5, long: 10.8, square: 12 }[L.shape], ry = { oval: 14, round: 13, long: 15, square: 13.5 }[L.shape];
   const sk = `class="fsk" fill="${L.skin}"`;
   const head = L.shape === "square" ? `<rect ${sk} x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" rx="${rx * .8}"/>` : `<ellipse ${sk} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  // light from straight above: the hair's shadow on the forehead and the jaw in shade
+  const hc = `<clipPath id="${id}h">${head}</clipPath>`;
+  const shade = `<g class="flt" clip-path="url(#${id}h)"><path fill="rgba(23,12,8,.13)" fill-rule="evenodd" d="M0 0H64V64H0Z M${cx - rx - 3} ${cy - 4} a${rx + 3} ${ry + 1} 0 1 0 ${2 * rx + 6} 0 a${rx + 3} ${ry + 1} 0 1 0 ${-2 * rx - 6} 0Z"/>${L.hair === "bald" ? "" : `<path fill="rgba(23,12,8,.16)" d="M${cx - rx} ${cy - ry} H${cx + rx} V${cy - 3} Q${cx} ${cy - 7} ${cx - rx} ${cy - 3}Z"/>`}</g>`;
   const ears = `<circle ${sk} cx="${cx - rx}" cy="${cy + 2}" r="2.6"/><circle ${sk} cx="${cx + rx}" cy="${cy + 2}" r="2.6"/>` + (L.earring ? `<circle class="fac" fill="currentColor" cx="${cx - rx - .3}" cy="${cy + 5}" r="1"/>` : "");
   const [back, front] = ccFaceHair(L, cx, cy, rx, ry), turn = s => L.tilt ? `<g transform="rotate(${L.tilt} ${cx} ${cy + ry})">${s}</g>` : s;
-  return `<svg class="bface" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/>${turn(back)}${ccFaceBody(L, cx, cy, ry)}${turn(ears + head + front + ccFaceFeatures(L, cx + L.look, cy, rx, ry))}</g></svg>`;
+  return `<svg class="bface" viewBox="0 0 64 64">${clip}<defs>${hc}</defs><g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/><path class="flo" fill="none" d="M0 40H64V64H0Z"/>${turn(back)}${ccFaceBody(L, cx, cy, ry)}${turn(ears + head + shade + front + ccFaceFeatures(L, cx + L.look, cy, rx, ry))}</g></svg>`;
 }

@@ -20,9 +20,9 @@ html .cc-play .ccpanel.t2 .ccoach p{font-size:15px;line-height:1.35}
 html .cc-play .vtgl{width:44px;height:44px;top:4px;right:-10px}
 /* the words run around the speaker key instead of leaving its whole column empty */
 :is(.cc-play .ccoach,.les .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:"";float:right;width:32px;height:24px}
-html .cc-play .ccpanel:not(.nomv):not(:has(.none)) .ccoach{border-bottom:1px solid var(--line)!important}
+html .cc-play .ccpanel:not(.nomv):not(:has(.ccmoves.none)) .ccoach{border-bottom:1px solid var(--line)!important}
 html .cc-play .ccmoves{flex:none;margin:0;padding:8px 0;min-height:24px;line-height:24px}
-html .cc-play .ccmoves:has(.none),html .cc-play .ccpanel.nomv .ccmoves{display:none}
+html .cc-play .ccmoves.none,html .cc-play .ccmoves .blank,html .cc-play .ccpanel.nomv .ccmoves{display:none}
 /* words that still don't fit end at a whole line, with a More key that opens them over the keys below */
 .ccclip{overflow:hidden}
 .ccmore{all:unset;cursor:pointer;position:relative;display:block;width:max-content;font:600 15px/24px var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
@@ -36,13 +36,15 @@ html .cc-play.rk .ccbar.me .nm em::after{content:" · Ranked";font:inherit;lette
 /* "Hold on": the two answers sit side by side */
 .cc-play .ccoach .row:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
 .cc-play .ccoach .row .btn{min-height:44px;padding:0 8px;font-size:15px;white-space:nowrap}
+/* the ring around the Greek coach while he asks has room */
+html[data-skin] .cc-play .ccoach.alert{padding-left:4px}
 .ccbar .turn{font-size:13px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .ccbar .turn:empty{display:none}
 .ccbar.me .turn{color:var(--ink);font-weight:600}
 .ccmoves i{font-style:normal}
 /* ---- one board size per screen: as wide as the page, or what the height leaves once everything else has its room (--rest) ---- */
 .cc-play,.les{--rest:480px;--side:47px;--bw:min(100vw - var(--side),520px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest))}
-.les{--side:32px}
+.les,.cc-play.rk{--side:32px}
 :is(.cc-play,.les) .ccbwrap>.board{width:var(--bw);max-width:none;justify-self:center}
 /* the bar stays right beside the board when the board is narrower than the page */
 .cc-play .ccbwrap{grid-template-columns:9px auto;justify-content:center}
@@ -57,12 +59,7 @@ html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel{flex:1 1 0;min-height:0
 html.lay-d[data-scr="game"]:not(.help) .cc-play .ccoach{flex:1 1 0;overflow:hidden}
 }
 @media (min-width:700px){.cc-play .ccpanel{min-height:150px}}
-/* a tall phone: the last few moves stand in two columns */
-@media (min-height:761px){
-html .cc-play .ccmoves{margin:8px 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;height:48px;align-content:start;overflow-y:auto;white-space:nowrap}
-html .cc-play .ccmoves>span{display:grid;grid-template-columns:28px 1fr 1fr;gap:4px}
-html .cc-play .ccmoves em{margin:0}
-}
+@include pages/games/chess-coach/score-sheet.css
 /* short phones: smaller words. While the coach asks "take it back?", only the two answers are keys, so the words have the room */
 @media (max-height:760px){
 .cc-play{--rest:344px}
@@ -79,5 +76,5 @@ html .cc-play .ccbtns[inert]{display:none}
 /* very short screens: the list of moves gives its lines to the board and the words */
 @media (max-height:620px){
 .cc-play{--rest:304px}html .cc-play{gap:4px}html .cc-play .ccpanel .ccmoves{display:none}html .cc-play .ccpanel .ccoach{border-bottom:0!important}
-html .cc-play .ccoach{padding:4px 0}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}
+html .cc-play .ccoach{padding:4px 0}html .cc-play .ccoach.alert{padding:7px 0 6px}html .cc-play .ccoach.alert .row:not(:empty){margin-top:4px}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}
 }
