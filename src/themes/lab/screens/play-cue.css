@@ -26,10 +26,11 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount i{display:bl
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .ccount svg{display:block;width:100%;height:100%}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue.bad .ccount{color:var(--bad)}
 /* a board with a cue above it and nothing below sits on the bottom edge, in thumb reach */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.cue)>:is(.pgrid,.sch,.trail,.crowns,.board){margin:0 auto}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.cue)>:is(.pgrid,.sch,.trail,.crowns){margin:0 auto}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{margin:0 0 14px max(14px,calc((100% - var(--bw)) / 2))}
 /* ---- N-Back ---- */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.status.gsay{display:none!important}
-/* the squares you watch are one dark plate with the words on it; Match is a light key, like every answer */
+/* the squares you watch are one dark plate with the words on it; Match is the round dark key that says "go" in every game */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.cue{background:var(--tile);border-radius:var(--r) var(--r) 0 0;margin-bottom:-13px;color:var(--tile-ink)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.cue small{color:var(--tile-muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.cue.good b{color:#4AD494}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.cue.bad b{color:#FF8E92}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.pgrid{width:100%!important;aspect-ratio:auto;grid-auto-rows:auto;padding:0 max(16px,calc((100vw - 32px - var(--bw)) / 2)) 16px;background:var(--tile);border-radius:0 0 var(--r) var(--r)}
@@ -37,8 +38,11 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.pgrid b
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.nbar)>.pgrid{--rest:278px!important}}
 /* Echo Grid: squares you tap, so light keys */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(>.nbar))>.pgrid button:not(.lit,.bad){background:var(--key)!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pgrid button:not(.lit,.bad) .eno{color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm{background:var(--key)!important;color:var(--ink)!important;border:0;min-height:clamp(64px,12dvh,104px);font-size:22px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;border-radius:var(--r)!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm{background:var(--tile)!important;color:#fff!important;transition:background .15s,color .15s;border:0;min-height:clamp(60px,9dvh,76px);font-size:22px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;border-radius:999px!important}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .stage #nm{background:#F1F1F4!important;color:#17171B!important}
+/* before there is anything to compare, Match is flat and gray */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm#nm:disabled{background:var(--heat0)!important;color:var(--muted)!important;opacity:1}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm#nm.ok{background:#11804B!important;color:#fff!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage #nm#nm.no{background:var(--bad)!important;color:#fff!important}
 /* ---- notes appear on the question's own plate; the plate makes room for them ---- */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>:is(.fnet,.veq,.digit,.seq,.uslots){transition:padding .2s}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.fnet,.veq,.digit,.seq,.uslots))>.explain{position:relative;z-index:1;pointer-events:none;box-sizing:border-box;min-height:0;height:64px;margin:-76px 0 0;padding:0 16px;color:#D3D3DA}
@@ -77,7 +81,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button{g
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad .tools button[data-d]{grid-column:13/16;grid-row:2;border-radius:var(--r-s)!important}
 }
 @media (max-width:699px) and (max-height:620px){
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.pgrid)>.pgrid,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch{--rest:200px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.gsay)>.pgrid{--rest:252px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{--rest:296px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.pgrid)>.pgrid,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch{--rest:200px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.gsay)>.pgrid{--rest:252px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{--rest:310px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .cpips{margin-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cue{gap:0}
 /* no room for the cue here: the readout line says it */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.trail,.crowns))>.cue{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>:is(.trail,.crowns))>.status .cq{display:inline}

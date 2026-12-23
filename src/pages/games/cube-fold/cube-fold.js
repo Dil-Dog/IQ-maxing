@@ -103,7 +103,7 @@ G({
     const LV = LVL(); let lvl = 1, peak = lvl, run = 0, qi = 0, pts = 0, right = 0, cur, locked = false;
     stage.innerHTML = `<div class="status" id="fs"></div><div class="fnet" id="fn" data-ask="Which cube does this fold into?"></div><div class="fopts" id="fo"></div><div class="explain" id="fe"></div>`;
     const fs = $("#fs", stage), fn = $("#fn", stage), fo = $("#fo", stage), fe = $("#fe", stage);
-    const pips = () => `<span class="tiers" aria-label="Level ${lvl} of 4">${[1, 2, 3, 4].map(k => `<i class="${k <= lvl ? "on" : ""}"></i>`).join("")}</span>`;
+    const pips = () => `· level ${lvl}`;
     function next() {
       if (qi >= 10) { ctx.done(pts, `${right} of 10 correct · reached level ${peak}`); return; }
       cur = makeFold(lvl); locked = false; fe.textContent = "";

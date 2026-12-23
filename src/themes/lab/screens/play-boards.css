@@ -60,12 +60,12 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.inkbtns button{heig
 /* Word Logic */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq{width:100%;max-width:none;box-sizing:border-box;margin:auto 0;flex:0 1 auto}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{flex:1 1 0;flex-wrap:nowrap;margin:0;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:clamp(72px,12.4dvh,112px);border:2px solid rgba(255,255,255,.08);font-size:clamp(18px,5vw,22px);box-sizing:border-box;border-radius:var(--r-in)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:52px;border:2px solid rgba(255,255,255,.08);font-size:clamp(18px,5vw,22px);box-sizing:border-box;border-radius:var(--r-in)}
 @media (max-height:640px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq{padding:10px 16px;gap:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w{min-height:52px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq b.eq{font:500 15px/1 var(--f-body,inherit);letter-spacing:0!important;color:var(--tile-muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq:not(.veq) .vlead{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1.05;color:var(--ink);letter-spacing:-.01em!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts{order:1;width:100%;gap:8px;flex:none}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button{min-height:clamp(64px,11dvh,96px);display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button{height:clamp(56px,15.4dvh,136px);padding:0 14px;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button .k{display:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vopts button.no{border-color:var(--bad)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.vq.veq .w.q:not(.ok):not(.no){border:2px dashed var(--red-hi)}
@@ -87,7 +87,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad button{border-
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.cpad)>.explain{display:none}
 /* Sudoku, Trail, Crowns */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sd{--rest:326px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{--rest:328px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.crowns{--rest:328px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.board{--bw:min(100vw - 46px,100dvh - var(--rest))!important;--rest:342px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pgrid{--rest:224px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage:has(>.gsay)>.pgrid{--rest:272px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad){width:100%;flex:none;gap:4px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.pad:not(.cpad)>button{height:56px;padding:0;border:0;font-size:22px}
