@@ -9,7 +9,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.trail,.crowns,.board){--re
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{--bw:min(100vw - 32px,100dvh - var(--rest))!important}
 /* ---- Trail ---- */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0;background:var(--well-bg);box-shadow:var(--well-sh);border-radius:var(--r)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cells{inset:6px;gap:4px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail>svg{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cells{inset:6px;width:auto;height:auto;gap:4px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail>svg{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell{border:0;border-radius:6px;background:#FFF;box-shadow:0 1px 1px rgba(23,23,40,.10);transition:background .15s}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell{background:#26262C;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 13%,#FFF)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 26%,#26262C)}
