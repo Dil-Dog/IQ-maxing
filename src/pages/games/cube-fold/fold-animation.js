@@ -74,7 +74,8 @@ function foldAnim(svg, cells, model, R, { pace = 1, marks = [], out = -1 } = {})
       const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
       if (!f.front && !(away && f.i === out)) return poly;
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
-      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/>` + (f.front ? "" : edge(f));
+      // the mark lies over the shade, so it keeps its own color on every side, as on the cubes below
+      return poly + `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/><g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g>` + (f.front ? "" : edge(f));
     }).join("") + faces.filter(f => f.front).map(edge).join(""); // the outlines last, whole, over every face
     if (el < TOTAL) requestAnimationFrame(frame);
   }

@@ -1,36 +1,49 @@
 /* ABOUT THIS FILE
-   Symbol Code. On top the key: one strip of nine printed cards, a symbol and its digit on each. Under it a belt: the symbol you just
-   answered moves off to the left with a tick or a cross, the one you are on stands in the middle, the next three come from the right.
-   A part of play.css, which lists it.
+   Symbol Code. On top the key: nine tall printed cards, a symbol and its digit on each. Under it a belt that fills the rest of the body.
+   The tile you are on stands in the middle; the next three wait on the right, each smaller and deeper in the shadow; the last two you
+   answered leave on the left as cards like those in the key, your digit stamped on them in green (right) or red (wrong).
+   --cb-t, --cb-u, --cb-v: the three grays of a tile as it goes into the shadow. A part of play.css, which lists it.
 */
-html .cboard{gap:0;align-items:stretch}
-html .cboard>.ckey{flex:none;width:100%;max-width:none;box-sizing:border-box;gap:4px;padding:0;background:none!important;box-shadow:none!important;border-radius:0}
-html .cboard .ckey .kc{gap:0;padding:7px 0 0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
-html .cboard .ckey .kc svg{box-sizing:border-box;width:84%;max-width:44px;stroke-width:3;color:var(--up-ink)}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{width:100%;margin-top:6px;border:0;padding:4px 0 5px;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:22px;line-height:24px;color:var(--up-ink)!important;background:rgba(23,23,40,.11)}
+html .cboard{--cb-t:#FFF;--cb-u:#C4C4CD;--cb-v:#8C8C97;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;gap:12px;align-items:stretch}
+html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-u:#D3C8B2;--cb-v:#A3967E;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28}
+/* ---- the key ---- */
+html .cboard>.ckey{flex:0 0 38%;width:100%;max-width:none;box-sizing:border-box;gap:4px;padding:0;background:none!important;box-shadow:none!important;border-radius:0}
+html[data-skin="greek"] .cboard>.ckey{flex-basis:44%}
+html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:100%;max-width:46px;stroke-width:2.7;color:var(--up-ink)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{width:100%;margin:0;border:0;padding:4px 0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:24px;line-height:26px;color:var(--up-ink)!important;background:rgba(23,23,40,.11)}
 html[data-skin="greek"] .cboard .ckey .kc{box-shadow:inset 0 2px 0 #FFFDF8,0 3px 0 #A99F8A}
 html .ckey .kc.flash{animation:none}
-/* the belt */
-html .cboard>.cstrip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 14px;height:auto}
-.cboard>.cstrip::before{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:74px;margin-top:-37px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 13px) 50% 0,linear-gradient(#2F2F37,#222228);box-shadow:inset 0 2px 0 rgba(255,255,255,.13),inset 0 -2px 0 rgba(0,0,0,.6),0 4px 0 #0A0A0C,0 7px 7px rgba(0,0,0,.45)}
-html[data-skin="greek"] .cboard>.cstrip::before{background:#4A5C6E;box-shadow:inset 0 2px 0 #6B7F92,0 4px 0 #1C252E}html[data-skin="greek"][data-theme="dark"] .cboard>.cstrip::before{background:#2A3C4E;box-shadow:inset 0 2px 0 #40566C,0 4px 0 #050A10}
+/* ---- the belt ---- */
+html .cboard>.cstrip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:0 11px;height:auto}
+.cboard>.cstrip::before{content:"";position:absolute;left:-10px;right:-10px;top:8px;bottom:4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 2px,rgba(255,255,255,.07) 2px 3px,transparent 3px 16px) 50% 0,linear-gradient(#4A4A54,#35353D)}
 html .cboard .cs{grid-row:1;position:relative}
-html .cboard .cs:not(.nx){grid-column:2;height:min(100% - 18px,122px);min-height:0;width:auto;aspect-ratio:1;border:0;border-radius:var(--r);background:#FFF;color:#17171B;box-shadow:0 0 0 3px var(--q-now),0 8px 0 0 #8E8E9A,0 12px 12px rgba(0,0,0,.5)!important}
+html .cboard .cs:not(.nx){grid-column:2;z-index:1;height:min(100% - 10px,122px,31vw);min-height:0;width:auto;aspect-ratio:1;border:0;border-radius:var(--r);background:var(--cb-t);color:#17171B;box-shadow:0 0 0 3px var(--q-now),0 8px 0 0 var(--cb-side),0 12px 12px rgba(0,0,0,.5)!important;margin-bottom:6px}
+html[data-skin="greek"] .cboard .cs:not(.nx){height:min(100% - 10px,108px,26vw)}
 html .cboard .cs:not(.nx) svg{width:80%;stroke-width:2.2}
-html .cboard .cs.nx{grid-column:3;justify-self:start;width:26px;height:26px;border:0;background:none!important;color:#FFF!important;opacity:.95}
-html .cboard .cs.nx~.cs.nx{margin-left:32px;opacity:.6}html .cboard .cs.nx~.cs.nx~.cs.nx{margin-left:64px;opacity:.36}
-html .cboard .cs.nx svg{width:100%;stroke-width:2.6}
-/* just answered */
-.cpv{grid-column:1;grid-row:1;position:relative;justify-self:end;display:flex;align-items:center;gap:7px;flex-direction:row-reverse;color:var(--q-soft)}
-.cpv>svg:first-child{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
-.cpv>svg:last-child{width:16px;height:16px;stroke-width:3.6}.cpv.y>svg:last-child{color:var(--q-ok)}.cpv.n>svg:last-child{color:var(--q-no)}
+/* waiting: real tiles, smaller and darker the farther away. Their symbol stays as clear as before */
+html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;width:42px;height:42px;border:0;border-radius:9px;opacity:1;background:var(--cb-t);color:#17171B;box-shadow:0 4px 0 var(--cb-side),0 6px 6px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx~.cs.nx{width:32px;height:32px;margin-left:47px;border-radius:7px;background:var(--cb-u);box-shadow:0 3px 0 #6E6E7A,0 5px 5px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx~.cs.nx~.cs.nx{width:24px;height:24px;margin-left:84px;border-radius:6px;background:var(--cb-v);box-shadow:0 3px 0 #4E4E58,0 4px 4px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx svg{width:84%;stroke-width:2.8}
+/* answered: a card with its digit stamped on */
+.cpv{grid-column:1;grid-row:1;position:relative;justify-self:end;box-sizing:border-box;width:42px;height:66px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:9px;background:var(--cb-t);color:#17171B;box-shadow:0 4px 0 var(--cb-c),0 7px 6px rgba(0,0,0,.45)}
+.cpv.y{--cb-c:var(--cb-ok)}.cpv.n{--cb-c:var(--cb-no)}
+.cpv>svg{place-self:center;width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
+html .cpv>b{display:flex;align-items:center;justify-content:center;gap:3px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 108;font-weight:900;font-size:18px;line-height:25px}
+.cpv>b svg{width:11px;height:11px;stroke-width:4}
+.cpv:has(+.cpv){width:32px;height:50px;margin-right:47px;border-radius:7px;background:var(--cb-v)}
+.cpv:has(+.cpv)>svg{width:27px;height:27px}html .cpv:has(+.cpv)>b{font-size:14px;line-height:19px;background:color-mix(in srgb,var(--cb-c) 74%,#000)}.cpv:has(+.cpv)>b svg{width:9px;height:9px}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:14px 12px 14px;border-radius:var(--r)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:12px;border-radius:var(--r)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:1.1 1 0;max-height:350px;min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 }
-@media (max-width:699px) and (min-height:741px){html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:24px!important}}
+@media (max-width:699px) and (min-height:741px){html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:10px 11px 10px}html .cboard .ckey .kc{padding-top:4px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{margin-top:3px;padding:2px 0;font-size:20px;line-height:21px}.cboard>.cstrip::before{height:56px;margin-top:-28px}
+html .cboard{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:10px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{padding:1px 0;font-size:20px;line-height:22px}
+.cboard>.cstrip::before{top:6px;bottom:2px}html .cboard .cs:not(.nx){height:min(100% - 6px,112px)}
 }
+@media (max-width:699px) and (max-height:620px){html .cboard>.ckey{flex-basis:42%}.cpv{height:60px}}

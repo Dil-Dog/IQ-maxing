@@ -8,8 +8,8 @@ Object.assign(HOW_ART, {
       + [0, 1, 2, 3].map(i => `<path d="M${40 + i * 61} ${y - 6}c5-20 51-20 56 0" class="hln"/>` + hxT(68 + i * 61, y - 32, "×2", 15, i === 3 && last ? "hgt" : "hi")).join("");
     return row(56) + row(204, true);
   },
-  math: () => hxRail(46, 46) + hxB(16, 24, 112, 92, 7, 62, { d: 7, r: 12 }) + hxT(160, 70, "×", 36) + hxB(192, 24, 112, 92, 8, 62, { d: 7, r: 12 })
-    + hxRail(204, 46) + hxT(66, 229, "=", 40) + hxB(134, 182, 170, 92, 56, 62, { k: "o", d: 7, r: 12 }) + hxTick(302, 184),
+  math: () => `<rect x="8" y="126" width="304" height="9" rx="4.500" class="hf-m"/>` + hxB(16, 28, 116, 98, 7, 62, { d: 7, r: 12 }) + hxT(160, 77, "×", 36) + hxB(188, 28, 116, 98, 8, 62, { d: 7, r: 12 })
+    + hxB(16, 172, 288, 98, "", 0, { k: "o", d: 7, r: 12 }) + hxT(52, 221, "=", 40, "hw") + hxT(160, 221, 56, 62, "hw") + hxTick(302, 174),
   // three flaps, one after the other, then the digits typed back
   span: () => hxNote(160, 20, "One at a time") + [7, 3, 9].map((n, i) => { const x = 28 + i * 92; return `<rect x="${x - 6}" y="86" width="92" height="12" rx="3" class="hf-m"/>` + hxB(x, 44, 80, 96, n, 66, { d: 6, r: 10 }) + `<path d="M${x} 92h80" class="hcut"/>`; }).join("")
     + hxNote(160, 184, "Then type them back") + [7, 3, 9].map((n, i) => hxB(58 + i * 70, 208, 62, 74, n, 38, { k: "o" })).join("") + hxTick(258, 210),

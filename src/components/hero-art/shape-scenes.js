@@ -5,7 +5,7 @@
 HERO_SCENES.fold = () => {
   const s = 80, k = heroKit({ yaw: -26, pitch: 44, cx: 153, cy: 136 }), pan = hBox(s - 2, s - 2, 3).map(([x, y]) => [x, y + s / 2]);
   k.shade(hBox(s * 1.7, s * 1.7, 20), { z: -8 }, { lay: 0, soft: 10, dark: .42 });
-  const ring = `<circle r="15" fill="none" stroke="currentColor" stroke-width="7"/>`, plus = `<path d="M-5-17H5V-5H17V5H5V17H-5V5H-17V-5H-5Z"/>`, dia = `<path d="M0-18 18 0 0 18-18 0Z" fill="none" stroke="currentColor" stroke-width="7"/>`, dot = `<circle r="16"/>`, sq = `<rect x="-14" y="-14" width="28" height="28"/>`;
+  const ring = `<circle r="15" fill="none" stroke="currentColor" stroke-width="7"/>`, plus = `<path d="M-5-17H5V-5H17V5H5V17H-5V5H-17V-5H-5Z"/>`, four = `<path d="M-21-14a7 7 0 1 0 14 0a7 7 0 1 0-14 0M7-14a7 7 0 1 0 14 0a7 7 0 1 0-14 0M-21 14a7 7 0 1 0 14 0a7 7 0 1 0-14 0M7 14a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/>`, dot = `<circle r="16"/>`, target = `<circle r="16" fill="none" stroke="currentColor" stroke-width="6"/><circle r="5.5"/>`, sq = `<rect x="-14" y="-14" width="28" height="28"/>`;
   const flap = (rz, a, sign, bias, next) => {
     const turn = heroTurn({ rx: a, rz }), foot = heroTurn({ rz })([0, s / 2, 0]), put = ([x, y, z], q = [0, 0, 0]) => ({ x: x + q[0], y: y + q[1], z: z + q[2] });
     k.block(pan, 5, "w", { ...put(foot), rx: a, rz }, { bevel: 1.2, bias });
@@ -14,7 +14,7 @@ HERO_SCENES.fold = () => {
   };
   k.block(hBox(s - 2, s - 2, 3), 5, "a", {}, { bevel: 1.2, bias: -60 });
   k.mark(sq, { z: 5.2 }, "l", { bias: -40 });
-  flap(0, 50, ring, -30, [44, dia]); flap(-90, 32, plus, -20); flap(90, 32, dot, 10); flap(180, 16, dia, 30);
+  flap(0, 50, ring, -30, [44, four]); flap(-90, 32, plus, -20); flap(90, 32, dot, 10); flap(180, 16, target, 30);
   return k;
 };
 // one shape of cubes, turned in the air

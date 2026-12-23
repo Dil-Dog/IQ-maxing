@@ -91,11 +91,20 @@ G({
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");
       FX.a(table, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
       FX.a(arc, [{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: wait, fill: "backwards" });
-      if (!ok) {
+      if (ok) fly(i, dur, () => table.classList.add("won"));
+      else {
         good.classList.add("ok", "pulse");
         tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
         tag(good, "Answer", "okt");
       }
+    }
+    // a right answer goes to its place: the blocks leave the key and land on the same blocks on the table, which turn green
+    function fly(i, dur, land) {
+      if (!FX.ok()) return land();
+      const o = cur.opts[i], k = polyScale(o.cs), key = $(".spin", ro.children[i]), t = $(".rtab", rg).getBoundingClientRect(), b = ro.children[i].getBoundingClientRect(), c = document.createElement("div");
+      c.className = "rfly"; c.innerHTML = polySVG(o.cs, k, o.a, "fly"); c.style.cssText = `left:${t.left + t.width / 2}px;top:${t.top + t.height / 2}px;width:${t.width}px`; rg.parentNode.appendChild(c);
+      const x = b.left + b.width / 2 - t.left - t.width / 2, y = b.top + b.height / 2 - t.top - t.height / 2, at = (x, y, s) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${o.a}deg)`, off = () => { c.remove(); land(); };
+      c.animate([{ transform: at(x, y, key.offsetWidth * 1.1 / t.width) }, { transform: at(0, 0, cur.sc * .87 / k) }], { duration: dur, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }).finished.then(off, off);
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;

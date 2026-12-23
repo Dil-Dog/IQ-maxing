@@ -15,8 +15,6 @@ const hxB = (x, y, w, h, t = "", sz = 24, { k = "w", d = 5, r = 8 } = {}) => `<g
 const hxOk = (x, y, w, h, t, sz, o = {}) => hxB(x, y, w, h, t, sz, { k: "o", ...o }) + hxTick(x + w - 2, y + 2);
 // a hole cut into the stage; on = the one that waits for you
 const hxHole = (x, y, w, h, on, r = 8) => `${hxR(x, y, w, h, "hhole", r)}<path d="M${x + r} ${y + 1.5}h${w - 2 * r}" class="hlow"/>${on ? hxR(x + 1, y + 1, w - 2, h - 2, "hon", r - 1) : ""}`;
-// a pair of steel rails across the stage
-const hxRail = (y, h) => [y, y + h].map(a => `<rect x="-6.5" y="${a}" width="333" height="6" class="hf-m"/>`).join("");
 // a whole picture from another file, placed at x, y
 const hxPic = (svg, x, y, w, h) => svg.replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
 function hxArrow(x1, y1, x2, y2, w = 5, cls = "") {
