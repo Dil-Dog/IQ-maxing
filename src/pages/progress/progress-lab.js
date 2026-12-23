@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Puts the Progress screen together for the Lab look: statue, answer, skills, one big chart, percentiles, activity.
+   Puts the Progress screen together for the Lab look: statue, answer and six skills on the hill, one big chart, percentiles, activity.
    The Greek look keeps the older page (progress.js), so its boxes and sky stay as they are.
    This file lists its own parts below.
 */
@@ -13,14 +13,15 @@
     const total = Object.values(S().stats).reduce((a, s) => a + s.plays, 0), rs = GAMES.map(gameReport), next = dayInfo().next;
     const [head, text] = total ? answerText(rs) : ["No rounds yet", "Play one and the stone starts to fill. Each day you play this week turns another seventh of it red."];
     $("#app").innerHTML = App.header() + `<div class="gbar tabhead"><h2>Progress</h2>${gearKey()}</div>
-      <section class="prog lab${total ? "" : " fresh"}">${statueTop()}<div class="answer"><h3>${head}</h3><p>${text}</p>${total ? "" : `<button class="firstplay" data-play="${next.id}">Play ${next.name}</button>`}</div>
-      ${skillTiles(rs, total)}${total ? bigChartHtml(rs) + percentilesHtml() + activityHtml(total) : ""}</section>`;
+      <section class="prog lab${total ? "" : " fresh"}">${statueTop()}<div class="slab${/<br>/.test(head) ? "" : " short"}"><div class="answer"><h3>${head}</h3><p>${text}</p>${total ? "" : `<button class="firstplay" data-play="${next.id}">Play ${next.name}</button>`}</div>
+      ${skillTiles(rs, total)}</div>${total ? bigChartHtml(rs) + percentilesHtml() + activityHtml(total) : ""}</section>`;
     applyTheme(); enter(); drawBig(); const pick = $(".bigc select"); if (pick) pick.onchange = () => { BIG.id = pick.value; BIG.i = null; drawBig(); SFX.p("ui.pick"); };
     SisyArt.fill($(".sisy.free"), Math.min(7, daysThisWeek()));
     if (pendingNorms) { pendingNorms = false; const n = document.getElementById("norms"); if (n) setTimeout(() => n.scrollIntoView(), 60); }
     $("#app").onclick = e => {
       if (navClick(e)) return;
       const at = s => e.target.closest(s), play = at("[data-play]"); if (play) { go(play.dataset.play, play); return; }
+      const lane = at("button.lnk"); if (lane) { laneTap(lane); return; }
       const mode = at(".bigc .psel button"); if (mode) { BIG.i = +mode.dataset.s; drawBig(); return; }
       const norm = at("[data-norm]"); if (norm) { normCurve(norm); return; }
       const every = at(".nall button"); if (every) { const ul = every.closest("ul"); ul.classList.remove("cut"); ul.querySelector(".hid button")?.focus({ preventScroll: true }); SFX.p("ui.more"); return; }

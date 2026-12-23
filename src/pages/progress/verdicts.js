@@ -42,6 +42,13 @@ function vdGap(g, r) {
   if (g.id === "pairs") return d + (up ? " fewer" : " more");
   return lo ? `${d < 60 ? d + "s" : g.fmt(d)} ${up ? "faster" : "slower"}` : d + (up ? " higher" : " lower");
 }
+// where the needle stands, in % of a rail (a lane of Progress, a steady row of a skill's page): the usual strip is always the same stretch, and past it the way gets slowly longer, so nothing runs off
+const LANE_LO = 22, LANE_HI = 60;
+function lanePlace(g, v, band) {
+  const k = g.rank || (x => x), [a, b] = band.map(k), w = Math.max(b - a, Math.abs(b) * .06, .1), mid = (a + b) / 2, t = (k(v) - mid) / w * (PROG_DIR(g) === "lo" ? -1 : 1) + .5;
+  const far = e => e / (e + .8); // 0 at the edge of the strip, 1 never reached
+  return t > 1 ? LANE_HI + far(t - 1) * (96 - LANE_HI) : t < 0 ? LANE_LO - far(-t) * (LANE_LO - 4) : LANE_LO + 4 + t * (LANE_HI - LANE_LO - 8);
+}
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game
 function gameReport(g) {

@@ -30,4 +30,5 @@ html:root .gfeat .fart.ico svg{color:var(--tile-ink)}
 html:root .tdm{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font:600 inherit;font-style:normal;font-weight:600;color:var(--ink)}
 html:root .tdm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
 .gfeat.first .tdm{margin-left:0!important}
+@include themes/lab/screens/games-stages.css
 @media (max-width:345px){html:root .gfeat .fart{right:-24px;width:146px;height:134px}html:root .gfeat .fart.ico{right:12px;bottom:18px;width:92px;height:92px}html:root .gfeat .fv b{font-size:36px}}
