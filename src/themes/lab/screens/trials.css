@@ -16,8 +16,9 @@ html:root .trc .tsay.last{color:var(--tile-muted);margin-top:-4px}
 @include themes/lab/screens/trial-path.css
 html:root .trc .start{all:unset;box-sizing:border-box;cursor:pointer;height:56px;border-radius:var(--r);background:var(--go-bg,var(--red));box-shadow:var(--go-sh);color:#fff;text-align:center;font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;-webkit-tap-highlight-color:transparent}
 html:root .trc :is(.start,.pv):focus-visible{outline:2px solid #fff;outline-offset:-5px}
-/* the reward: a small whole picture of the Greek theme, seated in the plate */
-html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:16px;height:92px;padding:0 20px;border-top:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
+/* the reward, at the foot of the plate; once the trial is cleared its picture stands here too */
+html:root .trc .pv:has(.tp){height:92px!important}
+html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:16px;height:68px;padding:0 20px;border-top:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
 html:root .trc .pv .tp{flex:none;width:51px;height:68px;border-radius:6px;box-shadow:0 0 0 2px #F4F4F6,0 2px 0 2px #000,0 5px 8px rgba(0,0,0,.5)}
 html:root .trc .pv span{flex:1;display:grid;gap:4px;font-size:13px;line-height:16px;color:var(--tile-muted)}
 html:root .trc .pv b{font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--tile-ink)}
@@ -29,8 +30,10 @@ html:root .trc .need li{display:grid;grid-template-columns:1fr auto;gap:7px;alig
 html:root .trc .need b{font-weight:700;font-variant-numeric:tabular-nums}
 html:root .trc .need em{font-style:normal;font-weight:400;color:var(--tile-muted)}
 html:root .trc .need i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(255,255,255,.16) 0)}
-/* Lab: the painting sinks into the graphite and the title stands on the last of it */
-html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(transparent 46%,color-mix(in srgb,var(--tile) 34%,transparent) 64%,color-mix(in srgb,var(--tile) 82%,transparent) 84%,var(--tile) 99%);pointer-events:none}
+/* Lab: the painting falls into shadow (multiplied, so the plaster stays warm and never turns gray) and the title stands on the last of it */
+html:not([data-skin="greek"]) .trc .gap{isolation:isolate}html[data-theme="dark"]:not([data-skin="greek"]) .trc .gap{--sink:58%}
+html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;inset:0;background:linear-gradient(#FFF 40%,#8A7C70 62%,#352C27 80%,#0B0A0B 95%);mix-blend-mode:multiply;pointer-events:none}
+html:not([data-skin="greek"]) .trc .gap::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent var(--sink,82%),var(--tile) 98%);pointer-events:none}
 html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
 /* the next trial: a second plate behind the first, showing its lower edge */
 html:root .trc{position:relative;z-index:1}
@@ -48,6 +51,6 @@ html:root .trc .wins svg{width:40px;height:40px;color:var(--tile-ink)}
 html:root .trc .wins b{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;color:var(--tile-ink)}
 /* once cleared, another go is only an option, so it is not the red one */
 html:root:not(#x) .trc .start.again{background:none;box-shadow:inset 0 0 0 2px var(--tile-ink);color:var(--tile-ink)}
-@media (max-height:700px){html:root .trc .wins{gap:14px 8px;margin:0}html:root .trc .wins li{gap:6px}html:root .trc .wins svg{width:32px;height:32px}html:root .trc .start{height:52px;line-height:52px}}
+@media (max-height:700px){html:root .trc .tin{gap:12px;padding-bottom:12px}html:root .trc .pv:not(:has(.tp)){height:60px!important}html:root .trc .wins{gap:14px 8px;margin:0}html:root .trc .wins li{gap:6px}html:root .trc .wins svg{width:32px;height:32px}html:root .trc .start{height:52px;line-height:52px}}
 /* a tall phone has room to spare: the hands take it */
 @media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap{aspect-ratio:670/182}html:not([data-skin="greek"]) .trc .gap{width:236%;margin-left:-49.5%}html:not([data-skin="greek"]) .trc.sealed .gap{width:172%;margin-left:-36%}}

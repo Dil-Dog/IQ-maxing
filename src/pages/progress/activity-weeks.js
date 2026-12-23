@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Progress, activity: one square a day, Monday to Sunday, beside the days and rounds played in all. This week is in the accent color,
+   Progress, activity: one square a day, Monday to Sunday, as wide as the page, under the days and rounds played in all. This week is in the accent color,
    the same days as the red part of the stone at the top; older weeks are graphite; today is outlined.
    It starts at the first week played (never fewer than 10 weeks or more than 14), so there is no empty half.
    A part of progress-lab.js.
@@ -19,7 +19,6 @@ function activityHtml(total) {
       cells += `<i class="${w === weeks - 1 ? "wk " : ""}${w === weeks - 1 && t <= today && todayKey(t) === todayKey(today) ? "now " : ""}h${t > today ? "f" : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 12 ? 3 : 4}" title="${PROG_DAY.format(t)}: ${plural(n, "round")}"></i>`;
     }
   }
-  return `<section class="acts"><h3>Activity</h3><div class="actrow"><div class="actg" style="--w:${weeks}"><div class="mo">${months}</div><div class="wd" aria-hidden="true"><span>M</span><span>W</span><span>F</span></div><div class="hgrid">${cells}</div>
-    <div class="hkey"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div></div>
-    <dl><div><dd>${daysPlayed()}</dd><dt>day${daysPlayed() === 1 ? "" : "s"} played</dt></div><div><dd>${total}</dd><dt>round${total === 1 ? "" : "s"}</dt></div></dl></div></section>`;
+  return `<section class="acts"><h3>Activity</h3><div class="actrow"><dl><div><dd>${daysPlayed()}</dd><dt>day${daysPlayed() === 1 ? "" : "s"} played</dt></div><div><dd>${total}</dd><dt>round${total === 1 ? "" : "s"}</dt></div></dl><div class="actg" style="--w:${weeks}"><div class="mo">${months}</div><div class="wd" aria-hidden="true"><span>M</span><span>W</span><span>F</span></div><div class="hgrid">${cells}</div>
+    <div class="hkey"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div></div></div></section>`;
 }

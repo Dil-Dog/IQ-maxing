@@ -5,7 +5,7 @@
 /* header: 30px title at the left edge, gear at the right */
 html:not([data-skin="greek"]) .tabhead{display:flex!important;align-items:center;height:44px;margin:0!important;padding-top:0}
 html:not([data-skin="greek"]) .tabhead h2{margin:0;flex:1;text-align:left;font:900 30px/44px var(--f-wide)!important;font-variation-settings:"wdth" 125!important;letter-spacing:-.02em;text-transform:uppercase}
-html:not([data-skin="greek"]) .prog.lab{display:block;margin:0;padding:0 0 24px}
+html:not([data-skin="greek"]) .prog.lab{display:block;margin:0;padding:0}
 html:not([data-skin="greek"]) .prog.lab :is(h3,h4,b,em,dt,dd,p,small){font-style:normal}
 html:not([data-skin="greek"]) .prog.lab :is(.pcts,.acts)>h3,html:not([data-skin="greek"]) .prog.lab :is(.plab,.bigc>h3){margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .cap{margin:4px 0 12px;font-size:13px;line-height:18px;color:var(--muted)}
@@ -18,10 +18,11 @@ html:not([data-skin="greek"]) .prog.lab .days p{margin:0;font:900 66px/56px var(
 html:not([data-skin="greek"]) .prog.lab .days i{font-style:normal;font-weight:700;font-variation-settings:"wdth" 100;margin:0 .07em 0 .05em;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .days span{color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .days small{display:block;margin-top:4px;font-size:13px;line-height:16px;color:var(--muted)}
-html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask:linear-gradient(195deg,#000 56%,transparent 84%),linear-gradient(#000 88%,transparent 98%),linear-gradient(90deg,#000 72%,transparent 91%);-webkit-mask-composite:source-in;mask:linear-gradient(195deg,#000 56%,transparent 84%),linear-gradient(#000 88%,transparent 98%),linear-gradient(90deg,#000 72%,transparent 91%);mask-composite:intersect}
-@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab.prog{--aw:100vw}html:not([data-skin="greek"]) .prog.lab .sisy.free .art{right:10.7vw}html:not([data-skin="greek"]) .prog.lab .sisy.free{height:calc(var(--aw)*.7)}html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%),linear-gradient(90deg,#000 72%,transparent 91%);mask-image:linear-gradient(195deg,#000 54%,transparent 80%),linear-gradient(#000 84%,transparent 96%),linear-gradient(90deg,#000 72%,transparent 91%)}}
-/* dark: the rock sinks into the black page toward its lower edge */
-html[data-theme="dark"]:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask-image:linear-gradient(197deg,#000 58%,transparent 88%),linear-gradient(#000 84%,transparent 99%),linear-gradient(90deg,#000 80%,transparent 97%);mask-image:linear-gradient(197deg,#000 58%,transparent 88%),linear-gradient(#000 84%,transparent 99%),linear-gradient(90deg,#000 80%,transparent 97%)}
+/* the rock is whole along its top edge, which lies at 68% of this 196deg fade, and sinks into the slab below it */
+html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask:linear-gradient(196deg,#000 71%,transparent 87%),linear-gradient(#000 94%,transparent 99%),linear-gradient(90deg,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(196deg,#000 71%,transparent 87%),linear-gradient(#000 94%,transparent 99%),linear-gradient(90deg,#000 96%,transparent);mask-composite:intersect}
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab.prog{--aw:100vw;--off:10.7vw}html:not([data-skin="greek"]) .prog.lab .sisy.free .art{right:var(--off)}html:not([data-skin="greek"]) .prog.lab .sisy.free{height:calc(var(--aw)*.7)}}
+/* on a wide window the rock's cut left side is in view: there it sinks into the slab too */
+@media (min-width:483px){html:not([data-skin="greek"]) .prog.lab .sisy.free .art>img:first-child{-webkit-mask-image:linear-gradient(196deg,#000 71%,transparent 87%),linear-gradient(#000 94%,transparent 99%),linear-gradient(90deg,transparent 9.800%,#000 24%,#000 96%,transparent);mask-image:linear-gradient(196deg,#000 71%,transparent 87%),linear-gradient(#000 94%,transparent 99%),linear-gradient(90deg,transparent 9.800%,#000 24%,#000 96%,transparent)}}
 /* the answer */
 html:not([data-skin="greek"]) .prog.lab .answer h3{font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .answer p{margin:0;font-size:15px;line-height:21px;color:var(--muted)}
@@ -64,21 +65,20 @@ html:not([data-skin="greek"]) .prog.lab .ncv{padding:4px 0 12px}
 html:not([data-skin="greek"]) .prog.lab .ncv p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .nmore{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 html:not([data-skin="greek"]) .prog.lab .nbody{font-size:13px;line-height:19px}
-/* activity beside its totals */
+/* activity: its totals in one line, then the weeks as wide as the page */
 html:not([data-skin="greek"]) .prog.lab .acts{margin-top:24px}
-html:not([data-skin="greek"]) .prog.lab .actrow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}
-html:not([data-skin="greek"]) .prog.lab .actg{flex:0 1 254px;min-width:0}
-html:not([data-skin="greek"]) .prog.lab .actg{display:grid;grid-template-columns:18px minmax(0,1fr)}
+html:not([data-skin="greek"]) .prog.lab .actrow{display:grid;gap:16px;margin-top:12px}
+html:not([data-skin="greek"]) .prog.lab .actg{display:grid;grid-template-columns:22px minmax(0,1fr)}
 html:not([data-skin="greek"]) .prog.lab :is(.mo,.hkey){grid-column:2}
-html:not([data-skin="greek"]) .prog.lab .wd{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font-size:11px;line-height:1;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .wd{display:grid;grid-template-rows:repeat(7,1fr);gap:4px;font-size:11px;line-height:1;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .wd span{align-self:center}
 html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(1){grid-row:1}
 html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(2){grid-row:3}
 html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(3){grid-row:5}
-html:not([data-skin="greek"]) .prog.lab .mo{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:3px;height:18px;font-size:11px;line-height:14px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .mo{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:4px;height:18px;font-size:11px;line-height:14px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .mo span{grid-row:1;width:0;white-space:nowrap}
-html:not([data-skin="greek"]) .prog.lab .hgrid{gap:3px;max-width:none}
-html:not([data-skin="greek"]) .prog.lab .hgrid i{border-radius:3px}
+html:not([data-skin="greek"]) .prog.lab .hgrid{gap:4px;max-width:none}
+html:not([data-skin="greek"]) .prog.lab .hgrid i{aspect-ratio:1.150;border-radius:5px}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h0{background:var(--heat0)}
 html:not([data-skin="greek"]) .prog.lab .hgrid .now{box-shadow:inset 0 0 0 2px var(--ink)}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h1{background:color-mix(in srgb,var(--hc) 20%,var(--heat0))}
@@ -90,10 +90,10 @@ html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h4{background:var(--h
 /* a day played this week is as red as the stone, a little deeper the more you played */
 html:not([data-skin="greek"]) .prog.lab .hgrid .wk:is(.h1,.h2){background:color-mix(in srgb,var(--hc) 70%,var(--heat0))}
 html:not([data-skin="greek"]) .prog.lab .hgrid .wk.h3{background:color-mix(in srgb,var(--hc) 85%,var(--heat0))}
-html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin-top:8px}
+html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin:12px 0 0}
 html:not([data-skin="greek"]) .prog.lab .hkey span:first-child{margin-left:0}
-html:not([data-skin="greek"]) .prog.lab .acts dl{margin:14px 0 0;display:grid;gap:16px;flex:0 0 88px}
-html:not([data-skin="greek"]) .prog.lab .acts dl div{display:flex;flex-direction:column}
+html:not([data-skin="greek"]) .prog.lab .acts dl{margin:0;display:flex;gap:28px}
+html:not([data-skin="greek"]) .prog.lab .acts dl div{display:flex;align-items:baseline;gap:6px}
 html:not([data-skin="greek"]) .prog.lab .acts dd{margin:0;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .acts dt{font-size:13px;line-height:18px;color:var(--muted)}
 @include themes/lab/screens/progress-chart.css

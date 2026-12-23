@@ -42,12 +42,20 @@ function vdGap(g, r) {
   if (g.id === "pairs") return d + (up ? " fewer" : " more");
   return lo ? `${d < 60 ? d + "s" : g.fmt(d)} ${up ? "faster" : "slower"}` : d + (up ? " higher" : " lower");
 }
-// where the needle stands, in % of a rail (a lane of Progress, a steady row of a skill's page): the usual strip is always the same stretch, and past it the way gets slowly longer, so nothing runs off
-const LANE_LO = 22, LANE_HI = 60;
+// where the marker stands, in % of a rail (a lane of Progress, a steady row of a skill's page): the usual segment is always the same stretch.
+// Inside it the marker is wholly inside, past it wholly outside, and further out the way gets slowly longer, so nothing runs off
+const LANE_LO = 22, LANE_HI = 62, LANE_IN = 9, LANE_OUT = 10;
 function lanePlace(g, v, band) {
   const k = g.rank || (x => x), [a, b] = band.map(k), w = Math.max(b - a, Math.abs(b) * .06, .1), mid = (a + b) / 2, t = (k(v) - mid) / w * (PROG_DIR(g) === "lo" ? -1 : 1) + .5;
-  const far = e => e / (e + .8); // 0 at the edge of the strip, 1 never reached
-  return t > 1 ? LANE_HI + far(t - 1) * (96 - LANE_HI) : t < 0 ? LANE_LO - far(-t) * (LANE_LO - 4) : LANE_LO + 4 + t * (LANE_HI - LANE_LO - 8);
+  const far = e => e / (e + .8), up = LANE_HI + LANE_OUT, low = LANE_LO - LANE_OUT; // 0 at the edge of the segment, 1 never reached
+  return t > 1 ? up + far(t - 1) * (96 - up) : t < 0 ? low - far(-t) * (low - 4) : LANE_LO + LANE_IN + t * (LANE_HI - LANE_LO - 2 * LANE_IN);
+}
+// a verdict in two words. r = { v } from vdOf(), x = where the marker stands (lanePlace); for times and counts "above usual" would point the wrong way, so they say it plainly
+function laneWord(g, r, x) {
+  if (r.v === "up") return trArw(true) + "Clearly up"; if (r.v === "down") return trArw(false) + "Down";
+  const off = x > LANE_HI ? 1 : x < LANE_LO ? -1 : 0; if (!off) return "Steady";
+  if (PROG_DIR(g) !== "lo") return off > 0 ? "Above usual" : "Below usual";
+  return g.id === "pairs" ? off > 0 ? "Fewer moves" : "More moves" : off > 0 ? "A bit faster" : "A bit slower";
 }
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game
