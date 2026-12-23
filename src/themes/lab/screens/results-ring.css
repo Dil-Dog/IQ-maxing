@@ -4,10 +4,22 @@
 */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--g1:#B9B9C3;--g2:#E9E9EE;--ge:rgba(23,23,40,.3)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rpage .scorewrap{--g1:#050506;--g2:#1B1B20;--ge:rgba(0,0,0,.8)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 78%,rgba(23,23,40,.035) 79%,transparent 81%),var(--key-bg);box-shadow:inset 0 1px 0 #FFF,inset 0 -1px 0 rgba(23,23,40,.08),0 3px 0 #C3C3CC,0 14px 22px -8px rgba(23,23,40,.3)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--key-bg);box-shadow:inset 0 1px 0 #FFF,inset 0 -1px 0 rgba(23,23,40,.08),0 3px 0 #C3C3CC,0 14px 22px -8px rgba(23,23,40,.3)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rpage .scorewrap::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #050507,0 14px 22px -8px rgba(0,0,0,.7)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .grv{stroke:url(#rgrv);stroke-width:7}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-color:var(--g1)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop+stop{stop-color:var(--g2)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
 @keyframes rarc{from{stroke-dasharray:0 400px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}
+/* the stopwatch marks inside the groove, and your usual range as their heavy stretch */
+.sring .dial{display:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial{display:block;animation:up .5s .55s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial path{fill:none;stroke:var(--muted);stroke-width:.5;opacity:.55}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dbd{stroke:var(--ink);stroke-width:.8;opacity:.8}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dus{stroke:var(--ink);stroke-width:2.8;opacity:1;stroke-linecap:butt}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial #dusp{stroke:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:500 5.2px var(--f-body);fill:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .sring .dial{display:none}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{display:none}}
+/* with more to say below, or dots flying off, the dial is a little smaller */
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap:has(~.rnorm){--rb:min(236px,28dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage.isbest .scorewrap{--rb:min(256px,30dvh)}}

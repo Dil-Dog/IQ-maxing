@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The top of Progress: the freed Sisyphus statue with days this week, the one-line answer to "am I getting
-   better?". The verdicts come from verdicts.js. The six skills under it are in skill-cards.js, listed at the end.
+   better?". The verdicts come from verdicts.js. The six skills under it are in skill-lanes.js, listed at the end.
    A part of progress-lab.js.
 */
 function statueTop() {
@@ -15,4 +15,4 @@ function answerText(rs) {
   if (k.level.length) return ["All steady", "No game has moved beyond your normal ups and downs."];
   return ["Still learning <br>your usual", `${VD_NEED} rounds of one game in one mode sets it. After that, this page says when you clearly improve.`];
 }
-@include pages/progress/skill-cards.js
+@include pages/progress/skill-lanes.js

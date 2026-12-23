@@ -7,6 +7,8 @@ html[data-theme="dark"]:not([data-skin="greek"]){--low-sh:inset 0 1px 0 rgba(255
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx){background:linear-gradient(rgba(255,255,255,.035),transparent),var(--tile)!important;box-shadow:var(--low-sh)!important}
 html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done{background:var(--tile-done)!important;box-shadow:var(--sunk-sh)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx{--hero-acc:var(--red);background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;overflow:hidden}
+/* dark: a finished tile is still a tile, 5% lighter than the page and with a lit lower lip */
+html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done{background:linear-gradient(#1D1D23,#23232A)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.12)!important}
 /* pressed: two pixels down, like every key */
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk:active{transform:translateY(2px)!important;transition-duration:.03s!important}
 html:not([data-skin="greek"]) .h2x :is(.browse,.dkey){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important}

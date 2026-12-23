@@ -74,7 +74,7 @@ function usualRange(g, past, now, old, counted) {
   const x = X(now), verdict = x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   const piles = urPiles(prev.map(X)), under = Math.max(0, ...piles.filter(p => Math.abs(p[0] - x) < 5.6).map(p => p[1])) /* the big dot is wider than a pile: it stands clear of the ones beside it */, most = Math.max(...piles.map(p => p[1]), under);
   const atOld = old != null ? X(old) : null, gain = old != null && bestGain(g, old, now);
-  return { n: prev.length, ready: true, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
+  return { n: prev.length, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
     <span class="urh">${counted ? cols ? mid[0].toUpperCase() + mid.slice(1).replace("–", " to ") : "Each dot is a round" : `Your last ${prev.length} rounds${cols ? `, ${mid}` : ""}`}${gain ? `<b class="urg">${gain}</b>` : ""}</span>
     ${cols ? usualBars(g, prev, now, cols, a, b, old) : `<div class="urx${most > 5 ? " tall" : ""}" style="--most:${most}"><i class="urb" style="left:${l < 1 ? "-16px" : l.toFixed(2) + "%"};right:${r > 99 ? "-16px" : (100 - r).toFixed(2) + "%"}"></i>${piles.map(([at, n]) => `<i class="urt${atOld != null && Math.abs(at - atOld) < 1 ? " old" : ""}" style="left:${at.toFixed(2)}%;--n:${n}"></i>`).join("")}${old != null ? `<i class="uro" style="left:${atOld}%;width:${(x - atOld).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%;--n:${under}"></i></div>
     <div class="url">${fit1 ? `<span${e1.length > 4 ? ' class="wide"' : ""}>${e1}</span>` : ""}<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>${fit2 ? `<span class="ue${e2.length > 4 ? " wide" : ""}">${e2}</span>` : ""}</div>`}</div>` };
@@ -104,7 +104,7 @@ function bestDots() {
 }
 // how much of the ring is filled: this score's share of your best (the tick at the top), where more is better and the score is one number; else all of it
 const ringShare = (g, score, best) => g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
-const ringSvg = (share, tick) => `<svg class="sring" viewBox="0 0 120 120" style="--sh:${share.toFixed(3)}" aria-hidden="true"><defs><linearGradient id="rgrv" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle class="grv" cx="60" cy="60" r="52.500"/><circle class="arc" cx="60" cy="60" r="52.500" transform="rotate(-90 60 60)"/>${tick ? `<path class="tk" d="M60 1.500V13"/>` : ""}</svg>`;
+@include pages/games/results-dial.js
 @include pages/games/results-day.js
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);
@@ -124,7 +124,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (last && S().skin !== "greek") return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <div class="scorewrap">${ringSvg(share, share < 1, ur.ready && ringShare(g, 1, 2) < 1 ? [ur.a / r.best, ur.b / r.best] : null, num.length < 3)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${say.length > 17 ? " long" : ""}" style="--n:${say.length}">${say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}

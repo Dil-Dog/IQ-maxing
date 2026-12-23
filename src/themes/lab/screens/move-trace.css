@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The small line chart (moveTrace() in pages/games-list/round-trace.js) of a skill page's row and of a Progress skill card, in both themes.
+   The small line chart (moveTrace() in pages/games-list/round-trace.js) of a skill page's row and of a Progress skill lane, in both themes.
    Its colors come from the box it stands in: --band, --gain, --ink, --red. Listed by lists.css.
 */
 html:root .mvt{--gut:44px;position:relative;display:block;height:100%;min-height:36px}
@@ -13,4 +13,8 @@ html:root .mvt .gain{overflow:hidden;fill:var(--gain,var(--good));opacity:.75;-w
 html:root .mvt .mte{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 11px/14px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 html:root .mvt>small{color:var(--muted)}
+/* the days of the first and the last point, under the line */
+html:root .mvt:has(>em){margin-bottom:18px}
+html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 11px/14px var(--f-body,inherit);color:var(--muted)}
+html:root .mvt>em:last-child{left:auto;right:calc(var(--gut) - 6px)}
 html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
