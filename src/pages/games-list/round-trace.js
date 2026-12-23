@@ -11,15 +11,14 @@ const rtNum = (g, v) => g.id === "nback" ? g.fmt(v).replace(" · ", " ") : Strin
 // the middle half of the last 20 rounds, the same band as on the results screen: where it lies and how it reads
 function rtUsual(g, hist) {
   const h = hist.filter(e => !e[2]).slice(-UR_WIN); if (h.length < UR_NEED) return null;
-  const rank = rankHist(g, h).map(e => e[1]), band = [urCut(rank, .25), urCut(rank, .75)];
-  const raw = p => g.rank ? h[rank.indexOf(rank.slice().sort((a, b) => a - b)[Math.round((h.length - 1) * p)])][1] : urCut(rank, p);
-  const a = rtNum(g, raw(.25)), b = rtNum(g, raw(.75));
+  const v = h.map(e => e[1]).sort((a, b) => a - b), band = [.25, .75].map(p => g.rank ? v[Math.round((v.length - 1) * p)] : urCut(v, p)), a = rtNum(g, band[0]), b = rtNum(g, band[1]);
   if (g.id === "nback" && a !== b) { const [x, p] = a.split(" "), [y, q] = b.split(" "); return { band, text: x === y ? `${x} ${p.slice(0, -1)}–${q}` : `${a} to ${b}` }; }
   return { band, text: a === b ? a : `${a.replace(/s$/, "")}–${b}` };
 }
+// the scale is even: in N-Back each level is one step and the percentage fills it (3-back 54% stands at 3.54).
 // straight lines between real scores in a 100 by 100 box, a dot on each when `dots`, and places for the last round and the best one (-1: not here)
 function rtDraw(g, hist, top, band, dots) {
-  const v = rankHist(g, hist).map(e => e[1]), n = v.length, best = top == null ? -1 : hist.map(histBest).lastIndexOf(top), all = v.concat(band);
+  const v = hist.map(e => e[1]), n = v.length, best = top == null ? -1 : hist.map(histBest).lastIndexOf(top), all = v.concat(band);
   let lo = Math.min(...all), hi = Math.max(...all); if (lo === hi) { lo -= 1; hi += 1; }
   const up = PROG_DIR(g) !== "lo", X = i => n === 1 ? 50 : i / (n - 1) * 100, Y = y => (up ? hi - y : y - lo) / (hi - lo) * 100, xy = v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1));
   const path = (c, d) => `<path class="${c}" d="${d}" vector-effect="non-scaling-stroke"/>`;

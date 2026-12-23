@@ -6,7 +6,7 @@ html:root .sktr .plot{position:relative;display:block;margin:4px 6px 0 2px}
 html:root .sktr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
 html:root .sktr .plot i{position:absolute;box-sizing:border-box}
 html:root .sktr .band{left:-6px;right:-6px;min-height:4px;border-radius:4px;background:var(--heat0)}
-html:root .sktr .end{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
+html:root .sktr .end{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--red)}
 html:root .sktr .end.peak{box-shadow:0 0 0 2px var(--panel),0 0 0 4.5px var(--ink)}
 html:root .sktr .ring{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2.5px solid var(--ink);background:var(--panel)}
 html:root .sktr .ln{stroke:var(--muted);stroke-width:1.5}

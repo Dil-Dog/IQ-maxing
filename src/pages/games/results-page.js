@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    The results screen (Lab look): the red ring with the score, one verdict line, your usual range, then the next game.
    No boxes: only things you tap have a shape. The Greek look keeps its own markup in router.js.
+     earlyLine()   the headline of a round played before there is a usual range: a plain fact about this round
      usualRange()  the band picture: the middle half of your last 20 rounds, every one of those rounds as a small dot (equal scores
                    pile up), and this round as the red dot that lands on its pile; a game with only a few possible scores gets one solid
                    bar for each score instead (usualBars)
@@ -27,11 +28,19 @@ function urPiles(xs) {
   xs.slice().sort((a, b) => a - b).forEach(x => { const p = out[out.length - 1]; if (p && x - p.at < 2) { p.xs.push(x); } else out.push({ at: x, xs: [x] }); });
   return out.map(p => [p.xs.reduce((a, b) => a + b, 0) / p.xs.length, p.xs.length]);
 }
-// a round under your usual range, in its own units: "3 short of usual", "12 sec over usual", "1:04 over usual"; "" when it can't be said that way
-function shortOf(g, edge, now) {
+// how far apart two scores are, in the game's own units: "3", "12 sec", "1:04"; "" when it can't be said that way
+function gapOf(g, a, b) {
   if (g.id === "nback") return "";
-  const time = /:/.test(g.fmt(10)), d = Math.round(Math.abs(edge - now) * (time ? 1 : 10)) / (time ? 1 : 10);
-  return d ? (time && d >= 60 ? g.fmt(d) : d) + (time && d < 60 || g.id === "schulte" ? " sec" : "") + (g.dir === "lo" ? " over usual" : " short of usual") : "";
+  const time = /:/.test(g.fmt(10)), d = Math.round(Math.abs(a - b) * (time ? 1 : 10)) / (time ? 1 : 10);
+  return d ? (time && d >= 60 ? g.fmt(d) : d) + (time && d < 60 || g.id === "schulte" ? " sec" : "") : "";
+}
+// a round under your usual range: "3 short of usual", "12 sec over usual"
+const shortOf = (g, edge, now) => { const d = gapOf(g, edge, now); return d && d + (g.dir === "lo" ? " over usual" : " short of usual"); };
+// too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds
+function earlyLine(g, prev, score, best) {
+  const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " off your best";
+  if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
+  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
 }
 // few whole-number scores (Digit Span's 5, 6, 7): one wide column each, a solid bar for the rounds there, the usual range behind whole columns
 const URC_MAX = 7;
@@ -48,26 +57,27 @@ function usualBars(g, prev, now, cols, a, b, old) {
     <div class="urcl">${cols.map(v => `<span${v === now ? ' class="on"' : ""}>${urNum(g, v)}</span>`).join("")}</div>`;
 }
 // old = the best before this round, given only when this round beat it: the dots at that score turn black, with the gain in red after them
-function usualRange(g, past, now, old) {
+// counted = the line above already says how many rounds, so the picture's own words leave the number out
+function usualRange(g, past, now, old, counted) {
   const prev = past.filter(e => !e[2]).map(e => e[1]).slice(-UR_WIN), lo = g.dir === "lo";
-  if (!prev.length) return { n: 0, html: "" };
+  if (prev.length < UR_NEED) return { n: prev.length, html: "" }; // no picture before there is a range to show
   let mn = Math.min(...prev, now, old ?? now), mx = Math.max(...prev, now, old ?? now); if (mn === mx) { mn -= 1; mx += 1; }
   const X = v => { const t = (v - mn) / (mx - mn); return +((lo ? 1 - t : t) * 100).toFixed(2); };
-  const cols = urColumns(g, prev, now), rd = v => cols ? Math.round(v) : g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, cut = p => rd(urCut(prev, p)), a = cut(.25), b = cut(.75) /* drawn where its words say */, ready = prev.length >= UR_NEED;
+  const cols = urColumns(g, prev, now), rd = v => cols ? Math.round(v) : g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, cut = p => rd(urCut(prev, p)), a = cut(.25), b = cut(.75) /* drawn where its words say */;
   let l = Math.min(X(a), X(b)), r = Math.max(X(a), X(b)); if (r - l < 5) { const c = Math.max(2.5, Math.min(97.5, (l + r) / 2)); l = c - 2.5; r = c + 2.5; }
   const na = urNum(g, a), nb = urNum(g, b), lvl = na.split(" ")[0], mid = g.id === "nback" && nb.startsWith(lvl + " ") && na !== nb ? `usually ${na.replace("%", "")}–${nb.split(" ")[1]}` : na === nb ? `usually ${na}` : `usually ${lo ? nb : na}–${lo ? na : nb}`;
   // words under the line: the range under its band, the two ends only where they don't run into it (7.9px a letter on a 329px line)
   const pc = t => t.length * 7.9 / 329 * 100, half = pc(mid) / 2, at = Math.max(half, Math.min(100 - half, (l + r) / 2));
   const e1 = urNum(g, lo ? mx : mn), e2 = urNum(g, lo ? mn : mx), same = na === nb && na;
   // an end's words are centered under its dot; long ones start at the edge instead
-  const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = !ready || (e1 !== same && end(e1) + 3 < at - half), fit2 = !ready || (e2 !== same && 100 - end(e2) - 3 > at + half);
-  const x = X(now), verdict = !ready ? 0 : x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
+  const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = e1 !== same && end(e1) + 3 < at - half, fit2 = e2 !== same && 100 - end(e2) - 3 > at + half;
+  const x = X(now), verdict = x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   const piles = urPiles(prev.map(X)), under = (piles.find(p => Math.abs(p[0] - x) < 2) || [0, 0])[1], most = Math.max(...piles.map(p => p[1]), under);
   const atOld = old != null ? X(old) : null, gain = old != null && bestGain(g, old, now);
-  return { n: prev.length, ready, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng${ready ? "" : " few"}" role="img" aria-label="${ready ? `Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.` : `This round next to your ${prev.length} earlier.`}">
-    <span class="urh">${prev.length > 1 ? `Your last ${prev.length} rounds` : "Your last round"}${cols ? `, ${mid}` : ""}${gain ? `<b class="urg">${gain}</b>` : ""}</span>
-    ${cols ? usualBars(g, prev, now, cols, a, b, old) : `<div class="urx${most > 5 ? " tall" : ""}" style="--most:${most}">${ready ? `<i class="urb" style="left:${l < 1 ? "-16px" : l.toFixed(2) + "%"};right:${r > 99 ? "-16px" : (100 - r).toFixed(2) + "%"}"></i>` : ""}${piles.map(([at, n]) => `<i class="urt${atOld != null && Math.abs(at - atOld) < 1 ? " old" : ""}" style="left:${at.toFixed(2)}%;--n:${n}"></i>`).join("")}${old != null ? `<i class="uro" style="left:${atOld}%;width:${(x - atOld).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%;--n:${under}"></i></div>
-    <div class="url">${fit1 ? `<span${e1.length > 4 ? ' class="wide"' : ""}>${e1}</span>` : ""}${ready ? `<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>` : ""}${fit2 ? `<span class="ue${e2.length > 4 ? " wide" : ""}">${e2}</span>` : ""}</div>`}</div>` };
+  return { n: prev.length, ready: true, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
+    <span class="urh">${counted ? cols ? mid[0].toUpperCase() + mid.slice(1).replace("–", " to ") : "Each dot is a round" : `Your last ${prev.length} rounds${cols ? `, ${mid}` : ""}`}${gain ? `<b class="urg">${gain}</b>` : ""}</span>
+    ${cols ? usualBars(g, prev, now, cols, a, b, old) : `<div class="urx${most > 5 ? " tall" : ""}" style="--most:${most}"><i class="urb" style="left:${l < 1 ? "-16px" : l.toFixed(2) + "%"};right:${r > 99 ? "-16px" : (100 - r).toFixed(2) + "%"}"></i>${piles.map(([at, n]) => `<i class="urt${atOld != null && Math.abs(at - atOld) < 1 ? " old" : ""}" style="left:${at.toFixed(2)}%;--n:${n}"></i>`).join("")}${old != null ? `<i class="uro" style="left:${atOld}%;width:${(x - atOld).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%;--n:${under}"></i></div>
+    <div class="url">${fit1 ? `<span${e1.length > 4 ? ' class="wide"' : ""}>${e1}</span>` : ""}<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>${fit2 ? `<span class="ue${e2.length > 4 ? " wide" : ""}">${e2}</span>` : ""}</div>`}</div>` };
 }
 // games with a published test: one line, a small curve and where this round sits on it
 function normLine(g, m, score, extra) {
@@ -85,13 +95,14 @@ function sixCard(picks, fresh) {
 }
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);
-  const ur = usualRange(g, past, score, best ? old : null), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, times = past.filter(e => !e[2] && e[1] === score).length, top = !best && !r.first && score === r.best, level = top && times <= 3;
+  const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
+  // how many of the last rounds reached this same best
+  const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
+  const ur = usualRange(g, past, score, best ? old : null, often), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
-  const say = r.first ? "First score" : best ? "New personal best" : level ? "Matched your best" : !ur.ready ? `Round ${ur.n + 1} of ${UR_NEED}` : [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
-  // reaching your best is only news while it is rare; after that it is a usual round that happens to be your best
-  const often = top ? past.filter(e => !e[2]).slice(-UR_WIN).filter(e => e[1] === score).length : 0;
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often && ur.n > 1 ? `${level ? "Reached" : "Your best, reached"} in ${often} of your last ${ur.n} rounds` : "" : `Your best is ${say2(r.best)}`;
-  const tail = ur.ready || r.first ? "" : more > 1 ? `. ${more - 1 || 1}\u00a0more to set your usual range` : ". Your usual range shows next time";
+  const say = r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : early.endsWith("off your best") ? "" : `Your best is ${say2(r.best)}`;
+  const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
   if (note && new RegExp(`^(you reached )?${num.replace(/\W/g, "\\$&")} (points|digits|pts)\\b[^·]*$`, "i").test(note)) note = "";
@@ -99,8 +110,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const burst = best ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="56" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
-    <h3 class="rsay">${say}</h3>
-    <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${sub || tail ? `<span>${sub}${sub ? tail : tail.slice(2)}</span>` : ""}</p>
+    <h3 class="rsay${say.length > 17 ? " long" : ""}" style="--n:${say.length}">${say}</h3>
+    <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>
     ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b>${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}

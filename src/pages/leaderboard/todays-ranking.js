@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Leaderboard > Today's Six: who is ahead over today's six games. A part of leaderboard.js, which lists it.
-     paintToday()  fetches today's scores and draws one row per player: place, name, average finish.
+     paintToday()  fetches today's scores and draws one row per player: place, name, average place.
    Your own six scores are always open under your name; tap another player to fold theirs out.
 */
   const shortNum = (k, v) => tileFmt(gameById(k.split(".")[0]), v); // short, but still clear without its unit: 13, 8/12, 3-back
@@ -8,14 +8,11 @@
   // one game in a player's six: its icon with the place it took as a small tag (the percentile once 10 players have a score today), the score, the name
   const tdCell = (g, c) => `<span class="tdc${c ? "" : " no"}"><span class="tdt">${gameIco(g.id, "tdico")}${c ? `<em${c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em>` : ""}</span><b>${c ? esc(shortNum(c.game, c.best)) : "–"}</b><span class="tdl">${esc(g.name)}</span></span>`;
   const tdSix = (picks, g) => `<div class="tdg">${picks.map((x, i) => tdCell(x, g[i])).join("")}</div>`;
-  // under a name: games won today, and how many were played if not all six
-  function tdSub(p) {
-    const w = Object.values(p.g).filter(c => c.place === 1 && c.n > 1).length;
-    return [w ? `Best in ${w} game${w === 1 ? "" : "s"}` : "", p.done < 6 ? p.done ? `${p.done} of 6 played` : "Not played yet" : w ? "" : "All six played"].filter(Boolean).join(", ");
-  }
+  // under a name: how many of the six were played, because a skipped game counts as last
+  const tdSub = p => p.done ? `${p.done} of 6 played` : "Not played yet";
   const TDV = `<svg class="tdv" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   function tdRow(p, picks) {
-    const top = `<b class="rk">${p.rank}</b><span class="nm"><span>${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><small>${tdSub(p)}</small></span><span class="av"><b aria-label="average finish ${p.apS}">${p.apS}</b></span>${p.me ? "" : TDV}`;
+    const top = `<b class="rk">${p.rank}</b><span class="nm"><span>${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><small>${tdSub(p)}</small></span><span class="av"><b aria-label="average place ${p.apS}">${p.apS}</b></span>${p.me ? "" : TDV}`;
     if (p.me) return `<li class="tdplate me"><button type="button" class="tdp" data-pl="${esc(p.name)}">${top}</button>${tdSix(picks, p.g)}</li>`;
     return `<li class="tdline"><button type="button" class="tdp" data-open aria-expanded="false">${top}</button><div class="tdx"><div>${tdSix(picks, p.g)}${p.fr ? `<button type="button" class="tdpf" data-pl="${esc(p.name)}">Compare all games</button>` : ""}</div></div></li>`;
   }
@@ -50,8 +47,8 @@
       list.sort((a, b) => a.ap - b.ap || b.done - a.done || a.name.localeCompare(b.name));
       let rk = 0; list.forEach((p, i) => { if (!i || p.apS !== list[i - 1].apS) rk = i + 1; p.rank = rk; });
       if (!list.length) { box.innerHTML = `<p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p><div class="tdempty">${tdSix(picks, {})}</div>`; return; }
-      col.innerHTML = `<b>Average finish</b>lower is better`;
+      col.innerHTML = `Average place`;
       box.innerHTML = `<ol class="tdrows">${list.map(p => tdRow(p, picks)).join("")}</ol>
-        <p class="lbmsg">1.0 is first in all six. A game not played counts as last.</p>`;
+        <p class="lbmsg">1.0 is first in all six, lower is better.<br>A game not played counts as last.</p>`;
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
