@@ -24,5 +24,7 @@ html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#4FA83A;--c-edge:#
 /* Dylan 2026-11-29 ("the font here hasn't changed"): body text in a classical serif too, Cinzel for small labels */
 html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Georgia,serif;--f-mono:"Alegreya",Georgia,serif}
 html[data-skin]:not(#x) body{font-family:var(--f-body)!important;font-variant-numeric:lining-nums tabular-nums}
+/* figures as tall as capitals everywhere: a font set in one go falls back to low ones, where a zero looks like an o */
+html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *,html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *::before,html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *::after{font-variant-numeric:lining-nums tabular-nums!important}
 /* the plaques stay pale in dark mode, so their words stay dark (v178) */
 html[data-skin][data-theme="dark"]:not(#x) :is(.browse,.dkey) :is(b,span,.arw){color:#3B3428!important}

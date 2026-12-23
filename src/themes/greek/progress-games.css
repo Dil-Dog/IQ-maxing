@@ -7,11 +7,11 @@ html[data-skin]:not(#x):not(#y) .gktop .plab+.pcat .cathead{margin-top:14px}
 html[data-skin]:not(#x):not(#y) .gktop .pcat .cathead h3{font-size:19px}
 @media (max-width:760px){
 html[data-skin]:not(#x):not(#y) .gktop .pgames{gap:0;border-radius:12px;background:var(--panel);box-shadow:0 3px 0 var(--c-line);overflow:hidden}
-html[data-skin]:not(#x):not(#y) .gktop .pcard.pg{border:0!important;border-radius:0;background:none;box-shadow:none!important;padding:16px 16px 14px}
+html[data-skin]:not(#x):not(#y) .gktop .pcard.pg{border:0!important;border-radius:0!important;background:none;box-shadow:none!important;padding:16px 16px 14px}
 html[data-skin]:not(#x):not(#y) .gktop .pcard.pg+.pg{border-top:1px solid var(--c-line)!important}
 html[data-skin]:not(#x):not(#y) .gktop .pg .ph h4{font-size:18px}
 html[data-skin]:not(#x):not(#y) .gktop .pg .pstat{align-items:end}
-html[data-skin]:not(#x):not(#y) .gktop .pg .pstat div:first-child b{font:800 24px/26px "Cinzel",Georgia,serif}
+html[data-skin]:not(#x):not(#y) .gktop .pg .pstat div:first-child b{font:800 22px/26px "Cinzel",Georgia,serif}
 html[data-skin]:not(#x):not(#y) .gktop .pg .pstat div:not(:first-child) b{line-height:26px;font-weight:600;color:var(--ink)}
 html[data-skin]:not(#x):not(#y) .gktop .pg .pmore{right:6px;bottom:6px;width:44px;height:44px;border:0;background:none;color:var(--muted)}
 }

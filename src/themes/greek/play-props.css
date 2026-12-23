@@ -26,3 +26,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts svg{filter:drop-shadow(5px 6px 0 rgba(31,42,54,.13))}
 /* the box of a question: clear of the band above, and no more air below than Lab has, so the thing you look at is larger */
 @media (min-height:601px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage>.qbox{padding-block:22px 14px!important}}
+/* Cube Fold: the four seats of the cubes are sunk in the marble, in the same sandy stone */
+html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]) .fopts button::before{background:#E4DFD3;box-shadow:inset 0 3px 0 #CBC3B1}

@@ -1,6 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear on Today's tiles and the skill slab. No two tiles side by side wear alike:
-   a sprig of ivy, a split running in from one side, grass on the ledge, a broken corner, a vine hung over the top.
+   Greek theme: light wear, on two of Today's tiles (a sprig of ivy, a split running in from one side) and on the skill slab (ivy and a broken corner).
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
 /* Greek theme wear (Dylan 2026-11-29): every tile gets its own cracks, chips and moss.
@@ -42,19 +41,9 @@
     return at(corner, 46, 46, `<path d="M7 40C4 30 5 16 9 9C20 5 30 8 42 6" fill="none" stroke="${green ? "#5B8F35" : "#4A7D33"}" stroke-width="1.6" stroke-linecap="round"/>`
       + leaf(39, 6, .62, -34 + tilt(), 1) + leaf(7, 32, .62, 12 + tilt(), 1) + leaf(26.500, 6.500, .82, -14 + tilt(), 0) + leaf(6.500, 19, .82, 8 + tilt(), 0) + leaf(13, 7.500, 1.02, 4 + tilt(), 1));
   }
-  // a vine hung over the top edge, its leaves smaller towards the tip
-  function vine(r) {
-    const leaf = (x, y, k, a, i) => `<g transform="translate(${x} ${y}) rotate(${n(a + (r() - .5) * 14)}) scale(${k})"><path d="${IVY}" fill="${i % 2 ? "#84C65A" : "#9AD66E"}"/><path d="${IVYR}" fill="${i % 2 ? "#5FA33D" : "#74B84C"}"/></g>`;
-    return at("tl", 34, 46, `<path d="M15 0C19 10 12 18 16 27C18 32 16 36 17 39" fill="none" stroke="#5B8F35" stroke-width="1.6" stroke-linecap="round"/>` + leaf(17, 36, .46, 6, 1) + leaf(11, 25, .6, 32, 0) + leaf(21, 20, .7, -34, 1) + leaf(9, 11, .8, 28, 0) + leaf(20, 5, .95, -16, 1));
-  }
-  // tufts of grass that took root on the ledge
-  function grass(r, corner) {
-    const tuft = (x, k) => `<g transform="translate(${x} 5) scale(${k})"><path d="M-7 0L-6.500 9 -3.500 1 -1.500 14 1 1 4 11 4.500 1 8 7 7 0Z" fill="#9AD66E"/><path d="M1 0L1 1 4 11 4.500 1 8 7 7 0Z" fill="#74B84C"/></g>`;
-    return at(corner, 46, 24, tuft(12, 1) + tuft(27, .72) + `<path d="M16 5a5 3.500 0 0 1 10 0Z" fill="#CFE8BD"/>`);
-  }
-  // a split that starts on the right edge and forks
-  function split(r, y, long) {
-    const x = 34, d = long ? `M${x} ${y}l-4 5 1 5-7 3-1 6-6 4M${x - 10} ${y + 13}l-7-3-4 2` : `M${x} ${y}l-6 2-3 7-7 1-2 6-5 1M${x - 9} ${y + 9}l-1 7 4 5`;
+  // a split that starts on the right edge
+  function split(y) {
+    const x = 34, d = `M${x} ${y}l-6 2-3 7-7 1-2 6-5 1M${x - 9} ${y + 9}l-1 7 4 5`;
     return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="${y + 26}" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" transform="translate(1 1.2)"/><path d="${d}" stroke="#123D0B" stroke-opacity=".62" stroke-width="1.7"/><path d="M${x} ${y - 3.500}l-5 5 5 2.500Z" fill="#123D0B" fill-opacity=".62"/></svg>`)}") right top/34px ${y + 26}px no-repeat`;
   }
   // the parts of a tile that are read: its icon, tick and arrow, and each line of words, with a little air round them
@@ -74,19 +63,17 @@
     const free = (c, w, t) => clear(c[1] === "r" ? W - w : 0, c[0] === "b" ? h - t : 0, w, t);
     if (kind === "ivy" || kind === "slab") { const top = ["tl", "tr"].find(c => free(c, 26, 16)); if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; } }
     if (kind === "corner" || kind === "slab") { const low = ["br", "bl"].find(c => free(c, 14, 14)); if (low) { const c = chip(r, low), all = low === "br" && kind === "corner" && free(low, 30, 28); out.cut = c.cut; art.push(at(low, 34, 34, all ? c.art : c.art.slice(0, c.art.indexOf("<g")))); } }
-    if (kind === "grass") { const low = ["br", "bl"].find(c => free(c, 38, 18)); if (low) art.push(grass(r, low)); }
-    if (kind === "split" || kind === "fork") { const y = [.5, .42, .6, .34, .7].map(f => Math.round(h * f)).find(y => clear(W - 28, y - 4, 28, 28)); if (y) art.push(split(r, y, kind === "fork")); }
-    if (kind === "vine") { const x = [.5, .54, .58, .44, .62].map(f => Math.round(W * f)).find(x => clear(x - 11, 0, 24, 40)); if (x) { out.ivy = vine(r); out.side = "vine"; out.x = x - 17; } }
+    if (kind === "split") { const y = [.5, .42, .6, .34, .7].map(f => Math.round(h * f)).find(y => clear(W - 28, y - 4, 28, 28)); if (y) art.push(split(y)); }
     if (art.length) out.wear = art.join(",");
     return out;
   }
-  const KINDS = ["split", "grass", "vine", "corner", "fork", "grass"];
+  // on Today two tiles wear, no more: the big one its ivy and the last one a split. With all six done the first one has the ivy
+  const kindOf = (el, i, all) => el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") || (!i && !all.some(e => e.matches(".pk.nx"))) ? "ivy" : i === all.length - 1 ? "split" : "";
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;
-    let nth = 0;
-    document.querySelectorAll("#app .pk, #app .sktiles").forEach(el => {
-      const kind = el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") ? "ivy" : KINDS[nth++ % 6];
+    document.querySelectorAll("#app .pk, #app .sktiles").forEach((el, i, l) => {
+      const kind = kindOf(el, i, [...l]);
       const name = el.dataset.g || "skills";
       const sig = name + "|" + el.offsetWidth + "x" + el.offsetHeight + el.className;
       if (!el.offsetWidth || done.get(el) === sig) return;
@@ -95,7 +82,7 @@
       el.style.setProperty("--wear", s.wear); el.style.setProperty("--cut", s.cut);
       let v = el.querySelector(":scope>.gkivy"); if (!s.ivy) return v && v.remove();
       if (!v) { v = document.createElement("i"); v.setAttribute("aria-hidden", "true"); el.append(v); }
-      v.className = "gkivy " + s.side; v.style.left = s.side === "vine" ? s.x + "px" : ""; v.style.background = s.ivy; // it hangs in front of the key band (frieze.css)
+      v.className = "gkivy " + s.side; v.style.background = s.ivy; // it hangs in front of the key band (frieze.css)
     });
   }
   let q = 0;

@@ -21,7 +21,9 @@ html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).d{backgroun
 /* the last move: gold, since green on green squares can't be seen */
 html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.42!important}
 html[data-skin]:not(#x) .board .sq.last:has(.pc)::before{opacity:.8!important}
-html[data-skin]:not(#x) .board{border-color:#A39884!important}
+/* the frame: black glaze with a thin terracotta rim, like every board of the games (play-logic.css) */
+html[data-skin]:not(#x) .board{border-color:#1B1C21!important;background:#1B1C21}html[data-skin]:not(#x) .board .sq:nth-child(n) .coord{color:#E4DCCB;opacity:1}
+html[data-skin]:not(#x):not(#y) .cc .ccbwrap>.board{box-shadow:0 0 0 2px #CB6C3E,0 5px 0 1px #7E3D1F!important}html[data-skin][data-theme="dark"]:not(#x):not(#y) .cc .ccbwrap>.board{box-shadow:0 0 0 2px #B25C33,0 5px 0 1px #5E2C15!important}
 /* taken pieces: a pale edge keeps slate off a dark page */
 html[data-skin][data-theme="dark"]:not(#x) .capt svg{filter:drop-shadow(0 0 .6px #C9D6E3) drop-shadow(0 0 .6px #C9D6E3)}
 /* your king stands on slate, like the faces of the others */
