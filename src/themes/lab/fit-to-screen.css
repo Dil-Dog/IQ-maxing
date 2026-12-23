@@ -25,6 +25,6 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
 @media (min-width:1000px) and (max-height:830px){
 html .gwrap .stage .prob.plate{height:96px;min-height:0;padding-block:8px}
 html body .stage .kpad:not(.cpad) button{height:clamp(40px,calc((100vh - 536px)/4),54px)!important;min-height:0!important}
-html body .stage .cpad button{height:clamp(44px,calc((100vh - 564px)/3),68px)!important;min-height:0!important}
+html body .stage .cpad button{height:clamp(44px,calc((100vh - 564px)/3),68px)!important;min-height:0!important;padding:0!important;line-height:1!important}
 html body .stage .cpad{flex:none}
 }
