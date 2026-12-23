@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: rows and tab-bar tap animations.
 */
-/* round 5: no arrow glyphs; the whole row is the button */
+/* the whole row is the button, so rows have no arrow */
 html[data-skin="greek"] .grow .ga:not(#x){display:none}
 /* tab bar tap animations, Greek: things made of stone and clay settle, tip and rise, with a puff of dust */
 html[data-skin="greek"] #tabbar [data-tab]{position:relative}

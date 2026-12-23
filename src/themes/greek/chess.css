@@ -14,8 +14,8 @@ html[data-skin]:not(#x) .pc.b svg :is([stroke="#fff"],[style*="fill:#ececec"]){s
 html[data-skin]:not(#x) .pc.b svg [style*="fill:#ececec"]{fill:#D3DEEA!important}
 html[data-skin]:not(#x) .pc svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
 html[data-skin]:not(#x) .board .sq.l{background:#EFEADF!important}
-html[data-skin]:not(#x) .board .sq.d{background:#A9D78C!important}
+html[data-skin]:not(#x) .board .sq.d{background:#A7B28A!important}
 html[data-skin][data-theme="dark"]:not(#x) .board .sq.l{background:#CFC8BA!important}
-html[data-skin][data-theme="dark"]:not(#x) .board .sq.d{background:#6FA556!important}
+html[data-skin][data-theme="dark"]:not(#x) .board .sq.d{background:#7A8660!important}
 html[data-skin]:not(#x) .board{border-color:#A39884!important}
 
