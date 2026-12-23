@@ -3,28 +3,23 @@
    ranked opponents side by side on one, and the next lesson with its board on one. A part of chess.css, which lists it.
 */
 /* the stage takes whatever height the page has left, so no empty band is left above the Play key */
-html:not([data-skin="greek"]) .cshero{position:relative;display:flex;align-items:stretch;flex:1 1 184px;min-height:184px;max-height:264px;padding:16px;overflow:hidden}
+html:not([data-skin="greek"]) .cshero{position:relative;display:flex;align-items:stretch;flex:1 1 184px;min-height:184px;max-height:304px;padding:16px;overflow:hidden}
 html:not([data-skin="greek"]) .cshero-t{position:relative;z-index:1;display:flex;flex-direction:column;width:54%;min-width:0}
 html:not([data-skin="greek"]) .cshero .csname{font-size:34px}
-html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-width:150px;color:var(--ink);font-size:15px;line-height:1.35;text-wrap:pretty}
+html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-width:142px;color:var(--ink);font-size:15px;line-height:1.35;text-wrap:pretty}
 /* a game waiting above: the stage gives it the room */
 html:not([data-skin="greek"]) .csnote~.cshero{flex:0 0 152px;min-height:152px}
 html:not([data-skin="greek"]) .csnote~.cshero p{font-size:13px;max-width:188px}
 /* the portrait: head and shoulders before one pale disc, cut by the stage's lower edge */
-html:not([data-skin="greek"]) .cshero .ccav.xl{position:absolute;right:6px;bottom:6px;width:auto;height:min(90%,196px);aspect-ratio:1;border-radius:0 0 6px;overflow:hidden}
-html:not([data-skin="greek"]) .cshero .ccav.xl::before{content:"";position:absolute;inset:6% 1% -4%;border-radius:50%;background:linear-gradient(#6A6A77,#4B4B56)}
+html:not([data-skin="greek"]) .cshero .ccav.xl{position:absolute;right:5px;bottom:5px;width:auto;height:min(92%,206px);aspect-ratio:1;border-radius:0 0 6px;overflow:hidden}
+html:not([data-skin="greek"]) .cshero .ccav.xl::before{content:"";position:absolute;inset:6% 1% -4%;border-radius:50%;background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.14),transparent),linear-gradient(#6C6C79,#3E3E48);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 /* the mirror is a thing, not a person: no disc, only the glass */
 html:not([data-skin="greek"]) .cshero .ccav.xl:has(.mirror)::before{display:none}
 html:not([data-skin="greek"]) .cshero .bface{border-radius:0;overflow:hidden}
 html:not([data-skin="greek"]) .cshero .bface>g{clip-path:none}
 html:not([data-skin="greek"]) .cshero .bface .fbg{display:none}
-/* the faces in the list: a quiet two-tone ground */
-html:not([data-skin="greek"]) .cspick .bface .fbg{fill:#E3E3E8}
-html:not([data-skin="greek"]) .bface .flo{fill:#D2D2DA}
-html:not([data-skin="greek"]) .cshero .bface .flo{display:none}
-html[data-theme="dark"]:not([data-skin="greek"]) .cspick .bface .fbg{fill:#3A3A43}html[data-theme="dark"]:not([data-skin="greek"]) .bface .flo{fill:#2C2C33}
-/* their one touch of color is the accent, calmer than a key */
-html:not([data-skin="greek"]) .bface{color:color-mix(in srgb,var(--red) 72%,#4A4A55)}
+/* the red on the stage is as deep as a key's */
+html:not([data-skin="greek"]) .cshero .bface{color:color-mix(in srgb,var(--red) 86%,#000)}
 /* ranked: three opponents on one stage, the picked one in the accent ring */
 html:not([data-skin="greek"]) .rk .rkpick{padding:16px 8px 8px;margin-top:0}
 html:not([data-skin="greek"]) .rk .rkopp[aria-pressed="true"] .ccav{box-shadow:0 0 0 3px #1D1D22,0 0 0 6px var(--red)}

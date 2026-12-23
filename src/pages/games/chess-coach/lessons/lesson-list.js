@@ -57,12 +57,15 @@
     // one category's page: its lessons, in course order
     function lesUnit(uid) {
       const u = CC_LES_UNITS.find(x => x.id === uid), nx = lesNext(), ls = CC_LES.filter(l => l.u === uid), n = ls.filter(l => lesDone(l.id)).length;
+      const todo = ls.find(l => nx && nx.l.id === l.id) || ls.find(l => !lesDone(l.id)), rec = todo && (C.les || {})[todo.id] || {};
       lesMeta(); window.scrollTo(0, 0);
-      const rows = ls.map(l => { const r = (C.les || {})[l.id] || {}; return `<button class="lesrow${nx && nx.l.id === l.id ? " next" : ""}" data-les="${l.id}"><span class="no">${lesNo(l.id)}</span><span class="nm"><b>${esc(l.n)}</b><em>${esc(l.d)}</em></span>${r.n ? `<span class="sc">${r.b || 0}/5</span>` : ""}${lesMark(l.id)}</button>`; }).join("");
+      const rows = ls.map(l => { const r = (C.les || {})[l.id] || {}; return `<button class="lesrow${todo === l ? " next" : ""}" data-les="${l.id}"><span class="no">${lesNo(l.id)}</span><span class="nm"><b>${esc(l.n)}</b><em>${esc(l.d)}</em></span>${r.n ? `<span class="sc">${r.b || 0}/5</span>` : ""}${lesMark(l.id)}</button>`; }).join("");
       stage.innerHTML = `<div class="cc ccs les lesu"><div class="lestop"><button class="lesx" data-l="cats" hidden></button><div class="lesttl"><span class="eyebrow">Lessons · ${n} of ${ls.length} passed</span><b>${esc(u.n)}</b></div></div>
-        <p class="lesud">${esc(u.d)}</p><div class="lesrows">${rows}</div></div>`;
+        <p class="lesud">${esc(u.d)}</p>
+        ${todo ? `<div class="lesnext"><div><span class="cslbl">Lesson ${lesNo(todo.id)} · ${ccLesLvOf(todo.id).n}</span><b class="csname">${esc(todo.n)}</b></div>${ccMiniBoard(lesPos(todo.id), esc(todo.n))}</div>${csKey("next", `${rec.s || rec.n ? "Continue" : "Start"} lesson`)}` : ""}<div class="lesrows">${rows}</div></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=cats]")) { SFX.p("mate.select"); lobbyL(); window.scrollTo(0, 0); return; }
+        if (todo && e.target.closest("[data-a=next]")) { SFX.p("mate.select"); lesHome(todo.id); return; }
         const b = e.target.closest("[data-les]"); if (b) { SFX.p("mate.select"); lesHome(b.dataset.les); }
       };
     }

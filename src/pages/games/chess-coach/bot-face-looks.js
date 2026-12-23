@@ -16,7 +16,7 @@ function ccFaceLean(name) {
   return "";
 }
 // hand-picked features for named bots (any key left out stays random). Keys match bot-face.js:
-// hair: crop part long bun curl bald buzz bob tall; glasses, beard, stache: true/false; age: 0 young .. 2 old;
+// hair: crop part long bun curl bald buzz bob tall; glasses, beard, stache: true/false; red: the one red thing (scarf tie glasses cords lining band clip stud pin); age: 0 young .. 2 old;
 // wear: dark light stripe hood jacket scarf; tilt: degrees; look: -1.6 left .. 1.6 right
 const CC_FACE_FIX = {
   pip: { wear: "hood", tilt: -6, look: 1.6, hair: "tall", glasses: false, beard: false, age: 0 },
@@ -25,7 +25,7 @@ const CC_FACE_FIX = {
   otto: { wear: "scarf", tilt: -4, look: 0, hair: "part", stache: true, glasses: true },
   mira: { wear: "light", tilt: 5, look: 1.6, hair: "long", glasses: true, beard: false },
   wren: { wear: "stripe", tilt: -6, look: -1.6, hair: "bob", glasses: false },
-  vale: { wear: "hood", tilt: 0, look: 1.6, hair: "part", glasses: false, beard: true },
+  vale: { red: "lining", wear: "hood", tilt: 0, look: 1.6, hair: "part", glasses: false, beard: true },
   atlas: { wear: "jacket", tilt: 0, look: 0, hair: "bald", glasses: true, beard: true, age: 2 },
   rkh0: { hair: "curl", glasses: false, age: 0 },   // Tess 100
   rkh1: { hair: "buzz", age: 0 },                   // Moss 300

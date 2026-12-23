@@ -5,8 +5,11 @@
     function drill() {
       if (!C.drills.length) { lobby(); return; }
       const d = C.drills[0]; const g = new Chess(d.fen), you = g.turn(); let selq = null, tries = 0;
+      // the move you played, small, so the card shows what to beat
+      const was = new Chess(d.fen), wm = was.move(d.san);
+      const pic = wm ? `<div class="drpic">${ccMiniBoard(was.fen(), `After your move ${esc(d.san)}`, [wm.from, wm.to], you === "b")}<div class="drwas"><b>${clsMark(d.cls)}${esc(d.san)}</b><span>${(CC_CLS[d.cls] || CC_CLS.mistake).n}</span></div></div>` : "";
       stage.innerHTML = `<div class="cc cc-rev cc-step cc-drill"><div class="ccbwrap"><div class="board" id="ccb"></div></div>
-        <div class="ccoach rv st">${coachAv}<div class="ctxt"><p class="hd"><b>My mistakes</b><span class="who">${C.drills.length} left</span></p><p>From one of your games. You played <b>${esc(d.san)}</b> here, which was ${d.cls === "blunder" ? "a blunder" : d.cls === "missWin" ? "a missed checkmate" : d.cls === "miss" ? "a missed tactic" : "a mistake"}. Find the best move for ${you === "w" ? "White" : "Black"}.</p><p class="dim say" id="ccds"></p></div></div>
+        <div class="ccoach rv st">${coachAv}<div class="ctxt"><p class="hd"><b>My mistakes</b><span class="who">${C.drills.length} left</span></p><p>From one of your games. You played <b>${esc(d.san)}</b> here, which was ${d.cls === "blunder" ? "a blunder" : d.cls === "missWin" ? "a missed checkmate" : d.cls === "miss" ? "a missed tactic" : "a mistake"}. Find the best move for ${you === "w" ? "White" : "Black"}.</p><p class="dim say" id="ccds"></p></div>${pic}</div>
         <div id="ccretry"><button class="rvk out" data-d="show">Show me</button></div><button class="rvk ls" data-d="lobby">Lobby</button><button class="rvk nx" data-d="skip" id="ccdn">Skip</button></div>`;
       const bd = $("#ccb", stage), st = $("#ccds", stage);
       const redraw = (arr = []) => ccBoard(bd, g, you === "b", null, arr, null, selq);

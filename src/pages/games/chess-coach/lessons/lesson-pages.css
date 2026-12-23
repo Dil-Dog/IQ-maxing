@@ -30,7 +30,7 @@ html .ccs.les.lesh .ccmini{width:112px}
 .lesh .lesparts+.cskey{margin-top:4px}
 /* the test's result: the ring and the verdict on the page itself, what to do next at the bottom */
 html .stage .cc.les .lesres{order:6;background:none!important;border:0!important;box-shadow:none!important;padding:24px 0 0;gap:12px}
-html .les .lesring{width:176px;height:176px}
+html .les .lesring{width:200px;height:200px;margin-top:auto}
 .les .lesring .trk,.les .lesring .arc{stroke-width:8}
 html .les .lesring b{font-size:48px;font-variant-numeric:tabular-nums}html .les .lesring b em{font:500 17px/1 var(--f-body)}
 html .les .lesres .ccbig{margin-top:8px}
