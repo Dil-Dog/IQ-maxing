@@ -20,7 +20,7 @@ html[data-skin]:not(#x):not(#y) .rsay{margin:18px 0 0;font-size:min(27px,6.6vw)!
 html[data-skin]:not(#x):not(#y) .rsay.long{font-size:min(27px,calc((min(100vw,472px) - 32px)*1.36/var(--n)))!important}
 html[data-skin]:not(#x) .rsub{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--muted);display:grid;text-wrap:balance;animation:up .5s .65s var(--ease) backwards}
 /* your usual range: a band of pale stone, a dot for each round, this round in green */
-html[data-skin]:not(#x) .urng{--stone:#D9E1E8;--dot:#66757F;width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
+html[data-skin]:not(#x) .urng{--stone:#E0DACD;--dot:#6E7276;width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
 html[data-skin][data-theme="dark"]:not(#x) .urng{--stone:#26374A;--dot:#93A6BA}
 html[data-skin]:not(#x) .urh{position:relative;display:block;text-align:left;font-size:14px;line-height:1;color:var(--muted);margin-bottom:12px}
 html[data-skin]:not(#x) .urg{position:absolute;right:0;bottom:-4px;font:800 22px/1 "Cinzel",Georgia,serif;color:#11804B}

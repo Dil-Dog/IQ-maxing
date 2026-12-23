@@ -6,7 +6,7 @@ html[data-skin]:not(#x){--tile:var(--c-tile);--tile-done:var(--c-edge);--tile-in
 html[data-skin]:not(#x) :is(.lhd h2,.cathead h3,.grow .gn b,.grow .gv b,.trc h3,.lbc h3,.lbnote h3,.lbjoin h3,.mine h3,.mc b,.tdp .rk,.tdp .nm,.tdp .av b,.lbrows .rk,.lbrows .bs,.lbsel select,.lblead h3,.pdv,.tdhd b,.pdb .rk b){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:0!important}
 html[data-skin]:not(#x) .hmark{box-shadow:0 3px 0 var(--c-edge)}
 /* one clean marble panel per skill */
-html[data-skin]:not(#x) .rows{box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}
+html[data-skin]:not(#x) .rows{box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}html[data-skin]:not(#x) .rows.sk{border-radius:12px}
 html[data-skin]:not(#x):not(#y) .grow{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 /* Trials: a slate plate under the laurel, every line from the left edge. The wreath stands at 42% of the picture, so it is moved to the middle */
 html[data-skin]:not(#x) .trc{--red:var(--c-tacc);background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}

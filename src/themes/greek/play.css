@@ -2,11 +2,13 @@
    Greek theme: the game screens. The layout is shared with Lab (themes/lab/screens/play.css); this file dresses the header, the
    switch and the readout line, and lists the materials and what each game does with them. Listed by list-screens.css.
 */
-/* header: back is slate and help is pale stone, so green is left for what to do now */
+/* header: back is black glaze and help is sandy stone, so green is left for what to do now */
 @media (max-width:899px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap:not(:has(.ccs,.les)) .gbar{grid-template-columns:44px minmax(0,1fr) 44px!important}}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .back{background:#33404D!important;color:var(--tile-ink)!important;box-shadow:0 3px 0 #1C252E!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .ghelp{background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #AAB6C1!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .back{background:#26272D!important;color:var(--tile-ink)!important;box-shadow:0 3px 0 #0C0D10!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .ghelp{background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #A2967E!important}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .gwrap .gbar :is(.back,.ghelp){box-shadow:0 3px 0 #060C13!important}html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .gwrap .gbar .back{background:#1B2937!important}
+/* the switch over a game: the picked one in black glaze */
+html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#x):not(#y):not(#z) .gwrap:not(:has(.ccs,.les)) .modes button:is([aria-pressed="true"],.on){background:var(--glaze)!important}
 /* the readout line: one face, one size; the clock is the same words, only bold */
 @media (max-width:699px){
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.status:not(.gsay),.rushbar,.rushbar *,.combo,.status b),html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gmeta .chip,html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gmeta .chip b{font-family:var(--f-body)!important;font-size:15px!important}
@@ -23,4 +25,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @include themes/greek/play-boards.css
 @include themes/greek/play-props.css
 @include themes/greek/play-pads.css
+@include themes/greek/play-logic.css
 @include themes/greek/how-to.css

@@ -5,7 +5,7 @@
 @media (max-width:899px){html[data-skin]:not(#x) .gbar:has(+.prog){margin-top:-1px}}
 /* every game card: the same three columns, so scores can be read down the page; the open key ends on the card's own margin */
 @media (max-width:560px){
-html[data-skin]:not(#x):not(#y) .prog .pstat{grid-template-columns:104px 104px minmax(0,1fr);gap:6px 0}
+html[data-skin]:not(#x):not(#y) .prog .pstat{grid-template-columns:minmax(0,19fr) minmax(0,12fr) 46px;gap:6px 0}
 html[data-skin]:not(#x):not(#y) .prog .pstat p{grid-column:1/-1}
 }
 html[data-skin]:not(#x):not(#y) .prog .pstat div span{font:400 13px/1.2 var(--f-body)!important;letter-spacing:0!important;text-transform:none!important}
