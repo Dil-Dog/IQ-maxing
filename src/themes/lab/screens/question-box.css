@@ -1,11 +1,10 @@
 /* ABOUT THIS FILE
    The question's display (pages/games/question-box.js): one box with the game's voice on its first line, the question in the middle.
    Here is what every display shares, plus Series and Cube Fold. The things standing in the display (blocks, flap, plates) are in props.css. The letters of Unscramble and
-   the key of Symbol Code are in word-and-code.css. Colors come from --q-*: light on dark glass, and on Greek slate.
+   the key of Symbol Code are in word-and-code.css. Colors come from --q-*: light on dark glass; Greek's are in themes/greek/play-materials.css.
    A part of play.css, which lists it.
 */
 html{--q:#F4F4F6;--q-soft:#A9A9B2;--q-line:#6E6E78;--q-cell:rgba(255,255,255,.1);--q-cell2:rgba(255,255,255,.2);--q-ok:#4AD494;--q-no:#FF8E92;--q-now:var(--red-hi)}
-html[data-skin]{--q:#F6F1E6;--q-soft:#C6D0D9;--q-line:#8395A6;--q-ok:#8BE06C;--q-no:#FFB0AC;--q-now:#7ED957}
 /* the box: voice on top, question in the space under it */
 html .qbox{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:520px;min-height:220px;box-sizing:border-box;padding:12px;color:var(--q)}
 .qbox>:not(.say){flex:1 1 0;min-height:0}

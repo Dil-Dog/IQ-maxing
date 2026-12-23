@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear on Today's tiles and the skill slab (a sprig of ivy, a chipped corner, a crack), and a crack on some number keys.
+   Greek theme: light wear on Today's tiles and the skill slab, and a crack on some number keys. No two tiles side by side wear alike:
+   a sprig of ivy, a split running in from one side, grass on the ledge, a broken corner, a vine hung over the top.
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
 /* Greek theme wear (Dylan 2026-11-29): every tile gets its own cracks, chips and moss.
@@ -41,6 +42,21 @@
     return at(corner, 46, 46, `<path d="M7 40C4 30 5 16 9 9C20 5 30 8 42 6" fill="none" stroke="${green ? "#5B8F35" : "#4A7D33"}" stroke-width="1.6" stroke-linecap="round"/>`
       + leaf(39, 6, .62, -34 + tilt(), 1) + leaf(7, 32, .62, 12 + tilt(), 1) + leaf(26.500, 6.500, .82, -14 + tilt(), 0) + leaf(6.500, 19, .82, 8 + tilt(), 0) + leaf(13, 7.500, 1.02, 4 + tilt(), 1));
   }
+  // a vine hung over the top edge, its leaves smaller towards the tip
+  function vine(r) {
+    const leaf = (x, y, k, a, i) => `<g transform="translate(${x} ${y}) rotate(${n(a + (r() - .5) * 14)}) scale(${k})"><path d="${IVY}" fill="${i % 2 ? "#84C65A" : "#9AD66E"}"/><path d="${IVYR}" fill="${i % 2 ? "#5FA33D" : "#74B84C"}"/></g>`;
+    return at("tl", 34, 46, `<path d="M15 0C19 10 12 18 16 27C18 32 16 36 17 39" fill="none" stroke="#5B8F35" stroke-width="1.6" stroke-linecap="round"/>` + leaf(17, 36, .46, 6, 1) + leaf(11, 25, .6, 32, 0) + leaf(21, 20, .7, -34, 1) + leaf(9, 11, .8, 28, 0) + leaf(20, 5, .95, -16, 1));
+  }
+  // tufts of grass that took root on the ledge
+  function grass(r, corner) {
+    const tuft = (x, k) => `<g transform="translate(${x} 5) scale(${k})"><path d="M-7 0L-6.500 9 -3.500 1 -1.500 14 1 1 4 11 4.500 1 8 7 7 0Z" fill="#9AD66E"/><path d="M1 0L1 1 4 11 4.500 1 8 7 7 0Z" fill="#74B84C"/></g>`;
+    return at(corner, 46, 24, tuft(12, 1) + tuft(27, .72) + `<path d="M16 5a5 3.500 0 0 1 10 0Z" fill="#CFE8BD"/>`);
+  }
+  // a split that starts on the right edge and forks
+  function split(r, y, long) {
+    const x = 34, d = long ? `M${x} ${y}l-4 5 1 5-7 3-1 6-6 4M${x - 10} ${y + 13}l-7-3-4 2` : `M${x} ${y}l-6 2-3 7-7 1-2 6-5 1M${x - 9} ${y + 9}l-1 7 4 5`;
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="${y + 26}" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" transform="translate(1 1.2)"/><path d="${d}" stroke="#123D0B" stroke-opacity=".62" stroke-width="1.7"/><path d="M${x} ${y - 3.500}l-5 5 5 2.500Z" fill="#123D0B" fill-opacity=".62"/></svg>`)}") right top/34px ${y + 26}px no-repeat`;
+  }
   // the parts of a tile that are read: its icon, tick and arrow, and each line of words, with a little air round them
   function busy(el) {
     const o = el.getBoundingClientRect(), k = el.offsetWidth / (o.width || 1), out = [], pad = 3;
@@ -51,35 +67,39 @@
     if (el.classList.contains("nx")) out.push({ x: el.offsetWidth - 66, y: el.offsetHeight - 66, w: 66, h: 66 }); // the arrow key
     return out;
   }
-  // light wear, in three mixes so neighbours differ: 0 a chip and ivy, 1 a chip with a crack, 2 ivy and a crack
-  function slab(el, key, mix) {
+  // kind: what wears this slab. A kind that finds no clear place leaves the slab whole
+  function slab(el, key, kind) {
     const r = rng(hash(key)), W = el.offsetWidth, h = el.offsetHeight, taken = busy(el), out = { cut: "none", wear: "none" }, art = [];
-    const free = (c, w, t) => { const x = c[1] === "r" ? W - w : 0, y = c[0] === "b" ? h - t : 0; return !taken.some(b => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + t > b.y); };
-    const low = mix ? free("br", 30, 28) && "br" : ["bl", "br"].find(c => free(c, 12, 12));
-    if (low && mix < 2) { const c = chip(r, low); out.cut = c.cut; art.push(at(low, 34, 34, mix ? c.art : c.art.slice(0, c.art.indexOf("<g")))); }
-    if (low && mix > 1) art.push(at(low, 34, 34, crack(r, 1, 9, .85, .7, 4)));
-    const side = low === "br" || el.matches(".nx") ? "tl" : "tr", top = mix !== 1 && [side, side === "tl" ? "tr" : "tl"].find(c => free(c, 26, 16));
-    if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; }
+    const clear = (x, y, w, t) => !taken.some(b => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + t > b.y);
+    const free = (c, w, t) => clear(c[1] === "r" ? W - w : 0, c[0] === "b" ? h - t : 0, w, t);
+    if (kind === "ivy" || kind === "slab") { const top = ["tl", "tr"].find(c => free(c, 26, 16)); if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; } }
+    if (kind === "corner" || kind === "slab") { const low = ["br", "bl"].find(c => free(c, 14, 14)); if (low) { const c = chip(r, low), all = low === "br" && kind === "corner" && free(low, 30, 28); out.cut = c.cut; art.push(at(low, 34, 34, all ? c.art : c.art.slice(0, c.art.indexOf("<g")))); } }
+    if (kind === "grass") { const low = ["br", "bl"].find(c => free(c, 38, 18)); if (low) art.push(grass(r, low)); }
+    if (kind === "split" || kind === "fork") { const y = [.5, .42, .6, .34, .7].map(f => Math.round(h * f)).find(y => clear(W - 28, y - 4, 28, 28)); if (y) art.push(split(r, y, kind === "fork")); }
+    if (kind === "vine") { const x = [.5, .54, .58, .44, .62].map(f => Math.round(W * f)).find(x => clear(x - 11, 0, 24, 40)); if (x) { out.ivy = vine(r); out.side = "vine"; out.x = x - 17; } }
     if (art.length) out.wear = art.join(",");
     return out;
   }
+  const KINDS = ["split", "grass", "vine", "corner", "fork", "grass"];
   function key(r) { // some number keys: a small crack in a top corner
     return r() < .45 ? at(r() < .6 ? "tr" : "tl", 26, 26, crack(r, 6 + r() * 8, 2, .4, 1, 2 + Math.floor(r() * 2)).replace(".32", ".2")) : "none";
   }
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;
+    let nth = 0;
     document.querySelectorAll("#app .pk, #app .sktiles, #app .kpad button, #app .cpad button").forEach((el, i) => {
+      const kind = el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") ? "ivy" : KINDS[nth++ % 6];
       const big = el.matches(".pk,.sktiles"), name = big ? el.dataset.g || "skills" : location.hash + ":" + el.textContent.trim() + ":" + i;
       const sig = name + "|" + el.offsetWidth + "x" + el.offsetHeight + el.className;
       if (!el.offsetWidth || done.get(el) === sig) return;
       done.set(el, sig);
       if (!big) return el.style.setProperty("--wear", key(rng(hash(name))));
-      const s = slab(el, "t" + name, el.matches(".sktiles") ? 0 : i % 3);
+      const s = slab(el, "t" + name, kind);
       el.style.setProperty("--wear", s.wear); el.style.setProperty("--cut", s.cut);
       let v = el.querySelector(":scope>.gkivy"); if (!s.ivy) return v && v.remove();
       if (!v) { v = document.createElement("i"); v.setAttribute("aria-hidden", "true"); el.append(v); }
-      v.className = "gkivy " + s.side; v.style.background = s.ivy; // it hangs in front of the key band (frieze.css)
+      v.className = "gkivy " + s.side; v.style.left = s.side === "vine" ? s.x + "px" : ""; v.style.background = s.ivy; // it hangs in front of the key band (frieze.css)
     });
   }
   let q = 0;

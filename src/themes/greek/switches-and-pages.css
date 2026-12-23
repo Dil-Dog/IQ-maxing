@@ -5,10 +5,10 @@
 /* every number: the same height and the same width, so scores stand in straight columns */
 html[data-skin]:not(#x) body :where(*,*::before,*::after){font-variant-numeric:lining-nums tabular-nums!important}
 /* one switch: a single trough with the chosen side in slate (Leaderboard, game difficulty, Progress cards) */
-html[data-skin]:not(#x){--c-trough:#DDE4EA}
-html[data-skin][data-theme="dark"]:not(#x){--c-trough:#1D2B3A}
+html[data-skin]:not(#x){--c-trough:#DDE4EA;--c-off:#4C5966}
+html[data-skin][data-theme="dark"]:not(#x){--c-trough:#1D2B3A;--c-off:#A9B9CA}
 html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0!important;box-sizing:border-box;padding:4px!important;border-radius:12px!important;background:var(--c-trough)!important}
-html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex!important;align-items:center;justify-content:center;min-height:40px;padding:0 12px!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font:500 15px/1.1 var(--f-body)!important;text-align:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex!important;align-items:center;justify-content:center;min-height:40px;padding:0 12px!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:var(--c-off)!important;font:500 15px/1.1 var(--f-body)!important;text-align:center;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button::before{content:"";position:absolute;inset:-4px 0} /* the whole trough answers a tap */
 html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button:is([aria-pressed="true"],.on){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;font-weight:700!important}
 html[data-skin]:not(#x):not(#y) :is(.lbseg,.modes,.psel) button:focus-visible{outline:2px solid var(--c-acc);outline-offset:2px}
