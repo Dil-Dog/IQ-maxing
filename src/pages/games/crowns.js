@@ -87,7 +87,7 @@ G({
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
-      cs.style.setProperty("--qp", crowns.length / n);
+      cs.style.setProperty("--qp", crowns.length / n); cb.classList.toggle("clash", bad.size > 0);
       // the four rules on the line over the board: a broken one stands there alone with its reason. A crown waits on each region's color in the rail and leaves it once placed
       cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", k === rule ? CROWN_RULES[k].replace(/<small>.*/, `<small>${why}</small>`) : CROWN_RULES[k]]);
       cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });

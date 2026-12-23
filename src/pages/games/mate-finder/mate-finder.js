@@ -20,10 +20,8 @@ G({
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; // log: this rush so far, true for every puzzle solved
     const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
-    // the row under the board: the last puzzles of this run or visit, then a ring for the one you are on. Only what was played is there, no empty places
-    const chips = () => { const d = log.slice(-7); cue.rack("rushlog", d.length + 1, k => k === d.length ? "now" : d[k] ? "on" : "no"); };
-    // Rated: each with the change to your rating
-    const tray = () => { const v = visit.slice(decided ? -4 : -3); cue.rack("visit", v.length + (decided ? 0 : 1), k => v[k] ? [v[k].win ? v[k].hinted ? "on half" : "on" : "no", `<b>${v[k].d < 0 ? "\u2212" : "+"}${Math.abs(v[k].d)}</b>`] : "now"); };
+    // the rail under the board: ten places in the frame, and every puzzle of this run or visit drops into one (the last ten)
+    const places = v => cue.rack("tenrow", 10, k => v.slice(-10)[k] || ""), chips = () => places(log.map(w => w ? "on" : "no")), tray = () => places(visit.map(v => v.win ? v.hinted ? "on half" : "on" : "no"));
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -53,7 +51,10 @@ G({
     function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); slots(); }
     const mover = (tail = "to move") => `<i class="cking"><svg viewBox="0 0 45 45">${PSVG[game.turn() + "k"]}</svg></i>${game.turn() === "w" ? "White" : "Black"} ${tail}`;
     // one pip for each of your moves; a mate in one needs none
-    const slots = () => cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
+    const slots = () => {
+      cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
+      ms.nextElementSibling.querySelector(".cfoot").dataset.say = `Move ${Math.min(P.n, Math.max(step + 1, notes.length))} of ${P.n}`;
+    };
     function buttons(list) {
       const B = { hint: `<button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
@@ -101,10 +102,8 @@ G({
     }
     function mateFx() {
       const k = kingSq(); if (!k) return; SFX.p("mate.mate");
-      ctx.t(() => {
-        FX.a(k.querySelector(".pc"), [{ transform: "none" }, { transform: "rotate(-14deg) translateY(-4px)", offset: 0.3 }, { transform: "rotate(10deg)", offset: 0.6 }, { transform: "rotate(90deg) translateY(12%) scale(.9)", opacity: 0.7 }], { duration: 420, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
-        FX.wave($$(".sq", bd), k, 24, FX.tint(FX.GOOD, 0.34), { duration: 280 });
-      }, 240);
+      // the losing king tips over and stays down (themes/lab/screens/mate-look.css)
+      ctx.t(() => { k.querySelector(".pc").classList.add("mtip"); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
     }
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;

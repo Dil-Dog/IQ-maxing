@@ -14,7 +14,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k1{border-top-left
 /* yours: blue pen */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user{color:var(--pen);font-weight:500}
 /* a finished plate: it lies flush in the frame, one piece of brushed metal, no lines */
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.flat.flat{box-shadow:none;background:linear-gradient(118deg,#DADAE2 12%,#FFF 42%,#E6E6EC 60%,#D3D3DC) calc(var(--bx)*50%) calc(var(--by)*50%)/300% 300%}html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat{background-image:linear-gradient(118deg,#23232A 12%,#474752 42%,#2B2B33 60%,#202026)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.flat.flat{box-shadow:none;background:linear-gradient(118deg,#DADAE2 12%,#FFF 42%,#E6E6EC 60%,#D3D3DC) calc(var(--bx)*50%) calc(var(--by)*50%)/300% 300%}html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.flat.flat{background-image:linear-gradient(118deg,#23232A 12%,#474752 42%,#2B2B33 60%,#202026)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:sdsink .28s cubic-bezier(.3,.7,.4,1)}@keyframes sdsink{from{transform:translateY(-3px)}}
 /* the picked cell: a raised white key with a strong ring, ready to be written in. Its row, column and plate are a shade darker, the same number a middle gray */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.peer:not(.flat){background:var(--peer)}
@@ -30,14 +30,19 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong>b{dis
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong::after{content:"";position:absolute;z-index:1;left:24%;right:24%;top:calc(50% - 2px);height:2px;background:currentColor;transform:rotate(-24deg)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:var(--bad)!important}
 @media (prefers-reduced-motion:reduce){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:none}}
-/* ---- the keys: under each number a mark for every one still to place; a mark goes out when you place one ---- */
-.sdpips{display:none}
+/* ---- the keys: under each number how many are still to place ("×4"). A number that is used up is pressed into the page ---- */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{display:block!important;position:static;content:"\D7" attr(data-left);font:600 13px/14px var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--ink) 66%,var(--panel))}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button.full.full{opacity:1!important;text-decoration:none}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button.full.full::after{display:none!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.pad:not(.cpad)>button.full{background:rgba(23,23,40,.045)!important;box-shadow:inset 0 2px 3px rgba(23,23,40,.16)!important;color:#7E7E89!important;transform:translateY(2px)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.pad:not(.cpad)>button.full{background:#0C0C0F!important;box-shadow:inset 0 2px 3px #000!important;color:#7A7A86!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.pad:not(.cpad)>button.full{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;transform:translateY(3px)}html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage>.pad:not(.cpad)>button.full{background:#101A24!important;box-shadow:inset 0 3px 0 #070D14!important;color:#93A3B3!important}
+}
 @media (max-width:699px) and (min-height:741px){
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){flex:1 1 0;min-height:0;margin-top:auto;max-height:272px!important;grid-template-rows:minmax(0,10fr) minmax(0,10fr) minmax(52px,7fr)}
-html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:7px;font-size:28px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{display:none}
-html.lay-d[data-scr="game"]:not(#m) .stage .sdpips{display:flex;gap:2px}html.lay-d[data-scr="game"]:not(#m) .stage .sdpips i{width:4px;height:7px;border-radius:1.5px;background:var(--ink);transition:background .2s}html.lay-d[data-scr="game"]:not(#m) .stage .sdpips i:nth-child(3n):not(:last-child){margin-right:3px}
-html.lay-d[data-scr="game"]:not(#m) .stage .sdpips i.out{background:color-mix(in srgb,var(--muted) 26%,transparent)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:6px;font-size:30px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{font-size:15px;line-height:16px}
 }
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:0;font-size:20px}}
 /* the tools: a small picture and a word */
 .pad .tools .ki{display:none}
 @media (max-width:699px){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((var(--bw) - 28px)/9)}}

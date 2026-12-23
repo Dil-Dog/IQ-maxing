@@ -2,9 +2,9 @@
    What each Today tile says under its game: today's score once it is played, else the best score, else New.
 */
 /* a score short enough for a tile: no units, and no accuracy on N-Back */
-const tileFmt = (g, v) => g.fmt(v).split(" · ")[0].replace(/ (pts|correct|steps|digits|moves)$/, "");
+const tileFmt = (g, v) => g.fmt(v).split(" · ")[0].replace(/ (pts|correct|squares|digits|moves)$/, "");
 /* the word after the number: "13 solved", "60 pts"; "" for scores that explain themselves (10/12, 3-back, 0:42, 25.0s) */
-const tileUnit = (g, v) => g.id === "mate" ? "solved" : (g.fmt(v).match(/ (pts|correct|steps|digits|moves)$/) || ["", ""])[1];
+const tileUnit = (g, v) => g.id === "mate" ? "solved" : (g.fmt(v).match(/ (pts|correct|squares|digits|moves)$/) || ["", ""])[1];
 /* the newest round played today in any of the game's modes: { v: score, best: beats every earlier round of that mode } */
 function todayRound(g) {
   const t = todayKey(); let last = null;

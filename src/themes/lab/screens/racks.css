@@ -12,5 +12,5 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.row:empty{display:none}
 @media (max-width:699px) and (min-height:780px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{--rest:300px}
 /* ---- Pairs: cards of a real deck, 57 by 88 ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:274px;--ca:.62}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:280px;--ca:.62}
 }
