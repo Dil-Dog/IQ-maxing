@@ -16,10 +16,15 @@ G({
     // a word: its letters, the drips, and under the longest one a small pool on the display's floor
     const wet = w => {
       const W = INK_WORDS[document.documentElement.dataset.skin === "greek" ? "greek" : "lab"][w], [, x, end] = W.d.reduce((a, b) => b[2] > a[2] ? b : a);
-      // light from above on wet ink: a hair of white on every upper edge, a glint on each drip. The ink itself stays one flat color
-      const lit = (id, p, dy) => `<clipPath id="${id}"><path d="${p}"/></clipPath><g class="ilit" clip-path="url(#${id})"><path d="${p}"/><path d="${p}" transform="translate(.5 ${dy})"/></g>`;
-      const glint = ([, dx, e]) => `<path class="igl" d="M${dx - 3.2} ${e - 15}C${dx - 5.2} ${e - 11} ${dx - 5} ${e - 8} ${dx - 3.6} ${e - 6}"/>`;
-      return `<span class="isr">${w}</span><svg class="iword" viewBox="0 0 300 ${W.h}" aria-hidden="true"><path d="${W.w}"/>${lit("iwl", W.w, 1.5)}<path class="igl" d="${(W.g || []).map(x => `M${x} 5.4h7M${x + 11.5} 5.4h.1`).join("")}"/>${W.d.map(d => `<g class="idrip"><path d="${d[0]}"/>${glint(d)}</g>`).join("")}<path class="irun" data-x="${x}" data-y="${end}"/></svg><svg class="ipool" viewBox="-150 -14 300 28" style="--x:${(x / 3).toFixed(1)}%" aria-hidden="true">${POOL}</svg>`;
+      // light from above on wet ink: a soft shade inside the lower edges, a hair of white on the upper ones, and one long reflection that runs
+      // through the whole word. The middle of every stroke stays exactly the answer's color
+      const lit = (id, p) => `<clipPath id="${id}"><path d="${p}"/></clipPath><g class="iform" clip-path="url(#${id})"><path class="itop" d="${p}"/><path class="ilow" d="${p}" transform="translate(0 1.5)"/><path class="imid" d="${p}" transform="translate(0 -.9)"/></g>`;
+      const h = W.h, lamp = `<g clip-path="url(#iwl)"><path class="ilamp" filter="url(#ibl2)" d="M-2 ${h * .3}Q140 ${h * .1} 302 ${h * .2}Q140 ${h * .165} -2 ${h * .3}Z"/></g>`;
+      // where a drip leaves its letter there is no edge: its root is plain ink over the letter's shade
+      const root = p => { const n = p.match(/-?[\d.]+/g).map(Number), [r, ry, c] = n.slice(-4), y = n[1] - 1; return `M${n[0]} ${y}L${n[2]} ${n[3]}L${n[0]} ${n[3] + 2.5}H${c}L${r} ${ry}L${c} ${y}Z`; };
+      // a glint on every drop, each a little different
+      const glint = ([, dx, e, r], k) => { const y = e - r, q = r * .52; return `<path class="igl" d="${[`M${dx - q} ${y - r * 1.15}C${dx - r * .74} ${y - r * .5} ${dx - r * .72} ${y} ${dx - r * .4} ${y + r * .36}`, `M${dx - q} ${y - r * .35}C${dx - r * .66} ${y - r * .05} ${dx - r * .58} ${y + r * .22} ${dx - r * .4} ${y + r * .4}M${dx - q * .9} ${y - r * .95}v.1`, `M${dx - q} ${y - r * .6}C${dx - r * .64} ${y - r * .3} ${dx - r * .66} ${y - r * .1} ${dx - r * .6} ${y + r * .08}`][k % 3]}" stroke-width="${(r * [.24, .22, .3][k % 3]).toFixed(1)}"/>`; };
+      return `<span class="isr">${w}</span><svg class="iword" viewBox="0 0 300 ${W.h}" aria-hidden="true"><defs><filter id="ibl" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter><filter id="ibl2" x="-2%" y="-60%" width="104%" height="220%"><feGaussianBlur stdDeviation=".55"/></filter></defs><path d="${W.w}"/>${lit("iwl", W.w)}${lamp}${W.d.map((d, k) => `<g class="idrip"><path d="${d[0]}"/>${lit("idc" + k, d[0])}<path d="${root(d[0])}"/>${glint(d, k)}</g>`).join("")}<path class="irun" data-x="${x}" data-y="${end}"/></svg><svg class="ipool" viewBox="-150 -14 300 28" style="--x:${(x / 3).toFixed(1)}%" aria-hidden="true">${POOL}</svg>`;
     };
     let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
     stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="plate inkbox" data-ask="Tap the ink color, not the word"><div class="inkword" id="iw"></div></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}</button>`).join("")}</div>`;

@@ -60,6 +60,8 @@ function makeFold(level) {
   // random orientation of the net on the page
   let cells = cells0.map(c => c.slice()); const turns = rnd(0, 3); for (let t = 0; t < turns; t++) cells = cells.map(([r, c]) => [c, -r]);
   if (Math.random() < 0.5) cells = cells.map(([r, c]) => [r, -c]);
+  // the sheet always lies with its long side across, as the mat does, so it fills it on every phone (a mere turn: the cubes are turned at random anyway)
+  const span = k => Math.max(...cells.map(c => c[k])) - Math.min(...cells.map(c => c[k])); if (span(0) > span(1)) cells = cells.map(([r, c]) => [c, -r]);
   const mr = Math.min(...cells.map(c => c[0])), mc = Math.min(...cells.map(c => c[1])); cells = cells.map(([r, c]) => [r - mr, c - mc]);
   const sym = shuffle(CG.filter(g => g.p === 1)), asym = shuffle(CG.filter(g => g.p > 1)), nA = [0, 2, 4, 6][level - 1];
   const gl = shuffle([...asym.slice(0, nA), ...sym.slice(0, 6 - nA)]);

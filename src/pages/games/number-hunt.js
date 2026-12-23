@@ -13,8 +13,9 @@ G({
     const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
     const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<span class="cq">Find ${next} · </span><b>${next - 1} of 25</b> found`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
     // the drum: the number you want in the window, its neighbours just showing at the edges
-    const DRUM = `<span class="hdrum"><span class="hroll"><i></i><u></u><i></i></span></span>`;
-    const roll = () => { const r = $(".hroll", stage); if (!r) return; [next - 1 || "", next, next < 25 ? next + 1 : ""].forEach((n, k) => r.children[k].textContent = n); if (next > 1) FX.a(r, [{ transform: "translateY(33.33%)" }, { transform: "none" }], { duration: 180 }); };
+    // two pins on the frame point at it; they light up green for a moment as it clacks on to the next number
+    const DRUM = `<span class="hpin"></span><span class="hdrum"><span class="hroll"><i></i><u></u><i></i></span></span><span class="hpin r"></span>`;
+    const roll = () => { const r = $(".hroll", stage); if (!r) return; [next - 1 || "", next, next < 25 ? next + 1 : ""].forEach((n, k) => r.children[k].textContent = n); if (next > 1) { FX.a(r, [{ transform: "translateY(33.33%)", easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "translateY(-3.5%)", offset: .62 }, { transform: "translateY(1%)", offset: .84 }, { transform: "none" }], { duration: 190 }); const c = r.closest(".cue"); c.style.setProperty("--turn", next % 2 * 3 + "px"); c.classList.add("clack"); clearTimeout(c.off); c.off = setTimeout(() => c.classList.remove("clack"), 200); } };
     cue("Find", DRUM, "drum"); roll(); say(); ticks();
     $("#hg", stage).onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake

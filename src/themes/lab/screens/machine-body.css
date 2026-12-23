@@ -13,18 +13,17 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.
 /* ---- Quick Math: words engraved in the metal ---- */
 html:not([data-skin="greek"]) .mbox{--sx:0px;--sy:0px;margin-bottom:6px!important}
 html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}html:not([data-skin="greek"]) .mbox>.say:not(.ok,.no){background:none;box-shadow:none;color:var(--mc-ink)!important}
-html:not([data-skin="greek"]) .mbox:not(:has(>.say:is(.ok,.no)))>.combo i.on{background:#1FAA69}
 html:not([data-skin="greek"]) .mbox>.sum>em{color:var(--mc-ink)}
 /* where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
    its room belongs to the numbers. The newest lands on the right, in green; older ones move left, and one that does not fit whole is not shown */
 .mtrail{display:none}
 @media (max-width:699px){html:not([data-skin="greek"]) .cboard{--mc-out:calc(50% - 50vw)!important}}
 @media (max-width:699px) and (min-height:741px){
-html .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 38px;box-sizing:border-box;gap:6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
+html .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
 html[data-skin="greek"] .mbox>.mtrail:not(:empty){background:rgba(255,255,255,.1);box-shadow:none}
-.mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:#3A3A43;color:#DCDCE2;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
-.mtrail i svg{width:11px;height:11px;color:#4AD494}.mtrail i:first-child{background:var(--ok-bg);color:#FFF}.mtrail i:first-child svg{color:#FFF}
-html[data-skin="greek"] .mtrail i{background:#4A5C6E;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg)}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}
+.mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:linear-gradient(#46464F,#383841);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #1F1F24;color:#E4E4EA;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
+.mtrail i svg{width:11px;height:11px;color:#4AD494}.mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230;color:#FFF}.mtrail i:first-child svg{color:#FFF}
+html[data-skin="greek"] .mtrail i{background:#4A5C6E;box-shadow:0 4px 0 #2E1910;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mbox)>.kpad button{height:clamp(44px,calc((100dvh - 500px)/5.4),66px)!important}
 }
 /* ---- Symbol Code: the belt comes in on the right and leaves on the left ---- */
@@ -34,7 +33,7 @@ html:not([data-skin="greek"]) .cboard>.cstrip::before{left:var(--mc-out);right:v
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.cue:has(~.sch){position:relative;margin:0 0 6px;background:var(--mc-alu);box-shadow:var(--mc-alu-sh)}
 /* the knobs, ribbed for the thumb */
-html:not([data-skin="greek"]) .cue:has(~.sch)::before,html:not([data-skin="greek"]) .cue:has(~.sch)::after{content:"";position:absolute;top:calc(50% - 26px);width:16px;height:52px;background:repeating-linear-gradient(rgba(0,0,0,.42) 0 2px,transparent 2px 6px),linear-gradient(#7E7E8A,#3A3A43 50%,#1F1F24)}
+html:not([data-skin="greek"]) .cue:has(~.sch)::before,html:not([data-skin="greek"]) .cue:has(~.sch)::after{content:"";position:absolute;top:calc(50% - 26px);width:16px;height:52px;background:repeating-linear-gradient(rgba(0,0,0,.42) 0 2px,transparent 2px 6px) 0 var(--turn,0px),linear-gradient(#7E7E8A,#3A3A43 50%,#1F1F24)}
 html:not([data-skin="greek"]) .cue:has(~.sch)::before{left:-16px;border-radius:0 3px 3px 0}html:not([data-skin="greek"]) .cue:has(~.sch)::after{right:-16px;border-radius:3px 0 0 3px}
 html:not([data-skin="greek"]) .cue:has(~.sch) .cin{position:relative}
 html:not([data-skin="greek"]) .cue:has(~.sch) .cin::before{content:"";grid-area:2/1;place-self:stretch;margin:0 0 2px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
@@ -50,6 +49,8 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cue.g
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#6A6A75}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#9A9AA6}
 }
+/* a low counter has no dark window behind the last words */
+@container (max-height:139px){html[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not([data-theme="dark"]):not(#m) .stage>.cue.good:has(~.sch) .cin>b{color:#0E6B40}}
 /* a low counter: the words, the drum in its window and the ticks side by side */
 @container (max-height:139px){
 html:not([data-skin="greek"]) .cue:has(~.sch) .cin::before{display:none}

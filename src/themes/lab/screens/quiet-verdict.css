@@ -1,0 +1,20 @@
+/* ABOUT THIS FILE
+   What the game says after an answer in Rotation, Cube Fold and Quick Math. The object gives the verdict (the dial locks, the net folds up,
+   the sum clicks into its slot); the words only confirm it, in one quiet line cut into the stage: no colored band. Right: a green tick.
+   Wrong: a cross on a red disc and dark red words, the reason under it. Both looks. Listed by success.css.
+*/
+.rot,.mbox,.qbox:has(>.fnet){--qv-ok:#11804B;--qv-no:#B0222A;--qv-ink:#17171B}
+html[data-theme="dark"] :is(.rot,.mbox,.qbox:has(>.fnet)){--qv-ok:#4AD494;--qv-no:#FF9094;--qv-ink:#F4F4F6}
+html[data-skin="greek"] :is(.rot,.mbox,.qbox:has(>.fnet)){--qv-ok:#8BE06C;--qv-no:#FFB0AC;--qv-ink:#F6F1E6}
+html:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.say:is(.ok,.no){background:var(--say-bg);box-shadow:var(--say-sh)}
+html:not([data-skin="greek"]):not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.say:is(.ok,.no){background:none;box-shadow:none}
+html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.say>span{color:var(--qv-ink)!important}
+html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.ok>b{color:var(--qv-ink)!important}
+html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.no>b,html[data-scr="game"]:not(#m):not(#n) .stage .mbox .say.no.no>b s{color:var(--qv-no)!important}
+:is(.rot,.mbox,.qbox:has(>.fnet)) .say.ok>b svg{color:var(--qv-ok);width:20px;height:20px;stroke-width:4}
+:is(.rot,.mbox,.qbox:has(>.fnet)) .say.no.no>b svg{box-sizing:border-box;width:24px;height:24px;padding:6px;border-radius:50%;background:#C4232A;color:#FFF;stroke-width:4}
+/* Rotation: on the same edge as the question it takes the place of */
+html:not([data-skin="greek"]):not(#m) .rtgt .rdeg.say.say{padding-left:0}
+/* the run counter's notches stand on the stage's own ground */
+html:not([data-skin="greek"]) .stage :is(.mbox,.rot)>.combo.combo i.on{background:#1FAA69}
+@media (max-height:620px){:is(.rot,.mbox,.qbox:has(>.fnet)) .say.no.no>b svg{width:18px;height:18px;padding:4px}:is(.rot,.mbox,.qbox:has(>.fnet)) .say.ok>b svg{width:16px;height:16px}}

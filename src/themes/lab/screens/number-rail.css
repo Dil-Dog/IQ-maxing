@@ -20,6 +20,8 @@ html[data-skin="greek"] .aslot:not(.ok,.lock){background:#33404D;box-shadow:inse
 .mbox .aslot:is(.ok,.lock){background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#FFF}
 /* the answer the game tells you: the window as it is, with a green outline. Solid green is only for what you got right yourself */
 html .stage .mbox .ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 0 rgba(255,255,255,.4)}html[data-skin="greek"] .stage .mbox .ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 4px #58B846}
+/* a right answer: the window lights up green while the sum drops out of it */
+html .stage .mbox .ansl>.aslot.hit.hit{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 0 rgba(255,255,255,.4)}
 /* a low phone has no room for solved sums: the whole sum stands in the window for a blink */
 .ansl:has(.lock) em{opacity:0}.aslot.lock{z-index:2;position:absolute;grid-area:auto;inset:0;font-size:min(.7em,40px);word-spacing:-.08em}
 .aslot>svg{position:absolute;right:12px;top:12px;width:20px;height:20px}
@@ -37,6 +39,7 @@ html[data-skin="greek"] .drum .cin b::before{background:linear-gradient(#D9B277,
 .hroll :is(i,u){display:flex;align-items:center;justify-content:center;font-style:normal;text-decoration:none;font-size:66cqh;line-height:1;letter-spacing:-.04em;color:#17171B}
 html[data-skin="greek"] .hroll{background:#F6F2E9}html[data-skin="greek"] .hroll :is(i,u){color:#1F2A36}
 }
+@include themes/lab/screens/drum-pins.css
 /* a low display: words, drum and ticks side by side */
 @container (max-height:139px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .hdrum{height:calc(100cqh - 22px)}
