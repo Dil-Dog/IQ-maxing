@@ -11,8 +11,10 @@ html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-widt
 html:not([data-skin="greek"]) .csnote~.cshero{flex:0 0 152px;min-height:152px}
 html:not([data-skin="greek"]) .csnote~.cshero p{font-size:13px;max-width:188px}
 /* the portrait: head and shoulders before one pale disc, cut by the stage's lower edge */
-html:not([data-skin="greek"]) .cshero .ccav.xl{position:absolute;right:-6px;bottom:0;width:auto;height:min(92%,200px);aspect-ratio:1;border-radius:0}
-html:not([data-skin="greek"]) .cshero .ccav.xl::before{content:"";position:absolute;inset:3% 3% -3%;border-radius:50%;background:linear-gradient(#6A6A77,#4B4B56)}
+html:not([data-skin="greek"]) .cshero .ccav.xl{position:absolute;right:6px;bottom:6px;width:auto;height:min(90%,196px);aspect-ratio:1;border-radius:0 0 6px;overflow:hidden}
+html:not([data-skin="greek"]) .cshero .ccav.xl::before{content:"";position:absolute;inset:6% 1% -4%;border-radius:50%;background:linear-gradient(#6A6A77,#4B4B56)}
+/* the mirror is a thing, not a person: no disc, only the glass */
+html:not([data-skin="greek"]) .cshero .ccav.xl:has(.mirror)::before{display:none}
 html:not([data-skin="greek"]) .cshero .bface{border-radius:0;overflow:hidden}
 html:not([data-skin="greek"]) .cshero .bface>g{clip-path:none}
 html:not([data-skin="greek"]) .cshero .bface .fbg{display:none}
@@ -30,6 +32,6 @@ html:not([data-skin="greek"]) .rk .rkopp:not([aria-pressed="true"]) :is(b,em){co
 /* lessons: the next one and its board */
 html:not([data-skin="greek"]) .lesnext{padding:16px}
 html:not([data-skin="greek"]) .lesnext .ccmini{box-shadow:0 0 0 3px #3A3A43}
-@media (max-height:760px){html:not([data-skin="greek"]) .cshero{flex-basis:140px;min-height:140px;padding:12px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:30px}html:not([data-skin="greek"]) .cshero p{font-size:13px;max-width:200px;text-wrap:balance}html:not([data-skin="greek"]) .cshero-t{width:200px}html:not([data-skin="greek"]) .cshero .ccav.xl{right:4px}}
+@media (max-height:760px){html:not([data-skin="greek"]) .cshero{flex-basis:140px;min-height:140px;padding:12px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:30px}html:not([data-skin="greek"]) .cshero p{font-size:13px;max-width:200px;text-wrap:balance}html:not([data-skin="greek"]) .cshero-t{width:200px}html:not([data-skin="greek"]) .cshero .ccav.xl{right:6px}}
 @media (max-height:620px){html:not([data-skin="greek"]) .cshero{flex-basis:104px;min-height:104px;padding:10px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:22px;margin-top:0}html:not([data-skin="greek"]) .ccs .cshero .csbig{font-size:15px;margin-top:2px}html:not([data-skin="greek"]) .cshero p{line-height:1.25}}
 @media (max-width:340px){html:not([data-skin="greek"]) .cshero-t{width:156px}}

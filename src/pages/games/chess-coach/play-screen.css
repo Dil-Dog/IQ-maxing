@@ -22,7 +22,7 @@ html .cc-play .vtgl{width:44px;height:44px;top:4px;right:-10px}
 :is(.cc-play .ccoach,.les .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:"";float:right;width:32px;height:24px}
 html .cc-play .ccpanel:not(.nomv):not(:has(.ccmoves.none)) .ccoach{border-bottom:1px solid var(--line)!important}
 html .cc-play .ccmoves{flex:none;margin:0;padding:8px 0;min-height:24px;line-height:24px}
-html .cc-play .ccmoves.none,html .cc-play .ccmoves .blank,html .cc-play .ccpanel.nomv .ccmoves{display:none}
+html .cc-play .ccmoves.none,html .cc-play .ccpanel.nomv .ccmoves{display:none}
 /* words that still don't fit end at a whole line, with a More key that opens them over the keys below */
 .ccclip{overflow:hidden}
 .ccmore{all:unset;cursor:pointer;position:relative;display:block;width:max-content;font:600 15px/24px var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
