@@ -102,16 +102,10 @@ function bestDots() {
   }
   return `<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`;
 }
-// the round that finished today's six (Lab): the planet with all six moons lit is the picture, this round is one line under it
-function sixPage(g, picks, num, unit, say, best, extras) {
-  const n = daysPlayed(), up = beatUsual(picks);
-  return `<div class="panel result rpage hasnext islast sixday"><div class="rspl" aria-hidden="true"><div class="rg"></div></div>
-    <h3 class="rsh">Six of six</h3><p class="rsd"><b>Day ${n}</b>${up ? `<span>${up} beat your usual</span>` : ""}</p>
-    <div class="rsix-line${best ? " nb" : ""}">${gameIco(g.id, "gico")}<b>${g.name}</b><span><b id="scoreN">${num}</b> ${unit}</span><em>${say}</em></div>
-    ${extras}<div class="olb" data-olb></div>
-    <button type="button" class="rnext rsix" id="rsix" aria-label="Six of six done today. Back to Today"><span class="rsi" aria-hidden="true">${picks.map((p, i) => `<i style="--i:${i}">${gameIco(p.id, "gico")}${SIX_OK}</i>`).join("")}</span><span class="rtd">Today</span></button>
-    <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
-}
+// how much of the ring is filled: this score's share of your best (the tick at the top), where more is better and the score is one number; else all of it
+const ringShare = (g, score, best) => g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
+const ringSvg = (share, tick) => `<svg class="sring" viewBox="0 0 120 120" style="--sh:${share.toFixed(3)}" aria-hidden="true"><defs><linearGradient id="rgrv" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle class="grv" cx="60" cy="60" r="52.500"/><circle class="arc" cx="60" cy="60" r="52.500" transform="rotate(-90 60 60)"/>${tick ? `<path class="tk" d="M60 1.500V13"/>` : ""}</svg>`;
+@include pages/games/results-day.js
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);
   const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
@@ -120,16 +114,17 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const ur = usualRange(g, past, score, best ? old : null, often), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const say = r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : early.endsWith("off your best") ? "" : `Your best is ${say2(r.best)}`;
+  const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : early.endsWith("off your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
   if (note && new RegExp(`^(you reached )?${num.replace(/\W/g, "\\$&")} (points|digits|pts)\\b[^·]*$`, "i").test(note)) note = "";
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
-  if (last && S().skin !== "greek") return sixPage(g, di.picks, num, unit, say, best, normLine(g, m, score, extra));
+  if (last && S().skin !== "greek") return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="56" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <div class="scorewrap">${ringSvg(share, share < 1)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${say.length > 17 ? " long" : ""}" style="--n:${say.length}">${say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}

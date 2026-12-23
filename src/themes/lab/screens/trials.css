@@ -11,16 +11,17 @@ html:not([data-skin="greek"]) .trc .gap{aspect-ratio:670/158}
 html:not([data-skin="greek"]) .trc.sealed .gap{width:138%;margin-left:-16%}
 html:root .trc .tin{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 20px 16px}
 html:root .trc h3{font-size:min(44px,calc((100vw - 72px)/8.05));line-height:.8;letter-spacing:-.03em;color:var(--tile-ink);white-space:nowrap}
-html:root .trc .say{margin:0;font-size:15px;line-height:1.45;color:var(--tile-ink);text-wrap:pretty}
-html:root .trc .say.last{color:var(--tile-muted);margin-top:-4px}
-html:root .trc .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:4px -10px 6px}
-html:root .trc .six span{display:grid;justify-items:center;gap:8px;font-size:min(12px,3vw);color:var(--tile-muted)}
-html:root .trc .six .cico{color:var(--tile-ink);width:36px;height:36px}
+html:root .trc .tsay{margin:0;font-size:15px;line-height:1.45;color:var(--tile-ink);text-wrap:pretty}
+html:root .trc .tsay.last{color:var(--tile-muted);margin-top:-4px}
+@include themes/lab/screens/trial-path.css
 html:root .trc .start{all:unset;box-sizing:border-box;cursor:pointer;height:60px;border-radius:999px;background:var(--red);color:#fff;text-align:center;font:900 17px/60px var(--f-wide);font-variation-settings:"wdth" 118;-webkit-tap-highlight-color:transparent}
 html:root .trc :is(.start,.pv):focus-visible{outline:2px solid #fff;outline-offset:-5px}
-html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:var(--tile-muted);-webkit-tap-highlight-color:transparent}
-html:root .trc .pv b{margin-left:auto;font-weight:600;color:var(--tile-ink)}
-html:root .trc .pv svg{width:7px;height:12px}
+/* the reward: a picture of the Greek theme standing in the plate's lower edge */
+html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:16px;height:76px;padding:0 20px;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
+html:root .trc .pv .tp{flex:none;align-self:flex-start;width:72px;height:96px;margin-top:12px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #F4F4F6,0 4px 10px rgba(0,0,0,.5)}
+html:root .trc .pv span{flex:1;display:grid;gap:4px;font-size:13px;line-height:16px;color:var(--tile-muted)}
+html:root .trc .pv b{font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--tile-ink)}
+html:root .trc .pv>svg:last-child{width:8px;height:14px;color:var(--tile-ink)}
 /* before it opens: how far along you are */
 html:root .trc .far{float:left;margin-right:14px;font:900 44px/44px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em}
 html:root .trc .need{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -31,17 +32,15 @@ html:root .trc .need i{grid-column:1/-1;height:6px;border-radius:3px;background:
 /* Lab: the painting sinks into the graphite and the title stands on the last of it */
 html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(transparent 46%,color-mix(in srgb,var(--tile) 34%,transparent) 64%,color-mix(in srgb,var(--tile) 82%,transparent) 84%,var(--tile) 99%);pointer-events:none}
 html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
-/* the next trial: one quiet line */
-html:root .trghost{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;border:0;border-radius:var(--r);background:var(--panel2);color:var(--muted)}
-html:root .trghost svg{width:18px;height:18px}
-html:root .trghost b{font-size:15px;font-weight:800}
-html:root .trghost span{margin-left:auto;font:400 13px var(--f-body,inherit);text-transform:none}
-/* Lab: a dark plate still half behind the first one, going down into the page */
-html:not([data-skin="greek"]) .trc{position:relative;z-index:1;box-shadow:0 10px 18px -6px rgba(0,0,0,.45)}
-html:not([data-skin="greek"]) .trghost{position:relative;align-items:flex-start;box-sizing:border-box;height:88px;margin:-28px 12px 0;padding:38px 16px 0;background:linear-gradient(#0C0C0F 30%,#26262C);color:var(--tile-muted);-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
-html[data-theme="dark"]:not([data-skin="greek"]) .trghost{background:linear-gradient(#060608 30%,#1D1D22)}
-html:not([data-skin="greek"]) .trghost b{color:var(--tile-muted);line-height:20px}
-html:not([data-skin="greek"]) .trghost span{line-height:20px;color:var(--tile-muted)}
+/* the next trial: a second plate behind the first, showing its lower edge */
+html:root .trc{position:relative;z-index:1}
+html:root .trghost{display:flex;align-items:center;gap:10px;box-sizing:border-box;height:72px;margin:-32px 12px 0;padding:16px 16px 0;border:0;border-radius:var(--r);background:#35353D;color:#C4C4CD}
+html:root .trghost svg{width:16px;height:16px}
+html:root .trghost b{font-size:13px;line-height:20px;font-weight:800;color:inherit}
+html:root .trghost span{margin-left:auto;font:400 13px/20px var(--f-body,inherit);text-transform:none;color:inherit}
+html:not([data-skin="greek"]) .trc{box-shadow:0 2px 0 #000,0 6px 10px -2px rgba(0,0,0,.5)}
+html:not([data-skin="greek"]) .trghost{box-shadow:0 2px 0 #1B1B20,0 6px 10px -4px rgba(23,23,40,.4)}
+html[data-theme="dark"]:not([data-skin="greek"]) .trghost{background:#2B2B32}
 /* cleared: the six rounds that did it */
 html:root .trc .wins{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}
 html:root .trc .wins li{display:grid;justify-items:center;gap:8px;min-width:0;text-align:center;font-size:13px;color:var(--tile-muted)}

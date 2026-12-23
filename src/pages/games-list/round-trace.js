@@ -27,7 +27,7 @@ function rtDraw(g, hist, top, band) {
 }
 // a Progress skill tile: the middle of five rounds, moving along one at a time, ending on the middle of the last five. Few rounds, or a rating: each one
 function miniTrace(g, s) {
-  let h = s.hist.filter(e => !e[2]).slice(s.rating ? -RT_MAX : -RT_MAX - VD_RECENT); if (h.length < 2) return "<i></i>";
+  let h = s.hist.filter((e, i) => !e[2] && (s.rating || i >= VD_SKIP || s.hist.length < VD_NEED)).slice(s.rating ? -RT_MAX : -RT_MAX - VD_RECENT); if (h.length < 2) return "<i></i>";
   if (!s.rating && h.length >= VD_RECENT * 2) { const r = []; for (let i = h.length; i >= VD_RECENT; i--) r.unshift([0, vdMiddle(g, h.slice(i - VD_RECENT, i))]); h = r; }
   const d = rtDraw(g, h, null, []); return `<span class="mini">${d.svg}<i ${d.at(d.n - 1)}></i></span>`;
 }

@@ -107,9 +107,11 @@
       // a score in two sizes: "3-back" over "79%", "46" over "pts"
       const cut = v => { const t = fmt(k0, v), m = t.match(/^(.*\d\S*)(?: · | )(\S.*)$/); return m ? { val: m[1], unit: m[2] } : { val: t, unit: "" }; };
       const you = b.me || b.top.find(r => r.me), many = b.players > 1;
+      // your step says how far the next player is
+      const mine = top.find(r => r.me), up = mine && top.filter(r => r.rank < mine.rank).pop(), d = up && gapOf(g, up.best, mine.best);
       box.innerHTML = lead(you ? many ? `${ord(you.rank)} of ${b.players} players` : "You're the first here" : `${esc(top[0].name)} leads`,
           (you && many && b.pct != null ? `You're ahead of ${b.pct}%. ` : "") + (k0 === "mate" || g.statLabel === "Rating" ? "The numbers are ratings." : g.statLabel + ", all time."))
-        + podium(top.map(r => ({ rank: r.rank, name: r.name, me: r.me, ...cut(r.best) })))
+        + podium(top.map(r => ({ rank: r.rank, name: r.name, me: r.me, ...cut(r.best) })), null, d ? `${d} to catch ${esc(up.name)}` : "")
         + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }

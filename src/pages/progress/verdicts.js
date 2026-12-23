@@ -18,6 +18,8 @@ function vdOf(g, s) {
   const c = VD_LIMIT[usual.length];
   return { v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)) };
 }
+// where a line of moving middles starts: at its first full five, and past the first 3 rounds ever as long as enough line is left
+const vdStart = n => n >= VD_NEED ? VD_SKIP + VD_RECENT - 1 : Math.min(n - 1, VD_RECENT - 1);
 // the middle of the last five rounds, always a score that was really made
 const vdUsual = (g, s) => vdMiddle(g, s.hist.slice(-VD_RECENT));
 function vdMiddle(g, hist) {

@@ -8,6 +8,8 @@
   // one game in a player's six: its icon with the place it took as a small tag (the percentile once 10 players have a score today), the score, the name
   const tdCell = (g, c) => `<span class="tdc${c ? "" : " no"}"><span class="tdt">${gameIco(g.id, "tdico")}${c ? `<em${c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em>` : ""}</span><b>${c ? esc(shortNum(c.game, c.best)) : "–"}</b><span class="tdl">${esc(g.name)}</span></span>`;
   const tdSix = (picks, g) => `<div class="tdg">${picks.map((x, i) => tdCell(x, g[i])).join("")}</div>`;
+  // the same six in one short row, for the podium's base: icon, score, place
+  const tdRowSix = (picks, g) => `<ol class="tds">${picks.map((x, i) => { const c = g[i]; return `<li${c ? "" : ' class="no"'}>${gameIco(x.id, "tdico")}<span class="sr">${esc(x.name)}</span><b>${c ? esc(shortNum(c.game, c.best)) : "–"}</b><em${c && c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c ? c.n >= 10 ? c.pct + " pct" : ord(c.place) : ""}</em></li>`; }).join("")}</ol>`;
   // under a name: how many of the six were played, because a skipped game counts as last
   const tdSub = p => p.done ? `${p.done} of 6 played` : "Not played yet";
   const TDV = `<svg class="tdv" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -15,7 +17,7 @@
     return `<li class="tdline${p.me ? " me" : ""}"><button type="button" class="tdp" data-open aria-expanded="false"><b class="rk">${p.done ? p.rank : "–"}</b><span class="nm"><span>${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><small>${tdSub(p)}</small></span><span class="av">${p.done ? `<b aria-label="average place ${p.apS}">${p.apS}</b>` : ""}</span>${TDV}</button><div class="tdx"><div>${tdSix(picks, p.g)}${p.fr ? `<button type="button" class="tdpf" data-pl="${esc(p.name)}">Compare all games</button>` : ""}</div></div></li>`;
   }
   // the podium's base: whose six these are, how many are played, and the six
-  const tdBase = (p, picks) => `<div class="tdplate${p.me ? " me" : ""}"><div class="tdhd"><b>${p.me ? "Your six" : esc(p.name) + "'s six"}</b>${p.me || p.fr ? `<button type="button" data-pl="${esc(p.name)}">${p.me ? tdSub(p) : "Compare all games"}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : `<span>${tdSub(p)}</span>`}</div>${tdSix(picks, p.g)}</div>`;
+  const tdBase = (p, picks) => `<div class="tdplate${p.me ? " me" : ""}"><div class="tdhd"><b>${p.me ? "Your six" : esc(p.name) + "'s six"}</b>${p.me || p.fr ? `<button type="button" data-pl="${esc(p.name)}">${p.me ? tdSub(p) : "Compare all games"}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : `<span>${tdSub(p)}</span>`}</div>${tdRowSix(picks, p.g)}</div>`;
   async function paintToday(box) {
     const m = me(), t0 = B.tab, picks = dailyPicks(), day = todayKey();
     if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
@@ -51,9 +53,9 @@
       let on = mine || three[0];
       if (!on) { box.innerHTML = lead("Nobody has played yet", "Your friends' scores show up here once they play today's six.") + `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>`; return; }
       const left = mine ? 6 - mine.done : 0;
-      box.innerHTML = lead(dayLead(list), mine ? left ? `You have ${left} of the six left. A game not played counts as last.` : "All six played. The numbers are average places, 1.0 is best." : "The numbers are average places, 1.0 is best.")
+      box.innerHTML = lead(dayLead(list), mine ? left ? `You have ${left} of the six left. A game not played counts as last.` : dayWhere(list, picks) || "Ranked by your average place in the six games." : "Ranked by average place in the six games.")
         + `<div class="podbox"></div>${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
-      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS })), on.name) + tdBase(on, picks); };
+      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "average place" })), on.name, dayGap(list)) + tdBase(on, picks); };
       draw();
       // tap a step: its player's six go into the base; the steps themselves stay where they are
       pb.onclick = e => { const s = e.target.closest("[data-step]"); if (!s || s.dataset.step === on.name) return; on = three.find(p => p.name === s.dataset.step);

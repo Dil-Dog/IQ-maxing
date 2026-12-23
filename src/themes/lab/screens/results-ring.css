@@ -1,0 +1,13 @@
+/* ABOUT THIS FILE
+   The bold look, results: the ring round the score (ringSvg() in pages/games/results-page.js), a machined dial. A white cap with a round groove
+   cut into it; the accent fills the groove up to this score's share of your best, which is the tick at the top. A part of results.css.
+*/
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--g1:#B9B9C3;--g2:#E9E9EE;--ge:rgba(23,23,40,.3)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rpage .scorewrap{--g1:#050506;--g2:#1B1B20;--ge:rgba(0,0,0,.8)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,transparent 78%,rgba(23,23,40,.035) 79%,transparent 81%),var(--key-bg);box-shadow:inset 0 1px 0 #FFF,inset 0 -1px 0 rgba(23,23,40,.08),0 3px 0 #C3C3CC,0 14px 22px -8px rgba(23,23,40,.3)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rpage .scorewrap::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #050507,0 14px 22px -8px rgba(0,0,0,.7)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .grv{stroke:url(#rgrv);stroke-width:7}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-color:var(--g1)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop+stop{stop-color:var(--g2)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
+@keyframes rarc{from{stroke-dasharray:0 400px}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}

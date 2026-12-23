@@ -15,7 +15,7 @@ html[data-skin]:not(#x) :is(.tdline,.lbrows li):not(.gkpod) .rk{width:38px;font-
 html[data-skin]:not(#x) .lbboard .lbmsg{margin-inline:4px}
 
 /* the podium */
-html[data-skin]:not(#x) .pod{--pf:linear-gradient(#FFF,#E9EDF1);--pt:var(--c-line);--pn:#22303F}
+html[data-skin]:not(#x) .pod{--pf:linear-gradient(#FFF,#E9EDF1);--pt:var(--c-line);--pn:#22303F;--pd:linear-gradient(#5F6F80,#3C4957);--pdi:#F6F8FA;--ps:.2}
 html[data-skin][data-theme="dark"]:not(#x) .pod{--pf:linear-gradient(#33475B,#273746);--pn:#F1F4F7}
 html[data-skin]:not(#x) .pod .gkp1{--pt:#D9A21E}html[data-skin]:not(#x) .pod .gkp2{--pt:#A7B1BC}html[data-skin]:not(#x) .pod .gkp3{--pt:#B8733A}
 html[data-skin]:not(#x) .pod .me{--pf:linear-gradient(transparent,rgba(0,0,0,.14)),var(--c-btn);--pn:#fff}
@@ -25,3 +25,7 @@ html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:46px;height:46px}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:22px;color:var(--pn)}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:36px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:18px}
+
+html[data-skin]:not(#x) :is(.pdc,.tds b,.pdb em){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}
+html[data-skin]:not(#x) .pdb em{font:600 12px/13px var(--f-body)}
+html[data-skin]:not(#x) .podbox .tdplate{--ledge:linear-gradient(#4A5866,#6C7C8C)}

@@ -9,10 +9,9 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .rsig{position:absol
 html.lay-d[data-scr="game"]:not([data-skin="greek"]).res .gwrap .modes{display:none!important}
 /* the ring */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--rb:min(256px,30dvh);--ring:calc(var(--rb)*var(--rk,1));width:var(--ring)!important;height:var(--ring)!important;margin:auto 0 0;flex:none}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring{stroke-width:3.6}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke-dasharray:352 352}
+@include themes/lab/screens/results-ring.css
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore{position:relative;display:grid;justify-items:center;gap:8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;line-height:.8;letter-spacing:-.03em;white-space:nowrap;font-size:min(calc(var(--ring) * .4),calc(var(--ring) * .9 / var(--n)))}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;line-height:.8;letter-spacing:-.03em;white-space:nowrap;font-size:min(calc(var(--ring) * .37),calc(var(--ring) * .82 / var(--n)))}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore span{font-size:15px;line-height:1.1;color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore em{font:500 13px/1 var(--f-body,inherit);color:var(--muted)}
 /* the verdict */
@@ -23,7 +22,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.rsay.long{font-size:m
 /* your usual range */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:block;text-align:left;font-size:13px;line-height:1;color:var(--muted);margin-bottom:12px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:clamp(64px,12.5dvh,116px);--d:22px;--p:min(11px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:var(--h);margin:0 16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:clamp(64px,12.5dvh,116px);--d:22px;--p:min(11px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:min(var(--h),calc(var(--most)*11px + var(--d) + 10px));margin:0 16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:2px;background:var(--line)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urb{position:absolute;top:0;bottom:0;border-radius:var(--r-in) var(--r-in) 0 0;background:var(--heat0)}
 /* a pile of small dots, one for each round with that score; this round's dot sits on top of its pile */

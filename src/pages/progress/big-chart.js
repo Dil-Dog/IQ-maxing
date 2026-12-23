@@ -2,8 +2,8 @@
    Progress, "Game by game": one big dark chart, any game. The name is a picker (games that clearly moved come first); under it the middle
    of your last five rounds and how that compares with the rounds before, then the chart, the modes, and best, last and rounds.
      bigChartHtml(rs)  the empty panel; drawBig() fills it for the game in BIG
-   In the chart the thin line is every round, the thick one is the middle of five moving along, its accent end the last five
-   (for a rating: the last 30 days).
+   In the chart one bold line is the middle of five rounds moving along, ending in "now"; the band behind it, "before", holds the middle half
+   of the rounds before the last five; every round is a tiny dash. A rating is its own line, with no band.
    A part of progress-lab.js.
 */
 const BIG = { id: null, i: null };
@@ -38,7 +38,7 @@ function drawBig() {
   const cell = (n, w) => `<div><dt>${n}</dt><dd>${w}</dd></div>`, short = v => { const [a, b] = bigScore(s, v); return b && g.id === "nback" ? `${a} <small>${b}</small>` : a; };
   $(".bigc .bci").innerHTML = gameIco(g.id);
   box.innerHTML = `<p class="bcv"><b>${val}</b>${unit ? `<span>${unit}</span>` : ""}</p><p class="bcw ${f.cls}">${f.cls ? trArw(f.cls === "up") : ""}${f.say}</p>
-    <div class="bct"></div>${s.rating || s.hist.length < VD_RECENT ? "" : `<p class="bck">Thin line: every round. Bold line: the middle of five.</p>`}${r.all.length > 1 ? `<div class="psel">${r.all.map((x, j) => `<button data-s="${j}" aria-pressed="${j === i}">${x.label}</button>`).join("")}</div>` : ""}
+    <div class="bct"></div>${r.all.length > 1 ? `<div class="psel">${r.all.map((x, j) => `<button data-s="${j}" aria-pressed="${j === i}">${x.label}</button>`).join("")}</div>` : ""}
     <dl>${s.best == null ? "" : cell(s.rating ? "Highest" : "Best", short(s.best))}${cell("Last", short(s.hist[s.hist.length - 1][1]))}${cell("Rounds", s.plays)}</dl>
     <button class="playgame" data-play="${g.id}">Play ${g.name}</button>`;
   // drawn to the panel's width, and again whenever that changes (the page settles, the phone turns)
@@ -49,20 +49,24 @@ function drawBig() {
 // a line through the points: straight between real scores, soft for the middles (it never runs past one of them)
 const bigPath = (p, soft) => !soft ? "M" + p.map(q => q.map(c => c.toFixed(1)).join(" ")).join("L") : p.map((q, i) => { if (!i) return `M${q[0].toFixed(1)} ${q[1].toFixed(1)}`; const o = p[i - 1], m = ((o[0] + q[0]) / 2).toFixed(1); return `C${m} ${o[1].toFixed(1)} ${m} ${q[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }).join("");
 function bigTrace(el, g, s, f) {
-  const h = s.hist, n = h.length, soft = !s.rating && n >= VD_RECENT, W = el.clientWidth, H = 200, T = 14, B = 26, R = 6, lo0 = PROG_DIR(g) === "lo", v = h.map(e => e[1]);
+  const h = s.hist, n = h.length, soft = !s.rating && n >= VD_RECENT + 2, W = el.clientWidth, H = 200, T = 34, B = 26, R = 6, lo0 = PROG_DIR(g) === "lo", v = h.map(e => e[1]);
   // the middle of five, moving along; a rating or an old average stands for itself
-  const mid = h.map((e, i) => { const w = h.slice(Math.max(0, i - VD_RECENT + 1), i + 1); return s.rating || n < VD_RECENT || w.some(x => x[2]) ? e[1] : vdMiddle(g, w); });
+  const mid = h.map((e, i) => { const w = h.slice(Math.max(0, i - VD_RECENT + 1), i + 1); return !soft || w.some(x => x[2]) ? e[1] : vdMiddle(g, w); });
   let lo = Math.min(...v), hi = Math.max(...v); if (lo === hi) { lo -= 1; hi += 1; }
   const P = histPos(h), end = P[n - 1] || 1, X = i => n === 1 ? W / 2 : 2 + P[i] / end * (W - R - 2), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B);
-  // the thick line starts at the fifth round, the first one that has five to take the middle of
-  const raw = v.map((x, i) => [X(i), Y(x)]), pts = mid.map((x, i) => [X(i), Y(x)]).slice(s.rating || n < VD_RECENT * 2 || h[0][2] ? 0 : VD_RECENT - 1), a = s.rating ? Math.max(0, h.findIndex(e => e[0] > Date.now() - 30 * 864e5) - 1) : Math.max(0, pts.length - VD_RECENT), last = pts[pts.length - 1], day = t => PROG_DAY.format(t);
-  const by = f.before == null ? null : Y(f.before), top = lo0 ? lo : hi, low = lo0 ? hi : lo, txt = x => s.fmt(x).replace(" · ", " ");
+  // the line starts at its first full five, past the first rounds ever, which only teach the game
+  const from = !soft || h[0][2] ? 0 : vdStart(n);
+  const raw = v.map((x, i) => [X(i), Y(x)]), pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], day = t => PROG_DAY.format(t);
+  // the middle half of the rounds before the last five, when there are enough for a verdict
+  const old = s.rating || vdOf(g, s).v === "wait" ? [] : vdRounds(s).slice(-VD_RECENT - VD_USUAL, -VD_RECENT).map(e => e[1]).sort((a, b) => a - b), q = f => Y(old[Math.round((old.length - 1) * f)]);
+  const by = old.length ? [Math.min(q(.25), q(.75)), Math.max(q(.25), q(.75))] : null; if (by && by[1] - by[0] < 20) { const c = Math.min(H - B - 10, (by[0] + by[1]) / 2); by[0] = c - 10; by[1] = c + 10; }
+  const top = lo0 ? lo : hi, txt = x => s.fmt(x).replace(" · ", " "), [na, nb] = bigScore(s, s.rating ? v[n - 1] : f.v), ny = Math.min(last[1] - 3, ...(soft || s.rating ? pts : raw).filter(p => p[0] > W - 90).map(p => p[1])) - 11;
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${plural(s.plays, "round")}, from ${s.fmt(v[0])} to ${s.fmt(v[n - 1])}">
-    <defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <path class="gl" d="M0 ${H - B}H${W}"/>${n > 1 ? `<path fill="url(#bcg)" d="${bigPath(pts, soft)}L${last[0]} ${H - B}L${pts[0][0]} ${H - B}Z"/>${s.rating || n < VD_RECENT ? "" : `<path class="raw" d="${bigPath(raw)}"/>`}<path class="ln" d="${bigPath(pts, soft)}"/>${n > VD_RECENT ? `<path class="now" d="${bigPath(pts.slice(a), soft)}"/>` : ""}` : ""}
-    ${by == null ? "" : `<path class="was" d="M0 ${by}H${W}"/><text x="0" y="${by + (by > last[1] ? 15 : -7)}">before</text>`}
-    <circle class="end" cx="${last[0]}" cy="${last[1]}" r="5.5"/>
-    <text x="0" y="${T - 3}">${txt(top)}</text><text x="0" y="${H - 7}">${day(h[0][4] || h[0][0])}</text>${n > 1 ? `<text x="${W}" y="${H - 7}" text-anchor="end">${day(h[n - 1][0])}</text>` : ""}
+    ${by ? `<rect class="was" x="0" y="${by[0].toFixed(1)}" width="${W}" height="${(by[1] - by[0]).toFixed(1)}" rx="4"/><text class="wt" x="8" y="${((by[0] + by[1]) / 2 + 4).toFixed(1)}">before</text>` : ""}
+    <path class="gl" d="M0 ${H - B}H${W}"/>${s.rating ? "" : `<path class="raw" d="${raw.map(p => `M${(p[0] - 2.5).toFixed(1)} ${p[1].toFixed(1)}h5`).join("")}"/>`}
+    ${n > 1 && (soft || s.rating) ? `<path class="ln" d="${bigPath(pts, soft)}"/>` : ""}
+    <circle class="end" cx="${last[0]}" cy="${last[1]}" r="6"/><text class="nw" x="${W}" y="${ny.toFixed(1)}" text-anchor="end">now ${g.id === "nback" ? nb : na}</text>
+    <text x="0" y="11">best ${txt(top)}</text><text x="0" y="${H - 7}">${day(h[0][4] || h[0][0])}</text>${n > 1 ? `<text x="${W}" y="${H - 7}" text-anchor="end">${day(h[n - 1][0])}</text>` : ""}
     <g class="at" style="opacity:0"><path d="M0 ${T}V${H - B}"/><circle r="5"/></g></svg><div class="tip" style="opacity:0"></div>`;
   const svg = el.firstElementChild, at = el.querySelector(".at"), tip = el.querySelector(".tip");
   const show = e => {
