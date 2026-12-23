@@ -67,7 +67,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.fnet{padding-top:12px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate+input.ans.kin{--pb:3dvh}
 }
 @media (max-width:699px) and (max-height:620px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns{--rest:230px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage [data-ask]::before{top:8px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding-top:26px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt .rdeg{left:auto;right:12px}

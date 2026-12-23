@@ -3,10 +3,10 @@
 */
 /* ===== v44 polish: per-game looks ===== */
 :root{--key1:#2A2A31;--key2:#141418;--key-edge:#050507;--key-ink:#F4F4F6;--plate1:#1F1F25;--plate2:#0E0E11;--plate-ink:#F4F4F6;
-  --rg0:#E3DACB;--rg1:#CBD9CC;--rg2:#C9D4E0;--rg3:#E5CDC3;--rg4:#D8D8DE;--rg5:#CFE0E1;--rg6:#D9D1E3;--rg7:#E8DBB3;
+  --rg0:#CBD396;--rg1:#A6CBAC;--rg2:#AEC2E3;--rg3:#E5B3A9;--rg4:#D6D6DC;--rg5:#9BC9CD;--rg6:#C9B8E2;--rg7:#EBCD8C;
   --cft1:#FFFFFF;--cft2:#EEEEF2;--cfl1:#DCDCE2;--cfl2:#C9C9D1;--cfr1:#B4B4BE;--cfr2:#9C9CA7}
 :root[data-theme="dark"]{--key1:#34343C;--key2:#202026;--key-edge:#09090B;--plate1:#2A2A31;--plate2:#18181D;
-  --rg0:#4A4030;--rg1:#304634;--rg2:#2E3B4C;--rg3:#4C342F;--rg4:#3A3A42;--rg5:#2A4447;--rg6:#3F324C;--rg7:#4C422A;
+  --rg0:#5A6424;--rg1:#2C6440;--rg2:#30508C;--rg3:#83443A;--rg4:#53535D;--rg5:#1F6569;--rg6:#5F4390;--rg7:#7D5E1C;
   --cft1:#4A4A53;--cft2:#3C3C44;--cfl1:#303037;--cfl2:#26262C;--cfr1:#1E1E23;--cfr2:#161619}
 /* shared display plate (Digit Span, Quick Math, Ink, Series) */
 html .plate{background:linear-gradient(170deg,var(--plate1),var(--plate2));color:var(--plate-ink);border-radius:20px;box-shadow:0 18px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.04);position:relative;overflow:hidden}

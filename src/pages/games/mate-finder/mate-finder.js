@@ -12,11 +12,13 @@ G({
     if (typeof Chess === "undefined") { stage.innerHTML = `<div class="panel"><p>The chess engine didn't load. Check your connection and reopen the page.</p></div>`; return; }
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
+    const r0 = ch.rating; let tries = 0, wins = 0; // this visit: how many puzzles, how many solved
+    let notes = [], tried = null; // the moves in the stage's slots, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms);
-    const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b></span><span class="chip" title="${NORMS.mate.note}">${ordinal(normPct(NORMS.mate, ch.rating))} percentile</span><span class="chip">Solved <b>${ch.solved || 0}</b></span>`);
+    const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${ch.rating >= r0 ? "up" : ""}">${ch.rating >= r0 ? "+" : "−"}${Math.abs(Math.round(ch.rating) - Math.round(r0))}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
     function choose() {
       if (rush) {
@@ -37,14 +39,16 @@ G({
     const sideTxt = () => `${game.turn() === "w" ? "White" : "Black"} to move. Mate in ${P.n}.`;
     function load(idx) {
       P = PUZZLES[idx]; P.idx = idx; game = new Chess(P.f); flip = game.turn() === "b";
-      sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true;
+      sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true; notes = []; tried = null;
       status(sideTxt());
       buttons(rush ? [] : ["hint"]); draw(); meta(); lives();
       if (rush) { bd.classList.remove("pop"); void bd.offsetWidth; bd.classList.add("pop"); }
     }
-    function reset() { game = new Chess(P.f); sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
-    function status(t, cls = "") { ms.textContent = t; ms.className = "status " + cls;
-      const m = t.match(/^(.*?)[.,] (Mate in \d)\.$/); m ? cue(m[1], m[2]) : cue("", t.replace(/\.$/, ""), cls); }
+    function reset() { game = new Chess(P.f); notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
+    // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
+    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); slots(); }
+    const mover = (tail = "to move") => `<i class="cking"><svg viewBox="0 0 45 45">${PSVG[game.turn() + "k"]}</svg></i>${game.turn() === "w" ? "White" : "Black"} ${tail}`;
+    const slots = () => cue.foot("slots", P.n, k => notes[k] ? [notes[k].bad ? "bad" : "on", notes[k].t] : [k === step ? "now" : "", String(k + 1)]);
     function buttons(list) {
       const B = { hint: `<button class="btn" data-a="hint">Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
@@ -57,7 +61,7 @@ G({
       if (a === "sol") showSolution();
     };
     function decide(win) {
-      if (decided || rush) return; decided = true;
+      if (decided || rush) return; decided = true; tries++; if (win) wins++;
       const score = win ? (hinted ? 0.5 : 1) : 0;
       const exp = 1 / (1 + Math.pow(10, (P.r - ch.rating) / 400));
       ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
@@ -72,7 +76,7 @@ G({
         const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi;
         const sq = "abcdefgh"[f] + (8 - r), p = b[r][f];
         const t = targets.find(m => m.to === sq);
-        const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintSq === sq ? "hint" : ""].join(" ");
+        const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintSq === sq ? "hint" : "", tried === sq ? "tried" : ""].join(" ");
         const glyph = p ? `<span class="pc ${p.color}"><svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[p.color + p.type]}</svg></span>` : "";
         const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
         html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }[p.type] : ""}">${glyph}${cf}${cr}</div>`;
@@ -119,7 +123,7 @@ G({
       let promo = "q";
       if (lineMv && lineMv.slice(0, 4) === from + to && lineMv[4]) promo = lineMv[4];
       else if (remaining === 1) { for (const m of game.moves({ verbose: true }).filter(m => m.from === from && m.to === to && m.promotion)) { game.move(m); const ok = game.in_checkmate(); game.undo(); if (ok) { promo = m.promotion; break; } } }
-      const m = game.move({ from, to, promotion: promo }); sel = null; hintSq = null; last = m; draw();
+      const m = game.move({ from, to, promotion: promo }); sel = null; hintSq = null; tried = null; last = m; draw();
       const uci = from + to + (m.promotion || "");
       let ok;
       if (game.in_checkmate()) ok = true;
@@ -128,23 +132,24 @@ G({
       else if (remaining === 2) ok = forcesMate2();
       else ok = false;
       if (!ok) {
-        locked = true; SFX.p("mate.wrong"); bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
-        if (rush) { rMiss++; lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad"); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
+        locked = true; SFX.p("mate.wrong"); tried = to; sqEl(to).classList.add("tried"); notes[step] = { t: "", bad: true }; bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
+        if (rush) { rMiss++; lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
-        status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad");
+        status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san);
         ctx.t(() => { game.undo(); last = null; draw(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
         return;
       }
+      notes[step] = { t: m.san };
       if (game.in_checkmate()) {
         mateFx();
-        if (rush) { rSolved++;  $("#rs", stage).textContent = `${rSolved} solved`; status("Checkmate!", "good"); locked = true; ctx.t(() => load(choose()), 450); return; }
+        if (rush) { rSolved++;  $("#rs", stage).textContent = `${rSolved} solved`; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
         if (!failed) decide(true);
-        status(failed ? "Checkmate. Now try a fresh one." : hinted ? "Checkmate, with a hint." : "Checkmate! Solved.", "good");
+        status(failed ? "Checkmate. Now try a fresh one." : hinted ? "Checkmate, with a hint." : "Checkmate! Solved.", "good", failed ? "Now try a fresh one" : hinted ? "Solved with a hint" : "Solved", "Checkmate");
         buttons(["next"]); locked = true; return;
       }
       const lineReply = onLine && lineMv && uci === lineMv ? P.s[step * 2 + 1] : null;
       if (!lineReply) onLine = false;
-      step++; locked = true; status("Good. Opponent is replying…");
+      step++; locked = true; status("Good. Opponent is replying…", "", mover("replies"), "Good");
       ctx.t(() => {
         let r;
         if (lineReply) r = game.moves({ verbose: true }).find(x => x.from + x.to + (x.promotion || "") === lineReply);
@@ -154,10 +159,10 @@ G({
       }, 550);
     }
     function showSolution() {
-      const g0 = game = new Chess(P.f); last = null; draw(); locked = true; buttons(["next"]);
-      status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "));
-      const step = FX.ok() ? 1300 : 900;
-      P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * step); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * step + (FX.ok() ? 600 : 0)); });
+      const g0 = game = new Chess(P.f); last = null; step = 0; notes = []; tried = null; draw(); locked = true; buttons(["next"]);
+      status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "), "", "Solution", `Mate in ${P.n}`);
+      const gap = FX.ok() ? 1300 : 900;
+      P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * gap); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (i % 2 === 0) { notes[i / 2] = { t: last.san }; slots(); } draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * gap + (FX.ok() ? 600 : 0)); });
     }
     function mvArrow(f, t, mine) {
       if (!FX.ok()) return; const a = sqEl(f), b = sqEl(t); if (!a || !b) return; const R = bd.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();

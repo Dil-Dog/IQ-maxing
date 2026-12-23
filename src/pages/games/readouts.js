@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    What a round shows while you play: roundClock() writes the seconds left at the front of the status line and
-   shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the big line above a board that says what to do now ("Find 7", "Your turn").
-   Looks: themes/lab/screens/play-cue.css. The Greek look keeps saying the cue in its status line instead.
+   shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the stage above a board, which says what to do now ("Find 7", "Your turn").
+   Looks: themes/lab/screens/stage.css.
 */
 function roundClock(stage, left, total) {
   const line = $(".rushbar span,.status", stage), bar = $(".timerbar i", stage);
@@ -13,11 +13,25 @@ function runClock(stage, ctx, secs) {
   const line = $(".status", stage), show = () => line.dataset.clock = fmtTime(Math.floor(secs()));
   show(); ctx.iv(show, 250); return show;
 }
-// cue(small line, big thing, "good" or "bad"): a number shows huge, words a step smaller
+// The stage: the dark display above a board. One small line, one big value, and a row at its foot that fills as the round goes on.
+// cue(small, big, "good" or "bad") sets the words: a number shows huge, words a step smaller.
+// cue.foot(kind, n, k => [class, inside, style]) draws the row: "ticks", "lamps", "sockets" or "slots". Only what changed is redrawn.
 function makeCue(status) {
   const el = document.createElement("div"); el.className = "cue"; status.insertAdjacentElement("afterend", el);
-  return (small, big, cls = "") => {
-    el.className = "cue " + cls;
-    el.innerHTML = (small ? `<small>${small}</small>` : "") + (big === "" ? "" : `<b class="${/^\d+$/.test(big) ? "num" : ""}">${big}</b>`);
+  el.innerHTML = `<div class="cin"><small></small><b></b><div class="cfoot" aria-hidden="true"></div></div>`;
+  const [sm, b, foot] = el.firstChild.children;
+  const cue = (small, big, cls = "") => {
+    big = String(big); el.className = "cue " + cls; if (sm._t !== small) sm.innerHTML = sm._t = small;
+    if (b._t === big) return;
+    const first = b._t === undefined; b.innerHTML = b._t = big; b.className = /^\d+$/.test(big) ? "num" : "";
+    if (!first) FX.a(b, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 140 });
   };
+  cue.foot = (kind, n, at) => {
+    if (foot.children.length !== n || foot._k !== kind) { foot._k = kind; foot.className = "cfoot " + kind; foot.dataset.n = n; foot.innerHTML = "<i></i>".repeat(n); }
+    [...foot.children].forEach((i, k) => {
+      const [c = "", h = "", s = ""] = [].concat(at(k)); if (i.className !== c) i.className = c;
+      if ((i._h || "") !== h) i.innerHTML = i._h = h; if ((i._s || "") !== s) i.style.cssText = i._s = s;
+    });
+  };
+  return cue;
 }

@@ -42,7 +42,7 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage>.status.good
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.status.bad:not(.gsay){color:var(--bad)!important}
 /* the ruler: time left, or how far through the round; a plain line in games without either */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.status:not(.gsay)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:linear-gradient(var(--red),var(--red)) 0 0/calc(var(--qp,0) * 100%) 100% no-repeat var(--line);transition:background-size .4s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.timerbar,>.nbar)>.status:not(.gsay)::after{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.timerbar)>.status:not(.gsay)::after{display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.status .pips,html.lay-d[data-scr="game"]:not([data-x]) .stage>.status .tiers{margin-left:4px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.timerbar,html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbar{order:-2;width:100%;height:4px!important;border-radius:2px!important;margin:-16px 0 0!important;background:var(--line);flex:none;overflow:hidden!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.timerbar::after,html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbar::after{display:none}
@@ -80,4 +80,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage input.ans.kin.flash-bad{box-sha
 @include themes/lab/screens/play-cue.css
 @include themes/lab/screens/play-plates.css
 @include themes/lab/screens/materials.css
+@include themes/lab/screens/stage.css
+@include themes/lab/screens/boards-lamps.css
+@include themes/lab/screens/boards-pieces.css
 @include themes/lab/screens/results.css

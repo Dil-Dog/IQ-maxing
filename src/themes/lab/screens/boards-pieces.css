@@ -1,0 +1,63 @@
+/* ABOUT THIS FILE
+   Boards that hold pieces: Trail (discs on tiles in a well), Crowns, Number Hunt's found keys, Mate Finder's board and Pairs' cards.
+   Layout is shared by both looks; colors and materials are Lab's only. Listed by play.css.
+*/
+@media (max-width:699px){
+/* a board stands under its stage, on the bottom edge, in thumb reach */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.sch,.trail,.crowns,.board){margin:0 auto!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.trail,.crowns,.board){--rest:332px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{--rest:204px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{--bw:min(100vw - 32px,100dvh - var(--rest))!important}
+/* ---- Trail ---- */
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0;background:var(--well-bg);box-shadow:var(--well-sh);border-radius:var(--r)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cells{inset:6px;gap:4px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail>svg{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell{border:0;border-radius:6px;background:#FFF;box-shadow:0 1px 1px rgba(23,23,40,.10);transition:background .15s}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell{background:#26262C;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 13%,#FFF)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 26%,#26262C)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{width:62%;height:62%;font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(14px,calc(29vw / var(--tn,5)),22px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{background:var(--piece-bg);box-shadow:var(--piece-sh);color:var(--piece-ink)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail svg :is(polyline,.seg){stroke-width:38;filter:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail svg .head{filter:none;stroke-width:9}
+/* ---- Crowns: a crown is a piece, like Trail's discs ---- */
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns{border:3px solid var(--ink);border-radius:var(--r)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns{border-color:#0B0B0E;--ink:#0B0B0E}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell{font-size:0}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{content:"";width:26%;height:26%;opacity:.5;background:linear-gradient(45deg,transparent 42%,#17171B 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#17171B 42% 58%,transparent 58%)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell svg{box-sizing:border-box;width:74%;height:74%;padding:12%;border-radius:50%;background:var(--piece-bg);box-shadow:var(--piece-sh);filter:none!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell svg :is(path,rect){fill:var(--piece-ink)!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad{box-shadow:none}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad svg{background:var(--bad);box-shadow:0 0 0 2px #FFF,0 0 0 4px var(--bad)}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad svg :is(path,rect){fill:#FFF!important}
+/* what two clashing crowns share: a hatch over the row, column or region */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.shared::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 46%,transparent) 0 3px,color-mix(in srgb,var(--bad) 16%,transparent) 3px 9px);pointer-events:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell svg{position:relative}
+/* ---- Number Hunt: a found key is pressed flat into the page ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{font-size:28px}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.sch button.done{background:rgba(23,23,40,.045)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important;color:#A9A9B3;animation:none;opacity:1}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.sch button.done{background:#0C0C0F!important;box-shadow:inset 0 1px 2px #000!important;color:#4A4A53}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.sch button.bad{background:var(--bad-soft)!important;box-shadow:inset 0 0 0 3px var(--bad)!important}
+/* ---- Mate Finder: its rating line stands where other games say how the round goes. The move that did not work stays marked on the board ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.status{-webkit-text-fill-color:transparent}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.board .sq.tried{box-shadow:inset 0 0 0 3px var(--bad)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{overflow:visible}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.board .sq.tried::after{content:"";position:absolute;z-index:3;right:1px;top:1px;left:auto;width:18px;height:18px;border:0;border-radius:50%;background:linear-gradient(45deg,transparent 44%,#FFF 44% 56%,transparent 56%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 44%,#FFF 44% 56%,transparent 56%) 50%/10px 10px no-repeat,var(--bad)}
+html.lay-d[data-scr="game"]:not([data-x]) .gmeta .chip .up{color:#11804B;font-weight:600}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .gmeta .chip .up{color:#2FBF7A}
+/* ---- Pairs: real cards, three wide to four tall ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--cg:8px;--cw:min((100vw - 32px - 3 * var(--cg)) / 4,((100dvh - var(--rest,196px)) / 4 - var(--cg)) * var(--ca,.75));flex:none;max-height:none;width:auto!important;margin:0 auto;gap:var(--cg);grid-template-columns:repeat(4,var(--cw))!important;grid-auto-rows:calc(var(--cw) / var(--ca,.75));justify-content:center}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs:has(button:nth-child(17)){--cg:6px;--cw:min((100vw - 32px - 5 * var(--cg)) / 6,((100dvh - var(--rest,196px)) / 6 - var(--cg)) * var(--ca,.75));grid-template-columns:repeat(6,var(--cw))!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage :is(.pairs,.caught){--c1:#42424D;--c2:#2A66D9;--c3:#D58209}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{overflow:hidden;background:linear-gradient(165deg,#34343C,#1D1D22 46%,#141418)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05),0 2px 0 #050507,0 5px 8px -2px rgba(23,23,40,.28)!important}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{background:linear-gradient(165deg,#44444E,#2B2B32 46%,#212127)!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk::after{display:none!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg{display:block!important;width:100%;height:100%}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg *{display:inline!important;fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.2}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg path{stroke:#DCDCE3;stroke-linecap:round}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg circle{fill:var(--red);stroke:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#FFF,#F1F1F4)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #CDCDD5,0 5px 8px -2px rgba(23,23,40,.16)!important}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#F6F6F8,#D9D9E0)!important;box-shadow:0 2px 0 #050507!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr svg{width:78%;height:auto;filter:none;overflow:visible}
+/* a found pair lies flat and steps back, still readable */
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{opacity:1;background:rgba(23,23,40,.05)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{opacity:.38}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{background:#8A8A94!important;box-shadow:none!important;opacity:.55}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got{opacity:1;box-shadow:none}
+}
+html[data-skin="greek"] .pairs .bk svg{display:none}
+html .pairs .fr svg svg{width:100px!important;height:50px!important;filter:none!important;overflow:hidden!important}
+@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{margin:auto}}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.trail,.crowns){--rest:230px!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{--rest:296px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{--rest:196px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:174px;--ca:.92}
+}

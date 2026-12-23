@@ -5,8 +5,6 @@
 @media (max-width:699px){
 /* a board that can't stretch (it is square) sits in the middle of its space */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
-/* cards are tall, as cards are, and fill what is left */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs{width:100%!important;max-width:none;aspect-ratio:auto;flex:1 1 0;min-height:0;max-height:calc((100vw - 32px) * 1.84);margin:auto 0;gap:8px;grid-auto-rows:minmax(0,1fr)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{aspect-ratio:auto;min-height:0;height:auto}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{font-size:26px;background:var(--key)!important;border:0;box-shadow:none!important}
@@ -87,8 +85,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{border-radius:var(
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 /* Sudoku, Trail, Crowns */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:326px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns{--rest:328px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{--bw:min(100vw - 46px,100dvh - var(--rest))!important;--rest:342px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{--rest:224px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.gsay)>.pgrid{--rest:272px}
+
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){width:100%;flex:none;gap:4px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button{height:56px;padding:0;border:0;font-size:22px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools{gap:8px;margin-top:4px}
@@ -113,7 +110,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:308px}html.lay-d[dat
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:104px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:44px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:280px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns{--rest:218px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip{height:72px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip .cs:not(.nx){width:68px;height:68px}
 }
 }
