@@ -3,14 +3,14 @@
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
-// the back of a card: a big planet of dots in silver foil inside a thin frame, with one dot in the accent color. The dots are a
-// stencil (--planet) over one sheet of foil: themes/lab/screens/pairs-look.css
+// the back of a card: a planet of dots pressed into it, tone on tone. The dots are a stencil (--planet) used twice, once for the shade
+// in each dot and once for the light on its lower edge: themes/lab/screens/pairs-look.css
 const cardBack = `<i class="foil"></i><i class="core"></i>`;
 const cardPlanet = () => cardPlanet.made = cardPlanet.made || (() => {
   const sizes = ["", "", ""];
   for (let i = 0; i < 132; i++) {
     const y = 1 - (i + .5) / 66, r = Math.sqrt(1 - y * y), lo = i * 2.39996, x = r * Math.sin(lo), z = r * Math.cos(lo), land = Math.sin(lo * 2 + .6) * Math.cos(Math.asin(y) * 3) > .2;
-    if (z > .08 && x * x + y * y > .07) sizes[z < .4 ? 0 : land ? 2 : 1] += `M${(50 + x * 46).toFixed(1)} ${(50 + y * 46).toFixed(1)}h0`;
+    if (z > .08) sizes[z < .4 ? 0 : land ? 2 : 1] += `M${(50 + x * 46).toFixed(1)} ${(50 + y * 46).toFixed(1)}h0`;
   }
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-linecap="round">${sizes.map((d, k) => `<path d="${d}" stroke-width="${[2.6, 4, 6.4][k]}"/>`).join("")}</svg>`)}")`;
 })();

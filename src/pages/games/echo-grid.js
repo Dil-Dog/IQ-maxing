@@ -9,7 +9,7 @@ G({
   id: "sequence", name: "Echo Grid", cat: "memory", dir: "hi",
   blurb: "Watch the squares flash, then tap them in the same order. A new pattern each time, one square longer after every success.",
   how: "Works like the Corsi block test. Starts at 2 squares, one flash a second. Each length gives you two tries with new patterns: get either one right to move up, miss both and the game ends. Your score is the longest pattern you repeated.",
-  fmt: s => s + " steps", statLabel: "Longest",
+  fmt: s => s + " squares", statLabel: "Longest",
   mount(stage, ctx) {
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;

@@ -3,5 +3,5 @@
 */
 (() => {
   /* ---------- "1 steps" -> "1 step" on results and Progress ---------- */
-  [["sequence", "step"], ["span", "digit"], ["pairs", "move"]].forEach(([id, w]) => { const g = gameById(id); if (g) g.fmt = s => s + " " + w + (s === 1 ? "" : "s"); });
+  [["sequence", "square"], ["span", "digit"], ["pairs", "move"]].forEach(([id, w]) => { const g = gameById(id); if (g) g.fmt = s => s + " " + w + (s === 1 ? "" : "s"); });
 })();

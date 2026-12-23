@@ -35,6 +35,9 @@ html[data-skin="greek"] .dcells i:not(.f,.y,.n){background:linear-gradient(#3C49
 /* what it was, and what you typed */
 .twice{display:grid;gap:8px;width:100%;justify-items:center}.twice small{display:flex;align-items:center;gap:6px;font:600 16px/20px var(--f-body);letter-spacing:0}.twice small svg{width:14px;height:14px}.twice .ok{color:var(--q-ok)}.twice .no{color:var(--q-no)}
 .twice .dcells{max-width:none;margin:0;--w:min(60px,calc((min(100vw,520px) - 40px - (min(var(--n),12) - 1)*4px)/min(var(--n),12)));gap:4px}.twice .dcells i{height:calc(var(--w)*1.16)}.twice .dcells+small{margin-top:12px}
+/* the answer: plain flaps with a green rim. Under it green is what you had right, red what you had wrong */
+.twice small.ok+.dcells i.y{background:linear-gradient(#FFF,#F1F1F4 49.5%,#DCDCE2 50%,#F2F2F5 70%);color:var(--up-ink);box-shadow:var(--up-sh),0 0 0 3px #35C182}.twice small.ok+.dcells i.y::after{background:#77777F}.twice small.ok+.dcells{gap:9px}
+.twice small.no+.dcells i.f{background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.twice small.no+.dcells i.f::after{background:rgba(0,0,0,.4)}
 @media (max-width:699px){
 /* the message strip lies across the whole room; right and wrong light it up from wall to wall */
 html.lay-d:not([data-x]) #stage#stage#stage>.qbox:has(>.dig){--px:0px;--py:0px;--sx:-16px;--sy:0px;overflow:visible;padding:0!important;margin-top:calc(-16px + var(--room-lip))}
@@ -53,7 +56,7 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(.dig) .kform:not([hid
 }
 @media (max-width:699px) and (max-height:620px){
 .flap{--h:calc(100cqh - 12px)}.flap>.u{box-shadow:0 3px 0 #8E8E9A,0 4px 0 #5C5C67}.dig{--rod-h:10px}
-.dcells{--w:min(52px,var(--k),calc((100vw - 32px - (var(--m) - 1)*6px)/var(--m)))}.dcells i{height:calc(var(--w)*1.24)}.twice{gap:6px 18px}.twice .dcells{--w:min(26px,calc((100vw - 152px - (var(--n) - 1)*4px)/var(--n)))}
+.dcells{--w:min(52px,var(--k),calc((100vw - 32px - (var(--m) - 1)*6px)/var(--m)))}.dcells i{height:calc(var(--w)*1.24)}.twice{gap:6px 18px}.twice .dcells i::after{height:1px;opacity:.7}.twice .dcells{--w:min(26px,calc((100vw - 152px - (var(--n) - 1)*4px)/var(--n)))}
 html.lay-d:not([data-x]) #stage#stage#stage>.qbox:has(>.dig)>.say{font-size:16px;line-height:20px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(.dig) .kpad button{height:40px!important}
 }
