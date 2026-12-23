@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 187" width="1340" height="374" xmlns:c2pa="http://c2pa.org/manifest">
-<rect width="670" height="187" fill="#D9EAF2"/>
 <path d="M0 150 Q120 112 250 140 Q380 104 520 132 Q600 118 670 128 V187 H0Z" fill="#B9D7A6"/>
 <path d="M0 160 Q170 146 340 158 T670 154 V187 H0Z" fill="#8FC170"/>
 <path d="M0 172 H670 V187 H0Z" fill="#6FA556"/>
-<g fill="#F4F9FB"><ellipse cx="158" cy="40" rx="30" ry="10"/><ellipse cx="178" cy="34" rx="20" ry="9"/><ellipse cx="408" cy="56" rx="32" ry="10"/><ellipse cx="390" cy="50" rx="18" ry="8"/></g>
+<g fill="#FFFFFF" fill-opacity=".62"><ellipse cx="158" cy="40" rx="30" ry="10"/><ellipse cx="178" cy="34" rx="20" ry="9"/><ellipse cx="408" cy="56" rx="32" ry="10"/><ellipse cx="390" cy="50" rx="18" ry="8"/></g>
 <path d="M272.9 149.4 L268.9 148.7 L265.0 147.8 L261.2 146.5 L257.4 145.0 L253.8 143.2 L250.3 141.2 L246.9 138.9 L243.7 136.4 L240.7 133.7 L237.9 130.8 L235.3 127.7 L232.9 124.4 L230.8 121.0 L228.9 117.4 L227.2 113.7 L225.8 109.9 L224.7 106.0 L223.9 102.1 L223.3 98.1 L223.0 94.0 L223.0 90.0 L223.3 85.9 L223.9 81.9 L224.7 78.0 L225.8 74.1 L227.2 70.3 L228.9 66.6 L230.8 63.0 L232.9 59.6 L235.3 56.3 L237.9 53.2 L240.7 50.3 L243.7 47.6 L246.9 45.1 L250.3 42.8 L253.8 40.8 L257.4 39.0 L261.2 37.5 L265.0 36.2 L268.9 35.3" fill="none" stroke="#5B6B2E" stroke-width="3" stroke-linecap="round"/>
 <ellipse cx="267.5" cy="141.3" rx="11.8" ry="4.5" transform="rotate(-192.7 267.5 141.3)" fill="#3E9B2F"/>
 <ellipse cx="263.9" cy="154.6" rx="11.8" ry="4.5" transform="rotate(-136.7 263.9 154.6)" fill="#2C7322"/>

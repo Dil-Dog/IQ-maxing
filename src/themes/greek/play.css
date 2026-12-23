@@ -20,3 +20,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn,.pad .tools button){font-family:var(--f-body)!important;font-size:17px!important;font-weight:700!important;letter-spacing:0!important}
 @include themes/greek/play-materials.css
 @include themes/greek/play-boards.css
+@include themes/greek/play-props.css
+@include themes/greek/how-to.css

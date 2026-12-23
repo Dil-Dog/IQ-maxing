@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Greek theme: the how-to card (components/manual/). Its example stands on the same slab as the game: slate, a bronze rim, the Greek key;
+   words and numbers you would tap are marble, the chess board is marble and grass, crowns are gold. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{--mbg:var(--tile);--red:var(--lime);box-sizing:border-box;padding-top:12px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}
+html[data-skin="greek"]:not(#x):not(#y) .mex rect.hok:has(+text),html[data-skin="greek"]:not(#x):not(#y) .mex rect.hc[rx="8"]:not(.hdash):has(+text){fill:#F6F2E9}
+html[data-skin="greek"]:not(#x):not(#y) .mex rect.hok+text,html[data-skin="greek"]:not(#x):not(#y) .mex rect.hc[rx="8"]:not(.hdash)+text{fill:#1F2A36}
+html[data-skin="greek"]:not(#x):not(#y) .mex rect.hok{stroke:#5DBB45;stroke-width:4}
+html[data-skin="greek"]:not(#x):not(#y) .mex :is(.hi,.cf){fill:#F6F2E9}html[data-skin="greek"]:not(#x):not(#y) .mex .cf.l{fill:#E3DBC9}html[data-skin="greek"]:not(#x):not(#y) .mex .cf.r{fill:#C6BBA3}
+html[data-skin="greek"]:not(#x):not(#y) .mex .cf{stroke:#6E644F}html[data-skin="greek"]:not(#x):not(#y) .mex .cf~.gr,html[data-skin="greek"]:not(#x):not(#y) .mex .gr{fill:#2F8A22}
+html[data-skin="greek"]:not(#x):not(#y) .mex rect[fill="#E9E9EC"]{fill:#EFEADF}html[data-skin="greek"]:not(#x):not(#y) .mex rect[fill="#8B8B94"]{fill:#A7B28A}
+html[data-skin="greek"]:not(#x):not(#y) .mex path.ha[d^="M-9 6"]{fill:#ECBD50}
+html[data-skin="greek"]:not(#x):not(#y) .mex text.hn{fill:#C6D0D9;font-size:15px}
+html[data-skin="greek"]:not(#x):not(#y) .msteps li::before{font:800 16px/1.35 "Cinzel",Georgia,serif;color:var(--ink)}
+html[data-skin="greek"]:not(#x):not(#y) .gwrap .manual .btn.mgo{border-radius:12px!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;margin-bottom:5px}

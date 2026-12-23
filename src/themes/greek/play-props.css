@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   Greek theme: the things you handle in a game, made of real stuff. Crowns: a cast gold crown (drawn in hero-stone.js). Word Logic: words
+   carved in marble tablets that are let into the slab. Digit Span: a bronze axle. N-Back: one slab round words, squares and instruction.
+   Listed by play.css.
+*/
+/* Crowns: gold on the board and in the rack; the slab of rules is low, so it goes without its band */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue:has(.rules){background:var(--vein),var(--tile)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{display:block;position:relative;background:var(--crown-gold) center/contain no-repeat}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast+svg{display:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:94%;height:94%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:86%;height:86%;border-radius:50%;background-color:var(--bad);background-size:88%;box-shadow:0 0 0 2px #fff}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sockets .cast{width:min(100%,60px);aspect-ratio:1;transition:transform .2s,opacity .2s}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sockets i:not(.out,.bad){box-shadow:inset 0 3px 0 rgba(31,42,54,.2)!important}
+@media (prefers-reduced-motion:reduce){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{animation:none!important;transition:none!important}}
+/* Word Logic: marble let into the slate, so it lies lower than the keys you tap; the letters are cut */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w:not(.q){background:var(--kvein),#E9E2D3!important;color:#1F2A36!important;text-shadow:0 1px 0 #FFFDF7;border-radius:var(--r-in)!important;box-shadow:0 0 0 2px var(--side),0 3px 0 1px #54667A,inset 0 3px 0 #BDB199!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w:not(.q){background:#D6CDBB!important;text-shadow:0 1px 0 #F3EDDF;box-shadow:0 0 0 2px #050A10,0 3px 0 1px #3A4D61,inset 0 3px 0 #A89C84!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w.q:not(.ok,.no){background:var(--side)!important;border:2px dashed var(--lime)!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.4)!important}
+/* Digit Span: the flap turns on a bronze axle with two turned knobs */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap::before{left:-16px;right:-16px;border-radius:5px;background:linear-gradient(90deg,#74542A 0 3px,transparent 3px calc(100% - 3px),#74542A calc(100% - 3px)),linear-gradient(#E6C48B 0 3px,#B4884C 3px 62%,#8C6634 62%);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap>.u{box-shadow:0 5px 0 #A99F8A,0 8px 0 rgba(0,0,0,.22)}
+/* N-Back: the bronze rim goes on round the instruction when that stands under the squares as a strip of its own (one housing, .nbx, needs no help) */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay~.pgrid{box-shadow:inset 2px 0 0 var(--brz),inset -2px 0 0 var(--brz)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay{box-shadow:var(--disp-low)!important}
+/* Cube Fold: a flat cast shadow like every other stone, not a soft one */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts svg{filter:drop-shadow(5px 6px 0 rgba(31,42,54,.13))}
+/* the box of a question: clear of the band above, and no more air below than Lab has, so the thing you look at is larger */
+@media (min-height:601px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage>.qbox{padding-block:22px 14px!important}}
