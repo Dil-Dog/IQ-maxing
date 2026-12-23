@@ -37,3 +37,5 @@ html[data-skin]:not(#x) :has(>.podbox){display:flex;flex-direction:column}html[d
 html[data-skin]:not(#x) .podbox>.tdplate{order:2;margin-top:12px}html[data-skin]:not(#x) .podbox~.tdrows{order:3}html:root[data-skin="greek"]:not(#x) .podbox~.lbstep{margin-top:4px;min-height:72px}
 html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-bottom:10px}html[data-skin]:not(#x) .pod{margin-top:0;--room:72px}
 }
+/* the picture on the key never makes it taller, so the key stays clear of the tab bar's middle button */
+html:root[data-skin="greek"]:not(#x) .lbstep .gart{width:88px;height:72px;margin:-4px 0}
