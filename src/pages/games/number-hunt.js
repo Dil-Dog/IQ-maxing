@@ -11,7 +11,7 @@ G({
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
     stage.innerHTML = `<div class="status" id="hs">Find 1</div><div class="sch" id="hg">${nums.map(x => `<button data-n="${x}">${x}</button>`).join("")}</div>`;
     const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
-    const say = () => { hs.dataset.clock = secs(); hs.innerHTML = `<span class="cq">Find ${next} · <b>${next - 1}</b> of 25</span>`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
+    const say = () => { hs.dataset.clock = secs(); hs.innerHTML = `<span class="cq">Find ${next} · </span><b>${next - 1} of 25</b> found`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
     // the drum: the number you want in the window, its neighbours just showing at the edges
     const DRUM = `<span class="hdrum"><span class="hroll"><i></i><u></u><i></i></span></span>`;
     const roll = () => { const r = $(".hroll", stage); if (!r) return; [next - 1 || "", next, next < 25 ? next + 1 : ""].forEach((n, k) => r.children[k].textContent = n); if (next > 1) FX.a(r, [{ transform: "translateY(33.33%)" }, { transform: "none" }], { duration: 180 }); };

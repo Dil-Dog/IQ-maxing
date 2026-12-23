@@ -1,6 +1,5 @@
 /* ABOUT THIS FILE
-   The stage: one dark display above a board that says what to do now. A small line, a big value, and a row at its foot that
-   and caught cards (Pairs). It takes the height the board leaves; under 140px everything stands on one line.
+   The stage: one dark display above a board that says what to do now. A small line, a big value, and a row at its foot (stage-rows.css). It takes the height the board leaves; under 140px everything stands on one line.
    Built by makeCue() in pages/games/readouts.js. Listed by play.css.
 */
 .cue{display:none}
@@ -31,26 +30,13 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{flex:1 1 0;max-width:7
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.on{background:linear-gradient(#FFF,#D9D9DF);box-shadow:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.now{background:var(--red)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.miss{background:none;box-shadow:inset 0 0 0 2px #FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .lamps i{background:#4AD494;box-shadow:none}
-/* slots: one for each of your moves. The move made is written in */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves{gap:8px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{flex:1 1 0;max-width:120px;height:44px;border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f-body);color:var(--tile-muted);white-space:nowrap}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.now{box-shadow:inset 0 0 0 2px var(--red-hi);color:var(--tile-ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.on{background:linear-gradient(#FFF,#E4E4E9);color:#17171B;box-shadow:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad{background:none;box-shadow:inset 0 0 0 2px #FF8E92;}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad::before{content:"";width:16px;height:16px;background:linear-gradient(45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cking{display:inline-block;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#B9B9C3;vertical-align:-6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cking svg{display:block;width:20px;height:20px;margin:2px}
-/* caught: a pair you found is laid in the tray */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught{display:grid;gap:6px;grid-template-columns:repeat(8,minmax(0,1fr))}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught[data-n="18"]{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i{aspect-ratio:3/4;min-width:0;border-radius:6px;background:rgba(255,255,255,.09);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught[data-n="18"] i{aspect-ratio:1.15}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i.on{background:linear-gradient(#FFF,#ECECF0);box-shadow:none;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg{width:82%;overflow:visible}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg svg{width:100px}
 /* ---- one line: words on the left, the row on the right ---- */
 @container (max-height:139px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)){display:flex;align-items:center;gap:14px;padding:0 14px;text-align:left}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(34px,58cqh,76px);line-height:1}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)) .cfoot{flex:1 1 0;width:auto;min-width:0;justify-content:flex-end}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(34px,58cqh,76px);line-height:1}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty):not(:has(.rules))>small{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{height:36px;max-width:76px;font-size:13px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small{order:1;font-size:13px;line-height:17px;white-space:normal;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small:has(.cking){order:0;font-size:0;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves) .cking{margin:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i:not(.on,.bad){max-width:36px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"]{gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"] i{font-size:11px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin:has(.moves)>small{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot :is(i,svg){animation:none;transition:none}}
 /* while "?" is open the page scrolls, so the stage keeps a height of its own */

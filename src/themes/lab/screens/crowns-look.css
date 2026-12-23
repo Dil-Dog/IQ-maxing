@@ -3,6 +3,12 @@
    Greek keeps the flat crown on its own disc (themes/greek/). Listed by play.css.
 */
 .cast{display:none}
+/* eight region colors, equally light and equally strong */
+html[data-scr="game"] :is(.crowns,.rack){--rg0:#F5B57E;--rg1:#DCC671;--rg2:#AFD28F;--rg3:#84D8B4;--rg4:#72D4E3;--rg5:#9BC5F5;--rg6:#CDB4F6;--rg7:#F4A9CC}
+html[data-scr="game"][data-theme="dark"] :is(.crowns,.rack){--rg0:#895522;--rg1:#726315;--rg2:#4F6E32;--rg3:#1C7456;--rg4:#00727F;--rg5:#3C6598;--rg6:#6C5691;--rg7:#8B4B6B}
+/* the lines between regions: one drawing, so they meet round */
+.crowns{position:relative}.crowns>.rlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rlines path{fill:none;stroke:var(--ink);stroke-width:4px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast{display:block;position:relative;background:var(--crown-g) center/contain no-repeat}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast+svg{display:none}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage .cast{background-image:var(--crown-w)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell .cast{width:92%;height:92%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
@@ -15,4 +21,9 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.out{background:color
 html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.out::after{content:"";position:absolute;width:12px;height:7px;margin-top:-4px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.bad{box-shadow:inset 0 0 0 3px var(--bad)}html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.bad::after{width:16px;height:16px;margin:0;border:0;transform:none;background:linear-gradient(45deg,transparent 41%,var(--bad) 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,var(--bad) 41% 59%,transparent 59%)}
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .cast{animation:none!important;transition:none!important}}
+}
+/* the rack holds what is still to place, and says so */
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.crowns)>.rack{--k:64px;padding:6px 6px 6px 14px;gap:14px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.crowns)>.rack::before{content:"Still\A to place";white-space:pre;flex:none;font:500 13px/17px var(--f-body);color:var(--muted)}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.crowns)>.cue.good~.rack::before{content:"All\A placed"}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .sockets{gap:4px}
 }
