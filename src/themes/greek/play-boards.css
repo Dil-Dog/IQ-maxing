@@ -3,7 +3,7 @@
    Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button){font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
-/* Matrix: nine marble tiles on a slate slab; the missing one is a hole */
+/* Matrix: nine marble tiles on black glaze; the missing one is a hole */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile{background:var(--key-bg)!important;border:0!important;box-shadow:none!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile.q{background:var(--side)!important;color:var(--lime)!important;border:2px dashed var(--lime)!important}
 /* while you read the digits, the keys are only outlines */
@@ -49,4 +49,4 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* a tablet or computer: the same slab, on its own */
 @media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{padding:12px!important;box-shadow:var(--disp-sh)!important;background:var(--tile)!important;border-radius:var(--r)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button{border-radius:var(--r-in)!important}}
 /* a low slab has no room for the band over its words */
-@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--vein),var(--tile)!important}}
+@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--tile)!important}}

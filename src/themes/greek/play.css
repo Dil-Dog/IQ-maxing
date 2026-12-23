@@ -4,9 +4,9 @@
 */
 /* header: back is slate and help is pale stone, so green is left for what to do now */
 @media (max-width:899px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap:not(:has(.ccs,.les)) .gbar{grid-template-columns:44px minmax(0,1fr) 44px!important}}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .back{background:var(--tile)!important;color:var(--tile-ink)!important;box-shadow:0 3px 0 var(--side)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .back{background:#33404D!important;color:var(--tile-ink)!important;box-shadow:0 3px 0 #1C252E!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .gbar .ghelp{background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #AAB6C1!important}
-html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .gwrap .gbar :is(.back,.ghelp){box-shadow:0 3px 0 #060C13!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .gwrap .gbar :is(.back,.ghelp){box-shadow:0 3px 0 #060C13!important}html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y) .gwrap .gbar .back{background:#1B2937!important}
 /* the readout line: one face, one size; the clock is the same words, only bold */
 @media (max-width:699px){
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.status:not(.gsay),.rushbar,.rushbar *,.combo,.status b),html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gmeta .chip,html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gmeta .chip b{font-family:var(--f-body)!important;font-size:15px!important}
@@ -19,6 +19,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* tool and commit keys say their word at one size */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn,.pad .tools button){font-family:var(--f-body)!important;font-size:17px!important;font-weight:700!important;letter-spacing:0!important}
 @include themes/greek/play-materials.css
+@include themes/greek/play-vase.css
 @include themes/greek/play-boards.css
 @include themes/greek/play-props.css
 @include themes/greek/how-to.css

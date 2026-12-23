@@ -6,6 +6,9 @@ html[data-skin]:not(#x) .gap{background:linear-gradient(#8CC4F2,#D5EBFA 70%)}
 html[data-skin][data-gktod="dawn"]:not(#x) .gap{background:linear-gradient(#7C93CB,#F0A48E 58%,#FAD3A4 78%)}
 html[data-skin][data-gktod="dusk"]:not(#x) .gap{background:linear-gradient(#4A5794,#CF7280 56%,#F5B27A 78%)}
 html[data-skin][data-gktod="night"]:not(#x) .gap{background:linear-gradient(#0E1B3D,#2C4A86 78%)}
+/* solid clouds in the light of the hour, the ones of Progress */
+html[data-skin]:not(#x) .gap{--cloud:#fff}html[data-skin][data-gktod="dawn"]:not(#x) .gap{--cloud:#F8D9CB}html[data-skin][data-gktod="dusk"]:not(#x) .gap{--cloud:#F0BDAE}html[data-skin][data-gktod="night"]:not(#x) .gap{--cloud:#3C5488}
+html[data-skin]:not(#x) .gap::before{content:"";position:absolute;inset:0;background:var(--cloud);-webkit-mask:var(--clouds) center/100% 100% no-repeat;mask:var(--clouds) center/100% 100% no-repeat;--clouds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 196'%3E%3Cg%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3Cg transform='translate(347 28) scale(-.8 .8)'%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3C/svg%3E")}
 html[data-skin]:not(#x) .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}")}
 html[data-skin][data-gktod="night"]:not(#x) .gap img{filter:brightness(.86) saturate(.9)}
 /* results: the red ring becomes a laurel wreath that grows up both sides from the ribbon; same timing as the ring, count-up kept */
