@@ -14,7 +14,7 @@ function bigScore(s, v) {
   const [a, b] = s.fmt(v).split(" · "), m = a.match(/^(\S*\d\S*) ([a-z]+)$/i);
   return m ? [m[1], m[2] === "pts" ? "points" : m[2]] : [a, b || ""];
 }
-// what the panel says about one kind of round: the number, and up, down, steady or how many rounds are still needed
+// what the panel says about one kind of round: the number, and up, down, usual or how many rounds are still needed
 function bigFacts(g, s, r) {
   if (s.rating) {
     const old = s.hist.filter(e => e[0] <= Date.now() - 30 * 864e5).pop(), v = r.rating && s === r.s ? r.value : s.hist[s.hist.length - 1][1], d = old ? Math.round(v - old[1]) : null;
@@ -22,7 +22,7 @@ function bigFacts(g, s, r) {
   }
   const k = vdOf(g, s), v = vdUsual(g, s);
   if (k.v === "wait") return { v, cls: "", say: `${plural(k.need, "more round")} to see a trend` };
-  if (k.v === "level") return { v, cls: "", say: "Steady against earlier rounds" };
+  if (k.v === "level") return { v, cls: "", say: "About your usual" };
   const gap = vdGap(g, k); return { v, before: k.before, cls: k.v, say: /was /.test(gap) ? (k.v === "up" ? "Up" : "Down") + " from " + gap.split("was ")[1] : gap + " than before" };
 }
 function bigChartHtml(rs) {
@@ -35,7 +35,7 @@ function bigChartHtml(rs) {
     BIG.id = (most(played.filter(r => !told.includes(r))) || told[0]).g.id; BIG.i = null;
   }
   const grp = (name, l) => l.length ? `<optgroup label="${name}">${l.map(r => `<option value="${r.g.id}"${r.g.id === BIG.id ? " selected" : ""}>${r.g.name}</option>`).join("")}</optgroup>` : "";
-  return `<section class="bigc"><h3>Game by game</h3><div class="bcp"><label class="bcs"><span class="bci"></span><select aria-label="Game">${grp("Clearly up", mv("up"))}${grp("Down", mv("down"))}${CATS.map(c => grp(c.name, rest.filter(r => r.g.cat === c.k))).join("")}</select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></label><div class="bcb"></div></div></section>`;
+  return `<section class="bigc"><h3>Game by game</h3><div class="bcp"><label class="bcs"><span class="bci"></span><select aria-label="Game">${grp("Clearly up", mv("up"))}${grp("Clearly down", mv("down"))}${CATS.map(c => grp(c.name, rest.filter(r => r.g.cat === c.k))).join("")}</select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></label><div class="bcb"></div></div></section>`;
 }
 function drawBig() {
   const box = $(".bigc .bcb"); if (!box) return;
@@ -72,7 +72,7 @@ function bigTrace(el, g, s, f) {
   // the end of the line has its name beside it, so nothing it could cross
   const [na, nb] = bigScore(s, f.v), now = s.rating ? "now" : g.id === "nback" ? nb : na, E = W - Math.max(62, 20 + now.length * 10);
   const A = s.rating ? 40 : 3, P = histPos(h), p0 = P[from], end = P[n - 1] - p0 || 1, X = i => n - 1 === from ? E : A + (P[i] - p0) / end * (E - A), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B - 24);
-  const pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], line = bigPath(pts, soft);
+  const pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], line = bigPath(pts);
   const by = old ? old.map(Y).sort((a, b) => a - b) : null; if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
   const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 5.8), gain = by && f.cls === "up" && pts.length > 1 && last[1] < by[0];
   // a rating: its scale, and rings at the start and at the highest point (unless that is now)

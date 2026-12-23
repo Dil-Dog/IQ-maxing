@@ -2,7 +2,9 @@
    Today's globe as a dot planet with six moons. On the results page that ends the day (.rspl) and with all six done, the planet fills
    with the accent from its middle and its moons stand on one bright ring.
 */
-/* v63: Today globe = dot planet with six moons on one orbit (hollow until played, then red) */
+/* v63: Today globe = dot planet with six moons on one orbit (hollow until played, then red).
+   The planet turns; the moons keep their places on the part of the orbit nobody can hide, from the far left past the front to the far right, and only sway,
+   so all six can always be counted */
 (() => {
   const FIB = Array.from({ length: 520 }, (_, i) => { const y = 1 - (i + .5) / 520 * 2; return [Math.asin(y), i * 2.39996]; });
   const land = (la, lo) => Math.sin(lo * 2 + 0.6) * Math.cos(la * 3) + Math.sin(lo * 5 + la * 2) * 0.45 + Math.cos(la * 1.2 + lo) * 0.3 > 0.35;
@@ -21,20 +23,19 @@
     if (!cv._bg || now - (cv._bgT || 0) > 1000) { cv._bg = bgOf(cv.parentElement); cv._bgT = now; }
     const { n, k } = getInfo(now), won = cv._end && n >= k; // the day is complete, on the page that says so
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, S, S);
-    const C = S / 2, sc = .62, R = S * .43 * sc, rot = t * .35, ptilt = .3, spin = t * .35;
+    const C = S / 2, sc = .62, R = S * .43 * sc, rot = t * .35, ptilt = .3, sway = Math.sin(t * .5) * .05, moonAt = i => Math.PI * (k < 2 ? .5 : 1.2 - 1.4 * i / (k - 1)) + sway;
     const rp = u => { const x = Math.cos(u) * .45 * S, y = Math.sin(u) * .45 * S * FLAT; return [C + x * Math.cos(TILT) - y * Math.sin(TILT), C + x * Math.sin(TILT) + y * Math.cos(TILT), Math.sin(u) < 0]; };
     const layer = front => {
       const step = S < 60 ? 3 : 1;
       if (won) { g.beginPath(); for (let i = 0; i <= 60; i++) { const [x, y] = rp((front ? 0 : Math.PI) + i / 60 * Math.PI); g.lineTo(x, y); }
         if (front) { g.strokeStyle = cv._bg; g.lineWidth = S * .023; g.stroke(); } g.strokeStyle = hex(col.red, front ? 1 : .4); g.lineWidth = S * .0085; g.stroke(); }
       else for (let i = 0; i < 120; i += step) { const [x, y, back] = rp(i / 120 * Math.PI * 2); if (back === front) continue; g.fillStyle = hex(col.ink, back ? .08 : .2); g.fillRect(x - .5, y - .5, Math.max(1, S * .006), Math.max(1, S * .006)); }
-      for (let i = 0; i < k; i++) { const u = spin + i * Math.PI * 2 / k, [x, y, back] = rp(u); if (back === front) continue;
-        const on = i < n; let sz = S * (S < 100 ? .046 : .034) * (back ? .8 : 1.1) * (won ? 1.08 : 1);
+      for (let i = 0; i < k; i++) { const u = moonAt(i), [x, y, back] = rp(u); if (back === front) continue;
+        const on = i < n; let sz = S * (S < 100 ? .046 : .034) * (back ? .92 : 1.1) * (won ? 1.08 : 1);
         if (i === pop.i) { const e = Math.max(0, Math.min(1, (now - pop.t0) / 900)); sz *= 1 + 1.2 * (1 - e) * (1 - e); if (e < 1) { g.strokeStyle = hex(col.red, .5 * (1 - e)); g.lineWidth = S * .01; g.beginPath(); g.arc(x, y, sz * (1 + 2 * e), 0, 7); g.stroke(); } }
         if (won) { g.fillStyle = cv._bg; g.beginPath(); g.arc(x, y, sz + S * .008, 0, 7); g.fill(); } // a rim of page color, so a moon stands clear of the red planet
-        g.globalAlpha = back && !won ? .55 : 1; g.beginPath(); g.arc(x, y, sz, 0, 7);
-        if (on) { g.fillStyle = col.red; g.fill(); } else { g.fillStyle = cv._bg; g.fill(); g.strokeStyle = hex(col.ink, .55); g.lineWidth = Math.max(1, S * .008); g.stroke(); }
-        g.globalAlpha = 1; }
+        g.beginPath(); g.arc(x, y, sz, 0, 7);
+        if (on) { g.fillStyle = col.red; g.fill(); } else { g.fillStyle = cv._bg; g.fill(); g.strokeStyle = hex(col.ink, .55); g.lineWidth = Math.max(1, S * .008); g.stroke(); } }
     };
     layer(false);
     g.fillStyle = cv._bg; g.beginPath(); g.arc(C, C, R * 1.02, 0, 7); g.fill();

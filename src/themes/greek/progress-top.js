@@ -12,9 +12,9 @@
   function underColumn(a, rs) {
     const k = a.getAttribute("href").replace("#prog-", ""), r = skillLead(rs.filter(r => r.g.cat === k)), em = a.querySelector("em"), skill = CATS.find(c => c.k === k).name; if (!em) return;
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; told[k] = `<b>${skill}</b><span>Not played yet</span>`; return; }
-    const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val;
-    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band && typeof laneWord === "function" ? laneWord(g, r, lanePlace(g, now, band), band).replace(/^A bit f/, "F").replace(/^A bit s/, "S").replace(/ (usual|moves)$/, "") : band ? "Steady" : r.need ? plural(r.need, "more round") : "Rating";
-    em.className = r.v === "up" || r.v === "down" ? r.v : "nil"; em.innerHTML = word;
+    const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val, side = band ? laneSide(g, lanePlace(g, now, band), band) : 0;
+    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? laneWord(r, side).replace(" so far", "") : r.need ? plural(r.need, "more round") : "Rating";
+    em.className = r.v === "up" || r.v === "down" ? r.v : side ? side > 0 ? "hi" : "lo" : "nil"; em.innerHTML = word;
     em.insertAdjacentHTML("beforebegin", `<strong>${score}</strong>`);
     told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
   }

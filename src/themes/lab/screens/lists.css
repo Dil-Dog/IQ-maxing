@@ -37,8 +37,8 @@ html:root button.cathead:focus-visible{outline:2px solid var(--red);border-radiu
 html:root button.cathead h3{margin:0;font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase}
 html:root button.cathead .more{display:flex;align-items:center;gap:8px;min-height:0;padding:0;font-size:13px;color:var(--muted)}
 html:root button.cathead .more svg{width:7px;height:12px}
-html:root .grow{position:relative;height:72px;min-height:0;padding:0 16px 0 10px;gap:12px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html:root .grow+.grow::before{content:"";position:absolute;top:0;left:98px;right:0;height:1px;background:var(--line)}
+html:root .grow{position:relative;height:76px;min-height:0;padding:0 16px 0 6px;gap:12px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html:root .grow+.grow::before{content:"";position:absolute;top:0;left:116px;right:0;height:1px;background:var(--line)}
 html:root .grow:active{background:var(--panel2)!important;transform:none}
 html:root .grow:focus-visible{outline-offset:-3px}
 html:root .grow .gn{gap:3px}

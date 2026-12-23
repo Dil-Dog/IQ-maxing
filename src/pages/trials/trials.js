@@ -134,8 +134,8 @@
     const body = done ? `<p class="tsay">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
         ${lastTry(t)}<button class="start again">Take it again</button>`
-      : open ? `<p class="tsay">One round from each skill, back to back. Reach your usual score in all six.</p>
-        ${six}<p class="tsay last">Games and targets are set when you start. Miss one and it ends. Try again any time.</p>
+      : open ? `<p class="tsay">One round from each skill, back to back. Reach your usual score in all six. One miss ends it.</p>
+        ${six}
         ${lastTry(t)}<button class="start pri">Start the trial</button>`
       : `<p class="tsay"><b class="far">${pct(P.p)}</b>The gap closes as you train. At 100% the trial opens.</p>
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}<li><span>Skills with ${GOAL.per * GOAL.lvl} rounds</span><b>${P.done}<em> of 6</em></b></li></ul>${six}
