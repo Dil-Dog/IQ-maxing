@@ -22,12 +22,26 @@ html .trail svg .head{fill:#FFF;stroke:color-mix(in srgb,var(--red) 62%,#000);st
 html:not(#m):not(#n) .trail.trail{background:var(--plate)!important}html[data-skin="greek"]:not(#m):not(#n):not(#o) .trail.trail{background:var(--board)!important}
 html[data-skin][data-scr="game"] .stage>.trail.trail .cell,html .stage>.trail .cell{border:0!important;border-radius:50%;background:none!important}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0;box-shadow:inset 0 1px 0 #FFF,0 0 0 1px rgba(23,23,40,.07),0 3px 0 #C6C6CF,0 7px 9px -3px rgba(23,23,40,.2)!important;border-radius:var(--r)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail>svg,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .cells{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);gap:0}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #050507!important}
 /* thick pucks: a polished top with a turned edge, their side under it, and the shadow where they stand */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{width:62%;height:62%;font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(14px,calc(29vw / var(--tn,5)),22px)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{top:-1px;--pk:#050507;--rim:rgba(255,255,255,.34);background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(255,255,255,.09) 62% 65%,transparent 66%),linear-gradient(#45454F,#1B1B20 82%);box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 0 var(--pk),0 5px 1px rgba(23,23,40,.4),0 9px 8px -1px rgba(23,23,40,.36);color:var(--piece-ink)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{--pk:#8B8B96;--rim:#FFF;background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(23,23,40,.12) 62% 65%,transparent 66%),linear-gradient(#FFF,#D5D5DC 82%)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail:has(.cell:nth-child(37)) .num{box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 1px rgba(23,23,40,.4),0 6px 6px -1px rgba(23,23,40,.34)}
 }
+/* ---- the rail: the numbers in order, pucks in a milled slot of the same plate; the cord joins those the line has reached ---- */
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i+i::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:14px;margin-top:-6px;box-sizing:border-box;background:var(--floor);box-shadow:inset 0 2px 1px var(--deep),0 1px 0 var(--lip)}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on+i::before{background:linear-gradient(var(--red) 0 0) 0 2px/100% 9px no-repeat,var(--floor)}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain b{position:relative;z-index:1;box-sizing:border-box;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 18px/1 var(--f-wide);background:var(--piece-bg);color:var(--piece-ink);box-shadow:var(--piece-sh)}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="8"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] b{width:29px;height:29px;font-size:13px}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i.now b{outline:3px solid var(--red);outline-offset:3px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] i.now b{outline-offset:1px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.trail+.lgrail{padding-inline:8px}
+/* the count of cells is on the readout line, the number to go to is in the rail */
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cqn{display:none}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .btn{min-height:72px;flex-direction:column;gap:6px;font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .ki{width:24px;height:24px}
+}
+@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cq{display:inline}}
+@media (max-width:699px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.lgline{display:none}}

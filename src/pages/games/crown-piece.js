@@ -9,4 +9,4 @@ const crownCasts = () => crownCasts.made = crownCasts.made || ["g", "w"].map(m =
   const svg = k.svg().replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"').replace('viewBox="0 0 240 200" preserveAspectRatio="xMaxYMid meet"', 'viewBox="38 14 164 164"');
   return `;--crown-${m}:url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }).join("");
-const CROWN_RULES = [["Own row", [3, 4, 5]], ["Own column", [1, 4, 7]], ["Own region", [0, 1, 3, 4]], ["No touching", [0, 4], 1]].map(([t, on, x]) => `<svg viewBox="0 0 28 28" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<rect class="${on.includes(k) ? x ? "t" : "s" : ""}" x="${2 + k % 3 * 8.5}" y="${2 + Math.floor(k / 3) * 8.5}" width="7" height="7" rx="1.5"/>`).join("")}</svg><small>${t}</small>`);
+const CROWN_RULES = [["row", [3, 4, 5]], ["column", [1, 4, 7]], ["region", [0, 1, 3, 4]], ["No touching", [0, 4], 1]].map(([t, on, x]) => `<svg viewBox="0 0 28 28" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<rect class="${on.includes(k) ? x ? "t" : "s" : ""}" x="${2 + k % 3 * 8.5}" y="${2 + Math.floor(k / 3) * 8.5}" width="7" height="7" rx="1.5"/>`).join("")}</svg><small>${t}</small>`);

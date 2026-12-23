@@ -1,37 +1,15 @@
 /* ABOUT THIS FILE
-   Trail and Crowns on a tall phone: a low stage, the board, a rack under it and big keys at the bottom.
-   What lies on the rack: the numbers in order (Trail), the crowns still to place (Crowns). Mate Finder has the same big keys.
-   On shorter phones there is no rack: the same row stands in the stage (stage.css). Built by makeCue() in pages/games/readouts.js. Listed by play.css.
+   Small shared things of the board games on a phone: the pictures on tool keys (.ki), the size switch that goes quiet once you have begun, and the
+   board sizes of Echo Grid, N-Back and Pairs on a tall phone. The logic games' slab, line and rail: logic-stage.css. Listed by play.css.
 */
-.rack{display:none}
 .ki{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn:has(.ki){display:flex;align-items:center;justify-content:center;gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn .ki{width:20px;height:20px}
-/* the low stage: small words and a big value side by side, the row on the right */
 /* ---- the switch keeps its place, quietly, once you have begun ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .modes{background:none;box-shadow:inset 0 0 0 1px var(--line)}html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .mode[aria-pressed="true"]{background:var(--heat0)}
-/* a very low stage: the words on the left, the four pictures alone on the right */
-@container (max-height:95px){html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules){display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules)>small{white-space:normal;line-height:18px;flex:1 1 0}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.rules) .cfoot{flex:none;width:auto;align-self:center;gap:10px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules small{display:none}}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.row:empty{display:none}
 }
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack{--k:64px;box-sizing:border-box;flex:none;display:flex;align-items:center;width:100%;height:var(--k);padding:8px;border-radius:var(--r);background:var(--well-bg);box-shadow:var(--well-sh)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rack .cfoot{height:100%;align-items:stretch}
-/* sizes: --rest is everything on the screen but the board */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.trail,.crowns,.board){--rest:463px;--bw:min(100vw - 32px,100dvh - var(--rest))!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.crowns,.board){--rest:471px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.crowns)>.rack{--k:88px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.rack{--k:72px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.row .btn{min-height:64px;font-size:17px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn:not(:only-child){font-size:15px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.row .btn{min-height:72px;flex-direction:column;gap:6px;font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.row .ki{width:24px;height:24px}
-/* a stage without a row: one small line, one big one */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rack)>.cue .cin .cking{margin-right:8px}
-/* ---- Trail: the numbers in order, joined as far as the line has got ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i+i::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:4px;margin-top:-2px;background:rgba(120,120,135,.32)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i+i:is(.on)::before{height:8px;margin-top:-4px;background:var(--red)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain b{position:relative;z-index:1;box-sizing:border-box;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px/1 var(--f-wide);background:var(--piece-bg);box-shadow:var(--piece-sh);color:var(--piece-ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain[data-n="6"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not([data-x]) .stage .chain[data-n="10"] b{width:26px;height:26px;font-size:11px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .chain i.now b{outline:3px solid var(--red);outline-offset:2px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{--rest:300px}
 /* ---- Pairs: cards of a real deck, 57 by 88 ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:274px;--ca:.62}

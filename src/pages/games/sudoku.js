@@ -53,26 +53,29 @@ G({
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
-    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button data-d="0">Erase</button><button data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button></div>`;
+    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}<span class="sdpips" aria-hidden="true">${"<i></i>".repeat(9)}</span></button>`).join("") + `<div class="tools"><button data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button data-d="0">Erase</button><button data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button></div>`;
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; runClock(stage, ctx, secs); // each hint adds 30 seconds
-    let fullPrev = new Set(), justDone = new Set();
+    let fullPrev = new Set(), justDone = new Set(), boxPrev = null; const boxOf = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), toFill = val.filter(v => !v).length;
     const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
     function draw() {
       const full = new Set(); for (let d = 1; d <= 9; d++) if (val.filter((v, i) => v === d && sol[i] === d).length === 9) full.add(d);
       justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
-      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = Math.max(0, 9 - val.filter(v => v === +b.dataset.d).length); b.dataset.left = n; b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
+      // a finished 3×3 plate settles into the frame; only one finished by this very move is seen to move
+      const flat = new Set([...Array(9).keys()].filter(b => val.every((v, i) => boxOf(i) !== b || v === sol[i]))), sinks = b => boxPrev && !boxPrev.has(b);
+      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = Math.max(0, 9 - val.filter(v => v === +b.dataset.d).length); b.dataset.left = n; $$(".sdpips i", b).forEach((p, k) => p.classList.toggle("out", k >= n)); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
       const isPeer = sel >= 0 ? peers(sel) : () => false, sv = sel >= 0 ? val[sel] : 0;
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === sel ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
-        const inner = v ? v : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
-        return `<div class="${cls}" data-i="${i}">${inner}</div>`;
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === sel ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
+        const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
+        return `<div class="${cls}" data-i="${i}"${flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
+      boxPrev = flat;
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); nb.lastChild.textContent = noteMode ? "Notes on" : "Notes"; sg.classList.toggle("noting", noteMode);
       const left = val.filter(v => !v).length;
-      if (!done) ss.innerHTML = `<b>${left} left</b> · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
+      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b> · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
