@@ -68,7 +68,7 @@ function go(hash, from) {
 }
 function buildIn(stage, base = 0.22) {
   if (!stage || reduced) return;
-  const sel = ".board,.sd,.crowns,.trail .cells,.pgrid,.pairs,.sch,.mx,.opts,.pad,.inkbtns,.tiles,.seq,.row,.todo";
+  const sel = ".board,.sd,.crowns,.trail .cells,.pgrid,.pairs,.sch,.mx,.opts,.pad,.inkbtns,.tiles,.row,.todo";
   const touched = [];
   stage.querySelectorAll(sel).forEach(box => {
     const kids = Array.from(box.children); if (!kids.length) return;

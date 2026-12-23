@@ -4,7 +4,7 @@
 */
 @media (max-width:699px){
 /* a board that can't stretch (it is square) sits in the middle of its space */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest) + var(--fold,0px));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{aspect-ratio:auto;min-height:0;height:auto}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{font-size:26px;background:var(--key)!important;border:0;box-shadow:none!important}
@@ -14,31 +14,18 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage :is(.opts,.r
 /* Matrix */
 /* shapes are graphite, so the one accent on the board is the missing cell. Where color is the rule: graphite, blue, amber */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.mx,.opts){--c1:var(--ink);--c2:#2A66D9;--c3:#E39A22}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage>:is(.mx,.opts){--c2:#6C9BF5}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--red-hi);border-color:var(--red-hi)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--red-hi);border:2px solid var(--red-hi)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:400px;padding:8px;background:var(--tile)!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts{width:100%;max-width:none;flex:1 1 0;min-height:0;max-height:300px;grid-auto-rows:minmax(0,1fr);gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button{aspect-ratio:auto;height:auto;max-height:none;box-sizing:border-box;border-width:2px;border-color:transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.no{border-color:var(--bad)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mx)>.explain{order:0;min-height:48px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mx)>.opts{order:1}
-/* Quick Math */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate{flex:1 1 0;min-height:72px;margin-top:0;border-radius:var(--r) var(--r) 0 0!important;height:auto;font-size:clamp(44px,15.5vw,64px);display:flex;align-items:center;justify-content:center;gap:12px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate:has(.mans){font-size:clamp(30px,10.4vw,44px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate .mans{color:var(--red-hi)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate~.kpad{margin-top:auto;flex:none}
 /* Series and Digit Span: the answer strip is the bottom of the plate */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.kform)>:is(.seq,.digit.plate){border-radius:var(--r) var(--r) 0 0!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform input.ans.kin{border-radius:0 0 var(--r) var(--r)!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq{flex:1 1 0;min-height:64px;align-items:center;flex-wrap:nowrap}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq span{flex:1 1 auto;min-width:0;font-size:26px;padding:12px 6px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.explain.shint)>.kform{order:1;margin-top:-12px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.digit.plate{flex:1 1 0;min-height:88px;height:auto;font-size:clamp(48px,14dvh,120px);display:flex;align-items:center;justify-content:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.digit)>.kform{order:1;margin-top:-12px;transition:opacity .2s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.digit)>.kform[hidden]{display:flex!important;opacity:.4;pointer-events:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform[hidden] input.ans.kin{background-image:none;animation:none;box-shadow:none!important}
 /* Rotation */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt .rdeg{bottom:12px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot{width:100%;flex:1;min-height:0;gap:12px;flex-direction:column}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{width:100%;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--tile)!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt svg{width:auto;height:min(86%,220px)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt>svg{width:auto;height:min(86%,220px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt rect{stroke:var(--tile)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts{width:100%;flex:none;gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{aspect-ratio:auto;height:clamp(120px,21.5dvh,182px);border:2px solid transparent}
@@ -46,43 +33,20 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{width:auto;he
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button.no{border-color:var(--bad)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtag{font-size:11px}
 /* Cube Fold */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.fnet{width:100%;box-sizing:border-box;flex:1 1 0;min-height:0;padding:16px;border:0;margin:0;align-items:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.fnet svg{width:100%;height:100%;max-height:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts{order:1;width:100%;gap:8px;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{aspect-ratio:auto;height:clamp(120px,20.6dvh,176px);border:2px solid transparent;padding:6px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button.no{border-color:var(--bad)}
 /* Ink */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkword.plate{flex:1 1 0;height:auto;margin:0;justify-content:center;font-size:clamp(48px,14.6vw,64px)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkword.plate{flex:1 1 0;height:auto;margin:0;justify-content:center;font-variation-settings:"wdth" 110;letter-spacing:-.03em;font-size:clamp(48px,17.2vw,76px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns{width:100%;flex:none;gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{height:clamp(80px,15dvh,136px);font-size:20px;border:2px solid transparent;border-radius:var(--r)!important}
 /* Word Logic */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq{width:100%;max-width:none;box-sizing:border-box;margin:auto 0;flex:0 1 auto}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq{flex:1 1 0;flex-wrap:nowrap;margin:0;justify-content:center;border-radius:var(--r);padding:16px;background:var(--tile)!important;box-shadow:none!important;gap:16px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq .w{min-height:52px;border:2px solid rgba(255,255,255,.08);font-size:clamp(18px,5vw,22px);box-sizing:border-box;border-radius:var(--r-in)}
-@media (max-height:640px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq{padding:10px 16px;gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq .w{min-height:52px}}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq b.eq{font:500 15px/1 var(--f-body,inherit);letter-spacing:0!important;color:var(--tile-muted)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq:not(.veq) .vlead{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1.05;color:var(--ink);letter-spacing:-.01em!important}
+@media (max-height:640px){}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts{order:1;width:100%;gap:8px;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button{height:clamp(56px,15.4dvh,136px);padding:0 14px;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button .k{display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button.no{border-color:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.vq.veq .w.q:not(.ok):not(.no){border:2px dashed var(--red-hi)}
-/* Unscramble */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:auto;flex:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{width:auto;height:clamp(56px,11.5dvh,96px);font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;font-size:clamp(22px,7.6vw,30px);color:var(--ink);background:var(--key)!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span.win,html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span.skp{background:#11804B!important;color:#fff}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.uslots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;align-content:center;min-height:0;box-sizing:border-box;padding:0 16px;flex:1 1 0;order:-1;margin:0;border-radius:var(--r);background:var(--tile)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.uslots i{width:auto;height:clamp(52px,10.5dvh,88px);font-size:clamp(20px,7vw,28px);border-color:transparent;background:rgba(255,255,255,.1);color:#fff}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.uslots i.f{background:#F4F4F6;color:#17171B}html.lay-d[data-scr="game"]:not([data-x]) .stage>.uslots i.cur{border-color:var(--red-hi)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{order:0;margin:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf{margin:0}html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:clamp(60px,8.4dvh,72px);font-size:17px}
-/* Symbol Code */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.ckey{width:100%;box-sizing:border-box;border-radius:var(--r);background:var(--tile);flex:none;gap:4px;padding:8px 6px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip{justify-content:center;flex:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip .cs:not(.nx){border-radius:var(--r)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin-top:0!important;gap:8px!important;max-height:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{border-radius:var(--r)!important;font-size:30px;font-weight:600;min-height:44px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button:not(.flash-bad){background:var(--key)!important;color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 /* Sudoku, Trail, Crowns */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:326px}
 
@@ -94,8 +58,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:48px;
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:372px}
 }
 @media (max-height:740px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.kform){gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.seq,.digit))>.kform{margin-top:-8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad{gap:6px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform input.ans.kin{height:44px;font-size:28px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.kform){gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad{gap:6px}
 }
 /* a small phone in a browser with its bars showing */
 @media (max-height:620px){
@@ -105,11 +68,9 @@ html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes) .gmeta:not(:has(.ch
 html.lay-d[data-scr="game"]:not([data-x]) .stage:not(:has(.les)):not(:has(.cc)){gap:8px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .btn,html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:44px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button{height:44px!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad button{height:40px!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform input.ans.kin{height:40px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:308px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.prob.plate+input.ans.kin{margin-top:-8px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:308px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:104px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:44px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:280px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip{height:72px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cstrip .cs:not(.nx){width:68px;height:68px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:288px}
 }
 }

@@ -70,15 +70,15 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button{height:clamp(44px,
 html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button.fn{font-size:20px;color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button:active,html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button.down{background:var(--line)!important}
 /* the question and what you type are one display: dark on top, light below, with a cursor waiting in it */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .plate,html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq{width:100%;max-width:none;box-sizing:border-box;border-radius:var(--r)!important;background:var(--tile)!important;margin:0;padding:0 12px;min-height:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage input.ans.kin{width:100%;height:clamp(52px,8.4dvh,72px);box-sizing:border-box;border:0;border-radius:var(--r)!important;background:var(--panel);font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;padding:0 12px;caret-color:var(--red);box-shadow:inset 0 0 0 2px var(--tile)!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage input.ans.kin:placeholder-shown{caret-color:transparent;background-image:linear-gradient(var(--red),var(--red));background-position:50%;background-size:3px 32px;background-repeat:no-repeat;animation:kcur 1.1s steps(1) infinite}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:none;box-sizing:border-box;border-radius:var(--r)!important;background:var(--tile)!important;margin:0;padding:0 12px;min-height:0}
 @keyframes kcur{50%{background-size:0 32px}}
-html.lay-d[data-scr="game"]:not([data-x]) .stage input.ans.kin.flash-bad{box-shadow:inset 0 0 0 3px var(--bad)!important}
 }
 @include themes/lab/screens/play-boards.css
 @include themes/lab/screens/play-cue.css
 @include themes/lab/screens/play-plates.css
+@include themes/lab/screens/question-box.css
+@include themes/lab/screens/word-and-code.css
+@include themes/lab/screens/round-chrome.css
 @include themes/lab/screens/materials.css
 @include themes/lab/screens/stage.css
 @include themes/lab/screens/boards-lamps.css

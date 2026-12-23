@@ -41,12 +41,8 @@ html .status{font-size:12px!important}
 html .explain{font-size:14px!important}
 html .combo{font-size:12px!important}
 /* 7. one clear main button */
-
-
 html .stage .btn.pri{min-height:44px;padding-inline:24px}
-html .ckey,html .seq,html .cstrip .cs,html .cstrip .cs.nx,html .cpad button,:root[data-theme="dark"] .ckey,:root[data-theme="dark"] .seq{box-shadow:none!important}
+html .ckey,html .cstrip .cs,html .cstrip .cs.nx,html .cpad button,:root[data-theme="dark"] .ckey{box-shadow:none!important}
 html .cpad button{background:#1C1C21!important;border-radius:var(--r-s)!important}
 :root[data-theme="dark"] .cpad button{background:#26262C!important}
 html .pnot button{border-radius:var(--r-s)!important;padding:0 12px!important}
-
-

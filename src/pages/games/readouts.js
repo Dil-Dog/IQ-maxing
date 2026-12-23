@@ -2,11 +2,13 @@
    What a round shows while you play: roundClock() writes the seconds left at the front of the status line and
    shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the stage above a board, which says what to do now ("Find 7", "Your turn").
    Looks: themes/lab/screens/stage.css.
+   Its two parts: the question's display (question-box.js) and the difficulty switch that folds away (fold-switch.js).
 */
 function roundClock(stage, left, total) {
   const line = $(".rushbar span,.status", stage), bar = $(".timerbar i", stage);
   if (line) line.dataset.clock = fmtTime(Math.max(0, left));
-  if (bar) bar.style.width = (left / total * 100) + "%";
+  if (bar) { bar.style.width = (left / total * 100) + "%"; bar.parentNode.classList.toggle("last", left <= 10); }
+  if (line) line.classList.toggle("last", left <= 10); // the last ten seconds turn red
 }
 // a game whose best is a time shows that time counting up, first on the line. secs() = the seconds so far, with any penalty
 function runClock(stage, ctx, secs) {
@@ -35,3 +37,5 @@ function makeCue(status) {
   };
   return cue;
 }
+@include pages/games/question-box.js
+@include pages/games/fold-switch.js

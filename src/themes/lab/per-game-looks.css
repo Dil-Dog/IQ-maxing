@@ -20,24 +20,13 @@ html .plate::after{content:"";position:absolute;left:14px;top:12px;width:6px;hei
 .kpad button.fn{font-size:18px;color:#A9A9B2}
 .kpad button.go{background:var(--red);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.45),0 8px 14px rgba(var(--red-rgb),.3)}
 .kpad button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-html input.ans.kin{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;letter-spacing:.04em;caret-color:transparent;height:58px}
 @media (max-height:700px){.kpad button{height:46px}.kpad{gap:6px}}
 /* Series: dark strip with gap marks */
-html .seq{background:linear-gradient(170deg,var(--plate1),var(--plate2));padding:12px 14px;border-radius:18px;gap:16px;box-shadow:0 18px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)}
-html .seq span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#F4F4F6;box-shadow:none;position:relative;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:800;padding:8px 10px;min-width:1.9em;display:flex;align-items:center;justify-content:center;line-height:1}
-html .seq span+span::before{content:"";position:absolute;left:-12px;top:50%;width:8px;height:2px;border-radius:1px;background:var(--red);opacity:.7}
-html .seq span.q{border:2px dashed var(--red);color:var(--red-hi);background:rgba(var(--red-rgb),.1)}
-html .seq span.q.ok{border-color:#2FBF7A;color:#2FBF7A;background:rgba(47,191,122,.12)}
-html .seq span.ga{box-shadow:inset 0 -3px 0 var(--red)}html .seq span.gb{box-shadow:inset 0 -3px 0 #8A8A92}
-@media (max-width:420px){html .seq{gap:12px;padding:10px}html .seq span{font-size:20px;padding:7px 6px}html .seq span+span::before{left:-10px;width:6px}}
+@media (max-width:420px){}
 /* Quick Math and Ink: the problem sits on a plate */
-html .prob.plate{color:#F4F4F6;padding:22px 26px;box-sizing:border-box;min-width:min(86vw,320px);text-align:center}
 html .inkword.plate{width:min(92vw,380px);height:130px;justify-content:center;padding:0 14px}
 @media (min-width:1000px){html .inkword.plate{font-size:62px}} /* YELLOW fits its plate on a computer */
-html .prob.plate .mans{color:#FF6B70}
 /* Digit Span display */
-html .digit.plate{width:min(80vw,280px);height:150px;justify-content:center;font-size:104px;color:#F4F4F6;text-shadow:0 0 22px rgba(255,255,255,.22)}
-html .digit.plate:empty::before{content:"";width:46px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
 /* Trail: solid red path, glowing tip, solid walls */
 html .trail svg polyline,html .trail svg .seg{stroke-width:36;opacity:1}
 html .trail svg polyline{filter:drop-shadow(0 3px 4px rgba(var(--red-rgb),.35))}
@@ -77,13 +66,8 @@ html .tiles span{width:50px;height:58px;font-size:26px;border-bottom:0;box-shado
 html .tiles span:active{transform:translateY(3px);box-shadow:0 2px 0 var(--key-edge),0 4px 8px rgba(0,0,0,.2)}
 html .tiles span.used{opacity:.2;transform:translateY(4px) scale(.94);box-shadow:none}
 html .tiles span.win,html .tiles span.skp{box-shadow:0 5px 0 #0B5E37,0 10px 16px rgba(0,0,0,.2);background:linear-gradient(175deg,#1FAA69,#11804B)}
-.uslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:52px;cursor:text}
-.uslots i{font-style:normal;width:40px;height:50px;border-radius:10px;border:2px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:22px;text-transform:uppercase;color:var(--ink);transition:border-color .15s,transform .15s}
-.uslots i.f{border-color:var(--ink);animation:slotin .18s cubic-bezier(.3,1.4,.5,1)}
-.uslots i.cur{border-color:var(--red);border-style:dashed}
 @keyframes slotin{from{transform:scale(.6)}}
-input.ans.uin{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
-@media (max-width:420px){html .tiles span{width:42px;height:52px;font-size:22px}.uslots i{width:34px;height:44px;font-size:19px}}
+@media (max-width:420px){html .tiles span{width:42px;height:52px;font-size:22px}}
 /* Word Logic: the analogy as one equation */
 html .vq.veq{flex-direction:column;gap:10px;padding:16px 18px;border-radius:20px;background:linear-gradient(170deg,var(--plate1),var(--plate2));box-shadow:0 18px 34px rgba(0,0,0,.18);width:min(92vw,440px)}
 html .vq.veq .vp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
@@ -139,10 +123,7 @@ html .cstrip .cs svg{width:74%;stroke-width:3}
 html .cstrip{height:124px}
 html .cpad button{background:linear-gradient(175deg,var(--key1),var(--key2));color:var(--key-ink);border:0;box-shadow:0 4px 0 var(--key-edge),0 8px 14px rgba(0,0,0,.18);height:54px}
 html .cpad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--key-edge)}
-@media (prefers-reduced-motion:reduce){.uslots i.f{animation:none}}
-
-:root[data-theme="dark"] .plate,:root[data-theme="dark"] .seq,:root[data-theme="dark"] .vq.veq,:root[data-theme="dark"] .ckey{box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12)}
-
+@media (prefers-reduced-motion:reduce){}
+:root[data-theme="dark"] .plate,:root[data-theme="dark"] .vq.veq,:root[data-theme="dark"] .ckey{box-shadow:0 18px 34px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.12)}
 .kpad button svg{width:26px;height:26px}
 html .skt b{font-variation-settings:"wdth" 100;letter-spacing:0;font-size:clamp(10px,3.2vw,13px);text-overflow:clip}
-
