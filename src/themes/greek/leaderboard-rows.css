@@ -31,3 +31,11 @@ html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:33px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:16px}
 
 html[data-skin]:not(#x) :is(.pdc,.tds b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}
+/* a short phone: what to play next comes straight under the podium, whole above the tab bar; the six scores follow it */
+@media (max-width:699px) and (max-height:740px){
+html[data-skin]:not(#x) :has(>.podbox){display:flex;flex-direction:column}html[data-skin]:not(#x) .podbox{display:contents}
+html[data-skin]:not(#x) .podbox>.tdplate{order:2;margin-top:12px}html[data-skin]:not(#x) .podbox~.tdrows{order:3}html:root[data-skin="greek"]:not(#x) .podbox~.lbstep{margin-top:4px;min-height:72px}
+html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-bottom:10px}html[data-skin]:not(#x) .pod{margin-top:0;--room:72px}
+}
+/* the picture on the key never makes it taller, so the key stays clear of the tab bar's middle button */
+html:root[data-skin="greek"]:not(#x) .lbstep .gart{width:88px;height:72px;margin:-4px 0}

@@ -32,9 +32,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* Number Hunt: a number found sinks into the board and dims, as clearly as in Lab */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sch button.done{background:#E9E5DA!important;box-shadow:inset 0 2px 0 #CFC7B6!important;color:#6E675A!important;text-shadow:none}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sch button.done{background:#14161B!important;box-shadow:inset 0 2px 0 #000!important;color:#A6A08F!important}
-/* Pairs: backs of the same dark fired clay as the pads, the laurel painted on; marble faces */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .pairs .bk{background:url("data:image/svg+xml,{{svg-url assets/greek/wreath-clay.svg}}") center/min(74%,96px) no-repeat,var(--pad)!important;border:0!important;border-radius:var(--r)!important;box-shadow:inset 0 0 0 5px var(--tile),inset 0 0 0 6px #62758A,0 4px 0 var(--side)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .pairs .fr{background:var(--key-bg)!important;border:0!important;border-radius:var(--r)!important;box-shadow:var(--key-sh)!important}
 /* N-Back: squares to watch, cut into the same slab as the words */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.cue{border-radius:var(--r) var(--r) 0 0!important;box-shadow:var(--disp-up)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{box-shadow:var(--disp-low)!important}
@@ -50,3 +47,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{padding:12px!important;box-shadow:var(--disp-sh)!important;background:var(--tile)!important;border-radius:var(--r)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button{border-radius:var(--r-in)!important}}
 /* a low slab has no room for the band over its words */
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--tile)!important}}
+/* Ink: the four words as heavy and tight as Word Logic's. Rotation: the cubes of an answer are cut from the marble of the other games, also in the dark */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .inkbtns>button{font-weight:900!important;font-size:min(25px,6.4vw)!important;letter-spacing:0!important}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ropts>button:not(.ok,.no) rect{fill:#F2EDE2}

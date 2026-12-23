@@ -15,6 +15,8 @@ html[data-skin]:not(#x) .trc .gap img{width:auto;height:100%;left:50%;transform:
 html[data-skin]:not(#x) .trc .say{display:block;min-height:0;text-align:left}
 @media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x) .trc .gap{aspect-ratio:361/196}html[data-skin]:not(#x) .trc .tin{gap:20px;padding:24px 20px 20px}html[data-skin]:not(#x) .trc .say{font-size:17px}html[data-skin]:not(#x) .trc .six .cico{width:42px;height:42px}html[data-skin]:not(#x) .trc .six span{font-size:13px}html[data-skin]:not(#x) .trghost{height:64px}}
 html[data-skin]:not(#x) .trc .start{border-radius:12px;background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
+/* the stair up to the reward is marble, in the shade at its foot (drawn in pages/trials/path.js) */
+html[data-skin]:not(#x):not(#y) .tpath{--fr1:#EDE6D6;--fr2:#857A64;--tr:#FFFDF6;--ri:#BDB199;--lp:#FFF}html[data-skin][data-theme="dark"]:not(#x):not(#y) .tpath{--fr1:#CFC6B3;--fr2:#5E5544;--tr:#EFE8D9;--ri:#978B74}
 /* the reward's picture stands on the plate's edge, not over it */
 html[data-skin]:not(#x):not(#y) .trc .pv{margin-bottom:5px}
 html[data-skin]:not(#x):not(#y) .trc .pv .tp{box-shadow:0 0 0 2px #F4F4F6,0 0 0 4px #313B45}
