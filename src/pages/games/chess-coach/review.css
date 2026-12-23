@@ -40,7 +40,7 @@
 /* v47: checkmate looks like Mate Finder */
 .cc .pc.mated{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7;transition:none}
 .cc .pc.mated.anim{animation:cctopple .7s cubic-bezier(.5,0,.3,1) backwards}
-@keyframes cctopple{0%{transform:none;opacity:1}30%{transform:rotate(-14deg) translateY(-4px)}60%{transform:rotate(10deg)}100%{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7}}
+@keyframes cctopple{0%{transform:none}30%{transform:rotate(-14deg) translateY(-4px)}60%{transform:rotate(10deg)}}
 /* v42: no re-entrance animation when coach screens or the board redraw (this caused the dark flash) */
 .stage>.cc,.stage-in>.cc{animation:none!important}
 .cc .board,.stage-in .cc .board{animation:none!important}

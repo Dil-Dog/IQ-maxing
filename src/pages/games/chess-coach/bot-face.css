@@ -9,8 +9,8 @@ html[data-theme="dark"] .bface{--d0:#7A7A87;--d1:#3E3E48}
 html[data-skin="greek"] .bface{color:#E0A93E;--eye:#2B3440;--d0:#7C8FA6;--d1:#3C4A5B;--s0:#FFFDF6!important;--s1:#EFE8DA!important;--s2:#C3B69D!important;--s3:#85775F!important;--h0:#C99C62!important;--h1:#96683A!important;--h2:#573A1E!important;--c0:#8295AB!important;--c1:#566980!important;--c2:#2F3B49!important}
 html[data-skin="greek"] .bface.hd{--h0:#66788C!important;--h1:#36424F!important;--h2:#1D252E!important}
 html[data-skin="greek"] .bface.hg{--h0:#F6F0E3!important;--h1:#CFC5B1!important;--h2:#998C74!important}
-/* the Greek mirror is bronze */
-html[data-skin="greek"] .bface.mirror{--mr0:#E8BE84;--mr1:#A8763F;--mr2:#74491F;--mr3:#A8763F;--mh0:#74491F;--mh1:#E0B274;--mh2:#9A6832;--mh3:#5E3A18}
+/* Mirror: graphite, and bronze in Greek */
+html:not([data-skin="greek"]) .fmb,html[data-skin="greek"] .fms{display:none}
 /* in a game the face fills its disc, without the rating ring */
 .cc-play .ccav:not(.me)>svg:not(.bface){display:none}
 .cc-play .ccav .bface{top:0;left:0;width:100%;height:100%}

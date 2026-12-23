@@ -4,7 +4,7 @@ from PIL import Image,ImageFilter
 d,N,S=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);tot=0
 EDGE={'w':((42,42,54),.7,1),'b':((9,9,12),.3,1)} # colour, width in units, strength
 for c in 'wb':
-  for t in 'pnbrqk':
+  for t in (sys.argv[4] if len(sys.argv)>4 else 'pnbrqk'):
     a=np.frombuffer(open(f'{d}/{c}{t}.rgba','rb').read(),np.uint8).reshape(N,N,4).astype(float)
     col,w,k=EDGE[c];r=int(round(w*N/45));m=Image.fromarray(a[...,3].astype(np.uint8))
     big=m

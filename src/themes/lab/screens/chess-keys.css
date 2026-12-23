@@ -36,7 +36,3 @@ html:not([data-skin="greek"]) .les .status.good{color:var(--good)}
 /* the coach's helmet stands on the glass itself, with a little more light on its edge */
 html:not([data-skin="greek"]) :is(.cc-play,.les,.cc-rev) .ccoach-av{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
 html:not([data-skin="greek"]) :is(.cc-play,.les,.cc-rev) .ccoach-av svg{width:124%;height:124%;margin:-4% -12% -20% -22%;flex:none;overflow:visible}
-html:not([data-skin="greek"]) .ccface linearGradient stop{stop-color:#777783}
-html:not([data-skin="greek"]) .ccface linearGradient stop:nth-child(2){stop-color:#3C3C45}
-html:not([data-skin="greek"]) .ccface linearGradient stop:nth-child(3){stop-color:#202026}
-html:not([data-skin="greek"]) .ccface>path[stroke="#5C5C66"]{stroke:#8A8A97}

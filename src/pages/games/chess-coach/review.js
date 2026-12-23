@@ -158,8 +158,10 @@
       function startRetry() {
         const gpos = new Chess(fens[at]), bd = $("#ccb", stage), idx = at; let selq = null, tries = 0;
         const rv = $("#ccrv", stage), keyRow = $("#ccretry", stage), over = () => { keyRow.innerHTML = ""; bd.onclick = null; $(".cc-step", stage).classList.remove("try"); };
-        $(".cc-step", stage).classList.add("try"); rv.className = "ccoach rv in"; $(".ctxt", rv).innerHTML = `<p class="hd"><b>Your move</b></p><p>You played ${sans[idx]} here. Find something better.</p>`;
-        keyRow.innerHTML = `<button class="rvk out" data-s="show">Show me</button>`;
+        // the mark of the old move steps aside: the coach asks, then a mark for the move you try
+        const mark = k => { rv.firstElementChild.outerHTML = k ? clsMark(k, true).replace(/title="[^"]*" role="img" aria-label="[^"]*"/, 'aria-hidden="true"') : coachAv; };
+        mark(); $(".cc-step", stage).classList.add("try"); rv.className = "ccoach rv in"; $(".ctxt", rv).innerHTML = `<p class="hd"><b>Your move</b></p><p>You played ${sans[idx]} here. Find something better.</p>`;
+        keyRow.innerHTML = `<button class="rvk out" data-s="show">Show me</button>`; rvFit(rv);
         const redraw = () => ccBoard(bd, gpos, you === "b", null, [], null, selq);
         redraw(); ccDrag(bd, () => selq);
         bd.onclick = async e => {
@@ -172,14 +174,15 @@
               if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: gpos.fen(), hist: fens.slice(0, idx + 1), ms: 500, depth: 12 }); const lossW = ccWin(ccCp(R.sc[idx])) - ccWin(ccCp(-r.score)); ok = lossW < 5; }
               if (!live() || at !== idx) return;
               const msg = $(".ccoach.rv .ctxt p:nth-child(2)", stage);
-              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; over(); rvFit(rv); }
-              else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; if (tries >= 2) { showBest(); return; } ctx.t(() => { gpos.undo(); if (at === idx && bd.onclick) redraw(); }, 650); }
+              const k = ok ? u === R.best[idx] ? "best" : "fine" : "miss"; mark(k);
+              if (ok) { SFX.p("mate.mate"); ccBoard(bd, gpos, you === "b", { from: u.slice(0, 2), to: u.slice(2, 4) }, [], { sq: u.slice(2, 4), k }); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; over(); rvFit(rv); }
+              else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; rvFit(rv); if (tries >= 2) { showBest(); return; } ctx.t(() => { gpos.undo(); if (at === idx && bd.onclick) redraw(); }, 650); }
               return;
             }
           }
           selq = p && p.color === gpos.turn() ? (selq === sq ? null : sq) : null; redraw();
         };
-        function showBest() { const b = R.best[idx]; ccBoard(bd, new Chess(fens[idx]), you === "b", null, [{ f: b.slice(0, 2), t: b.slice(2, 4), c: "var(--good)" }]); $(".ccoach.rv .ctxt p:nth-child(2)", stage).innerHTML = `The move was <b>${ccSan(fens[idx], b)}</b>. ${R.why[idx] || ""}`; over(); rvFit(rv); }
+        function showBest() { const b = R.best[idx]; ccBoard(bd, new Chess(fens[idx]), you === "b", null, [{ f: b.slice(0, 2), t: b.slice(2, 4), c: "var(--good)" }]); $(".ccoach.rv .ctxt p:nth-child(2)", stage).innerHTML = `The move was <b>${ccSan(fens[idx], b)}</b>. ${R.why[idx] || ""}`; mark(); over(); rvFit(rv); }
         stage.rvShow = showBest;
       }
       summary();
