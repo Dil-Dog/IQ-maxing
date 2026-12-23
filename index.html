@@ -2767,7 +2767,7 @@ function runClock(stage, ctx, secs) {
 }
 // The stage: the dark display above a board. One small line, one big value, and a row at its foot that fills as the round goes on.
 // cue(small, big, "good" or "bad") sets the words: a number shows huge, words a step smaller.
-// cue.foot(kind, n, k => [class, inside, style]) draws the row: "ticks", "lamps", "sockets" or "slots". Only what changed is redrawn.
+// cue.foot(kind, n, k => [class, inside, style]) draws the row: "ticks", "lamps", "sockets" or "moves". Only what changed is redrawn.
 function makeCue(status) {
   const el = document.createElement("div"); el.className = "cue"; status.insertAdjacentElement("afterend", el);
   el.innerHTML = `<div class="cin"><small></small><b></b><div class="cfoot" aria-hidden="true"></div></div>`;
@@ -2876,7 +2876,7 @@ G({
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
     function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); slots(); }
     const mover = (tail = "to move") => `<i class="cking"><svg viewBox="0 0 45 45">${PSVG[game.turn() + "k"]}</svg></i>${game.turn() === "w" ? "White" : "Black"} ${tail}`;
-    const slots = () => cue.foot("slots", P.n, k => notes[k] ? [notes[k].bad ? "bad" : "on", notes[k].t] : [k === step ? "now" : "", String(k + 1)]);
+    const slots = () => cue.foot("moves", P.n, k => notes[k] ? [notes[k].bad ? "bad" : "on", notes[k].t] : [k === step ? "now" : "", String(k + 1)]);
     function buttons(list) {
       const B = { hint: `<button class="btn" data-a="hint">Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
@@ -16455,11 +16455,11 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets svg{width:min(78%,40px
 html[data-theme="dark"] .sockets svg{color:#FFF!important}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage .sockets i:not(.on){background:color-mix(in srgb,var(--rc) 55%,#101013)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.bad{box-shadow:0 0 0 2px #17171B,0 0 0 5px var(--bad)}
 /* slots: one for each of your moves. The move made is written in */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots{gap:8px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i{flex:1 1 0;max-width:120px;height:44px;border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f-body);color:var(--tile-muted);white-space:nowrap}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i.now{box-shadow:inset 0 0 0 2px var(--red-hi);color:var(--tile-ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i.on{background:linear-gradient(#FFF,#E4E4E9);color:#17171B;box-shadow:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i.bad{background:none;box-shadow:inset 0 0 0 2px #FF8E92;}html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i.bad::before{content:"";width:16px;height:16px;background:linear-gradient(45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves{gap:8px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{flex:1 1 0;max-width:120px;height:44px;border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f-body);color:var(--tile-muted);white-space:nowrap}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.now{box-shadow:inset 0 0 0 2px var(--red-hi);color:var(--tile-ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.on{background:linear-gradient(#FFF,#E4E4E9);color:#17171B;box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad{background:none;box-shadow:inset 0 0 0 2px #FF8E92;}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad::before{content:"";width:16px;height:16px;background:linear-gradient(45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cking{display:inline-block;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#B9B9C3;vertical-align:-6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cking svg{display:block;width:20px;height:20px;margin:2px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.caught) b.num{font-size:clamp(36px,30cqh,64px)}
 /* caught: a pair you found is laid in the tray */
@@ -16473,8 +16473,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .cin{display:flex;align-items:c
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:min(44px,60cqh);line-height:1}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot{flex:1 1 0;width:auto;min-width:0;justify-content:flex-end}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty)>small{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i{height:40px}html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i{height:36px;max-width:76px;font-size:13px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.slots)>small{order:1;font-size:13px;line-height:17px;white-space:normal;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.slots)>small:has(.cking){order:0;font-size:0;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.slots) .cking{margin:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .slots i:not(.on,.bad){max-width:36px}html.lay-d[data-scr="game"]:not([data-x]) .stage .slots[data-n="3"]{gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage .slots[data-n="3"] i{font-size:11px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin:has(.slots)>small{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i{height:40px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{height:36px;max-width:76px;font-size:13px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small{order:1;font-size:13px;line-height:17px;white-space:normal;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small:has(.cking){order:0;font-size:0;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves) .cking{margin:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i:not(.on,.bad){max-width:36px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"]{gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"] i{font-size:11px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin:has(.moves)>small{display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks)>small{white-space:normal;flex:1 1 0;font-size:13px;line-height:17px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue:not(.rule) .cin:has(.marks)>small{order:1}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks){flex-wrap:wrap;align-content:center;gap:8px 14px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks) .cfoot{order:2;flex:none;width:100%}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot :is(i,svg){animation:none;transition:none}}

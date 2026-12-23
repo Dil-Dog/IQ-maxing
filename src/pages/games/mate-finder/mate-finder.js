@@ -48,7 +48,7 @@ G({
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
     function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); slots(); }
     const mover = (tail = "to move") => `<i class="cking"><svg viewBox="0 0 45 45">${PSVG[game.turn() + "k"]}</svg></i>${game.turn() === "w" ? "White" : "Black"} ${tail}`;
-    const slots = () => cue.foot("slots", P.n, k => notes[k] ? [notes[k].bad ? "bad" : "on", notes[k].t] : [k === step ? "now" : "", String(k + 1)]);
+    const slots = () => cue.foot("moves", P.n, k => notes[k] ? [notes[k].bad ? "bad" : "on", notes[k].t] : [k === step ? "now" : "", String(k + 1)]);
     function buttons(list) {
       const B = { hint: `<button class="btn" data-a="hint">Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
