@@ -46,7 +46,7 @@ html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks{grid-auto-rows:minmax(118px,au
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks .pk{aspect-ratio:auto;min-height:0}
 }
 /* six tiles of one height. In each the icon stands under the band on the left edge of the words, and the words stand on the bottom edge as one group */
-@media (min-height:800px) and (max-width:899px){html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks{grid-template-rows:none!important;grid-auto-rows:136px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks~*{margin-top:-8px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) :is(.browse,.dkey){min-height:0;height:53px;padding-block:4px 6px}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey{gap:2px;transform:none}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey>:first-child{zoom:.8}}
+@media (min-height:800px) and (max-width:899px){html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks{grid-template-rows:none!important;grid-auto-rows:134px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks~*{margin-top:-8px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) :is(.browse,.dkey){min-height:0;height:53px;padding-block:4px 6px}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey{gap:2px;transform:none}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey>:first-child{zoom:.8}}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) svg.gico{width:32px!important;height:32px!important;margin:-1px 0 auto -3px!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) .pcat{line-height:14px;margin:0 0 2px}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) b{line-height:15px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) .pst{margin:4px 0 0;line-height:15px}
 /* a short phone: a lower picture, so the second row of games is in sight */
@@ -67,3 +67,4 @@ html[data-skin]:not(#x):not(#y) .skt b{font-size:11.5px!important}
 html[data-skin]:not(#x) .grow.big .gn b{font-size:14px}
 html[data-skin]:not(#x) .sksub{flex-wrap:wrap;height:auto;gap:0 12px;padding-block:8px}
 }
+@include themes/greek/today-tiles.css

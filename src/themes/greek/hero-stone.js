@@ -3,6 +3,12 @@
    the drawing set and draws again the pictures already on the page. greek.js calls it when the look changes, and lists this file.
    It also casts the gold crown you place in Crowns, once, as a picture in --crown-gold (used by play-props.css).
 */
+// Greek pots are fired clay: in these pictures the slate parts are clay instead
+const HERO_CLAY = [[78, 32, 15], [122, 52, 25], [168, 76, 38], [200, 102, 56], [220, 128, 80], [238, 164, 118]];
+["nback", "sequence", "coding", "pairs", "verbal", "math", "series", "span", "schulte", "sudoku", "matrix", "rotate"].forEach(id => {
+  const draw = HERO_SCENES[id]; if (!draw) return;
+  HERO_SCENES[id] = () => { const slate = HERO_STONE.g; HERO_STONE.g = HERO_CLAY; try { return draw(); } finally { HERO_STONE.g = slate; } };
+});
 function goldCrown() {
   HERO_STONE.o = [[128, 86, 24], [166, 115, 34], [207, 152, 50], [236, 189, 80], [250, 218, 122], [255, 241, 188]]; // gold, dark to light
   const k = heroKit({ yaw: 0, pitch: 22, cx: 120, cy: 150, zoom: 1.3 }); hCrown(k, 0, 0, 0, 40, "o", 1.15);

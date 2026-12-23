@@ -7,20 +7,24 @@
 /* the materials of each board: --slab is the body, --slab-lo its edge */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--slab-lo:var(--terra-lo)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.crowns,.crowns+.lgrail,.board,.board+.lgrail){--slab:var(--glaze)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail){--slab:var(--tplate);--tplate:#C96A3D;--floor:#1E1C1F;--deep:#0A0A0C;--lip:#E9A27D;--bar:#F1E4CC;--bar-cap:#F1E4CC;--bar-hi:#FFFDF6;--bar-lo:#8C7B5C;--piece-bg:linear-gradient(#F6F2E9,#F6F2E9);--piece-ink:#1B1C21;--piece-sh:inset 0 2px 0 #FFFEFA,0 3px 0 #A99D86}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail){--tplate:#9A4C28;--floor:#0B0C0F;--deep:#000;--lip:#C07A55;--bar:#D9CCB4;--bar-cap:#D9CCB4;--bar-hi:#F4EBD8;--bar-lo:#6E6048;--piece-bg:linear-gradient(#E4DCCB,#E4DCCB);--piece-sh:inset 0 2px 0 #F6F1E6,0 3px 0 #847A66}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail){--slab:var(--tplate);--tplate:#C96A3D;--floor:#8E4422;--deep:#5C2811;--lip:#E9A27D;--bar:#F1E4CC;--bar-cap:#F1E4CC;--bar-hi:#FFFDF6;--bar-lo:#8C7B5C;--piece-bg:linear-gradient(#F6F2E9,#F6F2E9);--piece-ink:#1B1C21;--piece-sh:inset 0 2px 0 #FFFEFA,0 3px 0 #A99D86}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail){--tplate:#9A4C28;--floor:#5A2A14;--deep:#331407;--lip:#C07A55;--bar:#D9CCB4;--bar-cap:#D9CCB4;--bar-hi:#F4EBD8;--bar-lo:#6E6048;--piece-bg:linear-gradient(#E4DCCB,#E4DCCB);--piece-sh:inset 0 2px 0 #F6F1E6,0 3px 0 #847A66}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#CF7443;--rg1:#EFC25A;--rg2:#C3D08A;--rg3:#47806E;--rg4:#D5ECEA;--rg5:#6C94CC;--rg6:#BFA4D0;--rg7:#E39A9C}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#A85428;--rg1:#B99232;--rg2:#7E9445;--rg3:#24594A;--rg4:#86B0B0;--rg5:#3B62A0;--rg6:#8C74B0;--rg7:#C07A78}
 @media (max-width:699px){
+/* Trail's numbers are marble pucks: a lit top edge, a stone side */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les))>.trail .cell:not(.on) .num{box-shadow:inset 0 2px 0 #FFFEFA,inset 0 calc(-1*var(--th,4px)) 0 #BDB097,0 0 0 2px rgba(60,28,12,.4)!important}
 /* the frame: rim on both sides, edge below; the band stands on top of it where there is height for it */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board){overflow:visible!important;box-shadow:0 0 0 2px var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}
+/* Mate Finder: no rim between the line and the board, they are one frame */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.board{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd{position:relative;border:0!important;padding:0!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c.k1:first-child{border-top-left-radius:10px}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.trail{border:0!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.trail.trail{background:var(--tplate)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board{border-color:var(--glaze)!important;background:var(--glaze)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board .sq:nth-child(n) .coord{color:#E4DCCB;opacity:1}
 }
 @media (max-width:699px) and (min-height:780px){
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.crowns,.board){border-radius:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.crowns,.board){border-radius:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.board{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd{border-radius:0 0 var(--r) var(--r)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c:nth-child(73){border-bottom-left-radius:var(--r)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c:nth-child(81){border-bottom-right-radius:var(--r)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.lgrail{border:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 2px 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 var(--edge) 0 2px var(--slab-lo)!important}

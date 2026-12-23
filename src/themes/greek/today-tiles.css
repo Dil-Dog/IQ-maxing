@@ -1,0 +1,27 @@
+/* ABOUT THIS FILE
+   Greek theme: Today's five small tiles. One still to play is a raised slab with the game's object standing on it (heroArt() in clay, marble,
+   blue and gold); a finished one is let into the page, the same object carved out of its own green stone, today's score under it.
+   With all six done the objects stand up again. Placing of the slab itself: frieze.css, which lists this file.
+*/
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk>.gart{--hero-acc:#1F5FB8}
+/* the slabs stand on the page: a lit top edge, a thick front, a shadow right under it */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:nth-child(n){box-shadow:inset 0 -5px 0 var(--c-edge),0 3px 3px -1px rgba(24,40,20,.34)!important}
+/* the object takes all the room above the words, in front of the key band, and is cut off by the slab's edges */
+html[data-skin]:not(#x):not(#y) .h2x .pk>.gart{flex:1 1 0;position:relative;box-sizing:border-box;width:calc(100% + 24px);min-height:0;height:auto;margin:-12px -12px 3px;overflow:hidden;pointer-events:none}
+html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px 12px 0 8px!important;transform:none!important;width:calc(100% - 20px)!important;height:calc(100% - 5px)!important;overflow:visible;-webkit-mask:none;mask:none}
+/* a chessboard is wider than the slab: it runs from edge to edge */
+html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart:is(.ha-mate,.ha-coach){scale:1.12;translate:0 -1%}
+/* the blue tick keeps its corner */
+html[data-skin]:not(#x):not(#y) .h2x .pk.done>.gart .hart:not(.ha-mate,.ha-coach){translate:-9px 3px}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:not(.nx):is([data-g="nback"],[data-g="sequence"])>.gart{--hero-acc:#E9B843}
+html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
+/* finished: sunk, the object carved in relief. The drawing only lends its light and shade, the color stays the stone's */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){box-shadow:inset 0 4px 0 var(--c-edge),inset 0 0 0 1px rgba(20,60,10,.35),0 1px 0 rgba(255,255,255,.7)!important}
+html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){box-shadow:inset 0 4px 0 var(--c-edge),0 1px 0 rgba(255,255,255,.16)!important}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.done .pst{line-height:20px;margin-top:2px}
+html[data-skin]:not(#x):not(#y) .h2x .pk.done .pst em{font:800 21px/20px "Cinzel",Georgia,serif;color:#fff}
+html[data-skin]:not(#x) .h2x:not(.six) .pk.done>.gart{mix-blend-mode:luminosity;filter:grayscale(1) contrast(.42) brightness(.92) drop-shadow(0 -1px 0 #1c1c1c) drop-shadow(0 1px 0 #b4b4b4)}
+html[data-skin]:not(#x):not(#y) .h2x .pk.done[data-g="nback"] .pst em{font-size:16px;text-transform:lowercase;font-family:var(--f-body)}

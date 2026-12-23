@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: switching on and off, icons, reward sheet.
 */
+@include themes/greek/hero-stone.js
 /* Greek theme (Dylan 2026-11-29): the Trial 01 reward. Locked until S().trials.g1.done; Settings > Theme switches Lab/Greek
    (saved as S().skin); the Trials reward button opens a preview before it's won. Skin = CSS on html[data-skin="greek"]. */
 (() => {
@@ -92,4 +93,3 @@
 })();
 
 @include themes/greek/progress-top.js
-@include themes/greek/hero-stone.js

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear, on two of Today's tiles (a sprig of ivy, a split running in from one side) and on the skill slab (ivy and a broken corner).
+   Greek theme: light wear, on one of Today's tiles (a sprig of ivy) and on the skill slab (ivy and a broken corner).
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
 /* Greek theme wear (Dylan 2026-11-29): every tile gets its own cracks, chips and moss.
@@ -41,16 +41,11 @@
     return at(corner, 46, 46, `<path d="M7 40C4 30 5 16 9 9C20 5 30 8 42 6" fill="none" stroke="${green ? "#5B8F35" : "#4A7D33"}" stroke-width="1.6" stroke-linecap="round"/>`
       + leaf(39, 6, .62, -34 + tilt(), 1) + leaf(7, 32, .62, 12 + tilt(), 1) + leaf(26.500, 6.500, .82, -14 + tilt(), 0) + leaf(6.500, 19, .82, 8 + tilt(), 0) + leaf(13, 7.500, 1.02, 4 + tilt(), 1));
   }
-  // a split that starts on the right edge
-  function split(y) {
-    const x = 34, d = `M${x} ${y}l-6 2-3 7-7 1-2 6-5 1M${x - 9} ${y + 9}l-1 7 4 5`;
-    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="${y + 26}" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" transform="translate(1 1.2)"/><path d="${d}" stroke="#123D0B" stroke-opacity=".62" stroke-width="1.7"/><path d="M${x} ${y - 3.500}l-5 5 5 2.500Z" fill="#123D0B" fill-opacity=".62"/></svg>`)}") right top/34px ${y + 26}px no-repeat`;
-  }
   // the parts of a tile that are read: its icon, tick and arrow, and each line of words, with a little air round them
   function busy(el) {
     const o = el.getBoundingClientRect(), k = el.offsetWidth / (o.width || 1), out = [], pad = 3;
     const add = b => { if (b.width) out.push({ x: (b.left - o.left) * k - pad, y: (b.top - o.top) * k - pad, w: b.width * k + 2 * pad, h: b.height * k + 2 * pad }); };
-    el.querySelectorAll("svg,.ok").forEach(c => add(c.getBoundingClientRect()));
+    el.querySelectorAll("svg:not(.hart),.ok").forEach(c => add(c.getBoundingClientRect()));
     const g = document.createRange(), words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (words.nextNode()) { g.selectNodeContents(words.currentNode); [...g.getClientRects()].forEach(add); }
     if (el.classList.contains("nx")) out.push({ x: el.offsetWidth - 66, y: el.offsetHeight - 66, w: 66, h: 66 }); // the arrow key
@@ -63,12 +58,11 @@
     const free = (c, w, t) => clear(c[1] === "r" ? W - w : 0, c[0] === "b" ? h - t : 0, w, t);
     if (kind === "ivy" || kind === "slab") { const top = ["tl", "tr"].find(c => free(c, 26, 16)); if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; } }
     if (kind === "corner" || kind === "slab") { const low = ["br", "bl"].find(c => free(c, 14, 14)); if (low) { const c = chip(r, low), all = low === "br" && kind === "corner" && free(low, 30, 28); out.cut = c.cut; art.push(at(low, 34, 34, all ? c.art : c.art.slice(0, c.art.indexOf("<g")))); } }
-    if (kind === "split") { const y = [.5, .42, .6, .34, .7].map(f => Math.round(h * f)).find(y => clear(W - 28, y - 4, 28, 28)); if (y) art.push(split(y)); }
     if (art.length) out.wear = art.join(",");
     return out;
   }
-  // on Today two tiles wear, no more: the big one its ivy and the last one a split. With all six done the first one has the ivy
-  const kindOf = (el, i, all) => el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") || (!i && !all.some(e => e.matches(".pk.nx"))) ? "ivy" : i === all.length - 1 ? "split" : "";
+  // on Today one tile wears: the big one has its ivy. With all six done the first one has the ivy
+  const kindOf = (el, i, all) => el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") || (!i && !all.some(e => e.matches(".pk.nx"))) ? "ivy" : "";
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;
