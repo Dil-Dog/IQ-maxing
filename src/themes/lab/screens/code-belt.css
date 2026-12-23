@@ -49,5 +49,5 @@ html .cboard{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.pl
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{padding:1px 0;font-size:20px;line-height:22px}
 .cboard>.cstrip::before{top:6px;bottom:2px}html .cboard>.cstrip{--cb-h:94px}.ctray{--th:78px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard>.ckey{flex-basis:42%}html .cboard>.cstrip{--cb-h:76px;--cb-w:92px}.ctray{--tw:46px;--th:62px;padding:4px}.cpv>svg{width:36px;height:36px}html .cpv>b{font-size:17px;line-height:21px}}
-@media (min-width:700px){html .cboard>.cstrip.cstrip{--cb-w:120px;--cb-h:120px}}
+@media (max-width:699px) and (max-height:620px){html .cboard>.ckey{flex-basis:42%}html .cboard>.cstrip{--cb-h:73px;--cb-w:92px}.ctray{--tw:46px;--th:62px;padding:4px}.cpv>svg{width:36px;height:36px}html .cpv>b{font-size:17px;line-height:21px}}
+@media (min-width:700px){.ctray{--th:72px}html .cboard>.cstrip.cstrip{--cb-w:100px;--cb-h:76px}}
