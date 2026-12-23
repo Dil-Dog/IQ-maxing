@@ -13,7 +13,7 @@ G({
     stage.innerHTML = `<div class="status" id="ds"></div><div class="plate qbox"><div class="say" id="de"></div><div class="dig" id="dd"></div></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage); keypad(da, $("#dkp", stage), { max: 24 });
     // a cell for each digit asked for; what you type fills them
-    const cells = (s, cls = () => "") => `<div class="cells" style="--n:${Math.max(len, s.length)}">${Array.from({ length: Math.max(len, s.length) }, (_, k) => `<i class="${(s[k] || " ") !== " " ? cls(k) || "f" : k === s.length ? "cur" : ""}">${s[k] || ""}</i>`).join("")}</div>`;
+    const cells = (s, cls = () => "") => `<div class="dcells" style="--n:${Math.max(len, s.length)}">${Array.from({ length: Math.max(len, s.length) }, (_, k) => `<i class="${(s[k] || " ") !== " " ? cls(k) || "f" : k === s.length ? "cur" : ""}">${s[k] || ""}</i>`).join("")}</div>`;
     // the digit stands on a counter's flap: the top half of the plate falls and shows the new one. "" = a blank plate
     const flap = d => {
       const half = (c, x) => `<span class="${c}"><b>${x}</b></span>`; dd.innerHTML = `<div class="flap">${half("t", d)}${half("u", d)}${d && FX.ok() ? half("t leaf", "") + half("u leaf", "") : ""}</div>`;
@@ -40,7 +40,7 @@ G({
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
         dd.innerHTML = `<div class="twice"><small class="ok">${QMARK.ok}It was</small>${cells(want.padEnd(n), () => "y")}<small class="no">${QMARK.no}You typed</small>${cells(you.padEnd(n, "·"), k => you[k] === want[k] ? "f" : "n")}</div>`;
-        const rows = $$(".cells", dd); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
+        const rows = $$(".dcells", dd); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
         extra = n * st + 1500; }
       if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }
       ctx.t(round, 1300 + extra);

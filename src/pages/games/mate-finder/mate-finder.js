@@ -20,10 +20,10 @@ G({
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; // log: this rush so far, true for every puzzle solved
     const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
-    // Puzzle Rush: a chip for every puzzle of this run on the rail under the board (27 places; a longer run shows its last 26), then the one you are on
-    const chips = () => { const d = log.slice(-26); cue.rack("rushlog", 27, k => k > d.length ? "" : k === d.length ? "now" : d[k] ? "on" : "no"); };
-    // Rated: every puzzle of this visit, solved or missed, with the change to your rating; the outlined place is the puzzle on the board. A low rail holds one row
-    const tray = () => { const cap = cue.rail.clientHeight > 100 ? 14 : 7, from = Math.max(0, visit.length - cap + (decided ? 0 : 1)); cue.rack("visit", cap, k => { const v = visit[from + k]; return v ? [v.win ? v.hinted ? "on half" : "on" : "no", `<b>${v.d < 0 ? "\u2212" : "+"}${Math.abs(v.d)}</b>`] : !decided && from + k === visit.length ? "now" : ""; }); };
+    // the row under the board: the last puzzles of this run or visit, then a ring for the one you are on. Only what was played is there, no empty places
+    const chips = () => { const d = log.slice(-7); cue.rack("rushlog", d.length + 1, k => k === d.length ? "now" : d[k] ? "on" : "no"); };
+    // Rated: each with the change to your rating
+    const tray = () => { const v = visit.slice(decided ? -4 : -3); cue.rack("visit", v.length + (decided ? 0 : 1), k => v[k] ? [v[k].win ? v[k].hinted ? "on half" : "on" : "no", `<b>${v[k].d < 0 ? "\u2212" : "+"}${Math.abs(v[k].d)}</b>`] : "now"); };
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;

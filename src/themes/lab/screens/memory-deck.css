@@ -1,0 +1,27 @@
+/* ABOUT THIS FILE
+   N-Back and Echo Grid: the nine squares are built into one graphite deck with a thick front edge, standing in the dark room (dark-room.css) as wide
+   as the boards of the logic games. In Echo Grid the deck also carries the track, a lamp for every step of the pattern, as one strip over the
+   squares. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
+*/
+html{--deck:linear-gradient(#36363F,#26262D);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.24),0 10px 0 #16161B,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7);--trk:rgba(0,0,0,.42);--trk-sh:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="dark"]{--deck:linear-gradient(#2B2B33,#1E1E24);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.22),0 10px 0 #121216,0 11px 0 #000}
+html[data-skin="greek"]{--deck:linear-gradient(#26272E,#26272E);--deck-sh:inset 0 0 0 2px var(--terra),0 8px 0 var(--terra-lo);--trk:rgba(0,0,0,.4);--trk-sh:inset 0 3px 0 rgba(0,0,0,.4)}
+@media (max-width:699px){
+html.lay-d:not([data-x]) #stage#stage#stage .pgrid{position:relative;--over:12px}
+html.lay-d:not([data-x]) #stage#stage#stage .pgrid::before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);background:var(--deck);box-shadow:var(--deck-sh)}
+}
+/* ---- Echo Grid: the track is the head of the deck. The words stay at the top; what is left over is shared out evenly over, between and under them ---- */
+@media (max-width:699px) and (min-height:621px){
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{flex:2 1 auto}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";flex:.6 1 0}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid){--trh:44px;--thead:calc(var(--trh) + 24px)}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{height:100%}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{margin-top:auto}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--over:var(--thead);margin:0 auto 12px}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{width:calc(100% - 8px);height:var(--trh);margin:auto 4px 0;padding-top:28px;box-sizing:content-box;gap:6px}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i{flex:1 1 0;width:auto;height:var(--trh);border-radius:var(--r-in);background:var(--trk);box-shadow:var(--trk-sh)}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.on{background:linear-gradient(#FFF,#DCDCE2);box-shadow:0 2px 0 #0C0C10}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue.good .cin .lamps.lamps i{background:linear-gradient(#5CE0A4,#35C182);box-shadow:0 2px 0 #0C0C10}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.miss{border-radius:var(--r-in);box-shadow:inset 0 0 0 2px #FF8E92;background:linear-gradient(45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%) 50%/16px 16px no-repeat,linear-gradient(-45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%) 50%/16px 16px no-repeat,var(--trk)}
+}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid){--trh:28px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{padding-top:20px}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:56px;line-height:56px}}
