@@ -14,14 +14,16 @@ html[data-skin]:not(#x) .lbrows li:nth-child(n){grid-template-columns:38px minma
 html[data-skin]:not(#x) :is(.tdline,.lbrows li):not(.gkpod) .rk{width:38px;font-size:20px!important}
 html[data-skin]:not(#x) .lbboard .lbmsg{margin-inline:4px}
 
-/* the podium */
-html[data-skin]:not(#x) .pod{--pf:linear-gradient(#FFF,#E9EDF1);--pt:var(--c-line);--pn:#22303F}
-html[data-skin][data-theme="dark"]:not(#x) .pod{--pf:linear-gradient(#33475B,#273746);--pn:#F1F4F7}
+/* the podium; it and Your six stand close together, so all six names clear the home key */
+html[data-skin]:not(#x) .mine h3{margin-bottom:5px}
+html[data-skin]:not(#x) .pod{margin-top:6px;--pf:#FBF9F4;--pt:var(--c-line);--pn:#22303F}
+html[data-skin][data-theme="dark"]:not(#x) .pod{--pf:#2B3C4D;--pn:#F1F4F7}
 html[data-skin]:not(#x) .pod .gkp1{--pt:#D9A21E}html[data-skin]:not(#x) .pod .gkp2{--pt:#A7B1BC}html[data-skin]:not(#x) .pod .gkp3{--pt:#B8733A}
-html[data-skin]:not(#x) .pod .me{--pf:linear-gradient(transparent,rgba(0,0,0,.14)),var(--c-btn);--pn:#fff}
+html[data-skin]:not(#x) .pod .me{--pf:var(--c-btn);--pn:#fff}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:58px;height:58px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:92px;height:92px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:46px;height:46px}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:22px;color:var(--pn)}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:36px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:18px}
+@media (max-width:899px){html[data-skin]:not(#x) .pod li{--h:88px}html[data-skin]:not(#x) .pod .ph1{--h:122px}html[data-skin]:not(#x) .pod .ph3{--h:66px}}

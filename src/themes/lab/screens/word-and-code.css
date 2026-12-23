@@ -17,8 +17,7 @@ html[data-scr="game"] .slots i.skp{background:var(--q-cell2);color:var(--q)!impo
 /* ---- Symbol Code ---- */
 html .cboard{gap:12px}
 html .cboard>.ckey{flex:none;width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in)}
-html:not([data-skin]) .cboard>.ckey{background:none!important;box-shadow:none!important}html[data-skin] .cboard>.ckey{--q:#F4F4F6;--q-cell2:rgba(255,255,255,.2);color:#F4F4F6!important}html[data-skin] .slots{--up-bg:#FBF8F0;--up-ink:#2F2920}
-html[data-skin]:not(#x):not(#y) .cboard .ckey :is(.kc,.kc b){color:#F4F4F6!important}
+html .cboard>.ckey{background:none!important;box-shadow:none!important}
 html .cboard .ckey .kc{gap:4px;padding:8px 0 6px;border:0;border-radius:0;background:none;color:var(--q)}
 html .cboard .ckey .kc+.kc::after{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--q-cell2)}
 html .cboard .ckey .kc svg{width:88%;max-width:44px;stroke-width:2.5}

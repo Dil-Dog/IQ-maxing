@@ -22,7 +22,7 @@
   const G = window.Greek = {
     won,
     on: () => preview || (won() && S().skin === "greek"),
-    paint() { const was = H.dataset.skin; if (G.on()) H.dataset.skin = "greek"; else delete H.dataset.skin; bar(); if (was !== H.dataset.skin) try { Chrome.paint(); } catch (e) {} try { window.GreekRoman && GreekRoman(); window.GreekWear && GreekWear(); } catch (e) {} },
+    paint() { const was = H.dataset.skin; if (G.on()) H.dataset.skin = "greek"; else delete H.dataset.skin; HeroStone(H.dataset.skin === "greek"); bar(); if (was !== H.dataset.skin) try { Chrome.paint(); } catch (e) {} try { window.GreekRoman && GreekRoman(); window.GreekWear && GreekWear(); } catch (e) {} },
     set(v) { S().skin = v; Store.commit(); preview = false; G.paint(); },
     preview(v) { preview = v; G.paint(); },
     sheet() {
@@ -92,3 +92,4 @@
 })();
 
 @include themes/greek/progress-top.js
+@include themes/greek/hero-stone.js

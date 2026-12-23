@@ -13,10 +13,18 @@ const HERO_RAMP = { // dark to light, the tones a surface can take
   g: [[9, 9, 12], [27, 27, 32], [52, 52, 59], [86, 86, 95], [136, 136, 147], [222, 222, 229]],
   w: [[122, 122, 135], [160, 160, 172], [199, 199, 208], [229, 229, 234], [246, 246, 248], [255, 255, 255]],
 };
+// the Greek look: slate and marble cut flat, each face one plain tone (themes/greek/hero-stone.js switches it on)
+const HERO_STONE = {
+  g: [[20, 29, 38], [33, 45, 57], [51, 66, 81], [76, 95, 113], [112, 133, 152], [150, 168, 184]],
+  w: [[147, 134, 111], [184, 171, 146], [214, 203, 181], [234, 226, 209], [247, 242, 232], [255, 252, 245]],
+};
+let heroFlat = false;
+const heroStops = st => heroFlat ? st.flatMap(([o, c], i) => i ? [[o, st[i - 1][1]], [o, c]] : [[o, c]]) : st; // steps, not a blend
 function heroTone(mat, t) {
   t = Math.max(0, Math.min(1, t));
+  if (heroFlat) t = Math.round(t * 7) / 7;
   if (mat === "a") return t < .62 ? `color-mix(in srgb,var(--hero-acc),#000 ${Math.round((.62 - t) * 105)}%)` : `color-mix(in srgb,var(--hero-acc),#fff ${Math.round((t - .62) * 110)}%)`;
-  const r = HERO_RAMP[mat], i = Math.min(r.length - 2, Math.floor(t * (r.length - 1))), f = t * (r.length - 1) - i;
+  const r = (heroFlat ? HERO_STONE : HERO_RAMP)[mat], i = Math.min(r.length - 2, Math.floor(t * (r.length - 1))), f = t * (r.length - 1) - i;
   return `rgb(${r[i].map((c, k) => Math.round(c + (r[i + 1][k] - c) * f)).join()})`;
 }
 function heroTurn({ rx = 0, ry = 0, rz = 0 } = {}) { // turn round x, then y, then z (degrees)
@@ -47,7 +55,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1 }) {
     return mat === "g" ? .17 + .36 * d + .6 * g + .4 * r : mat === "w" ? .16 + .74 * d + .2 * g + .1 * r : .24 + .43 * d + .16 * g + .08 * r;
   };
   const add = (html, lay, dist) => items.push({ html, lay, dist });
-  const grad = (stops, xy) => { const k = id + "g" + defs.length; defs.push(`<linearGradient id="${k}" ${xy}>${stops.map(([o, c]) => `<stop offset="${n2(o)}" style="stop-color:${c}"/>`).join("")}</linearGradient>`); return `url(#${k})`; };
+  const grad = (stops, xy) => { const k = id + "g" + defs.length; defs.push(`<linearGradient id="${k}" ${xy}>${heroStops(stops).map(([o, c]) => `<stop offset="${n2(o)}" style="stop-color:${c}"/>`).join("")}</linearGradient>`); return `url(#${k})`; };
   const placed = (at = {}) => { const turn = heroTurn(at), o = [at.x || 0, at.y || 0, at.z || 0]; return { p: q => turn(q).map((c, i) => c + o[i]), n: q => spin(turn(q)) }; };
   const poly = ps => "M" + ps.map(p => to(p).join(" ")).join("L") + "Z";
   const kit = {
@@ -66,7 +74,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1 }) {
       flush();
       const up = n([0, 0, 1]), dn = hv.dot(up, eye) < 0, cap = (dn ? out.map(q => [...q, 0]) : inn.map(q => [...q, h])).map(p), t = lit(dn ? up.map(c => -c) : up, mat) + top, xs = cap.map(to);
       // a flat face is never one even tone: it is lightest where it is farthest up
-      const lo = xs.reduce((a, c) => c[1] - c[0] * .5 < a[1] - a[0] * .5 ? c : a), hi = xs.reduce((a, c) => c[1] - c[0] * .5 > a[1] - a[0] * .5 ? c : a), g = mat === "g" ? .11 : .05;
+      const lo = xs.reduce((a, c) => c[1] - c[0] * .5 < a[1] - a[0] * .5 ? c : a), hi = xs.reduce((a, c) => c[1] - c[0] * .5 > a[1] - a[0] * .5 ? c : a), g = heroFlat ? 0 : mat === "g" ? .11 : .05;
       html += `<path d="${poly(cap)}" fill="${grad([[0, heroTone(mat, t + g)], [.55, heroTone(mat, t)], [1, heroTone(mat, t - g)]], `gradientUnits="userSpaceOnUse" x1="${lo[0]}" y1="${lo[1]}" x2="${hi[0]}" y2="${hi[1]}"`)}" stroke="none"/>`;
       const mid = p([out.reduce((a, q) => a + q[0], 0) / out.length, out.reduce((a, q) => a + q[1], 0) / out.length, 0]);
       add(html, lay, near(mid) + bias);
@@ -93,23 +101,23 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1 }) {
     },
     ball(r, mat, at, { lay = 3, bias = 0 } = {}) {
       const c = [at.x || 0, at.y || 0, at.z || 0], [X, V] = to(c), k = id + "g" + defs.length, h = .55 * sP + .12, t = mat === "g" ? [.92, .62, .36, .16, .07, .26] : mat === "w" ? [1, .97, .84, .52, .3, .44] : [.86, .72, .6, .38, .22, .34];
-      defs.push(`<radialGradient id="${k}" gradientUnits="userSpaceOnUse" cx="${n2(X)}" cy="${n2(V)}" r="${n2(r * zoom)}" fx="${n2(X - r * zoom * .3)}" fy="${n2(V - r * zoom * (.75 - h * .35))}">${[0, .16, .42, .74, .93, 1].map((o, i) => `<stop offset="${o}" style="stop-color:${heroTone(mat, t[i])}"/>`).join("")}</radialGradient>`);
+      defs.push(`<radialGradient id="${k}" gradientUnits="userSpaceOnUse" cx="${n2(X)}" cy="${n2(V)}" r="${n2(r * zoom)}" fx="${n2(X - r * zoom * .3)}" fy="${n2(V - r * zoom * (.75 - h * .35))}">${heroStops([0, .16, .42, .74, .93, 1].map((o, i) => [o, heroTone(mat, t[i])])).map(([o, c]) => `<stop offset="${o}" style="stop-color:${c}"/>`).join("")}</radialGradient>`);
       add(`<circle cx="${X}" cy="${V}" r="${n2(r * zoom)}" fill="url(#${k})" stroke="none"/>`, lay, near(c) + bias); return kit;
     },
     // place.z is the surface it falls on; soft = blur, dark = strength
     shade(out, at, { lay = 2, soft = 3, dark = .5 } = {}) {
       const { p } = placed(at), k = id + "b" + soft; if (!defs.some(d => d.includes(`"${k}"`))) defs.push(`<filter id="${k}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${soft}"/></filter>`);
-      items.push({ lay, dist: -1e3, soft: k, html: `<path d="${poly(out.map(q => p([...q, 0])))}" fill="#000" fill-opacity="${dark}" stroke="none"/>` }); return kit;
+      items.push({ lay, dist: -1e3, soft: k, html: `<path d="${poly(out.map(q => p([...q, 0])))}" fill="#000" fill-opacity="${heroFlat ? dark * .5 : dark}" stroke="none"/>` }); return kit;
     },
     mark(html, at, mat = "k", { lay = 3, bias = 1 } = {}) {
       const { p, n } = placed(at); if (hv.dot(n([0, 0, 1]), eye) <= 0) return kit;
-      const o = p([0, 0, 0]), a = to(o), b = to(p([10, 0, 0])), c = to(p([0, -10, 0])), f = mat === "k" ? "#141417" : mat === "a" ? "var(--hero-acc)" : mat === "l" ? "#F4F4F6" : mat;
+      const o = p([0, 0, 0]), a = to(o), b = to(p([10, 0, 0])), c = to(p([0, -10, 0])), f = mat === "k" ? heroFlat ? "#1F2A36" : "#141417" : mat === "a" ? "var(--hero-acc)" : mat === "l" ? "#F4F4F6" : mat;
       add(`<g transform="matrix(${[b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]].map(v => (v / 10).toFixed(4)).join(" ")} ${a.join(" ")})" fill="${f}" color="${f}" stroke="none">${html}</g>`, lay, near(o) + bias); return kit;
     },
     svg(cls = "") {
       items.sort((a, b) => a.lay - b.lay || a.dist - b.dist);
       // shadows on one surface are blurred together
-      let html = "", soft = null; items.forEach(i => { if (i.soft !== soft) { html += (soft ? "</g>" : "") + (i.soft ? `<g filter="url(#${i.soft})">` : ""); soft = i.soft; } html += i.html; }); if (soft) html += "</g>";
+      let html = "", soft = null; items.forEach(i => { if (i.soft !== soft) { html += (soft ? "</g>" : "") + (i.soft ? heroFlat ? "<g>" : `<g filter="url(#${i.soft})">` : ""); soft = i.soft; } html += i.html; }); if (soft) html += "</g>";
       return `<svg class="hart ${cls}" viewBox="0 0 240 200" preserveAspectRatio="xMaxYMid meet" stroke-width=".5" stroke-linejoin="round" aria-hidden="true"><defs>${defs.join("")}</defs>${html}</svg>`;
     },
   };

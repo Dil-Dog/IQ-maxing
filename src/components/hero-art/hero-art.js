@@ -11,6 +11,6 @@
 const heroMade = {};
 function heroArt(id, cls = "") {
   if (!HERO_SCENES[id]) return "";
-  const s = heroMade[id] = heroMade[id] || HERO_SCENES[id]().svg("@CLS"), n = ++heroCount;
+  const key = id + (heroFlat ? "-stone" : ""), s = heroMade[key] = heroMade[key] || HERO_SCENES[id]().svg("@CLS"), n = ++heroCount;
   return s.replace("@CLS", `ha-${id} ${cls}`).replace(/\bha\d+(?=[gb][\d.]+["()])/g, "ha" + n);
 }

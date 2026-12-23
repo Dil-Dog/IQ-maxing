@@ -8,16 +8,20 @@ html[data-skin]:not(#x) .hmark{box-shadow:0 3px 0 var(--c-edge)}
 /* one clean marble panel per skill */
 html[data-skin]:not(#x) .rows{box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}
 html[data-skin]:not(#x):not(#y) .grow{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
-/* Trials: a slate plate under the laurel. The wreath is drawn at 42% of the picture, so a wider picture puts it in the middle */
+/* Trials: a slate plate under the laurel, every line from the left edge. The wreath stands at 42% of the picture, so it is moved to the middle */
 html[data-skin]:not(#x) .trc{--red:var(--c-tacc);background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}
-html[data-skin]:not(#x) .trc .gap{width:119.2%!important;margin-left:0!important}
+html[data-skin]:not(#x) .trc .gap{width:100%!important;margin-left:0!important;aspect-ratio:361/118}
+html[data-skin]:not(#x) .trc .gap img{width:auto;height:100%;left:50%;transform:translateX(-42%)}
+html[data-skin]:not(#x) .trc .say{display:block;min-height:0;text-align:left}
+@media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x) .trc .gap{aspect-ratio:361/196}html[data-skin]:not(#x) .trc .tin{gap:20px;padding:24px 20px 20px}html[data-skin]:not(#x) .trc .say{font-size:17px}html[data-skin]:not(#x) .trc .six .cico{width:42px;height:42px}html[data-skin]:not(#x) .trc .six span{font-size:13px}html[data-skin]:not(#x) .trghost{height:64px}}
 html[data-skin]:not(#x) .trc .start{border-radius:12px;background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
 /* Leaderboard */
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
-html[data-skin]:not(#x) .lbp{gap:16px}
+html[data-skin]:not(#x) .lbp{gap:12px}
 html[data-skin]:not(#x) .lbseg{padding:0!important}
 html[data-skin]:not(#x) .lbrows li.me.gkpod .rk b{color:var(--c-tile-ink)}
-html[data-skin]:not(#x) .mine{padding-bottom:16px;--red:var(--c-tacc)}
+html[data-skin]:not(#x) .mc{gap:7px;padding:11px 0}
+html[data-skin]:not(#x) .mine{padding:16px 12px 14px;--red:var(--c-tacc)}
 /* today's six: the podium's base is slate */
 html[data-skin]:not(#x) .tdplate{--red:var(--c-tacc);--track:rgba(255,255,255,.18)}
 /* every score is the same weight; a first place has a white place beside it */

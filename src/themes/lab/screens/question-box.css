@@ -1,11 +1,10 @@
 /* ABOUT THIS FILE
    The question's display (pages/games/question-box.js): one box with the game's voice on its first line, the question in the middle.
    Here is what every display shares, plus Series, Quick Math, Digit Span, Word Logic and Cube Fold. The letters of Unscramble and
-   the key of Symbol Code are in word-and-code.css. Colors come from --q-*: light on dark glass, ink on the Greek tablet.
+   the key of Symbol Code are in word-and-code.css. Colors come from --q-*: light on dark glass; Greek's are in themes/greek/play-materials.css.
    A part of play.css, which lists it.
 */
 html{--q:#F4F4F6;--q-soft:#A9A9B2;--q-line:#6E6E78;--q-cell:rgba(255,255,255,.1);--q-cell2:rgba(255,255,255,.2);--q-ok:#4AD494;--q-no:#FF8E92;--q-now:var(--red-hi)}
-html[data-skin]{--q:#2F2920;--q-soft:#5F5545;--q-line:#A39884;--q-cell:rgba(90,75,45,.11);--q-cell2:rgba(90,75,45,.22);--q-ok:#1F6B2E;--q-no:#A8261F;--q-now:#2F7D22}html[data-skin] .rtgt{--q:#F4F4F6;--q-soft:#D3DBE2;--q-ok:#8BE06C;--q-no:#FFB0AC}
 /* the box: voice on top, question in the space under it */
 html .qbox{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:520px;min-height:220px;box-sizing:border-box;padding:12px;color:var(--q)}
 .qbox>:not(.say){flex:1 1 0;min-height:0}

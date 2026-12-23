@@ -12,6 +12,7 @@ html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk){overflow:visible!important}
 html[data-skin]:not(#x) .gkivy{position:absolute;top:-6px;width:46px;height:46px;pointer-events:none;z-index:1}
 html[data-skin]:not(#x) .gkivy.tl{left:-6px}
 html[data-skin]:not(#x) .gkivy.tr{right:-6px}
+html[data-skin]:not(#x) .gkivy.vine{width:34px;top:-4px}
 /* a chipped corner is really cut away (wear.js says where) */
 html[data-skin]:not(#x) :is(.sktiles,.pk):not(:focus-visible){clip-path:var(--cut,none)}
 html[data-skin]:not(#x):not(#y) .skt:nth-child(n){flex-direction:column;justify-content:center;gap:5px;height:54px;padding:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important}
@@ -25,15 +26,15 @@ html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outlin
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-tile:#43942F;--c-edge:#2F6E20}
 html[data-skin]:not(#x) .h2x .pk .ok{background:var(--c-blue)!important;color:#fff!important}
-/* up next: the drawing fills the slab, like Lab's */
-html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{padding:28px 16px 16px!important}
-html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx svg.gico{position:absolute!important;top:32px!important;left:16px!important;right:auto;width:auto!important;height:calc(100% - 146px)!important;max-width:70%;margin:0!important}
+/* up next: the game's big picture in slate and marble (hero-stone.js), running off the right edge */
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{--hero-acc:#1F5FB8;padding:28px 16px 16px!important}
+html[data-skin]:not(#x) .h2x .pk.nx .hart{position:absolute;top:22px!important;right:12px!important;left:auto!important;transform:none!important;width:100%;height:calc(100% - 136px);overflow:visible;pointer-events:none;clip-path:inset(-22px -12px -40px -40px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pcat{margin-top:auto}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx b{font-size:27px!important;line-height:1!important;max-width:calc(100% - 52px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pst{font-size:15px!important}
+/* long names: N-Back stays on one line, Unscramble stops before the blue key */
+html[data-skin]:not(#x) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx[data-g="anagram"] b{font-size:21px!important}
 html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:var(--c-blue)!important}
-/* drawn this big, Cube Fold's dashed folds ran into scallops: plain lines */
-html[data-skin]:not(#x) .h2x .pk.nx svg.gico path[stroke-dasharray="2 2"]{stroke-dasharray:none;stroke-opacity:1}
 /* the whole of Today on one phone screen: a shallower picture and shorter tiles */
 @media (max-width:899px){
 html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,-30px 76%!important}
