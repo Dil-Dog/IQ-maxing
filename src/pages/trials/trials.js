@@ -133,7 +133,7 @@
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
         ${t.last && !t.last.cleared && t.last.at > done ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start again">Take it again</button>`
       : open ? `<p class="say">One round from each skill, back to back. Reach your usual score in all six.</p>
-        ${six}<p class="say last">Games and targets are set when you start.</p>
+        ${six}<p class="say last">Games and targets are set when you start.<br>Miss one and it ends. Try again any time.</p>
         ${t.last && !t.last.cleared ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start pri">Start the trial</button>`
       : `<p class="say"><b class="far">${pct(P.p)}</b>The gap closes as you train. At 100% the trial opens.</p>
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>

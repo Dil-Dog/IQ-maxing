@@ -21,6 +21,8 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore em{font:500 13px/1 
 /* the verdict */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin:24px 0 0;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:min(27px,6.35vw);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;animation:up .5s .55s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsub{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted);display:grid;text-wrap:balance;animation:up .5s .65s var(--ease) backwards}
+/* a long verdict ("12 sec off your best") is set smaller, so it stays on one line */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.rsay.long{font-size:min(27px,calc((min(100vw,472px) - 32px) * 1.2 / var(--n)))}
 /* your usual range */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:block;text-align:left;font-size:13px;line-height:1;color:var(--muted);margin-bottom:12px}
@@ -44,7 +46,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell{margin:0;heigh
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell text,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell .bm{display:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell .bc{stroke-width:4}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell .bu{stroke-width:5}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell .bd{r:10px;fill:var(--red);stroke:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm b{display:block;font-size:15px;line-height:1.3}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm span{display:block;font-size:13px;line-height:1.3;color:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm span{display:block;text-wrap:balance;font-size:13px;line-height:1.3;color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm a{font-size:13px;color:var(--ink);text-underline-offset:3px;padding:14px 0}
 /* leaderboard line: its place is kept, because it arrives late */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:empty{display:block;width:100%;height:32px;margin-top:auto;flex:none}
@@ -74,7 +76,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt.old{--muted:var(--ink)
 /* your best again: a second, thin ring */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--red);animation:rlevel .5s .95s var(--spring) backwards}
 @keyframes rlevel{from{opacity:0;transform:scale(.9)}}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .few .urx{--h:44px}
 /* the keys */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none;animation:up .5s .9s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:56px;padding:0 12px;font-size:15px;font-weight:600;border:0;border-radius:999px!important;background:var(--panel)!important;color:var(--ink)!important}

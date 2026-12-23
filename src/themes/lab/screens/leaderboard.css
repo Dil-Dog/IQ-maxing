@@ -15,8 +15,7 @@ html:root .lbwho button[aria-pressed="true"]::after{content:"";position:absolute
 html:root .lbwho button:focus-visible{outline:2px solid var(--red);border-radius:6px}
 html[data-theme="dark"] .lbseg button[aria-pressed="true"]{background:#44444D}
 /* what the numbers in the rows below are, over their right edge */
-html:root .lbcol{white-space:nowrap;margin-left:auto;align-self:center;text-align:right;font-size:13px;line-height:16px;color:var(--muted)}
-html:root .lbcol b{display:block;font-family:inherit;font-weight:600;color:var(--ink)}
+html:root .lbcol{white-space:nowrap;margin-left:auto;align-self:center;text-align:right;font-size:13px;line-height:20px;color:var(--muted)}
 html:root .lbboard:has(.tdrows) .lbcol{margin-right:24px}
 /* today's six: place, name, average finish. Your own row is graphite with your six scores; the others fold theirs out */
 html:root .tdline,html:root .tdplate{--pm:var(--muted);position:relative;padding:0 16px}

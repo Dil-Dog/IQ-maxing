@@ -13,9 +13,11 @@ G({
     stage.innerHTML = `<div class="status" id="xs"></div><div class="mx" id="xm"></div><div class="opts" id="xo"></div><div class="explain" id="xe"></div>`;
     const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage);
     function tile(t) {
-      const pos = { 1: [[50, 50]], 2: [[29, 50], [71, 50]], 3: [[20, 50], [50, 50], [80, 50]] }[t.count];
-      const r = { 1: 26, 2: 18, 3: 13 }[t.count];
-      return `<svg viewBox="0 0 100 100">${pos.map(([x, y]) => shape(t.shape, x, y, r, COLORS[t.color], t.fill)).join("")}</svg>`;
+      const n = t.count, r = [26, 18, 11.5][n - 1];
+      // the same clear space between any two shapes: each is measured by how wide it is drawn, its outline included
+      const wide = { circle: 1.84, square: 1.64, triangle: 1.87, diamond: 2.1, hexagon: 1.96, star: 2 }[t.shape] * r + (t.fill ? 2 : Math.max(4, r * 0.27));
+      const step = wide + [0, 10, 7][n - 1], at = i => 50 + (i - (n - 1) / 2) * step;
+      return `<svg viewBox="0 0 100 100">${Array.from({ length: n }, (_, i) => shape(t.shape, at(i), 50, r, COLORS[t.color], t.fill)).join("")}</svg>`;
     }
     function make(level) {
       const attrs = ["shape", "count", "color", "fill"];

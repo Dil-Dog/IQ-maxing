@@ -1,14 +1,14 @@
 /* ABOUT THIS FILE
    Faceplates Settings look (Sound, Look, Data plates).
 */
-#sheet .shp.fp{display:grid;gap:16px;align-content:start}
+#sheet .shp.fp{display:grid;gap:12px;align-content:start}
 #sheet .shp.fp>.srow,#sheet .shp.fp>.done{display:none!important}
 .fp .fph{display:flex;align-items:center;justify-content:space-between}
 .fp .fph h3{margin:0}
 .fp .donek{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;flex:none}
 .fp .donek svg{width:18px;height:18px}
 html.kb .fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.fp .ptl{font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);margin:12px 0 -4px 16px}
+.fp .ptl{font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);margin:10px 0 0}
 .fp .fplate{background:var(--panel2);border-radius:16px;padding:4px 16px;min-width:0}
 .fp .frow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .fp .frow+.frow{box-shadow:0 -1px 0 var(--line)}
@@ -36,9 +36,9 @@ html[data-skin=greek] .fp .dplate #bk>.bkrow button{background:rgba(255,252,240,
 html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,240,210,.14)}
 /* Look: the color dial with its name beside it, then the themes side by side */
 .fp .crow{align-items:flex-start;padding:10px 0 0;min-height:0}
-.fp .cn{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;height:200px;font-size:15px;font-weight:500;color:var(--ink)}
+.fp .cn{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;height:160px;font-size:15px;font-weight:500;color:var(--ink)}
 .fp .cn b{font:900 min(17px,4.4vw)/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;color:var(--red)}
-.fp .trow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 0 16px}
+.fp .trow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0 14px}
 .fp .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fp .tl .tc{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;min-width:0;text-align:center;-webkit-tap-highlight-color:transparent}
 .fp .tl .tc b{margin-top:6px;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink)}

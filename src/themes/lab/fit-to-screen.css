@@ -21,3 +21,10 @@ html .cstrip .cs:not(.nx){width:80px;height:80px;border-radius:16px}
 /* computers and tablets on their side: the whole game fits without scrolling */
 @media (min-width:1000px){.gwrap .stage .sd,.gwrap .stage .pad:not(.cpad){width:min(560px,calc(100vh - 320px))}.gwrap .stage>.board{width:min(560px,calc(100vh - 300px))}.gwrap .stage .mx{width:min(360px,calc(100vh - 530px))}}
 @media (min-width:1200px){.gwrap .stage .mx{width:min(360px,calc(100vh - 490px))}}
+/* a low laptop window: shorter number keys and question, so Quick Math and Symbol Code don't scroll */
+@media (min-width:1000px) and (max-height:830px){
+html .gwrap .stage .prob.plate{height:96px;min-height:0;padding-block:8px}
+html body .stage .kpad:not(.cpad) button{height:clamp(40px,calc((100vh - 536px)/4),54px)!important;min-height:0!important}
+html body .stage .cpad button{height:clamp(44px,calc((100vh - 564px)/3),68px)!important;min-height:0!important}
+html body .stage .cpad{flex:none}
+}

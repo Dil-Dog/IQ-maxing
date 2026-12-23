@@ -14,7 +14,7 @@ html:not([data-skin="greek"]) .h2x.six .picks:has(.dbest) .pk:not(.dbest) .pbest
 /* the day's best round */
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest{grid-column:span 2;grid-row:span 2;order:-1;padding:16px!important}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pcat{display:block;position:absolute;left:16px;top:16px;font:700 15px/1 var(--f-body,inherit)!important;letter-spacing:0!important;text-transform:none;color:var(--tile-ink)}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{position:absolute!important;left:16px;top:48px!important;width:88px!important;height:88px!important;margin:0!important}
+html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.gico{position:absolute!important;left:auto;right:14px;top:44px!important;width:auto!important;height:calc(100% - 196px)!important;max-width:76%;margin:0!important}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pst{margin:auto 0 12px}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .pst em{font-size:80px;line-height:.74;letter-spacing:-.04em}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest b{font-size:22px!important;font-variation-settings:"wdth" 125;font-weight:900;line-height:1;letter-spacing:-.01em}
