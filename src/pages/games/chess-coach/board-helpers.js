@@ -62,7 +62,7 @@ const CC_GLYPH = {
   missWin: `<svg viewBox="0 0 24 24"><path d="M5.5 16.5h13l-1.2-7.5-3.4 3-1.9-5.5-1.9 5.5-3.4-3z" fill="#fff" fill-opacity=".25"/><path d="M5.5 16.5h13l-1.2-7.5-3.4 3-1.9-5.5-1.9 5.5-3.4-3zM5.5 19.5h13"/><path d="M4 4l16 16" stroke-width="2.4"/></svg>`,
   inacc: `<svg viewBox="0 0 24 24"><text x="12" y="17.2" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none" font-family="Archivo,system-ui,sans-serif">?!</text></svg>`,
   mistake: `<svg viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" stroke="none" font-family="Archivo,system-ui,sans-serif">?</text></svg>`,
-  miss: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke-opacity=".55"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4" stroke-width="2.5"/></svg>`,
+  miss: `<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke-width="3.2"/></svg>`,
   blunder: `<svg viewBox="0 0 24 24"><text x="12" y="17.2" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none" font-family="Archivo,system-ui,sans-serif" letter-spacing="-.5">??</text></svg>`,
 };
 const ccMark = (k, big) => { const c = CC_CLS[k]; return `<span class="ccm${big ? " big" : ""}" style="--mc:${c.c}" title="${c.n}" role="img" aria-label="${c.n}">${CC_GLYPH[k]}</span>`; };

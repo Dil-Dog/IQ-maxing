@@ -100,12 +100,6 @@ html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 .ccoach p:empty::before{content:"Coach is watching.";color:var(--muted)}
 .ccoach .row{justify-content:flex-start;margin-top:8px}
 .ccoach .row:empty{display:none}
-.ccoach.rv{border-left:4px solid var(--mc)}
-.ccoach.rv p.hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:3px}
-.ccoach.rv p.hd .who{font-size:12px;color:var(--muted)}
-.ccoach.rv p.hd .ev{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.ccoach.rv p.ln{margin-top:6px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
-.ccoach.rv p.ln .eyebrow{display:inline;margin-right:6px}
 .ccbtns{gap:12px}
 .ccib{all:unset;cursor:pointer;height:46px;min-width:46px;box-sizing:border-box;border-radius:999px;background:var(--panel);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);transition:border-color .15s,transform .15s,background .15s,padding .2s}
 .ccib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -130,14 +124,8 @@ html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 .ccdelta{display:flex;align-items:baseline;gap:10px}
 .ccdelta span{font-size:12px;color:var(--muted)}.ccdelta b{font-family:var(--f-mono);font-size:22px}
 .ccdelta em{font-style:normal;font-family:var(--f-mono);font-weight:700}.ccdelta .up{color:var(--good)}.ccdelta .dn{color:#E5242B}
-/* review */
-.ccload{margin:0 auto;text-align:center}.ccload .ccoach-av{width:72px;height:72px;border-radius:20px}
 @keyframes ccspin{to{transform:rotate(360deg)}}
-.ccload small{color:var(--muted);font-size:12px}
-.ccload .timerbar{width:100%}
-.ccopen{margin:0;font-size:14px}.ccopen .eyebrow{display:inline;margin-right:6px}
-.cc-rev>.row{justify-content:center}
-@media (max-width:420px){.ccnav .btn{padding:8px 11px}.ccbot{width:124px}}
+@media (max-width:420px){.ccbot{width:124px}}
 @media (prefers-reduced-motion:reduce){.ccbadge,.ccover{animation:none}.ccface .eyes{animation:none}}
 
 /* pre-move squares: hatched so they read differently from the last move */

@@ -1,0 +1,103 @@
+/* ABOUT THIS FILE
+   Chess Coach review, one move at a time. On a phone it takes exactly the screen: board, the coach's comment, who is better and the
+   keys. A tall phone draws the whole graph; a shorter one a thin bar, and Retry moves into the row of keys. Listed by review.css.
+*/
+html:root .cc-step{display:grid;grid-template-columns:48px 48px auto minmax(0,1fr);gap:8px;align-items:stretch;
+  grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ev ev ev ev" "gr gr gr gr" "sg sg sg sg" "ls pv nx nx"}
+html:root:root .cc-step .ccbwrap{grid-area:bd;display:block;margin:0;padding:0!important}
+html:not([data-skin="greek"]) .cc-step .ccbwrap>.board{margin:0 0 15px 14px;width:auto}
+.cc-step .ccoach.rv{grid-row:rv-start/rt-end;grid-column:1/-1}
+.cc-step #ccretry{grid-area:rt;z-index:1;margin:0 12px 12px}
+.cc-step #ccretry .rvk{min-height:44px}
+.cc-step #ccretry:empty{margin:0}
+.cc-step #ccretry .rvk{width:100%}
+.cc-step .rvev{grid-area:ev}
+.cc-step #ccgr{grid-area:gr}
+.cc-step .ccgraph .ax{display:none}
+.cc-step .ccgraph svg{height:44px}
+.cc-step .ccseg{grid-area:sg}
+.cc-step .rvk.ls{grid-area:ls}.cc-step .rvk.pv{grid-area:pv}.cc-step .rvk.nx{grid-area:nx}
+.cc-step .rvk:is(.ls,.pv){padding:0}
+.cc-step.try .rvk.nx{background:var(--panel);color:var(--ink)}
+/* which moves to stop on: the same switch as on the Leaderboard */
+html:root .cc-step .ccseg{padding:4px;gap:0;border:0;background:var(--heat0)}
+html:root .cc-step .ccseg button{position:relative;display:flex;align-items:center;justify-content:center;padding:0;min-height:36px;font:600 15px/1 var(--f-body);color:var(--muted)}
+html:root .cc-step .ccseg button::before{content:"";position:absolute;inset:-4px 0}
+html:root .cc-step .ccseg button[aria-pressed="true"]{background:var(--panel);color:var(--ink)}
+html[data-theme="dark"] .cc-step .ccseg button[aria-pressed="true"]{background:#44444D}
+/* the comment: badge, move and rating on one line, then the words over the whole width */
+html:root .cc-step .ccoach.rv{display:block;position:relative;box-sizing:border-box;min-height:0;overflow:hidden;border:0;border-radius:var(--r);background:var(--panel);padding:12px;box-shadow:none!important}
+html:root .cc-step .ccoach.rv:not(.quick):has(+#ccretry:not(:empty)){padding-bottom:64px}
+.cc-step .rv>:is(.ccm,.ccoach-av){position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%}
+.cc-step .rv>.ccoach-av{border-radius:var(--r-in)!important}
+html:root .cc-step .rv .ctxt{padding:0}
+html:root .cc-step .rv p{font-size:17px;line-height:1.35;text-wrap:pretty;margin:0}
+html:root .cc-step .rv p.hd{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:32px;margin:0 32px 6px 44px;white-space:nowrap}
+.cc-step .rv p.hd b{font-size:17px;font-weight:700}
+.cc-step .rv p.hd .who{font-size:13px;color:var(--muted)}
+html:root .cc-step .rv p.ln{margin-top:4px;font:400 13px/1.4 var(--f-body);color:var(--muted)}
+html:root .cc-step .rv p.dim{color:var(--muted)}
+.cc-step .rv .plyi{width:11px;height:11px;vertical-align:-1px}
+.cc-step .vtgl{width:44px;height:44px;top:6px;right:2px}
+.rvles{all:unset;cursor:pointer;position:relative;display:block;width:fit-content;margin-top:6px;font-weight:600;font-size:15px;line-height:20px;text-decoration:underline;text-underline-offset:3px}
+.rvles::before{content:"";position:absolute;inset:-20px -8px -4px}
+.cc-step .rv.in .ctxt{animation:ccfadeup .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes ccfadeup{from{opacity:0}}
+/* a long comment in a small card */
+html:root .cc-step .rv.f1 p:not(.hd,.ln){font-size:15px;line-height:1.4}
+html:root .cc-step .rv.f2 p.ln{display:none}
+html:root .cc-step .rv.f3 p.hd{margin-bottom:2px}html:root .cc-step .rv.f3 p:not(.hd),.cc-step .rv.f3 .rvles{font-size:13px;line-height:1.35}
+.cc-step .rv.f3 .rvles{margin-top:4px}
+/* the list of moves */
+.rvlist{grid-row:rv-start/gr-end;grid-column:1/-1;z-index:3;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-radius:var(--r);padding:8px 8px 0 16px}
+.rvlist[hidden]{display:none}
+.rvlh{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px}
+.rvlh .rvk{min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+html:root .cc-step .ccmoves.rv{position:relative;display:grid;grid-template-columns:32px 1fr 1fr;gap:0 8px;align-content:start;flex:1 1 200px;min-height:0;max-height:none;overflow:auto;padding:0 0 8px;border:0;background:none;font:500 15px/20px var(--f-body);font-variant-numeric:tabular-nums}
+.ccmoves.rv em{margin:0;align-self:center}
+.ccmoves.rv button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:36px;padding:0 8px;border-radius:var(--r-in)}
+.ccmoves.rv button.on{background:var(--ink);color:var(--panel)}
+.ccmoves.rv button.on>i{color:inherit!important}
+/* the thin bar, for shorter phones: your pieces' color grows from the left */
+.rvev>i>i{display:block;height:100%;width:50%;background:#FFF;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.rvev>i{position:relative;overflow:hidden;height:8px;box-sizing:border-box;border:1px solid #17171B;border-radius:4px;background:#17171B}
+.rvev>i.b{background:#FFF}.rvev>i.b>i{background:#17171B}
+.rvev>i::after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#8C8C96}
+html[data-theme="dark"] .rvev>i{border-color:#6A6A75}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step){min-height:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));box-sizing:border-box;padding-bottom:16px}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .gwrap{min-height:0;height:100%;display:flex;flex-direction:column}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .stage{flex:1;min-height:0;padding:0;display:block;container:rvstage/size}
+html.lay-d[data-scr="game"]:not(.help) .cc-step{height:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto}
+html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--side:min(100cqw,calc(100cqh - var(--rest)));--rest:386px;width:var(--side);margin-inline:auto}
+/* shorter: the bar under the board instead of the graph, Retry beside Next */
+@container rvstage (min-aspect-ratio:1/2) or (max-height:739px){
+html.lay-d[data-scr="game"]:not(.help) .cc-step{grid-template-areas:"bd bd bd bd" "ev ev ev ev" "rv rv rv rv" "sg sg sg sg" "ls pv rt nx";grid-template-rows:auto auto minmax(0,1fr) auto auto}
+html.lay-d[data-scr="game"]:not(.help) .cc-step:not(:has(#ccretry:not(:empty))){grid-template-areas:"bd bd bd bd" "ev ev ev ev" "rv rv rv rv" "sg sg sg sg" "ls pv nx nx"}
+html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--rest:290px}
+html:root:not(.help) .cc-step #ccgr,html:root:not(.help) .cc-step .rvev small,html:root:not(.help) .cc-step #ccretry:empty,html:root:not(.help) .cc-step #ccretry span{display:none}
+html:root:not(.help) .cc-step #ccretry{margin:0}
+html:root:not(.help) .cc-step .ccoach.rv{grid-row:rv;padding-bottom:12px!important}
+html:root:not(.help) .cc-step .rvev{align-items:center;flex-direction:row-reverse;justify-content:flex-start}
+html:root:not(.help) .cc-step .rvev b{font-size:13px;line-height:16px;font-weight:500;color:var(--muted);flex:none}
+html:root:not(.help) .cc-step .rvev>i{display:block;flex:1}
+html:root:not(.help) .cc-step .rvlist{grid-row:bd-start/rv-end}
+}
+@container rvstage (max-height:520px){
+html:root:not(.help) .cc-step{gap:6px}
+html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--rest:216px}
+/* the switch stands with the list of moves here */
+html:root .cc-step:not(:has(.rvlist:not([hidden]))) .ccseg{display:none}
+html:root:not(.help) .cc-step .ccoach.rv{padding:8px 12px!important}
+.cc-step .rv>:is(.ccm,.ccoach-av){top:8px;width:28px;height:28px}
+html:root .cc-step .rv p.hd{min-height:28px;margin-bottom:2px}html:root .cc-step .rv.f1 p:not(.hd){font-size:13px;line-height:1.35}.cc-step .vtgl{top:0}
+.cc-step .rvk{min-height:44px}html:root .cc-step .ccseg{padding:3px}html:root .cc-step .ccseg button{min-height:32px}
+}
+}
+/* practice from your own mistakes: the same screen without the graph and the switch */
+html:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ls ls nx nx"!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;--rest:260px!important}
+html:root .cc-drill .rvk:is(.ls,.pv){padding:0 20px}
+html:root .cc-step .rv p.say{margin-top:8px;color:var(--ink);font-weight:600}
+html:root .cc-step .rv p.say:empty,html:root .cc-drill.done .rv p:not(.hd,.say){display:none}
+html:root .cc-step .rv p.say.good{color:var(--good)}html:root .cc-step .rv p.say.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.cc-step .rv.in .ctxt{animation:none}}

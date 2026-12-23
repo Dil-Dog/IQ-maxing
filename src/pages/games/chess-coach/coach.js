@@ -11,6 +11,7 @@ G({
 @include pages/games/chess-coach/lobby.js
 @include pages/games/chess-coach/ranked.js
 @include pages/games/chess-coach/play.js
+@include pages/games/chess-coach/review-graph.js
 @include pages/games/chess-coach/review.js
 @include pages/games/chess-coach/drills.js
 @include pages/games/chess-coach/lessons/lesson-list.js
