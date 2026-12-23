@@ -2,7 +2,8 @@
    The results screen (Lab look): the red ring with the score, one verdict line, your usual range, then the next game.
    No boxes: only things you tap have a shape. The Greek look keeps its own markup in router.js.
      usualRange()  the band picture: the middle half of your last 20 rounds, every one of those rounds as a small dot (equal scores
-                   pile up), and this round as the red dot that lands on its pile
+                   pile up), and this round as the red dot that lands on its pile; a game with only a few possible scores gets one solid
+                   bar for each score instead (usualBars)
      resultPage()  the whole screen as HTML; wireResult() makes its keys work
 */
 const UR_NEED = 8, UR_WIN = 20;
@@ -32,25 +33,41 @@ function shortOf(g, edge, now) {
   const time = /:/.test(g.fmt(10)), d = Math.round(Math.abs(edge - now) * (time ? 1 : 10)) / (time ? 1 : 10);
   return d ? (time && d >= 60 ? g.fmt(d) : d) + (time && d < 60 || g.id === "schulte" ? " sec" : "") + (g.dir === "lo" ? " over usual" : " short of usual") : "";
 }
-// old = the best before this round, given only when this round beat it: its mark stands on the line, with the gain in red after it
+// few whole-number scores (Digit Span's 5, 6, 7): one wide column each, a solid bar for the rounds there, the usual range behind whole columns
+const URC_MAX = 7;
+function urColumns(g, prev, now) {
+  if (g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) || prev.length < UR_NEED) return null;
+  const all = [...prev, now]; if (!all.every(Number.isInteger)) return null;
+  let mn = Math.min(...all), mx = Math.max(...all); if (mx - mn >= URC_MAX) return null;
+  while (mx - mn < 2) { if (mn > 0) mn--; else mx++; }
+  const cols = Array.from({ length: mx - mn + 1 }, (_, i) => mn + i); return g.dir === "lo" ? cols.reverse() : cols;
+}
+function usualBars(g, prev, now, cols, a, b, old) {
+  const n = v => prev.filter(x => x === v).length, most = Math.max(...cols.map(n)), i = [a, b].map(v => cols.indexOf(v)).sort((x, y) => x - y), w = 100 / cols.length;
+  return `<div class="urc" style="--most:${most}"><i class="urb" style="left:${(i[0] * w).toFixed(2)}%;right:${((cols.length - 1 - i[1]) * w).toFixed(2)}%"></i>${cols.map(v => `<span style="--n:${n(v)}">${v === now ? `<i class="urd"></i>` : ""}<i class="urk${v === old ? " old" : ""}"></i></span>`).join("")}</div>
+    <div class="urcl">${cols.map(v => `<span${v === now ? ' class="on"' : ""}>${urNum(g, v)}</span>`).join("")}</div>`;
+}
+// old = the best before this round, given only when this round beat it: the dots at that score turn black, with the gain in red after them
 function usualRange(g, past, now, old) {
   const prev = past.filter(e => !e[2]).map(e => e[1]).slice(-UR_WIN), lo = g.dir === "lo";
   if (!prev.length) return { n: 0, html: "" };
   let mn = Math.min(...prev, now, old ?? now), mx = Math.max(...prev, now, old ?? now); if (mn === mx) { mn -= 1; mx += 1; }
   const X = v => { const t = (v - mn) / (mx - mn); return +((lo ? 1 - t : t) * 100).toFixed(2); };
-  const rd = v => g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, a = rd(urCut(prev, .25)), b = rd(urCut(prev, .75)) /* drawn where its words say */, ready = prev.length >= UR_NEED;
+  const cols = urColumns(g, prev, now), rd = v => cols ? Math.round(v) : g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, cut = p => rd(urCut(prev, p)), a = cut(.25), b = cut(.75) /* drawn where its words say */, ready = prev.length >= UR_NEED;
   let l = Math.min(X(a), X(b)), r = Math.max(X(a), X(b)); if (r - l < 5) { const c = Math.max(2.5, Math.min(97.5, (l + r) / 2)); l = c - 2.5; r = c + 2.5; }
   const na = urNum(g, a), nb = urNum(g, b), lvl = na.split(" ")[0], mid = g.id === "nback" && nb.startsWith(lvl + " ") && na !== nb ? `usually ${na.replace("%", "")}–${nb.split(" ")[1]}` : na === nb ? `usually ${na}` : `usually ${lo ? nb : na}–${lo ? na : nb}`;
-  // words under the line: the range under its band, the two ends only where they don't run into it (7.9px a letter on a 345px line)
-  const pc = t => t.length * 7.9 / 345 * 100, half = pc(mid) / 2, at = Math.max(half, Math.min(100 - half, (l + r) / 2));
+  // words under the line: the range under its band, the two ends only where they don't run into it (7.9px a letter on a 329px line)
+  const pc = t => t.length * 7.9 / 329 * 100, half = pc(mid) / 2, at = Math.max(half, Math.min(100 - half, (l + r) / 2));
   const e1 = urNum(g, lo ? mx : mn), e2 = urNum(g, lo ? mn : mx), same = na === nb && na;
-  const fit1 = !ready || (e1 !== same && pc(e1) + 3 < at - half), fit2 = !ready || (e2 !== same && 100 - pc(e2) - 3 > at + half);
+  // an end's words are centered under its dot; long ones start at the edge instead
+  const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = !ready || (e1 !== same && end(e1) + 3 < at - half), fit2 = !ready || (e2 !== same && 100 - end(e2) - 3 > at + half);
   const x = X(now), verdict = !ready ? 0 : x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   const piles = urPiles(prev.map(X)), under = (piles.find(p => Math.abs(p[0] - x) < 2) || [0, 0])[1], most = Math.max(...piles.map(p => p[1]), under);
+  const atOld = old != null ? X(old) : null, gain = old != null && bestGain(g, old, now);
   return { n: prev.length, ready, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng${ready ? "" : " few"}" role="img" aria-label="${ready ? `Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.` : `This round next to your ${prev.length} earlier.`}">
-    <span class="urh">${prev.length > 1 ? `Your last ${prev.length} rounds` : "Your last round"}${old != null && bestGain(g, old, now) ? `<b class="urg">${bestGain(g, old, now)}</b>` : ""}</span>
-    <div class="urx${most > 5 ? " tall" : ""}" style="--most:${most}">${ready ? `<i class="urb" style="left:${l < 1 ? "-16px" : l.toFixed(2) + "%"};right:${r > 99 ? "-16px" : (100 - r).toFixed(2) + "%"}"></i>` : ""}${piles.map(([at, n]) => `<i class="urt" style="left:${at.toFixed(2)}%;--n:${n}"></i>`).join("")}${old != null ? `<i class="uro" style="left:${X(old)}%;width:${(x - X(old)).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%;--n:${under}"></i></div>
-    <div class="url">${fit1 ? `<span>${e1}</span>` : ""}${ready ? `<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>` : ""}${fit2 ? `<span class="ue">${e2}</span>` : ""}</div></div>` };
+    <span class="urh">${prev.length > 1 ? `Your last ${prev.length} rounds` : "Your last round"}${cols ? `, ${mid}` : ""}${gain ? `<b class="urg">${gain}</b>` : ""}</span>
+    ${cols ? usualBars(g, prev, now, cols, a, b, old) : `<div class="urx${most > 5 ? " tall" : ""}" style="--most:${most}">${ready ? `<i class="urb" style="left:${l < 1 ? "-16px" : l.toFixed(2) + "%"};right:${r > 99 ? "-16px" : (100 - r).toFixed(2) + "%"}"></i>` : ""}${piles.map(([at, n]) => `<i class="urt${atOld != null && Math.abs(at - atOld) < 1 ? " old" : ""}" style="left:${at.toFixed(2)}%;--n:${n}"></i>`).join("")}${old != null ? `<i class="uro" style="left:${atOld}%;width:${(x - atOld).toFixed(2)}%"></i>` : ""}<i class="urd${x >= l && x <= r ? " in" : ""}" style="left:${x}%;--n:${under}"></i></div>
+    <div class="url">${fit1 ? `<span${e1.length > 4 ? ' class="wide"' : ""}>${e1}</span>` : ""}${ready ? `<span class="um" style="left:${at.toFixed(1)}%">${mid}</span>` : ""}${fit2 ? `<span class="ue${e2.length > 4 ? " wide" : ""}">${e2}</span>` : ""}</div>`}</div>` };
 }
 // games with a published test: one line, a small curve and where this round sits on it
 function normLine(g, m, score, extra) {
@@ -60,33 +77,33 @@ function normLine(g, m, score, extra) {
 }
 const NEXT_ARW = `<i class="rgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i>`;
 // Today's Six are done: this card takes Up Next's place and goes to Today. Nothing is left to do, so it is graphite. On the round that
-// finished them (fresh) the ticks land one by one; when the headline above already says Six of six (lead), the card says which day it was.
+// finished them (fresh) it is the high point of the day: the ticks land one by one, then the headline fills the card's width.
 const SIX_OK = `<svg class="rok" viewBox="0 0 12 12"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg>`;
-function sixCard(picks, fresh, lead) {
-  const n = daysPlayed(), up = lead ? beatUsual(picks) : 0;
-  return `<button type="button" class="rnext rsix${fresh ? " fresh" : ""}" id="rsix" aria-label="All six done today. Back to Today"><span class="rsi" aria-hidden="true">${picks.map(p => `<i>${gameIco(p.id, "gico")}${SIX_OK}</i>`).join("")}</span><span class="rnt"><b>${lead ? `Day ${n}` : "Six of six"}</b><span>${lead ? up ? `${up} of 6 beat your usual` : "All done today" : `${n} day${n === 1 ? "" : "s"} played`}</span></span><span class="rtd">Today</span></button>`;
+function sixCard(picks, fresh) {
+  const n = daysPlayed(), up = beatUsual(picks);
+  return `<button type="button" class="rnext rsix${fresh ? " fresh" : ""}" id="rsix" aria-label="Six of six done today. Back to Today"><span class="rsi" aria-hidden="true">${picks.map((p, i) => `<i style="--i:${i}">${gameIco(p.id, "gico")}${SIX_OK}</i>`).join("")}</span><b class="rsh">Six of six</b><span class="rsd"><b>Day ${n}</b>${up ? `<span>${up} beat your usual</span>` : ""}</span><span class="rtd">Today</span></button>`;
 }
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);
-  const ur = usualRange(g, past, score, best ? old : null), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, level = !best && !r.first && score === r.best;
+  const ur = usualRange(g, past, score, best ? old : null), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, times = past.filter(e => !e[2] && e[1] === score).length, top = !best && !r.first && score === r.best, level = top && times <= 3;
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const say = r.first ? "First score" : best ? "New personal best" : level ? "Matched your best" : !ur.ready ? `Round ${ur.n + 1} of ${UR_NEED}` : [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
-  const same = level ? past.filter(e => !e[2]).slice(-UR_WIN).filter(e => e[1] === score).length : 0;
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range`   : level ? same && ur.n > 1 ? `${same} of your last ${ur.n} rounds reached it too` : "" : `Your best is ${say2(r.best)}`;
-  const tail = ur.ready || r.first ? "" : more > 1 ? `. ${more - 1 || 1} more to set your usual range` : ". Your usual range shows next time";
+  // reaching your best is only news while it is rare; after that it is a usual round that happens to be your best
+  const often = top ? past.filter(e => !e[2]).slice(-UR_WIN).filter(e => e[1] === score).length : 0;
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often && ur.n > 1 ? `${level ? "Reached" : "Your best, reached"} in ${often} of your last ${ur.n} rounds` : "" : `Your best is ${say2(r.best)}`;
+  const tail = ur.ready || r.first ? "" : more > 1 ? `. ${more - 1 || 1}\u00a0more to set your usual range` : ". Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
   if (note && new RegExp(`^(you reached )?${num.replace(/\W/g, "\\$&")} (points|digits|pts)\\b[^·]*$`, "i").test(note)) note = "";
-  const lead = last && !best; // the round that finished today's six: that is the headline, the round's own verdict comes under it
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
   const burst = best ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
-  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}"><span class="rsig">Round complete${sig}</span>
+  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="56" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
-    <h3 class="rsay">${lead ? "Six of six" : say}</h3>
-    <p class="rsub">${lead && ur.ready ? `<span><b>${say}</b></span>` : ""}${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${lead && !ur.ready ? `<span>${sub || say}</span>` : sub || tail ? `<span>${sub}${sub ? tail : tail.slice(2)}</span>` : ""}</p>
+    <h3 class="rsay">${say}</h3>
+    <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${sub || tail ? `<span>${sub}${sub ? tail : tail.slice(2)}</span>` : ""}</p>
     ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>
-    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b>${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last, lead)}
+    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b>${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
     <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
 }
 function wireResult(stage, g, score) {

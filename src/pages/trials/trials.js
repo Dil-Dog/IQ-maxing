@@ -40,6 +40,11 @@
 
   /* ---- the trial run ---- */
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  // the score that clears this round, in the game's own words: "reach 32 pts", "0:42 or faster". N-Back's level and accuracy don't make one number
+  function toReach(g) {
+    if (g.rank) return ""; const med = median(((S().stats[statKey(g.id, modeOf(g))] || {}).hist || []).map(h => h[1])); if (med == null) return "any score clears it";
+    const whole = g.id !== "schulte"; return g.dir === "lo" ? `${g.fmt(whole ? Math.floor(med) : med)} or faster` : `reach ${g.fmt(whole ? Math.ceil(med) : med)}`;
+  }
   // Mate Finder always runs as Puzzle Rush in a trial (as in Today's Six): a Rated puzzle is a rating change, not a round
   const plays = k => (S().stats[k] || {}).plays || 0;
   // the mode a trial round is played in: yours now if you have 3 rounds in it, otherwise the one you've played most (v175)
@@ -111,8 +116,8 @@
     const app = document.getElementById("app"); if (!app || app.querySelector(".tstrip")) return;
     // no changing difficulty mid-trial: it restarted the round, and a mode you'd never played passed with any score (v175)
     app.querySelectorAll(".modes").forEach(x => x.remove());
-    const d = document.createElement("div"); d.className = "tstrip";
-    d.innerHTML = `${WREATH}<span>Trial 01 · round <b>${r.i + 1}</b> of ${r.order.length}</span><span class="pips">${r.order.map((id, k) => `<i class="${k < r.res.length ? (r.res[k].pass ? "ok" : "no") : k === r.i ? "now" : ""}"></i>`).join("")}</span>`;
+    const d = document.createElement("div"), aim = toReach(App.current); d.className = "tstrip";
+    d.innerHTML = `${WREATH}<span>${aim ? `Round ${r.i + 1} of ${r.order.length} · <b>${aim}</b>` : `Trial 01 · round <b>${r.i + 1}</b> of ${r.order.length}`}</span><span class="pips">${r.order.map((id, k) => `<i class="${k < r.res.length ? (r.res[k].pass ? "ok" : "no") : k === r.i ? "now" : ""}"></i>`).join("")}</span>`;
     app.prepend(d);
   }
 
@@ -127,8 +132,8 @@
     const body = done ? `<p class="say">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
         ${t.last && !t.last.cleared && t.last.at > done ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start again">Take it again</button>`
-      : open ? `<p class="say">Six rounds in a row, one from each skill. Match your usual score or better every time.</p>
-        ${six}
+      : open ? `<p class="say">One round from each skill, back to back. Reach your usual score in all six.</p>
+        ${six}<p class="say last">Games and targets are set when you start.</p>
         ${t.last && !t.last.cleared ? `<p class="say last">Last attempt: ${t.last.n} of 6 cleared.</p>` : ""}<button class="start pri">Start the trial</button>`
       : `<p class="say"><b class="far">${pct(P.p)}</b>The gap closes as you train. At 100% the trial opens.</p>
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}${bar(`Skills with ${GOAL.per * GOAL.lvl} rounds`, P.done, 6)}</ul>

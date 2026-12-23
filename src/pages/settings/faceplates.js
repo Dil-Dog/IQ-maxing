@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Faceplates Settings: regroups the sheet into plates: Sound, Look and Data.
-   Look = light or dark, the accent colors (Lab only) and the three themes, each drawn as a small screen.
+   Look = light or dark, the accent dial (Lab only) and the three themes, each drawn as a small screen.
 */
 (() => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -10,8 +10,8 @@
   const won = () => { try { const t = S().trials; return !!(t && t.g1 && t.g1.done); } catch (e) { return false; } };
   const skin = () => document.documentElement.dataset.skin === "greek" ? "greek" : "lab";
   const open = t => t.k === "lab" || (t.k === "greek" && won());
-  // a theme you can still earn shows its picture under the lock; one that is not made yet only the lock
-  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${t.soon ? "" : "<i></i><i></i><i></i><i></i><b></b>"}${lk ? LOCK : ""}</span>`;
+  // a theme you can still earn shows its picture with a small lock; one that is not made yet only the lock
+  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${t.soon ? "" : themePicture(t.k)}${lk ? `<span class="lk">${LOCK}</span>` : ""}</span>`;
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   // put the theme on directly: Settings may have been closed by then
   const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); };
@@ -41,8 +41,8 @@
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
     const sound = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, rem ? remRow(rem) : null);
     // Look
-    const cur = skin(), dots = col.querySelector(".swts");
-    const crow = cur === "lab" && dots ? frow("Color") : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<small class="cname">${dots.dataset.name}</small>`); crow.appendChild(dots); }
+    const cur = skin(), dial = col.querySelector(".hdial");
+    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("afterbegin", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b></span>`); }
     const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
     const trow = frow("Theme", tl); trow.classList.add("trow");
