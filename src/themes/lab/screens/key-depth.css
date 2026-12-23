@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   One recipe for every key you press in a game, Lab look: a cap lit along its top edge, a turned front edge, a side wall you can see, and a
+   short shadow where it touches the page. --kd is the wall's height, --kt how far the key sinks: 6px and 5px; 4px and 3px on dense pads
+   (number pads, Sudoku's digits, Number Hunt) and on low phones. Colors: --k-*. It fills the --key-sh, --tool-sh, --ink-sh and --go-sh of
+   materials.css, which lists this file; a game never writes a key shadow of its own. Results screens and Chess Coach keep the flat key.
+*/
+html:not([data-skin="greek"]){--k-hi:#FFF;--k-lip:#DEDEE5;--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26);--t-hi:rgba(255,255,255,.8);--t-lip:#CFCFD7;--t-side:#A5A5B1;--t-foot:#7C7C88}
+html[data-theme="dark"]:not([data-skin="greek"]){--k-hi:rgba(255,255,255,.3);--k-lip:#2A2A32;--k-side:#1E1E24;--k-foot:#000;--k-cast:rgba(0,0,0,.6);--t-hi:rgba(255,255,255,.17);--t-lip:#1B1B20;--t-side:#131317;--t-foot:#000}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:6px;--kt:5px;--key-bg:linear-gradient(#FFF 30%,#F1F1F5)}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--key-bg:linear-gradient(#464651,#34343D)}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--kt:3px}
+@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--kt:3px}}
+/* written out again on the dense pads, so that they take their own --kd */
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)),html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){
+--k-wall:0 calc(var(--kd) + 1px) 1px var(--k-cast),0 calc(var(--kd) + 4px) 7px -1px var(--k-cast);
+--key-sh:inset 0 1.5px 0 var(--k-hi),inset 0 -1.5px 0 var(--k-lip),0 calc(var(--kd) - 1px) 0 var(--k-side),0 var(--kd) 0 var(--k-foot),var(--k-wall);--key-dn-sh:inset 0 1px 0 var(--k-hi),0 1px 0 var(--k-foot);
+--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot),var(--k-wall);
+--ink-sh:inset 0 1.5px 0 var(--i-hi),0 calc(var(--kd) - 1px) 0 var(--i-side),0 var(--kd) 0 var(--i-foot),var(--k-wall);
+--go-sh:inset 0 1.5px 0 rgba(255,255,255,.35),0 calc(var(--kd) - 1px) 0 color-mix(in srgb,var(--red) 66%,#000),0 var(--kd) 0 color-mix(in srgb,var(--red) 40%,#000),var(--k-wall)}
+html:not([data-skin="greek"]){--i-hi:rgba(255,255,255,.3);--i-side:#0C0C0F;--i-foot:#000}html[data-theme="dark"]:not([data-skin="greek"]){--i-hi:#FFF;--i-side:#9696A1;--i-foot:#5E5E69}
+/* rows stand one wall further apart, so the page still shows between them */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .kform .kpad.kpad{row-gap:calc(var(--kg,8px) + 3px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .kform:has(.kpad){row-gap:calc(var(--kg,8px) + 3px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>:is(.opts,.ropts,.fopts,.vopts):not(.odd){row-gap:15px!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pad:not(.cpad){row-gap:8px}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>:is(.opts,.ropts,.fopts,.vopts):not(.odd){row-gap:11px!important}}

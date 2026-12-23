@@ -19,12 +19,12 @@ html[data-theme="dark"]:not([data-skin="greek"]){
 --disp-bg:radial-gradient(72% 66% at 50% 56%,#060608 55%,rgba(6,6,8,0)),radial-gradient(circle,rgba(255,255,255,.085) 0 .9px,transparent 1.3px) 50% 50%/9px 9px,linear-gradient(#0D0D11,#030304);--disp-sh:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 4px #4B4B57,inset 0 0 0 5px #000,inset 0 -6px 0 rgba(255,255,255,.05),inset 0 9px 9px -3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
 --well-bg:linear-gradient(#08080A,#0B0B0E);--well-sh:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);
 --piece-bg:radial-gradient(circle at 50% 22%,#FFF,#D2D2D9 74%);--piece-sh:inset 0 1px 0 #FFF,0 1px 1px rgba(0,0,0,.5),0 4px 6px -1px rgba(0,0,0,.5);--piece-ink:#17171B}
-/* every key: white cap, a 2px side, 2px of travel. One corner for keys of every kind */
+/* every key: a white cap (its side wall and travel in a game: key-depth.css). One corner for keys of every kind */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button:not(.done),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):not(.used):not(.go):not(.flash-bad){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1),opacity .2s}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.btn:not(.pri),.pad .tools button,.kpad button.fn,.pad:not(.cpad)>button.er):not(.go):not(#y){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;border:0!important;color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) .btn.pri{background:var(--ink-bg)!important;box-shadow:var(--ink-sh)!important;border:0!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les,.result)) :is(.btn,.pad .tools button):not(#y){border-radius:var(--r)!important}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad button,.tiles span,.sch button:not(.done),.btn,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down):not(:disabled){transform:translateY(2px)!important;transition-duration:.03s!important;box-shadow:var(--key-dn-sh)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad button,.tiles span,.sch button:not(.done),.btn,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down):not(:disabled){transform:translateY(var(--kt,2px))!important;transition-duration:.03s!important;box-shadow:var(--key-dn-sh)!important}
 /* a white cap goes gray under the finger; an answered key keeps its cap and takes a green or red rim */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) :is(.kpad button:not(.fn),.cpad button,.pad:not(.cpad)>button,.tiles span:not(.used),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down){background:var(--key-dn)!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no){border-color:transparent!important;box-shadow:var(--key-sh),inset 0 0 0 3px var(--c)!important}
@@ -38,4 +38,5 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage .pad .tools button
 /* every dark display */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.plate,.rtgt){background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
 @include themes/lab/screens/material-pieces.css
+@include themes/lab/screens/key-depth.css
 @include themes/lab/screens/go-key.css
