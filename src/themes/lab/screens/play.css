@@ -81,4 +81,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:non
 @include themes/lab/screens/stage.css
 @include themes/lab/screens/boards-lamps.css
 @include themes/lab/screens/boards-pieces.css
+@include themes/lab/screens/crowns-look.css
+@include themes/lab/screens/racks.css
 @include themes/lab/screens/results.css

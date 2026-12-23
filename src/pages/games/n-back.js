@@ -15,16 +15,17 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
-    stage.innerHTML = `<div class="status" id="ne">Level ${N} of 8 · <b>step 0/${T}</b></div><div class="nbar"><i></i></div><div class="status gsay" id="ns">${N}-back. Get ready…</div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    stage.innerHTML = `<div class="status" id="ne">Level ${N} of 8 · <b>step 0/${T}</b></div><div class="nbar"><i></i></div><div class="status gsay" id="ns"></div><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue(ns); const ago = `${N} step${N > 1 ? "s" : ""} ago`, marks = [];
-    // the whole rule before the first square, then the level with a short question
-    const rule = () => i < 0 ? cue("Tap Match when the square is the same as", ago, "rule") : say(i < N ? "Remember this square" : `Same square as ${ago}?`);
-    const say = (small, cls) => cue(small, `${N}-BACK`, cls), ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));
-    rule(); ticks();
+    // the display: "1-BACK" and the ticks over the squares, one line of words under them (the whole rule until the first square)
+    const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "status gsay " + cls; };
+    const ask = () => i < 0 ? words(`<span>Tap Match when the square is the same as <b>${ago}</b></span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
+    cue("", `${N}-BACK`); const ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));
+    ask(); ticks();
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} ago`); } ns.textContent = tgt ? "Match!" : "No match there"; ns.className = "status gsay " + (tgt ? "good" : "bad"); nm.classList.add(tgt ? "ok" : "no"); tgt ? say("Match", "good") : say("No match there", "bad"); marks[i] = tgt ? "hit" : "fa"; ticks();
+      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} ago`); } tgt ? words("Match", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no"); marks[i] = tgt ? "hit" : "fa"; ticks();
     }
     function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
@@ -38,9 +39,8 @@ G({
       score(); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${hits} of ${hits + miss} matches, ${fa} false alarm${fa === 1 ? "" : "s"}. ` + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
       resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      const ask = () => { ns.textContent = i < N ? "Remember this square" : `Same as ${ago}?`; ns.className = "status gsay"; rule(); };
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
-      if (missedLast) { const me = i; ns.textContent = "Missed a match"; ns.className = "status gsay bad"; say("Missed a match", "bad"); SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
+      if (missedLast) { const me = i; words("Missed a match", "bad"); SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
       ticks(); stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `Level ${N} of 8 · <b>step ${i + 1}/${T}</b>`;
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);

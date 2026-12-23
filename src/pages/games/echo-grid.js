@@ -13,9 +13,9 @@ G({
   mount(stage, ctx) {
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
-    const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
+    const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs, qg), cells = $$("button", qg);
     // the stage, with one lamp for each square of the pattern: on = how many have shown or been tapped. It never says which squares
-    const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", seq.length, j => cls === "bad" && j === on ? "miss" : j < on ? (big === "Watch" && j === on - 1 ? "on now" : "on") : ""); };
+    const say = (small, big, on, cls = "") => { cue(small, big, cls); [cue.foot, cue.rack].forEach(row => row("lamps", seq.length, j => cls === "bad" && j === on ? "miss" : j < on ? (big === "Watch" && j === on - 1 ? "on now" : "on") : "")); };
     // on your turn the squares rise and turn into keys
     const turn = on => { input = on; qg.classList.toggle("yours", on); };
     function round() {

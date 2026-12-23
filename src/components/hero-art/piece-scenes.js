@@ -29,20 +29,21 @@ HERO_SCENES.coach = () => {
   k.mark(`<circle cx="-15" cy="-109" r="3.6"/>`, { y: -13.2, rx: 90 }, "l", { bias: 260 });
   return k;
 };
+// one crown of radius R (also the piece in Crowns itself, pages/games/crown-piece.js)
+const hCrown = (k, x, y, z, R, m, u) => {
+  k.shade(hDisc(R * 1.1), { x: x + 3, y: y - 4, z: z + .1 }, { soft: 4, dark: .6 });
+  const n = 60, H = i => { const t = (i % 12) / 6; return (24 + 34 * Math.pow(Math.abs(t - 1), 1.25)) * u; }, P = (i, h, r) => { const a = (i + 2) * 2 * Math.PI / n, q = r * (1 + .28 * h / (58 * u)); return [q * Math.cos(a), q * Math.sin(a), h]; }, quads = [];
+  for (let i = 0; i < n; i++) { const a = H(i), b = H(i + 1), r = R - 3 * u; quads.push([P(i, 0, R), P(i + 1, 0, R), P(i + 1, b, R), P(i, a, R)], [P(i, 0, r), P(i + 1, 0, r), P(i + 1, b, r), P(i, a, r)], [P(i, a, R), P(i + 1, b, R), P(i + 1, b, r), P(i, a, r)]); }
+  k.sheet(quads, m, { x, y, z }, { bias: 20 });
+  k.turned([[R, 0], [R + 3 * u, 1], [R + 3.5 * u, 5 * u], [R + 3 * u, 10 * u], [R + .5, 11 * u]], m, { x, y, z }, { bias: 10 });
+  for (let i = 0; i < 5; i++) { const p = P(i * 12, 60 * u, R); k.ball(6.2 * u, m, { x: x + p[0], y: y + p[1], z: z + p[2] + 3 * u }, { bias: p[1] < 0 ? 60 : -20 }); }
+};
 // a crown on its own region
 HERO_SCENES.crowns = () => {
   const k = heroKit({ yaw: -30, pitch: 34, cx: 134, cy: 122 }), s = 66, T = ["gww", "gaw", "gaw"];
   k.shade(hBox(s * 3.1, s * 3.1, 8), { z: -18, y: -4 }, { lay: 0, soft: 9, dark: .45 });
   T.forEach((row, r) => [...row].forEach((m, c) => k.block(hBox(s - 1.5, s - 1.5, 4, 3), 18, m, { x: (c - 1) * s, y: (1 - r) * s, z: -18 }, { lay: 1, bevel: 1.8 })));
-  const crown = (x, y, z, R, m, u) => {
-    k.shade(hDisc(R * 1.1), { x: x + 3, y: y - 4, z: z + .1 }, { soft: 4, dark: .6 });
-    const n = 60, H = i => { const t = (i % 12) / 6; return (24 + 34 * Math.pow(Math.abs(t - 1), 1.25)) * u; }, P = (i, h, r) => { const a = (i + 2) * 2 * Math.PI / n, q = r * (1 + .28 * h / (58 * u)); return [q * Math.cos(a), q * Math.sin(a), h]; }, quads = [];
-    for (let i = 0; i < n; i++) { const a = H(i), b = H(i + 1), r = R - 3 * u; quads.push([P(i, 0, R), P(i + 1, 0, R), P(i + 1, b, R), P(i, a, R)], [P(i, 0, r), P(i + 1, 0, r), P(i + 1, b, r), P(i, a, r)], [P(i, a, R), P(i + 1, b, R), P(i + 1, b, r), P(i, a, r)]); }
-    k.sheet(quads, m, { x, y, z }, { bias: 20 });
-    k.turned([[R, 0], [R + 3 * u, 1], [R + 3.5 * u, 5 * u], [R + 3 * u, 10 * u], [R + .5, 11 * u]], m, { x, y, z }, { bias: 10 });
-    for (let i = 0; i < 5; i++) { const p = P(i * 12, 60 * u, R); k.ball(6.2 * u, m, { x: x + p[0], y: y + p[1], z: z + p[2] + 3 * u }, { bias: p[1] < 0 ? 60 : -20 }); }
-  };
-  crown(0, 0, 0, 38, "w", 1.15);
+  hCrown(k, 0, 0, 0, 38, "w", 1.15);
   return k;
 };
 // numbers joined by one line

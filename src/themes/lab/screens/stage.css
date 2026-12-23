@@ -1,7 +1,6 @@
 /* ABOUT THIS FILE
    The stage: one dark display above a board that says what to do now. A small line, a big value, and a row at its foot that
-   fills as the round goes on: ticks (Trail, Number Hunt, N-Back), lamps (Echo Grid), sockets (Crowns), slots (Mate Finder)
-   and caught cards (Pairs). It takes the height the board leaves; under 120px everything stands on one line.
+   and caught cards (Pairs). It takes the height the board leaves; under 140px everything stands on one line.
    Built by makeCue() in pages/games/readouts.js. Listed by play.css.
 */
 .cue{display:none}
@@ -15,7 +14,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(56px
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin :is(small,b):empty{display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot{grid-row:3;width:100%;display:flex;justify-content:center;color:var(--tile-ink)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty) .cfoot{grid-row:2/4}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good :is(small,b){color:#4AD494}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.bad :is(small,b){color:#FF8E92}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin>:is(small,b){color:#4AD494}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.bad .cin>:is(small,b){color:#FF8E92}
 /* ticks: what is done is white, the one you are on is the accent */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks{gap:3px;height:20px;align-items:flex-end}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks[data-n="49"]{gap:2px}
@@ -32,15 +31,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{flex:1 1 0;max-width:7
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.on{background:linear-gradient(#FFF,#D9D9DF);box-shadow:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.now{background:var(--red)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.miss{background:none;box-shadow:inset 0 0 0 2px #FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .lamps i{background:#4AD494;box-shadow:none}
-/* sockets: one for each region, cut into the display in its color. A crown lands in it */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets{gap:8px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets[data-n="8"]{gap:5px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i{position:relative;flex:1 1 0;max-width:56px;height:min(48cqh,96px);border-radius:var(--r-in);background:color-mix(in srgb,var(--rc) 34%,#17171B);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:background .2s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:0 1px 0 rgba(255,255,255,.14)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.on{background:var(--rc);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.on::before{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets svg{width:min(78%,40px);height:auto;color:#17171B;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
-html[data-theme="dark"] .sockets svg{color:#FFF!important}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage .sockets i:not(.on){background:color-mix(in srgb,var(--rc) 55%,#101013)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i.bad{box-shadow:0 0 0 2px #17171B,0 0 0 5px var(--bad)}
 /* slots: one for each of your moves. The move made is written in */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .moves{gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{flex:1 1 0;max-width:120px;height:44px;border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--f-body);color:var(--tile-muted);white-space:nowrap}
@@ -48,21 +38,19 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.now{box-shadow:inset 0
 html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.on{background:linear-gradient(#FFF,#E4E4E9);color:#17171B;box-shadow:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad{background:none;box-shadow:inset 0 0 0 2px #FF8E92;}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad::before{content:"";width:16px;height:16px;background:linear-gradient(45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FF8E92 43% 57%,transparent 57%)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cking{display:inline-block;width:24px;height:24px;margin-right:8px;border-radius:50%;background:#B9B9C3;vertical-align:-6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cking svg{display:block;width:20px;height:20px;margin:2px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.caught) b.num{font-size:clamp(36px,30cqh,64px)}
 /* caught: a pair you found is laid in the tray */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught{display:grid;gap:8px;grid-template-columns:repeat(8,minmax(0,1fr))}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught[data-n="18"]{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .caught{display:grid;gap:6px;grid-template-columns:repeat(8,minmax(0,1fr))}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught[data-n="18"]{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i{aspect-ratio:3/4;min-width:0;border-radius:6px;background:rgba(255,255,255,.09);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught[data-n="18"] i{aspect-ratio:1.15}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i.on{background:linear-gradient(#FFF,#ECECF0);box-shadow:none;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg{width:82%;overflow:visible}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg svg{width:100px}
 /* ---- one line: words on the left, the row on the right ---- */
-@container (max-height:119px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin{display:flex;align-items:center;gap:14px;padding:0 14px;text-align:left}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:min(44px,60cqh);line-height:1}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot{flex:1 1 0;width:auto;min-width:0;justify-content:flex-end}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty)>small{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}html.lay-d[data-scr="game"]:not([data-x]) .stage .sockets i{height:40px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{height:36px;max-width:76px;font-size:13px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small{order:1;font-size:13px;line-height:17px;white-space:normal;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small:has(.cking){order:0;font-size:0;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves) .cking{margin:0}
+@container (max-height:139px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)){display:flex;align-items:center;gap:14px;padding:0 14px;text-align:left}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(34px,58cqh,76px);line-height:1}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)) .cfoot{flex:1 1 0;width:auto;min-width:0;justify-content:flex-end}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty):not(:has(.rules))>small{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{height:36px;max-width:76px;font-size:13px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small{order:1;font-size:13px;line-height:17px;white-space:normal;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves)>small:has(.cking){order:0;font-size:0;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.moves) .cking{margin:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i:not(.on,.bad){max-width:36px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"]{gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves[data-n="3"] i{font-size:11px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin:has(.moves)>small{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks)>small{white-space:normal;flex:1 1 0;font-size:13px;line-height:17px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue:not(.rule) .cin:has(.marks)>small{order:1}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks){flex-wrap:wrap;align-content:center;gap:8px 14px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.marks) .cfoot{order:2;flex:none;width:100%}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot :is(i,svg){animation:none;transition:none}}
 /* while "?" is open the page scrolls, so the stage keeps a height of its own */
@@ -74,4 +62,4 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue{min-height:56px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.cue{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.status .cq{display:inline}
 }
 /* Pairs keeps its tray only where the cards leave room for it */
-@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue{display:none}}
+@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.status .cq{display:inline}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue{display:none}}

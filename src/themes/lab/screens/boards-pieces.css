@@ -14,20 +14,22 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell{background:#26262C;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 13%,#FFF)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .cell.on{background:color-mix(in srgb,var(--red) 26%,#26262C)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{width:62%;height:62%;font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(14px,calc(29vw / var(--tn,5)),22px)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{background:var(--piece-bg);box-shadow:var(--piece-sh);color:var(--piece-ink)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail svg :is(polyline,.seg){stroke-width:38;filter:none}
+/* thick pucks: a polished top with a turned edge, 5px of side under it, and the shadow where it stands */
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{width:64%;height:64%;top:-2px;--pk:#050507;--rim:rgba(255,255,255,.34);background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(255,255,255,.09) 62% 65%,transparent 66%),linear-gradient(#45454F,#1B1B20 82%);box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 0 var(--pk),0 5px 0 var(--pk),0 6px 1px rgba(23,23,40,.35),0 10px 9px -1px rgba(23,23,40,.32);color:var(--piece-ink)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{--pk:#8B8B96;--rim:#FFF;background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(23,23,40,.12) 62% 65%,transparent 66%),linear-gradient(#FFF,#D5D5DC 82%)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail:has(.cell:nth-child(37)) .num{--box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 1px rgba(23,23,40,.35),0 7px 7px -1px rgba(23,23,40,.32)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail svg :is(polyline,.seg){stroke-width:34;filter:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail svg .under.under{stroke:color-mix(in srgb,var(--red) 62%,#000);transform:translateY(calc(var(--tn,5) * 1.1px))}html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail svg :is(polyline,.seg,.head){filter:none!important}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail svg .head{filter:none;stroke-width:9}
 /* ---- Crowns: a crown is a piece, like Trail's discs ---- */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns{border:3px solid var(--ink);border-radius:var(--r)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns{border-color:#0B0B0E;--ink:#0B0B0E}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell{font-size:0}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{content:"";width:26%;height:26%;opacity:.5;background:linear-gradient(45deg,transparent 42%,#17171B 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#17171B 42% 58%,transparent 58%)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell svg{box-sizing:border-box;width:74%;height:74%;padding:12%;border-radius:50%;background:var(--piece-bg);box-shadow:var(--piece-sh);filter:none!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell svg :is(path,rect){fill:var(--piece-ink)!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad{box-shadow:none}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad svg{background:var(--bad);box-shadow:0 0 0 2px #FFF,0 0 0 4px var(--bad)}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad svg :is(path,rect){fill:#FFF!important}
 /* what two clashing crowns share: a hatch over the row, column or region */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.shared::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 46%,transparent) 0 3px,color-mix(in srgb,var(--bad) 16%,transparent) 3px 9px);pointer-events:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell svg{position:relative}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.bad{box-shadow:none}
 /* ---- Number Hunt: a found key is pressed flat into the page ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{font-size:28px}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.sch button.done{background:rgba(23,23,40,.045)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important;color:#A9A9B3;animation:none;opacity:1}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.sch button.done{background:#0C0C0F!important;box-shadow:inset 0 1px 2px #000!important;color:#4A4A53}
@@ -49,10 +51,10 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg *{display:inline!important;fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.2}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg path{stroke:#DCDCE3;stroke-linecap:round}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg circle{fill:var(--red);stroke:none}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#FFF,#F1F1F4)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #CDCDD5,0 5px 8px -2px rgba(23,23,40,.16)!important}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#F6F6F8,#D9D9E0)!important;box-shadow:0 2px 0 #050507!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr svg{width:78%;height:auto;filter:none;overflow:visible}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr svg{width:100%;height:auto;max-height:100%;filter:none;overflow:visible}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs:has(button:nth-child(17)) .pip{display:none}
 /* a found pair lies flat and steps back, still readable */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{opacity:1;background:rgba(23,23,40,.05)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{opacity:.38}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{background:#8A8A94!important;box-shadow:none!important;opacity:.55}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{background:#2B2B31!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)!important}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{--c1:#8A8A96;opacity:.6}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got{opacity:1;box-shadow:none}
 }
 html[data-skin="greek"] .pairs .bk svg{display:none}
