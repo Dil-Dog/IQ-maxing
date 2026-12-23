@@ -1,44 +1,43 @@
 /* ABOUT THIS FILE
-   N-Back: one display (.nbx) holds "1-BACK" with a tick for every step, one line of words and the nine squares of glass; under it the Match key.
-   Match is solid but at rest until there is a square to compare with; then its little lamp lights up. Both looks. Listed by play.css.
+   N-Back: one display (.nbx) holds "1-BACK" with a tick for every step and the nine lamps of Echo Grid (boards-lamps.css). Under it one big key:
+   a line of words, and Match. Until there is a square to compare with the key is graphite and unlit, and the words on it are the rule; then it
+   rises, its word turns white and its little lamp goes on. Both looks. Listed by play.css.
 */
 .nbx{display:flex;flex-direction:column;align-items:center;gap:14px}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .nbx{--sq-bg:radial-gradient(70% 70% at 50% 40%,rgba(255,255,255,.075),transparent),linear-gradient(#45454F,#33333B);--sq-sh:0 0 0 2px #0A0A0D,0 3px 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.07)}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .nbx{--sq-bg:linear-gradient(#3C3C45,#2C2C33)}
+#nm b{font:inherit}#nm .gsay.gsay{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:inherit;font:500 15px/20px var(--f-body);letter-spacing:0;text-transform:none}#nm .gsay b{font-weight:700}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbar{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--m:clamp(60px,26dvh - 62px,164px);--g:min(100vw - 64px,100dvh - 336px - var(--m));flex:1 1 0;min-height:0;box-sizing:border-box;justify-content:space-between;gap:8px;padding:18px 16px;border-radius:var(--r);background:var(--disp-bg);box-shadow:var(--disp-sh);color:var(--tile-ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--g:min(100vw - 60px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 404px);flex:none;box-sizing:border-box;gap:16px;padding:18px 14px;border-radius:var(--r);background:var(--disp-bg);box-shadow:var(--disp-sh);color:var(--tile-ink)}
 html.lay-d[data-scr="game"]:not([data-x]) .nbx>.cue{order:0;display:block;width:100%;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:auto;padding:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin b{font-size:44px;line-height:44px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin .cfoot{width:100%;gap:4px;height:18px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .ticks i{max-width:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .ticks i.now{height:18px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:not(#x):not(#y) .nbx>.status.gsay{order:1;width:100%;min-height:44px;margin:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;text-align:center;text-wrap:balance;font:500 17px/22px var(--f-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--tile-ink)!important;background:none!important;border:0!important;box-shadow:none!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .gsay b{font:inherit;font-weight:700;color:inherit;white-space:nowrap}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:not(#x):not(#y) .nbx>.status.gsay.good{color:#4AD494!important}html.lay-d[data-scr="game"]:not([data-x]) .stage:not(#x):not(#y) .nbx>.status.gsay.bad{color:#FF8E92!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx>.pgrid{order:2;flex:none;width:var(--g)!important;max-width:none;margin:0;padding:0;gap:10px;background:none!important;box-shadow:none!important;border:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin b{font-size:44px;line-height:44px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin .cfoot{width:100%;gap:4px;height:20px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .ticks i{max-width:none;height:14px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .ticks i:is(.now,.hit,.miss){height:20px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx>.pgrid{flex:none;width:var(--g)!important;max-width:none;margin:0;padding:0;gap:10px;background:none!important;box-shadow:none!important;border:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .pgrid button{aspect-ratio:1;min-height:0;height:auto;border-radius:var(--r)!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.nbx)>.row{order:2}
-/* a square: a pane of glass in a dark ring. Dark again at once: no trace of where the light was */
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .nbx .pgrid button{background:var(--sq-bg)!important;box-shadow:var(--sq-sh)!important;transform:none!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .nbx .pgrid button.lit{background:var(--lit)!important;box-shadow:0 0 0 2px #0A0A0D,inset 0 1px 0 rgba(255,255,255,.5)!important;animation:none}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .nbx .pgrid button.lit::after{content:"";position:absolute;inset:12%;border-radius:var(--r-in);background:var(--lit-core)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .nbt{z-index:1}
-/* ---- Match ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(60px,26dvh - 62px,164px);font-size:28px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:800;border-radius:var(--r)!important;border:0!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage #nm::before{content:"";width:44px;height:6px;border-radius:3px;background:var(--red);transition:background .15s}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm:disabled::before{background:rgba(120,120,135,.36)}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm:is(.ok,.no)::before{background:#FFF}
-html.lay-d[data-scr="game"]:not([data-x]):not(#m):not(#n):not(#o):not(#p) .stage #nm:disabled{background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;color:var(--muted)!important;opacity:1!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .nbt{z-index:2}
+/* ---- the key ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.nbx)>.row{order:2;flex:1 1 0;min-height:84px;max-height:250px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;min-height:0;padding:8px 20px;font-size:34px;line-height:36px;font-family:var(--f-wide);font-variation-settings:"wdth" 122;font-weight:800;border-radius:var(--r)!important;border:0!important;text-align:center;text-wrap:balance}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm .gsay{font-size:17px;line-height:22px;min-height:22px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm::after{content:"";width:64px;height:8px;margin-top:4px;border-radius:4px;background:var(--red);transition:background .15s}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm:is(.ok,.no)::after{background:#FFF}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm:disabled::after{background:rgba(120,120,135,.4)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm:disabled>b{opacity:.62}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage #nm:disabled{background:linear-gradient(#3A3A42,#303038)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #1B1B20!important;color:#F4F4F6!important;opacity:1!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.nbx{overflow:hidden}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage #nm:disabled::after{background:#17171B;box-shadow:0 1px 0 rgba(255,255,255,.14)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage #nm#nm.ok{background:#11804B!important;color:#fff!important}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm#nm.no{background:var(--bad)!important;color:#fff!important}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage #nm#nm:is(.ok,.no){box-shadow:inset 0 2px 3px rgba(0,0,0,.3)!important;transform:translateY(2px)}
 }
 @media (max-width:699px) and (max-height:779px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--g:min(100vw - 64px,100dvh - 264px - var(--m));padding:12px 16px 14px;gap:6px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--g:min(100vw - 60px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 326px);padding:14px;gap:14px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin{flex-direction:row;align-items:center;gap:16px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin b{font-size:26px;line-height:28px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx .cin.cin .cfoot{flex:1 1 0;width:auto;gap:3px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:not(#x):not(#y) .nbx>.status.gsay{font-size:15px!important;line-height:19px!important;min-height:38px}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{gap:8px;font-size:24px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{gap:6px;font-size:26px;line-height:28px}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm .gsay{font-size:15px;line-height:19px;min-height:19px}
 }
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--m:60px;--g:min(100vw - 64px,100dvh - 262px - var(--m));padding:10px 16px 12px;gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx>.pgrid{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm::before{height:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{font-size:22px;min-height:60px!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.nbx{--g:min(100vw - 60px,100dvh - 278px);padding:11px 14px 13px;gap:10px}html.lay-d[data-scr="game"]:not([data-x]) .stage .nbx>.pgrid{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm::after{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm{gap:3px;font-size:22px;line-height:26px;padding:6px 12px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.nbx)>.row{min-height:76px}}
 /* ---- Greek: the same slab of slate, its squares cut into it ---- */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .nbx{--red:var(--lime);background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important;border-radius:var(--r)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .nbx>.cue{background:none!important;box-shadow:none!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .nbx .cin{padding:0!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .nbx .pgrid button:not(.lit){background:rgba(255,255,255,.17)!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,255,255,.14)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage #nm:disabled{color:var(--ink)!important}
 @media (min-height:621px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage>.nbx{padding-top:26px}}
-@media (min-width:700px){html[data-skin="greek"][data-scr="game"] .nbx{padding:28px 24px 24px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .nbx>.pgrid{background:none!important;box-shadow:none!important;padding:0!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .nbx>.gsay{color:var(--tile-ink)!important;background:none!important;box-shadow:none!important;border:0!important}}
+@media (min-width:700px){#nm{flex-direction:column;gap:4px;min-width:320px}#nm:disabled>b{opacity:.7}html[data-skin="greek"][data-scr="game"] .nbx{padding:28px 24px 24px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .nbx>.pgrid{background:none!important;box-shadow:none!important;padding:0!important}}

@@ -1,0 +1,33 @@
+/* ABOUT THIS FILE
+   Trail: a plate with round wells joined by milled channels, metal bars for walls, and a glossy cord in the accent color that runs through the
+   channels and under the pucks. Drawn by pages/games/trail-board.js. Colors: --plate, --floor (bottom of a well), --deep (its shaded edge), --lip
+   (the edge that catches the light). Both looks. Listed by play.css.
+*/
+.trail svg path,.trail .cord{fill:none;stroke-linecap:round;stroke-linejoin:round}
+html{--plate:linear-gradient(#FFF,#F2F2F5);--floor:#DADAE2;--deep:#A6A6B4;--lip:#FFF;--bar:#3B3B44;--bar-cap:#8F8F9B;--bar-hi:#8C8C98;--bar-lo:#17171B}
+html[data-theme="dark"]{--plate:linear-gradient(#3B3B44,#303038);--floor:#141418;--deep:#000;--lip:rgba(255,255,255,.2);--bar:#C2C2CC;--bar-cap:#83838F;--bar-hi:#FFF;--bar-lo:#63636E}
+html[data-skin="greek"]{--floor:#E2D9C6;--deep:#B3A68C;--lip:#FFF;--bar:#4A5E72;--bar-cap:#A07C46;--bar-hi:#A9BACB;--bar-lo:#1F2A36}html[data-skin="greek"][data-theme="dark"]{--floor:#0C151E;--deep:#04090E;--lip:rgba(255,255,255,.16);--bar:#A9BACB;--bar-cap:#B4884C;--bar-hi:#FFF;--bar-lo:#54667A}
+/* ---- wells and channels ---- */
+.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plate */
+.trbed .way{stroke-width:42}.trbed .well{stroke-width:78}.trbed .rim{stroke:var(--lip);transform:translateY(4px)}.trbed .deep{stroke:var(--deep)}
+.trbed .floor{stroke:var(--floor);transform:translateY(2.5px)}.trbed .way.floor{stroke-width:37}.trbed .well.floor{stroke-width:73}
+/* ---- walls: a bar with a steel cap on both ends ---- */
+.trbed .wbar{stroke-width:21}.trbed .wbar.fall{stroke:rgba(10,10,25,.28);stroke-width:22;transform:translateY(10px)}.trbed :is(.wbar,.wcap).side{stroke:var(--bar-lo);transform:translateY(5px)}.trbed .wbar.body{stroke:var(--bar)}.trbed .wbar.shine{stroke:var(--bar-hi);stroke-width:4;transform:translateY(-4px)}
+.trbed .wcap{stroke-width:21}.trbed .wcap.body{stroke:var(--bar-cap)}.trbed .wcap.shine{stroke:rgba(255,255,255,.6);stroke-width:5;transform:translateY(-3px)}
+/* ---- the cord ---- */
+.trail .cord,html .trail svg .cord.seg{stroke-width:30;opacity:1;filter:none}
+.trail .cord.fall,html .trail svg .cord.fall{stroke:rgba(10,10,25,.3);transform:translateY(8px)}.trail .cord.side,html .trail svg .cord.side{stroke:color-mix(in srgb,var(--red) 62%,#000)}
+.trail .cord.body,html .trail svg .cord.body{stroke:var(--red);stroke-width:23;transform:translateY(-2px)}.trail .cord.shine,html .trail svg .cord.shine{stroke:color-mix(in srgb,var(--red) 42%,#FFF);stroke-width:5;transform:translateY(-7px)}
+html .trail svg .head{fill:#FFF;stroke:color-mix(in srgb,var(--red) 62%,#000);stroke-width:5;filter:none}
+html:not(#m):not(#n) .trail.trail{background:var(--plate)!important}html[data-skin="greek"]:not(#m):not(#n):not(#o) .trail.trail{background:var(--board)!important}
+html[data-skin][data-scr="game"] .stage>.trail.trail .cell,html .stage>.trail .cell{border:0!important;border-radius:50%;background:none!important}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0;box-shadow:inset 0 1px 0 #FFF,0 0 0 1px rgba(23,23,40,.07),0 3px 0 #C6C6CF,0 7px 9px -3px rgba(23,23,40,.2)!important;border-radius:var(--r)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail>svg,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .cells{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);gap:0}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #050507!important}
+/* thick pucks: a polished top with a turned edge, their side under it, and the shadow where they stand */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{width:62%;height:62%;font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(14px,calc(29vw / var(--tn,5)),22px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{top:-1px;--pk:#050507;--rim:rgba(255,255,255,.34);background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(255,255,255,.09) 62% 65%,transparent 66%),linear-gradient(#45454F,#1B1B20 82%);box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 0 var(--pk),0 5px 1px rgba(23,23,40,.4),0 9px 8px -1px rgba(23,23,40,.36);color:var(--piece-ink)}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{--pk:#8B8B96;--rim:#FFF;background:radial-gradient(circle at 50% 50%,transparent 61%,rgba(23,23,40,.12) 62% 65%,transparent 66%),linear-gradient(#FFF,#D5D5DC 82%)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail:has(.cell:nth-child(37)) .num{box-shadow:inset 0 1.5px 0 var(--rim),0 1px 0 var(--pk),0 2px 0 var(--pk),0 3px 0 var(--pk),0 4px 1px rgba(23,23,40,.4),0 6px 6px -1px rgba(23,23,40,.34)}
+}
