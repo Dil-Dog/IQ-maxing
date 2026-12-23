@@ -36,6 +36,6 @@
 .rklad.me b{font-family:var(--f-label);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .ccgame[disabled]{cursor:default}
 /* in a ranked game: no hint, no takeback, no eval bar */
-.cc-play.rk [data-a=hint],.cc-play.rk [data-a=back],.cc-play.rk .ccevbar,.cc-play.rk .ccevt{display:none!important}
+.cc-play.rk [data-a=hint],.cc-play.rk [data-a=back],.cc-play.rk .ccevbar{display:none!important}
 .cc-play.rk .ccbwrap>.board{grid-column:1/-1}
 .cc-play.rk .ccbar.me .nm em::after{content:" ranked";font-family:var(--f-label);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-left:4px}

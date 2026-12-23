@@ -9,8 +9,8 @@
 @include pages/trials/trial-facts.js
 (() => {
   const GOAL = { days: 10, rounds: 100, lvl: 1, per: 10 };
-  // the Creation hands, cut out and redrawn as dots of light (from assets/trials/hands.webp), one picture each so the space between them is real
-  const IMG = { l: "data:image/webp;base64,{{base64 assets/trials/hand-left.webp}}", r: "data:image/webp;base64,{{base64 assets/trials/hand-right.webp}}" };
+  // The Creation of Adam in color, two layers (made by /mnt/project-files/improved-look-v183/source/hands/make.py), so the space between the fingers can be the meter
+  const IMG = { l: "data:image/webp;base64,{{base64 assets/trials/fresco-left.webp}}", r: "data:image/webp;base64,{{base64 assets/trials/fresco-right.webp}}" };
   const WREATH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 20.4A8 8 0 0 1 5.4 6.6M13.4 20.4A8 8 0 0 0 18.6 6.6"/><path d="M8.0 5.1Q10.1 3.9 9.8 1.5Q7.6 2.7 8.0 5.1zM4.7 8.6Q5.8 6.4 4.2 4.7Q3.1 6.8 4.7 8.6zM4.1 13.4Q3.8 11.0 1.4 10.5Q1.7 12.9 4.1 13.4zM6.1 17.4Q4.5 15.5 2.2 16.4Q3.8 18.2 6.1 17.4zM16.0 5.1Q13.9 3.9 14.2 1.5Q16.4 2.7 16.0 5.1zM19.3 8.6Q18.2 6.4 19.8 4.7Q20.9 6.8 19.3 8.6zM19.9 13.4Q20.2 11.0 22.6 10.5Q22.3 12.9 19.9 13.4zM17.9 17.4Q19.5 15.5 21.8 16.4Q20.2 18.2 17.9 17.4z" fill="currentColor" stroke-width="1"/></svg>`;
   const HOME = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`;
   const LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;

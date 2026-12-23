@@ -16,13 +16,13 @@ function rtUsual(g, hist) {
   return { band, text: a === b ? a : `${a.replace(/s$/, "")}–${b}` };
 }
 // the scale is even: in N-Back each level is one step and the percentage fills it (3-back 54% stands at 3.54).
-// straight lines between real scores in a 100 by 100 box, a dot on each when `dots`, and places for the last round and the best one (-1: not here)
-function rtDraw(g, hist, top, band, dots) {
+// straight lines between real scores in a 100 by 100 box, and places for the last round and the best one (-1: not here)
+function rtDraw(g, hist, top, band) {
   const v = hist.map(e => e[1]), n = v.length, best = top == null ? -1 : hist.map(histBest).lastIndexOf(top), all = v.concat(band);
   let lo = Math.min(...all), hi = Math.max(...all); if (lo === hi) { lo -= 1; hi += 1; }
   const up = PROG_DIR(g) !== "lo", X = i => n === 1 ? 50 : i / (n - 1) * 100, Y = y => (up ? hi - y : y - lo) / (hi - lo) * 100, xy = v.map((y, i) => X(i).toFixed(1) + " " + Y(y).toFixed(1));
   const path = (c, d) => `<path class="${c}" d="${d}" vector-effect="non-scaling-stroke"/>`;
-  const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${n > 1 ? path("ln", "M" + xy.join("L")) : ""}${dots ? path("pts", xy.map(p => `M${p}h0`).join("")) : ""}</svg>`;
+  const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${n > 1 ? path("ln", "M" + xy.join("L")) : ""}</svg>`;
   return { svg, n, best, Y, at: i => `style="left:${X(i).toFixed(1)}%;top:${Y(v[i]).toFixed(1)}%"` };
 }
 // a Progress row: the middle of five rounds, moving along one at a time, so the line ends on the very score the row shows. Few rounds, or a rating: each one
@@ -35,7 +35,7 @@ function miniTrace(g, s) {
 const rtHasBest = (s, r) => !r.rating && s.hist.slice(-RT_MAX).some(e => histBest(e) === s.best);
 function roundTrace(g, r) {
   const s = r.s; if (!s || !s.hist.length) return `<span class="sktr none"></span>`;
-  const us = r.rating ? null : rtUsual(g, s.hist), d = rtDraw(g, s.hist.slice(-RT_MAX), r.rating ? null : s.best, us ? us.band : [], true), { n, best, at } = d;
+  const us = r.rating ? null : rtUsual(g, s.hist), d = rtDraw(g, s.hist.slice(-RT_MAX), r.rating ? null : s.best, us ? us.band : []), { n, best, at } = d;
   const more = Math.max(1, UR_NEED - s.hist.filter(e => !e[2]).length), top = us && Math.min(...us.band.map(d.Y)), tall = us && Math.max(...us.band.map(d.Y)) - top;
   const left = r.rating ? (r.gain == null ? "" : `${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : us ? `<i class="us"></i>${us.text}` : `${more} more round${more === 1 ? "" : "s"} to set your usual`;
   return `<span class="sktr"><span class="plot">${us ? `<i class="band" style="top:${top.toFixed(1)}%;height:${tall.toFixed(1)}%"></i>` : ""}${d.svg}${best >= 0 && best < n - 1 ? `<i class="ring" ${at(best)}></i>` : ""}<i class="end${best === n - 1 ? " peak" : ""}" ${at(n - 1)}></i></span>

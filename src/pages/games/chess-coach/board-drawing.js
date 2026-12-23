@@ -5,7 +5,6 @@
 async function ccWhy(before, u, r, p0, opp, prev) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s", prev }).t; }
 async function ccWhyGood(fen, r, prev) { return ccGood(fen, r.best, r.pv, r.score, { prev }); }
 // the few words beside the advantage bar. p: your winning chance, 0 to 100
-const ccEvWords = p => p > 80 ? "You're winning" : p > 60 ? "You're better" : p < 20 ? "They're winning" : p < 40 ? "They're better" : "Even";
 // draw a static board (review, drills)
 function ccBoard(bd, game, flip, last, arrows, badge, selq) {
   const b = game.board(); let html = ""; const targets = selq ? game.moves({ square: selq, verbose: true }) : [];

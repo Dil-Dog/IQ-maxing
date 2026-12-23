@@ -5,7 +5,6 @@
 html:root .cc-step{display:grid;grid-template-columns:48px 48px auto minmax(0,1fr);gap:8px;align-items:stretch;
   grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ev ev ev ev" "gr gr gr gr" "sg sg sg sg" "ls pv nx nx"}
 html:root:root .cc-step .ccbwrap{grid-area:bd;display:block;margin:0;padding:0!important}
-html:not([data-skin="greek"]) .cc-step .ccbwrap>.board{margin:0 0 15px 14px;width:auto}
 .cc-step .ccoach.rv{grid-row:rv-start/rt-end;grid-column:1/-1}
 .cc-step #ccretry{grid-area:rt;z-index:1;margin:0 12px 12px}
 .cc-step #ccretry .rvk{min-height:44px}
@@ -71,6 +70,17 @@ html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .gwrap{min-height:0;he
 html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .stage{flex:1;min-height:0;padding:0;display:block;container:rvstage/size}
 html.lay-d[data-scr="game"]:not(.help) .cc-step{height:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto}
 html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--side:min(100cqw,calc(100cqh - var(--rest)));--rest:386px;width:var(--side);margin-inline:auto}
+/* a tall phone: Retry stands with the keys, so the graph and the switch get room around them */
+@container rvstage (max-aspect-ratio:1/2) and (min-height:740px){
+html.lay-d[data-scr="game"]:not(.help) .cc-step:not(.cc-drill){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "ev ev ev ev" "gr gr gr gr" "sg sg sg sg" "ls pv rt nx";grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
+html.lay-d[data-scr="game"]:not(.help) .cc-step:not(.cc-drill,:has(#ccretry:not(:empty))){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "ev ev ev ev" "gr gr gr gr" "sg sg sg sg" "ls pv nx nx"}
+html:root:not(.help) .cc-step:not(.cc-drill) #ccretry{margin:0}
+html:root:not(.help) .cc-step:not(.cc-drill) #ccretry .rvk{min-height:48px;padding:0 18px}
+html:root:not(.help) .cc-step:not(.cc-drill) :is(#ccretry:empty,#ccretry span){display:none}
+html:root:not(.help) .cc-step:not(.cc-drill) .ccoach.rv{grid-row:rv;padding-bottom:12px!important}
+.cc-step:not(.cc-drill) .rvev{margin-top:10px}.cc-step .ccgraph svg{height:64px}
+.cc-step:not(.cc-drill) .ccseg{margin:10px 0 6px}
+}
 /* shorter: the bar under the board instead of the graph, Retry beside Next */
 @container rvstage (min-aspect-ratio:1/2) or (max-height:739px){
 html.lay-d[data-scr="game"]:not(.help) .cc-step{grid-template-areas:"bd bd bd bd" "ev ev ev ev" "rv rv rv rv" "sg sg sg sg" "ls pv rt nx";grid-template-rows:auto auto minmax(0,1fr) auto auto}

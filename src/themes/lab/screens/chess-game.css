@@ -1,25 +1,17 @@
 /* ABOUT THIS FILE
-   The bold look (v180): a Chess Coach game in Lab. The board is as wide as the screen's margins, with a thin frame and its letters
-   on the squares; who stands better is a thin bar under it. Below, one panel holds the coach's words and the list of moves.
+   The bold look (v180): a Chess Coach game in Lab. The board sits in a graphite frame that carries its letters, with a bar on its left
+   for who stands better, laid out as in Greek (Dylan, Dec 2026). Below, one panel holds the coach's words and the list of moves.
    A part of chess.css, which lists it. Layout for both themes is in pages/games/chess-coach/play-screen.css.
 */
-/* ---- every chess board (Mate Finder's too): thin frame, its letters under it and its numbers in a narrow column left of it, so no piece meets them ---- */
-html:not([data-skin="greek"]) .cc .ccbwrap{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:0 0 0 14px;padding-left:0!important}
-html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-width:3px;border-radius:10px;overflow:visible;background:#16161A}
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{background:#2A2A30}
-html:not([data-skin="greek"]) .cc .ccbwrap>.board{grid-column:1/-1;margin:0 auto 15px}
-html:not([data-skin="greek"]) .board .sq:nth-child(1){border-top-left-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(8){border-top-right-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(57){border-bottom-left-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(64){border-bottom-right-radius:7px}
-html:not([data-skin="greek"]) .board .sq::before{border-radius:inherit}
-html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:500 11px/12px var(--f-body);color:var(--muted);opacity:1}
-html:not([data-skin="greek"]) .board .sq .coord.f{left:0;right:0;bottom:-19px;text-align:center}
-html:not([data-skin="greek"]) .board .sq .coord.r{left:-17px;top:calc(50% - 6px);width:10px;text-align:left}
-/* who stands better: your pieces' color from the left, a gray mark at even, and the same in two words */
-html:not([data-skin="greek"]) .cc .ccevbar{order:1;margin-left:-14px;height:8px;box-sizing:border-box;border:1px solid #17171B;border-radius:4px;background:#17171B}
-html:not([data-skin="greek"]) .cc .ccevbar i{top:0;bottom:0;right:auto;width:var(--ev,50%);height:100%!important;background:#FFF;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-html:not([data-skin="greek"]) .cc .ccevbar.b{background:#FFF}html:not([data-skin="greek"]) .cc .ccevbar.b i{background:#17171B}
+/* ---- every chess board (Mate Finder's too): a graphite frame that carries the letters and numbers, so no piece meets them ---- */
+html:not([data-skin="greek"]) .cc .ccbwrap{padding-left:0!important}
+html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border:14px solid #26262C;border-radius:12px;background:#26262C}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-color:#33333B;background:#33333B}
+html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 10px/14px var(--f-body);color:#C9C9D1;opacity:1}
+/* who stands better: the bar beside the board, white's part from the bottom, a gray mark at even */
+html:not([data-skin="greek"]) .cc .ccevbar{border-color:#17171B}
 html[data-theme="dark"]:not([data-skin="greek"]) .cc .ccevbar{border-color:#6A6A75}
-html:not([data-skin="greek"]) .cc .ccevbar::after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#8C8C96}
-html:not([data-skin="greek"]) .cc .ccevt{display:block;order:2;min-width:86px;text-align:right;font:500 13px/16px var(--f-body);color:var(--muted);white-space:nowrap}
+html:not([data-skin="greek"]) .cc .ccevbar::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#8C8C96}
 /* ---- the players ---- */
 html:not([data-skin="greek"]) .cc-play .ccbar{padding:2px 0;min-height:44px;box-sizing:border-box}
 html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-size:15px}

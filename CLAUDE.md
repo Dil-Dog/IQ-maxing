@@ -85,7 +85,8 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `pages/games-list/round-trace.js` (a skill page's round charts), `pages/leaderboard/todays-ranking.js`, `pages/trials/trial-facts.js`,
   `pages/settings/theme-pictures.js`; Chess Coach: `coach-words.js` (fits the coach's text without changing the board's size),
   `review-graph.js` (who was better), `lessons/lesson-frame.js` (name, step bar and keys around every lesson step).
-  Dylan's own picks, keep them: the round color dial, the Colosseum, green Greek Today tiles, time-of-day Greek skies
+  Dylan's own picks, keep them: the round color dial, the Colosseum, green Greek Today tiles (the bright green), time-of-day Greek skies,
+  green hills on Greek Trials, the coach's old helmet, a Mirror with no face, the chess advantage bar beside the board in both looks, the home key red on Today
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines

@@ -9,15 +9,17 @@
 .coachcard{display:flex;gap:12px;align-items:flex-start}
 .coachcard p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .coachcard .ccl{justify-content:flex-start;margin-top:10px}
-.ccoach-av{flex:none;width:46px;height:46px;border-radius:14px;background:var(--panel2);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ccoach-av svg{width:80%;height:80%}
-.ccface :is(.crest,.eyes){fill:var(--red)}
-.ccface .helm{fill:var(--ink)}
-.ccface .slit{fill:var(--panel2)}
-.ccface .vent{fill:none;stroke:var(--panel2);stroke-width:3;stroke-linecap:round}
-.ccface .eyes{transform-origin:32px 32px;animation:ccblink 6s infinite}
+.ccoach-av{flex:none;width:46px;height:46px;border-radius:14px;background:radial-gradient(120% 90% at 50% 15%,#34343B,#0C0C0F 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.ccoach-av svg{width:88%;height:88%;margin-top:6%}
+.ccface .crest{fill:var(--red)}
+.ccface .eyes path{fill:#FF4A42;filter:drop-shadow(0 0 1.6px #FF2A2A)}
+.ccface .eyes{transform-origin:32px 30.6px;animation:ccblink 6s infinite}
+.ccface .glow{animation:ccglow 3.2s ease-in-out infinite}
 @keyframes ccblink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.12)}}
+@keyframes ccglow{50%{opacity:.45}}
+.ccoach.alert .ccface .glow{animation:ccglow .5s ease-in-out infinite}
 .ccoach.alert{border-color:#E5242B;box-shadow:0 0 0 1px #E5242B}
+.ccoach.alert .ccface .eyes path{fill:#FF6A5E}
 .cclevels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cclvl{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
 .cclvl:hover,.cclvl:focus-visible{border-color:var(--red);transform:translateY(-1px)}
@@ -80,7 +82,7 @@
 .ccbwrap>.board:only-child{grid-column:1/-1}
 .cc .board{width:100%;max-width:none}
 /* the letters and numbers sit on the board's frame, where no piece can cover them */
-.cc .ccbwrap>.board,html[data-skin] .stage>.board{border-width:14px;overflow:visible}.ccevt{display:none}
+.cc .ccbwrap>.board,html[data-skin] .stage>.board{border-width:14px;overflow:visible}
 .cc .sq .coord,.stage>.board .coord{color:#C9C9D1;opacity:1;font-size:10px;line-height:14px;text-align:center;pointer-events:none}
 .cc .sq .coord.f,.stage>.board .coord.f{left:0;right:0;bottom:-14px}
 .cc .sq .coord.r,.stage>.board .coord.r{left:-14px;width:14px;top:calc(50% - 7px)}
@@ -88,6 +90,8 @@ html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 @media (max-width:699px){.cc .ccbwrap{margin:0 -8px}}
 .ccevbar{border-radius:5px;background:#16161A;position:relative;overflow:hidden;border:1px solid var(--line)}
 .ccevbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#F4F4F5;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+/* the lower part is always your pieces' color */
+.ccevbar.b{background:#F4F4F5}.ccevbar.b i{background:#16161A}
 .sq.chk::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(229,36,43,.75) 0,rgba(229,36,43,.35) 45%,transparent 72%)}
 @keyframes ccpop{from{transform:scale(.2);opacity:0}}
 .ccpromo{position:absolute;inset:0;z-index:6;background:rgba(17,17,20,.55);display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px}
@@ -126,7 +130,7 @@ html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 .ccdelta em{font-style:normal;font-family:var(--f-mono);font-weight:700}.ccdelta .up{color:var(--good)}.ccdelta .dn{color:#E5242B}
 @keyframes ccspin{to{transform:rotate(360deg)}}
 @media (max-width:420px){.ccbot{width:124px}}
-@media (prefers-reduced-motion:reduce){.ccbadge,.ccover{animation:none}.ccface .eyes{animation:none}}
+@media (prefers-reduced-motion:reduce){.ccbadge,.ccover{animation:none}.ccface .eyes,.ccface .glow{animation:none}}
 
 /* pre-move squares: hatched so they read differently from the last move */
 .cc .sq.pre::before{content:"";position:absolute;inset:0;opacity:1;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 42%,transparent) 0 5px,color-mix(in srgb,var(--red) 20%,transparent) 5px 10px)}

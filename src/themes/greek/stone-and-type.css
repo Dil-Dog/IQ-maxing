@@ -20,7 +20,7 @@ html[data-skin]:not(#x) .plate{font-family:"Cinzel",Georgia,serif!important;text
 html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span){background:var(--wear,none),var(--c-plaquek)!important;color:#2F2920!important;font-family:"Cinzel",Georgia,serif!important;font-weight:800!important;box-shadow:inset 0 -5px 0 #A39884!important}
 
 /* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#317A27;--c-edge:#1F5418;--c-tile-mute:#E6F5DF;--muted:#E6F5DF;--c-tacc:#A9D4FF;--red:#A9D4FF;--red-hi:#A9D4FF;--c-blue:#1F5FB8;
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#4FA83A;--c-edge:#367C25;--c-tile-mute:#F2FBEC;--muted:#F2FBEC;--c-tacc:#174E9C;--red:#174E9C;--red-hi:#174E9C;--c-blue:#1F5FB8;
  --c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);--c-block:linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
 
 /* Dylan 2026-11-29: animated scenes (clouds, birds, swaying trees and grass, pennants); static copies when the device asks for less motion */

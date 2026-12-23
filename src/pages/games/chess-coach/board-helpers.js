@@ -75,13 +75,17 @@ const CC_IC = {
   draw: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6M5 6l2-2"/><path d="M17 4L7 20" stroke-opacity=".45"/><path d="M14 15.5a2.5 2.5 0 1 1 4.3 1.7L14 20h5"/></svg>`,
   resign: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4.5h11.5l-2.5 4 2.5 4H5"/></svg>`,
 };
-// the coach: a knight's helmet, drawn flat like the game icons (coach.css colors it for light, dark and alerts)
-const CC_FACE = `<svg class="ccface" viewBox="0 0 64 64">
-<path class="crest" d="M28 5h8v13h-8z"/>
-<path class="helm" d="M32 12c11 0 18 7.4 18 18v11c0 8.4-6.8 14.6-18 18-11.2-3.4-18-9.6-18-18V30c0-10.6 7-18 18-18z"/>
-<path class="slit" d="M18 28h28v8H18z"/>
-<g class="eyes"><path d="M22 30h7v4h-7z"/><path d="M35 30h7v4h-7z"/></g>
-<path class="vent" d="M24 43v6M32 43v9M40 43v6"/>
+// the coach: an armored robot helm with a glowing visor
+const CC_FACE = `<svg class="ccface" viewBox="0 0 64 64"><defs><linearGradient id="ccfh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A53"/><stop offset=".55" stop-color="#26262C"/><stop offset="1" stop-color="#121215"/></linearGradient><radialGradient id="ccfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF5A52" stop-opacity=".9"/><stop offset="1" stop-color="#FF2A2A" stop-opacity="0"/></radialGradient></defs>
+<path class="crest" fill="#E5242B" d="M29.6 3.5h4.8l1.2 12.5h-7.2z"/>
+<path d="M32 8.5c10.5 0 17.5 7.5 17.5 18.5v12.5c0 7.6-6.3 14.4-17.5 19-11.2-4.6-17.5-11.4-17.5-19V27c0-11 7-18.5 17.5-18.5z" fill="url(#ccfh)" stroke="#5C5C66" stroke-width="1.2"/>
+<path d="M19.5 18c2.3-4.6 6.6-7.4 12-7.8" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M32 9.5v15.5M32 36.5v20" stroke="#0E0E11" stroke-width="1.6"/>
+<path d="M16.5 26.5h31l-2.4 8.2H18.9z" fill="#0A0A0C" stroke="#3A3A42" stroke-width="1"/>
+<ellipse class="glow" cx="32" cy="30.6" rx="17" ry="7" fill="url(#ccfg)"/>
+<g class="eyes" fill="#FF4A42"><path d="M20.5 29l8.6.9-.9 2.6-6.6-.6z"/><path d="M43.5 29l-8.6.9.9 2.6 6.6-.6z"/></g>
+<path d="M22 40.5h6M22.5 44h5.5M23.5 47.5h4.5M42 40.5h-6M41.5 44H36M40.5 47.5H36" stroke="#0A0A0C" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="17.6" cy="38" r="1.3" fill="#6A6A74"/><circle cx="46.4" cy="38" r="1.3" fill="#6A6A74"/>
 </svg>`;
 // bot move choice from root scores
 function ccChoose(res, P, game) {

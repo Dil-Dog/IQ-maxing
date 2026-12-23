@@ -29,7 +29,7 @@
 .tsheet button.pri{background:var(--red);color:#fff;border-color:var(--red)}
 .tsheet button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .tsheet .btns{display:flex;gap:8px}.tsheet .btns button{flex:1}
-/* gap card: two hands, and the space between the fingers is the meter; at 0 they touch */
+/* gap card: The Creation of Adam, in two layers. The wall with Adam's hand stands still; God's hand moves, and the space between the fingers is the meter; at 0 they touch */
 .trc .gap{position:relative;overflow:hidden}
 .trc .gap img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
 .trc .gap .r{transform:translate(calc(var(--gap)*1% - 1.25%),2.5%);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
@@ -37,3 +37,4 @@
 .trc .gap .gm::before,.trc .gap .gm::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:var(--red)}
 .trc .gap .gm::before{left:0}.trc .gap .gm::after{right:0}
 .trc .gap.closed .gm,html[data-skin=greek] .trc .gap .r{display:none}
+html[data-theme="dark"]:not([data-skin="greek"]) .trc .gap img{filter:brightness(.86)}

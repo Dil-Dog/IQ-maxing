@@ -22,7 +22,7 @@
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="turn" id="trT"></span><span class="clk" id="clkT"></span></div>
-        <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><span class="ccevt" id="ccevt">Even</span><div class="ccpromo" id="ccpromo" hidden></div></div>
+        <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
         <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="turn" id="trM"></span><span class="clk" id="clkM"></span></div>
         <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
           <div class="ccmoves" id="ccmv"></div></div>
@@ -91,7 +91,7 @@
       }
       if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
-        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); $("#ccevt", stage).textContent = ccEvWords(p); i.style.height = w; i.style.setProperty("--ev", w);
+        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); i.style.height = w;
       }
 
       // ---------- coach: analyse your position in the background ----------

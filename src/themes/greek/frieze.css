@@ -23,7 +23,7 @@ html[data-skin]:not(#x):not(#y) .skt:active{background:var(--c-lo)!important}
 html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 /* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one is a shade deeper with a blue tick */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-tile:#2B6B22;--c-edge:#1B4A15}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-tile:#43942F;--c-edge:#2F6E20}
 html[data-skin]:not(#x) .h2x .pk .ok{background:var(--c-blue)!important;color:#fff!important}
 /* up next: the drawing fills the slab, like Lab's */
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{padding:28px 16px 16px!important}

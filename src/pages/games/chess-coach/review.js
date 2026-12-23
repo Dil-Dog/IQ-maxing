@@ -75,7 +75,7 @@
           <header class="rvtop"><h3>${res}</h3><p>${rec.why ? esc(rec.why) + ", " : ""}${Math.ceil(n / 2)} moves</p></header>
           <div class="rvscore"><div class="dials">${dial(R.acc[me], "You", true)}<span>Accuracy</span>${dial(R.acc[op], esc(bot.name), false)}</div>${grHtml()}</div>
           <div class="ccard coachcard lg">${coachAv}<div><p>${R.story}</p></div></div>
-          <div class="rvwho"><div class="rvev"><b>Who was better</b><small>Above the line is you</small></div>${rvGraph(R.ev, you, -1, R.cls)}</div>
+          <div class="rvwho"><div class="rvev"><b>Who was better</b></div>${rvGraph(R.ev, you, -1, R.cls, bot.name)}</div>
           ${keysH ? `<div class="rvsec"><h4>Moves that changed the game</h4><div class="cckeys">${keysH}</div></div>` : ""}
           ${lesIds.length ? `<div class="rvsec"><h4>Lessons for this game</h4><div class="cclesl">${lesIds.map(x => lesBtn(x, "rvlr").replace("Lesson: ", "")).join("")}</div></div>` : ""}
           <div class="rvsec"><h4>Every move, rated</h4>
@@ -151,7 +151,7 @@
         if (!quick) { void rv.offsetWidth; rv.classList.add("in"); }
         const mine = at >= 0 && who[at] === you;
         $("#ccretry", stage).innerHTML = !quick && mine && CC_BAD.includes(k) ? `<button class="rvk out" data-s="retry">Retry<span> this move</span></button>` : "";
-        $("#ccgr", stage).innerHTML = rvGraph(R.ev, you, at, R.cls); rvFit(rv);
+        $("#ccgr", stage).innerHTML = rvGraph(R.ev, you, at, R.cls, bot.name); rvFit(rv);
         $$("#ccml button", stage).forEach(b => b.classList.toggle("on", +b.dataset.gi === at));
         const on = $("#ccml button.on", stage); if (on && !quick) { const ml = $("#ccml", stage), r1 = on.getBoundingClientRect(), r2 = ml.getBoundingClientRect(); if (r2.height && (r1.top < r2.top || r1.bottom > r2.bottom)) ml.scrollTop += r1.top - r2.top - 30; }
       }

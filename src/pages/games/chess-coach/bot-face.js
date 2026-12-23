@@ -113,14 +113,11 @@ function ccFaceBody(L, cx, cy, ry) {
   return s + `<path class="fgk" fill="none" stroke="#16100C" stroke-width="1" stroke-dasharray="2 2" d="M10 62 Q${cx} 56 54 62"/>`;
 }
 
-// Mirror plays at your own rating, so it is a hand mirror with a silver face looking back
+// Mirror plays at your own rating, so it is an empty hand mirror: plain glass, so it looks like nobody in particular
 function ccMirrorFace(id, clip) {
-  const line = `fill="none" stroke="#3A3A42" stroke-width="1.2" stroke-linecap="round"`, grad = (k, a, b) => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-  return `<svg class="bface mirror" viewBox="0 0 64 64">${clip}<defs>${grad("g", "#FAFAFC", "#A9ABB6")}${grad("s", "#F1F2F5", "#8F919D")}<clipPath id="${id}m"><ellipse cx="32" cy="28" rx="17.5" ry="21"/></clipPath></defs>
+  return `<svg class="bface mirror" viewBox="0 0 64 64">${clip}<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFAFC"/><stop offset="1" stop-color="#A9ABB6"/></linearGradient><clipPath id="${id}m"><ellipse cx="32" cy="28" rx="17.5" ry="21"/></clipPath></defs>
     <g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/><path class="fsh" fill="#2A2A30" d="M28.5 48h7l1.5 18h-10z"/><ellipse class="fsh" fill="#2A2A30" cx="32" cy="28" rx="21" ry="24.5"/><ellipse class="fmr" fill="url(#${id}g)" cx="32" cy="28" rx="17.5" ry="21"/>
-    <g clip-path="url(#${id}m)"><path class="fhr" fill="#5B5D68" d="M12 53C13 43 20 40.5 27.5 40.5h9C44 40.5 51 43 52 53z"/><path fill="#9C9EAA" d="M28 35h8v6.5q-4 3.5-8 0z"/><ellipse fill="url(#${id}s)" cx="32" cy="27.5" rx="9.2" ry="11.2"/><path class="fhr" fill="#5B5D68" d="M22.4 27C21 12 43 12 41.6 27 40.5 21.5 37 20.5 34 20.8 29 21.3 24.5 20.5 22.4 27z"/>
-    <path ${line} d="M26.3 24.6l3.2-.5M34.5 24.100l3.2.5M29.2 33.3q2.8 2 5.6 0M32.2 28.5l-1 3 1.4.2"/><circle fill="#3A3A42" cx="28" cy="27.6" r="1.2"/><circle fill="#3A3A42" cx="36" cy="27.6" r="1.2"/>
-    <path fill="#fff" opacity=".5" d="M12 33 35 4h7L12 43zM30 52 52 24v5L34 52z"/></g></g></svg>`;
+    <g clip-path="url(#${id}m)" fill="#fff"><path opacity=".75" d="M10 34 34 2h9L10 46z"/><path opacity=".55" d="M22 56 54 13v6L27 56z"/></g></g></svg>`;
 }
 
 // the whole face

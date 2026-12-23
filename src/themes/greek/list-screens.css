@@ -30,6 +30,7 @@ html[data-skin]:not(#x) .pk .pst :is(i,em){font:inherit;font-style:normal;color:
 html[data-skin]:not(#x) .pk .pst em{font-weight:700}
 @include themes/greek/switches-and-pages.css
 @include themes/greek/frieze.css
+@include themes/greek/leaderboard-rows.css
 @include themes/greek/stone-screens.css
 @include themes/greek/play.css
 @include themes/greek/chess-lobby.css
