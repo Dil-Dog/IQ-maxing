@@ -9,17 +9,19 @@
       const p = $("#cctxt", stage) || $("#lest", stage); if (!p) return;
       const say = p.closest(".ccoach,.coachcard"), box = p.closest(".ccpanel") || say, words = p.parentElement; // words: the text and anything under it
       if (!say.clientHeight) return; // hidden behind the how-to card
-      const key = [p.innerHTML, ($("#ccact", stage) || {}).innerHTML, stage.clientWidth, stage.clientHeight].join("|");
+      const key = [p.innerHTML, ($("#ccact", stage) || {}).innerHTML, stage.clientWidth, stage.clientHeight, Math.min(7, $$("#ccmv>span", stage).length)].join("|");
       if (key === wordsKey && p.dataset.fit) return;
       wordsKey = key; p.dataset.fit = 1;
       const cs = getComputedStyle(say), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       const room = () => say.clientHeight - pad - words.offsetHeight;
       box.classList.remove("nomv", "t2", "ccopenw"); p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
-      if (p.id === "lest") say.classList.toggle("short", p.textContent.length <= 110); // a few words are said large (a game sets this itself)
+      if (p.id === "lest") say.classList.toggle("short", p.textContent.length <= (innerHeight >= 800 ? 240 : 110)); // a few words are said large (a game sets this itself)
+      say.classList.toggle("lead", !!$("#ccmv.none", stage) && say.classList.contains("short")); // nobody has moved yet: he has the whole card (score-sheet.css)
+      if (room() < 0) say.classList.remove("lead");
       if (room() < 0) say.classList.remove("short");
       if (room() < 0) box.classList.add("nomv");
       if (room() < 0) box.classList.add("t2");
-      const mv = $("#ccmv", stage); if (mv) mv.scrollLeft = mv.scrollWidth; // the newest move stays in view when the sheet changes size
+      const mv = $("#ccmv", stage); if (mv) { mv.scrollLeft = mv.scrollWidth; mv.scrollTop = mv.scrollHeight; } // the newest move stays in view when the sheet changes size
       if (room() >= 0) return;
       p.insertAdjacentHTML("afterend", `<button type="button" class="ccmore" aria-expanded="false">More</button>`);
       const line = parseFloat(getComputedStyle(p).lineHeight);

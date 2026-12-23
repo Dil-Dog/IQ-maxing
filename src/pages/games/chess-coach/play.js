@@ -65,11 +65,9 @@
         show(you, "#capM"); show(them, "#capT");
       }
       function moveList() {
-        const h = game.history(), n = Math.ceil(h.length / 2), full = Math.max(8, Math.ceil(n / 4) * 4); let s = "";
+        const h = game.history(); let s = "";
         for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${[h[i], h[i + 1]].map((m, k) => m ? `<i${i + k === h.length - 1 ? ` class="now"` : ""}>${m}</i>` : "").join(" ")}</span>`;
-        // the score sheet's next lines, still empty (score-sheet.css; "far" ones only fit while the coach says little)
-        for (let i = n; i < full; i++) s += `<span class="blank${i >= Math.max(4, n + n % 2) ? " far" : ""}" aria-hidden="true"><em>${i + 1}.</em></span>`;
-        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !n); el.scrollLeft = el.scrollWidth;
+        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !h.length); el.scrollLeft = el.scrollWidth; el.scrollTop = el.scrollHeight;
       }
       // whose move it is, said beside that player (with a clock, the running clock says it)
       function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? "Your move" : ""; $("#trT", stage).textContent = t === them ? "Thinking" : ""; }

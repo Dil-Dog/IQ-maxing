@@ -20,4 +20,4 @@ html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).d{backgroun
 /* the last move: gold, since green on green squares can't be seen */
 html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.5!important}
 html[data-skin]:not(#x) .board{border-color:#A39884!important}
-
+@include themes/greek/chess-game.css
