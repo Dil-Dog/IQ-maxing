@@ -13,13 +13,14 @@ G({
     const SH = ["circle", "square", "triangle", "diamond", "hexagon", "star"];
     let qi = 0, right = 0, locked = false;
     stage.innerHTML = `<div class="status" id="xs"></div><div class="plate qbox mxbox"><div class="say" id="xe" aria-live="polite"></div><div class="mx" id="xm"></div></div><div class="opts" id="xo"></div>`;
-    const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage);
+    const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage), lamps = roundLamps(stage);
     function tile(t) {
-      const n = t.count, r = [26, 18, 11.5][n - 1];
-      // the same clear space between any two shapes: each is measured by how wide it is drawn, its outline included
-      const wide = { circle: 1.84, square: 1.64, triangle: 1.87, diamond: 2.1, hexagon: 1.96, star: 2 }[t.shape] * r + (t.fill ? 2 : Math.max(4, r * 0.27));
-      const step = wide + [0, 10, 7][n - 1], at = i => 50 + (i - (n - 1) / 2) * step;
-      return `<svg viewBox="0 0 100 100">${Array.from({ length: n }, (_, i) => shape(t.shape, at(i), 50, r, COLORS[t.color], t.fill)).join("")}</svg>`;
+      // as large as the tile allows, and the same clear space between any two: each shape is measured by how wide it is drawn, outline included
+      const n = t.count, k = { circle: 1.84, square: 1.64, triangle: 1.87, diamond: 2.1, hexagon: 1.96, star: 2 }[t.shape];
+      const r = n === 1 ? 35 : Math.min(n === 2 ? 24 : 18, 50 / (k + 0.27)), step = r * (k + 0.27) + 6, h = step * 0.45, line = n === 1 ? 7 : 5.5;
+      // two side by side; three stand one over two
+      const at = n === 1 ? [[59, 46]] : n === 2 ? [[59 - step / 2, 46], [59 + step / 2, 46]] : [[59, 46 - h], [59 - step / 2, 46 + h], [59 + step / 2, 46 + h]];
+      return `<svg viewBox="0 0 118 92">${at.map(([x, y]) => shape(t.shape, x, y, r, COLORS[t.color], t.fill)).join("").replace(/stroke-width="(?!2")[^"]*"/g, `stroke-width="${line}"`)}</svg>`;
     }
     function make(level) {
       const attrs = ["shape", "count", "color", "fill"];
@@ -59,7 +60,7 @@ G({
     let cur;
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
-      cur = make(qi); locked = false; sayAsk(xe, "Which tile completes the grid?"); stage.style.setProperty("--qp", qi / 12);
+      cur = make(qi); locked = false; lamps.at(qi); sayAsk(xe, "Which tile completes the grid?"); stage.style.setProperty("--qp", qi / 12);
       xs.innerHTML = `Question ${qi + 1}/12 · <b>${right} correct</b>`; xs.className = "status";
       xm.className = "mx"; xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
@@ -71,9 +72,10 @@ G({
       $$("button", xo)[cur.opts.indexOf(cur.ans)].classList.add("ok");
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
       SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
-      FX.flyFrom(t, $$("button", xo)[cur.opts.indexOf(cur.ans)], 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); } else FX.shake(b);
+      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; from.classList.add("went"); FX.flyFrom(t, from, 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); } else FX.shake(b);
       sayVerdict(xe, ok, ok ? "Correct" : "Not this one", ruleWords(cur.rule));
-      qi++; ctx.t(next, ok ? 2300 : 3700);
+      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
+      ctx.t(next, ok ? 2300 : 3700);
     };
     window.IQ_test = { get cur() { return cur; } };
     next();

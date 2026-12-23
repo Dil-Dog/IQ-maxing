@@ -18,10 +18,10 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>b
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.ok{z-index:2;background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin-top:-12px;width:24px;height:24px;background-size:15px,auto}
 /* a link on a seam, on each rail */
-.wlclip{position:absolute;z-index:3;width:42px;height:22px;margin:-11px 0 0 -21px;rotate:90deg;pointer-events:none;background:var(--wlink) center/100% 100%}
-.wlclip::after{content:"";position:absolute;left:67.500%;top:32%;width:16%;aspect-ratio:1;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wlclip::after{background:#F6DDB0}
-.wlclip.l{left:52px}.wlclip.r{left:auto;right:31px}
+.wlclip{position:absolute;z-index:3;width:46px;height:20px;margin:-10px 0 0 -23px;rotate:90deg;pointer-events:none;background:var(--wlink) center/100% 100%}
+.wlclip::after{content:"";position:absolute;left:72.700%;top:30%;width:14%;aspect-ratio:1;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wlclip::after{background:#F6DDB0}
+.wlclip.l{left:52px}.wlclip.r{left:auto;right:29px}
 @media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .qbox.wlodd{--voice:42px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{gap:9px;padding:6px 4px 10px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button>.vw{font-size:28px}}
-@media (max-width:699px) and (max-height:620px){.qbox.wlodd{--voice:32px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{gap:7px;padding:8px 4px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button>.vw{font-size:24px}.wlclip{scale:.8}.vopts.odd::before,.vopts.odd::after{top:5px!important}}
+@media (max-width:699px) and (max-height:620px){html .qbox.wlodd{--voice:38px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{gap:7px;padding:8px 4px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button>.vw{font-size:24px}.wlclip{scale:.8}.vopts.odd::before,.vopts.odd::after{top:5px!important}}
 @media (min-width:700px){html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}}
 @media (prefers-reduced-motion:reduce){.stage .wlodd>.vopts.odd::before,.stage .wlodd>.vopts.odd::after{transition:none}}

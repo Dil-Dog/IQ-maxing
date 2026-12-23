@@ -22,7 +22,7 @@ G({
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
-    const pips = () => `· level ${tier}`;
+    const lamps = roundLamps(stage), pips = () => `· level ${tier}`;
     function next() {
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
@@ -31,7 +31,7 @@ G({
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
-      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12);
+      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
       if (odd) vo.classList.remove("shut");
       else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
@@ -53,12 +53,13 @@ G({
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); if (!odd) FX.shake(b); }
       if (odd) wlClose(vo, good); // the four close up on the rail, the odd one drops off
       else { // the right cap leaves its key, drops into the socket, and the link shuts over it
-        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add("ok"); good.classList.add("gone"); FX.flyFrom(bl, good, 230);
+        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add("ok"); good.classList.add("went"); FX.flyFrom(bl, good, 230);
         const shut = () => $(".wlk.open", vq).classList.remove("open"); if (FX.ok()) ctx.t(shut, 180); else shut();
       }
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`;
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`);
-      qi++; ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
+      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
+      ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
     }
     vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
     ctx.key(e => { if (/^[1-5]$/.test(e.key)) answer(+e.key - 1); });

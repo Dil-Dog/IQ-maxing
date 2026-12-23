@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: every word on one line, and one letter size for the whole question, so a cap looks the same on its key and in its socket.
-   Long words first get a narrower cut of the letter, then a smaller size. In Analogies the two columns share the width by their longest words;
+   Long words first get a narrower cut of the letter, then a smaller size. In Analogies the two columns are equal, or share the width by their longest words;
    the socket is wide enough for any of the four answers, so its size gives nothing away.
 */
 const VB_CUTS = [118, 104, 90, 78, 68]; // how wide the letters are cut
@@ -9,21 +9,20 @@ function vbFit(root) {
   const vq = root.querySelector(".vq.veq"), caps = vq ? [...vq.querySelectorAll(".w u")] : [], all = [...keys, ...caps];
   const css = (el, p) => parseFloat(getComputedStyle(el)[p]) || 0, wide = els => Math.max(...els.map(el => el.offsetWidth));
   all.forEach(el => { el.style.fontSize = ""; });
-  const base = css(keys[0], "fontSize"), want = Math.min(base, 21), btn = keys[0].parentNode, room = btn.clientWidth - css(btn, "paddingLeft") - css(btn, "paddingRight");
-  let a, b, free, k;
-  for (const cut of VB_CUTS) {
+  const base = css(keys[0], "fontSize"), want = base * 0.8, btn = keys[0].parentNode, room = btn.clientWidth - css(btn, "paddingLeft") - css(btn, "paddingRight");
+  // the two columns: equal, if a cut that is not too narrow lets every word in at a good size; else shared by the longest words
+  const vp = vq && vq.querySelector(".vp"), pad = vq ? css(caps[0].parentNode, "paddingLeft") * 2 : 0, all2 = vq ? vp.clientWidth - css(vp, "columnGap") - 2 * pad : 0;
+  let k = 1, a = 1, b = 1;
+  const tryCuts = (cuts, even) => cuts.some(cut => {
     all.forEach(el => { el.style.fontVariationSettings = `"wdth" ${cut}`; });
     k = Math.min(1, room / wide(keys));
-    if (vq) { // [first, second, third, socket]
-      const w = caps[0].parentNode, pad = css(w, "paddingLeft") + css(w, "paddingRight");
-      a = wide([caps[0], caps[2]]); b = wide([caps[1], ...keys]); free = vq.querySelector(".vp").clientWidth - 8 - 2 * pad;
-      k = Math.min(k, free / (a + b)); a = a * k + pad; b = b * k + pad;
-    }
-    if (base * k >= want) break;
-  }
+    if (vq) { a = wide([caps[0], caps[2]]); b = wide([caps[1], ...keys]); k = Math.min(k, all2 / (even ? 2 * Math.max(a, b) : a + b)); }
+    return base * k >= want;
+  });
+  const even = tryCuts(VB_CUTS.slice(0, 4), true); if (!even) tryCuts(VB_CUTS, false);
   const fs = Math.max(10, Math.floor(base * k * 10) / 10 - 0.1);
   all.forEach(el => { el.style.fontSize = fs + "px"; });
-  if (vq) { const spare = Math.max(0, vq.querySelector(".vp").clientWidth - 8 - a - b) / 2; vq.style.setProperty("--c1", a + spare + "fr"); vq.style.setProperty("--c2", b + spare + "fr"); }
+  if (vq) { const spare = even ? 0 : Math.max(0, all2 - (a + b) * k) / 2; vq.style.setProperty("--c1", even ? "1fr" : a * k + pad + spare + "fr"); vq.style.setProperty("--c2", even ? "1fr" : b * k + pad + spare + "fr"); }
 }
 let vbFitRoot = null;
 const vbRefit = () => { if (vbFitRoot && vbFitRoot.isConnected && !vbFitRoot.querySelector(".vopts.shut")) vbFit(vbFitRoot); };

@@ -83,7 +83,7 @@ G({
   mount(stage, ctx) {
     let qi = 0, right = 0, cur, locked = false, hint = 0;
     stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox sebox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
-    const eh = $("#eh", stage);
+    const eh = $("#eh", stage), go = $("#ef .btn.pri", stage), lamps = roundLamps(stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // the hop over each pair of numbers; a hint or the answer writes the step on it
 const arc = (c, d) => `<svg class="${c}" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -110,19 +110,19 @@ const arc = (c, d) => `<svg class="${c}" viewBox="0 0 100 24" preserveAspectRati
     const show = typedInto(ea, v => { if (locked) return; const q = $(".q", eq); q.classList.toggle("has", !!v); $("u", q).textContent = v || "?"; seriesFit(eq); });
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
-      cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
+      cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit"); ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
       eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q">${HOP}<u>?</u></span>`; row(); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
-      const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true;
+      const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; if (ok) go.classList.add("gotit");
       sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, ruleLine(cur.e));
       const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$(".n", eq), st = FX.ok() ? 200 : 0;
       if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
       else { hops(sq, H.show === "ratio", "fin", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
-      const tq = (sq.length - 1) * st;
-      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add("ok"); q.insertAdjacentHTML("beforeend", QMARK.ok); if (ok) floatPts(q, hint ? "+½" : "+1"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); }, tq);
+      const tq = (sq.length - 1) * st, q0 = qi;
+      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add("ok"); lamps.set(q0, ok); q.insertAdjacentHTML("beforeend", QMARK.ok); if (ok) floatPts(q, hint ? "+½" : "+1"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); }, tq);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };

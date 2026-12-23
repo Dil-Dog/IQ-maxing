@@ -1,11 +1,14 @@
 /* ABOUT THIS FILE
-   Unscramble's display: a printer's tray (type-tray.css). At its foot a deep rack, where the letters you tap land as the same caps, only smaller;
-   over it the words you have solved this round, set in small type on rules. Phones of middle height have no room for the rules: there the words stand
-   on the rack's steel front. A part of play.css, which lists it.
+   Unscramble's display: a printer's tray (type-tray.css). In it deep wells, one for each letter, where the letters you tap
+   land as the same caps, only smaller; at its foot one steel shelf, on which the words you have solved this round stand in small green type. A part of play.css, which lists it.
 */
-.lrack{--sl:clamp(52px,8.6dvh,76px);display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
-.slots{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,calc(var(--sl)*.92));justify-content:center;align-items:end;gap:6px;height:var(--sl);padding:0 4px 6px}
-.slots i{position:relative;box-sizing:border-box;height:min(var(--sl) - 5px,(100cqw - 8px)/var(--n,6)*1.12);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-style:normal;font-size:min(calc(var(--sl)*.56),calc(62cqw/var(--n,6)));line-height:1;text-transform:uppercase;cursor:pointer}
+.lrack{--sl:clamp(60px,10.2dvh,90px);display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
+.slots{--sw:min(calc((100cqw - 6px*var(--n,6))/var(--n,6)),calc(var(--sl)*.8));flex:1 1 0;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;align-content:center;gap:6px;padding-bottom:4px}
+.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*1.5));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" 104;font-weight:900;font-style:normal;font-size:calc(var(--sw)*.74);line-height:1;text-transform:uppercase;cursor:pointer}
+/* deep wells, so an empty rack reads as places for letters and not as keys switched off */
+html:not([data-skin="greek"]):not([data-theme="dark"]) .ubox{--hole-bg:linear-gradient(#9C9CA9,#B2B2BE);--hole-sh:inset 0 5px 6px rgba(23,23,40,.45),0 1px 0 rgba(255,255,255,.8)}
+html:not([data-skin="greek"]) .tiles{--dug-bg:linear-gradient(#B9B9C4,#C9C9D2);--dug-sh:inset 0 5px 6px rgba(23,23,40,.32),0 1px 0 #FFF}html[data-theme="dark"]:not([data-skin="greek"]) .tiles{--dug-bg:#050507;--dug-sh:inset 0 5px 6px #000,0 1px 0 rgba(255,255,255,.14)}
+html[data-skin="greek"] .ubox{--hole-sh:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 1.5px #75604F}
 /* the whole height is there to tap */
 .slots i::after{content:"";position:absolute;inset:-6px -3px}
 .slots i.cur{box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)}
@@ -16,33 +19,32 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i.bad{background:va
 .lrack>.ledge{position:relative;flex:none;box-sizing:border-box;height:38px;margin:0 -4px;padding:3px 10px 0;overflow:hidden;display:flex;align-items:center;align-content:flex-start;gap:0 10px;flex-wrap:wrap;justify-content:center;border-radius:3px 3px 8px 8px;background:linear-gradient(#D9D9E0 0 3px,#55555F 3px,#3E3E47 70%,#2C2C33);box-shadow:0 3px 5px rgba(23,23,40,.4);font:600 14px/35px var(--f-body);color:#D9D9DF}
 html[data-skin="greek"] .lrack>.ledge{color:#FFF3DC;background:linear-gradient(#E6C48B 0 3px,#7A5729 3px 32px,#543A17 32px);box-shadow:none}
 .ledge small{font:inherit;color:#FFF}.ledge b{font-weight:600;text-transform:uppercase;letter-spacing:.03em}.ledge b:nth-child(2){color:#A5F0C8}html[data-skin="greek"] .ledge b:nth-child(2){color:#D3F5B8}
-/* the words of this round */
+/* the words of this round: small metal type on the shelf. --umax: how many lines there is room for, --ur: lines in use (unscramble.js);
+   every line takes its height from the letter keys */
 .uset{display:none}
 @media (max-width:699px){
-/* square, thick letter caps; the display takes the rest */
+.stage:has(>.ubox){--klo:17px;--kh:min(16.2dvh,140px)}
+.uset{--umax:3;--rl:34px;flex:none;height:calc(var(--ur,0)*var(--rl));display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:0 14px}
+.uset b{flex:none;display:flex;gap:1px;height:var(--rl);align-items:flex-end;padding-bottom:3px;box-sizing:border-box}
+.uset i{width:20px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #0A5230;font:900 15px/1 var(--f-wide);font-variation-settings:"wdth" 96;font-style:normal;text-transform:uppercase}
+html[data-skin="greek"] .uset i{box-shadow:0 3px 0 #1D4E14}
+/* the shelf's front only counts them */
+.ledge b{display:none}
+/* thick letter caps; the display takes the rest */
 .tiles{padding-bottom:5px}
 html:not([data-skin="greek"]) .tiles{--key-sh:inset 0 1px 0 #FFF,0 5px 0 #B9B9C4,0 9px 10px -2px rgba(23,23,40,.2)}
 html[data-theme="dark"]:not([data-skin="greek"]) .tiles{--key-sh:inset 0 1px 0 rgba(255,255,255,.24),0 5px 0 #050507,0 9px 10px -2px rgba(0,0,0,.5)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.ubox{flex:1 1 0;min-height:0;padding:var(--py) 10px 14px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{flex:none;gap:10px 8px;grid-auto-rows:clamp(88px,12.4dvh,116px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{font-size:clamp(34px,14vw,54px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:clamp(32px,11.5vw,46px)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.ubox{--px:10px;flex:1 1 0;min-height:0;padding:var(--py) 10px 6px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{flex:none;gap:13px 8px;grid-auto-rows:calc(var(--kh) - var(--ur,0)*var(--klo))}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{font-size:clamp(34px,15vw,62px)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:clamp(32px,12.4vw,52px)}
 }
-@media (max-width:699px) and (min-height:741px),(max-width:699px) and (max-height:620px){
-.uset{--rl:36px;flex:1 1 0;min-height:0;max-height:calc(var(--rl)*4);margin:8px 0 auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 12px;padding:0 6px;overflow:hidden;background:linear-gradient(var(--uline,rgba(23,23,40,.26)) 1px,var(--uline2,rgba(255,255,255,.7)) 1px 2px,transparent 2px) 0 calc(var(--rl) - 4px)/100% var(--rl)}
-html[data-theme="dark"] .uset,html[data-skin="greek"] .uset{--uline:rgba(0,0,0,.6);--uline2:rgba(255,255,255,.13)}
-.uset b{flex:none;display:flex;gap:1px;height:var(--rl);align-items:flex-start;padding-top:5px;box-sizing:border-box}
-.uset i{width:18px;height:25px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--type-bg);color:var(--type-ink);box-shadow:0 2px 0 rgba(0,0,0,.55);font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 96;font-style:normal;text-transform:uppercase}
-.uset b:last-child i{background:var(--ok-bg);color:#FFF}
-/* the words are over the rack: its front only counts them */
-.ledge b{display:none}
-}
+@media (max-width:699px) and (max-height:800px){.uset{--umax:2}}
 @media (max-width:699px) and (max-height:740px){
-.lrack>.ledge{height:34px;line-height:31px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{grid-auto-rows:clamp(80px,12dvh,88px)}
+.uset{--umax:1}.lrack>.ledge{height:34px;line-height:31px}.stage:has(>.ubox){--kh:13.4dvh}
 }
 @media (max-width:699px) and (max-height:620px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{height:auto;font-size:34px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{height:auto;font-size:36px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:29px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{grid-auto-rows:clamp(64px,14dvh,80px)}
-.lrack{--sl:clamp(48px,12dvh,72px)}.lrack>.ledge{height:30px;line-height:27px}
+.uset{--umax:2;--rl:32px}.stage:has(>.ubox){--klo:20px;--kh:20dvh}.lrack{--sl:clamp(64px,13dvh,76px)}.lrack>.ledge{height:30px;line-height:27px}
 }

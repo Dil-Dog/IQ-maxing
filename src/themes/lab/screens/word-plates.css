@@ -1,40 +1,42 @@
 /* ABOUT THIS FILE
    Word Logic, analogies: each word is a block of black type (type-tray.css) with the letters of the keys below. A steel link
    joins the two words of a pair. In the second pair the link hangs open over a deep socket; the key you choose drops in, the link swings
-   down and its pin goes in. The link is drawn here as a picture (--wlink); bronze in Greek. The column widths come from
+   shut and its pin goes in. The link is drawn here as a picture (--wlink); bronze in Greek. The column widths come from
    pages/games/word-logic/fit-words.js. Odd one out is in word-rail.css. A part of play.css, which lists it.
 */
-html{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23C9C9D2'/%3E%3Cstop offset='.5' stop-color='%239494A1'/%3E%3Cstop offset='1' stop-color='%236F6F7C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath id='p' d='M14 3a11.500 11.500 0 1 0 0 23c6 0 8-4.500 14-4.500s8 4.500 14 4.500a11.500 11.500 0 1 0 0-23c-6 0-8 4.500-14 4.500s-8-4.500-14-4.500z' transform='translate(0 2)' fill='%232A2A32'/%3E%3Cpath d='M14 3a11.500 11.500 0 1 0 0 23c6 0 8-4.500 14-4.500s8 4.500 14 4.500a11.500 11.500 0 1 0 0-23c-6 0-8 4.500-14 4.500s-8-4.500-14-4.500z' fill='url(%23a)' stroke='%232A2A32' stroke-width='1'/%3E%3Cpath d='M4 11.500C6 6 10 4.600 14 4.600c6 0 8 4.500 14 4.500s8-4.500 14-4.500c4 0 8 1.400 10 6.900' fill='none' stroke='%23F4F4F8' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14.500' r='5.500' fill='%232A2A32'/%3E%3Ccircle cx='14' cy='14' r='4.500' fill='%23F4F4F8'/%3E%3Ccircle cx='42' cy='14.500' r='5.500' fill='%2317171B'/%3E%3C/svg%3E")}
-html[data-skin="greek"]{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23E0B878'/%3E%3Cstop offset='.5' stop-color='%23B4884C'/%3E%3Cstop offset='1' stop-color='%2393692F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath id='p' d='M14 3a11.500 11.500 0 1 0 0 23c6 0 8-4.500 14-4.500s8 4.500 14 4.500a11.500 11.500 0 1 0 0-23c-6 0-8 4.500-14 4.500s-8-4.500-14-4.500z' transform='translate(0 2)' fill='%234A3417'/%3E%3Cpath d='M14 3a11.500 11.500 0 1 0 0 23c6 0 8-4.500 14-4.500s8 4.500 14 4.500a11.500 11.500 0 1 0 0-23c-6 0-8 4.500-14 4.500s-8-4.500-14-4.500z' fill='url(%23a)' stroke='%234A3417' stroke-width='1'/%3E%3Cpath d='M4 11.500C6 6 10 4.600 14 4.600c6 0 8 4.500 14 4.500s8-4.500 14-4.500c4 0 8 1.400 10 6.900' fill='none' stroke='%23F6DDB0' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14.500' r='5.500' fill='%234A3417'/%3E%3Ccircle cx='14' cy='14' r='4.500' fill='%23F6DDB0'/%3E%3Ccircle cx='42' cy='14.500' r='5.500' fill='%232B1E0C'/%3E%3C/svg%3E")}
+html{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23C9C9D2'/%3E%3Cstop offset='.5' stop-color='%239494A1'/%3E%3Cstop offset='1' stop-color='%236F6F7C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h10c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-10c-6 0-8-4-14-4z' transform='translate(0 2.5)' fill='%232A2A32'/%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h10c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-10c-6 0-8-4-14-4z' fill='url(%23a)' stroke='%232A2A32' stroke-width='1'/%3E%3Cpath d='M4.500 10C6 5.500 10 4.500 13 4.500c6 0 8 4 14 4h10c6 0 8-4 14-4c3 0 7 1 8.500 5.500' fill='none' stroke='%23F4F4F8' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13.600' r='5.500' fill='%232A2A32'/%3E%3Ccircle cx='13' cy='13' r='4.500' fill='%23F4F4F8'/%3E%3Ccircle cx='51' cy='13.300' r='5.500' fill='%2317171B'/%3E%3C/svg%3E")}
+html[data-skin="greek"]{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23E0B878'/%3E%3Cstop offset='.5' stop-color='%23B4884C'/%3E%3Cstop offset='1' stop-color='%2393692F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h10c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-10c-6 0-8-4-14-4z' transform='translate(0 2.5)' fill='%234A3417'/%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h10c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-10c-6 0-8-4-14-4z' fill='url(%23a)' stroke='%234A3417' stroke-width='1'/%3E%3Cpath d='M4.500 10C6 5.500 10 4.500 13 4.500c6 0 8 4 14 4h10c6 0 8-4 14-4c3 0 7 1 8.500 5.500' fill='none' stroke='%23F6DDB0' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13.600' r='5.500' fill='%234A3417'/%3E%3Ccircle cx='13' cy='13' r='4.500' fill='%23F6DDB0'/%3E%3Ccircle cx='51' cy='13.300' r='5.500' fill='%232B1E0C'/%3E%3C/svg%3E")}
+/* an answer you did not choose is an outline on the key's own edge */
+html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.vopts>button{border-width:0}
 /* one lettering for caps and keys, so a word looks the same in both places */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:28px;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 8px;border:0!important;background:none!important;box-shadow:none!important}
-.vq.veq .vp{display:grid!important;grid-template-columns:minmax(0,var(--c1,1fr)) 8px minmax(0,var(--c2,1fr));flex:1 1 0;min-height:0;max-height:128px;width:100%;gap:0!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{box-sizing:border-box;min-width:0;min-height:0;border:0!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;padding:0 12px 24px;background:var(--type-bg)!important;box-shadow:var(--type-sh)!important;color:var(--type-ink)!important;text-shadow:none!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important;margin-bottom:-5px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:31px;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
+.vq.veq .vp{display:grid!important;grid-template-columns:minmax(0,var(--c1,1fr)) minmax(0,var(--c2,1fr));flex:1 1 0;min-height:0;max-height:128px;width:100%;gap:0 var(--lg)!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{box-sizing:border-box;min-width:0;min-height:0;border:0!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;padding:0 var(--wp);background:var(--type-bg)!important;box-shadow:var(--type-sh)!important;color:var(--type-ink)!important;text-shadow:none!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important;margin-bottom:-5px;padding-bottom:0}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok) u{font-size:46px!important;font-variation-settings:"wdth" 118!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important;margin-bottom:0}
 html[data-scr="game"] .qbox .veq b.eq{align-self:center;font:500 15px/16px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--q-soft)}
 /* the cap flies in from its key, over the edge of the display */
 html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq){overflow:visible;z-index:1}
-/* ---- the link: it lies under the line of the words, its left pin in the first cap ---- */
-.wlk{position:relative;z-index:3;align-self:end;margin-bottom:19px;justify-self:center;width:0;height:0;scale:var(--lk,1)}
-.wlk>i{position:absolute;left:-28px;top:-14px;width:56px;height:30px;background:var(--wlink) center/100% 100%;transform-origin:14px 14px;transition:transform .11s cubic-bezier(.5,0,.9,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+/* ---- the link: at the middle of the caps, across the gap, a pin in the edge of each. --lg: the gap, --wp: clear of the link on both sides of a word ---- */
+.vq.veq{--lg:20px;--wp:21px;--lk:.86}
+.vq .vp{position:relative}
+.wlk{grid-area:1/2;position:relative;z-index:3;align-self:center;justify-self:start;margin-left:calc(var(--lg)/-2);width:0;height:0;scale:var(--lk,1)}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:1/2}
+.wlk>i{position:absolute;left:-32px;top:-13px;width:64px;height:28px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transition:transform .13s cubic-bezier(.5,0,.8,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 /* its right pin */
-.wlk>i::after{content:"";position:absolute;left:37.500px;top:9.500px;width:9px;height:9px;border-radius:50%;background:#F4F4F8;transition:transform .08s .1s}
+.wlk>i::after{content:"";position:absolute;left:46.500px;top:8.500px;width:9px;height:9px;border-radius:50%;background:#F4F4F8;transition:transform .08s .1s}
 html[data-skin="greek"] .wlk>i::after{background:#F6DDB0}
-.wlk.open>i{transform:rotate(-26deg)}.wlk.open>i::after{transform:scale(0)}
-/* the key it came from: an empty place, with its tick */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .vopts>button.gone{background:var(--well-bg)!important;box-shadow:var(--well-sh)!important;color:transparent!important;transform:none!important}
+.wlk.open>i{transform:rotate(-30deg)}.wlk.open>i::after{transform:scale(0)}
 @media (max-width:699px) and (max-height:740px){
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:24px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:26px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:6px;padding:4px 0}.vq.veq .vp{padding-bottom:5px}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{padding:0 32px 0 10px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w:last-child{padding:0 10px 0 32px}.wlk{align-self:center;margin:0}
+
 }
 @media (max-width:699px) and (max-height:620px){
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:21px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:23px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:3px;padding:6px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok) u{font-size:26px!important}
-.wlk{--lk:.82}html[data-scr="game"] .qbox .veq b.eq{display:none}
+.vq.veq{--lg:16px;--wp:18px;--lk:.72}html[data-scr="game"] .qbox .veq b.eq{display:none}
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:350px}}
 @media (prefers-reduced-motion:reduce){.wlk>i,.wlk>i::after{transition:none}}

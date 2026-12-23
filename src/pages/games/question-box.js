@@ -8,6 +8,7 @@ const QMARK = {
   ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10.5l4.5 4.5L16.5 5.5"/></svg>',
   no: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>'
 };
+@include pages/games/round-lamps.js
 function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>${text}</span>` : ""; }
 function sayVerdict(el, ok, big, why = "") {
   el.className = "say " + (ok ? "ok" : "no");
