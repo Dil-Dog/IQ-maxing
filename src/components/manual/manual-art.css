@@ -27,8 +27,7 @@ html[data-skin="greek"] .mex{--w1:#F6F2E9;--w2:#F6F2E9;--ws:#A99F8A;--wi:#1F2A36
 html[data-skin="greek"] .mex .hframe{fill:#8F8571}html[data-skin="greek"] .mex .hcell{fill:#FBF8F1}html[data-skin="greek"] .mex .hcell2{fill:#DDE4D2}html[data-skin="greek"] .mex .hboard{fill:#CFC6B2}
 /* chess, crowns, trail */
 .mex .hsql{fill:#E9E9EC}.mex .hsqd{fill:#8B8B94}html[data-skin="greek"] .mex .hsql{fill:#EFEADF}html[data-skin="greek"] .mex .hsqd{fill:#A7B28A}
-.mex .hrg1{fill:#DCC671}.mex .hrg3{fill:#84D8B4}.mex .hrg5{fill:#9BC5F5}.mex .hrg6{fill:#CDB4F6}.mex .hrg7{fill:#F4A9CC}
-.mex .hrlines path{fill:none;stroke:#17171B;stroke-width:4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
 .mex .hflat{display:none;fill:#ECBD50;stroke:#5A3F0C;stroke-width:1.2;stroke-linejoin:round}html[data-skin="greek"] .mex .hflat{display:inline}html[data-skin="greek"] .mex .hcrown{display:none}
 .mex .hcord0{fill:none;stroke:rgba(23,23,40,.3);stroke-width:22;stroke-linecap:round;stroke-linejoin:round;transform:translateY(4px)}.mex .hcord1{fill:none;stroke:#FFF;stroke-opacity:.32;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}html[data-skin="greek"] .mex :is(.hcord0,.hcord1){display:none}
 .mex .hpuck{fill:url(#hx-d)}

@@ -20,9 +20,9 @@ Object.assign(HOW_ART, {
       + [0, 5, 10, 15].map((k, n) => { const [x, y] = at(P[k]); return `<g class="hsh"><circle cx="${x}" cy="${y + 2}" r="22" class="hs-d"/><circle cx="${x}" cy="${y - 1}" r="22" class="hpuck"/></g>` + hxT(x, y - 1, n + 1, 22, "hw"); }).join("");
   },
   crowns: () => {
-    const R = "AABBBADBBCADDCCDDEECDEEEC", C = [0, 7, 14, 16, 23], S = 58, crown = hxCrown(), O = { A: 5, B: 7, C: 1, D: 3, E: 6 }, B = (i, j) => R[i] !== R[j];
-    return hxR(10, 5, 300, 300, "hframe", 10) + hxGrid(5, 15, 10, S, 0, (i, x, y) => `<rect x="${x}" y="${y}" width="${S}" height="${S}" class="hrg${O[R[i]]}"/><rect x="${x}" y="${y}" width="${S}" height="${S}" class="hthin"/>`)
-      + `<g transform="translate(15 10) scale(${S})" class="hrlines">${regionLines(5, B)}</g>`.replace("<svg class=\"rlines\"", '<svg width="5" height="5" overflow="visible"') + C.map(i => { const x = 15 + (i % 5) * S, y = 10 + Math.floor(i / 5) * S; return `<g class="hcrown">${hxPic(crown, x + 5, y + 4, S - 10, S - 10)}</g><path d="M-9 6-12-7l6.500 4.500L0-10l5.500 7.500L12-7 9 6z" transform="translate(${x + S / 2} ${y + S / 2 + 2}) scale(1.6)" class="hflat"/>`; }).join("");
+    const R = "AABBBADBBCADDCCDDEECDEEEC", C = [0, 7, 14, 16, 23], S = 58, crown = hxCrown(), O = { A: 5, B: 7, C: 1, D: 3, E: 6 };
+    return hxR(10, 5, 300, 300, "hframe", 10) + regionSlabs(5, [...R], g => `var(--rg${O[g]})`).replace("<svg", `<svg x="15" y="10" width="${5 * S}" height="${5 * S}"`)
+      + C.map(i => { const x = 15 + (i % 5) * S, y = 10 + Math.floor(i / 5) * S; return `<g class="hcrown">${hxPic(crown, x + 5, y + 4, S - 10, S - 10)}</g><path d="M-9 6-12-7l6.500 4.500L0-10l5.500 7.500L12-7 9 6z" transform="translate(${x + S / 2} ${y + S / 2 + 2}) scale(1.6)" class="hflat"/>`; }).join("");
   },
   // three turns side by side: the third lights the same square as the first
   nback: () => [[1], [5], [1]].map(([on], k) => hxR(6 + k * 105, 72, 98, 98, "hslab", 8) + hxGrid(3, 11 + k * 105, 77, 28, 2, (i, x, y) => hxLamp(x, y, 27, i === on)) + hxNote(55 + k * 105, 190, ["1st", "2nd", "3rd"][k])).join("")

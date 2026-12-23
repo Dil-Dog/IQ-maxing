@@ -5,8 +5,8 @@
 */
 .cast{display:none}
 /* eight region colors: one lightness, one strength, a little gray in all of them */
-html[data-scr="game"] :is(.crowns,.rack){--rg0:#E8B182;--rg1:#D0BE76;--rg2:#ABC990;--rg3:#88CFB0;--rg4:#7BCDDA;--rg5:#9DC1EB;--rg6:#C7B2EB;--rg7:#E9A7C5}
-html[data-scr="game"][data-theme="dark"] :is(.crowns,.rack){--rg0:#85582E;--rg1:#706326;--rg2:#526D3A;--rg3:#2D7258;--rg4:#206F7A;--rg5:#426591;--rg6:#6B588B;--rg7:#874F6A}
+html[data-scr="game"] :is(.crowns,.rack,.mex){--rg0:#E8B182;--rg1:#D0BE76;--rg2:#ABC990;--rg3:#88CFB0;--rg4:#7BCDDA;--rg5:#9DC1EB;--rg6:#C7B2EB;--rg7:#E9A7C5}
+html[data-scr="game"][data-theme="dark"] :is(.crowns,.rack,.mex){--rg0:#85582E;--rg1:#706326;--rg2:#526D3A;--rg3:#2D7258;--rg4:#206F7A;--rg5:#426591;--rg6:#6B588B;--rg7:#874F6A}
 /* ---- the slabs, in a tray that is dark in every look ---- */
 html .crowns.crowns{background:#1D1D22}html[data-skin="greek"] .crowns.crowns{background:#1F2A36}html[data-skin="greek"][data-theme="dark"] .crowns.crowns{background:#060D15}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .crowns{border-color:#060D15!important}
 .crowns{position:relative}.crowns>.slabs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}html .crowns .cell{border:0;background:none}
