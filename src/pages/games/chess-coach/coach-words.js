@@ -6,16 +6,15 @@
     /* ================= the coach's words fit ================= */
     let wordsKey = "";
     function fitWords() {
-      const p = $("#cctxt", stage) || $("#lest", stage); if (!p) return;
+      const p = $("#cctxt", stage) || $("#lest", stage) || $(".lesq>.coachcard p", stage); if (!p) return;
       const say = p.closest(".ccoach,.coachcard"), box = p.closest(".ccpanel") || say, words = p.parentElement; // words: the text and anything under it
       if (!say.clientHeight) return; // hidden behind the how-to card
       const key = [p.innerHTML, ($("#ccact", stage) || {}).innerHTML, stage.clientWidth, stage.clientHeight, Math.min(7, $$("#ccmv>span", stage).length)].join("|");
       if (key === wordsKey && p.dataset.fit) return;
       wordsKey = key; p.dataset.fit = 1;
-      const cs = getComputedStyle(say), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      const room = () => say.clientHeight - pad - words.offsetHeight;
+      const room = () => { const cs = getComputedStyle(say); return say.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - words.offsetHeight; };
       box.classList.remove("nomv", "ovk", "t1", "t2", "ccopenw"); p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
-      if (p.id === "lest") say.classList.toggle("short", p.textContent.length <= (innerHeight >= 800 ? 240 : 110)); // a few words are said large (a game sets this itself)
+      if (p.id !== "cctxt") say.classList.toggle("short", p.textContent.length <= (innerHeight >= 800 ? 240 : 110)); // a few words are said large (a game sets this itself)
       say.classList.toggle("lead", !!$("#ccmv.none", stage) && say.classList.contains("short")); // nobody has moved yet: he has the whole card (score-sheet.css)
       if (room() < 0) say.classList.remove("lead");
       if (room() < 0) say.classList.remove("short");

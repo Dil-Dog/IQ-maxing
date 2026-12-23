@@ -2,8 +2,9 @@
    Bot faces, part 2: a bot's portrait as a small SVG. ccBotFace(bot) returns the SVG text.
    Every feature (face shape, skin, hair, eyes, glasses, beard, clothes, turn of the head) is picked by a random number
    generator seeded with the bot's id, so a bot always gets the same face, and a bot added later gets
-   one with no extra work. bot-face-looks.js nudges the picks. The drawing is a modelled bust: every material has four
-   tones (--s skin, --h hair, --c cloth, 0 = lit from above ... 3 = deepest), so bot-face.css can carve the same bust in marble for Greek.
+   one with no extra work. bot-face-looks.js nudges the picks. The drawing is a cut bust: flat planes with hard edges, lit from
+   above and a little from the left like the chess pieces and the coach's helmet. Every material has a few flat tones (--s skin, --h hair,
+   --c cloth, 0 = lit ... 3 = deepest), so bot-face.css can carve the same bust in marble for Greek.
    Drawn by its parts, listed at the end: head, hair, clothes, mirror. Stronger bots lean older and greyer.
 */
 let ccFaceN = 0; // makes each clip-path id unique on the page
@@ -56,9 +57,16 @@ function ccFaceLook(b) {
 function ccFaceMix(a, b, t) { const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = n(a), y = n(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
 function ccFaceTones(L) {
   const m = ccFaceMix, s = L.skin, h = L.hairC, cloth = { light: "#73737F", hood: "#5C5C68", stripe: "#3A3A43", jacket: "#2B2B32" }[L.wear] || "#34343C";
-  const t = { s0: m(s, "#FFE6C8", .4), s1: s, s2: m(s, "#4A2018", .30), s3: m(s, "#2A1210", .56), h0: m(h, L.age === 2 ? "#FFFFFF" : h === "#25252B" ? "#C9CCDA" : "#FFD9AE", L.age === 2 ? .5 : .3), h1: h, h2: m(h, "#0C0C12", .42), c0: m(cloth, "#FFFFFF", .2), c1: cloth, c2: m(cloth, "#0C0C12", .5) };
+  const t = { s0: m(s, "#FFE6C8", parseInt(s.slice(1, 3), 16) < 160 ? .2 : .32), s1: s, s2: m(s, "#4A2018", .33), s3: m(s, "#2A1210", .62), h0: m(h, L.age === 2 ? "#FFFFFF" : h === "#25252B" ? "#C9CCDA" : "#FFD9AE", L.age === 2 ? .5 : .3), h1: h, h2: m(h, "#0C0C12", .46), c0: m(cloth, "#FFFFFF", .32), c1: cloth, c2: m(cloth, "#0C0C12", .46) };
   return Object.keys(t).map(k => `--${k}:${t[k]}`).join(";");
 }
+
+// one solid shape in two flat tones: the lit one (m + "1"), and a hard-edged shade (m + "2") along its right side and underneath
+function ccFaceCut(id, k, d, m, dx = -4.2, dy = -1.3, x = 25, y = -9) {
+  return `<clipPath id="${id}${k}"><path d="${d}"/></clipPath><path fill="var(--${m}2)" d="${d}"/><g fill="var(--${m}1)" clip-path="url(#${id}${k})"><path d="${d}" transform="translate(${dx} ${dy})"/><path d="M-4 ${y}H${x}V70H-4Z"/></g>`;
+}
+// a sliver of light: a curve from a to b that is t thick in the middle and sharp at both ends
+function ccFaceLens(ax, ay, qx, qy, bx, by, t) { const n = v => +v.toFixed(2); return `M${n(ax)} ${n(ay)} Q${n(qx)} ${n(qy)} ${n(bx)} ${n(by)} Q${n(qx)} ${n(qy + t * 2)} ${n(ax)} ${n(ay)}Z`; }
 
 // the whole portrait
 function ccBotFace(b) {
@@ -68,7 +76,6 @@ function ccBotFace(b) {
   const hair = ccFaceHair(L, G, id), dark = { "#25252B": 1, "#402E24": 1 }[L.hairC] ? " hd" : L.age === 2 ? " hg" : "";
   const turn = s => `<g transform="rotate(${L.tilt} 32 ${G.B})">${s}</g>`;
   return `<svg class="bface${dark}" viewBox="3 2 58 58" style="${ccFaceTones(L)}"><defs><clipPath id="${id}"><circle cx="32" cy="31" r="29"/></clipPath><clipPath id="${id}k"><path d="${G.head}"/></clipPath>`
-    + grad("s", [[0, "s0"], [.42, "s1"], [.78, "s1"], [1, "s2"]]) + grad("h", [[0, "h0"], [.4, "h1"], [1, "h2"]]) + grad("c", [[0, "c0"], [.35, "c1"], [1, "c2"]]) + `<radialGradient id="${id}b"><stop style="stop-color:var(--s0)"/><stop offset="1" style="stop-color:var(--s0)" stop-opacity="0"/></radialGradient><linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--s0)" stop-opacity=".1"/><stop offset="1" style="stop-color:var(--s0)"/></linearGradient>`
     + grad("d", [[0, "d0"], [1, "d1"]])
     + `</defs><g clip-path="url(#${id})"><rect class="fbg" fill="url(#${id}d)" width="64" height="64"/>${turn(hair.back)}${ccFaceClothes(L, G, id)}${turn(ccFaceHead(L, G, id, hair))}</g></svg>`;
 }

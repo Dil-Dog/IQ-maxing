@@ -33,7 +33,12 @@
         <div class="ax" aria-hidden="true">${ax}<span class="end" style="left:100%">${full}</span></div></div>`;
     }
     // a long comment in a small card: first the words get smaller, then the best line goes
-    function rvFit(rv) { for (const c of ["f1", "f2", "f3"]) if (rv.scrollHeight > rv.clientHeight + 1) rv.classList.add(c); }
+    // a comment of a few words is said large on a tall phone; a long one steps down until it fits
+    function rvFit(rv) {
+      const over = () => rv.scrollHeight > rv.clientHeight + 1, p = rv.querySelector("p:not(.hd)");
+      if (innerHeight >= 800 && p && p.textContent.length <= 90) { rv.classList.add("f0"); if (over()) rv.classList.remove("f0"); }
+      for (const c of ["f1", "f2", "f3"]) if (over()) rv.classList.add(c);
+    }
     // the list of moves lies over the comment until you pick a move or close it
     function rvList(stage, tap) {
       const l = $("#rvlist", stage), b = $(".rvk.ls", stage); if (!l || !b) return;

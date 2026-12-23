@@ -7,7 +7,7 @@
 html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.ccib,.cscell,.stage .cc .btn:not(.pri),.rvk:not(.go),.cclvl,.lespv,.rvlr,.cckey){border:0!important;background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink);border-radius:var(--r)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
 html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.rvk:is(.ls,.pv,.out),.cc-rev .ccsumgo .rvk:not(.go),.cc .csnote .btn:not(.pri)):not(.arm){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important}
 html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.cskey,.cc .btn.pri,.rvk.go,.ccib.arm){border:0!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;color:var(--hero-ink)!important;border-radius:var(--r)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
-html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .ccib.arm{--red:var(--bad);background:linear-gradient(transparent,rgba(0,0,0,.07)),#D91F27!important;color:#FFF!important}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cc .ccib.arm{--red:var(--bad);background:linear-gradient(transparent,rgba(0,0,0,.07)),#D91F27!important;color:#FFF!important}
 /* ending the game is not a key like the others: two quiet words on the page */
 html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc-play .ccib:is([data-a="draw"],[data-a="resign"]):not(.arm){background:none!important;box-shadow:none!important;color:var(--muted)}
 /* while you try a move again, the board is the thing to do and Next steps back */
