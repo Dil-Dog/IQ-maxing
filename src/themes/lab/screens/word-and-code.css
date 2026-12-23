@@ -4,15 +4,15 @@
    A part of play.css, which lists it. The display itself is question-box.css.
 */
 /* ---- Unscramble: a rack. The letters stand on its ledge, and the words you solved are engraved in the ledge's face ---- */
-.rack{display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
+.lrack{display:flex;flex-direction:column;justify-content:flex-end;container-type:inline-size}
 .slots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,60px);justify-content:center;gap:4px;padding:0 4px 5px}
 .slots i{position:relative;box-sizing:border-box;height:clamp(48px,10dvh,88px);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-style:normal;font-size:min(40px,calc(82cqw/var(--n,6)));line-height:1;text-transform:uppercase;cursor:pointer}
 .slots i.cur{box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)}
 html[data-scr="game"] .slots i:is(.f,.win,.skp){background:var(--up-bg);color:var(--up-ink)!important;box-shadow:var(--up-sh)}
 html[data-scr="game"] .slots i:is(.win,.skp){background:var(--ok-bg);color:#FFF!important;box-shadow:var(--ok-sh)}
 html[data-scr="game"] .slots i.bad{background:var(--no-bg);color:#FFF!important;box-shadow:var(--no-sh)}
-.rack>.ledge{position:relative;flex:none;box-sizing:border-box;height:32px;margin:0 -4px;padding:0 12px;overflow:hidden;display:flex;align-items:center;gap:0 10px;flex-wrap:wrap;justify-content:center;border-radius:3px 3px var(--r-in) var(--r-in);background:linear-gradient(#5A5A66 0 2px,#3A3A43 2px 4px,#2F2F37 4px,#232329);box-shadow:0 1px 0 #08080A,0 5px 6px rgba(0,0,0,.45);font:600 13px/32px var(--f-body);color:#A9A9B2}
-html[data-skin="greek"] .rack>.ledge{background:linear-gradient(#7E93A7 0 2px,#5B6F82 2px 4px,#4A5C6E 4px);box-shadow:0 3px 0 #26313C;color:#DCE3E9}
+.lrack>.ledge{position:relative;flex:none;box-sizing:border-box;height:32px;margin:0 -4px;padding:0 12px;overflow:hidden;display:flex;align-items:center;gap:0 10px;flex-wrap:wrap;justify-content:center;border-radius:3px 3px var(--r-in) var(--r-in);background:linear-gradient(#5A5A66 0 2px,#3A3A43 2px 4px,#2F2F37 4px,#232329);box-shadow:0 1px 0 #08080A,0 5px 6px rgba(0,0,0,.45);font:600 13px/32px var(--f-body);color:#A9A9B2}
+html[data-skin="greek"] .lrack>.ledge{background:linear-gradient(#7E93A7 0 2px,#5B6F82 2px 4px,#4A5C6E 4px);box-shadow:0 3px 0 #26313C;color:#DCE3E9}
 .ledge small{font:inherit;color:#FFF}.ledge b{font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 -1px 0 rgba(0,0,0,.6)}.ledge b:nth-child(2){color:#8BE3B4}
 /* ---- Symbol Code ---- */
 html .cboard{gap:12px}
