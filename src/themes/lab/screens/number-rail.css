@@ -18,6 +18,8 @@ html[data-theme="dark"] .aslot:not(.ok,.lock){background:#050507;box-shadow:inse
 html[data-skin="greek"] .aslot:not(.ok,.lock){background:#33404D;box-shadow:inset 0 0 0 2px var(--q-line),inset 0 5px 0 rgba(0,0,0,.35)}
 .aslot u{text-decoration:none}.aslot .mans{color:#FFF!important;font-weight:inherit}
 .mbox .aslot:is(.ok,.lock){background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);color:#FFF}
+/* the answer the game tells you: the window as it is, with a green outline. Solid green is only for what you got right yourself */
+html .stage .mbox .ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 0 rgba(255,255,255,.4)}html[data-skin="greek"] .stage .mbox .ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 4px #58B846}
 /* a low phone has no room for solved sums: the whole sum stands in the window for a blink */
 .ansl:has(.lock) em{opacity:0}.aslot.lock{z-index:2;position:absolute;grid-area:auto;inset:0;font-size:min(.7em,40px);word-spacing:-.08em}
 .aslot>svg{position:absolute;right:12px;top:12px;width:20px;height:20px}

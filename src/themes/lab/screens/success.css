@@ -2,7 +2,7 @@
    How a game says "right", the same way everywhere, all inside 350ms and never holding up the next question: the key you pressed turns green,
    what is on it goes to its place, "+4" pops up on the key and flies into the score, and the display's rim flashes green. A run of right
    answers fills five notches, then rolls the counter on: x2, x3, x4.
-   The one rule for answers: right = green with a tick, yours = red with a cross.
+   The one rule for answers: solid green with a tick = you got it right; yours, wrong = red with a cross; an answer the game shows you = answer-shown.css, shape-shown.css.
    Made in components/combo-streaks.js and FX.lit(), FX.yes() (components/effects.js). A part of play.css, which lists it.
 */
 .fxedge{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px #1FAA69}
@@ -29,6 +29,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .stage 
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>button.ok{--gn:#11804B;background:var(--key-bg)!important;box-shadow:inset 0 0 0 7px var(--gn),0 3px 0 #0A5230,0 4px 0 #063A21!important;transform:translateY(1px)!important}html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>button.ok{--gn:#2F7A22}
 .opts>button.ok svg{scale:.88}html .opts>button.ok::after{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.500l4.500 4.500L16.500 5.500'/%3E%3C/svg%3E");top:0;right:0;width:30px;height:30px;border-radius:0 var(--r) 0 var(--r);background-color:var(--gn)}
 @include themes/lab/screens/round-lamps.css
+@include themes/lab/screens/shape-shown.css
 /* the marks on an answer key */
 :is(.opts,.ropts,.fopts,.vopts)>button{position:relative}
 :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{content:"";position:absolute;z-index:2;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--mk) center/15px no-repeat,var(--c);animation:none}
