@@ -1,28 +1,43 @@
 /* ABOUT THIS FILE
    The message strip: the top of every question's display, always the same height, so nothing under it ever moves. It holds the question
-   (17px), and after an answer the verdict (20px) with its reason (15px, one line) on a green or red ground. A hint takes two lines. Never more than two lines:
-   a new text has at most 38 letters a line. Written by sayAsk() and sayVerdict()
+   (17px), and after an answer the verdict, cut into the same panel. Right: a green tick and a line, no more, for the thing you solved says it. Wrong: a small dark red
+   plate with a cross, the reason beside or under it. A hint takes two lines. Never more than two lines: a new text has at most 38 letters a line. Written by sayAsk() and sayVerdict()
    (pages/games/question-box.js), or by data-ask on the display itself (Ink, Rotation: the ::before is in play-plates.css).
    A display sets --voice (the strip's height); --sx and --sy are the width of its frame. A part of question-box.css, which lists it.
 */
-html{--voice:76px;--sx:5px;--sy:5px;--say-bg:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.055));--say-sh:inset 0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.1);--say-ok:linear-gradient(#13804B,#0E6B40);--say-no:linear-gradient(#A92028,#93181F)}
-html[data-skin="greek"]{--sx:2px;--sy:18px;--say-bg:linear-gradient(rgba(0,0,0,.17),rgba(0,0,0,.17));--say-sh:inset 0 -2px 0 rgba(0,0,0,.2);--say-ok:linear-gradient(#2F7A22,#2F7A22);--say-no:linear-gradient(#A32C28,#A32C28)}
+html{--voice:76px;--sx:5px;--sy:5px;--say-bg:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.055));--say-sh:inset 0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.1);--say-no:linear-gradient(#A92028,#8E171E);--say-cut:0 -1px 0 rgba(0,0,0,.85)}
+html[data-skin="greek"]{--sx:2px;--sy:18px;--say-bg:linear-gradient(rgba(0,0,0,.17),rgba(0,0,0,.17));--say-sh:inset 0 -2px 0 rgba(0,0,0,.2);--say-no:linear-gradient(#A32C28,#A32C28)}
 .qbox>.say{position:relative;z-index:2;flex:0 0 var(--voice);height:var(--voice);margin:calc(var(--sy) - var(--py)) calc(var(--sx) - var(--px)) 0}
 html .say{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font:500 17px/22px var(--f-body);letter-spacing:0;color:var(--muted);text-wrap:balance}
-html :is(.qbox,.rtgt) .say{box-sizing:border-box;padding:0 12px;border-radius:7px 7px 0 0;background:var(--say-bg);box-shadow:var(--say-sh);color:#EDEDF1!important}
+html :is(.qbox,.rtgt) .say{box-sizing:border-box;padding:0 12px;border-radius:7px 7px 0 0;background:var(--say-bg);box-shadow:var(--say-sh);color:var(--say-ink,#EDEDF1)!important}
 html[data-skin="greek"] :is(.qbox,.rtgt) .say{border-radius:0}
-html :is(.qbox,.rtgt) .say.ok{background:var(--say-ok)}html :is(.qbox,.rtgt) .say.no{background:var(--say-no)}
+/* the verdict: engraved words, and for a wrong answer the red plate */
+html .say:is(.ok,.no){text-shadow:var(--say-cut)}
+html[data-scr="game"] .stage .say.ok>b{color:var(--q-ok)!important}
+html[data-scr="game"] .stage .say.no>b{padding:1px 12px 2px 9px;border-radius:7px;background:var(--say-no);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.4);text-shadow:none}
+/* a right answer in the word and reasoning games: one line, the tick before it. A wrong one: the plate, and the reason at its side */
+.say.one{flex-direction:row!important;gap:9px!important}.say.one>b>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.say.one>b>svg{width:21px;height:21px;stroke-width:3.8}
+html[data-scr="game"] .stage .say.one>span{font-weight:600;font-size:16px;line-height:19px}
+:is(.ttray,.mxbox,.sebox)>.say.no{flex-direction:row;gap:12px;text-align:left}:is(.ttray,.mxbox,.sebox)>.say.no>b{flex:none;gap:7px;font-size:16px;line-height:22px;font-variation-settings:"wdth" 108}
 html[data-scr="game"] .stage .say span{color:inherit!important}
-html .say>b{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:20px;line-height:24px;letter-spacing:-.01em}
-html[data-scr="game"] .stage .say>b,html[data-scr="game"] .stage .say.say s{color:#FFF!important}
+html .say>b{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:18px;line-height:23px;letter-spacing:-.01em}
+html[data-scr="game"] .stage .say.no>b,html[data-scr="game"] .stage .say.say s{color:#FFF!important}
 html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:15px;line-height:19px;text-wrap:balance}
 .say svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .say span>i{font-style:normal;font-weight:700;color:inherit;margin-right:4px}
 @media (max-width:359px){html .stage .say:is(.ok,.no) span,html .stage .say span:has(>i){letter-spacing:-.015em}}
 /* games with a run counter in the strip's right corner (success.css): the words stand on the left */
 html .qbox:has(>.combo)>.say,html .rot:has(>.combo) .say{align-items:flex-start;text-align:left;padding-right:88px}
-/* Rotation's verdict lies over the question */
+/* Rotation's verdict stands in the question's place */
+.rtgt:has(.rdeg)[data-ask]::before{opacity:0}
 .rtgt .rdeg.say{position:absolute;z-index:2;left:var(--sx);right:var(--sx);top:var(--sy);height:var(--voice)}
-@media (max-height:740px){html{--voice:64px}html .say>b{font-size:18px;line-height:21px}html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:14px;line-height:18px}}
-@media (max-height:620px){html{--voice:46px}html[data-skin="greek"]{--sy:2px}html :is(.qbox,.rtgt) .say{font-size:15px;line-height:18px;padding:0 10px;gap:0}html .say>b{font-size:15px;line-height:16px}.say svg{width:14px;height:14px}
+@media (max-height:740px){html{--voice:64px}html .say>b{font-size:16px;line-height:20px}html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:14px;line-height:18px}}
+@media (max-height:620px){html{--voice:46px}html[data-skin="greek"]{--sy:2px}html :is(.qbox,.rtgt) .say{font-size:15px;line-height:18px;padding:0 10px;gap:0}html .say>b{font-size:14px;line-height:17px;gap:5px}.say svg{width:13px;height:13px}html[data-scr="game"] .stage .say.no>b{padding:0 9px 1px 7px}.say.one>b>svg{width:17px;height:17px}
 html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:13px;line-height:14px}}
+/* on a pale panel: dark words with a light lower edge */
+html:not([data-skin="greek"]) .mbox{--say-ink:var(--mc-ink)}html:not([data-skin="greek"]) :is(.qbox:has(>.fnet),.rtgt){--say-ink:var(--st-ink)}
+html:not([data-skin="greek"]):not([data-theme="dark"]) :is(.ttray,.mbox,.qbox:has(>.fnet),.rtgt){--say-cut:0 1px 0 rgba(255,255,255,.75)}html:not([data-skin="greek"]):not([data-theme="dark"]) :is(.mbox,.qbox:has(>.fnet),.rtgt) .say.ok{--q-ok:#11804B}
+/* the reason beside the plate: three short lines at the most */
+html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:14px;line-height:16px;font-weight:600}
+@media (max-height:740px){html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:13px;line-height:15px}}
+@media (max-width:359px){html :is(.ttray,.mxbox,.sebox)>.say.no.no{gap:8px;padding:0 6px}html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:12px;line-height:13px}html :is(.ttray,.mxbox,.sebox)>.say.no>b{font-size:14px;padding-inline:6px!important}}

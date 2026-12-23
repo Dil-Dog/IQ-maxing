@@ -15,5 +15,5 @@ html[data-theme="dark"]:not([data-skin="greek"]) .ttray{--disp-bg:linear-gradien
 --type-bg:linear-gradient(#FFF,#E4E4E9);--type-ink:#17171B;--type-sh:var(--up-sh);
 --up-sh:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 9px 9px rgba(0,0,0,.45);--hole-bg:#17171C;--hole-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.16)}
 html[data-skin="greek"] .ttray{--type-bg:var(--up-bg);--type-ink:var(--up-ink);--type-sh:var(--up-sh)}
-html:not([data-skin="greek"]):not([data-theme="dark"])[data-scr="game"] .ttray>.say:not(.ok,.no){color:#17171B!important}
+html:not([data-skin="greek"]):not([data-theme="dark"]) .ttray{--say-ink:#17171B}
 @media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"]) .ttray{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0A0A0C;--up-sh:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A;--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0A5230}}

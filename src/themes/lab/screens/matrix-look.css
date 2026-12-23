@@ -2,19 +2,23 @@
    Matrix: the nine tiles stand in the question's display, under its message strip. After an answer they move over a little and
    every row stands on a strip that ends in a tag with the row's rule (pages/games/matrix-rule.js); the last row's is green. A part of play.css, which lists it.
 */
+/* the same 11px between the tiles and the frame on every side */
+html .qbox.mxbox,html[data-scr="game"] .stage>.qbox.mxbox{--px:16px;--py:16px}html .qbox.mxbox>.say{margin-top:calc(var(--sy) - var(--py))}
 /* shapes are graphite, so the one accent is the missing tile. Where color is the rule: graphite, blue, amber, the same in the grid and the answers */
 html[data-scr="game"] .stage:has(>.mxbox) :is(.mx,.opts){--c1:#17171B;--c2:#2A66D9;--c3:#E39A22}html[data-theme="dark"][data-scr="game"] .stage:has(>.mxbox) :is(.mx,.opts){--c1:#F4F4F6;--c2:#6C9BF5}
 html[data-scr="game"]:not(#m) .stage>.mxbox{min-height:0;flex:none;max-width:none}
-html[data-scr="game"] .stage .mxbox>.mx{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px 6px;box-sizing:border-box;width:auto!important;max-width:none;height:min(100vw - 56px,100dvh - var(--rest,478px));margin:0 -3px;padding:8px 0 0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none}
+html[data-scr="game"] .stage .mxbox>.mx{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px 9px;box-sizing:border-box;width:auto!important;max-width:none;height:min(100vw - 56px,100dvh - var(--rest,478px));margin:0;padding:2px 0 4px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none}
 html .stage .mxbox .tile{aspect-ratio:auto;min-height:0;border-radius:8px;overflow:visible}
 html[data-scr="game"]:not(#m):not(#n) .stage:has(>.mxbox)>.opts>button{border-width:0}
 html .stage .mxbox .tile svg{width:100%;height:96%}
 /* grid and answers are the same tile: one cap, one 4px side */
-html:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A}html:not([data-skin="greek"]) .stage:has(>.mxbox)>.opts{--key-sh:inset 0 1px 0 #FFF,0 4px 0 #B0B0BC,0 8px 10px -2px rgba(23,23,40,.2);padding-bottom:4px;row-gap:12px!important;box-sizing:border-box}
-html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 0 #1D1D22}html[data-theme="dark"]:not([data-skin="greek"]) .stage:has(>.mxbox)>.opts{--key-sh:inset 0 1px 0 rgba(255,255,255,.24),0 4px 0 #050507,0 8px 10px -2px rgba(0,0,0,.5)}
+html:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A}html:not([data-skin="greek"]) .stage:has(>.mxbox)>.opts{padding-bottom:6px;box-sizing:border-box}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 0 #1D1D22}
 .stage>.opts svg{width:100%;height:88%}.mxbox .told .tile svg{width:94%!important}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q){background:#3A3A44!important}
-html[data-scr="game"]:not([data-skin="greek"]) .stage .mxbox .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--q-now);border:2px solid var(--q-now);background:var(--hole-bg);box-shadow:var(--hole-sh)}
+html[data-scr="game"]:not([data-skin="greek"]) .stage .mxbox .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--q-now);border:0;background:var(--mx-floor);box-shadow:var(--mx-cut)}
+/* the empty place: cut into the table in the shape of a tile, as deep as a tile is thick */
+html:not([data-skin="greek"]) .mxbox{--mx-floor:linear-gradient(#050507,#17171C);--mx-cut:inset 0 0 0 2px var(--q-now),inset 0 -8px 0 #41414C,inset 0 -9px 0 #08080A,inset 0 13px 9px -3px #000,0 1.5px 0 rgba(255,255,255,.3)}
 .mxbox .tile.won{animation:none!important}
 /* the rule */
 html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minmax(0,1fr)) clamp(66px,21vw,84px)}
@@ -22,9 +26,8 @@ html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minm
 .mrule svg{display:block;width:100%;flex:0 1 26px;min-height:0;overflow:visible}
 .mrule text{font:900 17px var(--f-wide);font-variation-settings:"wdth" 112;fill:currentColor}
 .mxbox .mx.told{isolation:isolate;row-gap:12px!important}.mxbox .told .tile{z-index:1}
-.mrule>i{position:absolute;z-index:-1;right:0;top:-4px;bottom:-4px;width:calc(100vw - 48px);border-radius:10px;background:#4B4B57;transform-origin:0 50%}
+.mrule>i{position:absolute;z-index:-1;right:-5px;top:-4px;bottom:-7px;width:calc(100vw - 54px);border-radius:10px;background:#4B4B57;transform-origin:0 50%}
 .mrule.here{color:#FFF;--c1:#FFF;--c2:#A9C6FF;--c3:#F0AE3C}.mrule.here>i{background:#13804B}html[data-skin="greek"] .mrule>i{background:#5B6F82}html[data-skin="greek"] .mrule.here>i{background:#2F7A22}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.mxbox{max-width:440px}.mrule>i{width:422px}html[data-scr="game"] .stage .mxbox>.mx{height:min(340px,100dvh - 520px)}}
 @media (max-height:740px){html[data-scr="game"] .stage .mxbox>.mx{--rest:404px}}
-@media (max-width:699px) and (max-height:740px){.mrule>i{width:calc(100vw - 44px)}}
 @media (max-height:620px){html[data-scr="game"] .stage .mxbox>.mx{--rest:324px;gap:5px;padding-top:6px}html[data-scr="game"] .stage .mxbox .tile.q{font-size:26px}.mrule{padding:3px;gap:2px}}

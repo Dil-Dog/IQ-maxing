@@ -1,19 +1,21 @@
 /* ABOUT THIS FILE
    Unscramble's display: the same dark table as Matrix and Series. On it a slot for each letter, as wide as the word allows, where the letters
-   you tap land as thick white tiles; at its foot the rack, a steel rail with fifteen notches a line and a counter at its left. Every solved word stands on it
-   in small green tiles, two words a line, one notch between them. It is there from the start and never changes size (--umax: its lines, read by unscramble.js).
+   you tap land as thick white tiles; at its foot the rack: one plain steel rail, a counter at its left. Every solved word stands on it
+   in small green tiles, two words a line. A second rail comes when it is needed (.two; --umax: the most lines, read by unscramble.js).
    A part of play.css, which lists it.
 */
-.lrack{--sl:clamp(72px,11.6dvh,112px);--sp:14px;--rl:36px;--umax:2;--rk-w:58px;display:flex;flex-direction:column;container-type:inline-size;
---rk-top:#08080A;--rk-notch:#34343D;--rk-bar:#1D1D22;--rk-lip:#D3D3DB;--rk-face:#7D7D89;--rk-side:#0A5230}
-html[data-skin="greek"] .lrack{--rk-top:#0C0D10;--rk-notch:#3A3632;--rk-bar:#1B1C21;--rk-lip:#E6C48B;--rk-face:#93692F;--rk-side:#1D4E14}
+.lrack{--sl:clamp(88px,13.4dvh,124px);--sp:14px;--rl:38px;--lw:100;--umax:2;--rk-w:58px;display:flex;flex-direction:column;container-type:inline-size;
+--rk-rail:linear-gradient(#F0F0F4,#A9A9B5 45%,#5E5E69);--rk-side:#0A5230}
+html[data-skin="greek"] .lrack{--rk-rail:linear-gradient(#E6C48B,#B4884C 45%,#74542A);--rk-side:#1D4E14}
 html[data-skin="greek"] .ubox{--hole-sh:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 1.5px #75604F}
 html[data-scr="game"] .stage>.ubox{min-height:0}.ubox>.lrack.lrack{flex:none}
 html:not([data-skin="greek"]) .ubox{--hole-bg:linear-gradient(#050507,#0E0E12);--hole-sh:inset 0 4px 5px #000,inset 0 0 0 1px #3A3A43,0 1px 0 rgba(255,255,255,.16)}
 html:not([data-skin="greek"]) .ubox{--up-sh:inset 0 1px 0 #FFF,0 7px 0 #8E8E9A,0 8px 0 #5C5C67,0 12px 12px rgba(0,0,0,.55);--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #0A5230,0 8px 0 #063A21,0 12px 12px rgba(0,0,0,.5);--no-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #7D1217,0 8px 0 #560B0F,0 12px 12px rgba(0,0,0,.5)}
+/* a solved word says so itself: no flash round the table */
+.ubox>.fxedge{display:none}
 /* the slots */
-.slots{--sw:min(calc((100cqw - 6px*(var(--n,6) - 1))/var(--n,6)),calc(var(--sl)*.86));flex:none;box-sizing:content-box;height:var(--sl);padding:var(--sp) 0 calc(var(--sp) + 7px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;align-content:center;gap:6px}
-.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*2.1));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" 92;font-weight:900;font-style:normal;font-size:calc(var(--sw)*.84);line-height:1;text-transform:uppercase;cursor:pointer}
+.slots{--sw:min(calc((100cqw - 5px*(var(--n,6) - 1))/var(--n,6)),calc(var(--sl)*.86));flex:none;box-sizing:content-box;height:var(--sl);padding:var(--sp) 0 calc(var(--sp) + 7px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;align-content:center;gap:5px}
+.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*2.1));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" var(--lw);font-weight:900;font-style:normal;font-size:calc(var(--sw)*.86);line-height:1;text-transform:uppercase;cursor:pointer}
 /* the whole height is there to tap */
 .slots i::after{content:"";position:absolute;inset:-6px -3px}
 .slots i.cur{box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)}
@@ -24,26 +26,26 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i.bad{background:va
 .urack{flex:none;display:flex;gap:0;box-sizing:border-box;padding:0 0 4px}
 .ucount{flex:none;width:var(--rk-w);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;font:500 13px/14px var(--f-body);color:var(--q-soft)}
 .ucount b{font:900 26px/26px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;color:var(--q);font-variant-numeric:tabular-nums}
-/* one notch: --u wide, one line: --rl high, its last 5px the steel the words stand on */
-.uset{--u:calc((100cqw - var(--rk-w))/15);flex:1 1 0;min-width:0;height:calc(var(--rl)*var(--umax));display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 var(--u);overflow:visible;
-background:repeating-linear-gradient(transparent 0 5px,transparent 5px calc(var(--rl) - 5px),var(--rk-lip) calc(var(--rl) - 5px) calc(var(--rl) - 4px),var(--rk-face) calc(var(--rl) - 4px) calc(var(--rl) - 1px),#050507 calc(var(--rl) - 1px) var(--rl)),linear-gradient(90deg,transparent calc(100% - 2px),var(--rk-bar) 0) 0 0/var(--u) 100%,repeating-linear-gradient(var(--rk-top) 0,var(--rk-notch) var(--rl))}
-.uset b{flex:none;display:flex;height:var(--rl);align-items:flex-end;padding-bottom:7px;box-sizing:border-box}
-.uset i{width:calc(var(--u) - 1px);margin-right:1px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--rk-side);font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 88;font-style:normal;text-transform:uppercase}
+/* --u: a fifteenth of the line, the place of one small tile. One line is --rl high, its last 5px the rail the words stand on */
+.uset{--u:calc((100cqw - var(--rk-w))/15);flex:1 1 0;min-width:0;height:var(--rl);display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 var(--u);overflow:visible;position:relative}
+.urack.two .uset{height:calc(var(--rl)*2)}
+.uset::before,.urack.two .uset::after{content:"";position:absolute;left:0;right:0;top:calc(var(--rl) - 6px);height:5px;border-radius:3px;background:var(--rk-rail);box-shadow:0 1px 0 #000,0 4px 4px rgba(0,0,0,.6)}.urack.two .uset::after{top:calc(var(--rl)*2 - 6px)}
+.uset b{position:relative;z-index:1;flex:none;display:flex;height:var(--rl);align-items:flex-end;padding-bottom:7px;box-sizing:border-box}
+.uset i{width:calc(var(--u) - 1px);margin-right:1px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--rk-side);font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 100;font-style:normal;text-transform:uppercase}
 /* the letter keys: thick white caps with a side you can see, and they go all the way down. They take all the height that is left */
 .stage>.tiles{padding-bottom:7px}
-html:not([data-skin="greek"]) .tiles{--dug-bg:linear-gradient(#CDCDD6,#DADAE0);--dug-sh:inset 0 4px 5px rgba(23,23,40,.24),0 1px 0 #FFF;--key-sh:inset 0 1px 0 #FFF,0 7px 0 #A9A9B5,0 8px 0 #83838F,0 12px 12px -2px rgba(23,23,40,.24);--key-dn-sh:inset 0 1px 0 #FFF,0 2px 0 #83838F}
-html[data-theme="dark"]:not([data-skin="greek"]) .tiles{--dug-bg:#0C0C0F;--dug-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.12);--key-sh:inset 0 1px 0 rgba(255,255,255,.24),0 7px 0 #1D1D22,0 8px 0 #000,0 12px 12px -2px rgba(0,0,0,.5);--key-dn-sh:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #000}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage>.tiles span:not(.used):is(:active,.down){transform:translateY(5px)!important}
+html:not([data-skin="greek"]) .tiles{--dug-bg:linear-gradient(#CDCDD6,#DADAE0);--dug-sh:inset 0 4px 5px rgba(23,23,40,.24),0 1px 0 #FFF}
+html[data-theme="dark"]:not([data-skin="greek"]) .tiles{--dug-bg:#0C0C0F;--dug-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.12)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.ubox{--px:10px;flex:none;height:auto}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{flex:1 1 0;min-height:0;gap:15px 8px;grid-auto-rows:minmax(0,1fr)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{height:auto;font-size:clamp(34px,15vw,62px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:clamp(32px,12.4vw,52px)}
 }
-@media (max-width:699px) and (max-height:740px){.lrack{--umax:1;--sp:12px;--sl:clamp(72px,12.4dvh,88px)}.ucount b{font-size:20px;line-height:20px}.ucount{gap:0;line-height:13px}}
+@media (max-width:699px) and (max-height:740px){.lrack{--umax:1;--sp:12px;--sl:clamp(80px,13.4dvh,96px)}.ucount b{font-size:20px;line-height:20px}.ucount{gap:0;line-height:13px}}
 @media (max-width:699px) and (max-height:620px){
-.lrack{--sl:74px;--sp:8px;--rk-w:50px}
+.lrack{--sl:78px;--sp:8px;--rk-w:50px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{font-size:36px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:28px;font-variation-settings:"wdth" 88}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:28px}
 }
 @media (min-width:700px){.stage>.tiles span{margin-bottom:7px}}

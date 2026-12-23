@@ -19,8 +19,9 @@ function drawRule(xm, { grid, rule }) {
     return `<svg viewBox="0 0 72 20">${vals.map((v, k) => RULE_SIGN[a](v, one ? 36 : 12 + k * 24, one ? 40 : 20)).join("")}</svg>`;
   }).join("")}</div>`).join(""));
   $$(".tile svg", xm).forEach(el => FX.a(el, [{ transform: "scale(1.25)" }, { transform: "none" }], { duration: 240, easing: "ease-out" }));
+  // the row you finished lights up first, as its tile lands; then the other two
   $$(".mrule", xm).forEach((el, r) => {
-    const o = { duration: 260, delay: 260 + r * 200, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" };
+    const o = { duration: 260, delay: r === 2 ? 250 : 500 + r * 160, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" };
     FX.a(el.firstChild, [{ transform: "scaleX(0)" }, { transform: "none" }], o);
     [...el.children].slice(1).forEach(k => FX.a(k, [{ opacity: 0, transform: "translateX(-8px)" }, { opacity: 1, transform: "none" }], { ...o, delay: o.delay + 160 }));
   });

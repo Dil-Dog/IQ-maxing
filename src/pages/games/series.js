@@ -121,7 +121,9 @@ const arc = (c, d) => `<svg class="${c}" viewBox="0 0 100 24" preserveAspectRati
       const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$(".n", eq), st = FX.ok() ? 200 : 0;
       if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
       else { hops(sq, H.show === "ratio", ok ? "fin" : "rvl", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
-      const tq = (sq.length - 1) * st, q0 = qi;
+      const tq = (sq.length - 1) * st, q0 = qi, arcs = $$(".hop", eq);
+      // the hops light up one after the other, up to the empty place
+      spans.slice(1).forEach((el, k) => ctx.t(() => { arcs.filter(h => h.parentNode === el && !h.matches(".out") || h.matches(".out") && el.matches(".two")).forEach(h => h.classList.add(ok ? "lit" : "led")); }, k * st));
       ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); }, tq);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };

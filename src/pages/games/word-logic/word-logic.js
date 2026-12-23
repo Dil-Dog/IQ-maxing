@@ -52,9 +52,9 @@ G({
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); if (!odd) FX.shake(b); }
       if (odd) wlClose(vo, good); // the four close up on the rail, the odd one drops off
-      else { // the right cap leaves its key, drops into the socket, and the link shuts over it
+      else { // the right cap leaves its key, drops into the socket, the link shuts over it, and a right pair rises as one
         const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); FX.flyFrom(bl, good, 230);
-        const shut = () => $(".wlk.open", vq).classList.remove("open"); if (FX.ok()) ctx.t(shut, 180); else shut();
+        const pair = vq.lastElementChild, shut = () => { $(".wlk.open", vq).classList.remove("open"); if (ok) pair.classList.add("up"); }; if (FX.ok()) ctx.t(shut, 180); else shut();
       }
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; if (ok) rollCount(vs, pts, ptsWord(pts));
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`);

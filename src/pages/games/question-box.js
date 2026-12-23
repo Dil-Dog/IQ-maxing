@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The question's display: one dark box that holds the question, what you type, and what the game says about it.
-   Its first line is always the game's voice: what to do (sayAsk), then the verdict in big letters with the reason under it (sayVerdict).
+   Its first line is always the game's voice: what to do (sayAsk), then the verdict and the reason (sayVerdict).
    typedInto() keeps a game's real input box out of sight and draws what is typed inside the display instead.
    Listed by readouts.js. Looks: themes/lab/screens/question-box.css.
 */
@@ -11,9 +11,11 @@ const QMARK = {
 @include pages/games/round-lamps.js
 function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>${text}</span>` : ""; }
 function sayVerdict(el, ok, big, why = "") {
-  el.className = "say " + (ok ? "ok" : "no");
-  el.innerHTML = `<b>${QMARK[ok ? "ok" : "no"]}${big}</b>${why ? `<span>${why}</span>` : ""}`;
-  if (ok) FX.lit(el.closest(".plate"));
+  // the word and reasoning games say "right" with the thing itself, so the strip has one quiet line: a tick and the reason
+  const own = ok && !!el.closest(".ttray,.mxbox,.sebox"), one = own && why && big === "Correct";
+  el.className = "say " + (ok ? "ok" : "no") + (one ? " one" : "");
+  el.innerHTML = `<b>${QMARK[ok ? "ok" : "no"]}${one ? `<u>${big}. </u>` : big}</b>${why ? `<span>${why}</span>` : ""}`;
+  if (ok && !own) FX.lit(el.closest(".plate"));
   FX.a(el.firstElementChild, [{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });
 }
 // draw(what is typed, with a real minus sign) runs on every key press; call the function it returns after clearing the box

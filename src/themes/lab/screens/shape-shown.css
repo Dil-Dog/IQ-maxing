@@ -3,7 +3,7 @@
    with a green outline and no tick. A key you got right yourself is solid green all over, its picture still on it, a small tick in the corner.
    Both looks. Listed by success.css.
 */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage :is(.ropts,.fopts):has(>.no)>button.ok{background:var(--key-bg)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px #1FAA69,var(--key-sh)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage :is(.ropts,.fopts):has(>.no)>button.ok{background:var(--key-bg)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 4px #1FAA69,var(--key-sh)!important;transform:none!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q)[data-skin="greek"] .stage :is(.ropts,.fopts):has(>.no)>button.ok{box-shadow:inset 0 0 0 3px #3E9B2F,var(--key-sh)!important}
 :is(.ropts,.fopts):has(>.no)>button.ok.ok::after{display:none}
 /* the blocks stay graphite on a white key, white on a dark one */

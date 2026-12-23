@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Unscramble: anagrams. The letters you tap go up into the slots; every word you solve drops onto the rack at the tray's foot, two words
-   a line. The rack is there from the start and never changes size, so nothing moves under a finger.
+   Unscramble: anagrams. The letters you tap go up into the slots; every word you solve slides onto the rack at the tray's foot, two words
+   a line. The rack is one rail; a second comes with the third word, only ever between two words, so nothing moves under a finger.
    Looks: themes/lab/screens/letter-rack.css (slots and rack), word-and-code.css (the letter keys).
 */
 /* ---------- Unscramble (anagrams) ---------- */
@@ -22,7 +22,7 @@ G({
       from = [...v].map((ch, k) => { const t = is(from[k], ch) ? from[k] : tiles.findIndex((el, i) => is(i, ch) && !from.slice(k + 1).includes(i)); const u = t < 0 ? tiles.findIndex((el, i) => is(i, ch)) : t; if (u >= 0) used.add(u); return u; });
       tiles.forEach((el, i) => el.classList.toggle("used", used.has(i)));
       $("#un", stage).disabled = v.length < cur.length;
-      { if (sl.children.length !== cur.length) { sl.innerHTML = "<i></i>".repeat(cur.length); sl.style.setProperty("--n", cur.length); } [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el.textContent !== ch) el.textContent = ch; el.className = ch ? "f" : k === v.length ? "cur" : ""; }); }
+      { if (sl.children.length !== cur.length) { sl.innerHTML = "<i></i>".repeat(cur.length); sl.style.setProperty("--n", cur.length); } [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el.textContent !== ch) el.textContent = ch; el.style.transform = ""; el.className = ch ? "f" : k === v.length ? "cur" : ""; }); }
     }
     const ask = () => sayAsk(ue, "Make one word");
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
@@ -44,7 +44,8 @@ G({
     function stack(w, from) {
       const g = $("#ug", stage), max = +getComputedStyle(g).getPropertyValue("--umax") || 1, b = document.createElement("b"), old = [...g.children], was = old.map(x => x.getBoundingClientRect());
       b.innerHTML = [...w].map(c => `<i>${c}</i>`).join(""); g.append(b);
-      const line = x => Math.round((x.offsetTop - g.firstElementChild.offsetTop) / b.offsetHeight);
+      const urack = g.parentNode, line = x => Math.round((x.offsetTop - g.firstElementChild.offsetTop) / b.offsetHeight);
+      if (line(b) && max > 1) urack.classList.add("two");
       if (line(b) >= max) g.replaceChildren(...(max > 1 ? old.filter(x => line(x)) : old.slice(1)), b);
       if (!from) return;
       old.forEach((x, k) => { const r = x.getBoundingClientRect(); if (x.isConnected && (r.left !== was[k].left || r.top !== was[k].top)) FX.a(x, [{ transform: `translate(${was[k].left - r.left}px,${was[k].top - r.top}px)` }, { transform: "none" }], { duration: 200 }); });
@@ -54,12 +55,14 @@ G({
       SFX.p("anagram.ok", cur.length);
       if (!FX.ok()) { next(); stack(w); return; }
       uSkip = true; [...sl.children].forEach(s => s.classList.add("win"));
-      [...sl.children].forEach((s, k) => FX.a(s, [{ transform: "none" }, { transform: "translateY(-10px)", offset: 0.45 }, { transform: "none" }], { duration: 360, delay: k * 40 }));
+      // the letters lock into one block, left to right, then the block leaves for the rack
+      const all = [...sl.children], mid = (all.length - 1) / 2, gap = parseFloat(getComputedStyle(sl).columnGap) || 0;
+      all.forEach((s, k) => { const x = `translateX(${(mid - k) * gap}px)`; s.style.transform = x; FX.a(s, [{ transform: "none" }, { transform: `${x} translateY(-9px)`, offset: 0.55 }, { transform: x }], { duration: 240, delay: k * 25, fill: "backwards" }); });
       ctx.t(() => { uSkip = false; const from = [...sl.children].map(s => s.getBoundingClientRect()); next(); stack(w, from); }, 280 + cur.length * 40);
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
-      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; rollCount(us, got, ptsWord(got)); ask(); $("#uw b", stage).textContent = words; uWin(w); }
+      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.children[sl.children.length >> 1]); words++; rollCount(us, got, ptsWord(got)); ask(); $("#uw b", stage).textContent = words; uWin(w); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
     let uSkip = false, hold = false;

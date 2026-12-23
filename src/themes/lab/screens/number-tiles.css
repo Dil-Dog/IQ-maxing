@@ -5,12 +5,15 @@
 */
 html:not([data-skin="greek"]) :is(.sebox,.mxbox,.ubox){--disp-bg:linear-gradient(#24242A,#17171B);--say-bg:none;--say-sh:none}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.sebox,.mxbox,.ubox){--disp-bg:linear-gradient(#0E0E12,#060608)}
+/* one cut of the digits for tiles and keypad */
+.stage:has(>.sebox){--cut:98}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.sebox) .kpad button:not(.fn){font-variation-settings:"wdth" var(--cut)}
 .nums{display:flex;align-items:center;justify-content:center;gap:4px;padding:44px 0 8px;margin:0 -4px}
 html .nums .n{position:relative;flex:1 1 0;min-width:0;max-width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--up-bg);box-shadow:var(--up-sh);animation:rise .3s backwards}
-.nums .n u{text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:clamp(30px,5.6dvh,48px);line-height:1;letter-spacing:-.02em;color:var(--up-ink);font-variant-numeric:tabular-nums}
+.nums .n u{text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" var(--cut);font-weight:900;font-size:clamp(30px,5.6dvh,48px);line-height:1;letter-spacing:-.02em;color:var(--up-ink);font-variant-numeric:tabular-nums}
 .nums .hop{position:absolute;left:calc(-50% - 2px);width:calc(100% + 4px);bottom:calc(100% + 5px);height:20px;font-style:normal}
 .nums .hop svg{display:block;width:100%;height:100%;overflow:visible}
 .nums .hop path{fill:none;stroke:var(--q-line);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.nums .hop path{transition:stroke .12s,stroke-width .12s}.nums .hop.lit path{stroke:var(--q-ok);stroke-width:3.5}.nums .hop.led path{stroke:var(--q)}.nums .hop.lit i{color:var(--q-ok)}
 .nums .hop i{position:absolute;left:0;right:0;bottom:calc(100% + 1px);text-align:center;font:700 15px/18px var(--f-body);color:var(--q);white-space:nowrap;font-variant-numeric:tabular-nums}
 html .nums .n.q{background:var(--hole-bg);box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)}
 .nums .n.q u{color:var(--q-now)}.nums .n.q.has u{color:var(--q)}
@@ -34,6 +37,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.sebox .nums .odd{grid-column:2
 /* the keys give the table a little of their height */
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.sebox) .kpad button{height:clamp(44px,calc((100dvh - 540px)/5.4),64px)!important}
 }
+@media (max-width:699px) and (max-height:740px){.stage:has(>.sebox){--cut:78}}
 @media (max-width:699px) and (max-height:620px){
 .nums{padding:35px 0 4px}.nums .n u{font-size:28px}.nums .hop{height:12px;bottom:calc(100% + 3px)}.nums .hop i{font-size:12px;line-height:14px;bottom:100%}
 }

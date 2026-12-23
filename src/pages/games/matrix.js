@@ -57,6 +57,11 @@ G({
       for (const x of xs3) for (const y of ys2) opts.push(x === ans[A] && y === ans[B] ? ans : { ...ans, [A]: x, [B]: y });
       return { grid, ans, opts: shuffle(opts), rule };
     }
+    // the chosen tile flies over the empty place, hangs there for a blink and drops in
+    function mxDrop(t, key) {
+      if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
+      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" });
+    }
     let cur;
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
@@ -72,8 +77,8 @@ G({
       const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); xm.classList.add("rvl"); }
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
       SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
-      FX.flyFrom(t, from, 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); } else FX.shake(b);
-      if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not this one", ruleWords(cur.rule));
+      mxDrop(t, from); if (ok) floatPts(b, "+1"); else FX.shake(b);
+      if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);
     };
