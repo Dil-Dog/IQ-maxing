@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   Sudoku, the Lab look: nine white plates standing in a graphite frame, a gutter between them. Given numbers are black and heavy,
+   printed on the plate; yours are written in blue pen. The picked cell is lit in the accent. Listed by play.css.
+   (k1 to k4 are a plate's corners, kb its bottom row: pages/games/sudoku.js.) Greek has its own marble board (themes/greek/).
+*/
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((100% - 10px)/9);--g:calc(var(--u) + 5px);--sq:#FFF;--peer:#E9E9EF;--hair:#D6D6DE;--side:#B4B4C0;--pen:#1F5BD0;grid-template-columns:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));grid-template-rows:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));box-sizing:border-box;border:0;padding:7px 7px 8px;overflow:visible;border-radius:var(--r)!important;background:linear-gradient(#34343C,#26262C);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #121216,0 6px 10px -4px rgba(23,23,40,.34)!important}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--sq:#2A2A31;--peer:#373740;--hair:#3F3F49;--side:#17171B;--pen:#8FB6FF;background:#0B0B0E;box-shadow:inset 0 0 0 1px #33333B!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c{background:var(--sq);border:0;font-family:var(--f-body);font-weight:800;font-size:clamp(13px,6.1cqw,30px);color:var(--ink);box-shadow:inset -1px -1px 0 var(--hair);isolation:isolate}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.br{margin-right:5px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.bb{margin-bottom:5px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c:is(.br,:nth-child(9n)){box-shadow:inset 0 -1px 0 var(--hair)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.kb{box-shadow:inset -1px 0 0 var(--hair),0 2px 0 var(--side)}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.kb:is(.br,:nth-child(9n)){box-shadow:0 2px 0 var(--side)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k1{border-top-left-radius:5px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k2{border-top-right-radius:5px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k3{border-bottom-left-radius:5px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k4{border-bottom-right-radius:5px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.peer{background:var(--peer)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.same{background:color-mix(in srgb,var(--red) 20%,var(--sq))}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user{color:var(--pen);font-weight:600}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.sel:not(.wrong){background:color-mix(in srgb,var(--red) 24%,var(--sq))}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.sel.sel{z-index:2;border-radius:6px;box-shadow:0 0 0 2.5px var(--red)}
+/* while Notes is on the ring is dashed: what you tap is penciled in */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.noting .c.sel.sel{box-shadow:none;outline:2.5px dashed var(--red);outline-offset:-1px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .notes{inset:2px 3px 3px 2px;font-size:clamp(8px,2.9cqw,14px);font-weight:600;color:color-mix(in srgb,var(--pen) 78%,var(--ink))}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong{color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 14%,var(--sq))!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong::after{content:"";position:absolute;left:24%;right:24%;top:calc(50% - 1px);height:2px;background:currentColor;transform:rotate(-24deg)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:var(--bad)!important}
+/* the tools: a small picture and a word */
+.pad .tools .ki{display:none}
+@media (max-width:699px){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((var(--bw) - 24px)/9)}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{padding:7px}}
+@media (max-width:699px) and (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button:has(.ki){display:flex;align-items:center;justify-content:center;gap:7px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools .ki{display:block;width:19px;height:19px}}
+/* Greek: your numbers in the dark green of its keys, Notes in slate while it is on */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c.user:not(.wrong){color:#2B701F;font-weight:700}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z)[data-theme="dark"] .stage .sd .c.user:not(.wrong){color:#8BE06C}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z)[data-theme="dark"] .stage .sd .c .notes{color:#C6D0D9!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c .notes{color:#4A5C6E!important;font-weight:600;opacity:1}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .pad .tools button.on:not(#w){background:var(--tile)!important;color:var(--tile-ink)!important;box-shadow:0 4px 0 var(--side)!important}

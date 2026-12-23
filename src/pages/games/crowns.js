@@ -71,7 +71,7 @@ G({
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts();
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     const B = (i, j) => reg[i] !== reg[j];
-    cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; const bt = r ? B(i, i - n) : 0, bl = c ? B(i, i - 1) : 0; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? (bt ? 4 : 1) : 0}px 0 0 ${c ? (bl ? 4 : 1) : 0}px;border-top-color:${bt ? "var(--ink)" : "rgba(128,128,128,.35)"};border-left-color:${bl ? "var(--ink)" : "rgba(128,128,128,.35)"}"></div>`; }).join("");
+    cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? 1 : 0}px 0 0 ${c ? 1 : 0}px;border-color:rgba(40,40,60,.16)"></div>`; }).join("") + regionLines(n, B);
     const els = $$(".cell", cb), order = [...new Set(reg)]; // regions in reading order: their own numbers would give away the rows
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
@@ -86,18 +86,18 @@ G({
         }
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue(why || "For every crown", "", bad.size ? "bad" : ""); }
-      // the four rules as lamps on the stage: the broken one lights up. A crown waits on each region's color in the rack and leaves it once placed
-      cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", CROWN_RULES[k]]);
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue(crowns.length === 1 ? "crown placed" : "crowns placed", `${crowns.length} of ${n}`, bad.size ? "bad" : crowns.length ? "begun" : ""); }
+      // the four rules on the stage: their names go once you have begun, and a broken rule stands there alone with its reason. A crown waits on each region's color in the rack and leaves it once placed
+      cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", k === rule ? CROWN_RULES[k].replace(/<small>.*/, `<small>${why}</small>`) : CROWN_RULES[k]]);
       cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });
       if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cue("Solved", "", "good"); cue.foot("rules", 4, k => ["on", CROWN_RULES[k]]); cs.className = "status good";
+        done = true; cs.textContent = "Solved!"; cue("all placed", "Solved", "good"); cue.foot("rules", 4, k => ["on", CROWN_RULES[k]]); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
       }
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
-      if (done) { FX.wave(els, el, 22, FX.tint(FX.GOOD, 0.4), { duration: 260 }); FX.wave($$(".cast,svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); return; }
+      if (done) { FX.wave(els, el, 22, FX.tint(FX.GOOD, 0.4), { duration: 260 }); FX.wave($$(".cell .cast,.cell svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); return; }
       if (st[i] !== 2) return;
       if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });

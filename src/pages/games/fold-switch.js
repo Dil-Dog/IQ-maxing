@@ -14,7 +14,7 @@ const SwitchFold = {
   fold() {
     const w = $(".gwrap"), on = w && $('.modes .mode[aria-pressed="true"]', w);
     if (!on || innerWidth > 699 || w.classList.contains("going") || $(".stage .cc, .panel.result", w)) return;
-    if ($("#stage>.pairs") || innerHeight > 779 && $("#stage>.rack")) { w.classList.add("still"); return; }
+    if ($("#stage>.pairs") || innerHeight > 779 && $("#stage>.rack,#stage>.board")) { w.classList.add("still"); return; }
     const b = document.createElement("button"); b.className = "mlab"; b.setAttribute("aria-label", on.textContent + ". Change it");
     b.innerHTML = on.textContent + '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>'; b.onclick = () => this.slide(() => this.open());
     this.slide(() => { w.classList.add("going"); $(".gbar", w).appendChild(b); this.place(); });

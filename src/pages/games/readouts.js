@@ -17,7 +17,7 @@ function runClock(stage, ctx, secs) {
 }
 // The stage: the dark display above a board. One small line, one big value, and a row at its foot that fills as the round goes on.
 // cue(small, big, "good" or "bad") sets the words: a number shows huge, words a step smaller.
-// cue.foot(kind, n, k => [class, inside, style]) draws the row: "ticks", "lamps", "rules" or "moves". Only what changed is redrawn.
+// cue.foot(kind, n, k => [class, inside, style]) draws the row: "ticks", "lamps", "rules", "moves", "tally" or "caught". Only what changed is redrawn.
 // With a board, cue.rack() draws the same kind of row on a rack under it (tall phones only, themes/lab/screens/racks.css).
 function makeCue(status, board) {
   const el = document.createElement("div"); el.className = "cue"; status.insertAdjacentElement("afterend", el);

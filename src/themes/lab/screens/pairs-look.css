@@ -1,0 +1,25 @@
+/* ABOUT THIS FILE
+   Pairs: a deck of thick cards. Backs with the dotted planet, faces with one big solid shape (pages/games/card-faces.js), found
+   pairs that lie flat. The cards you caught fan out on the stage: stage-rows.css. Layout is shared; the material is Lab's. Listed by play.css.
+*/
+.cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
+html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
+@media (max-width:699px){
+/* ---- Pairs: real cards, three wide to four tall ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--cg:8px;--cw:min((100vw - 32px - 3 * var(--cg)) / 4,((100dvh - var(--rest,196px)) / 4 - var(--cg)) * var(--ca,.75));flex:none;max-height:none;width:auto!important;margin:0 auto;gap:var(--cg);grid-template-columns:repeat(4,var(--cw))!important;grid-auto-rows:calc(var(--cw) / var(--ca,.75));justify-content:center}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs:has(button:nth-child(17)){--cg:6px;--cw:min((100vw - 32px - 5 * var(--cg)) / 6,((100dvh - var(--rest,196px)) / 6 - var(--cg)) * var(--ca,.75));grid-template-columns:repeat(6,var(--cw))!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage :is(.pairs,.caught){--c1:#42424D;--c2:#2A66D9;--c3:#D58209}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{overflow:hidden;background:linear-gradient(165deg,#34343C,#1D1D22 46%,#141418)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.05),0 2px 0 #050507,0 5px 8px -2px rgba(23,23,40,.28)!important}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{background:linear-gradient(165deg,#44444E,#2B2B32 46%,#212127)!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk::after{display:none!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg{display:block!important;width:100%;height:100%}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg *{display:inline!important;fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.2}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg path{stroke:#DCDCE3;stroke-linecap:round}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk svg circle{fill:var(--red);stroke:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#FFF,#F1F1F4)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #CDCDD5,0 5px 8px -2px rgba(23,23,40,.16)!important}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#F6F6F8,#D9D9E0)!important;box-shadow:0 2px 0 #050507!important}
+/* a found pair lies flat and steps back, still readable */
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{opacity:1;background:rgba(23,23,40,.05)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{opacity:.38}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{background:#2B2B31!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)!important}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{--c1:#8A8A96;opacity:.6}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got{opacity:1;box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr{display:flex;align-items:center;justify-content:center;padding:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr svg{width:96%;height:auto;max-height:96%;filter:none;overflow:visible}
+}

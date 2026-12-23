@@ -57,7 +57,7 @@ G({
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
       const on = new Set(path); cellEls.forEach((el, i) => el.classList.toggle("on", on.has(i)));
       if (!done) { ts.innerHTML = (path.length ? `<span class="cq"><b>${path.length} of ${n * n}</b> cells. Next number: ${Math.min(nextNum(), K)}</span>` : `<span class="cq"><b>0 of ${n * n}</b> cells. Start on 1.</span>`) + (hints ? `<span class="cq"> · </span>hints +${hints * 10}s` : ""); const nx = nextNum(); path.length ? nx > K ? cue("Fill every cell, end on", K) : cue("Next", nx) : cue("Start on", 1); }
-      cue.foot("ticks", n * n, k => k < path.length ? "on" : k === path.length ? "now" : "");
+      cue.foot("tally", 1, () => ["", `<b>${path.length}</b> of ${n * n}<small>cells filled</small>`]);
       // the rack: the numbers in order, joined as far as the line has got
       const got = nextNum() - 1; cue.rack("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
     }
