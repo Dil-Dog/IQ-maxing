@@ -20,7 +20,7 @@ G({
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
-    stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
+    stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
     const pips = () => `· level ${tier}`;
     function next() {

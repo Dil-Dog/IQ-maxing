@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The question's display (pages/games/question-box.js): one box with the message strip on top (say-strip.css), the question in the middle.
-   Here is what every display shares, plus Series. The things standing in the display each have a file: props.css (blocks, Digit Span), number-rail.css,
+   Here is what every display shares. The things standing in the display each have a file: props.css (blocks, Digit Span), number-tiles.css (Series), number-rail.css,
    ink-word.css, word-plates.css, turntable.css, card-cube.css, code-belt.css and letter-rack.css. Colors come from --q-*: light on dark glass; Greek's are in themes/greek/play-materials.css.
    A part of play.css, which lists it.
 */
@@ -14,34 +14,19 @@ input.ans.typed{position:absolute!important;opacity:0;pointer-events:none;width:
 @keyframes qcar{50%{opacity:0}}
 /* the Greek tablet has a carved band along its top and bottom: everything stays clear of them */
 @media (min-height:601px){html[data-skin][data-scr="game"]:not(#m) .stage>.qbox{--py:26px;padding-block:26px 30px!important}}
-/* ---- Series: blocks of one width, a hop over each pair; the last place is a hole ---- */
-.nums{display:flex;align-items:center;justify-content:center;gap:4px;padding:44px 0 8px;margin:0 -4px}
-html .nums .n{position:relative;flex:1 1 0;min-width:0;max-width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--up-bg);box-shadow:var(--up-sh);animation:rise .3s backwards}
-.nums .n u{text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:clamp(30px,5.6dvh,48px);line-height:1;letter-spacing:-.02em;color:var(--up-ink);font-variant-numeric:tabular-nums}
-.nums .hop{position:absolute;left:calc(-50% - 2px);width:calc(100% + 4px);bottom:calc(100% + 5px);height:20px;font-style:normal}
-.nums .hop svg{display:block;width:100%;height:100%;overflow:visible}
-.nums .hop path{fill:none;stroke:var(--q-line);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.nums .hop i{position:absolute;left:0;right:0;bottom:calc(100% + 1px);text-align:center;font:700 15px/18px var(--f-body);color:var(--q);white-space:nowrap;font-variant-numeric:tabular-nums}
-html .nums .n.q{background:var(--hole-bg);box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)}
-.nums .n.q u{color:var(--q-now)}.nums .n.q.has u{color:var(--q)}
-/* two groups taking turns: a white and a gray set of blocks */
-html .nums .n.ga:not(.q)::after,html .nums .n.gb:not(.q)::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:4px;border-radius:2px;background:#17171B}html .nums .n.gb:not(.q){background:var(--up-bg2)}html .nums .n.gb:not(.q)::after{display:none}
-html .nums .n.q.ok{background:var(--ok-bg);box-shadow:var(--ok-sh)}.nums .n.q.ok u{color:#FFF}html[data-scr="game"] .nums .hop i.fin{color:var(--q-ok)}
-.nums .n.q>svg{position:absolute;top:5px;right:5px;width:12px;height:12px}
 /* the keys stay in place, switched off, while you watch the digits (their off look: materials.css) */
 .kform[hidden]{display:flex!important;pointer-events:none}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox{flex:1 1 0;min-height:0;max-width:none;padding:var(--py) var(--px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox .nums .n{height:100%;max-height:164px}
 }
 /* phones without much height: letters and gaps one step down, the verdict beside its reason's first line at most */
 @media (max-width:699px) and (max-height:740px){
 html .qbox{--px:10px;--py:8px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox .nums .n{height:100%;max-height:112px}
 }
 @media (max-width:699px) and (max-height:620px){
 html .qbox{--px:10px;--py:6px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox .nums .n{height:100%;max-height:84px}.nums{padding:35px 0 4px}.nums .n u{font-size:28px}.nums .n.q>svg{top:3px;right:3px;width:9px;height:9px}.nums .hop{height:12px;bottom:calc(100% + 3px)}.nums .hop i{font-size:12px;line-height:14px;bottom:100%}
 }
-@media (prefers-reduced-motion:reduce){.car,.nums .n{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.car{animation:none!important}}
 @include themes/lab/screens/say-strip.css
+@include themes/lab/screens/number-tiles.css
+@include themes/lab/screens/type-tray.css

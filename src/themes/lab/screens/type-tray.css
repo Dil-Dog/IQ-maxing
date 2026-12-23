@@ -1,0 +1,19 @@
+/* ABOUT THIS FILE
+   The stage of the word games (Word Logic, Unscramble): a pale printer's tray in a steel frame, with metal type in it. Black type is there to read,
+   white caps are there to tap; in dark mode the tray is slate and type is white. Only Lab's colors: Greek keeps its slab and marble.
+   The class .ttray stands on the display. A part of question-box.css, which lists it.
+*/
+html:not([data-skin="greek"]) .ttray{--disp-bg:linear-gradient(#C3C3CD,#D3D3DB);--disp-sh:inset 0 1px 0 #FFF,inset 0 0 0 5px #EDEDF1,inset 0 0 0 6px #9696A3,inset 0 11px 10px -4px rgba(23,23,40,.3),0 0 0 1px #B6B6C1,0 3px 0 1px #A2A2AE,0 7px 10px rgba(23,23,40,.16);
+--say-bg:linear-gradient(#EDEDF1,#E2E2E8);--say-sh:0 1px 0 #9696A3,0 4px 6px rgba(23,23,40,.16);
+--q:#17171B;--q-soft:#4A4A55;--q-line:#8E8E9A;--q-ok:#11804B;--q-no:#C4232A;--q-now:var(--red);
+--type-bg:linear-gradient(#3A3A43,#1D1D22);--type-ink:#FFF;--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A0A0C,0 9px 9px rgba(23,23,40,.35);
+--up-sh:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 9px 9px rgba(23,23,40,.3);--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A5230,0 9px 9px rgba(23,23,40,.3);--no-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #7D1217,0 9px 9px rgba(23,23,40,.3);
+--hole-bg:linear-gradient(#D3D3DB,#DEDEE4);--hole-sh:inset 0 4px 5px rgba(23,23,40,.38),0 1px 0 rgba(255,255,255,.75)}
+html[data-theme="dark"]:not([data-skin="greek"]) .ttray{--disp-bg:linear-gradient(#2E2E36,#3A3A44);--disp-sh:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 5px #5A5A66,inset 0 0 0 6px #0A0A0C,inset 0 11px 10px -4px rgba(0,0,0,.55),0 3px 0 #1D1D22,0 7px 10px rgba(0,0,0,.5);
+--say-bg:linear-gradient(#4A4A55,#40404A);--say-sh:0 1px 0 #0A0A0C,0 4px 6px rgba(0,0,0,.35);
+--q:#F4F4F6;--q-soft:#C3C3CC;--q-line:#7D7D89;--q-ok:#4AD494;--q-no:#FF8E92;--q-now:var(--red-hi);
+--type-bg:linear-gradient(#FFF,#E4E4E9);--type-ink:#17171B;--type-sh:var(--up-sh);
+--up-sh:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 9px 9px rgba(0,0,0,.45);--hole-bg:#17171C;--hole-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.16)}
+html[data-skin="greek"] .ttray{--type-bg:var(--up-bg);--type-ink:var(--up-ink);--type-sh:var(--up-sh)}
+html:not([data-skin="greek"]):not([data-theme="dark"])[data-scr="game"] .ttray>.say:not(.ok,.no){color:#17171B!important}
+@media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"]) .ttray{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0A0A0C;--up-sh:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A;--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0A5230}}

@@ -82,11 +82,14 @@ G({
   fmt: s => s + "/12", statLabel: "Best score",
   mount(stage, ctx) {
     let qi = 0, right = 0, cur, locked = false, hint = 0;
-    stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
+    stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox sebox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
     const eh = $("#eh", stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // the hop over each pair of numbers; a hint or the answer writes the step on it
-    const HOP = '<em class="hop"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M7 23C25-5 75-5 93 23"/></svg><i></i></em>';
+const arc = (c, d) => `<svg class="${c}" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+    const HOP = `<em class="hop">${arc("over", "M7 23C25-5 75-5 93 23")}${arc("turn", "M0 3C34 3 66 6 88 23")}<i></i></em>`, OUT = `<em class="hop out">${arc("turn", "M12 23C34 6 66 3 100 3")}</em>`;
+    // on a phone the tiles stand in two rows (themes/lab/screens/number-tiles.css): the hop leaves the first row and lands in the second
+    const row = () => { const t = [...eq.children], k = Math.ceil(t.length / 2); eq.style.setProperty("--k", 2 * k); t[k - 1].insertAdjacentHTML("afterbegin", OUT); t[k].classList.add("two"); if (t.length % 2) t[k].classList.add("odd"); };
     const step = (a, b, ratio) => ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
     const hops = (s, ratio, last, delay) => { eq.classList.add("steps"); $$(".hop i", eq).forEach((el, k) => { if (k >= s.length - 1) return; el.textContent = step(s[k], s[k + 1], ratio); if (last) el.className = k === s.length - 2 ? last : ""; FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * delay, fill: "backwards" }); }); };
     const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
@@ -109,7 +112,7 @@ G({
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q">${HOP}<u>?</u></span>`; show(); SFX.p("series.deal", cur.shown.length); ea.focus();
+      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q">${HOP}<u>?</u></span>`; row(); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;

@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Unscramble: anagrams.
+   Unscramble: anagrams. The letters you tap go up into the rack; every word you solve is set in small type over it and stays there for the round.
+   Looks: themes/lab/screens/letter-rack.css (the rack), word-and-code.css (the letter keys), type-tray.css (the tray).
 */
 /* ---------- Unscramble (anagrams) ---------- */
 // other real words made from the same letters as a word in the list: typing one of these also counts
@@ -13,7 +14,7 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, words = 0, hint = 0;
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="slots" id="usl" aria-hidden="true"></div><div class="ledge solved" id="uw"></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ttray ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="uset" id="ug" aria-hidden="true"></div><div class="slots" id="usl" aria-hidden="true"></div><div class="ledge solved" id="uw"><small>0 solved</small></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
     const ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage), solved = []; let from = []; // from[k] = which key the k-th letter came from
     function mark() {
       const tiles = $$("span", ul), used = new Set(), v = ua.value.toLowerCase(), is = (i, ch) => tiles[i] && !used.has(i) && tiles[i].textContent === ch;
@@ -38,6 +39,12 @@ G({
       let tries = 0; do sc = shuffle(cur.split("")).join(""); while ((sc === cur || WORDS.includes(sc) || ALT_WORDS.includes(sc)) && tries++ < 50);
       hint = 0; ul.innerHTML = sc.split("").map(c => `<span role="button">${c}</span>`).join(""); ua.value = ""; from = []; mark(); uFocus();
     }
+    // the solved words in small type, the newest last and green; the oldest leave when the tray is full
+    function setWords() {
+      const g = $("#ug", stage); let n = solved.length;
+      do g.innerHTML = solved.slice(0, n).reverse().map(x => `<b>${[...x].map(c => `<i>${c}</i>`).join("")}</b>`).join(""); while (g.scrollHeight > g.clientHeight + 1 && --n > 0);
+      FX.a(g.lastElementChild, [{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
     function uWin() {
       SFX.p("anagram.ok", cur.length);
       if (!FX.ok()) { next(); return; }
@@ -48,7 +55,7 @@ G({
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
       if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; us.innerHTML = `<b>${got} pts</b>`; ask();
-        solved.unshift(w); $("#uw", stage).innerHTML = `<small>${words} solved</small>${solved.slice(0, 6).map(x => `<b>${x}</b>`).join("")}`; uWin(); }
+        solved.unshift(w); setWords(); $("#uw", stage).innerHTML = `<small>${words} solved</small>${solved.slice(0, 6).map(x => `<b>${x}</b>`).join("")}`; uWin(); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
     let uSkip = false, hold = false;
