@@ -13,7 +13,7 @@
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; return; }
     const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band;
     // the word stands over "usual 51–54", so "Above usual" is said as "Above"
-    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band && typeof laneWord === "function" ? laneWord(g, r, lanePlace(g, now, band)).replace(/^A bit f/, "F").replace(/^A bit s/, "S").replace(/ (usual|moves)$/, "") : band ? "Steady" : r.need ? plural(r.need, "more round") : "Rating";
+    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band && typeof laneWord === "function" ? laneWord(g, r, lanePlace(g, now, band), band).replace(/^A bit f/, "F").replace(/^A bit s/, "S").replace(/ (usual|moves)$/, "") : band ? "Steady" : r.need ? plural(r.need, "more round") : "Rating";
     em.className = r.v === "up" || r.v === "down" ? r.v : "nil"; em.innerHTML = word;
     em.insertAdjacentHTML("beforebegin", `<small class="gkg">${g.name}</small><strong>${nb ? unit : val}</strong>`);
     if (band) em.insertAdjacentHTML("afterend", `<small class="gku">usual<br>${rtBand(g, band).replace(nb ? val + " " : "", "")}</small>`);

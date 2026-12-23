@@ -61,7 +61,7 @@ function scaleSteps(lo, hi) {
 // where the band's name stands: the first of its places with nothing of the line near it
 function bandLabel(by, pts, W, H, w) {
   const mid = (by[0] + by[1]) / 2 + 4, at = []; pts = pts.flatMap((p, i) => { const o = pts[i - 1]; return o ? [.2, .4, .6, .8, 1].map(t => [o[0] + (p[0] - o[0]) * t, o[1] + (p[1] - o[1]) * t]) : [p]; });
-  for (const y of [mid, by[1] + 14, by[0] - 7]) for (const x of [10, W - w - 10]) if (y > 12 && y < H - 30) at.push([x, y, Math.min(99, ...pts.filter(p => p[0] > x - 12 && p[0] < x + w + 12).map(p => Math.abs(p[1] - y + 4)))]);
+  for (const y of [...(by[1] - by[0] < 18 ? [] : [mid]), by[1] + 14, by[0] - 7]) for (const x of [10, W - w - 10]) if (y > 12 && y < H - 30) at.push([x, y, Math.min(99, ...pts.filter(p => p[0] > x - 12 && p[0] < x + w + 12).map(p => Math.abs(p[1] - y + 4)))]);
   return at.find(a => a[2] > 14) || at.sort((a, b) => b[2] - a[2])[0];
 }
 function bigTrace(el, g, s, f) {
@@ -73,7 +73,7 @@ function bigTrace(el, g, s, f) {
   const [na, nb] = bigScore(s, f.v), now = s.rating ? "now" : g.id === "nback" ? nb : na, E = W - Math.max(62, 20 + now.length * 10);
   const A = s.rating ? 40 : 3, P = histPos(h), p0 = P[from], end = P[n - 1] - p0 || 1, X = i => n - 1 === from ? E : A + (P[i] - p0) / end * (E - A), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B - 24);
   const pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], line = bigPath(pts, soft);
-  const by = old ? old.map(Y).sort((a, b) => a - b) : null; if (by && by[1] - by[0] < 24) { const c = (by[0] + by[1]) / 2; by[0] = c - 12; by[1] = c + 12; }
+  const by = old ? old.map(Y).sort((a, b) => a - b) : null; if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
   const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 5.8), gain = by && f.cls === "up" && pts.length > 1 && last[1] < by[0];
   // a rating: its scale, and rings at the start and at the highest point (unless that is now)
   const peak = v.lastIndexOf(Math.max(...v)), top = s.rating && peak === n - 1 && n > 1, ring = (i, w) => `<circle class="mk" cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="5"/><text class="wt" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1] + (w === "start" ? 24 : -12)).toFixed(1)}" text-anchor="${w === "start" ? "start" : "middle"}">${w}</text>`;

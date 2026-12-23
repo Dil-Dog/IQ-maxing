@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   A skill's page (pages/games-list/skill-page.js): each game is one key that starts it; under its name a line of rounds, or one quiet line when it is steady.
+   A skill's page (pages/games-list/skill-page.js): each game is one key that starts it; a line of rounds under it when it clearly moved.
    And the small drawing in every game row (pages/games-list/row-art.js). Both themes. Listed by lists.css.
 */
 /* the drawing stands on the row itself, as big as the row allows */
@@ -12,10 +12,14 @@ html:root .sksub{display:flex;align-items:center;justify-content:space-between;g
 html:root .sksub{line-height:18px;text-wrap:balance}
 html:root .sksub span{flex:none;font-size:13px;color:var(--muted)}
 html:root .rows.sk{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:8px;background:none;box-shadow:none;padding:0;overflow:visible;border-radius:0}
-html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;min-width:0;padding:4px 0 14px;border-radius:var(--r);background:var(--panel);color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1);-webkit-tap-highlight-color:transparent}
-/* a skill with two games: each stands larger */
-@media (min-width:346px) and (min-height:700px){html:root .rows.sk.n2 .grow.big{height:132px;gap:14px}html:root .rows.sk.n2 .gart{width:104px;height:100px}html:root .rows.sk.n2 .skrow{padding-bottom:18px}html:root .rows.sk.n2 .grow.big :is(.gn,.gv){align-self:flex-end;margin-bottom:24px}html:root .rows.sk.n2 .grow.big .gn b{letter-spacing:-.02em}}
-html:root .skrow.empty{padding-bottom:8px}
+html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;min-width:0;padding:4px 0;border-radius:var(--r);background:var(--panel);color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1);-webkit-tap-highlight-color:transparent}
+/* a skill with two games: on a tall phone each is a big card, the drawing over the words */
+@media (min-width:346px) and (min-height:700px){html:root .rows.sk.n2 .grow.big{height:132px;gap:14px}html:root .rows.sk.n2 .gart{width:104px;height:100px}}
+@media (min-width:346px) and (min-height:760px){html:root .rows.sk.n2 .skrow:not(.moved) .grow.big{display:grid;grid-template:172px 58px/minmax(0,1fr) auto;align-items:center;height:256px;padding:10px 20px 16px}html:root .rows.sk.n2 .skrow:not(.moved) .gart{grid-column:1/-1;justify-self:center;width:260px;height:168px}html:root .rows.sk.n2 .skrow:not(.moved) .grow.big .gn b{font-size:18px}}
+html:root .grow.big .gv.long b{font-size:24px}
+/* a steady game is one calm line, so on a tall phone its drawing takes the room */
+html:root .skrow.moved{padding-bottom:14px}
+@media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved) .grow.big{height:104px;gap:12px}html:root .rows.sk:not(.n2) .skrow:not(.moved) .gart{width:92px;height:80px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
 html:root .skrow:active{transform:translateY(2px)}html:root:not([data-skin="greek"]) .skrow:active{box-shadow:var(--key-dn-sh)}
 html:root .skrow:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -36,15 +40,7 @@ html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 html:root .sktr .mvt>small{font-size:13px}
 html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4A4A55}
-/* a steady one: one line, and where now stands on the usual range */
-html:root .skst{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 16px 0;white-space:nowrap;font-size:13px;line-height:18px;color:var(--muted)}
-html:root .skst b{font-weight:600;color:var(--ink)}
-html:root .skrc{display:grid;justify-items:end;gap:2px}html:root .skrc small{font-size:11px;line-height:14px}
 html:root .sktr{position:relative}html:root .lowb{position:absolute;right:16px;bottom:18px;width:88px;font-size:11px;line-height:14px;color:var(--muted)}
-html:root .skrl{flex:none;display:block;position:relative;width:84px;height:16px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
-html:root .skrl::before{content:"";position:absolute;left:22%;width:40%;top:4px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 30%,var(--panel))}
-html:root .skrl i{position:absolute;top:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
 @media (max-width:385px){html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}html:root .grow.big small{font-size:12px}}
 @media (max-width:345px){html:root:not(#x) .gart{width:58px;height:46px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}
-@media (max-width:345px){html:root .skst{margin-left:16px}}
 html:root .skrow .gn .trarw{margin:0}
