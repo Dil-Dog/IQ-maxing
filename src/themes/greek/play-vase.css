@@ -1,0 +1,37 @@
+/* ABOUT THIS FILE
+   Greek theme: the stages of the games are painted pottery, black-figure ware. Flat black glaze, a terracotta rim, a terracotta band with a black
+   Greek key along the top. Terracotta is only for borders and ornament; bright green stays "now", marble is what you read, bronze is what turns.
+   Rotation is the round picture inside a drinking cup: its ring is a key pattern with four cross squares. The other
+   materials are in play-materials.css. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){
+--terra:#CB6C3E;--terra-lo:#7E3D1F;--glaze:#1B1C21;--glaze-lo:#0C0D10;--tile:var(--glaze);--side:var(--glaze-lo);--tile-muted:#D3CCBE;--q-soft:#D3CCBE;--q-line:#CB6C3E;--rim:var(--terra);--palm:url("data:image/svg+xml,{{svg-url assets/greek/palmette.svg}}");--palm-r:url("data:image/svg+xml,{{svg-url assets/greek/palmette-r.svg}}");
+--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'%3E%3Cpath d='M0 0H16V15H0Z' fill='%23CB6C3E'/%3E%3Cpath d='M0 12.200H13V4.600H4.400V9.300H8.900V7' fill='none' stroke='%231B1C21' stroke-width='1.700'/%3E%3Cpath d='M13 12.200H16' stroke='%231B1C21' stroke-width='1.700'/%3E%3C/svg%3E") 0 0/16px 17px round no-repeat;
+--disp-bg:var(--band),linear-gradient(var(--glaze),var(--glaze));--disp-sh:inset 0 0 0 2px var(--rim),0 4px 0 var(--terra-lo);--disp-up:inset 0 2px 0 var(--rim),inset 2px 0 0 var(--rim),inset -2px 0 0 var(--rim);--disp-low:inset 2px 0 0 var(--rim),inset -2px 0 0 var(--rim),inset 0 -2px 0 var(--rim),0 4px 0 var(--terra-lo)}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--terra:#B25C33;--terra-lo:#5E2C15;--glaze:#0B0C0F;--glaze-lo:#000;--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'%3E%3Cpath d='M0 0H16V15H0Z' fill='%23B25C33'/%3E%3Cpath d='M0 12.200H13V4.600H4.400V9.300H8.900V7' fill='none' stroke='%230B0C0F' stroke-width='1.700'/%3E%3Cpath d='M13 12.200H16' stroke='%230B0C0F' stroke-width='1.700'/%3E%3C/svg%3E") 0 0/16px 17px round no-repeat}
+/* Rotation: the ring of the cup */
+html[data-skin="greek"][data-scr="game"]:not(#x) .rtab::before{background:var(--terra);box-shadow:0 0 0 2px var(--glaze),0 0 0 3.5px var(--terra)}
+html[data-skin="greek"][data-scr="game"]:not(#x) .rtab::after{inset:7%;background:var(--glaze);box-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .rring{background:url("data:image/svg+xml,{{svg-url assets/greek/tondo-ring.svg}}") center/100% 100% no-repeat}
+html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .rring .tk{display:none}
+html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .ptr{stroke:var(--glaze);stroke-width:4.5;paint-order:stroke}
+/* a palmette grows out of each lower corner, where the round picture leaves room */
+@media (min-height:741px) and (max-width:699px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),var(--palm) 5px calc(100% - 5px)/62px no-repeat,var(--palm-r) calc(100% - 5px) calc(100% - 5px)/62px no-repeat,var(--glaze)!important}}
+/* Symbol Code: the belt is a painted frieze, the signs on it are black figures */
+html[data-skin="greek"][data-scr="game"]:not(#x) .cboard>.cstrip::before{background:linear-gradient(var(--glaze) 0 2px,transparent 2px calc(100% - 2px),var(--glaze) calc(100% - 2px)) 0 4px/100% calc(100% - 8px) no-repeat,var(--terra);box-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .cstrip :is(.cs.nx,.cpv){color:var(--glaze-lo)!important}
+/* Quick Math: the place for the answer is cut into the glaze */
+html[data-skin="greek"][data-scr="game"]:not(#x) .aslot:not(.ok,.lock){background:var(--glaze-lo)}
+/* Pairs: the backs are glazed, a fine terracotta line round the laurel */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .pairs .bk{box-shadow:inset 0 0 0 5px var(--glaze),inset 0 0 0 6.5px var(--terra),0 4px 0 var(--terra-lo)!important}
+/* Echo Grid and N-Back: slabs of slate you cannot see through. On your turn they stand higher with a pale edge. Lit: light comes out of the
+   middle in flat steps and falls on what is round it */
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad:#3C4956;--pad-hi:#5A6B7C;--pad-lo:#222B34;--lit-bg:radial-gradient(circle,#F6FFEF 0 24%,#C9F3B2 24.6% 41%,#8FE06E 41.6% 58%,#6CCB4F 58.6%);--lit-sh:inset 0 2px 0 #B5EDA0,0 4px 0 #2F7A22,0 0 0 5px rgba(126,217,87,.32),0 0 0 11px rgba(126,217,87,.14)}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--pad:#33424F;--pad-hi:#4F6273;--pad-lo:#070B10}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:not(.lit,.bad){background:var(--pad)!important;box-shadow:inset 0 2px 0 var(--pad-hi),0 4px 0 var(--pad-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:not(.lit,.bad,.miss){background:color-mix(in srgb,var(--pad) 82%,#8FA3B5)!important;box-shadow:inset 0 0 0 2px #93A7B8,0 5px 0 var(--pad-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit{background:var(--lit-bg)!important;box-shadow:var(--lit-sh)!important;z-index:1}
+/* carved: every sign on marble has a light lower lip, as a cut has when the light is above */
+html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kform:not([hidden]) .kpad button:not(.fn),.cpad button:not(.flash-bad),.pad:not(.cpad)>button,.tiles span:not(.win,.skp,.used),.sch button:not(.done,.gotit,.bad),.vopts>button:not(.ok,.no),.inkbtns>button){text-shadow:0 1.5px 0 #FFFFFF}
+/* a short phone keeps the rim and gives the room of the band to the game */
+@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y){--band:linear-gradient(transparent,transparent)}}

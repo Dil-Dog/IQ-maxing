@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear on Today's tiles and the skill slab, and a crack on some number keys. No two tiles side by side wear alike:
+   Greek theme: light wear on Today's tiles and the skill slab. No two tiles side by side wear alike:
    a sprig of ivy, a split running in from one side, grass on the ledge, a broken corner, a vine hung over the top.
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
@@ -81,20 +81,16 @@
     return out;
   }
   const KINDS = ["split", "grass", "vine", "corner", "fork", "grass"];
-  function key(r) { // some number keys: a small crack in a top corner
-    return r() < .45 ? at(r() < .6 ? "tr" : "tl", 26, 26, crack(r, 6 + r() * 8, 2, .4, 1, 2 + Math.floor(r() * 2)).replace(".32", ".2")) : "none";
-  }
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;
     let nth = 0;
-    document.querySelectorAll("#app .pk, #app .sktiles, #app .kpad button, #app .cpad button").forEach((el, i) => {
+    document.querySelectorAll("#app .pk, #app .sktiles").forEach(el => {
       const kind = el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") ? "ivy" : KINDS[nth++ % 6];
-      const big = el.matches(".pk,.sktiles"), name = big ? el.dataset.g || "skills" : location.hash + ":" + el.textContent.trim() + ":" + i;
+      const name = el.dataset.g || "skills";
       const sig = name + "|" + el.offsetWidth + "x" + el.offsetHeight + el.className;
       if (!el.offsetWidth || done.get(el) === sig) return;
       done.set(el, sig);
-      if (!big) return el.style.setProperty("--wear", key(rng(hash(name))));
       const s = slab(el, "t" + name, kind);
       el.style.setProperty("--wear", s.wear); el.style.setProperty("--cut", s.cut);
       let v = el.querySelector(":scope>.gkivy"); if (!s.ivy) return v && v.remove();

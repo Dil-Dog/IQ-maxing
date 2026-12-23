@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: the how-to card (components/manual/). Its example stands on the same slab as the game: slate, a bronze rim, the Greek key;
+   Greek theme: the how-to card (components/manual/). Its example stands on the same slab as the game: black glaze, a terracotta rim and key band;
    words and numbers you would tap are marble, the chess board is marble and grass, crowns are gold. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{--mbg:var(--tile);--red:var(--lime);box-sizing:border-box;padding-top:12px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}

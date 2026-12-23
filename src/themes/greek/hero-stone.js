@@ -7,7 +7,10 @@ function goldCrown() {
   HERO_STONE.o = [[128, 86, 24], [166, 115, 34], [207, 152, 50], [236, 189, 80], [250, 218, 122], [255, 241, 188]]; // gold, dark to light
   const k = heroKit({ yaw: 0, pitch: 22, cx: 120, cy: 150, zoom: 1.3 }); hCrown(k, 0, 0, 0, 40, "o", 1.15);
   const svg = k.svg().replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"').replace('viewBox="0 0 240 200" preserveAspectRatio="xMaxYMid meet"', 'viewBox="38 22 164 164"');
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  // the same crown behind it in one dark color with a thick line: a rim, so gold stands out on every region
+  const [head, body] = svg.split("</defs>"), D = "#4A3107", art = body.replace("</svg>", "");
+  const rim = art.replace(/<path[^>]*fill-opacity[^>]*>/g, "").replace(/ style="[^"]*"/g, "").replace(/ (fill|stroke|stroke-width|opacity)="[^"]*"/g, "");
+  return `url("data:image/svg+xml,${encodeURIComponent(`${head}</defs><g fill="${D}" stroke="${D}" stroke-width="8">${rim}</g>${art}</svg>`)}")`;
 }
 function HeroStone(on) {
   if (heroFlat === on) return;
