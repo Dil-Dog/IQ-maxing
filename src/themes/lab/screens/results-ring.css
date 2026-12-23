@@ -11,15 +11,13 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-col
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
 @keyframes rarc{from{stroke-dasharray:0 400px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}
-/* the stopwatch marks inside the groove, and your usual range as their heavy stretch */
+/* the stopwatch marks inside the groove. Your usual range stands on the rail below (results-range.css), so it is not said here again */
 .sring .dial{display:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial{display:block;animation:up .5s .55s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial path{fill:none;stroke:var(--muted);stroke-width:.5;opacity:.55}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dbd{stroke:var(--ink);stroke-width:.8;opacity:.8}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dus{stroke:var(--ink);stroke-width:2.8;opacity:1;stroke-linecap:butt}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial #dusp{stroke:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:500 5.2px var(--f-body);fill:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .sring .dial{display:none}
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{display:none}}
 /* with more to say below, or dots flying off, the dial is a little smaller */
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap:has(~.rnorm){--rb:min(236px,28dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage.isbest .scorewrap{--rb:min(256px,30dvh)}}
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .scorewrap{--rb:min(304px,35dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .scorewrap:has(~.rnorm){--rb:min(236px,28dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage.isbest .scorewrap{--rb:min(256px,30dvh)}}

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    One skill's page: its games as big rows. The whole row is one key that starts the game: its drawing, its name, how it is going and the best score.
    A game that clearly moved also shows its line of rounds with the usual range and the dates (round-trace.js).
-   A steady one is one calm line with the two numbers that say so: "Now 15, usually 17".
+   Every other one has its last ten rounds small, on its usual range, and the two numbers that say so: "Now 15, usually 17".
    Listed by games-list.js.
 */
 @include pages/games-list/round-trace.js
@@ -10,16 +10,16 @@ const PLAY_ARW = `<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d
 const lowBetter = g => PROG_DIR(g) !== "lo" ? "" : g.id === "pairs" ? "Fewer is better" : "Faster is better";
 // "now 15, usually 17": the middle of the last five rounds and of the ones before them, the two numbers the verdict compares
 function nowUsual(g, v) {
-  const lv = g.id === "nback" && Math.floor(v.now) !== Math.floor(v.before), a = rtNum(g, v.now, lv); if (a === rtNum(g, v.before, lv)) return `Steady at ${a}`;
+  const lv = g.id === "nback" && Math.floor(v.now) !== Math.floor(v.before), a = rtNum(g, v.now, lv); if (a === rtNum(g, v.before, lv)) return `At your usual, ${a}`;
   return `Now ${rtNum(g, v.now, lv)}, usually ${rtNum(g, v.before, lv)}`;
 }
 function skillRow(g) {
   const f = rowFacts(g), r = gameReport(g), s = r.rating || !f.st ? r.s : r.all.find(x => x.hist === f.st.hist) || r.s; // a game with a rating shows the rating, not one mode's rounds
   const v = !s || r.rating ? null : vdOf(g, s), moved = v && (v.v === "up" || v.v === "down"), low = lowBetter(g);
-  const say = !s ? "Not played yet" : moved ? `<em${v.v === "up" ? "" : ' class="dn"'}>${trArw(v.v === "up")}${v.v === "up" ? "Clearly up" : "Down"}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : v && v.v === "level" ? nowUsual(g, v) : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
+  const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${laneWord(v)}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : v && v.v === "level" ? nowUsual(g, v) : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
   const lv = moved && g.id === "nback" && Math.floor(v.now) !== Math.floor(v.before);
-  const more = moved || r.rating ? `<span class="sktr">${moveTrace(g, s, { now: `<i>now</i>${s.rating ? "" : " " + rtNum(g, v.now, lv)}`, usual: moved ? "usually " + rtNum(g, v.before, lv) : "", dates: true })}${low ? `<small class="lowb">${low}</small>` : ""}</span>` : "";
-  return `<button class="skrow${s ? "" : " empty"}${more ? " moved" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}${PLAY_ARW}</b><small>${say}</small></span>${f.val ? `<span class="gv${g.name.length + f.val.length > 15 ? " long" : ""}"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
+  const more = moved || r.rating ? `<span class="sktr">${moveTrace(g, s, { now: `<i>now</i>${s.rating ? "" : " " + rtNum(g, v.now, lv)}`, usual: moved ? "usually " + rtNum(g, v.before, lv) : "", dates: true })}${low ? `<small class="lowb">${low}</small>` : ""}</span>` : s ? lastTen(g, s) : "";
+  return `<button class="skrow${s ? "" : " empty"}${moved || r.rating ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}${PLAY_ARW}</b><small>${say}</small></span>${f.val ? `<span class="gv${g.name.length + f.val.length > 14 ? " long" : ""}"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 function skillPage(k) {
   const c = catOf(k) || CATS[0], gs = GAMES.filter(g => g.cat === c.k), n = skillWeek(c.k);

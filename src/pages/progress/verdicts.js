@@ -44,29 +44,26 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %: the thick segment (your usual range) is always the same stretch, and inside it everything is drawn to scale: a score equal to one end stands on that end.
-// Past the segment the way gets slowly longer, so nothing runs off. A range of one single score is a short segment with that score in its middle
-const LANE_LO = 22, LANE_HI = 62, LANE_ONE = 6;
+// a lane's rail, in %: the thick segment (your usual range) is always the same stretch. A score equal to one end of the range stands a little inside that end, because it is
+// one of your usual scores; the first score past the range stands clear outside. Between the ends it is drawn to scale, past them the way gets slowly longer, so nothing runs off.
+// A range of one single score is a short segment with that score in its middle
+const LANE_LO = 20, LANE_HI = 64, LANE_ONE = 9, LANE_IN = 7, LANE_OUT = 6;
 const laneSeg = (g, band) => vdShown(g, band[0]) === vdShown(g, band[1]) ? [42 - LANE_ONE, 42 + LANE_ONE] : [LANE_LO, LANE_HI];
 function lanePlace(g, v, band) {
   const levels = new Set([v, ...band].map(Math.floor)).size > 1, k = x => g.rank && levels ? g.rank(x) : vdShown(g, x); // N-Back: one level is a scale in %, two levels need the game's own order
   const [a, b] = band.map(k), x = k(v), w = Math.max(b - a, Math.abs(b) * .06, .1), [l, r] = laneSeg(g, band), far = d => d / (d + .8 * w), hi = PROG_DIR(g) !== "lo";
-  if (x > b || x < a) { const d = x > b ? x - b : a - x; return x > b === hi ? r + far(d) * (96 - r) : l - far(d) * (l - 4); }
-  const t = a === b ? .5 : (x - a) / (b - a); return l + (hi ? t : 1 - t) * (r - l);
+  if (x > b || x < a) { const d = x > b ? x - b : a - x; return x > b === hi ? r + LANE_OUT + far(d) * (97 - r - LANE_OUT) : l - LANE_OUT - far(d) * (l - LANE_OUT - 3); }
+  const t = a === b ? .5 : (x - a) / (b - a); return l + LANE_IN + (hi ? t : 1 - t) * (r - l - 2 * LANE_IN);
 }
-// what a verdict means, in one sentence: said when a lane is opened. r = vdOf(), x and band as below
-function vdMeans(r, g, x, band) {
+// where the marker is on its rail: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
+const laneSide = (g, x, band) => { const [l, r] = laneSeg(g, band); return x > r ? 1 : x < l ? -1 : 0; };
+// a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; past the range without it is "so far", because five rounds can do that by luck
+const laneWord = (r, side) => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["Down so far", "Usual", "Up so far"][side + 1];
+// what that means, in one sentence: said when a lane is opened. r = vdOf()
+function vdMeans(r, side) {
   if (r.v === "up") return `Clearly up: your last five rounds beat the ${r.n} before them by more than luck would explain.`;
-  if (r.v === "down") return `Down: your last five rounds fell below the ${r.n} before them by more than bad luck would explain.`;
-  const [l, h] = laneSeg(g, band);
-  return x > h + .01 || x < l - .01 ? `${x > h ? "Better" : "Worse"} than usual, but five rounds can still do that by luck.` : "Steady: your last five rounds are inside your normal ups and downs.";
-}
-// a verdict in two words. r = { v } from vdOf(), x = where the marker stands (lanePlace) on the rail of this band; for times and counts "above usual" would point the wrong way, so they say it plainly
-function laneWord(g, r, x, band) {
-  if (r.v === "up") return trArw(true) + "Clearly up"; if (r.v === "down") return trArw(false) + "Down";
-  const [l, h] = band ? laneSeg(g, band) : [LANE_LO, LANE_HI], off = x > h + .01 ? 1 : x < l - .01 ? -1 : 0; if (!off) return "Steady";
-  if (PROG_DIR(g) !== "lo") return off > 0 ? "Above usual" : "Below usual";
-  return g.id === "pairs" ? off > 0 ? "Fewer moves" : "More moves" : off > 0 ? "A bit faster" : "A bit slower";
+  if (r.v === "down") return `Clearly down: your last five rounds fell below the ${r.n} before them by more than bad luck would explain.`;
+  return side ? `${side > 0 ? "Up" : "Down"} so far: ${side > 0 ? "better" : "worse"} than usual, but five rounds can still do that by luck. More rounds will tell.` : "Usual: your last five rounds are inside your normal ups and downs.";
 }
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game
