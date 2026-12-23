@@ -82,6 +82,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:non
 @include themes/lab/screens/turntable.css
 @include themes/lab/screens/card-cube.css
 @include themes/lab/screens/code-belt.css
+@include themes/lab/screens/matrix-look.css
 @include themes/lab/screens/success.css
 @include themes/lab/screens/round-chrome.css
 @include themes/lab/screens/materials.css

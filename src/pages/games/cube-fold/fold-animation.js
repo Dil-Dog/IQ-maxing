@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Cube Fold: animate the net folding up into the right cube.
+   Cube Fold: animate the net folding up into the right cube, which ends as large as the display allows. After a wrong answer it also marks
+   the faces the reason talks about; one that ends up at the back floats out behind the cube, so you see where it went.
 */
 /* ---------- Cube Fold: animate the net folding up into the correct cube ---------- */
 const V3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] };
@@ -19,8 +20,9 @@ const QT = {
 };
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 // pace: 1 = slowly, to show you; .22 = quickly, after a right answer
-function foldAnim(svg, cells, model, R, onEnd, pace = 1) {
-  if (!svg || !FX.ok()) { onEnd && onEnd(); return; }
+// marks: the faces to outline; out: the one of them that floats out behind. With motion off, only the last picture is drawn
+function foldAnim(svg, cells, model, R, { pace = 1, marks = [], out = -1 } = {}) {
+  if (!svg) return;
   const at = new Map(cells.map((c, i) => [c.join(","), i])), par = [-1], order = [0], kids = cells.map(() => []), depth = [0], seen = new Set([0]);
   for (let qi = 0; qi < order.length; qi++) { const i = order[qi], [r, c] = cells[i]; for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const j = at.get((r + dr) + "," + (c + dc)); if (j === undefined || seen.has(j)) continue; seen.add(j); par[j] = i; kids[i].push(j); depth[j] = depth[i] + 1; order.push(j); } }
   const subtree = i => [i, ...kids[i].flatMap(subtree)], subs = cells.map((_, i) => subtree(i)), D = Math.max(...depth);
@@ -38,11 +40,16 @@ function foldAnim(svg, cells, model, R, onEnd, pace = 1) {
   const q0 = QT.fromM([[1, 0, 0], [0, -1, 0], [0, 0, -1]]), q1 = QT.fromM(M1);
   const S = 40, ox = W * 20, oy = H * 20; // net svg units: 40 per cell, origin at the net's top-left
   const layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.setAttribute("class", "fold3d"); svg.appendChild(layer); svg.classList.add("folding");
-  const T0 = performance.now(), FOLD = 1500 * pace, TURN = 1300 * pace, TOTAL = FOLD + 250 * pace + TURN;
+  // the folded cube fills the display: its outline (and the face behind it) measured in edges, then the biggest edge that fits
+  const box = svg.getBoundingClientRect(), k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.62;
+  let x0 = -0.707, x1 = 0.707, y0 = -0.816, y1 = 0.816;
+  if (out >= 0) { const n = R(model[out].n), sx = (n[0] - n[2]) * 0.707, sy = (n[0] + n[2]) * 0.408 - n[1] * 0.816, g = 0.5 + GAP, w = n[1] ? 0.707 : 0.354, h = n[1] ? 0.408 : 0.612; x0 = Math.min(x0, sx * g - w); x1 = Math.max(x1, sx * g + w); y0 = Math.min(y0, sy * g - h); y1 = Math.max(y1, sy * g + h); }
+  const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.96 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
+  const still = !FX.ok(), T0 = performance.now(), FOLD = 1500 * pace, TURN = 1300 * pace, TOTAL = FOLD + 250 * pace + TURN;
   let crease = 0;
   function frame(now) {
     if (!svg.isConnected) return;
-    const el = now - T0, tf = Math.min(1, el / FOLD), tt = easeIO(Math.max(0, Math.min(1, (el - FOLD * 0.12) / TURN)));
+    const el = still ? TOTAL : now - T0, tf = Math.min(1, el / FOLD), tt = easeIO(Math.max(0, Math.min(1, (el - FOLD * 0.12) / TURN)));
     const P = flat.map(f => ({ ctr: f.ctr, u: f.u, v: f.v, nrm: f.nrm, cs: f.cs }));
     const span = 1 + 0.22 * (D - 1);
     for (const j of order.slice(1)) {
@@ -53,20 +60,24 @@ function foldAnim(svg, cells, model, R, onEnd, pace = 1) {
       const a = place(hinge[j][0]), b = place(hinge[j][1]), k = V3.norm(V3.sub(b, a)), th = sign[j] * pj * Math.PI / 2;
       for (const s of subs[j]) { const f = P[s]; P[s] = { ctr: V3.rot(f.ctr, a, k, th), u: V3.rot(f.u, a, k, th), v: V3.rot(f.v, a, k, th), nrm: V3.rot(f.nrm, a, k, th), cs: f.cs.map(p => V3.rot(p, a, k, th)) }; }
     }
-    if (tf >= 0.5 && crease === 0) { crease = 1; SFX.p("fold.crease"); }
+    if (!still && tf >= 0.5 && crease === 0) { crease = 1; SFX.p("fold.crease"); }
     if (tf >= 1 && crease === 1) { crease = 2; SFX.p("fold.close"); }
     const cen = P.reduce((s, f) => V3.add(s, f.ctr), [0, 0, 0]).map(x => x / 6), mix = easeIO(Math.min(1, el / (FOLD + TURN * 0.3))), C = cen, offX = (flatCen[0] - flatC[0]) * S * (1 - mix), offY = -(flatCen[1] - flatC[1]) * S * (1 - mix);
-    const M = QT.toM(QT.slerp(q0, q1, tt)), sc = S * (1 + 0.35 * tt);
-    const pr = p => { const d = V3.sub(p, C); return [ox + offX + V3.dot(M[0], d) * sc, oy + offY + V3.dot(M[1], d) * sc, V3.dot(M[2], d)]; };
+    const M = QT.toM(QT.slerp(q0, q1, tt)), sc = S + (big - S) * tt;
+    const pr = p => { const d = V3.sub(p, C); return [ox + offX + midX * tt + V3.dot(M[0], d) * sc, oy + offY + midY * tt + V3.dot(M[1], d) * sc, V3.dot(M[2], d)]; };
+    // the face at the back leaves the cube once it has closed
+    const away = out < 0 ? 0 : easeIO(Math.max(0, Math.min(1, (el - FOLD) / (TOTAL - FOLD))));
+    if (away) { const f = P[out], d = V3.mul(V3.sub(f.nrm, f.ctr), GAP * away), mv = q => V3.add(q, d); P[out] = { ctr: mv(f.ctr), u: mv(f.u), v: mv(f.v), nrm: mv(f.nrm), cs: f.cs.map(mv) }; }
+    const edge = f => marks.includes(f.i) ? `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="fmark"/>` : "";
     const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, dark: ((x, y) => Math.max(0, x) * 0.42 + Math.max(0, -x) * 0.2 + Math.max(0, y) * 0.06)((n[0] - c[0]) / sc, (n[1] - c[1]) / sc), depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
     layer.innerHTML = faces.map(f => {
       const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
-      if (!f.front) return poly;
+      if (!f.front && !(away && f.i === out)) return poly + edge(f);
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
-      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.dark.toFixed(3)}"/>`;
+      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/>` + edge(f);
     }).join("");
-    if (el < TOTAL) requestAnimationFrame(frame); else onEnd && onEnd();
+    if (el < TOTAL) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (still) frame(0); else requestAnimationFrame(frame);
 }
 

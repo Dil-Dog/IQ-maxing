@@ -73,15 +73,17 @@ function makeFold(level) {
     turn() { const m = model.map(f => ({ ...f })), c = m.map((f, i) => i).filter(i => m[i].g.p > 1); if (!c.length) return null; const i = pick(c); m[i] = { ...m[i], u: m[i].v, v: CV.neg(m[i].u) }; if (Math.random() < 0.5) m[i] = { ...m[i], u: m[i].v, v: CV.neg(m[i].u) }; return m; },
     mirror() { const M = a => [-a[0] || 0, a[1], a[2]]; return model.map(f => ({ ...f, n: M(f.n), v: M(f.v), u: CV.neg(M(f.u)) })); },
   };
+  // the marks are the faces the reason names; view = how to turn the right cube so that you can check them on it
   // classify a wrong view by what actually makes it impossible, so levels and explanations match what you see
   const AX = ["0,1,0", "0,0,1", "1,0,0"], byId = id => model.find(f => f.g.id === id);
   function classify(m, R) {
     const vis = AX.map(ax => m.find(f => CV.k(R(f.n)) === ax)), ids = vis.map(f => f.g.id);
-    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", why: `The ${CG_NAME[ids[a]]} and the ${CG_NAME[ids[b]]} are on opposite sides, so you never see both at once.` };
+    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", marks: [ids[a], ids[b]], why: `The ${CG_NAME[ids[a]]} and ${CG_NAME[ids[b]]} are on opposite sides, so you never see both.` };
     const R2 = CUBE_ROTS.find(Q => AX.every((ax, k) => model.find(f => CV.k(Q(f.n)) === ax).g.id === ids[k]));
-    if (!R2) return { cls: "mirror", why: `The ${CG_NAME[ids[0]]}, ${CG_NAME[ids[1]]} and ${CG_NAME[ids[2]]} meet in the opposite order. It is a mirror image.` };
+    const shows = Q => AX.every(ax => ids.includes(model.find(f => CV.k(Q(f.n)) === ax).g.id));
+    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: `Mirror image: ${CG_NAME[ids[0]]}, ${CG_NAME[ids[1]]} and ${CG_NAME[ids[2]]} go round the other way.` };
     const k = AX.findIndex((ax, k) => faceKey(model.find(f => CV.k(R2(f.n)) === ax), R2) !== faceKey(vis[k], R));
-    return { cls: "turn", why: `The faces are in the right places, but the ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
+    return { cls: "turn", marks: [ids[Math.max(0, k)]], view: R2, why: `Right places, but the ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
   }
   const plan = [["opp", "opp", "opp"], ["opp", "turn", "opp"], ["turn", "mirror", "opp"], ["mirror", "turn", "mirror"]][level - 1];
   const opts = [{ ok: true, m: model, R: pick(CUBE_ROTS) }], seen = new Set([cubeDesc(model, opts[0].R)]);
@@ -90,7 +92,7 @@ function makeFold(level) {
       const m = fakes[pick(["swap", "swapAdj", "turn", "mirror"])](); if (!m) continue;
       const R = pick(CUBE_ROTS), d = cubeDesc(m, R); if (real.has(d) || seen.has(d)) continue;
       const c = classify(m, R); if (c.cls !== want && t < 500) continue;
-      seen.add(d); opts.push({ m, R, kind: c.cls, why: c.why }); break;
+      seen.add(d); opts.push({ m, R, kind: c.cls, ...c }); break;
     }
   }
   const o = shuffle(opts);
@@ -116,16 +118,22 @@ G({
       const faces = $$(".nf", fn); cur.order.forEach((f, k) => FX.a(faces[f], [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: k * 60, fill: "backwards" }));
       $$("button", fo).forEach((el, k) => FX.a(el, [{ transform: "translateY(16px) scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, delay: 250 + k * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
+    // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
+    function showWhy(c0, o) {
+      const seen = R => c0.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1), at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
+      const own = c0.opts[c0.ans].R, vis = seen(own), hid = at.filter(k => !vis.includes(k)), opp = o.kind === "opp", R = opp || !hid.length || !o.view ? own : o.view;
+      at.forEach(k => $(`.nf[data-f="${k}"]`, fn).classList.add("hl"));
+      ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, R, { pace: .8, marks: at, out: opp ? hid[0] : -1 }); }, FX.ok() ? 550 : 0);
+    }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;
       const b = fo.children[i], ok = i === cur.ans, good = fo.children[cur.ans];
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
         right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
-        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, null, .22);
+        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, { pace: .22 });
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
-      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); const c0 = cur; ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, c0.opts[c0.ans].R); }, 550); }
-      { const R = cur.opts[cur.ans].R, show = new Set(cur.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1)); $$(".nf", fn).forEach(g => g.classList.toggle("hl", show.has(+g.dataset.f))); }
+      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
       fs.innerHTML = `Puzzle ${qi + 1}/10 · <b>${pts} pts</b> ${pips()}`; sayVerdict(fe, ok, ok ? "Correct" : "Not that one", ok ? "" : cur.opts[i].why || "");
       qi++; ctx.t(next, ok ? 1100 : FX.ok() ? 5600 : 2600);
     }

@@ -3,5 +3,3 @@
    Listed by materials.css.
 */
 /* ---- Matrix: the grid is a display, its squares are caps like the answers, but flat ---- */
-html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx .tile:not(.q){background:#303038!important}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx{background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}

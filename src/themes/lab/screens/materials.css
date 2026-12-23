@@ -13,10 +13,10 @@ html:not([data-skin="greek"]){
 --well-bg:linear-gradient(#DBDBE1,#E3E3E8);--well-sh:inset 0 2px 3px rgba(23,23,40,.17),0 1px 0 #FFF;
 --piece-bg:radial-gradient(circle at 50% 22%,#3A3A42,#17171B 72%);--piece-sh:inset 0 1px 0 rgba(255,255,255,.22),0 1px 1px rgba(23,23,40,.30),0 4px 6px -1px rgba(23,23,40,.26);--piece-ink:#F4F4F6}
 html[data-theme="dark"]:not([data-skin="greek"]){
---key-bg:linear-gradient(#32323A,#292930);--key-sh:inset 0 1px 0 rgba(255,255,255,.11),0 2px 0 #050507,0 5px 8px -2px rgba(0,0,0,.5);--key-dn:#1F1F24;--key-dn-sh:inset 0 1px 3px rgba(0,0,0,.5);
---tool-bg:linear-gradient(#222228,#1C1C21);--tool-sh:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #050507,0 4px 6px -2px rgba(0,0,0,.45);
+--key-bg:linear-gradient(#41414B,#33333C);--key-sh:inset 0 1px 0 rgba(255,255,255,.24),0 2px 0 #050507,0 5px 8px -2px rgba(0,0,0,.5);--key-dn:#26262D;--key-dn-sh:inset 0 1px 3px rgba(0,0,0,.5);
+--tool-bg:linear-gradient(#2A2A31,#222228);--tool-sh:inset 0 1px 0 rgba(255,255,255,.15),0 2px 0 #050507,0 4px 6px -2px rgba(0,0,0,.45);
 --ink-bg:linear-gradient(#FFF,#E4E4E9);--ink-sh:inset 0 1px 0 #FFF,0 2px 0 #8E8E98,0 5px 8px -2px rgba(0,0,0,.5);
---disp-bg:radial-gradient(72% 66% at 50% 56%,#17171B 55%,rgba(23,23,27,0)),radial-gradient(circle,rgba(255,255,255,.075) 0 .9px,transparent 1.3px) 50% 50%/9px 9px,linear-gradient(#222227,#131317);--disp-sh:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 4px #2C2C33,inset 0 0 0 5px #000,inset 0 -6px 0 rgba(255,255,255,.08),inset 0 9px 9px -3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
+--disp-bg:radial-gradient(72% 66% at 50% 56%,#060608 55%,rgba(6,6,8,0)),radial-gradient(circle,rgba(255,255,255,.085) 0 .9px,transparent 1.3px) 50% 50%/9px 9px,linear-gradient(#0D0D11,#030304);--disp-sh:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 4px #4B4B57,inset 0 0 0 5px #000,inset 0 -6px 0 rgba(255,255,255,.05),inset 0 9px 9px -3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
 --well-bg:linear-gradient(#08080A,#0B0B0E);--well-sh:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);
 --piece-bg:radial-gradient(circle at 50% 22%,#FFF,#D2D2D9 74%);--piece-sh:inset 0 1px 0 #FFF,0 1px 1px rgba(0,0,0,.5),0 4px 6px -1px rgba(0,0,0,.5);--piece-ink:#17171B}
 /* every key: white cap, a 2px side, 2px of travel. One corner for keys of every kind */

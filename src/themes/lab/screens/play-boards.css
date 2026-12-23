@@ -4,7 +4,7 @@
 */
 @media (max-width:699px){
 /* a board that can't stretch (it is square) sits in the middle of its space */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest) + var(--fold,0px));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest) + var(--fold,0px));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{aspect-ratio:auto;min-height:0;height:auto}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button{font-size:26px;background:var(--key)!important;border:0;box-shadow:none!important}
@@ -14,13 +14,9 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage :is(.opts,.r
 /* Matrix */
 /* shapes are graphite, so the one accent on the board is the missing cell. Where color is the rule: graphite, blue, amber */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.mx,.opts){--c1:var(--ink);--c2:#2A66D9;--c3:#E39A22}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage>:is(.mx,.opts){--c2:#6C9BF5}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--red-hi);border:2px solid var(--red-hi)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:400px;padding:8px;background:var(--tile)!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts{width:100%;max-width:none;flex:1 1 0;min-height:0;max-height:300px;grid-auto-rows:minmax(0,1fr);gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button{aspect-ratio:auto;height:auto;max-height:none;box-sizing:border-box;border-width:2px;border-color:transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.no{border-color:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mx)>.explain{order:0;min-height:48px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mx)>.opts{order:1}
 /* Series and Digit Span: the answer strip is the bottom of the plate */
 /* Rotation */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot{width:100%;flex:1;min-height:0;gap:12px;flex-direction:column}
@@ -54,9 +50,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button{height:5
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools{gap:8px;margin-top:4px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:48px;font-size:15px;border:0}
 @media (max-height:740px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:372px}
-}
-@media (max-height:740px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.kform){gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad{gap:6px}
 }
 /* a small phone in a browser with its bars showing */
@@ -67,7 +60,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes) .gmeta:not(:has(.ch
 html.lay-d[data-scr="game"]:not([data-x]) .stage:not(:has(.les)):not(:has(.cc)){gap:8px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .btn,html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:44px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button{height:44px!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad button{height:40px!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.mx{--rest:308px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:104px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:44px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:288px}

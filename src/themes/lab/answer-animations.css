@@ -2,9 +2,6 @@
    Right/wrong answer animations used by many games.
 */
 /* ===== Answer animations (v38) ===== */
-.mchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.mchips span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-.mchips b{font-weight:700;margin-right:3px}
 .mx .tile{position:relative;overflow:hidden}
 .pgrid button{position:relative}
 .pgrid .eno{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-weight:700;font-size:clamp(16px,5vw,24px);color:#fff;pointer-events:none}
