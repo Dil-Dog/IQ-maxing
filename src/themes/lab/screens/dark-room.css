@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   The stage of the memory games (N-Back, Echo Grid, Digit Span, Pairs): a dark room. Under the readout line the phone goes black from edge to
-   edge, with light falling in from above, and the game's things stand in it without a case. Here are the room (--room), its light, and how keys
+   The stage of the memory games (N-Back, Echo Grid, Digit Span, Pairs): a dark room. The phone goes black from edge to
+   edge (header too: room-header.css), with light falling in from above, and the game's things stand in it without a case. Here are the room (--room), its light, and how keys
    look in it. What stands in it: nback.css, boards-lamps.css, digit-flap.css, pairs-look.css. Phones only; listed by boards-lamps.css.
 */
 html{--room:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F;--on:#F4F4F6;--on-soft:#B4B4BE;--room-lip:0px;--room-foot:24px}
@@ -20,3 +20,5 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pai
 html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--key-sh:inset 0 1px 0 rgba(255,255,255,.26),0 3px 0 #17171B,0 8px 12px rgba(0,0,0,.6);--tool-bg:linear-gradient(#26262C,#1E1E23);--tool-sh:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #0E0E11}
 @media (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)::before{top:28px}}
 }
+@include themes/lab/screens/room-header.css
+@include themes/lab/screens/memory-deck.css

@@ -47,6 +47,7 @@ const App = {
   },
   start(g) {
     const m = modeOf(g); $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    document.documentElement.toggleAttribute("data-room", g.cat === "memory"); // the memory games turn the whole screen dark (themes/lab/screens/dark-room.css)
     SwitchFold.open(); const stage = $("#stage"); stage.innerHTML = ""; stage.classList.remove("out", "stage-in"); void stage.offsetWidth; stage.classList.add("stage-in"); let alive = true; this.cleanups.push(() => alive = false);
     const key = statKey(g.id, m);
     const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">Best <b>${g.fmt(st.best)}</b></span>` : ""; };
@@ -63,7 +64,7 @@ const App = {
         if (!alive) return; this.clean();
         const r = record(key, score, g.dir); bestChip(); window.__jd = g.id;
         const past = S().stats[key].hist.slice(0, -1), prev = past.map(h => h[1]); // past = saved entries, prev = just the scores
-        const show = () => { if (!stage.isConnected) return; stage.classList.remove("out");
+        const show = () => { if (!stage.isConnected) return; stage.classList.remove("out"); document.documentElement.removeAttribute("data-room");
         const sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";
         stage.innerHTML = resultPage(g, m, score, note, extra, past, r, sig); // both looks
         const nl = stage.querySelector("[data-norms]"); if (nl) nl.onclick = () => { pendingNorms = true; };

@@ -6,8 +6,8 @@
    --slab: what the slab is made of, --slab-lo: its edge, --rest: the height of everything on the screen but the board.
 */
 .lgline,.lgrail{display:none}
-html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 24px 20px -10px rgba(23,23,40,.36)}
-html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 22px 18px -8px rgba(0,0,0,.8)}
+html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 28px 16px -18px rgba(23,23,40,.42)}
+html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 26px 16px -16px rgba(0,0,0,.8)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--edge:8px;--bw:min(100vw - 16px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) + var(--fold,0px))!important;align-self:center}
 html.lay-d[data-scr="game"]:not(#m) .stage>:is(.sd,.trail,.crowns,.board){margin:0 -8px var(--edge)!important;border-radius:var(--r)!important}

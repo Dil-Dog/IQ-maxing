@@ -49,6 +49,8 @@
   }
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   const m = document.querySelector('meta[name="theme-color"]');
-  const sync = () => { try { m.content = document.documentElement.dataset.theme === "dark" ? "#0E0E11" : "#F4F4F5"; } catch (e) {} };
-  sync(); new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  // the strip around the clock: as dark as the screen is, also in a memory game, whose whole screen is a dark room
+  const root = document.documentElement, room = () => root.dataset.scr === "game" && root.hasAttribute("data-room") && !root.classList.contains("help") && innerWidth < 700;
+  const sync = () => { try { const c = root.dataset.theme === "dark" ? "#0E0E11" : room() ? "#24242B" : "#F4F4F5"; if (m.content !== c) m.content = c; } catch (e) {} };
+  sync(); new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-room", "data-scr", "class"] });
 })();

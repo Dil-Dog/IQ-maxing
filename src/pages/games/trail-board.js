@@ -1,21 +1,23 @@
 /* ABOUT THIS FILE
-   What Trail's board is made of: a plate with a shallow round well for every cell, channels milled between neighbors, metal bars where
-   a wall stands (trailBed, drawn once), and the glossy cord you pull through the channels (trailCord, drawn on every step, so it is only a few plain lines).
+   What Trail's board is made of: a plate with a shallow round well for every cell, channels milled between neighbors, flat metal walls
+   across the closed channels (trailBed, drawn once), and the glossy cord you pull through the channels (trailCord, drawn on every step, so it is only a few plain lines).
    Listed by trail.js. Looks: themes/lab/screens/trail-look.css.
 */
 const trailCtr = (n, i) => [(i % n) * 100 + 50, Math.floor(i / n) * 100 + 50];
 function trailBed(n, walls) {
-  const at = i => trailCtr(n, i).join(" "), cut = (a, b) => walls.has(a + "-" + b); let ways = "", wells = "", bars = "", caps = "";
+  const at = i => trailCtr(n, i).join(" "); let ways = "", wells = "", bars = "";
   for (let i = 0; i < n * n; i++) {
-    wells += `M${at(i)}h0`; if (i % n < n - 1 && !cut(i, i + 1)) ways += `M${at(i)}h100`; if (i + n < n * n && !cut(i, i + n)) ways += `M${at(i)}v100`;
+    wells += `M${at(i)}h0`; if (i % n < n - 1) ways += `M${at(i)}h100`; if (i + n < n * n) ways += `M${at(i)}v100`;
   }
-  walls.forEach(w => { // a bar a little shorter than the cell's side, with a steel cap on both ends
-    const [a, b] = w.split("-").map(Number), [x, y] = trailCtr(n, a), up = b === a + 1, p = up ? [x + 50, y - 37] : [x - 37, y + 50];
-    bars += `M${p.join(" ")}${up ? "v" : "h"}74`; caps += `M${p.join(" ")}${up ? "v" : "h"}9` + `M${up ? p[0] : p[0] + 74} ${up ? p[1] + 74 : p[1]}${up ? "v" : "h"}-9`;
+  // a wall stands across the channel, from the middle of one island to the middle of the next, so walls that meet make one straight, L or T piece
+  const H = 9, R = 4, E = n * 100, box = (...p) => piece(...p.map(v => Math.max(0, Math.min(E - 8, v)))), piece = (x0, y0, x1, y1) => `M${x0 + R} ${y0}H${x1 - R}Q${x1} ${y0} ${x1} ${y0 + R}V${y1 - R}Q${x1} ${y1} ${x1 - R} ${y1}H${x0 + R}Q${x0} ${y1} ${x0} ${y1 - R}V${y0 + R}Q${x0} ${y0} ${x0 + R} ${y0}Z`;
+  walls.forEach(w => {
+    const [a, b] = w.split("-").map(Number), c = a % n, r = Math.floor(a / n);
+    bars += b === a + 1 ? box((c + 1) * 100 - H, r * 100 - H, (c + 1) * 100 + H, r * 100 + 100 + H) : box(c * 100 - H, (r + 1) * 100 - H, c * 100 + 100 + H, (r + 1) * 100 + H);
   });
   const both = c => `<path class="way ${c}" d="${ways}"/><path class="well ${c}" d="${wells}"/>`;
   return `<svg class="trbed" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true">${both("rim")}${both("deep")}${both("floor")}`
-    + ["fall", "side", "body", "shine"].map(c => `<path class="wbar ${c}" d="${bars}"/>`).join("") + ["side", "body", "shine"].map(c => `<path class="wcap ${c}" d="${caps}"/>`).join("") + `</svg>`;
+    + ["fall", "side", "edge", "face"].map(c => `<path class="wbar ${c}" d="${bars}"/>`).join("") + `</svg>`;
 }
 // path = the cells so far; grew = the last one is new, so its piece of cord slides in
 function trailCord(n, path, grew) {
