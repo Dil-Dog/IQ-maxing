@@ -134,7 +134,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>
-    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${S().skin === "greek" ? gameIco(nx.id, "gico") : heroArt(nx.id)}<span class="rnt"><span>Up next</span><b style="--n:${Math.max(...nx.name.split(" ").map(w => w.length))}">${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
+    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${heroArt(nx.id)}${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b style="--n:${Math.max(...nx.name.split(" ").map(w => w.length))}">${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
     <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
 }
 function wireResult(stage, g, score) {

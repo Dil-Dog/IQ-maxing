@@ -3,3 +3,5 @@
 */
 :root{--hero-acc:var(--red)}
 .hart{display:block}
+/* both looks are on the page, so changing the look needs no redraw: Lab shows the picture, Greek the icon */
+html[data-skin="greek"] :is(.pk,.rnext) .hart,html:not([data-skin="greek"]) :is(.pk,.rnext) .hart+.gico{display:none!important}
