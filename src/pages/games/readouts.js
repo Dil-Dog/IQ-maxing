@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    What a round shows while you play: roundClock() writes the seconds left at the front of the status line and
    shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the big line above a board that says what to do now ("Find 7", "Your turn").
-   Looks: themes/lab/screens/play-cue.css. The Greek look keeps saying the cue in its status line instead.
+   Looks: themes/lab/screens/play-cue.css.
 */
 function roundClock(stage, left, total) {
   const line = $(".rushbar span,.status", stage), bar = $(".timerbar i", stage);

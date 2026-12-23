@@ -91,3 +91,4 @@
   ban(); G.paint();
 })();
 
+@include themes/greek/progress-top.js

@@ -6,18 +6,13 @@ html[data-skin]:not(#x){--f-wide:"Cinzel",Georgia,serif;--f-display:"Cinzel",Geo
 html[data-skin]:not(#x) :is(h1,h2,h3,.gbar h2,.pk b,.skt b,.h2inst b,.stat b,#hs){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:.01em!important}
 /* stone plaques for chips, pills and secondary buttons */
 html[data-skin]:not(#x){--c-plaque:linear-gradient(#EFEADF,#EFEADF);--c-plaquek:linear-gradient(90deg,transparent calc(100% - 6px),#D2CAB9 0),#EFEADF}
-html[data-skin]:not(#x) :is(.chip,.mode,.btn:not(.pri),.ghelp,.seg2 button,.lbseg button,input.ans,.browse,.dkey,.tgl,.combo){background:var(--wear,none),var(--c-plaque)!important;color:#3B3428!important;border:0!important;box-shadow:inset 0 -4px 0 #A39884!important}
+html[data-skin]:not(#x) :is(.chip,.mode,.btn:not(.pri),.ghelp,.seg2 button,.lbseg button,.browse,.dkey,.tgl){background:var(--wear,none),var(--c-plaque)!important;color:#3B3428!important;border:0!important;box-shadow:inset 0 -4px 0 #A39884!important}
 html[data-skin]:not(#x) :is(.mode[aria-pressed="true"],.seg2 button[aria-pressed="true"],.lbseg button.on,.lbseg button[aria-pressed="true"]){background:var(--c-block)!important;color:var(--c-tile-ink)!important;box-shadow:var(--c-blocksh)!important}
 html[data-skin]:not(#x) :is(.seg2,.lbseg){background:transparent!important;border:0!important;box-shadow:none!important;gap:6px!important}
 html[data-skin]:not(#x) .chip b{color:#1F2A36!important}
 /* Today tiles: a Greek key band across the top (a whole number of keys, frieze.css), and moss and cracks that differ tile to tile (wear.js) */
 html[data-skin]:not(#x) .pk{padding-top:22px!important}
 html[data-skin]:not(#x) .pk:nth-child(n){background:var(--wear,none),var(--c-block)!important}
-/* Quick Math and the other number games: carved stone tablet, pale stone keys */
-html[data-skin]:not(#x) :is(.plate,.seq,.vq.veq){background:var(--c-bandd) 0 8px/16px 10px round no-repeat,var(--c-bandd) 0 calc(100% - 13px)/16px 10px round no-repeat,var(--wear,none),var(--c-plaque)!important;color:#2F2920!important;box-shadow:inset 0 -5px 0 #A39884!important}
-html[data-skin]:not(#x) :is(.plate,.seq,.vq.veq) *{color:inherit}
-html[data-skin]:not(#x) .plate{font-family:"Cinzel",Georgia,serif!important;text-shadow:0 1px 0 #fff}
-html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span){background:var(--wear,none),var(--c-plaquek)!important;color:#2F2920!important;font-family:"Cinzel",Georgia,serif!important;font-weight:800!important;box-shadow:inset 0 -5px 0 #A39884!important}
 
 /* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#4FA83A;--c-edge:#367C25;--c-tile-mute:#F2FBEC;--muted:#F2FBEC;--c-tacc:#174E9C;--red:#174E9C;--red-hi:#174E9C;--c-blue:#1F5FB8;
@@ -31,6 +26,3 @@ html[data-skin]:not(#x){--f-body:"Alegreya",Georgia,serif;--f-label:"Cinzel",Geo
 html[data-skin]:not(#x) body{font-family:var(--f-body)!important;font-variant-numeric:lining-nums tabular-nums}
 /* the plaques stay pale in dark mode, so their words stay dark (v178) */
 html[data-skin][data-theme="dark"]:not(#x) :is(.browse,.dkey) :is(b,span,.arw){color:#3B3428!important}
-/* Series: the two key bands sit nearer the edges, clear of the numbers; short screens drop the bands */
-html[data-skin]:not(#x):not(#y) .seq{background:var(--c-bandd) 0 3px/16px 10px round no-repeat,var(--c-bandd) 0 calc(100% - 7px)/16px 10px round no-repeat,var(--wear,none),var(--c-plaque)!important}
-@media (max-height:600px){html[data-skin]:not(#x):not(#y) :is(.plate,.seq){background:var(--wear,none),var(--c-plaque)!important}}

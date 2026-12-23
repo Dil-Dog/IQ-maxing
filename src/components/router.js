@@ -49,7 +49,7 @@ const App = {
     const m = modeOf(g); $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
     const stage = $("#stage"); stage.innerHTML = ""; stage.classList.remove("out", "stage-in"); void stage.offsetWidth; stage.classList.add("stage-in"); let alive = true; this.cleanups.push(() => alive = false);
     const key = statKey(g.id, m);
-    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">${document.documentElement.dataset.skin === "greek" ? g.statLabel : "Best"} <b>${g.fmt(st.best)}</b></span>` : ""; };
+    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">Best <b>${g.fmt(st.best)}</b></span>` : ""; };
     bestChip();
     const ctx = {
       mode: m,
