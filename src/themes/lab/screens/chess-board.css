@@ -15,6 +15,10 @@ html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#9C9CA8}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#C4C4CD}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#6C6C78}
 html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 2px 3px rgba(23,23,40,.32),inset 0 0 0 1px rgba(23,23,40,.12)}
+/* the last move: a red square where the piece stands now, a paler one where it came from */
+html:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,.chk,.pre)::before{--lm:36%;opacity:1!important;background:color-mix(in srgb,var(--red) var(--lm),#F4F4F6)!important}
+html:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,.chk,.pre):has(.pc)::before{--lm:66%}
+html[data-theme="dark"]:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,.chk,.pre)::before{background:color-mix(in srgb,var(--red) var(--lm),#B4B4BE)!important}
 html[data-skin="greek"] .pcturn,html:not([data-skin="greek"]) .pcline{display:none}
 /* the pieces: lit from above, with a small shadow where the foot meets the square */
 html:not([data-skin="greek"]) .pc svg,html:not([data-skin="greek"]) .stage>.board .pc{filter:none}

@@ -10,10 +10,8 @@ html:not([data-skin="greek"]) .ccs .csname{font-family:var(--f-wide);font-variat
 html:not([data-skin="greek"]) .ccs .csbig{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;margin-top:4px}
 html:not([data-skin="greek"]) .ccs .rkhead .csbig{font-size:48px;letter-spacing:-.03em;margin:0}
 html:not([data-skin="greek"]) .cshero p{margin-top:8px}
-html:not([data-skin="greek"]) :is(.cspick,.ccs .rkopp) em{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .ccs .rkopp em{font-family:var(--f-body);font-size:13px;color:var(--muted)}
 html:not([data-skin="greek"]) .ccs .cshero .csbig{font-family:var(--f-body);font-variation-settings:normal;font-weight:500;font-size:22px;letter-spacing:-.01em;margin-top:6px}
-html:not([data-skin="greek"]) .cspick b{font-weight:600;font-size:15px}
-@media (min-height:800px){html:not([data-skin="greek"]) .cspicks{gap:16px 0;margin-top:8px}html:not([data-skin="greek"]) .ccav.md{width:66px;height:66px}}
 /* settings: three tiles, because each one is a key */
 html:not([data-skin="greek"]) .csstrip{border:0;gap:8px}
 html:not([data-skin="greek"]) .cscell{background:var(--panel);border:0;border-radius:var(--r);padding:10px 8px 10px 12px;min-height:56px;font:600 15px/1.2 var(--f-body);gap:4px}

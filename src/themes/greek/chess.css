@@ -19,10 +19,10 @@ html[data-skin]:not(#x) :is(.board .sq,.ccmini i).d{background:#A7B28A!important
 html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).l{background:#CFC8BA!important}
 html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).d{background:#7A8660!important}
 /* the last move: gold, since green on green squares can't be seen */
-html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.5!important}
+html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.42!important}
+html[data-skin]:not(#x) .board .sq.last:has(.pc)::before{opacity:.8!important}
 html[data-skin]:not(#x) .board{border-color:#A39884!important}
 /* taken pieces: a pale edge keeps slate off a dark page */
-html[data-skin]:not(#x) .cc-play .ccbar .capt svg{margin-right:-6px}
 html[data-skin][data-theme="dark"]:not(#x) .capt svg{filter:drop-shadow(0 0 .6px #C9D6E3) drop-shadow(0 0 .6px #C9D6E3)}
 /* your king stands on slate, like the faces of the others */
 html[data-skin]:not(#x) .ccbar .ccav.me{background:linear-gradient(#6A7F95,#47586B)!important;border:0!important}

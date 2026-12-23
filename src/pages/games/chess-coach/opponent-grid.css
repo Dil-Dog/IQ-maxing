@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   The nine opponents in the Chess Coach lobby, both looks: Mirror first, then the bots from the lowest rating to the highest, three
+   by three in one tray cut into the page. The picked one is the raised key in it, with the accent ring around the face.
+   Listed by lobby-sheet.css. The picked opponent stands big on the stage above (themes/lab/screens/chess-lobby.css).
+*/
+.cspicks{--face:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(64px,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--well-bg);box-shadow:var(--well-sh)}
+.cspick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:0;padding:0 4px 0 6px;border-radius:8px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.cspick .ccav.md{width:var(--face);height:var(--face);flex:none}
+.cspick>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cspick b{font-size:15px;line-height:1.1;color:var(--ink);font-weight:600}
+.cspick em{font-style:normal;font-size:13px;line-height:1.1;color:var(--muted);font-variant-numeric:tabular-nums}
+.cspick[aria-pressed="true"]{background:var(--key-bg);box-shadow:var(--opp-sh,0 1px 0 #CDCDD5,0 2px 3px rgba(23,23,40,.14))}
+.cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px var(--red)}
+html[data-theme="dark"] .cspicks{--opp-sh:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 #050507}
+html[data-skin="greek"] .cspicks{--opp-sh:inset 0 2px 0 #FFFEFA,0 2px 0 #B9AD95}
+html[data-skin="greek"][data-theme="dark"] .cspicks{--opp-sh:inset 0 2px 0 #4C6177,0 2px 0 #060C13}
+.cspick:active{transform:scale(.97)}
+.cspick:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+@media (max-height:760px){.cspicks{--face:44px;grid-auto-rows:minmax(52px,1fr)}}
+@media (max-height:620px){.cspicks{--face:38px;grid-auto-rows:44px;gap:2px}.cspick>span:last-child{gap:1px}}
+@media (max-width:340px){.cspicks{--face:36px}.cspick{gap:6px;padding:0 0 0 4px}}
+@media (prefers-reduced-motion:reduce){.cspick{transition:none}}

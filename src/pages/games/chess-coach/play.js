@@ -21,9 +21,9 @@
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
-        <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="turn" id="trT"></span><span class="clk" id="clkT"></span></div>
+        <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><span class="turn" id="trT"></span><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
         <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
-        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="turn" id="trM"></span><span class="clk" id="clkM"></span></div>
+        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><span class="turn" id="trM"></span><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
         <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
           <div class="ccmoves" id="ccmv"></div></div>
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
@@ -59,9 +59,12 @@
       function caps() {
         const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, have = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
         for (const row of game.board()) for (const p of row) if (p && p.type !== "k") have[p.color][p.type]++;
-        const lostBy = c => Object.keys(start).flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
+        const lostBy = (c, kinds) => [...kinds].flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
         const m = ccMat(game), diff = m.w - m.b;
-        const show = (c, el) => { const taken = lostBy(c === "w" ? "b" : "w"); const d = c === "w" ? diff : -diff; $(el, stage).innerHTML = taken.map(t => `<svg viewBox="0 0 45 45">${PSVG[(c === "w" ? "b" : "w") + t]}</svg>`).join("") + (d > 0 ? `<em>+${d}</em>` : ""); };
+        const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns
+          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, rows = ["qrbn", "p"].map(k => lostBy(o, k)).filter(r => r.length);
+          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "");
+        };
         show(you, "#capM"); show(them, "#capT");
       }
       function moveList() {

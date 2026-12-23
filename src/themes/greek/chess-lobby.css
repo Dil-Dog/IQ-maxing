@@ -11,11 +11,8 @@ html[data-skin]:not(#x) .gwrap:has(.ccs) .gbar :is(.back,.ghelp){width:44px!impo
 html[data-skin]:not(#x) .cstabs{margin:0;padding:0}
 html[data-skin]:not(#x) .cstabs button{font-size:16px}
 html[data-skin]:not(#x) .ccs .csname{font-weight:800;text-transform:uppercase}
-html[data-skin]:not(#x) .cspick b{font-size:15px}
-@media (min-height:621px){html[data-skin]:not(#x) .cspick b{font-size:15px}}
-@media (min-height:761px){html[data-skin]:not(#x) .cspick .ccav.md{width:64px;height:64px}}
-/* a tall phone: bigger faces, and the rows share what height is left, so no empty band stands above the Play key */
-@media (min-height:800px){html[data-skin]:not(#x) .cshero{grid-template-columns:160px minmax(0,1fr)}html[data-skin]:not(#x) .cshero .ccav.xl{width:160px;height:160px}html[data-skin]:not(#x) .cshero p{font-size:16px}html[data-skin]:not(#x) .cspick .ccav.md{width:66px;height:66px}html[data-skin]:not(#x) .ccs.pin>.cspicks{flex:1 0 auto;align-content:space-evenly}}
+/* a tall phone: bigger faces, and the tray takes some of the height that is left */
+@media (min-height:800px){html[data-skin]:not(#x) .cshero{grid-template-columns:184px minmax(0,1fr);flex:1 0 auto;max-height:240px}html[data-skin]:not(#x) .cshero .ccav.xl{width:184px;height:184px}html[data-skin]:not(#x) .cshero p{font-size:16px}html[data-skin]:not(#x) .ccs.pin>.cspicks{flex:1 0 212px;max-height:276px}}
 html[data-skin]:not(#x) .csstrip{gap:8px;border:0}
 html[data-skin]:not(#x) .cscell{padding:8px 6px 11px 12px;border:0;border-radius:10px;background:var(--c-plaque);box-shadow:inset 0 -4px 0 #A39884;color:#2F2920;font-size:16px;font-weight:600}
 html[data-skin]:not(#x) .cscell em{font-size:13px;font-weight:400;color:#6A5F4C}
