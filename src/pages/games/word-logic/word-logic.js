@@ -1,6 +1,9 @@
 /* ABOUT THIS FILE
-   Word Logic: verbal reasoning game.
+   Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link hangs open
+   until your answer drops into its socket. Odd one out: the five words hang on a rail and are the keys themselves; the four that belong close up.
+   Looks: themes/lab/screens/word-plates.css and word-rail.css. The link and the closing up: word-joins.js.
 */
+@include pages/games/word-logic/word-joins.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
@@ -16,7 +19,8 @@ G({
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
-    stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox"><div class="say" id="ve" aria-live="polite"></div><div class="vq" id="vq"></div></div><div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
+    const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
+    stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
     const pips = () => `· level ${tier}`;
     function next() {
@@ -26,34 +30,31 @@ G({
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
-      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Four belong together" : "What completes the pair?");
+      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      if (odd) { vq.className = "vq vodd"; vq.innerHTML = `<b class="vask">Which word doesn’t belong?</b><span class="w q" id="vblank">?</span>`; // the question, and a socket for the odd one
-        opts = shuffle([...cur.fit, cur.ans]); }
-      else { const [a, b, c] = cur.q; vq.className = "vq veq"; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`); vq.innerHTML = `<div class="vp"><span class="w">${a}</span><b class="colon">:</b><span class="w">${b}</span></div><b class="eq">as</b><div class="vp"><span class="w">${c}</span><b class="colon">:</b><span class="w q" id="vblank">?</span></div>`; opts = shuffle([cur.ans, ...cur.ds]); }
+      opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
+      if (odd) vo.classList.remove("shut");
+      else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
+        vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><b class="eq">as</b><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
       vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("");
       vbFitRoot = stage; vbFit(stage);
       SFX.p("verbal.deal", qi);
-      $$(".w", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+      if (vq) $$(".vp", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
       $$("button", vo).forEach((el, k) => FX.a(el, [{ transform: "translateY(14px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, delay: 120 + k * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); good.classList.add("ok"); vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); good.classList.add("ok"); if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
-        SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0)); FX.lit(vq.parentNode);
-        const bl = $("#vblank", vq); { bl.textContent = cur.ans; bl.classList.add("ok"); FX.flyFrom(bl, b, 280); } vbFit(stage);
-      } else {
-        run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); FX.shake(b);
-        const bl = $("#vblank", vq); { bl.textContent = cur.ans; bl.classList.add("ok"); FX.flyFrom(bl, good, 280); } vbFit(stage);
-        if (odd) FX.pop(good, 1.08, 300);
-      }
-      if (odd) { // the four that belong gather above it
-        const four = document.createElement("div"); four.className = "vfour"; four.innerHTML = cur.fit.map(w => `<span class="w">${w}</span>`).join(""); $(".vask", vq).replaceWith(four); vbFit(stage);
-        [...four.children].forEach((el, k) => FX.flyFrom(el, vo.children[opts.indexOf(cur.fit[k])], 280));
+        SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
+      } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); if (!odd) FX.shake(b); }
+      if (odd) wlClose(vo, good); // the four close up on the rail, the odd one drops off
+      else { // the right cap leaves its key, drops into the socket, and the link shuts over it
+        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add("ok"); good.classList.add("gone"); FX.flyFrom(bl, good, 230);
+        const shut = () => $(".wlk.open", vq).classList.remove("open"); if (FX.ok()) ctx.t(shut, 180); else shut();
       }
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`;
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`);
