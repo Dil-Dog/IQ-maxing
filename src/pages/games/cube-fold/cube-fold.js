@@ -38,6 +38,8 @@ const CG = [
   { id: "tee", p: 4, s: `<path d="M-30-30H30V-14H8V30H-8V-14H-30z" class="gi"/>` }, { id: "edge", p: 4, s: `<circle cx="0" cy="-30" r="11" class="gr"/>` },
   { id: "bar", p: 2, s: `<rect x="-34" y="-9" width="68" height="18" class="gr"/>` },
 ];
+// the reason fits one line of the message strip; two long names are marked on the net anyway
+const foldOpp = (a, b) => { const s = `Opposite sides: ${a}, ${b}.`; return s.length <= 38 ? s : "The two marked sides are opposite."; };
 const CG_NAME = { dot: "big dot", ring: "ring", plus: "plus sign", x: "diamond", sq: "square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-filled face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
 const ISO = p => [(p[0] - p[2]) * 0.866, -p[1] + (p[0] + p[2]) * 0.5];
 const faceKey = (f, R) => { const g = f.g; if (g.p === 1) return g.id; const u = CV.k(R(f.u)); if (g.p === 2) { const w = CV.k(CV.neg(R(f.u))); return g.id + ":" + (u < w ? u : w); } return g.id + ":" + u; };
@@ -78,12 +80,12 @@ function makeFold(level) {
   const AX = ["0,1,0", "0,0,1", "1,0,0"], byId = id => model.find(f => f.g.id === id);
   function classify(m, R) {
     const vis = AX.map(ax => m.find(f => CV.k(R(f.n)) === ax)), ids = vis.map(f => f.g.id);
-    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", marks: [ids[a], ids[b]], why: `The ${CG_NAME[ids[a]]} and ${CG_NAME[ids[b]]} are on opposite sides, so you never see both.` };
+    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", marks: [ids[a], ids[b]], why: foldOpp(CG_NAME[ids[a]], CG_NAME[ids[b]]) };
     const R2 = CUBE_ROTS.find(Q => AX.every((ax, k) => model.find(f => CV.k(Q(f.n)) === ax).g.id === ids[k]));
     const shows = Q => AX.every(ax => ids.includes(model.find(f => CV.k(Q(f.n)) === ax).g.id));
-    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: `Mirror image: ${CG_NAME[ids[0]]}, ${CG_NAME[ids[1]]} and ${CG_NAME[ids[2]]} go round the other way.` };
+    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: "A mirror image of these three sides." };
     const k = AX.findIndex((ax, k) => faceKey(model.find(f => CV.k(R2(f.n)) === ax), R2) !== faceKey(vis[k], R));
-    return { cls: "turn", marks: [ids[Math.max(0, k)]], view: R2, why: `Right places, but the ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
+    return { cls: "turn", marks: [ids[Math.max(0, k)]], view: R2, why: `The ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
   }
   const plan = [["opp", "opp", "opp"], ["opp", "turn", "opp"], ["turn", "mirror", "opp"], ["mirror", "turn", "mirror"]][level - 1];
   const opts = [{ ok: true, m: model, R: pick(CUBE_ROTS) }], seen = new Set([cubeDesc(model, opts[0].R)]);

@@ -91,7 +91,7 @@ rose tulip daisy lily|oak|is a tree
 shirt jacket sweater coat|boot|is worn on the feet
 eye ear nose mouth|knee|is not on the face
 milk juice water tea|bread|is not a drink
-spoon fork knife chopsticks|bowl|is a dish, not something you eat with
+spoon fork knife chopsticks|bowl|is not something you eat with
 paris london rome madrid|canada|is a country, not a city
 circle square triangle hexagon|cube|is solid, not flat
 happy glad cheerful joyful|angry|is not a happy feeling
@@ -113,10 +113,10 @@ whisper murmur mutter mumble|shout|is loud
 rain snow hail sleet|wind|is not precipitation
 sad gloomy glum miserable|content|is a good feeling`,
     `copper iron silver gold|bronze|is an alloy, not an element
-saturn neptune uranus jupiter|mars|is a small rocky planet, the rest are giants
+saturn neptune uranus jupiter|mars|is small and rocky, not a giant
 ant beetle bee wasp|spider|has eight legs, not six
-tomato cucumber pepper pumpkin|carrot|is a root, the rest are fruits
-square rectangle rhombus parallelogram|trapezoid|has only one pair of parallel sides
+tomato cucumber pepper pumpkin|carrot|is a root, not a fruit
+square rectangle rhombus parallelogram|trapezoid|has one parallel pair
 haiku sonnet limerick ode|novel|is prose, not poetry
 ottawa canberra brasilia washington|sydney|is not a capital
 16 25 36 49|50|is not a square number
@@ -125,7 +125,7 @@ whale dolphin seal walrus|shark|is a fish, not a mammal
 benevolent altruistic generous charitable|frugal|is about saving, not giving
 oxygen hydrogen nitrogen helium|water|is a compound, not an element
 elated jubilant ecstatic euphoric|serene|is calm, not overjoyed
-pluto ceres eris makemake|venus|is a planet, not a dwarf planet
+pluto ceres eris makemake|venus|is not a dwarf planet
 sonata concerto symphony fugue|sculpture|is not music`,
   ],
 };

@@ -33,26 +33,26 @@ function makeSeries(round, mode) {
     /* 1 */ { lv: 0, f: "geo", g: () => { const a = rnd(1, 6), r = rnd(2, 3); return { s: [0, 1, 2, 3, 4, 5].map(i => a * r ** i), e: `multiply by ${r}` }; } },
     /* 2 */ { lv: 0, f: "diff2", g: () => { const a = rnd(1, 9), d = rnd(1, 4), dd = rnd(1, 3); let x = a, s = [x]; for (let i = 0; i < 5; i++) { x += d + dd * i; s.push(x); } return { s, e: `the gap grows by ${dd} each step` }; } },
     /* 3 */ { lv: 1, f: "pow", g: () => { const k = rnd(1, 6), c = rnd(-3, 5); return { s: [0, 1, 2, 3, 4, 5].map(i => (i + k) ** 2 + c), e: `square numbers ${c ? (c > 0 ? "plus " + c : "minus " + -c) : ""}`.trim() }; } },
-    /* 4 */ { lv: 1, f: "fib", g: () => { let a = rnd(1, 5), b = rnd(a, 8); const s = [a, b]; while (s.length < 6) s.push(s[s.length - 1] + s[s.length - 2]); return { s, e: "each term is the sum of the two before it" }; } },
-    /* 5 */ { lv: 1, f: "inter", n: 5, g: () => { const a = rnd(1, 20), d1 = rnd(2, 7), b = rnd(20, 60), d2 = -rnd(1, 5); const s = []; for (let i = 0; i < 6; i++) s.push(i % 2 ? b + d2 * ((i - 1) / 2) : a + d1 * (i / 2)); return { s, e: `two sequences interleaved: +${d1} and ${d2}` }; } },
+    /* 4 */ { lv: 1, f: "fib", g: () => { let a = rnd(1, 5), b = rnd(a, 8); const s = [a, b]; while (s.length < 6) s.push(s[s.length - 1] + s[s.length - 2]); return { s, e: "add the last two numbers" }; } },
+    /* 5 */ { lv: 1, f: "inter", n: 5, g: () => { const a = rnd(1, 20), d1 = rnd(2, 7), b = rnd(20, 60), d2 = -rnd(1, 5); const s = []; for (let i = 0; i < 6; i++) s.push(i % 2 ? b + d2 * ((i - 1) / 2) : a + d1 * (i / 2)); return { s, e: `two series take turns: +${d1} and −${-d2}` }; } },
     /* 6 */ { lv: 2, f: "mulAdd", g: () => { const m = level >= 9 && Math.random() < 0.5 ? 3 : 2, c = pick([-2, -1, 1, 2, 3]); let x = rnd(2, m === 3 ? 4 : 6); const s = [x]; for (let i = 0; i < 5; i++) { x = x * m + c; s.push(x); } return { s, e: `${m === 2 ? "double" : "triple"} then ${c > 0 ? "add " + c : "subtract " + -c}` }; } },
-    /* 7 */ { lv: 2, f: "altop", g: () => { const a = rnd(2, 9), p = rnd(2, 5), q = rnd(2, 3); let x = a; const s = [x]; for (let i = 0; i < 5; i++) { x = i % 2 ? x * q : x + p; s.push(x); } return { s, e: `alternately add ${p} and multiply by ${q}` }; } },
+    /* 7 */ { lv: 2, f: "altop", g: () => { const a = rnd(2, 9), p = rnd(2, 5), q = rnd(2, 3); let x = a; const s = [x]; for (let i = 0; i < 5; i++) { x = i % 2 ? x * q : x + p; s.push(x); } return { s, e: `+${p}, then ×${q}, in turn` }; } },
     /* 8 */ { lv: 2, f: "prime", g: () => { const o = rnd(0, 5), k = rnd(0, 3); return { s: P.slice(o, o + 6).map(x => x + k), e: `prime numbers${k ? " plus " + k : ""}` }; } },
     /* 9 */ { lv: 3, f: "pow", g: () => { const k = rnd(1, 4); return { s: [0, 1, 2, 3, 4, 5].map(i => (i + k) ** 3), e: "cube numbers" }; } },
     /* 10 */ { lv: 3, f: "geoN", g: () => { const a = rnd(1, 5); let x = a; const s = [x]; for (let i = 2; i < 7; i++) { x = x * i; s.push(x); } return { s, e: "multiply by 2, then 3, then 4…" }; } },
     /* 11 */ { lv: 0, f: "geo", g: () => { const r = pick([2, 2, 3]), x = rnd(1, 3) * 5; return { s: [5, 4, 3, 2, 1, 0].map(i => x * r ** i), e: r === 2 ? "halve each time" : "divide by 3 each time" }; } },
-    /* 12 */ { lv: 0, f: "zig", g: () => { const p = rnd(3, 9), q = rnd(1, p - 1); let x = rnd(2, 20); const s = [x]; for (let i = 0; i < 5; i++) { x += i % 2 ? -q : p; s.push(x); } return { s, e: `alternately add ${p} and subtract ${q}` }; } },
+    /* 12 */ { lv: 0, f: "zig", g: () => { const p = rnd(3, 9), q = rnd(1, p - 1); let x = rnd(2, 20); const s = [x]; for (let i = 0; i < 5; i++) { x += i % 2 ? -q : p; s.push(x); } return { s, e: `+${p}, then −${q}, in turn` }; } },
     /* 13 */ { lv: 1, f: "gapgeo", g: () => { const r = level >= 6 ? pick([2, 3]) : 2, g0 = rnd(1, 3); let x = rnd(1, 9), d = g0; const s = [x]; for (let i = 0; i < 5; i++) { x += d; s.push(x); d *= r; } return { s, e: `the gap ${r === 2 ? "doubles" : "triples"} each step` }; } },
-    /* 14 */ { lv: 1, f: "grow", g: () => { const x0 = rnd(1, 9), st = rnd(1, 2); let x = x0; const s = [x]; for (let i = 0; i < 5; i++) { const k = i + st; x += i % 2 ? -k : k; s.push(x); } return { s: s.map(v => v + 10), e: `add ${st}, subtract ${st + 1}, add ${st + 2}… the step grows by 1 and the sign flips` }; } },
-    /* 15 */ { lv: 2, f: "inter", n: 7, g: () => { const a = rnd(2, 12), d = rnd(3, 9), b = rnd(1, 3), r = 2; const s = []; for (let i = 0; i < 8; i++) s.push(i % 2 ? b * r ** ((i - 1) / 2) : a + d * (i / 2)); return { s, e: `two sequences interleaved: one adds ${d}, the other doubles` }; } },
-    /* 16 */ { lv: 2, f: "gapsq", g: () => { const k = rnd(1, 2); let x = rnd(1, 10); const s = [x]; for (let i = 0; i < 5; i++) { x += (i + k) ** 2; s.push(x); } return { s, e: `the gaps are the square numbers ${k * k}, ${(k + 1) ** 2}, ${(k + 2) ** 2}…` }; } },
-    /* 17 */ { lv: 2, f: "fib", n: 5, g: () => { const s = [rnd(0, 2), rnd(1, 3), rnd(2, 4)]; while (s.length < 6) s.push(s[s.length - 1] + s[s.length - 2] + s[s.length - 3]); return { s, e: "each term is the sum of the three before it" }; } },
-    /* 18 */ { lv: 3, f: "gapP", g: () => { const o = rnd(0, 3); let x = rnd(1, 12); const s = [x]; for (let i = 0; i < 5; i++) { x += P[o + i]; s.push(x); } return { s, e: `the gaps are the prime numbers ${P[o]}, ${P[o + 1]}, ${P[o + 2]}…` }; } },
-    /* 19 */ { lv: 3, f: "digit", g: () => { let x = rnd(11, 40); const s = [x]; const ds = v => String(v).split("").reduce((a, c) => a + +c, 0); for (let i = 0; i < 5; i++) { x += ds(x); s.push(x); } return { s, e: "add the sum of its digits to each number, so 23 becomes 23 + 2 + 3 = 28" }; } },
-    /* 20 */ { lv: 3, f: "fib", n: 5, g: () => { const s = [rnd(1, 2), rnd(2, 3)]; while (s.length < 6) s.push(s[s.length - 1] * s[s.length - 2]); return { s, e: "each term is the product of the two before it" }; } },
-    /* 21 */ { lv: 3, f: "mulAdd", g: () => { let x = rnd(1, 4); const s = [x]; for (let i = 1; i <= 5; i++) { x = x * 2 + i; s.push(x); } return { s, e: "double, then add 1, then 2, then 3, and so on" }; } },
-    /* 22 */ { lv: 1, f: "pow", g: () => { const k = rnd(1, 3); return { s: [0, 1, 2, 3, 4, 5].map(i => (i + k) * (i + k + 1)), e: `a number times the next one: ${k}×${k + 1}, ${k + 1}×${k + 2}, ${k + 2}×${k + 3}…` }; } },
-    /* 23 */ { lv: 0, f: "pair", n: 5, g: () => { const a = rnd(1, 20), d = rnd(2, 9); return { s: [0, 0, 1, 1, 2, 2].map(i => a + d * i), e: `each number appears twice, then add ${d}` }; } },
+    /* 14 */ { lv: 1, f: "grow", g: () => { const x0 = rnd(1, 9), st = rnd(1, 2); let x = x0; const s = [x]; for (let i = 0; i < 5; i++) { const k = i + st; x += i % 2 ? -k : k; s.push(x); } return { s: s.map(v => v + 10), e: `+${st}, −${st + 1}, +${st + 2}… and so on` }; } },
+    /* 15 */ { lv: 2, f: "inter", n: 7, g: () => { const a = rnd(2, 12), d = rnd(3, 9), b = rnd(1, 3), r = 2; const s = []; for (let i = 0; i < 8; i++) s.push(i % 2 ? b * r ** ((i - 1) / 2) : a + d * (i / 2)); return { s, e: `two series take turns: +${d} and ×2` }; } },
+    /* 16 */ { lv: 2, f: "gapsq", g: () => { const k = rnd(1, 2); let x = rnd(1, 10); const s = [x]; for (let i = 0; i < 5; i++) { x += (i + k) ** 2; s.push(x); } return { s, e: `the gaps are squares: ${k * k}, ${(k + 1) ** 2}, ${(k + 2) ** 2}…` }; } },
+    /* 17 */ { lv: 2, f: "fib", n: 5, g: () => { const s = [rnd(0, 2), rnd(1, 3), rnd(2, 4)]; while (s.length < 6) s.push(s[s.length - 1] + s[s.length - 2] + s[s.length - 3]); return { s, e: "add the last three numbers" }; } },
+    /* 18 */ { lv: 3, f: "gapP", g: () => { const o = rnd(0, 3); let x = rnd(1, 12); const s = [x]; for (let i = 0; i < 5; i++) { x += P[o + i]; s.push(x); } return { s, e: `the gaps are primes: ${P[o]}, ${P[o + 1]}, ${P[o + 2]}…` }; } },
+    /* 19 */ { lv: 3, f: "digit", g: () => { let x = rnd(11, 40); const s = [x]; const ds = v => String(v).split("").reduce((a, c) => a + +c, 0); for (let i = 0; i < 5; i++) { x += ds(x); s.push(x); } return { s, e: "add its own digits: 23 + 2 + 3 = 28" }; } },
+    /* 20 */ { lv: 3, f: "fib", n: 5, g: () => { const s = [rnd(1, 2), rnd(2, 3)]; while (s.length < 6) s.push(s[s.length - 1] * s[s.length - 2]); return { s, e: "multiply the last two numbers" }; } },
+    /* 21 */ { lv: 3, f: "mulAdd", g: () => { let x = rnd(1, 4); const s = [x]; for (let i = 1; i <= 5; i++) { x = x * 2 + i; s.push(x); } return { s, e: "double, then add 1, 2, 3 and so on" }; } },
+    /* 22 */ { lv: 1, f: "pow", g: () => { const k = rnd(1, 3); return { s: [0, 1, 2, 3, 4, 5].map(i => (i + k) * (i + k + 1)), e: `number × next: ${k}×${k + 1}, ${k + 1}×${k + 2}, ${k + 2}×${k + 3}…` }; } },
+    /* 23 */ { lv: 0, f: "pair", n: 5, g: () => { const a = rnd(1, 20), d = rnd(2, 9); return { s: [0, 0, 1, 1, 2, 2].map(i => a + d * i), e: `each number twice, then +${d}` }; } },
   ];
   if (round === 0 || !makeSeries.h) makeSeries.h = [];
   const H = makeSeries.h, last = H[H.length - 1];
@@ -87,8 +87,9 @@ G({
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // the hop over each pair of numbers; a hint or the answer writes the step on it
     const HOP = '<em class="hop"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M7 23C25-5 75-5 93 23"/></svg><i></i></em>';
-    const step = (a, b, ratio) => ratio && a ? "×" + fmtR(b / a) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
+    const step = (a, b, ratio) => ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
     const hops = (s, ratio, last, delay) => { eq.classList.add("steps"); $$(".hop i", eq).forEach((el, k) => { if (k >= s.length - 1) return; el.textContent = step(s[k], s[k + 1], ratio); if (last) el.className = k === s.length - 2 ? last : ""; FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * delay, fill: "backwards" }); }); };
+    const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
     function showHint() {
       if (locked || hint >= 3) return; hint++; SFX.p("series.hint", hint);
       const H = SHINT[cur.k] || SHINT[0], s = cur.shown;
@@ -96,7 +97,7 @@ G({
         if (H.show === "split") $$(".n", eq).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga"));
         else hops(s, H.show === "ratio", "", 50);
       }
-      const say = x => typeof x === "function" ? x(cur) : x, txt = hint === 1 ? say(H.a) : hint === 2 ? say(H.b) : `The rule: ${cur.e}.`;
+      const say = x => typeof x === "function" ? x(cur) : x, txt = hint === 1 ? say(H.a) : hint === 2 ? say(H.b) : ruleLine(cur.e);
       sayAsk(ee, `<i>Hint ${hint} of 3</i> ${txt}`); FX.a(ee.lastElementChild, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
       eh.textContent = hint >= 3 ? "No more hints" : "Another hint"; eh.disabled = hint >= 3; if (!matchMedia("(pointer:coarse)").matches) ea.focus({ preventScroll: true });
     }
@@ -113,7 +114,7 @@ G({
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true;
-      sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, "Rule: " + cur.e + ".");
+      sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, ruleLine(cur.e));
       const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$(".n", eq), st = FX.ok() ? 200 : 0;
       if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
       else { hops(sq, H.show === "ratio", "fin", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
@@ -126,32 +127,32 @@ G({
   }
 });
 
-// Series hints per rule type: what to show under the numbers, a general strategy, then a sharper nudge
+// Series hints per rule type: what to show over the numbers, a general strategy, then a sharper nudge. Each fits two lines
 const SHINT = [
-  { show: "diff", a: "Look at how much each number changes by. The gaps are shown under the numbers.", b: "The gap is the same every time. Add it to the last number." },
-  { show: "ratio", a: "The numbers grow fast, so try dividing each one by the one before it.", b: "Each number is the one before multiplied by the same amount." },
-  { show: "diff", a: "Look at the gaps between the numbers. They aren't equal, but they follow a pattern.", b: "The gaps themselves go up by the same amount each step. Work out the next gap first." },
-  { show: "diff", a: "The gaps grow by 2 each time. That is a sign of square numbers.", b: "Compare the numbers with the squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Is there a constant difference?" },
-  { show: null, a: "Try combining two neighbouring numbers to make the next one.", b: "Add the last two numbers together." },
-  { show: "split", a: "Look at every other number. The underlines split the sequence into two groups.", b: c => `Two separate sequences are taking turns. The next number continues the ${c.shown.length % 2 ? "second" : "first"} group.` },
-  { show: "ratio", a: c => c.e.startsWith("triple") ? "Each number is roughly triple the one before. Check how far off exact tripling it is." : "Each number is roughly double the one before. Check how far off exact doubling it is.", b: c => `${c.e.startsWith("triple") ? "Triple" : "Double"} the previous number, then add or subtract the same small amount every time.` },
-  { show: "diff", a: "The steps alternate between two different kinds of move.", b: "One step adds a fixed amount, the next multiplies. Which kind comes next?" },
-  { show: null, a: "None of these numbers follow an equal step. Think about a famous list of special numbers.", b: "Prime numbers: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43. Is a constant added to each?" },
-  { show: "diff", a: "The gaps grow very quickly. Think about powers of whole numbers.", b: "Compare with the cubes 1, 8, 27, 64, 125, 216, 343, 512, 729." },
-  { show: "ratio", a: "Divide each number by the one before it. The multipliers are shown under the numbers.", b: "The multiplier goes up by one each step. Use the next multiplier on the last number." },
+  { show: "diff", a: "How much does each number change by?", b: "The gap is the same every time. Add it once more." },
+  { show: "ratio", a: "They grow fast. Divide each number by the one before.", b: "Multiply by the same amount every time." },
+  { show: "diff", a: "The gaps aren't equal, but they follow a pattern.", b: "The gaps go up by the same amount. Find the next gap." },
+  { show: "diff", a: "The gaps grow by 2 each time: a sign of squares.", b: "Compare with the squares 1, 4, 9, 16, 25, 36, 49…" },
+  { show: null, a: "Combine two neighbours to make the next one.", b: "Add the last two numbers together." },
+  { show: "split", a: "Look at every other number. Two groups take turns.", b: c => `Two series take turns. The ${c.shown.length % 2 ? "second" : "first"} group is next.` },
+  { show: "ratio", a: c => `Each is about ${c.e.startsWith("triple") ? "triple" : "double"} the last. How far off is it?`, b: c => `${c.e.startsWith("triple") ? "Triple" : "Double"} it, then add or subtract the same amount.` },
+  { show: "diff", a: "Two different kinds of step take turns.", b: "One step adds, the next multiplies. Which is next?" },
+  { show: null, a: "No equal steps. Think of a famous list of numbers.", b: "Primes: 2, 3, 5, 7, 11, 13, 17… Is a constant added?" },
+  { show: "diff", a: "The gaps grow very fast. Think of powers.", b: "Compare with the cubes 1, 8, 27, 64, 125, 216, 343…" },
+  { show: "ratio", a: "Divide each number by the one before it.", b: "The multiplier goes up by one each step." },
 ];
 SHINT.push(
-  /* 11 */ { show: "ratio", a: "The numbers shrink. Try dividing each one by the one after it.", b: "Each number is the one before divided by the same amount." },
-  /* 12 */ { show: "diff", a: "Look at the gaps. They take turns between two values.", b: "The steps alternate: add one fixed amount, then subtract another. Which comes next?" },
-  /* 13 */ { show: "diff", a: "Look at the gaps between the numbers. How does each gap relate to the one before?", b: "Each gap is the previous gap multiplied by the same amount." },
-  /* 14 */ { show: "diff", a: "The gaps switch between plus and minus. Ignore the sign and look at their size.", b: "The size of the step grows by 1 each time, and the direction flips." },
-  /* 15 */ { show: "split", a: "Look at every other number. The underlines split the sequence into two groups.", b: c => `One group adds a fixed amount, the other doubles. The next number continues the ${c.shown.length % 2 ? "second" : "first"} group.` },
-  /* 16 */ { show: "diff", a: "Look at the gaps between the numbers. Do they look familiar?", b: "The gaps are square numbers: 1, 4, 9, 16, 25, 36. Find the next square gap." },
-  /* 17 */ { show: null, a: "Try combining several earlier numbers to make the next one.", b: "Add the last three numbers together." },
-  /* 18 */ { show: "diff", a: "The gaps aren't equal and don't grow evenly. Think about a famous list of special numbers.", b: "The gaps are prime numbers: 2, 3, 5, 7, 11, 13, 17, 19. What is the next prime gap?" },
-  /* 19 */ { show: "diff", a: "The gaps jump around. Look at the digits of each number and compare with the gap that follows.", b: "Each gap equals the sum of the digits of the number before it." },
-  /* 20 */ { show: "ratio", a: "The numbers explode in size. Try combining the two numbers before each one.", b: "Multiply the last two numbers together." },
-  /* 21 */ { show: "ratio", a: "Each number is roughly double the one before. Check how far off exact doubling it is.", b: "Double the previous number, then add an amount that grows by 1 each step." },
-  /* 22 */ { show: "diff", a: "The gaps grow by 2 each time. Try writing each number as a product.", b: "Each number is a whole number times the next one: 2 = 1×2, 6 = 2×3, 12 = 3×4…" },
-  /* 23 */ { show: "diff", a: "Some numbers repeat. Look at them in pairs.", b: "Each number is written twice, then the sequence moves on by the same step." },
+  /* 11 */ { show: "ratio", a: "They shrink. Divide each number by the one after it.", b: "Divide by the same amount every time." },
+  /* 12 */ { show: "diff", a: "The gaps take turns between two values.", b: "Add one amount, then subtract another. Which is next?" },
+  /* 13 */ { show: "diff", a: "How does each gap relate to the gap before it?", b: "Each gap is the last gap times the same amount." },
+  /* 14 */ { show: "diff", a: "The gaps switch between plus and minus. See their size.", b: "The step grows by 1 each time and its sign flips." },
+  /* 15 */ { show: "split", a: "Look at every other number. Two groups take turns.", b: c => `One adds, the other doubles. The ${c.shown.length % 2 ? "second" : "first"} group is next.` },
+  /* 16 */ { show: "diff", a: "Look at the gaps. Do they look familiar?", b: "The gaps are squares: 1, 4, 9, 16, 25, 36…" },
+  /* 17 */ { show: null, a: "Combine several earlier numbers to make the next.", b: "Add the last three numbers together." },
+  /* 18 */ { show: "diff", a: "The gaps grow unevenly. Think of a famous list.", b: "The gaps are primes: 2, 3, 5, 7, 11, 13, 17…" },
+  /* 19 */ { show: "diff", a: "Compare each number's digits with the gap after it.", b: "Each gap is the sum of the digits before it." },
+  /* 20 */ { show: "ratio", a: "They explode in size. Combine two neighbours.", b: "Multiply the last two numbers together." },
+  /* 21 */ { show: "ratio", a: "Each is about double the last. How far off is it?", b: "Double it, then add an amount that grows by 1." },
+  /* 22 */ { show: "diff", a: "The gaps grow by 2. Write each number as a product.", b: "A number times the next: 2 = 1×2, 6 = 2×3, 12 = 3×4…" },
+  /* 23 */ { show: "diff", a: "Some numbers repeat. Look at them in pairs.", b: "Each number comes twice, then the same step." },
 );

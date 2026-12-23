@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Matrix: the rule, shown after an answer. drawRule() makes room at the right of the grid for a tag on every row: the shape, the number,
    the color bars and the filled or hollow squares that row holds, one sign when they stay the same, three when they change.
-   ruleWords() says the same in one line. Listed by matrix.js.
+   ruleWords() says the same in one line of at most 38 letters. Listed by matrix.js.
 */
 const RULE_SIGN = {
   // three places in a 72 by 20 strip; one sign alone stands in the middle
@@ -32,5 +32,9 @@ function ruleWords(rule) {
   if (of("latin").length) say.push("each " + and(of("latin")) + " once");
   if (of("prog").length) say.push("count steps by one");
   if (of("alt").length) say.push("filled and hollow in turn");
-  const all = say.join(", "); return all && all[0].toUpperCase() + all.slice(1) + ".";
+  const line = l => l && l[0].toUpperCase() + l.slice(1) + ".", full = line(say.join(", "));
+  if (full.length <= 38) return full;
+  // too long for one line: what changes along a row first, then only its names (the tags on the grid show how)
+  if (of("row").length) say.shift();
+  const less = line(say.join(", ")); return less.length <= 38 ? less : line("rows mix " + and(["shape", "count", "color", "fill"].filter(a => ["latin", "prog", "alt"].includes(rule[a]))));
 }
