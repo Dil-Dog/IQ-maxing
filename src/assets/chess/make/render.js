@@ -20,10 +20,10 @@ function sdf(t){const s=P[t],poly=s.prof.map(p=>[p[0],p[1]]);
  if(t==='b'){const q=s.slit,a=q.a*Math.PI/180,c=Math.cos(a),n=Math.sin(a);return(x,y,z)=>{const dx=x-q.x,dy=y-q.y,u=dx*n+dy*c,v=dx*c-dy*n; // u along the cut, v across it
    const cut=box(v,u-1,z,q.w,q.depth,20,.3);return smin(smax(lathe(x,y,z),-cut,.35),Math.hypot(x,y-s.ball[0][1],z)-s.ball[0][2],.3)}}
  if(t==='r')return(x,y,z)=>{const q=s.slots;let d=lathe(x,y,z);const cut=Math.min(box(Math.abs(x)-q.x,y-q.y-6,z,q.w,6,20,.25));d=smax(d,-cut,.4);return d};
- if(t==='q')return(x,y,z)=>{const q=s.crown;let d=lathe(x,y,z);const k=[-1,-.56,0,.56,1],r=Math.hypot(x,z),u=x/Math.max(r,1);let near=9;for(const e of k)near=Math.min(near,Math.abs(u-e)/(Math.abs(e)>.8||Math.abs(u)>.56?.22:.28));
-   const lim=z<-.5?q.y-q.back:q.y-q.dip*Math.pow(Math.min(1,near),1.1); // five points, set out as they are seen
+ if(t==='q')return(x,y,z)=>{const q=s.crown;let d=lathe(x,y,z);const k=[-1,-.5,0,.5,1],r=Math.hypot(x,z),u=x/Math.max(r,1);let near=9;for(const e of k)near=Math.min(near,Math.abs(u-e)/(Math.abs(e)>.8?.32:Math.abs(u)>.5&&e?.18:.25));
+   const up=q.up*(1-Math.min(1,u*u)),lim=z<-.5?q.y-q.back:q.y+up-q.dip*Math.pow(Math.min(1,near),1.1); // five points, set out as they are seen
    if(r>7)d=smax(d,(y-lim)*.5,.3);
-   for(const e of k){const R=q.R,X=R*e*.985,Z=R*Math.sqrt(1-e*e);d=smin(d,Math.hypot(x-X,y-q.y-.6,z-Z)-q.b,.3)}
+   for(const e of k){const R=q.R,X=R*e*.985,Z=R*Math.sqrt(1-e*e);d=smin(d,Math.hypot(x-X,y-q.y-.6-q.up*(1-e*e),z-Z)-q.b,.3)}
    return d};
  if(t==='k')return(x,y,z)=>{const Y=y-s.cross.y,c=Math.max(0,1);let d=lathe(x,y,z);const fl=v=>1.15+.1*Math.abs(v);
    const v=box(x,Y-4,z,1.35+.14*Math.abs(Y-4.6),4.6,1.6,.3),h=box(x,Y-4.7,z,4.5,1.3+.14*Math.abs(x),1.6,.3);return smin(d,Math.min(v,h),.4)};

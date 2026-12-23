@@ -129,3 +129,7 @@ html[data-skin]:not(#x) .ccs .csname{font-weight:700;letter-spacing:0}
 .ccs.pin>.cskey{margin-top:auto}
 /* Ranked: the settings rows share the height that is left above the Play key */
 .ccs.pin>.csrows:has(#rkspec){flex:1 0 auto}.ccs.pin>.csrows:has(#rkspec) .csrow{flex:1 0 44px;max-height:64px}
+/* a short phone: the Play key comes right after the three opponents, their details follow */
+@media (max-height:760px){.ccs.rk.pin>.cskey{order:1}.ccs.rk.pin>.csrows{order:2}}
+/* a long name takes two lines: the ratings still stand in one row */
+.ccs .rkopp em{margin-top:auto}

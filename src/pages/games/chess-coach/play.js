@@ -61,9 +61,9 @@
         for (const row of game.board()) for (const p of row) if (p && p.type !== "k") have[p.color][p.type]++;
         const lostBy = (c, kinds) => [...kinds].flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
         const m = ccMat(game), diff = m.w - m.b;
-        const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns
+        const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns. None yet: which side this is
           const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, rows = ["qrbn", "p"].map(k => lostBy(o, k)).filter(r => r.length);
-          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "");
+          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}</b>`);
         };
         show(you, "#capM"); show(them, "#capT");
       }

@@ -67,7 +67,7 @@ html .cc-play .ccbar{padding:0;min-height:36px}html .cc-play .ccav{width:36px;he
 html .cc-play .ccoach{padding:8px 0}html .cc-play .ccoach p,html .cc-play .ccoach.short p{font-size:15px;line-height:1.35;letter-spacing:0}
 html .cc-play .ccpanel.t2 .ccoach p{font-size:13px;line-height:1.3}
 html .cc-play .vtgl{top:0}
-html .cc-play .ccpanel:not(.t2) .ccoach:not(.alert){align-items:center}html .cc-play .ccpanel:not(.t2) .ccoach:not(.alert) .ctxt{align-self:center}
+html .cc-play .ccoach:not(.alert){align-items:safe center}html .cc-play .ccoach:not(.alert) .ctxt{align-self:safe center}
 html .cc-play .ccoach .row:not(:empty){margin-top:8px}
 html .cc-play .ccmoves{padding:4px 0}
 html .cc-play .ccbtns[inert]{display:none}

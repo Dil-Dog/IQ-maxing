@@ -18,7 +18,7 @@ html:not([data-skin="greek"]) .cc-play .ccbar .clk{font-family:var(--f-wide);fon
 html:not([data-skin="greek"]) .cc-play .ccbar .clk.on{background:var(--disp-bg);box-shadow:var(--disp-sh);color:#F4F4F6}
 html:not([data-skin="greek"]) .cc-play .ccbar .clk.on.low{background:var(--bad);color:#FFF}
 html:not([data-skin="greek"]) .cc-play .ccav{width:40px;height:40px}
-html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .capt svg:not(:has([fill="#fff"],[style*="#ffffff"])){filter:drop-shadow(0 0 .5px #D3D3DA) drop-shadow(0 0 .5px #D3D3DA)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .capt svg:not(:has([fill="#fff"],[style*="#ffffff"])){filter:brightness(2.1) contrast(.9)}
 /* you: your king before the same pale disc as the faces */
 html:not([data-skin="greek"]) .cc-play .ccav.me{border:0;background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.5),transparent),linear-gradient(#D9D9E0,#B3B3BF)}
 html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .ccav.me{background:linear-gradient(#777784,#41414B)}

@@ -12,7 +12,7 @@
 .ccoach-av{flex:none;width:46px;height:46px;border-radius:14px;background:radial-gradient(120% 90% at 50% 15%,#34343B,#0C0C0F 70%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
 .ccoach-av svg{width:88%;height:88%;margin-top:6%}
 .ccface .crest{fill:var(--red)}
-.ccface .eyes path{fill:#FF4A42;filter:drop-shadow(0 0 1.6px #FF2A2A)}
+.ccface .eyes path{fill:#FF5148;filter:drop-shadow(0 0 1.6px #FF2A2A)}
 .ccface .eyes{transform-origin:32px 30.6px;animation:ccblink 6s infinite}
 .ccface .glow{animation:ccglow 3.2s ease-in-out infinite}
 @keyframes ccblink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.12)}}
