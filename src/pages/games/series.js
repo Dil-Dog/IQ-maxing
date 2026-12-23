@@ -108,7 +108,7 @@ G({
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n">${i ? HOP : ""}<u>${x}</u></span>`).join("") + `<span class="n q">${HOP}<u>?</u></span>`; show(); SFX.p("series.deal", cur.shown.length); ea.focus();
+      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q">${HOP}<u>?</u></span>`; show(); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
