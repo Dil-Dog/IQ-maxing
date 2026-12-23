@@ -1,15 +1,16 @@
 /* ABOUT THIS FILE
-   Greek theme: the things you handle in a game, made of real stuff. Crowns: a cast gold crown (drawn in hero-stone.js). Word Logic: words
+   Greek theme: the things you handle in a game, made of real stuff. Crowns: a marble crown with a dark edge (drawn in hero-stone.js). Word Logic: words
    carved in marble tablets that are let into the slab. Digit Span: a bronze axle. N-Back: one slab round words, squares and instruction.
    Listed by play.css.
 */
-/* Crowns: gold on the board and in the rack; the slab of rules is low, so it goes without its band */
+/* Crowns: marble on the board and in the rack, standing free on its slab with a shadow at its foot; the slab of rules is low, so it goes without its band */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue:has(.rules){background:var(--tile)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{display:block;position:relative;background:var(--crown-gold) center/contain no-repeat}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast+svg{display:none}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:94%;height:94%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:86%;height:86%;border-radius:50%;background-color:var(--bad);background-size:88%;box-shadow:0 0 0 2px #fff}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sockets .cast{width:min(100%,60px);aspect-ratio:1;transition:transform .2s,opacity .2s}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:80%;height:80%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:80%;height:80%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.seated:not(.bad)::after{content:"";position:absolute;inset:auto 16% 9%;height:16%;border-radius:50%;background:rgba(15,15,30,.34);box-shadow:none;animation:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sockets .cast{width:min(94%,40px);aspect-ratio:1;transition:transform .2s,opacity .2s}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sockets i:not(.out,.bad){box-shadow:inset 0 3px 0 rgba(31,42,54,.2)!important}
 @media (prefers-reduced-motion:reduce){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{animation:none!important;transition:none!important}}
 /* Word Logic: marble let into the slate, so it lies lower than the keys you tap; the letters are cut */
@@ -19,6 +20,9 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* Digit Span: the flap turns on a bronze axle with two turned knobs */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap::before{left:-16px;right:-16px;border-radius:5px;background:linear-gradient(90deg,#74542A 0 3px,transparent 3px calc(100% - 3px),#74542A calc(100% - 3px)),linear-gradient(#E6C48B 0 3px,#B4884C 3px 62%,#8C6634 62%);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap>.u{box-shadow:0 5px 0 #A99F8A,0 8px 0 rgba(0,0,0,.22)}
+/* the digits it was: marble flaps in the green line of a shown answer; the ones you typed are red clay */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .twice small.ok+.dcells i.y{background:linear-gradient(#F6F2E9 49.5%,#EAE3D4 50%);box-shadow:inset 0 2px 0 #FFFEFA,0 0 0 3px #4FA83A,0 6px 0 #2C7322}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .twice small.ok+.dcells i.y::after{background:#9C917B}
 /* N-Back: the bronze rim goes on round the instruction when that stands under the squares as a strip of its own (one housing, .nbx, needs no help) */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay~.pgrid{box-shadow:inset 2px 0 0 var(--brz),inset -2px 0 0 var(--brz)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay{box-shadow:var(--disp-low)!important}

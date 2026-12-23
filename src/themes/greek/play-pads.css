@@ -3,8 +3,8 @@
    (all nine alike, so nothing marks a place). Lit, the same rosette (dim until then) burns pale in green and light falls on the tiles beside it. On your turn in
    Echo Grid the tiles stand higher and their clay turns bright. Also the lamps that count a pattern, and the Match key. Listed by play.css.
 */
-html[data-skin="greek"][data-scr="game"]:not(#x){--pad:#42241A;--pad-hi:#74432E;--pad-lo:#120B08;--pad-line:#7E4229;--pad-ros:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette.svg}}");--pad-roslit:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-lit.svg}}");--pad-rosup:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-up.svg}}");--padin:6px}
-html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--pad:#371E15;--pad-hi:#5E3525;--pad-lo:#000;--pad-line:#6E381F}
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad:#5A301F;--pad-hi:#96593C;--pad-lo:#1E110B;--pad-line:#A05A38;--pad-ros:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette.svg}}");--pad-roslit:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-lit.svg}}");--pad-rosup:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-up.svg}}");--padin:6px}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--pad:#4A2718;--pad-hi:#7E4830;--pad-lo:#000;--pad-line:#8A4A2C}
 /* a tile at rest: glaze to the edge, a fine painted line inside it, the rosette in the middle */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:not(.lit,.bad){background:var(--pad-ros) center/56% auto no-repeat,var(--pad)!important;box-shadow:inset 0 2px 0 var(--pad-hi),inset 0 0 0 var(--padin) var(--pad),inset 0 0 0 calc(var(--padin) + 1.5px) var(--pad-line),0 4px 0 var(--pad-lo)!important}
 /* your turn: it stands higher, its clay is bright. No pale outline: nine rims read as nine marks */

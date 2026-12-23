@@ -21,8 +21,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .ptr{stroke:var(--glaze);
 html[data-skin="greek"][data-scr="game"]:not(#x) .cboard>.cstrip::before{background:linear-gradient(var(--glaze) 0 2px,transparent 2px calc(100% - 2px),var(--glaze) calc(100% - 2px)) 0 4px/100% calc(100% - 8px) no-repeat,var(--terra);box-shadow:none}
 /* Quick Math: the place for the answer is cut into the glaze */
 html[data-skin="greek"][data-scr="game"]:not(#x) .aslot:not(.ok,.lock){background:var(--glaze-lo)}
-/* Pairs: a fine painted line round the laurel */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .pairs .bk{box-shadow:inset 0 2px 0 var(--pad-hi),inset 0 0 0 5px var(--pad),inset 0 0 0 6.5px var(--pad-line),0 4px 0 #000!important}
 /* carved: every sign on marble has a light lower lip, as a cut has when the light is above */
 html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kform:not([hidden]) .kpad button:not(.fn),.cpad button:not(.flash-bad),.pad:not(.cpad)>button,.tiles span:not(.win,.skp,.used),.sch button:not(.done,.gotit,.bad),.vopts>button:not(.ok,.no),.inkbtns>button){text-shadow:0 1.5px 0 #FFFFFF}
 /* a short phone keeps the rim and gives the room of the band to the game */

@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   Greek theme: Pairs. Cards of red fired clay with a laurel painted on in cream and a fine cream line round it, all exactly alike, lying in a tray of
+   black glaze with a terracotta rim (the same as N-Back's and Echo Grid's). Faces are marble; a found pair stays in color, flat in the tray.
+   Nothing on a back is green, so green is never a hint. The size of the cards: themes/lab/screens/pairs-look.css. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){--card:#9A4B2A;--card-hi:#C97A52;--card-lo:#4E2210;--card-line:rgba(246,221,187,.5)}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--card:#833D20;--card-hi:#AE6440;--card-lo:#3A180A}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk{background:url("data:image/svg+xml,{{svg-url assets/greek/wreath-card.svg}}") center/min(72%,96px) no-repeat,var(--card)!important;border:0!important;border-radius:var(--r-in)!important;box-shadow:inset 0 2px 0 var(--card-hi),inset 0 0 0 5px var(--card),inset 0 0 0 6.5px var(--card-line),0 4px 0 var(--card-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk::after{background:#F6DDBB!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk>:is(.foil,.core){display:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .fr{background:var(--key-bg)!important;border:0!important;border-radius:var(--r-in)!important;box-shadow:inset 0 2px 0 #FFFEFA,0 4px 0 #A99D86!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr.fr{background:#D9D2C2!important;box-shadow:inset 0 2px 0 #B5AB95!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr svg{opacity:1}
+/* small cards: no second line, a larger laurel */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) .bk{background-size:78%,auto!important;box-shadow:inset 0 1.5px 0 var(--card-hi),inset 0 0 0 1.5px var(--card-hi),0 3px 0 var(--card-lo)!important}
+@media (max-width:699px){
+/* the tray, and a rack with a rimmed place for every pair */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.pairs{position:relative;isolation:isolate}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.pairs::before{content:"";position:absolute;z-index:-1;inset:-11px;border-radius:var(--r);background:var(--deck);box-shadow:var(--deck-sh)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .cue .caught i:not(.on){background:#0B0C0F!important;box-shadow:inset 0 0 0 1.5px #6B3A25,inset 0 4px 0 #000!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .cue .caught i>span{background:#F6F2E9!important;box-shadow:0 2px 0 #A99D86!important}
+}
