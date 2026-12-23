@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Points for a right answer: "+4" pops up on the key you pressed and flies into the score, and the run meter in the display's top
-   right corner (a block with x2, x3, x4 on it, bigger each time, over five segments; five right in a row fill it and move it up). Looks: themes/lab/screens/success.css.
+   Points for a right answer: "+4" pops up on the key you pressed and flies into the score, and the run counter in the message strip's
+   right corner: a drum that rolls from ×1 to ×4 over five notches; five right in a row fill them and roll it on. Looks: themes/lab/screens/success.css.
 */
 /* ---------- combo streaks ---------- */
 function floatPts(from, text) {
@@ -20,8 +20,10 @@ function makeCombo(after) {
   const mult = () => n >= 15 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : 1;
   const draw = up => {
     const m = mult(), on = m === 4 ? 5 : n % 5; el.className = "combo m" + m + (n ? " on" : "");
-    eb.textContent = "×" + m; [...es.children].forEach((i, k) => i.className = k < on ? "on" : "");
-    if (up) FX.pop(eb, 1.3, 240);
+    // the drum rolls down to the next number, or back up to ×1
+    if (eb._m !== m) { const old = eb.lastElementChild, u = document.createElement("u"), d = m > (eb._m || 0) ? -100 : 100; eb._m = m; u.textContent = "×" + m; eb.appendChild(u);
+      if (old && FX.ok()) { FX.a(u, [{ transform: `translateY(${d}%)` }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" }); setTimeout(() => old.remove(), 230); } else if (old) old.remove(); }
+    [...es.children].forEach((i, k) => i.className = k < on ? "on" : "");
   };
   draw();
   return {

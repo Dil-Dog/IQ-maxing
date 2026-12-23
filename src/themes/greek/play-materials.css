@@ -38,8 +38,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* displays: everything on them is limestone, the accent is the light green */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.rtgt,.vq.veq,.cue){--ink:var(--tile-ink);--muted:var(--tile-muted);--line:rgba(255,255,255,.18);--red:var(--lime);--red-hi:var(--lime);--bad:#FF9A98;--good:#7BE0A6;background:var(--disp-bg)!important;color:var(--tile-ink)!important;box-shadow:var(--disp-sh)!important;border:0!important;border-radius:var(--r)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.vq.veq,.cue){font-family:"Cinzel",Georgia,serif;font-weight:800}
-/* the question starts under the band, and so does everything a stage or Rotation says */
-@media (min-height:741px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue .cin{padding-top:24px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt .rdeg.say{top:20px}}
+/* the question starts under the band */
+@media (min-height:741px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue .cin{padding-top:24px}}
 @container (max-height:119px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue .cin{padding-top:14px}}
-@media (min-height:621px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) [data-ask]::before{top:23px!important}}
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y){--band:linear-gradient(transparent,transparent)}}

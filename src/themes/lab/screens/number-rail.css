@@ -5,8 +5,8 @@
 */
 .mbox{--rail:linear-gradient(#A3A3AE,#5E5E69 38%,#2C2C33);--s:min(clamp(38px,9.8dvh,92px),calc((min(100vw,520px) - 130px)/(var(--m,2)*1.52 + .3)));justify-content:center;gap:clamp(8px,2.6dvh,22px);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:var(--s);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 html[data-skin="greek"] .mbox{--rail:linear-gradient(#D9B277,#B4884C 34%,#74542A)}
-.qbox.mbox.mbox.mbox{padding-top:40px!important}
-.qbox.mbox>:is(.sum,.ansl){flex:none;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:0 6px;align-items:center;justify-items:center;height:clamp(56px,14dvh,122px)}
+html .mbox{--voice:56px}@media (max-height:740px){html .mbox{--voice:48px;--s:min(8.4dvh,56px,calc((min(100vw,520px) - 130px)/(var(--m,2)*1.52 + .3)))}}.mbox>.sum{margin-top:auto}.mbox>.ansl{margin-bottom:auto}
+.qbox.mbox>:is(.sum,.ansl){flex:1 1 0;min-height:0;max-height:122px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:0 6px;align-items:center;justify-items:center}
 /* the rails run from edge to edge, behind everything */
 .mbox>:is(.sum,.ansl)::before{content:"";position:absolute;left:-7px;right:-7px;top:20%;bottom:20%;border:solid transparent;border-width:0;background:var(--rail) 0 0/100% 7px no-repeat,var(--rail) 0 100%/100% 7px no-repeat;filter:drop-shadow(0 2px 1px rgba(0,0,0,.6))}
 .mbox em{position:relative;font-style:normal;color:var(--q);font-size:min(.72em,46px)}
@@ -16,8 +16,6 @@ html[data-skin="greek"] .aslot:not(.ok,.lock){background:linear-gradient(var(--h
 .aslot u{text-decoration:none}.aslot .mans{color:#FFF!important;font-weight:inherit}
 .aslot:is(.ok,.lock){background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.aslot.lock{z-index:1;position:absolute;grid-area:auto;inset:0 0 6px;height:auto;align-self:stretch;justify-content:flex-start;padding-left:16px;font-size:min(.62em,34px);word-spacing:-.08em}
 .aslot>svg{position:absolute;right:10px;top:10px;width:18px;height:18px}
-/* the answer you gave, struck out, on the "=" side */
-.was{position:absolute;left:0;bottom:-2px;width:calc(50% - 28px);display:flex;align-items:center;justify-content:center;gap:5px;font-size:20px}.was svg{width:14px;height:14px;flex:none}.ansl:has(.was:not(:empty)) em{translate:0 -10px}
 /* ---- Number Hunt: the drum ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin{grid-template-rows:20px minmax(0,1fr) 20px;row-gap:6px;padding:12px 16px}
@@ -37,8 +35,7 @@ html[data-skin="greek"] .hroll{background:#F6F2E9}html[data-skin="greek"] .hroll
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .hdrum{height:calc(100cqh - 22px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin{gap:28px;padding:0 16px}
 }
-@media (max-width:699px) and (max-height:620px){.qbox.mbox>:is(.sum,.ansl){height:64px}.mbox{gap:8px}.qbox.mbox.mbox.mbox{padding-top:30px!important;padding-bottom:6px!important}}
-@media (min-height:741px){html[data-skin="greek"] .cue.drum{--dh:96px}html[data-skin="greek"][data-scr="game"]:not(#m):not(#n) .stage>.qbox.mbox{padding:58px 12px 12px!important}}
-@media (min-height:601px) and (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#m):not(#n) .stage>.qbox.mbox{padding:42px 12px 8px!important}}
+@media (max-width:699px) and (max-height:620px){.mbox{gap:8px}html .mbox{--voice:40px;--s:min(44px,calc((min(100vw,520px) - 130px)/(var(--m,2)*1.52 + .3)))}}
+@media (min-height:741px){html[data-skin="greek"] .cue.drum{--dh:96px}}
 /* a computer: the pad and Skip must fit under it */
-@media (min-width:700px){.qbox.mbox>:is(.sum,.ansl){height:clamp(56px,9.8dvh,110px)}.mbox{--s:min(7.2dvh,78px);gap:12px}}
+@media (min-width:700px){.mbox{--s:min(7.2dvh,78px);gap:12px;min-height:300px}}

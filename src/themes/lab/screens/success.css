@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    How a game says "right", the same way everywhere, all inside 350ms and never holding up the next question: the key you pressed turns green,
    what is on it goes to its place, "+4" pops up on the key and flies into the score, and the display's rim flashes green. A run of right
-   answers fills five segments, then earns a block, x2, x3, x4, bigger each time, and warms the display's rim.
+   answers fills five notches, then rolls the counter on: x2, x3, x4.
    The one rule for answers: right = green with a tick, yours = red with a cross.
    Made in components/combo-streaks.js and FX.lit(), FX.yes() (components/effects.js). A part of play.css, which lists it.
 */
@@ -9,25 +9,16 @@
 .floatpts{position:fixed;z-index:60;pointer-events:none;padding:1px 12px 0;border-radius:12px;background:#11804B;color:#FFF;box-shadow:0 0 0 3px #FFF,0 5px 10px rgba(23,23,40,.35);font:900 26px/36px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}
 html[data-theme="dark"] .floatpts{box-shadow:0 0 0 3px #17171B,0 5px 10px rgba(0,0,0,.5)}
 .plate,.rot{position:relative}
-html .stage .plate:has(>.combo){overflow:visible}
-.combo{position:absolute;z-index:3;top:10px;right:10px;display:grid;justify-items:end;gap:9px;opacity:0;pointer-events:none;color:var(--q)}
-.combo.on{opacity:1}
-.combo b{box-sizing:border-box;padding:0 8px;border-radius:8px;background:linear-gradient(#FFF,#ECECF0);color:#17171B;box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 6px 7px rgba(0,0,0,.45);font:900 20px/30px var(--f-wide)!important;font-variation-settings:"wdth" 112;letter-spacing:-.03em;transform-origin:100% 0}
-.combo.m3 b{font-size:24px!important;line-height:36px!important}.combo.m4 b{padding:0 10px;font-size:29px!important;line-height:43px!important;background:linear-gradient(transparent,rgba(0,0,0,.08)),var(--red-fill,var(--red));color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 color-mix(in srgb,var(--red) 62%,#000),0 6px 7px rgba(0,0,0,.45)}
-html[data-skin="greek"] .combo.m4 b{background:#3E9B2F;box-shadow:inset 0 2px 0 #62B64F,0 3px 0 #225C19}
-.combo span{display:flex;gap:3px}.combo i{width:9px;height:6px;border-radius:2px;background:rgba(255,255,255,.2)}.combo i.on{background:var(--q-ok)}
-/* the first five: a quiet row in the gap over the display */
-.combo.m1{top:-9px;right:2px;gap:0}.combo.m1 b{display:none}.combo.m1 i{height:5px;background:rgba(120,120,135,.28)}.combo.m1 i.on{background:var(--good)}
-/* Quick Math has no question line: the meter stands in that place, in one row */
-.mbox>.combo,.mbox>.combo.m1{top:9px;right:12px;display:flex;flex-direction:row-reverse;align-items:center;min-height:30px}.mbox>.combo.m1 i:not(.on){background:rgba(255,255,255,.2)}.mbox>.combo.m1 i.on{background:var(--q-ok)}.mbox>.combo.m4 b{font-size:25px!important;line-height:36px!important}
-/* the warmer the run, the warmer the rim */
-:is(.plate:has(>.combo.on:not(.m1)),.rot:has(>.combo.on:not(.m1)) .rtgt)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--red) var(--warm,45%),#34343C)}
-:is(.plate:has(>.combo.m3),.rot:has(>.combo.m3) .rtgt){--warm:72%}:is(.plate:has(>.combo.m4),.rot:has(>.combo.m4) .rtgt){--warm:100%}
-/* the block needs the corner: the question moves over to the left */
-@media (max-width:699px){html.lay-d[data-scr="game"]:not([data-x]) .stage :is([data-ask]:has(>.combo.on:not(.m1)),.rot:has(>.combo.on:not(.m1)) [data-ask])::before{text-align:left;left:16px}}
-@media (min-height:621px){html[data-skin="greek"] .combo:not(.m1){top:24px}html[data-skin="greek"] .mbox>.combo.combo{top:21px}html[data-skin="greek"] .mbox>.combo.m4 b{font-size:23px!important;line-height:32px!important}}
+/* the run counter, at home in the strip's right corner: a small drum that rolls on to x2, x3, x4 over five notches that fill */
+.combo{position:absolute;z-index:3;top:calc(var(--sy) + (var(--voice) - 45px)/2);right:calc(var(--sx) + 9px);width:66px;display:grid;gap:5px;pointer-events:none;color:var(--q)}
+.combo b{position:relative;display:block;height:34px;overflow:hidden;border-radius:7px;background:#0A0A0C;box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(255,255,255,.18);font:900 21px/34px var(--f-wide)!important;font-variation-settings:"wdth" 112!important;letter-spacing:-.02em;text-align:center}
+.combo b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(23,23,27,.5),rgba(23,23,27,.08) 22%,rgba(23,23,27,0) 40%,rgba(23,23,27,0) 66%,rgba(23,23,27,.12) 80%,rgba(23,23,27,.52))}
+.combo u{position:absolute;inset:0;text-decoration:none;background:linear-gradient(#FFF,#ECECF0);color:#17171B}
+.combo.m1 u{background:#3A3A43;color:#C9C9D2}.combo.m4 u{background:var(--red-fill,var(--red));color:#FFF}
+.combo span{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.combo i{height:6px;border-radius:2px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.combo i.on{background:var(--q-ok);box-shadow:none}
+.say:is(.ok,.no)~.combo i.on,.rot:has(.rdeg)>.combo i.on{background:#FFF}
 /* Greek: the same things in marble and the stone green */
-html[data-skin="greek"] .combo:not(.m4) b{background:#F6F2E9;color:#1F2A36;box-shadow:inset 0 2px 0 #FFFDF8,0 3px 0 #A99F8A}html[data-skin="greek"] .floatpts{background:#2F7A22;box-shadow:0 0 0 3px #FFFDF8,0 5px 0 rgba(31,42,54,.25)}html[data-skin="greek"] .fxedge{box-shadow:inset 0 0 0 5px #4FA83A}
+html[data-skin="greek"] .combo b{box-shadow:0 0 0 2px var(--brz-lo,#74542A)}html[data-skin="greek"] .combo b::after{background:linear-gradient(rgba(31,42,54,.3) 3px,transparent 3px calc(100% - 4px),rgba(31,42,54,.3) 0)}html[data-skin="greek"] .combo:is(.m2,.m3) u{background:#F6F2E9;color:#1F2A36}html[data-skin="greek"] .combo.m1 u{background:#5B6F82;color:#F6F1E6}html[data-skin="greek"] .combo.m4 u{background:#3E9B2F}html[data-skin="greek"] .floatpts{background:#2F7A22;box-shadow:0 0 0 3px #FFFDF8,0 5px 0 rgba(31,42,54,.25)}html[data-skin="greek"] .fxedge{box-shadow:inset 0 0 0 5px #4FA83A}
 html .ropts button.ok .rtag{background:#FFF;color:#11804B}
 /* a pressed key that was right: green, whatever is on it turns white */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.gotit,.sch button.gotit){background:#11804B!important;color:#FFF!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0A5230!important;transform:translateY(2px)!important;transition:none!important}
@@ -46,4 +37,4 @@ button.no{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .mx .tile.won{z-index:4;box-shadow:inset 0 0 0 3px var(--good)!important}.mx:has(.won){position:relative;z-index:1}
 /* Sudoku: a wrong number has a small cross in its corner too */
 .sd .c.wrong::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;background:linear-gradient(45deg,transparent 40%,currentColor 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,currentColor 40% 60%,transparent 60%)}
-@media (max-width:699px) and (max-height:620px){.combo{top:7px;right:7px;gap:7px}.combo b{font-size:16px!important;line-height:24px!important}.combo.m3 b{font-size:18px!important;line-height:27px!important}.combo.m4 b{font-size:21px!important;line-height:31px!important}.combo.m1{top:-6px}.combo.m1 i{height:4px}.mbox>.combo,.mbox>.combo.m1{top:5px;min-height:22px;gap:7px}.mbox>.combo.combo.combo b{font-size:16px!important;line-height:22px!important}:is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{top:5px;right:5px;width:18px;height:18px;background-size:11px,auto}}
+@media (max-width:699px) and (max-height:620px){.combo{top:calc(var(--sy) + (var(--voice) - 34px)/2);width:54px;gap:4px}.combo b{height:25px;font-size:16px!important;line-height:25px!important}.combo i{height:5px}:is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{top:5px;right:5px;width:18px;height:18px;background-size:11px,auto}}

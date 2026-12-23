@@ -15,7 +15,6 @@ html[data-skin="greek"] .rtab .tk{stroke:#B8C5D0}html[data-skin="greek"] .rtab .
 .rtab .rptr{z-index:2}.rtab .ptr{fill:var(--q-now)}
 .rtab .arc{fill:none;stroke:#1FAA69;stroke-width:6;opacity:0}.rtab .arc.on{opacity:1}html[data-skin="greek"] .rtab .arc{stroke:#58B846}
 .rtgt:has(.arc.on) .ptr{fill:#FFF}
-html .rtgt .rdeg.say{top:3px}
 /* the blocks: light from straight above. White on the table and on a right answer, graphite on the keys */
 html:not([data-skin="greek"]) .ropts{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.35)}
 html:not([data-skin="greek"]) .rtgt,html[data-theme="dark"]:not([data-skin="greek"]) .ropts,html:not([data-skin="greek"]) .ropts button.ok{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.5)}
@@ -26,12 +25,11 @@ html[data-scr="game"]:not(#m) .rot rect{stroke:none}
 html:not([data-skin="greek"]) .rot :is(.spin,.rturn)>svg{filter:drop-shadow(var(--sx) var(--sy) 2px var(--bs))}html:not([data-skin="greek"]) .rturn>.rring{filter:none}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .ropts button.ok rect{fill:#FFF}html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .ropts button:is(.ok,.no) rect{fill:var(--blk)}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--voice) + 11px) 0 16px;box-sizing:border-box}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--sy) + var(--voice) + 12px) 0 18px;box-sizing:border-box}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtab{height:100%}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:clamp(96px,18.4dvh,158px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{height:100%;scale:1.1}
 }
-@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"][data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding-top:calc(var(--voice) + 30px)}html[data-skin="greek"] .rtgt .rdeg.say{top:20px}}
 @media (max-width:699px) and (max-height:620px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--voice) + 11px) 0 13px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:92px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--sy) + var(--voice) + 7px) 0 13px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:92px}
 }

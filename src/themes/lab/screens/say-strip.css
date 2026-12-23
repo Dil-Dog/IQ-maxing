@@ -1,0 +1,26 @@
+/* ABOUT THIS FILE
+   The message strip: the top of every question's display, always the same height, so nothing under it ever moves. It holds the question
+   (17px), and after an answer the verdict (20px) with its reason (16px) on a green or red ground. Written by sayAsk() and sayVerdict()
+   (pages/games/question-box.js), or by data-ask on the display itself (Ink, Rotation: the ::before is in play-plates.css).
+   A display sets --voice (the strip's height); --sx and --sy are the width of its frame. A part of question-box.css, which lists it.
+*/
+html{--voice:68px;--sx:5px;--sy:5px;--say-bg:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.055));--say-sh:inset 0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.1);--say-ok:linear-gradient(#13804B,#0E6B40);--say-no:linear-gradient(#A92028,#93181F)}
+html[data-skin="greek"]{--sx:2px;--sy:18px;--say-bg:linear-gradient(rgba(0,0,0,.17),rgba(0,0,0,.17));--say-sh:inset 0 -2px 0 rgba(0,0,0,.2);--say-ok:linear-gradient(#2F7A22,#2F7A22);--say-no:linear-gradient(#A32C28,#A32C28)}
+.qbox>.say{position:relative;z-index:2;flex:0 0 var(--voice);height:var(--voice);margin:calc(var(--sy) - var(--py)) calc(var(--sx) - var(--px)) 0}
+html .say{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;font:500 17px/22px var(--f-body);letter-spacing:0;color:var(--muted);text-wrap:balance}
+html :is(.qbox,.rtgt) .say{box-sizing:border-box;padding:0 14px;border-radius:7px 7px 0 0;background:var(--say-bg);box-shadow:var(--say-sh);color:#EDEDF1!important}
+html[data-skin="greek"] :is(.qbox,.rtgt) .say{border-radius:0}
+html :is(.qbox,.rtgt) .say.ok{background:var(--say-ok)}html :is(.qbox,.rtgt) .say.no{background:var(--say-no)}
+html[data-scr="game"] .stage .say span{color:inherit!important}
+html .say>b{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:20px;line-height:24px;letter-spacing:-.01em}
+html[data-scr="game"] .stage .say>b,html[data-scr="game"] .stage .say.say s{color:#FFF!important}
+html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:16px;line-height:19px;text-wrap:balance}
+.say svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.say span>i{font-style:normal;font-weight:700;color:inherit;margin-right:4px}
+/* games with a run counter in the strip's right corner (success.css): the words stand on the left */
+html .qbox:has(>.combo)>.say,html .rot:has(>.combo) .say{align-items:flex-start;text-align:left;padding-right:88px}
+/* Rotation's verdict lies over the question */
+.rtgt .rdeg.say{position:absolute;z-index:2;left:var(--sx);right:var(--sx);top:var(--sy);height:var(--voice)}
+@media (max-height:740px){html{--voice:64px}html .say>b{font-size:18px;line-height:21px}html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:15px;line-height:17px}}
+@media (max-height:620px){html{--voice:46px}html[data-skin="greek"]{--sy:2px}html :is(.qbox,.rtgt) .say{font-size:15px;line-height:18px;padding:0 10px;gap:0}html .say>b{font-size:15px;line-height:16px}.say svg{width:14px;height:14px}
+html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage .say span:has(>i){font-size:13px;line-height:14px}}
