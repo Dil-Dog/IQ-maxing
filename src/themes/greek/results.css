@@ -82,3 +82,4 @@ html[data-skin]:not(#x):not(#y) .rkeys .btn{min-height:50px;padding:0 12px 4px;f
 html[data-skin]:not(.kb):not(#x):not(#y) .rpage :is(.btn,.rnext):focus{outline:none!important}
 html[data-skin].kb:not(#x) .rnext:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @include themes/greek/results-small.css
+@include themes/greek/six-medals.css

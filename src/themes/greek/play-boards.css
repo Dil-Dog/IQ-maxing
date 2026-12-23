@@ -9,9 +9,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile.q{background:var(--side)!important;color:var(--lime)!important;border:2px dashed var(--lime)!important}
 /* while you read the digits, the keys are only outlines */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden]{opacity:1!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden] :is(.kpad button,.btn){background:none!important;box-shadow:var(--off-sh)!important;color:color-mix(in srgb,var(--muted) 55%,transparent)!important}
-/* Word Logic: words cut into the slab */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w:not(.q){background:rgba(255,255,255,.07)!important;border:0!important;box-shadow:none!important;color:var(--tile-ink)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w.q:not(.ok,.no){background:none!important;border:2px dashed var(--lime)!important;color:var(--lime)!important}
+/* Word Logic: "as" between the two pairs (its tablets: play-props.css) */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:15px;color:var(--tile-muted)!important}
 /* Cube Fold: the net is cut from the same marble as the cubes */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .cf.n{fill:#F6F2E9;stroke:#B3A78F;stroke-width:1.6;stroke-dasharray:7 5}

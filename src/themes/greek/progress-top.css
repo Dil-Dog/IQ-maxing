@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: the look of the top of Progress (progress-top.js): the scene from edge to edge, the marble tablet, the colonnade
+   Greek theme: the look of the top of Progress (progress-top.js): the scene from edge to edge, the marble course under it, the colonnade
    of six skills and the totals above the calendar. Listed by progress.css.
 */
 html[data-skin]:not(#x):not(#y) .prog.gktop{gap:0}
@@ -15,13 +15,14 @@ html[data-skin]:not(#x) .gkdays p{margin:0;font:800 64px/56px "Cinzel",Georgia,s
 html[data-skin]:not(#x) .gkdays i{font-style:normal;font-weight:500;margin:0 .04em;opacity:.8}
 html[data-skin]:not(#x) .gkdays span{opacity:.8}
 html[data-skin]:not(#x) .gkdays small{display:block;margin-top:2px;font:600 16px/20px var(--f-body)}
-/* the tablet leans on the foot of the hill */
-html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 9H13V1.500H4.500V6H9V4M13 9H16' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:-14px 0 0;padding:26px 16px 18px;border-radius:12px;background:var(--mb) 0 8px/16px 10px round no-repeat,#F6F2E9;color:#1F2A36;box-shadow:inset 0 2px 0 #FFFDF8,0 5px 0 #BFB49E}
+/* the hill stands on a course of marble that runs from edge to edge, with the answer cut into it */
+html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 9H13V1.500H4.500V6H9V4M13 9H16' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:0 -16px;padding:34px 16px 22px;background:var(--mb) 0 11px/16px 10px round no-repeat,linear-gradient(#FFFDF8 0 4px,#DDD4C2 4px 6px,transparent 6px),#F6F2E9;color:#1F2A36;box-shadow:0 5px 0 #BFB49E,0 9px 0 rgba(31,42,54,.12)}
+html[data-skin][data-theme="dark"]:not(#x) .gktablet{background-color:#E4DCCB;box-shadow:0 5px 0 #978B73,0 9px 0 rgba(0,0,0,.3)}
 html[data-skin]:not(#x):not(#y) .gktablet h3{margin:0;font-size:30px;line-height:31px;text-transform:uppercase;text-shadow:0 1px 0 #fff}
 html[data-skin]:not(#x) .gktablet p{margin:8px 0 0;font-size:17px;line-height:23px;color:#4D4636;text-wrap:pretty}
 html[data-skin]:not(#x) .gktablet p b{color:#1F2A36}
 /* six skills: one colonnade on one step. A column is as tall as its level */
-html[data-skin]:not(#x):not(#y) .gktop .plab{margin:22px 0 0}
+html[data-skin]:not(#x):not(#y) .gktop .plab{margin:30px 0 0}
 html[data-skin]:not(#x):not(#y) .gktop .pskills{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:10px 0 28px}
 html[data-skin]:not(#x) .gktop .pskills::before{content:"";position:absolute;top:140px;left:-4px;right:-4px;height:8px;border-radius:2px;background:#E9E3D6;box-shadow:0 5px 0 #BFB49E}
 html[data-skin]:not(#x):not(#y) .gktop .psk{display:flex;flex-direction:column;align-items:center;gap:0;min-height:0;padding:0!important;border:0!important;border-radius:8px;background:none!important;box-shadow:none!important;text-align:center}
@@ -40,4 +41,4 @@ html[data-skin]:not(#x) .gktop .psk .trarw{width:9px;height:9px;margin:0}
 /* the totals, over the calendar */
 html[data-skin]:not(#x):not(#y) .gktop .ptiles{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}
 html[data-skin]:not(#x):not(#y) .gktop :is(.heat,#norms){margin:0 0 16px}
-@media (min-width:900px){html[data-skin]:not(#x):not(#y) .gktop .sisy{margin:0;border-radius:16px;overflow:hidden;max-width:640px}html[data-skin]:not(#x) .gktablet{max-width:608px}html[data-skin]:not(#x):not(#y) .gktop .pskills{max-width:640px}}
+@media (min-width:900px){html[data-skin]:not(#x):not(#y) .gktop .sisy{margin:0;border-radius:12px 12px 0 0;overflow:hidden;max-width:640px}html[data-skin]:not(#x) .gktablet{margin:0;box-sizing:border-box;max-width:640px;border-radius:0 0 4px 4px}html[data-skin]:not(#x):not(#y) .gktop .pskills{max-width:640px}}

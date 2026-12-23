@@ -39,6 +39,7 @@ html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:var(--c-blue)!imp
 @media (max-width:899px){
 html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,-30px 76%!important}
 html[data-skin]:not(#x):not(#y) .h2x.six .h2inst{height:238px;background-size:auto,116% auto!important;background-position:0 0,-26px 100%!important}
+@media (min-height:800px) and (max-width:899px){html.lay-d[data-skin]:not(#x):not(#y) .h2x.six .picks{grid-template-rows:none!important;grid-auto-rows:148px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x.six .pk{min-height:0;height:auto}}
 html[data-skin]:not(#x):not(#y) .h2x .brx{margin-top:0!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks{grid-auto-rows:minmax(118px,auto)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks .pk{aspect-ratio:auto;min-height:0}

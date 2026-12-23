@@ -16,3 +16,4 @@ html[data-skin]:not(#x):not(#y) .prog .pmore{right:16px}
 html[data-skin]:not(#x):not(#y) #sheet .fph h3,html[data-skin]:not(#x):not(#y) #sheet .ptl{margin-left:0}
 html[data-skin]:not(#x):not(#y):not(#z) #sheet *{font-variant-numeric:lining-nums tabular-nums!important}
 @include themes/greek/progress-top.css
+@include themes/greek/progress-games.css

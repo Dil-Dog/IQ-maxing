@@ -11,3 +11,4 @@ html[data-skin]:not(#x) .cc-rev :is(.ccard,.cckeys,.cclesl,.ccoach.rv){box-shado
 html[data-skin]:not(#x) .rvlr{background:none!important;box-shadow:none!important;border-radius:0!important}
 html[data-skin]:not(#x) .cc-step .ccbwrap{margin-bottom:0}
 html[data-skin][data-theme="dark"]:not(#x) .cc-step .ccseg button[aria-pressed="true"]{background:#31465C}
+@include themes/greek/chess-pages.css

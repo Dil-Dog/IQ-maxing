@@ -25,6 +25,7 @@ function bigFacts(g, s, r) {
 }
 function bigChartHtml(rs) {
   const played = rs.filter(r => r.s), mv = v => played.filter(r => r.v === v), rest = played.filter(r => r.v !== "up" && r.v !== "down");
+  if (!played.length) return ""; // a save can count rounds without holding any of them
   if (!played.some(r => r.g.id === BIG.id)) {
     const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length;
     BIG.id = (mv("up")[0] || mv("down")[0] || rest.slice().sort((a, b) => n(b) - n(a))[0]).g.id; BIG.i = null;
