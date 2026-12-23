@@ -76,5 +76,5 @@ function progChart(el, s, dir) {
   el.hideTip = hide;
 }
 // one listener for every chart: a tap outside a chart hides its tip
-document.addEventListener("pointerdown", e => $$(".pch").forEach(c => { if (c.hideTip && !c.contains(e.target)) c.hideTip(); }), true);
+document.addEventListener("pointerdown", e => $$(".pch,.bct").forEach(c => { if (c.hideTip && !c.contains(e.target)) c.hideTip(); }), true);
 let pendingNorms = false;

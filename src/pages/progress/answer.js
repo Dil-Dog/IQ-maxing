@@ -16,19 +16,17 @@ function answerText(rs) {
   if (k.level.length) return ["All steady", "No game has moved beyond your normal ups and downs."];
   return ["Still learning <br>your usual", `${VD_NEED} rounds of one game in one mode sets it. After that, this page says when you clearly improve.`];
 }
-// how many of a skill's games moved, and how many are too early to tell
-const skillState = rs => { const k = skillReport(rs); return { up: k.up.length, down: k.down.length, level: k.level.length, open: rs.length - k.up.length - k.down.length - k.level.length, unplayed: rs.every(r => !r.s) }; };
-function skillVerdict(k) {
-  if (k.up && k.down) return ["up", `${k.up} up, ${k.down} down`];
-  if (k.up || k.down) return k.up ? ["up", trArw(true) + plural(k.up, "game") + " up"] : ["down", trArw(false) + plural(k.down, "game") + " down"];
-  return ["", k.level ? "Steady" : k.unplayed ? "Not played" : "Too early"];
+// the game a tile's line belongs to: one that clearly moved, else the one with the most rounds this month
+function skillLead(mine) {
+  const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length, l = mine.filter(r => r.s).sort((a, b) => n(b) - n(a) || vdLast(b.s) - vdLast(a.s));
+  return l.find(r => r.v === "up") || l.find(r => r.v === "down") || l[0];
 }
-// skills that moved come first
+// skills that moved come first; a tile opens the skill's page
 function skillTiles(rs, total) {
-  const all = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return { c, n: mine.length, k: skillState(mine) }; });
-  if (total) all.sort((a, b) => (b.k.up > 0) - (a.k.up > 0) || (b.k.down > 0) - (a.k.down > 0));
-  return `<div class="sktop">${all.map(({ c, n, k }) => {
-    const [cls, say] = total ? skillVerdict(k) : ["", ""];
-    return `<a class="sktile ${cls}" ${total ? `data-jump="skillrows-${c.k}" href="#progress"` : `href="#skill-${c.k}"`}>${catIco(c.k)}<b>${c.name}</b>${total ? `<em>${say}</em>` : `<small>${plural(n, "game")}</small>`}</a>`;
+  const all = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return { c, n: mine.length, k: skillReport(mine), r: skillLead(mine) }; });
+  if (total) all.sort((a, b) => (b.k.up.length > 0) - (a.k.up.length > 0) || (b.k.down.length > 0) - (a.k.down.length > 0));
+  return `<div class="sktop">${all.map(({ c, n, r }) => {
+    const v = r && (r.v === "up" || r.v === "down") ? r.v : "", line = r ? miniTrace(r.g, r.test || r.s) : "";
+    return `<a class="sktile ${v}" href="#skill-${c.k}"><span class="skh">${catIco(c.k)}${line}</span><b>${c.name}${v ? trArw(v === "up") : ""}</b>${v ? `<em>${r.g.name}<span class="sr"> ${v}</span></em>` : `<small>${!total ? plural(n, "game") : r ? r.g.name : "Not played yet"}</small>`}</a>`;
   }).join("")}</div>`;
 }
