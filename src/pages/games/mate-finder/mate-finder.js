@@ -12,16 +12,18 @@ G({
     if (typeof Chess === "undefined") { stage.innerHTML = `<div class="panel"><p>The chess engine didn't load. Check your connection and reopen the page.</p></div>`; return; }
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
-    const r0 = ch.rating; let tries = 0, wins = 0; // this visit: how many puzzles, how many solved
+    const r0 = ch.rating; let tries = 0, wins = 0; const visit = []; // this visit: how many puzzles, how many solved, and what each one did to your rating
     let notes = [], tried = null; // the moves behind the stage's pips, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; // log: this rush so far, true for every puzzle solved
-    const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${ch.rating >= r0 ? "up" : ""}">${ch.rating >= r0 ? "+" : "−"}${Math.abs(Math.round(ch.rating) - Math.round(r0))}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
+    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
-    // Puzzle Rush: a chip for every puzzle of this run on the rack under the board (27 places; a longer run shows its last 26), then the one you are on
+    // Puzzle Rush: a chip for every puzzle of this run on the rail under the board (27 places; a longer run shows its last 26), then the one you are on
     const chips = () => { const d = log.slice(-26); cue.rack("rushlog", 27, k => k > d.length ? "" : k === d.length ? "now" : d[k] ? "on" : "no"); };
+    // Rated: every puzzle of this visit, solved or missed, with the change to your rating; the outlined place is the puzzle on the board. A low rail holds one row
+    const tray = () => { const cap = cue.rail.clientHeight > 100 ? 14 : 7, from = Math.max(0, visit.length - cap + (decided ? 0 : 1)); cue.rack("visit", cap, k => { const v = visit[from + k]; return v ? [v.win ? v.hinted ? "on half" : "on" : "no", `<b>${v.d < 0 ? "\u2212" : "+"}${Math.abs(v.d)}</b>`] : !decided && from + k === visit.length ? "now" : ""; }); };
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -43,7 +45,7 @@ G({
       P = PUZZLES[idx]; P.idx = idx; game = new Chess(P.f); flip = game.turn() === "b";
       sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true; notes = []; tried = null;
       status(sideTxt());
-      buttons(rush ? [] : ["hint"]); draw(); meta(); lives();
+      buttons(rush ? [] : ["hint"]); draw(); meta(); lives(); if (!rush) tray();
       if (rush) { bd.classList.remove("pop"); void bd.offsetWidth; bd.classList.add("pop"); }
     }
     function reset() { game = new Chess(P.f); notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
@@ -67,10 +69,11 @@ G({
       if (decided || rush) return; decided = true; tries++; if (win) wins++;
       const score = win ? (hinted ? 0.5 : 1) : 0;
       const exp = 1 / (1 + Math.pow(10, (P.r - ch.rating) / 400));
-      ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
+      const was = Math.round(ch.rating); ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
+      visit.push({ win, hinted, d: Math.round(ch.rating) - was });
       if (win) ch.solved = (ch.solved || 0) + 1;
       if (!ch.seen.includes(P.idx)) ch.seen.push(P.idx);
-      record("mate", Math.round(ch.rating), "hi"); meta();
+      record("mate", Math.round(ch.rating), "hi"); meta(); tray();
     }
     function draw() {
       const b = game.board(); let html = "";

@@ -1,37 +1,17 @@
 /* ABOUT THIS FILE
-   The stage over Crowns, Pairs and Trail: a count on the left, its row on the right. The rows: Crowns' four rules (a broken one stands alone with
-   its reason), the cards you caught in Pairs, Trail's cells filled. Echo Grid's lamps: boards-lamps.css, Mate Finder's pips: mate-look.css.
-   Built by makeCue() (pages/games/readouts.js). Listed by play.css after stage.css and racks.css.
+   The stage over Pairs: a count on the left, the cards you caught beside it. Echo Grid's lamps: boards-lamps.css. The logic games have no stage
+   but one line over the board: logic-stage.css. Built by makeCue() (pages/games/readouts.js). Listed by play.css after stage.css and racks.css.
 */
 @media (max-width:699px){
 /* ---- "3 of 6" over what it counts, the row beside it ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught){display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/auto minmax(0,1fr);gap:0 14px;padding:0 16px;align-items:center;justify-items:start;text-align:left}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught) b{grid-area:2/1;font-size:26px;line-height:28px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught)>small{grid-area:3/1;font-size:13px;line-height:18px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught) .cfoot{grid-area:1/2/5/3;align-self:stretch;align-items:center;justify-content:flex-end;width:100%;min-width:0}
-/* Crowns: the four rules. Their names leave once you have begun */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules{gap:4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i{flex:0 1 50px;display:flex;flex-direction:column;align-items:center;gap:6px;font-style:normal;color:var(--tile-muted)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules svg{width:28px;height:28px;flex:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules rect{fill:rgba(255,255,255,.13)}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules :is(.s,.t){fill:#D9D9DF}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules small{font:500 11px/12px var(--f-body)!important;text-align:center;white-space:normal;min-height:24px;color:inherit;transition:opacity .2s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.begun .rules small{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules:has(.bad) i:not(.bad){display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad{flex:0 1 auto;flex-direction:row;gap:12px;color:#FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad :is(.s,.t){fill:#FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad svg{width:44px;height:44px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad small{min-height:0;font:600 15px/19px var(--f-body)!important;text-align:left;max-width:104px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .rules small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .rules i.on :is(.s,.t){fill:#4AD494}
 /* Pairs: the cards you caught (their tray: pairs-look.css) */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught{gap:0;padding-right:26px;box-sizing:border-box}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i{position:relative;flex:0 1 38px;min-width:0;height:54px}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i:not(.on){display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i>span{position:absolute;left:0;top:0;box-sizing:border-box;width:40px;height:54px;padding:2px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(#FFF,#E9E9EE);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 3px 5px rgba(0,0,0,.4);transform:rotate(3deg);animation:cardcaught .28s cubic-bezier(.3,1.2,.5,1)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg{width:100%;height:auto;overflow:visible}
 @keyframes cardcaught{from{opacity:0;transform:translateY(16px)}}
-/* ---- Trail: how many cells the line has filled ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .tally i{font:500 15px/18px var(--f-body);font-style:normal;color:var(--tile-muted);text-align:right;white-space:nowrap}html.lay-d[data-scr="game"]:not([data-x]) .stage .tally small{display:block;font:500 13px/18px var(--f-body);color:inherit}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin .tally b{font:800 22px/24px var(--f-wide);letter-spacing:0;color:var(--tile-ink)}
-}
-@media (max-width:699px) and (max-height:779px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) .rules small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) .rules i.bad small{display:block}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad svg{width:32px;height:32px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i{flex-basis:36px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) b{font-size:20px;line-height:22px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i>span{animation:none}}
-/* Greek: small words in its own face */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .rules small{font:500 12px/13px var(--f-body)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .rules i.bad small{font:600 16px/20px var(--f-body)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .tally small{font-size:15px!important}

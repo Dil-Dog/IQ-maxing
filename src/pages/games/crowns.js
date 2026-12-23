@@ -86,12 +86,13 @@ G({
         }
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue(crowns.length === 1 ? "crown placed" : "crowns placed", `${crowns.length} of ${n}`, bad.size ? "bad" : crowns.length ? "begun" : ""); }
-      // the four rules on the stage: their names go once you have begun, and a broken rule stands there alone with its reason. A crown waits on each region's color in the rack and leaves it once placed
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
+      cs.style.setProperty("--qp", crowns.length / n);
+      // the four rules on the line over the board: a broken one stands there alone with its reason. A crown waits on each region's color in the rail and leaves it once placed
       cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", k === rule ? CROWN_RULES[k].replace(/<small>.*/, `<small>${why}</small>`) : CROWN_RULES[k]]);
       cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });
       if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cue("all placed", "Solved", "good"); cue.foot("rules", 4, k => ["on", CROWN_RULES[k]]); cs.className = "status good";
+        done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
       }
     }
