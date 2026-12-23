@@ -11,9 +11,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]).res .gwrap .modes{display:n
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--rb:min(256px,30dvh);--ring:calc(var(--rb)*var(--rk,1));width:var(--ring)!important;height:var(--ring)!important;margin:auto 0 0;flex:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring{stroke-width:3.6}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke-dasharray:352 352}
-/* the new-best burst starts just outside the ring */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .burst i{height:16px;animation-name:rspark}
-@keyframes rspark{0%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--ring) * -.5))}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--ring) * -.62))}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore{position:relative;display:grid;justify-items:center;gap:8px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;line-height:.8;letter-spacing:-.03em;white-space:nowrap;font-size:min(calc(var(--ring) * .4),calc(var(--ring) * .9 / var(--n)))}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rscore span{font-size:15px;line-height:1.1;color:var(--muted)}
@@ -26,11 +23,11 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.rsay.long{font-size:m
 /* your usual range */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:block;text-align:left;font-size:13px;line-height:1;color:var(--muted);margin-bottom:12px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:64px;--d:20px;--p:min(8px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:var(--h);margin:0 16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:clamp(64px,12.5dvh,116px);--d:22px;--p:min(11px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:var(--h);margin:0 16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:2px;background:var(--line)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urb{position:absolute;top:0;bottom:0;border-radius:var(--r-in) var(--r-in) 0 0;background:var(--heat0)}
 /* a pile of small dots, one for each round with that score; this round's dot sits on top of its pile */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{position:absolute;bottom:4px;width:6px;margin-left:-3px;height:calc(var(--n) * var(--p));background:radial-gradient(circle closest-side,var(--muted) 92%,transparent) bottom/min(6px,max(3px,var(--p) - 1px)) var(--p) repeat-y}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{position:absolute;bottom:5px;width:8px;margin-left:-4px;height:calc(var(--n) * var(--p));background:radial-gradient(circle closest-side,var(--muted) 92%,transparent) bottom/min(8px,max(3px,var(--p) - 2px)) var(--p) repeat-y}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urd{position:absolute;bottom:calc(4px + var(--n) * var(--p));width:var(--d);height:var(--d);margin-left:calc(var(--d) / -2);border-radius:50%;background:var(--red);animation:urin .5s 1.05s var(--spring) backwards}
 
 @keyframes urin{from{transform:translateY(-16px) scale(0)}to{transform:none}}
@@ -53,9 +50,15 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline{min-height:32px;height:32px;padding:0;border:0;background:none;justify-content:center;gap:8px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline>b:last-child{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* Up Next: the one red area */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:100%;min-height:112px;margin-top:12px;padding:16px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--hero);color:#fff;border-radius:var(--r);flex:none;animation:up .5s .85s var(--ease) backwards;-webkit-tap-highlight-color:transparent}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:100%;min-height:112px;margin-top:12px;padding:16px;overflow:hidden;display:flex;align-items:center;gap:12px;text-align:left;background:var(--hero);color:#fff;border-radius:var(--r);box-shadow:var(--go-sh);flex:none;animation:up .5s .85s var(--ease) backwards;-webkit-tap-highlight-color:transparent}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext:active{filter:brightness(.92)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext>*{--red:var(--hero-mark);--panel:var(--hero-mark)}
+/* the next game's big picture, cropped by the card's left end */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{--hero-acc:var(--red)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext .hart{position:absolute;left:-12px;top:0;width:112px;height:100%;overflow:visible}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext:has(.hart){padding-left:120px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt{position:relative}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext:has(.hart) .rnt b{font-size:min(22px,calc((min(100vw,472px) - 236px)/(var(--n)*.86)))}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext .gico{width:56px;height:56px;flex:none;color:#fff}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt{flex:1;min-width:0;display:grid;gap:6px;font-size:15px;line-height:1.1}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt>span:first-child{font-weight:700}
@@ -103,5 +106,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:72px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage *{animation:none!important}}
+@include themes/lab/screens/results-best.css
+@include themes/lab/screens/results-day.css
 @include themes/lab/screens/results-six.css
 @include themes/lab/screens/results-bars.css

@@ -3,7 +3,7 @@
    one column for each score, a solid bar for its rounds, the usual range behind whole columns. A part of results.css, which lists it.
    Below it, the last resort when results run past the screen (html[data-fit], set by results-fit.js): the ring, then the picture, give way.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urc{--h:56px;--d:20px;position:relative;display:flex;height:calc(var(--h) + var(--d) + 4px);border-bottom:2px solid var(--line)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urc{--h:clamp(56px,11dvh,100px);--d:22px;position:relative;display:flex;height:calc(var(--h) + var(--d) + 4px);border-bottom:2px solid var(--line)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urc>span{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urk{display:block;width:min(56px,60%);height:max(calc(var(--n)*2px),calc(var(--n)/var(--most)*(var(--h) - 12px)));border-radius:4px 4px 0 0;background:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urk.old{background:var(--ink)}

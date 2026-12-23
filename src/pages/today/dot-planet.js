@@ -51,17 +51,17 @@
     if (!S) return;
     rg.classList.add("planet"); rg.innerHTML = "";
     const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true");
-    size(cv, S);
+    size(cv, S); infoT = 0;
     rg.appendChild(cv); live.add(cv); kick();
     // pop the newest moon if a game was just finished
     try { const d = dayInfo(), key = "iqmax.moons", prev = JSON.parse(localStorage.getItem(key) || "{}"), was = prev.d === today() ? prev.n : 0;
-      if (d.doneN > was && !reduced && rg.closest(".h2inst")) { pop = { i: d.doneN - 1, t0: performance.now() + 450 }; }
-      if (rg.closest(".h2inst")) localStorage.setItem(key, JSON.stringify({ d: today(), n: d.doneN })); } catch (e) {}
+      if (d.doneN > was && !reduced && rg.closest(".h2inst,.rspl")) { pop = { i: d.doneN - 1, t0: performance.now() + 450 }; }
+      if (rg.closest(".h2inst,.rspl")) localStorage.setItem(key, JSON.stringify({ d: today(), n: d.doneN })); } catch (e) {}
     draw(cv, performance.now());
   }
   // hidden globes (the wide-screen panel's, on a phone) don't keep the loop running (v178)
   const shown = () => [...live].some(cv => cv.isConnected && cv.offsetParent !== null);
-  const scan = () => document.querySelectorAll(".h2inst .rg:not(.planet), #statp .rg:not(.planet)").forEach(mount);
+  const scan = () => document.querySelectorAll(".h2inst .rg:not(.planet), .rspl .rg:not(.planet), #statp .rg:not(.planet)").forEach(mount);
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
   window.__todRedraw = () => { col = null; };

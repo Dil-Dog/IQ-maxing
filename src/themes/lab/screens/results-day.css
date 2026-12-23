@@ -1,0 +1,35 @@
+/* ABOUT THIS FILE
+   The bold look, results: the round that finished today's six, the biggest moment of the day (sixPage() in pages/games/results-page.js).
+   Today's planet, large, with all six moons lit; SIX OF SIX as wide as the page; this round's score is one line under it.
+   A part of results.css, which lists it.
+*/
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl{--pl:calc(min(100vw + 24px,460px,46dvh)*var(--rk,1));flex:none;width:100%;height:calc(var(--pl)*.74);margin:auto 0 0;position:relative}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl .rg{--sz:var(--pl);position:absolute;left:50%;top:50%;width:var(--pl);height:var(--pl);margin:calc(var(--pl)/-2);animation:rplanet .7s .1s cubic-bezier(.2,.8,.3,1) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl canvas{width:100%!important;height:100%!important}
+@keyframes rplanet{from{opacity:0;transform:scale(.86)}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsh{margin:12px 0 0;font-size:calc((min(100vw,472px) - 32px)/6.72);line-height:.8;animation:rsixup .6s .45s var(--ease) backwards}
+@keyframes rsixup{from{clip-path:inset(0 0 100% 0);transform:translateY(60%)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin:14px 0 0;justify-content:center;color:var(--muted);animation:up .5s .7s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd b{color:var(--ink)}
+/* this round, in one line */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line{box-sizing:border-box;width:100%;margin:auto 0 0;padding:14px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;text-align:left;border-top:2px solid var(--line);animation:up .5s .8s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line .gico{width:36px;height:36px;grid-row:1/3}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line>b{font-size:15px;line-height:1.1;align-self:end}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line em{grid-column:2;grid-row:2;font:400 13px/1.2 var(--f-body,inherit);color:var(--muted);align-self:start}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line.nb em{color:#11804B;font-weight:700}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rsix-line.nb em{color:#2FBF7A}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line>span{grid-column:3;grid-row:1/3;font-size:13px;color:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line #scoreN{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnorm{margin-top:0;padding:8px 0;border-top:2px solid var(--line)}
+/* the six with their ticks, and the way back to Today */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{display:flex;align-items:center;gap:20px;min-height:88px;padding:12px 16px;box-shadow:var(--low-sh)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rsi{flex:1}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix .gico{width:28px;height:28px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rok{width:16px;height:16px;animation:rsixin .45s calc(1.1s + var(--i,0)*.1s) var(--spring) backwards}
+@keyframes rsixin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (max-height:740px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl{--pl:calc(min(100vw,40dvh)*var(--rk,1))}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsh{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin-top:8px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsix-line{padding:8px 0}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{min-height:72px;padding:8px 16px}
+}

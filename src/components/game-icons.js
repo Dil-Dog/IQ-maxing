@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   One icon per game.
+   One icon per game. The big pictures of the same games are heroArt(), listed at the end.
 */
 /* ---------- one icon per game (line drawings in currentColor, the accent in var(--red)) ---------- */
 const GT = (x, y, s, t, red, sz = 9) => `<text x="${x}" y="${y}" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" font-size="${sz}" text-anchor="middle" fill="${red ? "var(--red)" : "currentColor"}" stroke="none">${t}</text>`;
@@ -25,4 +25,4 @@ const GICON_BODY = {
   coding: `<path d="M9 4.5l5.5 10h-11z" fill="currentColor" stroke="none"/><circle cx="9" cy="25" r="5.2" fill="currentColor" stroke="none"/><path d="M16.5 9.5h6M16.5 25h6" stroke-width="2.2"/><path d="M20.5 6.5l3 3-3 3M20.5 22l3 3-3 3" stroke-width="2.2"/>${GT(31.5, 14, 0, "3", false, 13)}${GT(31.5, 29.5, 0, "7", true, 13)}<path d="M3.5 36h33" stroke-opacity=".3" stroke-width="2"/>`,
 };
 const gameIco = (id, cls = "gico") => GICON_BODY[id] ? `<svg class="${cls}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GICON_BODY[id]}</svg>` : "";
-
+@include components/hero-art/hero-art.js

@@ -93,6 +93,25 @@ function sixCard(picks, fresh) {
   const n = daysPlayed(), up = beatUsual(picks);
   return `<button type="button" class="rnext rsix${fresh ? " fresh" : ""}" id="rsix" aria-label="Six of six done today. Back to Today"><span class="rsi" aria-hidden="true">${picks.map((p, i) => `<i style="--i:${i}">${gameIco(p.id, "gico")}${SIX_OK}</i>`).join("")}</span><b class="rsh">Six of six</b><span class="rsd"><b>Day ${n}</b>${up ? `<span>${up} beat your usual</span>` : ""}</span><span class="rtd">Today</span></button>`;
 }
+// a new best: dots like the planet's thrown off all round the disc, smaller and paler the farther they get; none where the words stand
+function bestDots() {
+  let out = ""; const N = 44;
+  for (let k = 0; k < 6; k++) for (let i = 0; i < N; i++) {
+    const a = (i + (k & 1) / 2) * 2 * Math.PI / N, r = 70 + k * 5.6 + (k * k) * .35, x = Math.sin(a) * r, y = -Math.cos(a) * r, wave = .62 + .38 * Math.sin(a * 5 + k * .9), s = (1.75 - k * .2) * wave; if (y > 48 || y < -71 || s < .35) continue;
+    out += `<circle cx="${(60 + x).toFixed(1)}" cy="${(60 + y).toFixed(1)}" r="${s.toFixed(2)}" opacity="${((1 - k * .13) * Math.min(1, (y + 76) / 12)).toFixed(2)}"/>`;
+  }
+  return `<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`;
+}
+// the round that finished today's six (Lab): the planet with all six moons lit is the picture, this round is one line under it
+function sixPage(g, picks, num, unit, say, best, extras) {
+  const n = daysPlayed(), up = beatUsual(picks);
+  return `<div class="panel result rpage hasnext islast sixday"><div class="rspl" aria-hidden="true"><div class="rg"></div></div>
+    <h3 class="rsh">Six of six</h3><p class="rsd"><b>Day ${n}</b>${up ? `<span>${up} beat your usual</span>` : ""}</p>
+    <div class="rsix-line${best ? " nb" : ""}">${gameIco(g.id, "gico")}<b>${g.name}</b><span><b id="scoreN">${num}</b> ${unit}</span><em>${say}</em></div>
+    ${extras}<div class="olb" data-olb></div>
+    <button type="button" class="rnext rsix" id="rsix" aria-label="Six of six done today. Back to Today"><span class="rsi" aria-hidden="true">${picks.map((p, i) => `<i style="--i:${i}">${gameIco(p.id, "gico")}${SIX_OK}</i>`).join("")}</span><span class="rtd">Today</span></button>
+    <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
+}
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);
   const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
@@ -107,14 +126,15 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
   if (note && new RegExp(`^(you reached )?${num.replace(/\W/g, "\\$&")} (points|digits|pts)\\b[^·]*$`, "i").test(note)) note = "";
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
-  const burst = best ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
+  if (last && S().skin !== "greek") return sixPage(g, di.picks, num, unit, say, best, normLine(g, m, score, extra));
+  const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="56" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${say.length > 17 ? " long" : ""}" style="--n:${say.length}">${say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>
-    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b>${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
+    ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${S().skin === "greek" ? gameIco(nx.id, "gico") : heroArt(nx.id)}<span class="rnt"><span>Up next</span><b style="--n:${Math.max(...nx.name.split(" ").map(w => w.length))}">${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
     <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
 }
 function wireResult(stage, g, score) {
