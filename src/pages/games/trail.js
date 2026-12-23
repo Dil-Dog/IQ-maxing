@@ -57,6 +57,7 @@ G({
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
       const on = new Set(path); cellEls.forEach((el, i) => el.classList.toggle("on", on.has(i)));
       if (!done) { ts.innerHTML = path.length ? `<b>${path.length} of ${n * n}</b> cells${hints ? ` · hints +${hints * 10}s` : ""}<span class="cq">. Next number: ${Math.min(nextNum(), K)}</span>` : `<b>0 of ${n * n}</b> cells<span class="cq">. Start on 1.</span>`; const nx = nextNum(); path.length ? nx > K ? cue("Fill every cell, end on", K) : cue("Next", nx) : cue("Start on", 1); }
+      cue.foot("ticks", n * n, k => k < path.length ? "on" : k === path.length ? "now" : "");
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
@@ -82,7 +83,7 @@ G({
       }
       draw(); check();
     }
-    function cellAt(e) { const r = tb.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left) / r.width * n), ro = Math.floor((e.clientY - r.top) / r.height * n); if (c < 0 || ro < 0 || c >= n || ro >= n) return -1; return ro * n + c; }
+    function cellAt(e) { const r = cellsEl.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left) / r.width * n), ro = Math.floor((e.clientY - r.top) / r.height * n); if (c < 0 || ro < 0 || c >= n || ro >= n) return -1; return ro * n + c; }
     tb.addEventListener("pointerdown", e => {
       if (done) return; const c = cellAt(e); if (c < 0) return;
       tb.setPointerCapture(e.pointerId); drawing = true;

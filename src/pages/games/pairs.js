@@ -2,6 +2,15 @@
    Pairs: match the cards.
 */
 /* ---------- Pairs ---------- */
+// the back of a card: a planet of dots in a thin frame, as on Today, with one dot in the accent color
+const cardBack = (() => {
+  const sizes = ["", "", ""];
+  for (let i = 0; i < 150; i++) {
+    const y = 1 - (i + .5) / 75, r = Math.sqrt(1 - y * y), lo = i * 2.39996, x = r * Math.sin(lo), z = r * Math.cos(lo), land = Math.sin(lo * 2 + .6) * Math.cos(Math.asin(y) * 3) > .2;
+    if (z > .08 && x * x + y * y > .05) sizes[z < .4 ? 0 : land ? 2 : 1] += `M${(45 + x * 31).toFixed(1)} ${(60 + y * 31).toFixed(1)}h0`;
+  }
+  return `<svg viewBox="0 0 90 120" aria-hidden="true"><rect x="6.5" y="6.5" width="77" height="107" rx="5"/>${sizes.map((d, k) => `<path d="${d}" stroke-width="${[1.6, 2.4, 3.8][k]}"/>`).join("")}<circle cx="45" cy="60" r="4.5"/></svg>`;
+})();
 G({
   id: "pairs", name: "Pairs", cat: "memory", dir: "lo",
   blurb: "Flip two cards at a time and find every matching pair in as few moves as you can.",
@@ -17,8 +26,10 @@ G({
     const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · ${found} of ${N / 2} pairs`;
     stage.innerHTML = `<div class="status" id="ps"><b>0 moves</b> · 0 of ${N / 2} pairs</div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     const pg = $("#pg", stage), ps = $("#ps", stage);
-    const face = i => `<svg viewBox="0 0 100 100">${shape(kinds[deck[i]].s, 50, 50, 34, COLORS[kinds[deck[i]].c], true)}</svg>`;
-    pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="card ${i + 1}"><span class="in"><span class="bk"></span><span class="fr">${face(i)}</span></span></button>`).join("");
+    // a face is two-tone: the lower half of the shape a shade darker, as if folded
+    const half = (k, c) => shape(kinds[k].s, 50, 50, 42, c, true), draw = k => { const c = COLORS[kinds[k].c]; return `<svg viewBox="0 0 100 100">${half(k, c)}<svg y="50" width="100" height="50" viewBox="0 50 100 50">${half(k, `color-mix(in srgb,${c} 74%,#000)`)}</svg></svg>`; };
+    const face = i => draw(deck[i]), caught = [], cue = makeCue(ps), tray = () => { cue(found === N / 2 ? "All pairs found" : "Pairs found", found, found === N / 2 ? "good" : ""); cue.foot("caught", N / 2, k => caught[k] === undefined ? "" : ["on", draw(caught[k])]); }; tray();
+    pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="card ${i + 1}"><span class="in"><span class="bk">${cardBack}</span><span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg);
     pg.onclick = e => {
       const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i;
@@ -29,7 +40,7 @@ G({
       if (open.length === 2) {
         moves++; ps.innerHTML = count();
         const [a, c] = open;
-        if (deck[a] === deck[c]) { state[a] = state[c] = 1; found++; open = []; ctx.t(() => { els[a].classList.add("got"); els[c].classList.add("got"); SFX.p("pairs.match"); FX.pop(els[a], 1.1); FX.pop(els[c], 1.1); FX.ring(els[a], "#1FAA69", 1.4); FX.ring(els[c], "#1FAA69", 1.4); }, 300); ps.innerHTML = count(); if (found === N / 2) { ctx.t(() => SFX.p("pairs.win"), 380); ctx.t(() => FX.wave(els, els[c], 35, [{ transform: "none" }, { transform: "translateY(-10px)", offset: 0.4 }, { transform: "none" }], { duration: 420 }), 380); ctx.t(() => ctx.done(moves), 1000); } }
+        if (deck[a] === deck[c]) { state[a] = state[c] = 1; found++; open = []; caught.push(deck[a]); ctx.t(tray, 300); ctx.t(() => { els[a].classList.add("got"); els[c].classList.add("got"); SFX.p("pairs.match"); FX.pop(els[a], 1.1); FX.pop(els[c], 1.1); FX.ring(els[a], "#1FAA69", 1.4); FX.ring(els[c], "#1FAA69", 1.4); }, 300); ps.innerHTML = count(); if (found === N / 2) { ctx.t(() => SFX.p("pairs.win"), 380); ctx.t(() => FX.wave(els, els[c], 35, [{ transform: "none" }, { transform: "translateY(-10px)", offset: 0.4 }, { transform: "none" }], { duration: 420 }), 380); ctx.t(() => ctx.done(moves), 1000); } }
         else { lock = true; lockAt = performance.now(); ctx.t(() => { SFX.p("pairs.miss"); FX.shake(els[a]); FX.shake(els[c]); }, 520); const fb = flipBack = () => { if (flipBack !== fb) return; SFX.p("pairs.flipback"); [a, c].forEach(k => els[k].classList.remove("up")); open = []; lock = false; flipBack = null; }; ctx.t(fb, 1000); }
       }
     };
