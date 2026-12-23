@@ -20,14 +20,14 @@ html[data-skin]:not(#x) .pod{margin-top:6px;--pf:#FBF9F4;--pt:var(--c-line);--pn
 html[data-skin][data-theme="dark"]:not(#x) .pod{--pf:#2B3C4D;--pn:#F1F4F7}
 html[data-skin]:not(#x) .pod .gkp1{--pt:#D9A21E}html[data-skin]:not(#x) .pod .gkp2{--pt:#A7B1BC}html[data-skin]:not(#x) .pod .gkp3{--pt:#B8733A}
 html[data-skin]:not(#x) .pod .me{--pf:var(--c-btn);--pn:#fff}
-html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:66px;height:66px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:106px;height:106px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:54px;height:54px}
-html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:25px;color:var(--pn)}
-html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:42px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:21px}
+html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:52px;height:52px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:84px;height:84px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:42px;height:42px}
+html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:20px;color:var(--pn)}
+html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:33px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:16px}
 
 html[data-skin]:not(#x) :is(.pdc,.tds b,.pdb em){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}
 html[data-skin]:not(#x) .pdb em{font:600 12px/13px var(--f-body)}
 html[data-skin]:not(#x) .podbox .tdplate{--ledge:linear-gradient(#4A5866,#6C7C8C)}
-@media (max-width:899px){html[data-skin]:not(#x) .pod li{--h:102px}html[data-skin]:not(#x) .pod .ph1{--h:138px}html[data-skin]:not(#x) .pod .ph3{--h:76px}}
+@media (max-width:899px){html[data-skin]:not(#x) .pod li{--h:72px}html[data-skin]:not(#x) .pod .ph1{--h:98px}html[data-skin]:not(#x) .pod .ph3{--h:54px}html[data-skin]:not(#x) .pod:not(.base) li{--h:86px}html[data-skin]:not(#x) .pod:not(.base) .ph1{--h:114px}html[data-skin]:not(#x) .pod:not(.base) .ph3{--h:70px}}

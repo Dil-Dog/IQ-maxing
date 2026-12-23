@@ -1,18 +1,19 @@
 /* ABOUT THIS FILE
-   Greek theme: marble and slate chess.
+   Greek theme: marble and slate chess. The pieces off the board (taken, beside your name, to promote to, whose move it is) are the same stone:
+   they carry no color class, so a white one is told by its white fill.
 */
 /* chess: flat two-tone marble and slate pieces, flat squares */
 html[data-skin]:not(#x) .pc{text-shadow:none!important}
 html[data-skin]:not(#x) .pc.w{color:#F4EFE5!important}
 html[data-skin]:not(#x) .pc.b{color:#5A6E86!important}
-html[data-skin]:not(#x) .pc.w svg :is(g[fill="#fff"],[fill="#fff"],[style*="fill:#ffffff"]){fill:url(#gkW)!important}
-html[data-skin]:not(#x) .pc.w svg :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#7D7466!important}
-html[data-skin]:not(#x) .pc.w svg [style*="fill:#000000"]{fill:#7D7466!important}
-html[data-skin]:not(#x) .pc.b svg :is([fill="#000"],[style*="fill:#000000"]){fill:url(#gkB)!important}
-html[data-skin]:not(#x) .pc.b svg :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#33404F!important}
-html[data-skin]:not(#x) .pc.b svg :is([stroke="#fff"],[style*="fill:#ececec"]){stroke:#D3DEEA!important}
-html[data-skin]:not(#x) .pc.b svg [style*="fill:#ececec"]{fill:#D3DEEA!important}
-html[data-skin]:not(#x) .pc svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:has([fill="#fff"],[style*="fill:#ffffff"])) :is(g[fill="#fff"],[fill="#fff"],[style*="fill:#ffffff"]){fill:url(#gkW)!important}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:has([fill="#fff"],[style*="fill:#ffffff"])) :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#7D7466!important}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:has([fill="#fff"],[style*="fill:#ffffff"])) [style*="fill:#000000"]{fill:#7D7466!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:not(:has([fill="#fff"],[style*="fill:#ffffff"]))) :is([fill="#000"],[style*="fill:#000000"]){fill:url(#gkB)!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:not(:has([fill="#fff"],[style*="fill:#ffffff"]))) :is([stroke="#000"],[style*="stroke:#000000"]){stroke:#33404F!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:not(:has([fill="#fff"],[style*="fill:#ffffff"]))) :is([stroke="#fff"],[style*="fill:#ececec"]){stroke:#D3DEEA!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.cking) svg:not(:has([fill="#fff"],[style*="fill:#ffffff"]))) [style*="fill:#ececec"]{fill:#D3DEEA!important}
+html[data-skin]:not(#x) :is(.pc,.capt,.ccav.me,.ccpromo,.cking) svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
 html[data-skin]:not(#x) :is(.board .sq,.ccmini i).l{background:#EFEADF!important}
 html[data-skin]:not(#x) :is(.board .sq,.ccmini i).d{background:#A7B28A!important}
 html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).l{background:#CFC8BA!important}
@@ -20,4 +21,9 @@ html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).d{backgroun
 /* the last move: gold, since green on green squares can't be seen */
 html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.5!important}
 html[data-skin]:not(#x) .board{border-color:#A39884!important}
+/* taken pieces: a pale edge keeps slate off a dark page */
+html[data-skin]:not(#x) .cc-play .ccbar .capt svg{margin-right:-6px}
+html[data-skin][data-theme="dark"]:not(#x) .capt svg{filter:drop-shadow(0 0 .6px #C9D6E3) drop-shadow(0 0 .6px #C9D6E3)}
+/* your king stands on slate, like the faces of the others */
+html[data-skin]:not(#x) .ccbar .ccav.me{background:linear-gradient(#6A7F95,#47586B)!important;border:0!important}
 @include themes/greek/chess-game.css

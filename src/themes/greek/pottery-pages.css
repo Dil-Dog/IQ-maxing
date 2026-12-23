@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   Greek theme: the pottery of the games on the main pages: the Trials card and the base of the podium ("Your six") are black glaze with a
+   terracotta rim, and a terracotta key band where another slab starts. Listed by list-screens.css.
+*/
+html[data-skin]:not(#x){--vz:#1B1C21;--vz-lo:#0C0D10;--vz-rim:#CB6C3E;--vz-low:#7E3D1F;--vz-soft:#D3CCBE;--vz-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'%3E%3Cpath d='M0 0H16V17H0Z' fill='%23CB6C3E'/%3E%3Cpath d='M0 13.200H13V5.600H4.400V10.300H8.900V8M13 13.200H16' fill='none' stroke='%231B1C21' stroke-width='1.700'/%3E%3C/svg%3E")}
+html[data-skin][data-theme="dark"]:not(#x){--vz:#0A0B0E;--vz-lo:#000;--vz-rim:#B25C33;--vz-low:#5E2C15}
+html[data-skin][data-theme="dark"]:not(#x) :is(.trc,.tdplate){--vz-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17'%3E%3Cpath d='M0 0H16V17H0Z' fill='%23B25C33'/%3E%3Cpath d='M0 13.200H13V5.600H4.400V10.300H8.900V8M13 13.200H16' fill='none' stroke='%230A0B0E' stroke-width='1.700'/%3E%3C/svg%3E")}
+/* Trials: the picture, a band, then black glaze. The rim runs round the glaze only, so the sky keeps its own edge */
+html[data-skin]:not(#x):not(#y) .trc{--tile-muted:var(--vz-soft);background:var(--vz);box-shadow:0 4px 0 var(--vz-low)!important}
+html[data-skin]:not(#x):not(#y) .trc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--vz-rim);pointer-events:none}
+html[data-skin]:not(#x):not(#y) .trc .tin{position:relative;padding-top:38px}
+html[data-skin]:not(#x):not(#y) .trc .tin::before{content:"";position:absolute;inset:0 0 auto;height:17px;background:var(--vz-band) 0 0/16px 17px round no-repeat}
+html[data-skin]:not(#x):not(#y) .trc .pv{border-top:1px solid color-mix(in srgb,var(--vz-rim) 55%,transparent)}
+html[data-skin]:not(#x):not(#y) .trc .pv .tp{box-shadow:0 0 0 2px #F4F4F6,0 0 0 4px var(--vz-rim)}
+html[data-skin]:not(#x):not(#y):not(#z) .trghost{background:var(--vz-lo);box-shadow:inset 0 0 0 1.5px var(--vz-low)!important;color:var(--vz-soft)}
+/* Your six: the ledge the blocks stand on is terracotta, its front is glaze */
+html[data-skin]:not(#x):not(#y) .podbox .tdplate{--tile:var(--vz);--tdon:var(--vz);--tile-muted:var(--vz-soft);--pm:var(--vz-soft);--ledge:linear-gradient(var(--vz-low),var(--vz-rim));background:var(--vz)!important;box-shadow:inset 0 0 0 2px var(--vz-rim),0 4px 0 var(--vz-low)!important}
