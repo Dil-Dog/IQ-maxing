@@ -24,11 +24,15 @@ function ccBoard(bd, game, flip, last, arrows, badge, selq) {
   }
   bd.innerHTML = html; ccArrows(bd, arrows || [], flip);
 }
+// thin arrows from beside the moving piece to the edge of the square it goes to, so no piece is hidden
 function ccArrows(bd, arrows, flip) {
   if (!arrows.length) return;
   const xy = s => { let f = "abcdefgh".indexOf(s[0]), r = 8 - +s[1]; if (flip) { f = 7 - f; r = 7 - r; } return [f * 12.5 + 6.25, r * 12.5 + 6.25]; };
-  const body = arrows.map((a, i) => { const [x1, y1] = xy(a.f), [x2, y2] = xy(a.t), L = Math.hypot(x2 - x1, y2 - y1), ex = x2 - (x2 - x1) / L * 3.4, ey = y2 - (y2 - y1) / L * 3.4;
-    return `<defs><marker id="cca${i}" markerWidth="3" markerHeight="3" refX="1.3" refY="1.5" orient="auto"><path d="M0 0L3 1.5L0 3z" fill="${a.c}"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${a.c}" stroke-width="2.6" stroke-linecap="round" opacity=".88" marker-end="url(#cca${i})"/>`; }).join("");
+  const body = arrows.map(a => {
+    const [x1, y1] = xy(a.f), [x2, y2] = xy(a.t), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+    const tip = L - 6 / Math.max(Math.abs(ux), Math.abs(uy)), from = Math.max(0, Math.min(4.6, tip - 6)), at = (d, w) => `${(x1 + ux * d - uy * w).toFixed(2)} ${(y1 + uy * d + ux * w).toFixed(2)}`;
+    return `<path d="M${at(from, .6)}L${at(tip - 3, .6)}L${at(tip - 3, 1.9)}L${at(tip, 0)}L${at(tip - 3, -1.9)}L${at(tip - 3, -.6)}L${at(from, -.6)}z" fill="${a.c}" stroke="${a.c}" stroke-width=".5" stroke-linejoin="round"/>`;
+  }).join("");
   bd.insertAdjacentHTML("beforeend", `<svg class="mvarrow ccarrow" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`);
 }
 function ccMoveFx(bd, m, ctx, game) {

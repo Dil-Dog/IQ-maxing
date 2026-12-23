@@ -17,11 +17,10 @@
     function lesOpen(id, mode, li = 0) {
       const l = ccLes(id), O = CC_LES_OPEN[id], ln = lesOpLine(O, li), r = lesRec(id), learn = mode === "learn";
       lesMeta(); window.scrollTo(0, 0);
-      const pips = O.lines.map((x, k) => `<i class="${k < li ? "on" : k === li ? "at" : ""}"></i>`).join("");
       stage.innerHTML = `<div class="cc les lesl lesop">${lesTop(l, null, mode)}
-        <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${learn ? "Learn" : "Try"} · Line ${li + 1} of ${O.lines.length} · ${esc(ln.n)}</span><p id="lest"></p></div></div>
-        <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="lesmv" id="lesm"></p><p class="status" id="less"></p>
-        <div class="lesnav"><div class="lespips" aria-hidden="true">${pips}</div><div class="row" id="lesb"></div></div></div>`;
+        <div class="ccard coachcard">${coachAv}<div>${lesLine(`Line ${li + 1} of ${O.lines.length} · ${esc(ln.n)}`)}<p id="lest"></p></div></div>
+        <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="lesmv" id="lesm"></p>
+        <div class="lesnav"><div class="row" id="lesb"></div></div></div>`;
       const txt = $("#lest", stage), mv = $("#lesm", stage), st = $("#less", stage), btns = $("#lesb", stage);
       const B = { bd: $("#ccb", stage), game: new Chess(), flip: O.side === "b", you: O.side };
       const say = h => { txt.innerHTML = h; }, note = i => `<b>${lesOpWho(O, i) === "You" ? "" : "They play "}${esc(ln.m[i][0])}.</b> ${esc(ln.m[i][1])}`;

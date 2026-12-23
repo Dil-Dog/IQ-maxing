@@ -10,11 +10,10 @@
       if (!s) { lesRec(id).s = 1; Store.commit(); lesQuiz(id, "try"); return; }
       lesMeta(); window.scrollTo(0, 0);
       const game = new Chess(s.f), flip = (s.o || (s.y ? game.turn() : "w")) === "b";
-      const pips = steps.map((x, k) => `<i class="${k < i ? "on" : k === i ? "at" : ""}"></i>`).join("");
       stage.innerHTML = `<div class="cc les lesl">${lesTop(l, null, "learn")}
-        <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">Learn · ${i + 1} of ${steps.length}${s.y ? " · Your turn" : ""}</span><p id="lest"></p></div></div>
-        <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="status" id="less"></p>
-        <div class="lesnav"><div class="lespips" aria-hidden="true">${pips}</div><div class="row" id="lesb"></div></div></div>`;
+        <div class="ccard coachcard">${coachAv}<div>${lesLine(`${i + 1} of ${steps.length}${s.y ? " · Your turn" : ""}`)}<p id="lest"></p></div></div>
+        <div class="ccbwrap"><div class="board" id="ccb"></div></div>
+        <div class="lesnav"><div class="row" id="lesb"></div></div></div>`;
       const txt = $("#lest", stage), st = $("#less", stage), btns = $("#lesb", stage);
       const B = { bd: $("#ccb", stage), game, flip, arrows: lesArrows(s.a), hl: (s.h || "").split(" ").filter(Boolean), you: game.turn() };
       const say = t => { txt.innerHTML = esc(t).replace(/\bYour turn\b/, "<b>Your turn</b>"); };

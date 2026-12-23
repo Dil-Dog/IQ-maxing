@@ -29,8 +29,10 @@
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("long", txt.textContent.length > 150); co.classList.toggle("short", txt.textContent.length <= 90); const mv = $("#ccmv", stage); mv.scrollTop = mv.scrollHeight; };
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); const mv = $("#ccmv", stage); mv.scrollTop = mv.scrollHeight; };
       const hist = () => fens.slice(0, -1);
+      // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
+      const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
       const save = () => { G0.moves = game.history({ verbose: true }).map(ccUci); const mt = G0.mt || (G0.mt = []); if (mt.length > G0.moves.length) mt.length = G0.moves.length; while (mt.length < G0.moves.length) mt.push(Date.now()); G0.ts = Date.now(); Store.saveLocal(); };
       const turn = () => game.turn();
       const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
@@ -183,7 +185,7 @@
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); lastMove(); save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); save(); draw(); botTurn();
                 };
                 return;
@@ -254,7 +256,7 @@
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           step++; for (let i = 0; i < n; i++) undo1();
-          G0.takebacks++; delete G0.hold; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; delete G0.hold; lastMove(); arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (holding) return; // the coach is waiting for an answer first
@@ -272,7 +274,7 @@
 @include pages/games/chess-coach/play-end.js
       // start
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
-      draw(); evbar(0);
+      lastMove(); draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
       say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);

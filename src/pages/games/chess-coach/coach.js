@@ -8,11 +8,13 @@ G({
   fmt: s => String(Math.round(s)), statLabel: "Rating",
   mount(stage, ctx) {
 @include pages/games/chess-coach/setup.js
+@include pages/games/chess-coach/coach-words.js
 @include pages/games/chess-coach/lobby.js
 @include pages/games/chess-coach/ranked.js
 @include pages/games/chess-coach/play.js
 @include pages/games/chess-coach/review.js
 @include pages/games/chess-coach/drills.js
+@include pages/games/chess-coach/lessons/lesson-frame.js
 @include pages/games/chess-coach/lessons/lesson-list.js
 @include pages/games/chess-coach/lessons/lesson-board.js
 @include pages/games/chess-coach/lessons/lesson-learn.js

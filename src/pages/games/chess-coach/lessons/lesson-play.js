@@ -36,8 +36,8 @@
       }
       const side = you === "w" ? "White" : "Black";
       stage.innerHTML = `<div class="cc les lesq lesp">${lesTop(l, null, "play")}
-        <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">Play it out${lineN ? " · " + esc(lineN) : ""} · You're ${side}</span><p id="lest">${intro}</p></div></div>
-        <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="status" id="less"></p>
+        <div class="ccard coachcard">${coachAv}<div>${lesLine(`${lineN ? esc(lineN) + " · " : ""}You're ${side}`)}<p id="lest">${intro}</p></div></div>
+        <div class="ccbwrap"><div class="board" id="ccb"></div></div>
         <div class="lesnav"><p class="lescount" id="lesc"></p><div class="row" id="lesb"></div></div></div>`;
       const txt = $("#lest", stage), st = $("#less", stage), cnt = $("#lesc", stage), btns = $("#lesb", stage);
       const B = { bd: $("#ccb", stage), game: new Chess(fen0), flip: you === "b", you, lock: true };
