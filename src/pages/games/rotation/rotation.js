@@ -91,7 +91,8 @@ G({
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");
       FX.a(table, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
       FX.a(arc, [{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: wait, fill: "backwards" });
-      if (ok) fly(i, dur, () => table.classList.add("won"));
+      // a right answer: the blocks arrive, turn green, and the pin on the rim drops into its notch and locks the dial
+      if (ok) fly(i, dur, () => { table.classList.add("won"); FX.a($(".ptr", rg), [{ transform: "translateY(-5px)" }, { transform: "translateY(2px)", offset: .6 }, { transform: "none" }], { duration: 160 }); FX.a(table, [{ transform: `rotate(${d + 2.5}deg)` }, { transform: `rotate(${d}deg)` }], { duration: 160 }); });
       else {
         good.classList.add("ok", "pulse");
         tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");

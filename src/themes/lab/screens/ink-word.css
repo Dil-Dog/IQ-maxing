@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Ink: a word as wide as the display, wet, with ink running out of its letters into a small pool on the display's floor.
-   Its color is one flat color, exactly the answer's; wet only by a hair of light on its upper edges and a glint on each drip. The shapes are in pages/games/ink/ink-words.js.
+   Its color is one flat color, exactly the answer's; wet by a soft shade inside its lower edges, a hair of light on the upper ones,
+   one long reflection through the whole word and a glint on each drop. The shapes are in pages/games/ink/ink-words.js.
    A part of play.css, which lists it.
 */
 html .inkbox{position:relative;display:flex;align-items:center;justify-content:center;width:min(92vw,520px);min-height:210px}
@@ -8,7 +9,11 @@ html .inkbox .inkword{position:absolute;inset:0;box-sizing:border-box;width:100%
 .isr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .iword{display:block;flex:none;width:min(92%,400px);overflow:visible;fill:currentColor}
 .idrip{transform-box:fill-box;transform-origin:50% 0}
-.iword path,.ipool path{fill:currentColor}.ilit path:first-child{fill:#FFF;opacity:.62}.iword .igl,.ipool .igl{fill:none;stroke:#FFF;stroke-opacity:.72;stroke-width:1.7;stroke-linecap:round}
+.iword path,.ipool path{fill:currentColor}.ilit path:first-child{fill:#FFF;opacity:.62}.iword .igl,.ipool .igl{fill:none;stroke:#FFF;stroke-opacity:.82;stroke-linecap:round}.ipool .igl{stroke-width:1.7}
+.iword .itop{fill:#FFF}.iword .ilow{fill:color-mix(in srgb,currentColor 62%,#000)}.iword .imid{filter:url(#ibl)}.iword .ilamp{fill:#FFF;fill-opacity:.62}
+.idrip .itop{display:none}
+/* Greek letters are fine: no shade inside them, or they would lose their color */
+html[data-skin="greek"] .iword .ilow{fill:currentColor}html[data-skin="greek"] .iword .imid{display:none}html[data-skin="greek"] .iword .itop{fill-opacity:.6}
 .ipool{overflow:visible;position:absolute;bottom:12px;left:clamp(15%,calc(4% + var(--x)*.92),81%);width:52%;transform:translateX(-50%);fill:currentColor}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbox{flex:1 1 0;min-height:0;padding:0}
@@ -19,14 +24,15 @@ html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding-bottom:64px}.
 }
 /* a computer: the word stays under the run counter */
 @media (min-width:700px){html .inkbox{min-height:280px}html .inkbox .inkword{padding-top:66px}}
-@media (max-width:340px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{font-size:18px}}
-/* the four answers: thick keys, with a side you can see and more travel */
+/* the four answers: thick keys, with a side you can see and more travel. Below that, their lettering: heavy, tight caps, as on Word Logic's keys */
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.inkbtns{row-gap:14px;margin-bottom:6px}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button:not(.gotit){box-shadow:var(--kring,inset 0 0 0 0 transparent),var(--key-sh)!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button.inkans{--kring:inset 0 0 0 4px var(--ic);animation:none}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button{font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:min(28px,7.2vw);letter-spacing:-.01em;padding:0}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button{font-size:24px}}
 /* ---- Lab: the word is on a sheet of thick black glass. No band, no frame: a lit top edge and the cut edge below ---- */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .inkbox{--sx:0px;--sy:0px;margin-bottom:8px!important;background:linear-gradient(#1C1C21,#141418)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.1),0 6px 0 #6E6E7A,0 7px 0 #3A3A43,0 14px 16px rgba(23,23,40,.28)!important}
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .inkbox{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.16),0 6px 0 #5A5A66,0 7px 0 #000,0 14px 16px #000!important}
 html[data-scr="game"]:not([data-skin="greek"]):not([data-x]):not(#m) .stage .inkbox::before{background:none!important;box-shadow:none!important}
 /* the thread that still joins the longest drip to the pool */
-.irun{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0}
+.irun{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0}

@@ -15,7 +15,7 @@ G({
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
-    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = [];
+    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = '';
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
@@ -24,15 +24,17 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g])}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = gone.join("") + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      cq.innerHTML = `<div class="ctray">${gone}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
       if (slide) { // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
-        const L = $$(".cpv", cq), Q = $$(".cs", cq), from = (el, x, s) => FX.a(el, [{ transform: `translateX(${x}px) scale(${s})` }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" });
-        L.forEach((el, k) => k === L.length - 1 ? from(el, 91, 1.7) : from(el, 45, 1.3)); Q.forEach((el, k) => from(el, ...[[94, .41], [50, .83], [42, .8], [36, .8]][k]));
+        const cur = $(".cs", cq).getBoundingClientRect(), Q = $$(".cs", cq), el = $(".cpv", cq), box = e => e.getBoundingClientRect(), mid = r => r.left + r.width / 2, opt = { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" };
+        const R = Q.map(box), p = el && box(el);
+        if (p) FX.a(el, [{ transform: `translateX(${mid(cur) - mid(p)}px) scale(${cur.width / p.width * .8})` }, { transform: "translateY(3px)", offset: .8 }, { transform: "none" }], opt); // into its tray, with a click
+        Q.forEach((q, k) => { const from = R[k + 1] || { left: R[k].left + 34, width: R[k].width * .8 }; FX.a(q, [{ transform: `translateX(${mid(from) - mid(R[k])}px) scale(${from.width / R[k].width})` }, { transform: "none" }], opt); });
       }
       shownAt = performance.now();
     };
-    // the symbol you just answered leaves on the left as a card like those in the key, your digit stamped on it with a tick or a cross
-    const done = (ok, d) => gone = [...gone.slice(-1), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${QMARK[ok ? "ok" : "no"]}${d}</b></div>`];
+    // the symbol you just answered goes into the tray on the left as a card like those in the key, your digit stamped on it with a tick or a cross
+    const done = (ok, d) => gone = `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${QMARK[ok ? "ok" : "no"]}${d}</b></div>`;
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {

@@ -15,6 +15,8 @@ html[data-skin="greek"] .rtab .tk{stroke:#B8C5D0}html[data-skin="greek"] .rtab .
 .rtab .rptr{z-index:2}.rtab .ptr{fill:var(--q-now)}
 .rtab .arc{fill:none;stroke:#1FAA69;stroke-width:6;opacity:0}.rtab .arc.on{opacity:1}html[data-skin="greek"] .rtab .arc{stroke:#58B846}
 .rtgt:has(.arc.on) .ptr{fill:#FFF}
+/* right: the pin is down, through the rim and into the disc, and green like the arc */
+html:not(#m):not(#x):not(#y) .rtgt .rturn.won~.rptr .ptr{fill:#1FAA69;d:path("M-4.500-60.500H4.500V-50L0-44L-4.500-50Z")}html[data-skin="greek"]:not(#m):not(#x):not(#y) .rtgt .rturn.won~.rptr .ptr{fill:#58B846}
 /* a right answer: the shape flies from its key onto the table, and there it turns green */
 .rfly{position:fixed;z-index:5;aspect-ratio:1;pointer-events:none;--b1:#3CC687;--b2:#1B9A5D;--b3:#0F6E41}.rfly svg{display:block;width:100%;height:100%;overflow:visible}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .rot :is(.rfly,.rturn.won) svg rect{fill:var(--blk)}
@@ -39,6 +41,9 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{height:100%;s
 html[data-skin="greek"][data-scr="game"] .stage .rtgt .rdeg.rdeg{border-radius:10px 10px 0 0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--sy) + var(--voice) + 7px) 0 13px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{height:92px}
 }
+/* the keys have a side wall: their rows stand a little further apart */
+@media (max-width:699px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rot>.ropts.ropts{row-gap:14px;padding-bottom:3px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rot>.ropts.ropts{row-gap:11px;padding-bottom:0}}
 /* a computer: the table beside its four keys, tall enough for the message strip and the counter over it */
 @media (min-width:700px){html[data-scr="game"] .stage>.rot{align-items:stretch}html[data-scr="game"] .stage>.rot .rtgt{box-sizing:border-box;flex:none;width:300px;height:330px;aspect-ratio:auto;padding:calc(var(--sy) + var(--voice) + 10px) 0 16px}html[data-scr="game"] .stage>.rot .rtab{height:100%}html[data-scr="game"] .stage>.rot .ropts{grid-template-columns:1fr 1fr;width:300px}.rot>.combo{right:auto;left:225px}}
 @include themes/lab/screens/studio.css

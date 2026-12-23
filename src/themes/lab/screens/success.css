@@ -29,6 +29,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>butto
 .opts>button.ok svg{scale:.88}html .opts>button.ok::after{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.500l4.500 4.500L16.500 5.500'/%3E%3C/svg%3E");top:0;right:0;width:30px;height:30px;border-radius:0 var(--r) 0 var(--r);background-color:var(--gn)}
 @include themes/lab/screens/round-lamps.css
 @include themes/lab/screens/shape-shown.css
+@include themes/lab/screens/quiet-verdict.css
 /* the marks on an answer key */
 :is(.opts,.ropts,.fopts,.vopts)>button{position:relative}
 :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{content:"";position:absolute;z-index:2;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--mk) center/15px no-repeat,var(--c);animation:none}

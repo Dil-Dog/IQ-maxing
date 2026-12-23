@@ -13,11 +13,12 @@ G({
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
     // on a low phone the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
-    // on a tall phone it drops into the slot at the foot of the panel instead and pushes the older ones along
+    // on a tall phone the solved sum leaves the window as one green card, drops into the slot at the foot of the panel, sinks with a click and
+    // pushes the older ones along; the window lights green for that moment
     const mr = $("#mr", stage), trail = v => {
       const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; mr.prepend(c); if (!mr.offsetHeight) return false;
       while (mr.children.length > 5) mr.lastChild.remove();
-      const w = c.offsetWidth + 6; [...mr.children].forEach(el => FX.a(el, el === c ? [{ transform: "translateY(-30px)", opacity: 0 }, { transform: "none", opacity: 1 }] : [{ transform: `translateX(${w}px)` }, { transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" })); return true;
+      const w = c.offsetWidth + 6; [...mr.children].forEach(el => FX.a(el, el === c ? [{ transform: "translateY(-52px) scale(1.5)", opacity: 0 }, { transform: "translateY(-30px) scale(1.35)", opacity: 1, offset: .25 }, { transform: "translateY(3px)", offset: .75 }, { transform: "none" }] : [{ transform: `translateX(${w}px)` }, { transform: "none" }], { duration: 220 })); FX.a(mr, [{ transform: "none" }, { transform: "none", offset: .7 }, { transform: "translateY(2px)", offset: .8 }, { transform: "none" }], { duration: 260 }); mv.classList.remove("hit"); void mv.offsetWidth; mv.classList.add("hit"); clearTimeout(mv.off); mv.off = setTimeout(() => mv.classList.remove("hit"), 260); return true;
     };
     function make() {
       const L = Math.floor(solved / 4), op = pick(L < 1 ? ["+", "−"] : L < 3 ? ["+", "−", "×"] : ["+", "−", "×", "÷"]);
@@ -26,7 +27,7 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.className = "aslot"; mp.parentNode.style.setProperty("--n", Math.max(`${a}`.length, `${b}`.length)); mp.innerHTML = `<span>${a}</span><em>${op}</em><span>${b}</span>`; $$("span,em", mp).forEach((el, k) => FX.a(el, [{ transform: "translateX(60px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 190, delay: k * 20, fill: "backwards" })); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--n", Math.max(`${a}`.length, `${b}`.length)); mp.innerHTML = `<span>${a}</span><em>${op}</em><span>${b}</span>`; $$("span,em", mp).forEach((el, k) => FX.a(el, [{ transform: "translateX(60px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 190, delay: k * 20, fill: "backwards" })); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
