@@ -1,16 +1,16 @@
 /* ABOUT THIS FILE
    The bold look: the six medallions of a trial (pages/trials/path.js), on the Trials page and on the card after a trial round.
-   Blank: dark metal, the picture pressed in. Cleared: bright metal. Both looks use it; Greek strikes them in gold. Listed by trials.css.
+   Blank: dark metal with a bright inlaid picture. Cleared: bright metal, the picture cut dark into it. Both looks use it; Greek strikes them in gold. Listed by trials.css.
 */
-html:root .tpath{--acc:var(--red);--coin:linear-gradient(#74747F,#4A4A54);--rim:#8E8E9A;--low:#2B2B32;--cut:#17171B;--lit:rgba(255,255,255,.28);--way:#4A4A54;list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+html:root .tpath{--acc:var(--red);--coin:linear-gradient(#4C4C56,#2C2C33);--rim:#8E8E9A;--low:#1B1B20;--cut:#FFF;--mark:var(--red-hi,var(--red));--lit:rgba(0,0,0,.75);--up:-1px;--way:#4A4A54;list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
 html:root .tpath li{position:relative;display:grid;justify-items:center;gap:8px;min-width:0;text-align:center}
 /* the way from one stop to the next runs behind the coins */
 html:root .tpath li+li::before{content:"";position:absolute;right:50%;top:20px;width:100%;height:4px;background:var(--way);box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
 html:root .tpath li.ok+li::before{background:#D6D6DD;box-shadow:none}
-html:root .tpath .coin{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--coin);color:var(--cut);--red:var(--cut);--red-hi:var(--cut);--panel:transparent;box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 3.500px var(--low),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
-html:root .tpath .coin svg{width:26px;height:26px;color:inherit;filter:drop-shadow(0 1px 0 var(--lit))}
+html:root .tpath .coin{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--coin);color:var(--cut);--red:var(--mark);--panel:transparent;box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 3.500px var(--low),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
+html:root .tpath .coin svg{width:26px;height:26px;color:inherit;filter:drop-shadow(0 var(--up) 0 var(--lit))}
 html:root .tpath small{font:400 11px/14px var(--f-body,inherit);color:var(--tile-muted);max-width:100%;letter-spacing:-.01em}
-html:root .tpath li.ok .coin{--coin:linear-gradient(#FFF,#C9C9D1);--rim:#FFF;--low:#A4A4AF;--cut:#17171B;--lit:rgba(255,255,255,.9);--red:var(--acc);--red-hi:var(--acc);box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 2.500px var(--low),0 2px 0 #77777F,0 4px 6px -1px rgba(0,0,0,.5)}
+html:root .tpath li.ok .coin{--coin:linear-gradient(#FFF,#C9C9D1);--rim:#FFF;--low:#A4A4AF;--cut:#17171B;--lit:rgba(255,255,255,.9);--up:1px;--red:var(--acc);box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 2.500px var(--low),0 2px 0 #77777F,0 4px 6px -1px rgba(0,0,0,.5)}
 html:root .tpath li.ok small{color:var(--tile-ink)}
 html:root .tpath li.no .coin{color:#FF8A8D;--rim:#FF7478}
 html:root .tpath li.now .coin{--rim:var(--acc);color:#fff;--lit:rgba(0,0,0,.6);box-shadow:inset 0 0 0 3px var(--acc),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
@@ -26,9 +26,10 @@ html:root .trc .ltry b{color:var(--tile-ink);font-weight:700}
 html:root .tsheet .tpath{margin:4px 0;padding:16px 4px 12px;border-radius:var(--r);background:var(--tile);--tile-ink:#F4F4F6}
 @media (max-width:359px){html:root .tpath .coin{width:38px;height:38px}html:root .tpath li+li::before{top:17px}html:root .tpath .coin svg{width:22px;height:22px}}
 /* Greek: a cleared stop is gold */
-html[data-skin]:not(#x) .tpath{--coin:linear-gradient(#8595A6,#5C6B7B);--rim:#A3B1BF;--low:#3A4653;--cut:#1F2932;--way:#33404C}
-html[data-skin]:not(#x) .tpath li.ok .coin{--coin:linear-gradient(#F3D27A,#C8921C);--rim:#FBE7AE;--low:#94680F;--cut:#3A2A05;--red:#3A2A05;--red-hi:#3A2A05;--lit:rgba(255,240,200,.8)}
+html[data-skin]:not(#x) .tpath{--coin:linear-gradient(#5E7082,#3E4C5A);--rim:#A3B1BF;--low:#2B3642;--cut:#FFF;--mark:#8BE06C;--way:#33404C}
+html[data-skin]:not(#x) .tpath li.ok .coin{--coin:linear-gradient(#F3D27A,#C8921C);--rim:#FBE7AE;--low:#94680F;--cut:#3A2A05;--red:#3A2A05;--lit:rgba(255,240,200,.8)}
 html[data-skin]:not(#x) .tpath li.ok+li::before{background:#D9A21E}
+html[data-skin]:not(#x) .trc .pv{height:97px;padding-bottom:5px}
 html[data-skin]:not(#x):not(#y) .trghost{background:var(--c-edge);color:#D5DEE6;box-shadow:none!important}
 html[data-skin]:not(#x) .trghost b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
 /* a very short phone: Start stays clear of the home key */

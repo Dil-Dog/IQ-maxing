@@ -16,3 +16,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart{position:relative;t
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx :is(b,.pst,.pcat){z-index:1}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx :is(b,.pst){position:relative}
 html:not([data-skin="greek"]) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}
+/* pictures that would run under the words "Up next" step to the side */
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart:is(.ha-schulte,.ha-nback,.ha-coding){translate:9% 7%}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-schulte{translate:12% 9%}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-anagram{translate:3% 5%}

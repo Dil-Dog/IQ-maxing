@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The small charts of a game's rounds, better is always up. roundTrace() is the one in a skill page's row: the last 20 rounds
    as they were, with your usual range as a gray band, the accent dot on the latest and a ring on the best one if it is among them;
-   its marks are explained once above the rows (rtKey). miniTrace() is the bare line in a Progress skill tile. A part of skill-page.js.
+   its marks are explained once above the rows (rtKey). miniTrace() is the line over your usual band in a Progress skill tile. A part of skill-page.js.
 */
 const RT_MAX = 20; // rounds drawn at most: the same ones the usual range is worked out from
 // which way is up, only for games where less is better
@@ -25,11 +25,15 @@ function rtDraw(g, hist, top, band) {
   const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${n > 1 ? path("ln", "M" + xy.join("L")) : ""}</svg>`;
   return { svg, n, best, Y, at: i => `style="left:${X(i).toFixed(1)}%;top:${Y(v[i]).toFixed(1)}%"` };
 }
-// a Progress skill tile: the middle of five rounds, moving along one at a time, ending on the middle of the last five. Few rounds, or a rating: each one
+// a Progress skill tile: the middle of five rounds, moving along, over a band that holds the middle half of the rounds before the last five.
+// The scale is the same kind in every tile: the band always has the same height, so a line only climbs far when it leaves your usual.
 function miniTrace(g, s) {
-  let h = s.hist.filter((e, i) => !e[2] && (s.rating || i >= VD_SKIP || s.hist.length < VD_NEED)).slice(s.rating ? -RT_MAX : -RT_MAX - VD_RECENT); if (h.length < 2) return "<i></i>";
-  if (!s.rating && h.length >= VD_RECENT * 2) { const r = []; for (let i = h.length; i >= VD_RECENT; i--) r.unshift([0, vdMiddle(g, h.slice(i - VD_RECENT, i))]); h = r; }
-  const d = rtDraw(g, h, null, []); return `<span class="mini">${d.svg}<i ${d.at(d.n - 1)}></i></span>`;
+  const few = !s.rating && vdOf(g, s).v === "wait", kept = s.rating ? s.hist.slice(-RT_MAX) : vdRounds(s), lo = PROG_DIR(g) === "lo";
+  let h = (few ? s.hist.filter(e => !e[2]) : kept).slice(-VD_RECENT - VD_USUAL); if (h.length < 2) return "<i></i>";
+  const old = (few || s.rating ? h : h.slice(0, -VD_RECENT)).map(e => e[1]), a = urCut(old, .25), b = urCut(old, .75), c = (a + b) / 2, half = Math.max((b - a) / 2, (Math.max(...old) - Math.min(...old)) * .15, Math.abs(c) * .02, .01);
+  if (!few && !s.rating) { const r = []; for (let i = h.length; i >= VD_RECENT; i--) r.unshift([0, vdMiddle(g, h.slice(i - VD_RECENT, i))]); h = r; }
+  const Y = v => Math.max(0, Math.min(100, 64 - (lo ? c - v : v - c) / half * 25)), n = h.length, X = i => i / (n - 1) * 100;
+  return `<span class="mini">${few || s.rating ? "" : `<i class="us" style="top:39%;height:50%"></i>`}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${h.map((e, i) => X(i).toFixed(1) + " " + Y(e[1]).toFixed(1)).join("L")}" vector-effect="non-scaling-stroke"/></svg></span>`;
 }
 // true when the best round is one of those drawn, so its ring can be
 const rtHasBest = (s, r) => !r.rating && s.hist.slice(-RT_MAX).some(e => histBest(e) === s.best);

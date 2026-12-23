@@ -22,11 +22,11 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.rsay.long{font-size:m
 /* your usual range */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:block;text-align:left;font-size:13px;line-height:1;color:var(--muted);margin-bottom:12px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:clamp(64px,12.5dvh,116px);--d:22px;--p:min(11px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:min(var(--h),calc(var(--most)*11px + var(--d) + 10px));margin:0 16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:clamp(80px,17.5dvh,164px);--d:22px;--p:min(18px,calc((var(--h) - var(--d) - 8px) / var(--most)));position:relative;height:min(var(--h),calc(var(--most)*18px + var(--d) + 18px));margin:0 16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:2px;background:var(--line)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urb{position:absolute;top:0;bottom:0;border-radius:var(--r-in) var(--r-in) 0 0;background:var(--heat0)}
 /* a pile of small dots, one for each round with that score; this round's dot sits on top of its pile */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{position:absolute;bottom:5px;width:8px;margin-left:-4px;height:calc(var(--n) * var(--p));background:radial-gradient(circle closest-side,var(--muted) 92%,transparent) bottom/min(8px,max(3px,var(--p) - 2px)) var(--p) repeat-y}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{position:absolute;bottom:5px;width:11px;margin-left:-5.5px;height:calc(var(--n) * var(--p));background:radial-gradient(circle closest-side,var(--muted) 92%,transparent) bottom/min(11px,max(3px,var(--p) - 2px)) var(--p) repeat-y}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urd{position:absolute;bottom:calc(4px + var(--n) * var(--p));width:var(--d);height:var(--d);margin-left:calc(var(--d) / -2);border-radius:50%;background:var(--red);animation:urin .5s 1.05s var(--spring) backwards}
 
 @keyframes urin{from{transform:translateY(-16px) scale(0)}to{transform:none}}
@@ -80,7 +80,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{
 @keyframes rlevel{from{opacity:0;transform:scale(.9)}}
 /* the keys */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none;animation:up .5s .9s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:56px;padding:0 12px;font-size:15px;font-weight:600;border:0;border-radius:999px!important;background:var(--panel)!important;color:var(--ink)!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:56px;padding:0 12px;font-size:15px;font-weight:600;border:0;border-radius:var(--r)!important;background:var(--panel)!important;color:var(--ink)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext .rkeys .btn{min-height:48px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.kb) .rpage :is(.btn,.rnext):focus-visible{outline:none!important;box-shadow:none!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]).kb .rnext:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -91,7 +91,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]).kb .rnext:focus-visible{out
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx.tall .urt{background:linear-gradient(var(--muted),var(--muted)) bottom/3px 100% no-repeat}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{inset:-6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .rsay{margin-top:18px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin-top:14px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsub{margin-top:6px;font-size:13px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{padding-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{margin-bottom:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:44px;--d:16px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{padding-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{margin-bottom:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{--h:60px;--d:16px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url{margin-top:4px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:84px;padding:10px 14px;margin-top:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext .gico{width:48px;height:48px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt{gap:4px;font-size:13px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt b{font-size:20px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:48px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext .rkeys .btn{min-height:44px}

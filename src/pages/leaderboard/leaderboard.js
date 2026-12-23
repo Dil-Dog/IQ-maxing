@@ -35,10 +35,11 @@
     if (!B.key || !(played.includes(B.key) || rest.includes(B.key))) B.key = played[0] || rest[0];
     const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
     const views = `<div class="lbseg lbview" role="group" aria-label="View"><button type="button" data-v="today" aria-pressed="${B.view === "today"}">Today's Six</button><button type="button" data-v="game" aria-pressed="${B.view === "game"}">Every game</button></div>`;
-    const who = `<div class="lbwho" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div>`;
+    const who = `<label class="lbwho"><select aria-label="Who is on the board"><option value="all"${B.tab === "all" ? " selected" : ""}>Everyone</option><option value="fr"${B.tab === "fr" ? " selected" : ""}>Friends</option></select>${UPDN}</label>`;
     const sel = B.view === "today" ? "" : `<label class="lbsel">${keyIco()}<select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select>${TDV}</label>`;
-    return `<div class="lbboard" id="lbboard">${views}${sel}${who}<div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
+    return `<div class="lbboard" id="lbboard"><div class="lbtop">${views}${who}</div>${sel}<div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
   }
+  const UPDN = `<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M2.500 6 6 2.500 9.500 6M2.500 10 6 13.500 9.500 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const keyIco = () => gameIco(B.key.split(".")[0], "gico");
   function friendsHtml() {
     const m = me(); if (!m) return "";
@@ -135,7 +136,7 @@
     if (up == null) { pingP.then(() => { if (here()) renderBoards(); }); return; }
     if (up === false) return;
     paintList(); paintFriends();
-    const sel = app.querySelector("#lbboard select"); if (sel) sel.onchange = () => { B.key = sel.value; sel.parentNode.querySelector(".gico").outerHTML = keyIco(); paintList(); };
+    const sel = app.querySelector("#lbboard .lbsel select"), who = app.querySelector("#lbboard .lbwho select"); if (who) who.onchange = () => { B.tab = who.value; paintList(); }; if (sel) sel.onchange = () => { B.key = sel.value; sel.parentNode.querySelector(".gico").outerHTML = keyIco(); paintList(); };
     app.querySelectorAll("form[data-lbf]").forEach(f => f.onsubmit = async e => {
       e.preventDefault(); if (B.busy) return;
       const say = t => { const s = f.parentNode.querySelector(".lbm"); if (s) s.textContent = t; };
@@ -164,7 +165,6 @@
       const on = op.getAttribute("aria-expanded") !== "true"; op.setAttribute("aria-expanded", on);
       op.closest("li").classList.toggle("open", on); return;
     }
-    const t = e.target.closest("#lbboard [data-t]"); if (t) { B.tab = t.dataset.t; document.querySelectorAll("#lbboard [data-t]").forEach(b => b.setAttribute("aria-pressed", b === t)); paintList(); return; }
     const a = e.target.closest("[data-lb]"); if (!a) return;
     if (a.dataset.lb === "retry") { a.textContent = "Trying…"; up = null; pingP = ping(); await pingP; if (here()) renderBoards(); return; }
     if (a.dataset.lb === "share") {

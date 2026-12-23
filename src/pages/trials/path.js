@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The six-stop path of a trial: six struck medallions on one line. A blank one is dark metal with its picture only pressed in;
+   The six-stop path of a trial: six struck medallions on one line. A blank one is dark metal with its picture inlaid;
    a cleared one is bright metal. The Trials page shows the six skills, the card after a round shows that attempt's six games.
      trialPath(stops)  stops = [{ icon, name, cls, f }], cls "ok" (cleared), "no" (missed), "now" (next); f = 0 to 1 fills the rim on the way there
      lastTry(t)        "Last attempt" with how many of its six rounds were cleared; "" when there is none to show

@@ -24,7 +24,7 @@ html[data-skin="greek"] .mex{--mbg:var(--c-tile);--red:var(--c-tacc)}
 .msteps{margin:16px 0 24px;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px;font-size:15px;line-height:1.4;color:var(--muted)}
 .msteps li{counter-increment:s;display:grid;grid-template-columns:20px 1fr;gap:8px;text-wrap:pretty}
 .msteps li::before{content:counter(s);font-weight:700;color:var(--ink)}
-html .gwrap .manual .btn.mgo{margin-top:auto;flex:none;width:100%;min-height:56px;border:0;border-radius:999px!important;background:var(--red)!important;color:#fff!important;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:17px}
+html .gwrap .manual .btn.mgo{margin-top:auto;flex:none;width:100%;min-height:56px;border:0;border-radius:var(--r)!important;background:var(--go-bg,var(--red))!important;box-shadow:var(--go-sh)!important;color:#fff!important;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:17px}
 @media (min-height:741px){.msay{margin-top:24px}.msteps{gap:16px}}
 @media (max-height:620px){.msay{margin-top:10px;font-size:15px}.msteps{margin:8px 0 12px;gap:4px;font-size:13px;line-height:1.35}html .gwrap .manual .btn.mgo{min-height:48px}html.help[data-scr="game"] #app{padding-bottom:12px!important}}
 /* a computer: the card stands in the middle of the page instead of the side column */

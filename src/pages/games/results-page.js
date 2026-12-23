@@ -3,7 +3,7 @@
    No boxes: only things you tap have a shape. Greek draws a laurel for the ring (themes/greek/results.css).
      earlyLine()   the headline of a round played before there is a usual range: a plain fact about this round
      usualRange()  the band picture: the middle half of your last 20 rounds, every one of those rounds as a small dot (equal scores
-                   pile up), and this round as the red dot that lands on its pile; a game with only a few possible scores gets one solid
+                   pile up), and this round as the red dot that lands on top of them; a game with only a few possible scores gets one solid
                    bar for each score instead (usualBars)
      resultPage()  the whole screen as HTML; wireResult() makes its keys work
 */
@@ -72,7 +72,7 @@ function usualRange(g, past, now, old, counted) {
   // an end's words are centered under its dot; long ones start at the edge instead
   const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = e1 !== same && end(e1) + 3 < at - half, fit2 = e2 !== same && 100 - end(e2) - 3 > at + half;
   const x = X(now), verdict = x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
-  const piles = urPiles(prev.map(X)), under = (piles.find(p => Math.abs(p[0] - x) < 2) || [0, 0])[1], most = Math.max(...piles.map(p => p[1]), under);
+  const piles = urPiles(prev.map(X)), under = Math.max(0, ...piles.filter(p => Math.abs(p[0] - x) < 5.6).map(p => p[1])) /* the big dot is wider than a pile: it stands clear of the ones beside it */, most = Math.max(...piles.map(p => p[1]), under);
   const atOld = old != null ? X(old) : null, gain = old != null && bestGain(g, old, now);
   return { n: prev.length, ready: true, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
     <span class="urh">${counted ? cols ? mid[0].toUpperCase() + mid.slice(1).replace("–", " to ") : "Each dot is a round" : `Your last ${prev.length} rounds${cols ? `, ${mid}` : ""}`}${gain ? `<b class="urg">${gain}</b>` : ""}</span>

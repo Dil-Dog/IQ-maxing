@@ -36,14 +36,14 @@ function gameRow(g) {
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
-function featTile(g) {
+function featTile(g, most) {
   const f = rowFacts(g);
-  return `<button class="gfeat${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays ? roundsTxt(f.plays) : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+  return `<button class="gfeat${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays ? (most ? "Most played, " : "") + roundsTxt(f.plays) : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
 function skillBlock(gs) {
   const n = gs.map(g => rowFacts(g).plays), top = Math.max(...n), lead = top ? gs[n.indexOf(top)] : gs.find(g => dailyPicks().includes(g)) || gs[0];
-  return `<div class="rows">${featTile(lead)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
+  return `<div class="rows">${featTile(lead, top > 0 && gs.length > 1)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 // the six keys: on the Games list they jump down to that skill (data-cat), on a skill's page they switch skill (data-skill)

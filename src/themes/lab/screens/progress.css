@@ -27,15 +27,16 @@ html[data-theme="dark"]:not([data-skin="greek"]) .prog.lab .sktile{background:va
 html:not([data-skin="greek"]) .prog.lab .answer h3{margin:16px 0 8px;font:900 30px/30px var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .answer p{margin:0;font-size:15px;line-height:21px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .answer p b{font-weight:600;color:var(--ink)}
-html:not([data-skin="greek"]) .prog.lab .firstplay{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--hero);color:var(--hero-ink);font:900 17px/60px var(--f-wide);font-variation-settings:"wdth" 118;text-align:center}
+html:not([data-skin="greek"]) .prog.lab .firstplay{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;padding:0 20px;border-radius:var(--r);background:var(--go-bg);box-shadow:var(--go-sh);color:var(--hero-ink);font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;text-align:center}
 /* six skills */
 html:not([data-skin="greek"]) .prog.lab .sktop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 32px}
-html:not([data-skin="greek"]) .prog.lab .sktile{display:flex;flex-direction:column;min-height:96px;box-sizing:border-box;padding:12px;border-radius:var(--r);background:var(--panel);color:var(--ink);text-decoration:none}
+html:not([data-skin="greek"]) .prog.lab .sktile{display:flex;flex-direction:column;min-height:116px;box-sizing:border-box;padding:12px 10px 11px 12px;border-radius:var(--r);background:var(--panel);color:var(--ink);text-decoration:none}
 html:not([data-skin="greek"]) .prog.lab .sktile .cico{width:28px;height:28px;margin:0 0 auto -2px}
 html:not([data-skin="greek"]) .prog.lab .sktile .cico *{stroke-width:2}
-html:not([data-skin="greek"]) .prog.lab .sktile b{margin-bottom:2px;white-space:nowrap;font:800 13px/16px var(--f-wide);font-variation-settings:"wdth" 108;text-transform:uppercase}
-html:not([data-skin="greek"]) .prog.lab .sktile em{white-space:nowrap;font-size:13px;line-height:17px;font-weight:600}
-html:not([data-skin="greek"]) .prog.lab .sktile b .trarw{width:9px;height:9px;margin-left:5px}
+html:not([data-skin="greek"]) .prog.lab .sktile b{margin-bottom:2px;white-space:nowrap;font:800 min(13px,3.35vw)/16px var(--f-wide);font-variation-settings:"wdth" 102;text-transform:uppercase}
+html:not([data-skin="greek"]) .prog.lab .sktile em{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;line-height:17px;font-weight:600;color:var(--muted)}
+@media (max-width:345px){html:not([data-skin="greek"]) .prog.lab .sktile{padding-inline:9px}html:not([data-skin="greek"]) .prog.lab .sktile :is(em,small){font-size:12px;letter-spacing:-.01em}html:not([data-skin="greek"]) .prog.lab .sktile em{gap:0}html:not([data-skin="greek"]) .prog.lab .sktile em .trarw{display:none}}
+html:not([data-skin="greek"]) .prog.lab .sktile em .trarw{flex:none;width:9px;height:9px}
 html:not([data-skin="greek"]) .prog.lab .sktile small{font-size:13px;line-height:17px;color:var(--muted)}
 /* a skill with news is graphite, the others stay light */
 html:not([data-skin="greek"]) .prog.lab .sktile:is(.up,.down){background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--tile-ink)}

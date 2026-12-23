@@ -13,7 +13,7 @@
         <span class="pdn">${p.me ? "You" : esc(p.name)}</span><span class="pdv">${esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span><span class="pdc" aria-hidden="true">${first(p.name)}</span><span class="pdb"><b class="rk">${p.rank}</b>${p.me && todo ? `<em>${todo}</em>` : ""}</span></${on == null ? "div" : "button"}>`}</li>`;
     return `<ol class="pod${on == null ? "" : " base"}">${[0, 1, 2].map(i => step(three[i], i)).join("")}</ol>`;
   }
-  const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3><p>${sub}</p></div>`;
+  const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
   // "0.5 to catch Alex": the gap to the next player up, or how far ahead the first one is; "" for a tie or with nobody to compare
   function dayGap(list) {
     const p = list.find(x => x.me && x.done), up = list.filter(x => x.done), one = x => x.toFixed(1); if (!p || up.length < 2 || up.some(x => x !== p && x.rank === p.rank)) return "";

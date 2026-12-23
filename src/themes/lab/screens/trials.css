@@ -14,11 +14,11 @@ html:root .trc h3{font-size:min(44px,calc((100vw - 72px)/8.05));line-height:.8;l
 html:root .trc .tsay{margin:0;font-size:15px;line-height:1.45;color:var(--tile-ink);text-wrap:pretty}
 html:root .trc .tsay.last{color:var(--tile-muted);margin-top:-4px}
 @include themes/lab/screens/trial-path.css
-html:root .trc .start{all:unset;box-sizing:border-box;cursor:pointer;height:60px;border-radius:999px;background:var(--red);color:#fff;text-align:center;font:900 17px/60px var(--f-wide);font-variation-settings:"wdth" 118;-webkit-tap-highlight-color:transparent}
+html:root .trc .start{all:unset;box-sizing:border-box;cursor:pointer;height:56px;border-radius:var(--r);background:var(--go-bg,var(--red));box-shadow:var(--go-sh);color:#fff;text-align:center;font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;-webkit-tap-highlight-color:transparent}
 html:root .trc :is(.start,.pv):focus-visible{outline:2px solid #fff;outline-offset:-5px}
-/* the reward: a picture of the Greek theme standing in the plate's lower edge */
-html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:16px;height:76px;padding:0 20px;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
-html:root .trc .pv .tp{flex:none;align-self:flex-start;width:72px;height:96px;margin-top:12px;border-radius:8px 8px 0 0;box-shadow:0 0 0 2px #F4F4F6,0 4px 10px rgba(0,0,0,.5)}
+/* the reward: a small whole picture of the Greek theme, seated in the plate */
+html:root .trc .pv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:16px;height:92px;padding:0 20px;border-top:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
+html:root .trc .pv .tp{flex:none;width:51px;height:68px;border-radius:6px;box-shadow:0 0 0 2px #F4F4F6,0 2px 0 2px #000,0 5px 8px rgba(0,0,0,.5)}
 html:root .trc .pv span{flex:1;display:grid;gap:4px;font-size:13px;line-height:16px;color:var(--tile-muted)}
 html:root .trc .pv b{font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--tile-ink)}
 html:root .trc .pv>svg:last-child{width:8px;height:14px;color:var(--tile-ink)}

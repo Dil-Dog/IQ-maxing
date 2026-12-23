@@ -38,3 +38,4 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage .pad .tools button
 /* every dark display */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.plate,.rtgt){background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
 @include themes/lab/screens/material-pieces.css
+@include themes/lab/screens/go-key.css

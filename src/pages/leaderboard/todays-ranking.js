@@ -53,8 +53,8 @@
       let on = mine || three[0];
       if (!on) { box.innerHTML = lead("Nobody has played yet", "Your friends' scores show up here once they play today's six.") + `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>`; return; }
       const left = mine ? 6 - mine.done : 0;
-      box.innerHTML = lead(dayLead(list), mine ? left ? `You have ${left} of the six left. A game not played counts as last.` : dayWhere(list, picks) || "Ranked by your average place in the six games." : "Ranked by average place in the six games.")
-        + `<div class="podbox"></div>${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
+      box.innerHTML = lead(dayLead(list), left ? `You have ${left} of the six left.` : "")
+        + `<div class="podbox"></div>${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}<p class="lbhow">${mine && !left ? dayWhere(list, picks) + " " : ""}The score is your average place in the six games, so lower is better. A game not played counts as last.</p>`;
       const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "average place" })), on.name, dayGap(list)) + tdBase(on, picks); };
       draw();
       // tap a step: its player's six go into the base; the steps themselves stay where they are

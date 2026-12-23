@@ -27,6 +27,7 @@ function skillTiles(rs, total) {
   if (total) all.sort((a, b) => (b.k.up.length > 0) - (a.k.up.length > 0) || (b.k.down.length > 0) - (a.k.down.length > 0));
   return `<div class="sktop">${all.map(({ c, n, r }) => {
     const v = r && (r.v === "up" || r.v === "down") ? r.v : "", line = r ? miniTrace(r.g, r.test || r.s) : "";
-    return `<a class="sktile ${v}" href="#skill-${c.k}"><span class="skh">${catIco(c.k)}${line}</span><b>${c.name}${v ? trArw(v === "up") : ""}</b>${v ? `<em>${r.g.name}<span class="sr"> ${v}</span></em>` : `<small>${!total ? plural(n, "game") : r ? r.g.name : "Not played yet"}</small>`}</a>`;
+    const say = !total || !r ? "" : v ? "Clearly " + v : r.v === "level" ? "Steady" : "Too few rounds"; // every line has its verdict in words
+    return `<a class="sktile ${v}" href="#skill-${c.k}"><span class="skh">${catIco(c.k)}${line}</span><b>${c.name}</b><small>${!total ? plural(n, "game") : r ? r.g.name : "Not played yet"}</small>${say ? `<em>${v ? trArw(v === "up") : ""}${say}</em>` : ""}</a>`;
   }).join("")}</div>`;
 }
