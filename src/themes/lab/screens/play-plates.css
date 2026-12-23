@@ -9,6 +9,7 @@
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage [data-ask]{position:relative}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage [data-ask]::before{content:attr(data-ask);position:absolute;top:14px;left:12px;right:12px;height:20px;text-align:center;font:500 15px/20px var(--f-body);font-variation-settings:normal;letter-spacing:0;text-transform:none;color:var(--tile-muted);background:none;border:0;box-shadow:none;inset-block-end:auto}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .fnet[data-ask]::before{color:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage .plate[data-ask]::before{display:block!important}
 /* ---- Rotation ---- */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rot .rtgt{padding-top:32px;box-sizing:border-box}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.rot .rtgt svg{height:min(104%,300px);max-width:none;overflow:visible}
@@ -20,6 +21,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.fnet{padding-top:44
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate+input.ans.kin{border-radius:0 0 var(--r) var(--r)!important;margin-top:-13px;flex:none;background-repeat:no-repeat}
 /* ---- Quick Math: the answer is typed right after the equals sign, on the same plate and at the same size. --d: its digits ---- */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate{--q:clamp(44px,16vw,68px);align-items:flex-end;padding-bottom:0;font-size:var(--q);line-height:1.2}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate{box-shadow:none!important}
 /* a wrong answer: the right one takes its place after the equals sign, yours small beside it */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate:has(.mans){position:relative;z-index:1;overflow:visible;font-size:var(--q)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage>.prob.plate .mans{position:absolute;top:100%;left:calc(50% - .57em - var(--d,2) * .4em);margin-top:.02em;color:#4AD494;white-space:nowrap}
