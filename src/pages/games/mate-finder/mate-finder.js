@@ -17,9 +17,11 @@ G({
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms);
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; // log: this rush so far, true for every puzzle solved
     const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${ch.rating >= r0 ? "up" : ""}">${ch.rating >= r0 ? "+" : "−"}${Math.abs(Math.round(ch.rating) - Math.round(r0))}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
+    // Puzzle Rush: a chip for every puzzle of this run on the rack under the board (27 places; a longer run shows its last 26), then the one you are on
+    const chips = () => { const d = log.slice(-26); cue.rack("rushlog", 27, k => k > d.length ? "" : k === d.length ? "now" : d[k] ? "on" : "no"); };
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -134,7 +136,7 @@ G({
       else ok = false;
       if (!ok) {
         locked = true; SFX.p("mate.wrong"); tried = to; sqEl(to).classList.add("tried"); notes[step] = { t: "", bad: true }; bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
-        if (rush) { rMiss++; lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
+        if (rush) { rMiss++; log.push(false); chips(); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
         status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san);
         ctx.t(() => { game.undo(); last = null; draw(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
@@ -143,7 +145,7 @@ G({
       notes[step] = { t: m.san };
       if (game.in_checkmate()) {
         mateFx();
-        if (rush) { rSolved++;  $("#rs", stage).textContent = `${rSolved} solved`; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
+        if (rush) { rSolved++; log.push(true); chips(); $("#rs", stage).textContent = `${rSolved} solved`; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
         if (!failed) decide(true);
         status(failed ? "Checkmate. Now try a fresh one." : hinted ? "Checkmate, with a hint." : "Checkmate! Solved.", "good", failed ? "Now try a fresh one" : hinted ? "Solved with a hint" : "Solved", "Checkmate");
         buttons(["next"]); locked = true; return;
@@ -178,6 +180,7 @@ G({
     if (rush) ctx.iv(() => { if (over) return; rLeft--; roundClock(stage, rLeft, 180); if (rLeft <= 0) endRush("Time's up"); }, 1000);
     window.IQ_test = { get P() { return P; }, mate: () => mateMove(), get step() { return step; } };
     if (rush) roundClock(stage, rLeft, 180);
+    if (rush) chips();
     load(choose());
   }
 });

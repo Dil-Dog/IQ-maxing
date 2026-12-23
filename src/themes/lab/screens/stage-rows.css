@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   The stage over Crowns, Pairs, Mate Finder and Echo Grid: a count or a call on the left, its row on the right. The rows: Crowns' four rules
-   (a broken one stands alone with its reason), the cards you caught in Pairs, a pip for each of your moves in Mate Finder, and
-   Echo Grid's small lamps. Built by makeCue() (pages/games/readouts.js). Listed by play.css after stage.css and racks.css.
+   The stage over Crowns, Pairs and Trail: a count on the left, its row on the right. The rows: Crowns' four rules (a broken one stands alone with
+   its reason), the cards you caught in Pairs, Trail's cells filled. Echo Grid's lamps: boards-lamps.css, Mate Finder's pips: mate-look.css.
+   Built by makeCue() (pages/games/readouts.js). Listed by play.css after stage.css and racks.css.
 */
 @media (max-width:699px){
 /* ---- "3 of 6" over what it counts, the row beside it ---- */
@@ -17,49 +17,21 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.begun .rules small{display
 html.lay-d[data-scr="game"]:not([data-x]) .stage .rules:has(.bad) i:not(.bad){display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad{flex:0 1 auto;flex-direction:row;gap:12px;color:#FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad :is(.s,.t){fill:#FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad svg{width:44px;height:44px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad small{min-height:0;font:600 15px/19px var(--f-body)!important;text-align:left;max-width:104px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .rules small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .rules i.on :is(.s,.t){fill:#4AD494}
-/* Pairs: the cards you caught, fanned out in the order you found them. They squeeze together as they come */
+/* Pairs: the cards you caught (their tray: pairs-look.css) */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught{gap:0;padding-right:26px;box-sizing:border-box}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i{position:relative;flex:0 1 38px;min-width:0;height:54px}html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i:not(.on){display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i>span{position:absolute;left:0;top:0;box-sizing:border-box;width:40px;height:54px;padding:2px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:linear-gradient(#FFF,#E9E9EE);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 3px 5px rgba(0,0,0,.4);transform:rotate(3deg);animation:cardcaught .28s cubic-bezier(.3,1.2,.5,1)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i:nth-child(even)>span{transform:translateY(2px) rotate(-3deg)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .caught svg{width:100%;height:auto;overflow:visible}
 @keyframes cardcaught{from{opacity:0;transform:translateY(16px)}}
-/* ---- Mate Finder: who moves (a king), the mate wanted, a pip for each of your moves ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 16px;text-align:left}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin:has(.cking){padding-left:88px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin>small{display:block!important;order:0;flex:none;font-size:15px!important;line-height:20px!important;white-space:nowrap}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin b{font-size:30px;line-height:34px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin .cking{position:absolute;left:16px;top:50%;width:56px;height:56px;margin:-28px 0 0;border-radius:var(--r-in);background:#A6A6B2;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 rgba(0,0,0,.6)}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cking svg{width:48px;height:48px;margin:4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin .cfoot{flex:none;width:auto;margin-top:8px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves:empty{display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i{position:relative;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.14);transition:background .15s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.now{background:none;border:3px solid var(--tile-ink)}html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.on{background:var(--tile-ink)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .moves i.on{background:#4AD494}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .moves i.bad{border-radius:0;background:linear-gradient(45deg,transparent 40%,#FF8E92 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#FF8E92 40% 60%,transparent 60%)}
-/* the board takes the width of the phone; the piece you picked stands in a ring, the last move is a quiet tint */
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.board .sq.last::before{background:var(--red);opacity:.2}
-html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.board .sq.sel::before{background:color-mix(in srgb,var(--red) 38%,transparent);opacity:1;box-shadow:inset 0 0 0 3px var(--red)}
 /* ---- Trail: how many cells the line has filled ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .tally i{font:500 15px/18px var(--f-body);font-style:normal;color:var(--tile-muted);text-align:right;white-space:nowrap}html.lay-d[data-scr="game"]:not([data-x]) .stage .tally small{display:block;font:500 13px/18px var(--f-body);color:inherit}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin .tally b{font:800 22px/24px var(--f-wide);letter-spacing:0;color:var(--tile-ink)}
-/* ---- Echo Grid: small lamps under the call ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin:has(.lamps) b{font-size:clamp(28px,20cqh,50px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin .lamps{gap:8px;height:auto;align-items:center}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin .lamps i{flex:0 1 36px;height:8px;border-radius:4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps:empty{display:none}
-}
-@media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.board{--rest:360px;--bw:min(100vw,100dvh - var(--rest))!important;margin-inline:calc((100vw - 32px - var(--bw))/2)!important;border-radius:0!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn{min-height:88px;border-radius:var(--r)!important}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn .ki{width:24px;height:24px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin:has(.cking){padding-left:120px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin b{font-size:34px;line-height:40px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin .cking{width:88px;height:88px;margin-top:-44px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cking svg{width:76px;height:76px;margin:6px}
 }
 @media (max-width:699px) and (max-height:779px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin .cfoot{margin:0 0 0 auto;order:2}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin:has(.cking){padding-left:64px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin>small{order:1;flex:0 1 auto}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin:has(.cking)>small{font-size:0!important;width:0;color:transparent!important}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin b{font-size:22px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cin.cin .cking{width:36px;height:36px;margin-top:-18px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.cue .cking svg{width:32px;height:32px;margin:2px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) .rules small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) .rules i.bad small{display:block}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i.bad svg{width:32px;height:32px}html.lay-d[data-scr="game"]:not([data-x]) .stage .rules i{flex-basis:36px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules) b{font-size:20px;line-height:22px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .caught i>span{animation:none}}
-/* Greek: small words in its own face, the king on pale slate */
+/* Greek: small words in its own face */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .rules small{font:500 12px/13px var(--f-body)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .rules i.bad small{font:600 16px/20px var(--f-body)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cking{background:#8FA0B0}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .tally small{font-size:15px!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .tally small{font-size:15px!important}
