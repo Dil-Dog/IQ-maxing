@@ -40,9 +40,11 @@ function polyMid(cs, a) {
   const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
   return [mx * C + my * S, my * C - mx * S];
 }
-function polySVG(cs, scale, a = 0) {
-  const [cx, cy] = polyMid(cs, a), s = scale;
-  return `<svg viewBox="-60 -60 120 120" aria-hidden="true">${cs.map(([x, y]) => `<rect x="${((x - cx) * s).toFixed(1)}" y="${((y - cy) * s).toFixed(1)}" width="${s}" height="${s}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
+// the light on the blocks always comes from straight above on the screen, so it gives nothing away about the turn (a)
+function polySVG(cs, scale, a = 0, id = "t") {
+  const [cx, cy] = polyMid(cs, a), s = scale, t = a * Math.PI / 180;
+  const light = `<defs><linearGradient id="blk${id}" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(${-a} .5 .5)"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>`;
+  return `<svg viewBox="-60 -60 120 120" aria-hidden="true" style="--blk:url(#blk${id});--sx:${(3 * Math.sin(t)).toFixed(1)}px;--sy:${(3 * Math.cos(t)).toFixed(1)}px">${light}${cs.map(([x, y]) => `<rect x="${((x - cx) * s + .7).toFixed(1)}" y="${((y - cy) * s + .7).toFixed(1)}" width="${s - 1.4}" height="${s - 1.4}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
 }
 const polyScale = cs => { const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5; let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
 G({
@@ -69,7 +71,7 @@ G({
       cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
       rg.innerHTML = polySVG(cs, sc);
-      ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a)}</div></button>`).join("");
+      ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       locked = false; SFX.p("rotate.deal");
       FX.a($("svg", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
       $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
@@ -78,16 +80,15 @@ G({
     function reveal(i, ok) {
       const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, svg = $("svg", rg), good = ro.children[cur.ans];
       const tag = (btn, txt, cls) => { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = txt; btn.appendChild(t); };
-      const deg = document.createElement("span"); deg.className = "rdeg"; deg.innerHTML = `${d > 0 ? "↻" : "↺"} ${Math.abs(d)}°`; rg.appendChild(deg);
+      const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `Turned ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
       const dur = ok ? 520 : 1000, wait = ok ? 0 : 280;
       if (svg) FX.a(svg, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
-      FX.a(deg, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: wait, fill: "backwards" });
       if (!ok) {
         good.classList.add("ok", "pulse");
         tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
         tag(good, "Answer", "okt");
         ctx.t(() => { FX.ring(good, "#1FAA69", 1.25, 520); FX.ring(rg, "#1FAA69", 1.12, 520); }, wait + dur);
-      } else tag(good, `${Math.abs(d)}° ${d > 0 ? "right" : "left"}`, "okt");
+      } else tag(good, "Correct", "okt");
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;

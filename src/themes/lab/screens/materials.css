@@ -19,10 +19,22 @@ html[data-theme="dark"]:not([data-skin="greek"]){
 --disp-bg:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.05),transparent 70%),linear-gradient(#1E1E23,#151519);--disp-sh:inset 0 2px 3px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.07);
 --well-bg:linear-gradient(#08080A,#0B0B0E);--well-sh:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);
 --piece-bg:radial-gradient(circle at 50% 22%,#FFF,#D2D2D9 74%);--piece-sh:inset 0 1px 0 #FFF,0 1px 1px rgba(0,0,0,.5),0 4px 6px -1px rgba(0,0,0,.5);--piece-ink:#17171B}
-/* every key: white cap, a 2px side, 2px of travel */
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button:not(.done),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):not(.win):not(.skp):not(.go):not(.flash-bad){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1),opacity .2s}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.btn:not(.pri),.pad .tools button,.kpad button.fn,.pad:not(.cpad)>button.er):not(.go):not(#y){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;border:0!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+/* every key: white cap, a 2px side, 2px of travel. One corner for keys of every kind */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button:not(.done),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):not(.used):not(.go):not(.flash-bad){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1),opacity .2s}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.btn:not(.pri),.pad .tools button,.kpad button.fn,.pad:not(.cpad)>button.er):not(.go):not(#y){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;border:0!important;color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) .btn.pri{background:var(--ink-bg)!important;box-shadow:var(--ink-sh)!important;border:0!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les,.result)) :is(.btn,.pad .tools button):not(#y){border-radius:var(--r)!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad button,.tiles span,.sch button:not(.done),.btn,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down):not(:disabled){transform:translateY(2px)!important;transition-duration:.03s!important;box-shadow:var(--key-dn-sh)!important}
+/* a white cap goes gray under the finger; an answered key keeps its cap and takes a green or red rim */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) :is(.kpad button:not(.fn),.cpad button,.pad:not(.cpad)>button,.tiles span:not(.used),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down){background:var(--key-dn)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no){border-color:transparent!important;box-shadow:var(--key-sh),inset 0 0 0 3px var(--c)!important}
+:is(.opts,.ropts,.fopts,.vopts)>button.ok{--c:var(--good)}:is(.opts,.ropts,.fopts,.vopts)>button.no{--c:var(--bad)}
+/* off: no cap at all, just its outline, so it reads as "not now" and not as faded */
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.kform[hidden] :is(.kpad button,.btn),.kform:has(input:placeholder-shown) .btn.pri,.btn:disabled,.vopts.lock>button:not(.ok):not(.no)){background:none!important;box-shadow:var(--off-sh,inset 0 0 0 1px var(--line))!important;color:var(--muted)!important;opacity:1!important;filter:none;transform:none!important}
+/* a tool that is switched on (Notes) is an ink key */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage .pad .tools button.on:not(#y):not(#z){background:var(--ink-bg)!important;box-shadow:var(--ink-sh)!important;color:var(--bg)}
 /* every dark display */
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.rtgt,.vq.veq,.uslots,.ckey){background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.plate,.rtgt){background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
+/* the letters in a word are the same white caps, lying on glass */
+html[data-scr="game"]:not([data-skin="greek"]) .slots{--up-bg:linear-gradient(#FFF,#ECECF0);--up-sh:0 2px 0 #83838E,0 5px 8px rgba(0,0,0,.4)}
+@include themes/lab/screens/material-pieces.css

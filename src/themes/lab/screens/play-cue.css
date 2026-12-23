@@ -43,24 +43,6 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage #nm{backgrou
 /* before there is anything to compare, Match is flat and gray */
 html.lay-d[data-scr="game"]:not([data-x]) .stage #nm#nm:disabled{background:var(--heat0)!important;color:var(--muted)!important;opacity:1}
 html.lay-d[data-scr="game"]:not([data-x]) .stage #nm#nm.ok{background:#11804B!important;color:#fff!important}html.lay-d[data-scr="game"]:not([data-x]) .stage #nm#nm.no{background:var(--bad)!important;color:#fff!important}
-/* ---- notes appear on the question's own plate; the plate makes room for them ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.fnet,.veq,.digit,.seq,.uslots){transition:padding .2s}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.fnet,.veq,.digit,.seq,.uslots))>.explain{position:relative;z-index:1;pointer-events:none;box-sizing:border-box;min-height:0;height:64px;margin:-76px 0 0;padding:0 16px;color:#D3D3DA}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.fnet)>.explain{color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.fnet,.veq,.digit):has(~.explain:not(:empty)){padding-bottom:64px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.uslots)>.explain{order:-1}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.digit.plate:empty{padding-bottom:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.digit)>.explain:has(.dcmp){height:88px;margin-top:-100px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .dcmp{margin:0}html.lay-d[data-scr="game"]:not([data-x]) .stage .dcmp .dl{color:#D3D3DA}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .dcmp i{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .dcmp i.y{color:#4AD494;border-color:#4AD494}html.lay-d[data-scr="game"]:not([data-x]) .stage .dcmp i.n{background:var(--bad)}
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.digit)>.explain:has(.dcmp){--h:calc(17.6dvh + 52px);height:var(--h);margin-top:calc(-12px - var(--h))}}
-/* Series: the gaps under the numbers, then the clue */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps{display:flex!important;position:relative;z-index:1;height:28px;min-height:0;margin:-96px 0 0;flex:none;align-items:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.seq)>.explain{order:0;height:48px;max-width:none;margin:-8px 0 4px;font-size:14px!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.seq)>.explain b{font:600 14px/1.35 var(--f-body,inherit);color:#fff;letter-spacing:0!important;text-transform:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.q{background:none;border-color:#8A8A94;color:#D3D3DA}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.fin.okf{background:#11804B}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.fin.nof{background:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq:has(~.gaps:not(:empty)),html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq:has(~.explain:not(:empty)){padding-bottom:84px}
 /* ---- Mate Finder: rating line under the switch like every other game, the move wanted as the cue ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.status:not(.gsay){color:transparent!important}
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){position:absolute;left:0;right:0;top:112px;height:24px;margin:0;z-index:1}
@@ -86,12 +68,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .cpips{margin-top:8px}html.lay-
 /* no room for the cue here: the readout line says it */
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.cue{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.status .cq{display:inline}
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){top:108px}
-/* Series and Digit Span: the plate is low, so numbers, gaps and clue sit tight */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.seq)>.kform .kpad button{height:36px!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq span{padding-block:4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps{margin-top:-68px;height:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.seq)>.explain{margin:-8px 0 4px;height:38px;font-size:13px!important;line-height:1.25}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.digit:has(~.explain:not(:empty)){font-size:0;padding:0}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.digit)>.explain{height:88px;margin-top:-96px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.q{background:none;border-color:#8A8A94;color:#D3D3DA}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.fin.okf{background:#11804B}html.lay-d[data-scr="game"]:not([data-x]) .stage>.gaps i.fin.nof{background:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq:has(~.gaps:not(:empty)),html.lay-d[data-scr="game"]:not([data-x]) .stage>.seq:has(~.explain:not(:empty)){padding-bottom:58px}
 }
 @media (max-width:699px) and (min-height:621px) and (max-height:740px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.cue{gap:0}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.trail)>.cue b.num{font-size:44px}

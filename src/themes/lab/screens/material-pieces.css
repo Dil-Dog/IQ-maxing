@@ -1,0 +1,39 @@
+/* ABOUT THIS FILE
+   Things that lie on a board, in the Lab look: Rotation's blocks, Cube Fold's paper net and Sudoku's board, where the numbers you
+   place are small white tiles and the given ones are printed on the board. Light from straight above, as everywhere.
+   Listed by materials.css.
+*/
+/* ---- Rotation: blocks with light on top. Graphite on the keys, white on the display ---- */
+html:not([data-skin="greek"]) .ropts{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.35)}
+html:not([data-skin="greek"]) .rtgt,html[data-theme="dark"]:not([data-skin="greek"]) .ropts{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.55)}
+html:not([data-skin="greek"]) .ropts button.ok{--b1:#3BB57C;--b2:#17895A;--b3:#0C6440}html:not([data-skin="greek"]) .ropts button.no{--b1:#FF7A7E;--b2:#E5242B;--b3:#B3141A}
+html:not([data-skin="greek"]) .rot stop{stop-color:var(--b2)}html:not([data-skin="greek"]) .rot stop:first-child{stop-color:var(--b1)}html:not([data-skin="greek"]) .rot stop:last-child{stop-color:var(--b3)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .rot button rect,html[data-scr="game"]:not([data-skin="greek"]):not(#m) .rot .rtgt rect{fill:var(--blk)}
+html[data-scr="game"]:not(#m) .rot rect{stroke:none}
+html:not([data-skin="greek"]) .rot :is(.spin,.rtgt)>svg{filter:drop-shadow(var(--sx) var(--sy) 2px var(--bs))}
+/* ---- Cube Fold: white paper, folded along the gray lines ---- */
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .cf.n{fill:#FBFBFC;stroke:#A6A6B0;stroke-width:1.6;stroke-dasharray:7 5}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .cf.bk{fill:#C9C9D1;stroke:#8A8A94}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .gi{fill:#17171B}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .gl{stroke:#17171B}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .nf.hl .cf{stroke:#1FAA69;stroke-width:7;stroke-dasharray:none}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+/* the cubes are folded from the same white paper, in the dark too */
+html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf{stroke:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.t{fill:#FBFBFC}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.l{fill:#D5D5DC}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.r{fill:#B4B4BF}
+html[data-theme="dark"]:not([data-skin="greek"]) .fopts .gi{fill:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .gl{stroke:#17171B}
+/* ---- Matrix: the grid is a display, its squares are caps like the answers, but flat ---- */
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx .tile:not(.q){background:#303038!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx{background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
+/* ---- Sudoku ---- */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--sq:#F6F6F8;--peer:#E4E4EA;--chip:#FFF;--cs:0 1px 0 #C3C3CC,0 2px 3px rgba(23,23,40,.22);border:0;padding:4px;overflow:visible;border-radius:var(--r)!important;background:#17171B;box-shadow:var(--well-sh)!important}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--sq:#1D1D22;--peer:#2B2B32;--chip:#45454F;--cs:0 1px 0 #050507,0 2px 3px rgba(0,0,0,.5);background:#050507}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c{background:var(--sq);border-color:var(--line);font-family:var(--f-body);font-weight:800;isolation:isolate}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.br{border-right:2px solid #17171B}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.bb{border-bottom:2px solid #17171B}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.br{border-right-color:#6A6A76}html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.bb{border-bottom-color:#6A6A76}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.peer{background:var(--peer)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.same{background:color-mix(in srgb,var(--red) 16%,var(--sq))}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.sel:not(.wrong){background:color-mix(in srgb,var(--red) 14%,var(--sq))}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user{font-weight:600;color:var(--ink)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user::before{content:"";position:absolute;inset:3px 3px 4px;z-index:-1;border-radius:5px;background:var(--chip);box-shadow:var(--cs)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.wrong{color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 14%,var(--sq))!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.wrong.sel{color:#FFF!important}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.wrong.sel::before{background:var(--bad)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c:nth-child(1){border-top-left-radius:8px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c:nth-child(9){border-top-right-radius:8px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c:nth-child(73){border-bottom-left-radius:8px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c:nth-child(81){border-bottom-right-radius:8px}

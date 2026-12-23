@@ -7,7 +7,7 @@ const CODE_GL = [
   `<path d="M6 24c5-10 9-10 14 0s9 10 14 0"/>`, `<path d="M8 28L20 12l12 16"/>`, `<rect x="8" y="8" width="24" height="24"/><path d="M8 32L32 8"/>`,
   `<path d="M9 8h22L9 32h22z"/>`, `<path d="M9 9v10a11 11 0 0 0 22 0V9"/>`, `<path d="M20 8v24M10 32h20M12 16h16"/>`,
 ];
-const codeSVG = k => `<svg viewBox="0 0 40 40" aria-hidden="true">${CODE_GL[k]}</svg>`;
+const codeSVG = k => `<svg viewBox="4 4 32 32" aria-hidden="true">${CODE_GL[k]}</svg>`;
 G({
   id: "coding", name: "Symbol Code", cat: "speed", dir: "hi",
   blurb: "Translate symbols into digits with the key as fast as you can. Works like the Symbol Digit Modalities Test: 9 symbols, 90 seconds.",
@@ -17,7 +17,7 @@ G({
     const lvl = 1, N = 9;
     let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0;
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
-    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},1fr)"></div><div class="cstrip" id="cq"></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
     cp.innerHTML = [...Array(N).keys()].map(d => `<button data-d="${d + 1}">${d + 1}</button>`).join("");
     // map[digit-1] = glyph slot shown above that digit
