@@ -16,7 +16,7 @@ html[data-skin]:not(#x) .gkdays i{font-style:normal;font-weight:500;margin:0 .04
 html[data-skin]:not(#x) .gkdays span{opacity:.8}
 html[data-skin]:not(#x) .gkdays small{display:block;margin-top:2px;font:600 16px/20px var(--f-body)}
 /* the hill stands on a course of marble that runs from edge to edge, with the answer cut into it */
-html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 9H13V1.500H4.500V6H9V4M13 9H16' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:0 -16px;padding:32px 16px 16px;background:var(--mb) 0 11px/16px 10px round no-repeat,linear-gradient(#FFFDF8 0 4px,#DDD4C2 4px 6px,transparent 6px),#F6F2E9;color:#1F2A36;box-shadow:0 5px 0 #BFB49E,0 9px 0 rgba(31,42,54,.12)}
+html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M-2 9H13V1.500H4.500V6H9V4M13 9H18' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:0 -16px;padding:32px 16px 16px;background:var(--mb) 0 11px/16px 10px round no-repeat,linear-gradient(#FFFDF8 0 4px,#DDD4C2 4px 6px,transparent 6px),#F6F2E9;color:#1F2A36;box-shadow:0 5px 0 #BFB49E,0 9px 0 rgba(31,42,54,.12)}
 html[data-skin][data-theme="dark"]:not(#x) .gktablet{background-color:#E4DCCB;box-shadow:0 5px 0 #978B73,0 9px 0 rgba(0,0,0,.3)}
 html[data-skin]:not(#x):not(#y) .gktablet h3{margin:0;font-size:min(28px,7.1vw);line-height:31px;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 0 #fff}html[data-skin]:not(#x):not(#y) .gktablet h3 br{display:none}
 html[data-skin]:not(#x) .gktablet p{margin:8px 0 0;font-size:17px;line-height:23px;color:#4D4636;text-wrap:pretty}
@@ -43,6 +43,8 @@ html[data-skin]:not(#x):not(#y) .gktop .gkcol small{order:-1;margin:0 0 5px;font
 html[data-skin]:not(#x) .gktop .psk b{font-size:14px;line-height:18px;font-weight:600;white-space:nowrap}
 html[data-skin]:not(#x) .gktop .psk em{display:flex;align-items:center;gap:3px;font:500 13px/18px var(--f-body);white-space:nowrap}
 html[data-skin]:not(#x) .gktop .psk em:is(.up,.down){font-weight:700}
+/* up or down so far, not yet sure: the same color, paler and without an arrow */
+html[data-skin]:not(#x) .gktop .psk em.hi{color:#4B7440}html[data-skin]:not(#x) .gktop .psk em.lo{color:#8F5450}html[data-skin][data-theme="dark"]:not(#x) .gktop .psk em.hi{color:#A9CFA0}html[data-skin][data-theme="dark"]:not(#x) .gktop .psk em.lo{color:#E0AFA8}
 html[data-skin]:not(#x) .gktop .psk .trarw{width:9px;height:9px;margin:0}
 @media (max-width:360px){html[data-skin]:not(#x) .gktop .psk b{font-size:12.5px}html[data-skin]:not(#x) .gktop .psk em{font-size:12px}}
 /* what a level is; then under each column its score now and the verdict, and one plaque for the column you tap */
