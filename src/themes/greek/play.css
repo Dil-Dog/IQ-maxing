@@ -28,3 +28,10 @@ html[data-skin]:not(#x):not(#y) .vq.veq b.eq{font-size:13px;font-weight:600;lett
 html[data-skin][data-theme="dark"]:not(#x):not(#y) .sd .c.sel{background:#24482A!important;color:#fff!important}
 /* the pale letters of the letter tiles stay free of cracks (they read as serifs) */
 html[data-skin]:not(#x) .tiles span{--wear:none!important}
+/* the shortest phones: the readouts take one line's height less, and the number row gives up its bands and their room */
+@media (max-height:600px){
+html[data-skin]:not(#x):not(#y) .gbar .chip{padding:1px 12px 4px;line-height:1.2}
+html[data-skin]:not(#x):not(#y) .seq{padding-block:8px 12px}
+html[data-skin]:not(#x):not(#y) .stage:not(:has(.les,.cc)) .status{min-height:20px;line-height:20px;font-size:13px!important}
+}
+@media (min-width:900px){html[data-skin]:not(#x):not(#y) .gbar .chip{padding:2px 12px 5px}}
