@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    A Chess Coach game on a phone, in both themes: it takes exactly the screen. The board is under the title, the coach's words
-   come right under the players, what height is left stays below them, and four named keys (Hint, Undo, Draw, Resign) sit on the bottom edge in thumb reach.
+   come right under the players, what height is left goes to the list of moves in Lab and stays empty in Greek, and four named keys (Hint, Undo, Draw, Resign) sit on the bottom edge in thumb reach.
 */
 .ccbtns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
 .ccbtns .ccib,.ccbtns .ccib.arm{flex-direction:column;gap:4px;height:56px;min-width:0;padding:0;border-radius:12px;font-size:13px;line-height:1;font-weight:500}
@@ -27,3 +27,9 @@ html.lay-d[data-scr="game"]:not(.help) .cc-play .ccmoves{padding:4px 2px;min-hei
 @media (max-width:699px) and (max-height:760px){html.lay-d[data-scr="game"]:not(.help) .cc-play:has(.ccoach.alert) .ccmoves{display:none}}
 /* very short screens: the list of moves gives its line to the board */
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(.help) .cc-play{gap:4px}html.lay-d[data-scr="game"]:not(.help) .cc-play .ccmoves{display:none}html.lay-d[data-scr="game"]:not(.help) .cc-play .ccoach{min-height:60px;padding:4px 0}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}}
+/* the coach's words and the move list share one place; Lab draws it as a panel (themes/lab/screens/chess-game.css) */
+.ccpanel{display:contents}
+.ccmoves i{font-style:normal}.ccmoves .none{color:var(--muted)}
+.ccbar .turn{font-size:13px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.ccbar .turn:empty{display:none}
+.ccbar.me .turn{color:var(--ink);font-weight:600}

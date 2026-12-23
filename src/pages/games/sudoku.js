@@ -61,7 +61,7 @@ G({
     function draw() {
       const full = new Set(); for (let d = 1; d <= 9; d++) if (val.filter((v, i) => v === d && sol[i] === d).length === 9) full.add(d);
       justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
-      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) b.dataset.left = Math.max(0, 9 - val.filter(v => v === +b.dataset.d).length); });
+      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = Math.max(0, 9 - val.filter(v => v === +b.dataset.d).length); b.dataset.left = n; b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
       const isPeer = sel >= 0 ? peers(sel) : () => false, sv = sel >= 0 ? val[sel] : 0;
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);

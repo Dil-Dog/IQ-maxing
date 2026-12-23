@@ -76,4 +76,5 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .stage input.ans.kin.flash-
 }
 @include themes/lab/screens/play-boards.css
 @include themes/lab/screens/play-cue.css
+@include themes/lab/screens/play-plates.css
 @include themes/lab/screens/results.css

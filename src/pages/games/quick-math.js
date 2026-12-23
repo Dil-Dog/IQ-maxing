@@ -18,12 +18,12 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; mp.textContent = cur.t; FX.a(mp, [{ transform: "translateY(20px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 }); ma.value = ""; ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans }; mp.textContent = cur.t; FX.a(mp, [{ transform: "translateY(20px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 }); ma.value = ""; stage.style.setProperty("--d", Math.max(2, String(ans).length)); ma.focus();
     }
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { got += combo.hit(mp); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { ma.classList.remove("flash-bad"); void ma.offsetWidth; ma.classList.add("flash-bad"); SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        mp.innerHTML = `${cur.t} <b class="mans">= ${cur.ans}</b>`; FX.a($(".mans", mp), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
+        mp.innerHTML = `${cur.t} <b class="mans">= ${cur.ans}<s>${ma.value.replace(/\D/g, "")}</s></b>`; FX.a($(".mans", mp), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

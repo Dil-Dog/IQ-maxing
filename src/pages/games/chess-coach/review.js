@@ -98,7 +98,7 @@
       // the step-through screen is built once; each move only updates it in place, so nothing flashes
       function build() {
         stage.innerHTML = `<div class="cc cc-rev cc-step">
-          <div class="ccbwrap"><div class="ccevbar" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div></div>
+          <div class="ccbwrap"><div class="ccevbar ${you}" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div></div>
           <div class="ccoach rv" id="ccrv"></div>
           <div class="ccnav"><button class="ccib" data-s="sum" aria-label="Summary" title="Summary">${CC_IC.list}</button><button class="ccib" data-s="prev" aria-label="Back" title="Back">${CC_IC.prev}</button><button class="ccib main" data-s="next" aria-label="Next" title="Next">${CC_IC.next}</button>
             <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div></div>
@@ -142,7 +142,7 @@
         const arrows = bestDiff && !quick ? [{ f: R.best[at].slice(0, 2), t: R.best[at].slice(2, 4), c: "var(--good)" }] : [];
         ccBoard(bd, gpos, you === "b", uci ? { from: uci.slice(0, 2), to: uci.slice(2, 4) } : null, arrows, uci && !quick ? { sq: uci.slice(2, 4), k } : null);
         if (anim && uci && !back) { const mm = { from: uci.slice(0, 2), to: uci.slice(2, 4), captured: /x/.test(sans[at]) }; ccMoveFx(bd, mm, ctx, gpos); }
-        $(".ccevbar i", stage).style.height = ccWin(ccCp(you === "w" ? ev : -ev)) + "%";
+        const wi = ccWin(ccCp(you === "w" ? ev : -ev)) + "%", bar = $(".ccevbar i", stage); bar.style.height = wi; bar.style.setProperty("--ev", wi);
         const rv = $("#ccrv", stage); rv.style.setProperty("--mc", c ? c.c : "var(--line)"); rv.classList.toggle("quick", !!quick);
         if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> and I'll play straight to the first one.` : "Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to go through the game."}</p></div>`;
         else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to skip ahead.</p></div>`;

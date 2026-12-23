@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The bold look (v180): Chess Coach in Lab. The lobby (names and ratings in the wide face, settings as tiles you can tap, Play as the
-   one accent key) and the game screen (the coach speaks on the page itself, no box). Layout for both themes is in
+   one accent key). The game screen is in chess-game.css, listed at the end. Layout for both themes is in
    pages/games/chess-coach/lobby-sheet.css and play-screen.css.
 */
 /* ---- lobby ---- */
@@ -10,9 +10,10 @@ html:not([data-skin="greek"]) .ccs .csname{font-family:var(--f-wide);font-variat
 html:not([data-skin="greek"]) .ccs .csbig{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;margin-top:4px}
 html:not([data-skin="greek"]) .ccs .rkhead .csbig{font-size:48px;letter-spacing:-.03em;margin:0}
 html:not([data-skin="greek"]) .cshero p{margin-top:8px}
-html:not([data-skin="greek"]) :is(.cspick,.ccs .rkopp) em{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:800;font-size:13px;color:var(--ink)}
-html:not([data-skin="greek"]) .cspick b{font-weight:500}
-@media (min-height:800px){html:not([data-skin="greek"]) .cspicks{gap:18px 8px;margin-top:8px}html:not([data-skin="greek"]) .ccav.md{width:76px;height:76px}}
+html:not([data-skin="greek"]) :is(.cspick,.ccs .rkopp) em{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .ccs .cshero .csbig{font-family:var(--f-body);font-variation-settings:normal;font-weight:500;font-size:22px;letter-spacing:-.01em;margin-top:6px}
+html:not([data-skin="greek"]) .cspick b{font-weight:600;font-size:15px}
+@media (min-height:800px){html:not([data-skin="greek"]) .cspicks{gap:20px 8px;margin-top:8px}html:not([data-skin="greek"]) .ccav.md{width:80px;height:80px}html:not([data-skin="greek"]) .cshero{grid-template-columns:152px minmax(0,1fr)}html:not([data-skin="greek"]) .ccav.xl{width:152px;height:152px}}
 /* settings: three tiles, because each one is a key */
 html:not([data-skin="greek"]) .csstrip{border:0;gap:8px}
 html:not([data-skin="greek"]) .cscell{background:var(--panel);border:0;border-radius:var(--r);padding:10px 8px 10px 12px;min-height:56px;font:600 15px/1.2 var(--f-body);gap:4px}
@@ -29,16 +30,5 @@ html:not([data-skin="greek"]) .cskey i{display:none}
 html:not([data-skin="greek"]) .ccs:has([data-a="resume"]) .cskey{background:var(--tile)}
 html:not([data-skin="greek"]) :is(.csnote,.ccover) .btn.pri{background:var(--hero)!important;color:var(--hero-ink)!important;border:0!important;font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 112}
 html:not([data-skin="greek"]) .csnote p{font-size:15px}
-/* ---- the game: board and score bar end on the same margins as everything else ---- */
-@media (max-width:699px){html:not([data-skin="greek"]) .cc-play .ccbwrap{margin:0}}
-html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-size:15px}
-html:not([data-skin="greek"]) .cc-play .ccbar .nm em{font-family:var(--f-body);font-size:13px}
-html:not([data-skin="greek"]) .cc-play .ccbar .clk{font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;border:0;border-radius:var(--r-in);font-variant-numeric:tabular-nums}
-html:not([data-skin="greek"]) .cc-play .ccav:not(.me)>svg:not(.bface){display:none}
-html:not([data-skin="greek"]) .cc-play .ccav .bface{top:0;left:0;width:100%;height:100%}
-html:not([data-skin="greek"]) .cc-play .ccav{width:36px;height:36px}
-html:not([data-skin="greek"]) .cc-play .ccoach p{font-size:17px;line-height:1.4;text-wrap:pretty}
-html:not([data-skin="greek"]) .cc-play .ccib{border:0;box-shadow:none}
-html:not([data-skin="greek"]) .cc-play .ccib.arm{background:var(--bad)}
 @media (max-height:620px){html:not([data-skin="greek"]) .cskey{min-height:52px}html:not([data-skin="greek"]) .cscell{min-height:48px;padding-block:6px;gap:2px}}
-@media (max-height:760px){html:not([data-skin="greek"]) .cc-play .ccoach{padding:8px 0}html:not([data-skin="greek"]) .cc-play .ccoach p{font-size:15px}}
+@include themes/lab/screens/chess-game.css

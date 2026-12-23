@@ -82,7 +82,7 @@ G({
   fmt: s => s + "/12", statLabel: "Best score",
   mount(stage, ctx) {
     let qi = 0, right = 0, cur, locked = false, hint = 0;
-    stage.innerHTML = `<div class="status" id="es"></div><div class="seq" id="eq"></div><div class="gaps" id="eg" aria-live="polite"></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form><div class="explain shint" id="ee"></div>`;
+    stage.innerHTML = `<div class="status" id="es"></div><div class="seq" id="eq" data-ask="What comes next?"></div><div class="gaps" id="eg" aria-live="polite"></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form><div class="explain shint" id="ee"></div>`;
     const eg = $("#eg", stage), eh = $("#eh", stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     function showHint() {
