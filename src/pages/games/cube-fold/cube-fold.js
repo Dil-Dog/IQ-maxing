@@ -28,10 +28,11 @@ function foldNet(cells) {
   }
   return { F, order };
 }
-// face symbols, drawn in a -50..50 box; p = how many distinct quarter turns it has (1 = looks the same however it's turned)
+// face symbols, drawn in a -50..50 box; p = how many distinct quarter turns it has (1 = looks the same however it's turned).
+// Each must stay itself on a slanted side of the cube: a hollow diamond looked like a square there, so four dots took its place
 const CG = [
   { id: "dot", p: 1, s: `<circle r="20" class="gr"/>` }, { id: "ring", p: 1, s: `<circle r="24" class="gl"/>` },
-  { id: "plus", p: 1, s: `<path d="M-8-30h16v22h22v16h-22v22h-16v-22h-22v-16h22z" class="gi"/>` }, { id: "x", p: 1, s: `<path d="M0-30L30 0L0 30L-30 0Z" class="gl"/>` },
+  { id: "plus", p: 1, s: `<path d="M-8-30h16v22h22v16h-22v22h-16v-22h-22v-16h22z" class="gi"/>` }, { id: "four", p: 1, s: `<path d="M-33-22a11 11 0 1 0 22 0a11 11 0 1 0-22 0M11-22a11 11 0 1 0 22 0a11 11 0 1 0-22 0M-33 22a11 11 0 1 0 22 0a11 11 0 1 0-22 0M11 22a11 11 0 1 0 22 0a11 11 0 1 0-22 0" class="gi"/>` },
   { id: "sq", p: 1, s: `<rect x="-20" y="-20" width="40" height="40" class="gr"/>` }, { id: "conc", p: 1, s: `<circle r="28" class="gl"/><circle r="9" class="gi"/>` },
   { id: "arrow", p: 4, s: `<path d="M0-34L24-6H9v38H-9V-6H-24z" class="gr"/>` }, { id: "tri", p: 4, s: `<path d="M0-30L28 22H-28z" class="gi"/>` },
   { id: "half", p: 4, s: `<path d="M-50-50H50V0H-50z" class="gr"/>` }, { id: "corner", p: 4, s: `<path d="M-50-50H6L-50 6z" class="gi"/>` },
@@ -40,7 +41,7 @@ const CG = [
 ];
 // the reason fits one line of the message strip; two long names are marked on the net anyway
 const foldOpp = (a, b) => { const s = `Opposite sides: ${a}, ${b}.`; return s.length <= 38 ? s : "The two marked sides are opposite."; };
-const CG_NAME = { dot: "big dot", ring: "ring", plus: "plus sign", x: "diamond", sq: "square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-filled face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
+const CG_NAME = { dot: "big dot", ring: "ring", plus: "plus sign", four: "four dots", sq: "square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-filled face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
 const ISO = p => [(p[0] - p[2]) * 0.866, -p[1] + (p[0] + p[2]) * 0.5];
 const faceKey = (f, R) => { const g = f.g; if (g.p === 1) return g.id; const u = CV.k(R(f.u)); if (g.p === 2) { const w = CV.k(CV.neg(R(f.u))); return g.id + ":" + (u < w ? u : w); } return g.id + ":" + u; };
 function cubeDesc(model, R) { const out = []; for (const axis of ["0,1,0", "0,0,1", "1,0,0"]) { const f = model.find(f => CV.k(R(f.n)) === axis); out.push(faceKey(f, R)); } return out.join("|"); }
@@ -53,12 +54,7 @@ function cubeSVG(model, R) {
   }
   return `<svg viewBox="-56 -64 112 128" aria-hidden="true">${out}<path class="ce" d="M0 0L-52-30M0 0L52-30M0 0V60"/></svg>`; // the last line: light on the three edges that face you
 }
-function netSVG(cells, model) {
-  const W = Math.max(...cells.map(c => c[1])) + 1, H = Math.max(...cells.map(c => c[0])) + 1, s = 40;
-  // a sheet of thick card: its side below, the creases between the squares, the squares on top
-  const under = (cls, dy) => `<g class="${cls}">${cells.map(([r, c]) => `<rect x="${c * s}" y="${r * s + dy}" width="${s}" height="${s}" rx="2.5"/>`).join("")}</g>`;
-  return `<svg viewBox="-2 -2 ${W * s + 4} ${H * s + 7}" style="aspect-ratio:${(W * s + 4) / (H * s + 7)}" aria-hidden="true">${under("nside", 3.5)}${under("ncrease", 0)}${cells.map(([r, c], i) => `<g class="nf" data-f="${i}" transform="translate(${c * s + s / 2} ${r * s + s / 2}) scale(${s / 100})"><rect x="-48.500" y="-48.500" width="97" height="97" rx="5" class="cf n"/>${model[i].g.s}</g>`).join("")}</svg>`;
-}
+@include pages/games/cube-fold/net-sheet.js
 function makeFold(level) {
   const nets = level === 1 ? NETS.slice(0, 6) : NETS, cells0 = pick(nets);
   // random orientation of the net on the page
@@ -117,14 +113,16 @@ G({
       fn.innerHTML = netSVG(cur.cells, cur.model);
       fo.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="cube ${i + 1}">${cubeSVG(o.m, o.R)}</button>`).join("");
       SFX.p("fold.deal");
-      const faces = $$(".nf", fn); cur.order.forEach((f, k) => FX.a(faces[f], [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: k * 60, fill: "backwards" }));
+      FX.a($("svg", fn), [{ transform: "translateY(-12px) scale(1.03)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280 }); // the sheet is laid down
       $$("button", fo).forEach((el, k) => FX.a(el, [{ transform: "translateY(16px) scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, delay: 250 + k * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
+    // the three sides of the cube you can see once it is turned by R
+    const shown = (model, R) => model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1);
     // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
     function showWhy(c0, o) {
-      const seen = R => c0.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1), at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
-      const own = c0.opts[c0.ans].R, vis = seen(own), hid = at.filter(k => !vis.includes(k)), opp = o.kind === "opp", R = opp || !hid.length || !o.view ? own : o.view;
-      at.forEach(k => $(`.nf[data-f="${k}"]`, fn).classList.add("hl"));
+      const at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
+      const own = c0.opts[c0.ans].R, vis = shown(c0.model, own), hid = at.filter(k => !vis.includes(k)), opp = o.kind === "opp", R = opp || !hid.length || !o.view ? own : o.view;
+      at.forEach(k => { const f = $(`.nf[data-f="${k}"]`, fn); f.classList.add("hl"); f.parentNode.appendChild(f); }); // on top, so the whole outline shows
       ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, R, { pace: .8, marks: at, out: opp ? hid[0] : -1 }); }, FX.ok() ? 550 : 0);
     }
     function answer(i) {
@@ -133,7 +131,7 @@ G({
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
         right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
-        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, { pace: .22 });
+        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, { pace: .22, marks: shown(cur.model, cur.opts[i].R) });
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
       } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
       fs.innerHTML = `Puzzle ${qi + 1}/10 · <b>${pts} pts</b> ${pips()}`; sayVerdict(fe, ok, ok ? "Correct" : "Not that one", ok ? "" : cur.opts[i].why || "");

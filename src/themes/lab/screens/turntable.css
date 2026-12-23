@@ -15,6 +15,11 @@ html[data-skin="greek"] .rtab .tk{stroke:#B8C5D0}html[data-skin="greek"] .rtab .
 .rtab .rptr{z-index:2}.rtab .ptr{fill:var(--q-now)}
 .rtab .arc{fill:none;stroke:#1FAA69;stroke-width:6;opacity:0}.rtab .arc.on{opacity:1}html[data-skin="greek"] .rtab .arc{stroke:#58B846}
 .rtgt:has(.arc.on) .ptr{fill:#FFF}
+/* a right answer: the shape flies from its key onto the table, and there it turns green */
+.rfly{position:fixed;z-index:5;aspect-ratio:1;pointer-events:none;--b1:#3CC687;--b2:#1B9A5D;--b3:#0F6E41}.rfly svg{display:block;width:100%;height:100%;overflow:visible}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .rot :is(.rfly,.rturn.won) svg rect{fill:var(--blk)}
+html[data-scr="game"]:not([data-skin="greek"]) .rot .rturn.won{--b1:#3CC687;--b2:#1B9A5D;--b3:#0F6E41}
+html[data-skin="greek"] .rot :is(.rfly,.rturn.won) stop{stop-color:#4FA83A}
 /* the blocks: light from straight above. White on the table and on a right answer, graphite on the keys */
 html:not([data-skin="greek"]) .ropts{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.35)}
 html:not([data-skin="greek"]) .rtgt,html[data-theme="dark"]:not([data-skin="greek"]) .ropts,html:not([data-skin="greek"]) .ropts button.ok{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.5)}

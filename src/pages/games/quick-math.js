@@ -11,12 +11,12 @@ G({
     let got = 0, left = 60, cur, solved = 0, mWait = false;
     stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp"></div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div></div><div class="mtrail" id="mr" aria-hidden="true"></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kpad" id="mkp"></div><div class="row"><button class="btn" id="mk">Skip</button></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // the sum you got right, whole and true, locks across the lower rails for a blink, while the next sum is already up
+    // on a low phone the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
-    // on a tall phone it drops onto the belt under the rails instead and pushes the older ones along
+    // on a tall phone it drops into the slot at the foot of the panel instead and pushes the older ones along
     const mr = $("#mr", stage), trail = v => {
-      const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; mr.appendChild(c); if (!mr.offsetHeight) return false;
-      while (mr.children.length > 5) mr.firstChild.remove();
+      const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; mr.prepend(c); if (!mr.offsetHeight) return false;
+      while (mr.children.length > 5) mr.lastChild.remove();
       const w = c.offsetWidth + 6; [...mr.children].forEach(el => FX.a(el, el === c ? [{ transform: "translateY(-30px)", opacity: 0 }, { transform: "none", opacity: 1 }] : [{ transform: `translateX(${w}px)` }, { transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" })); return true;
     };
     function make() {

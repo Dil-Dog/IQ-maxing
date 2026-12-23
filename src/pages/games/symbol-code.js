@@ -15,7 +15,7 @@ G({
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
-    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, prev = "";
+    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = [];
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
@@ -24,12 +24,15 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g])}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = prev + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
-      if (slide) $$(".cs,.cpv", cq).forEach(el => FX.a(el, [{ transform: `translateX(${el.className === "cs" ? 90 : 38}px)` }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }));
+      cq.innerHTML = gone.join("") + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      if (slide) { // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
+        const L = $$(".cpv", cq), Q = $$(".cs", cq), from = (el, x, s) => FX.a(el, [{ transform: `translateX(${x}px) scale(${s})` }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" });
+        L.forEach((el, k) => k === L.length - 1 ? from(el, 84, 1.7) : from(el, 46, 1.35)); Q.forEach((el, k) => k ? from(el, 40, .8) : from(el, 84, .44));
+      }
       shownAt = performance.now();
     };
-    // the symbol you just answered moves left on the belt, with a tick or a cross
-    const done = ok => prev = `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}${QMARK[ok ? "ok" : "no"]}</div>`;
+    // the symbol you just answered leaves on the left as a card like those in the key, your digit stamped on it with a tick or a cross
+    const done = (ok, d) => gone = [...gone.slice(-1), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${QMARK[ok ? "ok" : "no"]}${d}</b></div>`];
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -40,11 +43,11 @@ G({
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq.children[0], lvl); SFX.p("coding.ok", { d, n: combo.n });
         const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 180);
-        done(true); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 450); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        done(false); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(false, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }

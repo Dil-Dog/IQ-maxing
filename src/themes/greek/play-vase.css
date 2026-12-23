@@ -17,9 +17,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .rring .tk{display:none}
 html[data-skin="greek"][data-scr="game"]:not(#x) .rtab .ptr{stroke:var(--glaze);stroke-width:4.5;paint-order:stroke}
 /* a palmette grows out of each lower corner, where the round picture leaves room */
 @media (min-height:741px) and (max-width:699px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),var(--palm) 5px calc(100% - 5px)/62px no-repeat,var(--palm-r) calc(100% - 5px) calc(100% - 5px)/62px no-repeat,var(--glaze)!important}}
-/* Symbol Code: the belt is a painted frieze, the signs on it are black figures */
+/* Symbol Code: the belt is a painted frieze */
 html[data-skin="greek"][data-scr="game"]:not(#x) .cboard>.cstrip::before{background:linear-gradient(var(--glaze) 0 2px,transparent 2px calc(100% - 2px),var(--glaze) calc(100% - 2px)) 0 4px/100% calc(100% - 8px) no-repeat,var(--terra);box-shadow:none}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .cstrip :is(.cs.nx,.cpv){color:var(--glaze-lo)!important}
 /* Quick Math: the place for the answer is cut into the glaze */
 html[data-skin="greek"][data-scr="game"]:not(#x) .aslot:not(.ok,.lock){background:var(--glaze-lo)}
 /* Pairs: the backs are glazed, a fine terracotta line round the laurel */

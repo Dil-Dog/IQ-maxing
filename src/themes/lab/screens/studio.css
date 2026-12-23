@@ -47,4 +47,5 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .
 @media (min-width:700px){
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) :is(.rot>.rtgt,.qbox:has(>.fnet)){background:none!important;box-shadow:none!important}
 html:not([data-skin="greek"]) .stage>.qbox:has(>.fnet){min-height:300px;overflow:visible}
+html:not([data-skin="greek"]) .rot>.combo{left:209px}
 }
