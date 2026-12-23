@@ -1,0 +1,33 @@
+/* ABOUT THIS FILE
+   The Games list's dark tile: a skill's most played game, with its picture and best score, on top of the skill's other rows
+   (featTile() in pages/games-list/games-list.js). Both themes use this layout. Listed by lists.css.
+*/
+html:root .gfeat{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;width:100%;height:160px;padding:16px;overflow:hidden;border-radius:var(--r);background:var(--disp-bg,var(--tile));color:var(--tile-ink);--ink:var(--tile-ink);--muted:var(--tile-muted);--panel:var(--tile);-webkit-tap-highlight-color:transparent}
+html[data-theme="dark"]:not([data-skin="greek"]) .gfeat{background:var(--tile)}
+html:root .rows:has(.gfeat){background:none}
+html:root .rows .gfeat+.grow{margin-top:4px}
+html:root .rows .gfeat~.grow{background:var(--panel)!important;border-radius:0!important}
+html:root .rows .gfeat~.grow:active{background:var(--panel2)!important}
+html:root .rows .gfeat+.grow::before{content:none}
+html:root .rows .gfeat+.grow{border-radius:var(--r-in) var(--r-in) 0 0!important}
+html:root .rows .gfeat~.grow:last-child{border-bottom-left-radius:var(--r)!important;border-bottom-right-radius:var(--r)!important}
+html:root .gfeat:active{filter:brightness(1.12)}
+html:root .gfeat:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+html:root .gfeat>:not(.fart){position:relative}
+html:root .gfeat .fn{font:900 22px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase}
+html:root .gfeat>small{margin-top:4px;font-size:13px;line-height:16px;color:var(--tile-muted)}
+html:root .gfeat .fv{margin-top:auto;display:grid;gap:6px;justify-items:start}
+html:root .gfeat .fv b{font:900 44px/.8 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;font-feature-settings:"tnum"}
+html:root .gfeat .fv small{font-size:13px;line-height:16px;color:var(--tile-muted)}
+html:root .gfeat .fv.new b{font-size:22px}
+/* the picture stands on the right and runs a little off the tile */
+html:root .gfeat .fart{--hero-acc:var(--red);position:absolute;right:-16px;bottom:-12px;width:178px;height:164px;pointer-events:none}
+html:root .gfeat .fart svg{width:100%;height:100%;overflow:visible}
+html:root .gfeat .fart svg:is(.ha-mate,.ha-coach,.ha-crowns){overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)} /* the chessboard goes off into the dark */
+html:root .gfeat .fart.ico{right:16px;bottom:20px;width:120px;height:120px}
+html:root .gfeat .fart.ico svg{color:var(--tile-ink)}
+/* in Today's Six, not played yet */
+html:root .tdm{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font:600 inherit;font-style:normal;font-weight:600;color:var(--ink)}
+html:root .tdm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.gfeat.first .tdm{margin-left:0!important}
+@media (max-width:345px){html:root .gfeat .fart{right:-24px;width:146px;height:134px}html:root .gfeat .fart.ico{right:12px;bottom:18px;width:92px;height:92px}html:root .gfeat .fv b{font-size:36px}}

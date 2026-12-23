@@ -54,7 +54,7 @@ function go(hash, from) {
     Object.assign(m.style, { left: "0px", top: "0px", width: innerWidth + "px", height: innerHeight + "px", background: BG });
     Object.assign(lab.style, labFrame({ ...t, c: INK }));
     window.addEventListener("hashchange", () => requestAnimationFrame(() => {
-      const tgt = id && ($(`.pk[data-g="${id}"]`) || $(`.card[data-g="${id}"]`) || $(`.grow[data-g="${id}"]`));
+      const tgt = id && ($(`.pk[data-g="${id}"]`) || $(`.card[data-g="${id}"]`) || $(`:is(.grow,.gfeat)[data-g="${id}"]`));
       const r = tgt && tgt.getBoundingClientRect();
       if (!r || r.bottom < 0 || r.top > innerHeight) { m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "forwards" }).finished.then(done); return; }
       const dk = tgt.classList.contains("pk"), rad = dk ? 14 : 14;

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The small charts of a game's rounds, better is always up. roundTrace() is the one in a skill page's row: the last 20 rounds
    as they were, with your usual range as a gray band, the accent dot on the latest and a ring on the best one if it is among them;
-   its marks are explained once above the rows (rtKey). miniTrace() is the bare line in a Progress row. A part of skill-page.js.
+   its marks are explained once above the rows (rtKey). miniTrace() is the bare line in a Progress skill tile. A part of skill-page.js.
 */
 const RT_MAX = 20; // rounds drawn at most: the same ones the usual range is worked out from
 // which way is up, only for games where less is better
@@ -25,7 +25,7 @@ function rtDraw(g, hist, top, band) {
   const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${n > 1 ? path("ln", "M" + xy.join("L")) : ""}</svg>`;
   return { svg, n, best, Y, at: i => `style="left:${X(i).toFixed(1)}%;top:${Y(v[i]).toFixed(1)}%"` };
 }
-// a Progress row: the middle of five rounds, moving along one at a time, so the line ends on the very score the row shows. Few rounds, or a rating: each one
+// a Progress skill tile: the middle of five rounds, moving along one at a time, ending on the middle of the last five. Few rounds, or a rating: each one
 function miniTrace(g, s) {
   let h = s.hist.filter(e => !e[2]).slice(s.rating ? -RT_MAX : -RT_MAX - VD_RECENT); if (h.length < 2) return "<i></i>";
   if (!s.rating && h.length >= VD_RECENT * 2) { const r = []; for (let i = h.length; i >= VD_RECENT; i--) r.unshift([0, vdMiddle(g, h.slice(i - VD_RECENT, i))]); h = r; }

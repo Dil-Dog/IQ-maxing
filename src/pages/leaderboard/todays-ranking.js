@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Leaderboard > Today's Six: who is ahead over today's six games. A part of leaderboard.js, which lists it.
-     paintToday()  fetches today's scores and draws one row per player: place, name, average place.
-   Your own six scores are always open under your name; tap another player to fold theirs out.
+     paintToday()  fetches today's scores, puts the first three on the podium (podium.js) and everyone else in rows under it.
+   The podium's base holds one player's six scores: yours, or the player whose step you tap. A row folds its own six out.
 */
   const shortNum = (k, v) => tileFmt(gameById(k.split(".")[0]), v); // short, but still clear without its unit: 13, 8/12, 3-back
   const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
@@ -12,11 +12,11 @@
   const tdSub = p => p.done ? `${p.done} of 6 played` : "Not played yet";
   const TDV = `<svg class="tdv" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   function tdRow(p, picks) {
-    const top = `<b class="rk">${p.rank}</b><span class="nm"><span>${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><small>${tdSub(p)}</small></span><span class="av"><b aria-label="average place ${p.apS}">${p.apS}</b></span>${p.me ? "" : TDV}`;
-    if (p.me) return `<li class="tdplate me"><button type="button" class="tdp" data-pl="${esc(p.name)}">${top}</button>${tdSix(picks, p.g)}</li>`;
-    return `<li class="tdline"><button type="button" class="tdp" data-open aria-expanded="false">${top}</button><div class="tdx"><div>${tdSix(picks, p.g)}${p.fr ? `<button type="button" class="tdpf" data-pl="${esc(p.name)}">Compare all games</button>` : ""}</div></div></li>`;
+    return `<li class="tdline${p.me ? " me" : ""}"><button type="button" class="tdp" data-open aria-expanded="false"><b class="rk">${p.done ? p.rank : "–"}</b><span class="nm"><span>${esc(p.name)}${p.me ? " <em>you</em>" : ""}</span><small>${tdSub(p)}</small></span><span class="av">${p.done ? `<b aria-label="average place ${p.apS}">${p.apS}</b>` : ""}</span>${TDV}</button><div class="tdx"><div>${tdSix(picks, p.g)}${p.fr ? `<button type="button" class="tdpf" data-pl="${esc(p.name)}">Compare all games</button>` : ""}</div></div></li>`;
   }
-  async function paintToday(box, col) {
+  // the podium's base: whose six these are, how many are played, and the six
+  const tdBase = (p, picks) => `<div class="tdplate${p.me ? " me" : ""}"><div class="tdhd"><b>${p.me ? "Your six" : esc(p.name) + "'s six"}</b>${p.me || p.fr ? `<button type="button" data-pl="${esc(p.name)}">${p.me ? tdSub(p) : "Compare all games"}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : `<span>${tdSub(p)}</span>`}</div>${tdSix(picks, p.g)}</div>`;
+  async function paintToday(box) {
     const m = me(), t0 = B.tab, picks = dailyPicks(), day = todayKey();
     if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
     box.innerHTML = `<p class="lbmsg">Loading…</p>`;
@@ -46,9 +46,17 @@
       list.forEach(p => { p.done = Object.keys(p.g).length; p.ap = picks.reduce((a, g, i) => a + (p.g[i] ? p.g[i].place : N), 0) / picks.length; p.apS = p.ap.toFixed(1); });
       list.sort((a, b) => a.ap - b.ap || b.done - a.done || a.name.localeCompare(b.name));
       let rk = 0; list.forEach((p, i) => { if (!i || p.apS !== list[i - 1].apS) rk = i + 1; p.rank = rk; });
-      if (!list.length) { box.innerHTML = `<p class="lbmsg">${t0 === "fr" ? "None of your friends has played today's six yet." : "Nobody has played today's six yet. Be the first."}</p><div class="tdempty">${tdSix(picks, {})}</div>`; return; }
-      col.innerHTML = `Average place`;
-      box.innerHTML = `<ol class="tdrows">${list.map(p => tdRow(p, picks)).join("")}</ol>
-        <p class="lbmsg">1.0 is first in all six, lower is better.<br>A game not played counts as last.</p>`;
+      if (!list.length) { box.innerHTML = lead(t0 === "fr" ? "None of your friends has played yet" : "Nobody has played yet", "The first of today's six you finish puts you on the top step.") + podium([]); return; }
+      const three = list.filter(p => p.done).slice(0, 3), rest = list.filter(p => !three.includes(p)), mine = list.find(p => p.me && p.done);
+      let on = mine || three[0];
+      if (!on) { box.innerHTML = lead("Nobody has played yet", "Your friends' scores show up here once they play today's six.") + `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>`; return; }
+      const left = mine ? 6 - mine.done : 0;
+      box.innerHTML = lead(dayLead(list), mine ? left ? `You have ${left} of the six left. A game not played counts as last.` : "All six played. The numbers are average places, 1.0 is best." : "The numbers are average places, 1.0 is best.")
+        + `<div class="podbox"></div>${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
+      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS })), on.name) + tdBase(on, picks); };
+      draw();
+      // tap a step: its player's six go into the base; the steps themselves stay where they are
+      pb.onclick = e => { const s = e.target.closest("[data-step]"); if (!s || s.dataset.step === on.name) return; on = three.find(p => p.name === s.dataset.step);
+        pb.querySelectorAll("[data-step]").forEach(x => x.setAttribute("aria-pressed", x === s)); pb.querySelector(".tdplate").outerHTML = tdBase(on, picks); SFX.p("ui.pick"); };
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }

@@ -8,24 +8,20 @@ html:root .lbboard{display:grid;grid-template-columns:minmax(0,1fr)}
 html:root .lbseg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--heat0)}
 html:root .lbseg button{justify-content:center;min-height:40px;font-size:15px}
 html:root .lbseg button[aria-pressed="true"]{background:var(--panel);color:var(--ink)}
-html:root .lbwho{display:flex;gap:20px;height:48px;padding:0 16px}
+html:root .lbwho{display:flex;gap:20px;height:48px}
 html:root .lbwho button{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;font-size:15px;color:var(--muted);-webkit-tap-highlight-color:transparent}
 html:root .lbwho button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 html:root .lbwho button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:3px;border-radius:2px;background:var(--red)}
 html:root .lbwho button:focus-visible{outline:2px solid var(--red);border-radius:6px}
 html[data-theme="dark"] .lbseg button[aria-pressed="true"]{background:#44444D}
-/* what the numbers in the rows below are, over their right edge */
-html:root .lbcol{white-space:nowrap;margin-left:auto;align-self:center;text-align:right;font-size:13px;line-height:20px;color:var(--muted)}
-html:root .lbboard:has(.tdrows) .lbcol{margin-right:24px}
-/* today's six: place, name, average finish. Your own row is graphite with your six scores; the others fold theirs out */
-html:root .tdline,html:root .tdplate{--pm:var(--muted);position:relative;padding:0 16px}
-html:root .tdplate{background:var(--tile);border-radius:var(--r);padding-bottom:16px;--pm:var(--tile-muted);--ink:var(--tile-ink);color:var(--tile-ink)}
-html:root .tdplate.me{box-shadow:inset 0 0 0 2px var(--red)}
+@include themes/lab/screens/podium.css
+/* today's six: the podium and its base, then a row for everyone else, which folds that player's six out */
+html:root .tdline{--pm:var(--muted);position:relative;padding:0 16px}
 html:root .tdline+.tdline::before,html:root .lbrows li:not(.me)+li:not(.me)::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
 html:root .tdp{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto 16px;align-items:center;gap:0 8px;min-height:64px;-webkit-tap-highlight-color:transparent}
 html:root :is(.tdp,.tdpf):focus-visible{outline:2px solid var(--red);outline-offset:-2px;border-radius:var(--r-in)}
 html:root .tdp:focus-visible{width:calc(100% + 24px);margin:0 -12px;padding:0 12px}
-html:root .tdp .rk{font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em}
+html:root .tdp .rk{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em}
 html:root .tdp .nm{display:grid;gap:4px;min-width:0}
 html:root .tdp .nm>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html:root .tdp small{font:400 13px/1.2 var(--f-body,inherit);color:var(--pm)}
@@ -36,18 +32,19 @@ html:root .tdv{width:16px;height:16px;color:var(--pm);transition:transform .25s 
 html:root .open .tdv{transform:rotate(180deg)}
 /* the six scores in three equal columns: icon and place, score, name */
 html:root .tdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}
-html:root .tdplate .tdg{padding-top:4px}
 html:root .tdc{display:grid;justify-items:start;align-content:start;min-width:0}
 html:root .tdt{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:10px}
 html:root .tdico{width:28px;height:28px;color:var(--ink)}
 html:root .tdplate .tdico{--panel:var(--tile)}
 html:root .tdc em{font:600 11px/20px var(--f-body,inherit);padding:0 7px;border-radius:999px;color:var(--pm);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pm) 55%,transparent)}
 html:root .tdc em.win{background:var(--ink);box-shadow:none;color:var(--tdon,var(--panel))}
-html:root .tdplate{--tdon:var(--tile)}
 html:root .tdc b{font:900 22px/.9 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;color:var(--ink)}
 html:root .tdl{margin-top:6px;font-size:13px;line-height:1.2;color:var(--pm);white-space:nowrap}
 html:root .tdc.no b{color:var(--pm)}
 html:root .tdempty{--pm:var(--muted);padding:16px}
+html:root .tdline.me{background:var(--tile);border-radius:var(--r);--pm:var(--tile-muted);--ink:var(--tile-ink);--tdon:var(--tile);color:var(--tile-ink)}
+html:root .tdline.me .tdico{--panel:var(--tile)}
+html:root :is(.tdline.me+.tdline,.tdline.me)::before{content:none!important}
 html:root .tdx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility 0s .3s}
 html:root .tdx>div{overflow:hidden;min-height:0}
 html:root .tdx .tdg{padding:4px 0 16px}
@@ -65,9 +62,9 @@ html:root .lbsel .gico{left:16px;width:32px;height:32px;color:var(--ink)}
 html:root .lbsel .tdv{right:16px;color:var(--ink)}
 html:root .lbrows{margin:0}
 html:root .lbrows li{grid-template-columns:34px minmax(0,1fr) auto;min-height:60px;position:relative;gap:8px;padding:0 16px;border:0!important;font-size:17px;font-weight:600}
-html:root .lbrows .rk{font:900 24px/1 var(--f-wide)!important;font-variation-settings:"wdth" 112!important;color:var(--ink)!important}
+html:root .lbrows .rk{font:900 22px/1 var(--f-wide)!important;font-variation-settings:"wdth" 112!important;color:var(--ink)!important}
 html:root .lbrows .bs{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em}
-html:root .lbrows li.me{background:var(--tile);color:var(--tile-ink);border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--red);--pm:var(--tile-muted)}
+html:root .lbrows li.me{background:var(--tile);color:var(--tile-ink);border-radius:var(--r);--pm:var(--tile-muted)}
 html:root .lbrows li.me :is(.rk,.bs){color:var(--tile-ink)!important}
 /* friends, then your own name and code */
 html:root .lbc{border:0;border-radius:var(--r);padding:16px}

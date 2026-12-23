@@ -27,7 +27,7 @@
   const deco = () => {
     if (H.dataset.skin !== "greek") return;
     /* 2. podium */
-    document.querySelectorAll("#app :is(.lbrows li,.tdline,.tdplate):not([data-gkp])").forEach(li => {
+    document.querySelectorAll("#app :is(.lbrows li,.tdline,.pod li):not([data-gkp])").forEach(li => {
       li.dataset.gkp = 1; const rk = li.querySelector(".rk"), n = rk && +rk.textContent.trim();
       if (MET[n]) { li.classList.add("gkpod", "gkp" + n); rk.innerHTML = CROWN(MET[n]) + `<b>${n}</b>`; rk.setAttribute("aria-label", "Rank " + n); }
     });

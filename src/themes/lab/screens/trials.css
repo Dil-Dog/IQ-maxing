@@ -28,11 +28,20 @@ html:root .trc .need li{display:grid;grid-template-columns:1fr auto;gap:7px;alig
 html:root .trc .need b{font-weight:700;font-variant-numeric:tabular-nums}
 html:root .trc .need em{font-style:normal;font-weight:400;color:var(--tile-muted)}
 html:root .trc .need i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(255,255,255,.16) 0)}
+/* Lab: the painting sinks into the graphite and the title stands on the last of it */
+html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(transparent 46%,color-mix(in srgb,var(--tile) 34%,transparent) 64%,color-mix(in srgb,var(--tile) 82%,transparent) 84%,var(--tile) 99%);pointer-events:none}
+html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
 /* the next trial: one quiet line */
 html:root .trghost{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px;border:0;border-radius:var(--r);background:var(--panel2);color:var(--muted)}
 html:root .trghost svg{width:18px;height:18px}
 html:root .trghost b{font-size:15px;font-weight:800}
 html:root .trghost span{margin-left:auto;font:400 13px var(--f-body,inherit);text-transform:none}
+/* Lab: a dark plate still half behind the first one, going down into the page */
+html:not([data-skin="greek"]) .trc{position:relative;z-index:1;box-shadow:0 10px 18px -6px rgba(0,0,0,.45)}
+html:not([data-skin="greek"]) .trghost{position:relative;align-items:flex-start;box-sizing:border-box;height:88px;margin:-28px 12px 0;padding:38px 16px 0;background:linear-gradient(#0C0C0F 30%,#26262C);color:var(--tile-muted);-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+html[data-theme="dark"]:not([data-skin="greek"]) .trghost{background:linear-gradient(#060608 30%,#1D1D22)}
+html:not([data-skin="greek"]) .trghost b{color:var(--tile-muted);line-height:20px}
+html:not([data-skin="greek"]) .trghost span{line-height:20px;color:var(--tile-muted)}
 /* cleared: the six rounds that did it */
 html:root .trc .wins{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}
 html:root .trc .wins li{display:grid;justify-items:center;gap:8px;min-width:0;text-align:center;font-size:13px;color:var(--tile-muted)}
@@ -42,4 +51,4 @@ html:root .trc .wins b{font:900 22px/1 var(--f-wide);font-variation-settings:"wd
 html:root:not(#x) .trc .start.again{background:none;box-shadow:inset 0 0 0 2px var(--tile-ink);color:var(--tile-ink)}
 @media (max-height:700px){html:root .trc .wins{gap:14px 8px;margin:0}html:root .trc .wins li{gap:6px}html:root .trc .wins svg{width:32px;height:32px}html:root .trc .start{height:52px;line-height:52px}}
 /* a tall phone has room to spare: the hands take it */
-@media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap{width:236%;margin-left:-49.5%}html:not([data-skin="greek"]) .trc.sealed .gap{width:172%;margin-left:-36%}}
+@media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap{aspect-ratio:670/182}html:not([data-skin="greek"]) .trc .gap{width:236%;margin-left:-49.5%}html:not([data-skin="greek"]) .trc.sealed .gap{width:172%;margin-left:-36%}}
