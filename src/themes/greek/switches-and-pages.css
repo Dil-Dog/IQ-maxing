@@ -35,13 +35,5 @@ html[data-skin]:not(#x):not(#y) .ptiles .pt span{font:400 13px/1.2 var(--f-body)
 html[data-skin]:not(#x) .pskills .psk{min-height:92px}
 html[data-skin]:not(#x) .gkcol{top:30px}
 html[data-skin]:not(#x) .gkcol small{font-size:11px}
-/* results: the wreath stands on the page; the facts under it are lines, not boxes; two full keys */
-html[data-skin]:not(#x):not(#y) .panel.result{background:none!important;border:0!important;box-shadow:none!important;padding-inline:0}
-html[data-skin]:not(#x) .panel.result .eyebrow{color:var(--muted)}
-html[data-skin]:not(#x):not(#y) .panel.result .pctl{background:none!important;border:0!important;border-top:1px solid var(--c-line)!important;border-radius:0!important;box-shadow:none!important;padding:12px 0}
-html[data-skin]:not(#x) .panel.result .pctls{width:100%}
-html[data-skin]:not(#x):not(#y) .panel.result .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}
-html[data-skin]:not(#x):not(#y) .panel.result .row .btn{min-height:52px;border-radius:12px!important;font-size:17px;outline-offset:3px}
-html[data-skin]:not([data-fit]):not(#x) .panel.result .pctl svg.bell{max-height:120px}
 /* Word Logic: the words and the empty box stay inside the two key bands */
 @media (min-height:601px){html[data-skin]:not(#x):not(#y) .vq.veq{padding-block:28px}}

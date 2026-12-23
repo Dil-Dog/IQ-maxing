@@ -6,8 +6,7 @@
   const H = document.documentElement;
   new MutationObserver(() => {
     if (H.dataset.skin !== "greek") return;
-    const b = document.querySelector(".result>.badge"); if (!b || !/new personal best/i.test(b.textContent)) return;
-    const w = b.parentElement.querySelector(".scorewrap"); if (!w || w.querySelector(".gkolive")) return;
+    const w = document.querySelector(".rpage.isbest .scorewrap"); if (!w || w.querySelector(".gkolive")) return;
     w.insertAdjacentHTML("beforeend", '<i class="gkolive" aria-hidden="true"></i>');
   }).observe(document.getElementById("app"), { childList: true, subtree: true });
 })();

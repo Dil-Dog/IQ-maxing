@@ -7,8 +7,11 @@ html[data-skin]:not(#x) .sktiles{position:relative;grid-template-columns:repeat(
 html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)::before{content:"";position:absolute;inset:6px 12px auto;height:10px;background:var(--c-band) 0 0/16px 10px round no-repeat;pointer-events:none}
 html[data-skin]:not(#x) .sktiles::before{inset-inline:10px}
 html[data-skin]:not(#x):not(#y) .pk.done::before{right:42px}
-html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)[data-moss="tl"]::before{left:30px}
-html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)[data-moss="tr"]::before{right:30px}
+/* the ivy hangs over a top corner, a little outside the slab (wear.js draws it) */
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk){overflow:visible!important}
+html[data-skin]:not(#x) .gkivy{position:absolute;top:-6px;width:46px;height:46px;pointer-events:none;z-index:1}
+html[data-skin]:not(#x) .gkivy.tl{left:-6px}
+html[data-skin]:not(#x) .gkivy.tr{right:-6px}
 /* a chipped corner is really cut away (wear.js says where) */
 html[data-skin]:not(#x) :is(.sktiles,.pk):not(:focus-visible){clip-path:var(--cut,none)}
 html[data-skin]:not(#x):not(#y) .skt:nth-child(n){flex-direction:column;justify-content:center;gap:5px;height:54px;padding:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important}
@@ -29,6 +32,8 @@ html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pcat{margin-top:auto}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx b{font-size:27px!important;line-height:1!important;max-width:calc(100% - 52px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pst{font-size:15px!important}
 html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:var(--c-blue)!important}
+/* drawn this big, Cube Fold's dashed folds ran into scallops: plain lines */
+html[data-skin]:not(#x) .h2x .pk.nx svg.gico path[stroke-dasharray="2 2"]{stroke-dasharray:none;stroke-opacity:1}
 /* the whole of Today on one phone screen: a shallower picture and shorter tiles */
 @media (max-width:899px){
 html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,-30px 76%!important}

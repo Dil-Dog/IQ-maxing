@@ -11,7 +11,7 @@ html[data-skin]:not(#x):not(#y) .grow{background:none!important;box-shadow:none!
 /* Trials: a slate plate under the laurel. The wreath is drawn at 42% of the picture, so a wider picture puts it in the middle */
 html[data-skin]:not(#x) .trc{--red:var(--c-tacc);background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}
 html[data-skin]:not(#x) .trc .gap{width:119.2%!important;margin-left:0!important}
-html[data-skin]:not(#x) .trc .start{background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
+html[data-skin]:not(#x) .trc .start{border-radius:12px;background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
 /* Leaderboard */
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
 html[data-skin]:not(#x) .lbp{gap:16px}
@@ -31,3 +31,6 @@ html[data-skin]:not(#x) .pk .pst em{font-weight:700}
 @include themes/greek/switches-and-pages.css
 @include themes/greek/frieze.css
 @include themes/greek/stone-screens.css
+@include themes/greek/play.css
+@include themes/greek/progress.css
+@include themes/greek/results.css

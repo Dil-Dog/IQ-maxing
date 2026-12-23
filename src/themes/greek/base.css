@@ -36,6 +36,8 @@ html[data-skin]:not(#x) #tabbar{background:var(--c-panel);backdrop-filter:none;-
 html[data-skin]:not(#x) #tabbar button[data-tab]:not(.startk){position:relative}
 html[data-skin]:not(#x) #tabbar button.on:not(.startk)::before{content:"";position:absolute;left:50%;top:-6px;width:38px;height:38px;margin-left:-19px;background:var(--c-wreath) center/contain no-repeat;pointer-events:none}
 html[data-skin]:not(#x) #tabbar button.on:not(.startk) svg{color:var(--c-ink)}
+/* Trials is a wreath itself: open, it is the one green wreath */
+html[data-skin]:not(#x) #tabbar button[data-tab="trials"].on:not(.startk) svg{visibility:hidden}
 #gkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px/1 var(--f-body);box-shadow:0 8px 24px rgba(0,0,0,.2);white-space:nowrap}
 #gkbar button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:var(--red);color:#fff}
 #gkbar button:focus-visible{outline:2px solid var(--bg);outline-offset:2px}

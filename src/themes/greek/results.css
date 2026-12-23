@@ -1,0 +1,80 @@
+/* ABOUT THIS FILE
+   Greek theme: the results screen. Same parts and words as Lab's (pages/games/results-page.js), so both looks say the same things:
+   the laurel wreath with the score, one verdict in Cinzel, your usual range, then Up Next as a stone slab. The wreath itself is in
+   marble-surfaces.css, the olive branch of a new best in olive-branch.css. The Six of six card and small phones: results-small.css.
+   Listed by list-screens.css.
+*/
+html[data-skin]:not(#x):not(#y) .rpage.result{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:0 auto;text-align:center;color:var(--ink);animation:none!important}
+@media (max-width:899px){html[data-skin]:not(#x):not(#y) .rpage.result{min-height:calc(100dvh - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+html[data-skin]:not(#x) .rpage .rsig{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the wreath and the count inside it */
+html[data-skin]:not(#x):not(#y) .rpage .scorewrap{--rb:min(264px,31dvh);--ring:calc(var(--rb)*var(--rk,1));width:var(--ring)!important;height:var(--ring)!important;margin:auto 0 0;flex:none}
+html[data-skin]:not(#x) .rpage .burst{display:none}
+html[data-skin]:not(#x) .rscore{position:relative;display:grid;justify-items:center;gap:6px}
+html[data-skin]:not(#x) .rscore b{font-family:"Cinzel",Georgia,serif;font-weight:800;line-height:.9;white-space:nowrap;font-size:min(calc(var(--ring)*.34),calc(var(--ring)*.86/var(--n)))}
+html[data-skin]:not(#x) .rscore :is(span,em){font:500 15px/1.1 var(--f-body);color:var(--muted)}
+html[data-skin]:not(#x) .rscore em{font-size:13px}
+/* the verdict */
+html[data-skin]:not(#x):not(#y) .rsay{margin:18px 0 0;font-size:min(27px,6.6vw)!important;line-height:1.05;letter-spacing:0!important;text-transform:uppercase;white-space:nowrap;animation:up .5s .55s var(--ease) backwards}
+html[data-skin]:not(#x):not(#y) .rsay.long{font-size:min(27px,calc((min(100vw,472px) - 32px)*1.36/var(--n)))!important}
+html[data-skin]:not(#x) .rsub{margin:8px 0 0;font-size:16px;line-height:1.4;color:var(--muted);display:grid;text-wrap:balance;animation:up .5s .65s var(--ease) backwards}
+/* your usual range: a band of pale stone, a dot for each round, this round in green */
+html[data-skin]:not(#x) .urng{--stone:#D9E1E8;--dot:#66757F;width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
+html[data-skin][data-theme="dark"]:not(#x) .urng{--stone:#26374A;--dot:#93A6BA}
+html[data-skin]:not(#x) .urh{position:relative;display:block;text-align:left;font-size:14px;line-height:1;color:var(--muted);margin-bottom:12px}
+html[data-skin]:not(#x) .urg{position:absolute;right:0;bottom:-4px;font:800 22px/1 "Cinzel",Georgia,serif;color:#11804B}
+html[data-skin][data-theme="dark"]:not(#x) .urg{color:#4CCB8B}
+html[data-skin]:not(#x) .urx{--h:64px;--d:20px;--p:min(8px,calc((var(--h) - var(--d) - 8px)/var(--most)));position:relative;height:var(--h);margin:0 16px}
+html[data-skin]:not(#x) .urx::before{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:2px;background:var(--line)}
+html[data-skin]:not(#x) .urb{position:absolute;top:0;bottom:0;border-radius:6px 6px 0 0;background:var(--stone)}
+html[data-skin]:not(#x) .urt{position:absolute;bottom:4px;width:6px;margin-left:-3px;height:calc(var(--n)*var(--p));background:radial-gradient(circle closest-side,var(--dot) 92%,transparent) bottom/min(6px,max(3px,var(--p) - 1px)) var(--p) repeat-y}
+html[data-skin]:not(#x) .urt.old{--dot:var(--ink)}
+html[data-skin]:not(#x) .uro{position:absolute;bottom:-1px;height:4px;background:var(--red)}
+html[data-skin]:not(#x) .urd{position:absolute;bottom:calc(4px + var(--n)*var(--p));width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);border-radius:50%;background:var(--red);animation:urin .5s 1.05s var(--spring) backwards}
+html[data-skin]:not(#x) .url{position:relative;height:18px;margin:8px 16px 0;font:500 14px/18px var(--f-body);color:var(--muted)}
+html[data-skin]:not(#x) .url span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+html[data-skin]:not(#x) .url .ue{left:auto;right:0;transform:translateX(50%)}
+html[data-skin]:not(#x) .url .wide{left:-16px;transform:none}
+html[data-skin]:not(#x) .url .ue.wide{left:auto;right:-16px}
+html[data-skin]:not(#x) .url .um{color:var(--ink)}
+/* the same for a game with few scores: one column for each */
+html[data-skin]:not(#x) .urc{--h:56px;--d:20px;position:relative;display:flex;height:calc(var(--h) + var(--d) + 4px);border-bottom:2px solid var(--line)}
+html[data-skin]:not(#x) .urc>span{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+html[data-skin]:not(#x) .urk{display:block;width:min(56px,60%);height:max(calc(var(--n)*2px),calc(var(--n)/var(--most)*(var(--h) - 12px)));border-radius:3px 3px 0 0;background:var(--dot)}
+html[data-skin]:not(#x) .urk.old{background:var(--ink)}
+html[data-skin]:not(#x) .urc .urd{position:static;width:var(--d);height:var(--d);margin:0}
+html[data-skin]:not(#x) .urcl{display:flex;margin-top:8px;font:500 14px/18px var(--f-body);color:var(--muted)}
+html[data-skin]:not(#x) .urcl span{flex:1;text-align:center}
+html[data-skin]:not(#x) .urcl .on{font-weight:700;color:var(--ink)}
+/* percentile, for games with a published test */
+html[data-skin]:not(#x) .rnorm{width:100%;display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:16px;text-align:left;margin-top:auto;padding-top:8px;animation:up .5s .8s var(--ease) backwards}
+html[data-skin]:not(#x) .rnorm .bell{margin:0;width:88px;height:44px}
+html[data-skin]:not(#x) .rnorm .bell :is(text,.bm){display:none}
+html[data-skin]:not(#x) .rnorm .bell .bc{stroke-width:4}
+html[data-skin]:not(#x) .rnorm .bell .bu{stroke-width:5}
+html[data-skin]:not(#x) .rnorm .bell .bd{r:10px;fill:var(--red);stroke:none}
+html[data-skin]:not(#x) .rnorm b{display:block;font-size:16px;line-height:1.3}
+html[data-skin]:not(#x) .rnorm span{display:block;font-size:14px;line-height:1.3;color:var(--muted);text-wrap:balance}
+html[data-skin]:not(#x) .rnorm a{font-size:14px;color:var(--ink);text-underline-offset:3px;padding:14px 0}
+/* the leaderboard line arrives late, so its place is kept */
+html[data-skin]:not(#x) .rpage .olb,html[data-skin]:not(#x) .rpage .olb:empty{display:block;width:100%;height:32px;margin-top:auto;flex:none}
+html[data-skin]:not(#x) .rpage .olline{min-height:32px;height:32px;padding:0;border:0;background:none;justify-content:center;gap:8px;font-size:14px}
+html[data-skin]:not(#x) .rpage .olline>b:last-child{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Up Next: Today's green slab with its blue key; after a new best the wreath leads, so the slab is slate */
+html[data-skin]:not(#x) .rnext{all:unset;--slab:#317A27;--slabe:#1F5418;--mark:#A9D4FF;--soft:#E6F5DF;box-sizing:border-box;cursor:pointer;position:relative;width:100%;min-height:112px;margin-top:12px;padding:14px 16px 18px;display:flex;align-items:center;gap:14px;text-align:left;color:#fff;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--slab) 80%,#fff) 0 3px,transparent 0),var(--slab);box-shadow:inset 0 -5px 0 var(--slabe);flex:none;animation:up .5s .85s var(--ease) backwards;-webkit-tap-highlight-color:transparent}
+html[data-skin]:not(#x) .rpage:is(.isbest) .rnext,html[data-skin]:not(#x) .rnext.rsix{--slab:var(--c-tile);--slabe:var(--c-edge);--mark:var(--c-tacc);--soft:var(--c-tile-mute)}
+html[data-skin]:not(#x) .rnext:active{filter:brightness(.93)}
+html[data-skin]:not(#x) .rnext>*{--red:var(--mark);--red-hi:var(--mark);--panel:var(--slab)}
+html[data-skin]:not(#x) .rnext .gico{width:56px;height:56px;flex:none;color:#fff}
+html[data-skin]:not(#x) .rnt{flex:1;min-width:0;display:grid;gap:5px;font-size:15px;line-height:1.1;color:var(--soft)}
+html[data-skin]:not(#x) .rnt b{font:800 23px/1 "Cinzel",Georgia,serif;text-transform:uppercase;color:#fff}
+html[data-skin]:not(#x) .rgo{width:48px;height:48px;border-radius:50%;background:#1F5FB8;display:grid;place-items:center;flex:none}
+html[data-skin]:not(#x) .isbest .rgo{background:#fff}
+html[data-skin]:not(#x) .rgo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html[data-skin]:not(#x) .isbest .rgo svg{stroke:#313B45}
+/* two pale stone keys */
+html[data-skin]:not(#x) .rkeys{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none;animation:up .5s .9s var(--ease) backwards}
+html[data-skin]:not(#x):not(#y) .rkeys .btn{min-height:50px;padding:0 12px 4px;font-size:16px;font-weight:600;border-radius:12px!important}
+html[data-skin]:not(.kb):not(#x):not(#y) .rpage :is(.btn,.rnext):focus{outline:none!important}
+html[data-skin].kb:not(#x) .rnext:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@include themes/greek/results-small.css

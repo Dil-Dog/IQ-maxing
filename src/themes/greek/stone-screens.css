@@ -1,19 +1,7 @@
 /* ABOUT THIS FILE
-   Greek theme: the results page fills the screen, papyrus Settings words that read, a chosen Sudoku square that looks chosen,
+   Greek theme: papyrus Settings words that read, a chosen Sudoku square that looks chosen,
    and Progress headings the size of the other lists. Listed by list-screens.css.
 */
-/* results: wreath, facts and keys share one centre line; the keys stand at the foot of the page */
-@media (max-width:899px){
-html[data-skin]:not(#x):not(#y) .panel.result{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;min-height:calc(100dvh - 116px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-html[data-skin]:not(#x):not(#y) .panel.result .row{margin-top:auto}
-}
-html[data-skin]:not([data-fit]):not(#x):not(#y) .panel.result .scorewrap{width:min(260px,32dvh)!important;height:min(260px,32dvh)!important}
-html[data-skin]:not(#x):not(#y) .panel.result .pctl{text-align:center;justify-items:center}
-html[data-skin]:not(#x):not(#y) .panel.result .pctl.nil{display:none}
-html[data-skin]:not(#x):not(#y) .panel.result .pctl b{font-size:min(16.5px,4.15vw);line-height:1.25}
-html[data-skin]:not(#x):not(#y) .panel.result .pctl :is(span,small){font-size:15px}
-html[data-skin]:not(#x):not(#y) .panel.result .badge{background:var(--c-btn)!important;font:800 17px/1 "Cinzel",Georgia,serif!important;letter-spacing:.02em!important;padding:12px 18px!important}
-html[data-skin]:not(.kb):not(#x):not(#y) .panel.result .btn:focus{outline:none!important}
 /* papyrus: brown ink strong enough to read, group names in the same ink */
 html[data-skin]:not(#x):not(#y) #sheet{--muted:#66563A}
 html[data-skin][data-theme="dark"]:not(#x):not(#y) #sheet{--muted:#CDBD98}

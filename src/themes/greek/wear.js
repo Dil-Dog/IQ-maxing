@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear on Today's tiles and the skill slab (moss, a chipped corner, a crack), and a crack on some number keys.
+   Greek theme: light wear on Today's tiles and the skill slab (a sprig of ivy, a chipped corner, a crack), and a crack on some number keys.
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
 /* Greek theme wear (Dylan 2026-11-29): every tile gets its own cracks, chips and moss.
@@ -25,18 +25,21 @@
   function chip(r, corner) {
     const a = 13 + r() * 6, b = 9 + r() * 5, k = .5 + r() * .16, t = .36 + r() * .28;
     const cut = o => [[a + o, 0], [a * t + o * .8, b * k + o * .8], [0, b + o]];
-    const [p, q, s] = cut(0), right = corner === "br", x = v => right ? `calc(100% - ${n(v)}px)` : n(v) + "px", y = v => `calc(100% - ${n(v)}px)`, far = right ? "0" : "100%", near = right ? "100%" : "0";
+    const [p, q, s] = cut(0), right = corner === "br", x = v => right ? `calc(100% - ${n(v)}px)` : n(v) + "px", y = v => `calc(100% - ${n(v)}px)`, near = right ? "100%" : "0";
+    const l = right ? "-9px" : "calc(100% + 9px)", o = right ? "calc(100% + 9px)" : "-9px"; // room outside the tile for the ivy
     return {
-      cut: `polygon(${far} 0,${far} 100%,${x(p[0])} 100%,${x(q[0])} ${y(q[1])},${near} ${y(s[1])},${near} 0)`,
+      cut: `polygon(${l} -9px,${l} 100%,${x(p[0])} 100%,${x(q[0])} ${y(q[1])},${near} ${y(s[1])},${o} ${y(s[1] + 1)},${o} -9px)`,
       art: `<path d="M0 0L${cut(3).map(v => v.map(n).join(" ")).join("L")}Z" fill="#000" fill-opacity=".42"/>` + crack(r, a * t + 3, b * k + 3, .75, .8, 3 + Math.floor(r() * 2))
     };
   }
-  // moss: round leaves, biggest in the corner and smaller along both edges
-  function moss(r, corner, green) {
-    const G = green ? ["#6DB04A", "#83C25A", "#5B9E3C", "#97CF6B"] : ["#4FA83A", "#5DB845", "#3E9130", "#6CC04F"], leaf = (x, y, s, i) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(s)}" fill="${G[i % 4]}"/>`;
-    let out = "", x = 5, i = Math.floor(r() * 4);
-    for (let s = 5.6; s > 1.6; s -= .6 + r() * .5) { out += leaf(x, s * .35, s, i++); x += s * 1.25; }
-    return at(corner, 40, 20, out + leaf(2, 9, 3.8, i++) + leaf(1, 14, 2.4, i) + leaf(4, 4, 5.6, i + 2) + '<circle cx="5" cy="3.4" r="1.7" fill="#C2E58C"/><circle cx="13" cy="1.8" r="1.2" fill="#C2E58C"/>');
+  // moss: a sprig of ivy hung over a top corner. Whole leaves, lit on the left, darker on the right; the sprig stands 6px outside the tile
+  const IVY = "M0-1C-2.500-4.500-6.500-3.500-6-.2C-9.300.6-8.600 4-5.200 4.700C-4.400 7.800-1.800 9.200 0 12C1.800 9.200 4.400 7.800 5.200 4.700C8.600 4 9.300.6 6-.2C6.500-3.500 2.500-4.500 0-1Z";
+  const IVYR = "M0-1C2.500-4.500 6.500-3.500 6-.2C9.300.6 8.600 4 5.200 4.700C4.400 7.800 1.800 9.200 0 12Z";
+  function ivy(r, corner, green) {
+    const G = green ? [["#9AD66E", "#74B84C"], ["#84C65A", "#5FA33D"]] : [["#6CC04F", "#4C9A37"], ["#5DB845", "#3E8A2D"]], tilt = () => (r() - .5) * 16;
+    const leaf = (x, y, k, a, i) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(a)}) scale(${k})"><path d="${IVY}" fill="${G[i % 2][0]}"/><path d="${IVYR}" fill="${G[i % 2][1]}"/></g>`;
+    return at(corner, 46, 46, `<path d="M7 40C4 30 5 16 9 9C20 5 30 8 42 6" fill="none" stroke="${green ? "#5B8F35" : "#4A7D33"}" stroke-width="1.6" stroke-linecap="round"/>`
+      + leaf(39, 6, .62, -34 + tilt(), 1) + leaf(7, 32, .62, 12 + tilt(), 1) + leaf(26.500, 6.500, .82, -14 + tilt(), 0) + leaf(6.500, 19, .82, 8 + tilt(), 0) + leaf(13, 7.500, 1.02, 4 + tilt(), 1));
   }
   // the parts of a tile that are read: its icon, tick and arrow, and each line of words, with a little air round them
   function busy(el) {
@@ -48,15 +51,15 @@
     if (el.classList.contains("nx")) out.push({ x: el.offsetWidth - 66, y: el.offsetHeight - 66, w: 66, h: 66 }); // the arrow key
     return out;
   }
-  // light wear, in three mixes so neighbours differ: 0 a chip and moss, 1 a chip with a crack, 2 moss and a crack
+  // light wear, in three mixes so neighbours differ: 0 a chip and ivy, 1 a chip with a crack, 2 ivy and a crack
   function slab(el, key, mix) {
     const r = rng(hash(key)), W = el.offsetWidth, h = el.offsetHeight, taken = busy(el), out = { cut: "none", wear: "none" }, art = [];
     const free = (c, w, t) => { const x = c[1] === "r" ? W - w : 0, y = c[0] === "b" ? h - t : 0; return !taken.some(b => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + t > b.y); };
     const low = mix ? free("br", 30, 28) && "br" : ["bl", "br"].find(c => free(c, 12, 12));
     if (low && mix < 2) { const c = chip(r, low); out.cut = c.cut; art.push(at(low, 34, 34, mix ? c.art : c.art.slice(0, c.art.indexOf("<g")))); }
     if (low && mix > 1) art.push(at(low, 34, 34, crack(r, 1, 9, .85, .7, 4)));
-    const side = low === "br" ? "tl" : "tr", top = mix !== 1 && [side, side === "tl" ? "tr" : "tl"].find(c => free(c, 26, 16));
-    if (top) { art.unshift(moss(r, top, el.matches(".pk"))); out.moss = top; }
+    const side = low === "br" || el.matches(".nx") ? "tl" : "tr", top = mix !== 1 && [side, side === "tl" ? "tr" : "tl"].find(c => free(c, 26, 16));
+    if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; }
     if (art.length) out.wear = art.join(",");
     return out;
   }
@@ -66,7 +69,7 @@
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;
-    document.querySelectorAll("#app .pk, #app .sktiles, #app .kpad button, #app .cpad button, #app .tiles span").forEach((el, i) => {
+    document.querySelectorAll("#app .pk, #app .sktiles, #app .kpad button, #app .cpad button").forEach((el, i) => {
       const big = el.matches(".pk,.sktiles"), name = big ? el.dataset.g || "skills" : location.hash + ":" + el.textContent.trim() + ":" + i;
       const sig = name + "|" + el.offsetWidth + "x" + el.offsetHeight + el.className;
       if (!el.offsetWidth || done.get(el) === sig) return;
@@ -74,7 +77,9 @@
       if (!big) return el.style.setProperty("--wear", key(rng(hash(name))));
       const s = slab(el, "t" + name, el.matches(".sktiles") ? 0 : i % 3);
       el.style.setProperty("--wear", s.wear); el.style.setProperty("--cut", s.cut);
-      if (s.moss) el.dataset.moss = s.moss; else delete el.dataset.moss; // the key band makes room for it (frieze.css)
+      let v = el.querySelector(":scope>.gkivy"); if (!s.ivy) return v && v.remove();
+      if (!v) { v = document.createElement("i"); v.setAttribute("aria-hidden", "true"); el.append(v); }
+      v.className = "gkivy " + s.side; v.style.background = s.ivy; // it hangs in front of the key band (frieze.css)
     });
   }
   let q = 0;

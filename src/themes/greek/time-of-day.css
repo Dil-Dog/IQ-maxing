@@ -12,7 +12,7 @@ html[data-skin][data-gktod="night"]:not(#x){--c-scene:url("data:image/svg+xml,{{
 html[data-skin]:not(#x) li.gkpod .rk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
 html[data-skin]:not(#x) li.gkpod .rk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html[data-skin]:not(#x) .lbrows li:not(.gkpod) .rk,html[data-skin]:not(#x) li.tdline:not(.gkpod) .rk{width:36px;text-align:center}
-html[data-skin]:not(#x) .lbmsg b{font-family:var(--f-body)!important}
+html[data-skin]:not(#x) .lbmsg b{font-family:"Cinzel",Georgia,serif!important;font-weight:800}
 html[data-skin]:not(#x) li.gkpod .rk b{position:relative;font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:14px;line-height:1;letter-spacing:0;color:var(--ink)}
 html[data-skin]:not(#x) .pskills .psk{position:relative;padding-right:46px!important}
 html[data-skin]:not(#x) .gkcol{position:absolute;right:10px;bottom:10px;top:10px;width:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-style:normal;pointer-events:none}

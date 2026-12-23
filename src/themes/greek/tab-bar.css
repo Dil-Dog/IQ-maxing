@@ -11,7 +11,7 @@ html[data-skin="greek"] #tabbar [data-tab].tap::after{content:"";position:absolu
 @keyframes gkDust{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.5) translateY(-3px);opacity:0}}
 html[data-skin="greek"] #tabbar [data-tab="games"].tap svg{transform-origin:50% 95%;animation:gkTip .55s ease-in-out}
 @keyframes gkTip{0%,100%{transform:none}25%{transform:rotate(-12deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}}
-html[data-skin="greek"] #tabbar [data-tab="trials"].tap svg{animation:gkLaurel .55s cubic-bezier(.3,1.4,.5,1)}
+html[data-skin="greek"] #tabbar [data-tab="trials"].tap svg,html[data-skin="greek"] #tabbar [data-tab="trials"].on.tap::before{animation:gkLaurel .55s cubic-bezier(.3,1.4,.5,1)}
 @keyframes gkLaurel{0%{transform:rotate(0) scale(1)}40%{transform:rotate(25deg) scale(1.15)}100%{transform:none}}
 html[data-skin="greek"] #tabbar [data-tab="trials"].tap::after{display:none}
 html[data-skin="greek"] #tabbar [data-tab="progress"].tap svg{transform-origin:50% 100%;animation:gkRise .42s cubic-bezier(.2,.9,.3,1.2) both}
