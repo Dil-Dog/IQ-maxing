@@ -1,0 +1,41 @@
+/* ABOUT THIS FILE
+   Greek theme: the materials of the game screens, under the same names as Lab's (themes/lab/screens/materials.css), so every game's
+   layout works in both looks. Flat stone, light from above: a pale top edge, and the side of the stone as a darker strip below it.
+   Key = marble you tap. Tool key = cool pale stone. Go key = green, the one thing to do now. Display = slate slab with the Greek key
+   along its top edge, words and numbers in limestone. Piece = lies on a board. Never invent another shadow in a game. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){
+--tile:#33404D;--tile-ink:#F6F1E6;--tile-muted:#C6D0D9;--side:#1C252E;--lime:#7ED957;--stone-ink:#1F2A36;
+--key-bg:linear-gradient(#F6F2E9,#F6F2E9);--key-sh:inset 0 2px 0 #FFFDF8,0 4px 0 #BFB49E;--key-dn:#E6DFD0;--key-dn-sh:inset 0 2px 0 #CFC5B2,0 1px 0 #BFB49E;--key-ink:#1F2A36;
+--tool-bg:linear-gradient(#DCE3E9,#DCE3E9);--tool-sh:inset 0 2px 0 #EEF2F5,0 4px 0 #AAB6C1;
+--ink-bg:linear-gradient(#3E9B2F,#3E9B2F);--ink-sh:inset 0 2px 0 #62B64F,0 4px 0 #2A6E20;--go-bg:var(--ink-bg);--go-sh:var(--ink-sh);
+--off-sh:inset 0 0 0 1.5px #C5CFD8;
+--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 9H13V1.500H4.500V6H9V4M13 9H16' fill='none' stroke='%236C7F92' stroke-width='1.6'/%3E%3C/svg%3E") 0 6px/16px 10px round no-repeat;--vein:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 260'%3E%3Cg fill='none' stroke='%233E4D5B' stroke-linejoin='round'%3E%3Cpath d='M-5 62L38 78 60 72 104 96 131 92 178 121 205 118 262 150 291 148 365 184M104 96L122 128 118 150 140 190' stroke-width='2'/%3E%3Cpath d='M210-5L228 30 222 48 262 88 268 118 318 138 365 134M178 121L166 152 176 176 158 214 164 265' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/360px 260px;--kvein:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 260'%3E%3Cg fill='none' stroke='%23E7DFCF' stroke-linejoin='round'%3E%3Cpath d='M-5 62L38 78 60 72 104 96 131 92 178 121 205 118 262 150 291 148 365 184M104 96L122 128 118 150 140 190' stroke-width='2'/%3E%3Cpath d='M210-5L228 30 222 48 262 88 268 118 318 138 365 134M178 121L166 152 176 176 158 214 164 265' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/360px 260px;--disp-bg:var(--band),var(--vein),linear-gradient(var(--tile),var(--tile));--disp-sh:0 4px 0 var(--side);
+--well-bg:linear-gradient(#D5DCE3,#D5DCE3);--well-sh:inset 0 3px 0 #B4C0CA;
+--piece-bg:linear-gradient(#4A5C6E,#4A5C6E);--piece-sh:inset 0 2px 0 #6B7F92,0 3px 0 #26313C;--piece-ink:#F6F1E6;
+--board:#FBF8F1;--grid:#DDD4C2;--rule:#8F8571}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){
+--tile:#1B2937;--side:#050A10;
+--key-bg:linear-gradient(#304254,#304254);--key-sh:inset 0 2px 0 #46596D,0 4px 0 #060C13;--key-dn:#26364A;--key-dn-sh:inset 0 2px 0 #1A2735,0 1px 0 #060C13;--key-ink:#F2EDE2;
+--tool-bg:linear-gradient(#1F2D3C,#1F2D3C);--tool-sh:inset 0 2px 0 #2F4153,0 4px 0 #060C13;
+--off-sh:inset 0 0 0 1.5px #2A3B4E;--vein:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 260'%3E%3Cg fill='none' stroke='%23223344' stroke-linejoin='round'%3E%3Cpath d='M-5 62L38 78 60 72 104 96 131 92 178 121 205 118 262 150 291 148 365 184M104 96L122 128 118 150 140 190' stroke-width='2'/%3E%3Cpath d='M210-5L228 30 222 48 262 88 268 118 318 138 365 134M178 121L166 152 176 176 158 214 164 265' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/360px 260px;--kvein:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 260'%3E%3Cg fill='none' stroke='%2338495C' stroke-linejoin='round'%3E%3Cpath d='M-5 62L38 78 60 72 104 96 131 92 178 121 205 118 262 150 291 148 365 184M104 96L122 128 118 150 140 190' stroke-width='2'/%3E%3Cpath d='M210-5L228 30 222 48 262 88 268 118 318 138 365 134M178 121L166 152 176 176 158 214 164 265' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/360px 260px;--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 9H13V1.500H4.500V6H9V4M13 9H16' fill='none' stroke='%233F556B' stroke-width='1.6'/%3E%3C/svg%3E") 0 6px/16px 10px round no-repeat;
+--well-bg:linear-gradient(#0A121C,#0A121C);--well-sh:inset 0 3px 0 #04080D;
+--piece-bg:linear-gradient(#EFE9DC,#EFE9DC);--piece-sh:inset 0 2px 0 #FFFDF8,0 3px 0 #8F8672;--piece-ink:#1F2A36;
+--board:#18242F;--grid:#2A3B4E;--rule:#5F7387}
+/* keys */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button,.pgrid button,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button){background:var(--key-bg)!important;color:var(--key-ink)!important;box-shadow:var(--key-sh)!important;border:0!important;border-radius:var(--r)!important;transition:transform .16s cubic-bezier(.3,.7,.4,1),opacity .2s}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn:not(.pri),.pad .tools button,.kpad button.fn,.pad:not(.cpad)>button.er){background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:var(--tool-sh)!important;border:0!important;border-radius:var(--r)!important;transition:transform .16s cubic-bezier(.3,.7,.4,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .btn.pri{background:var(--go-bg)!important;color:#fff!important;box-shadow:var(--go-sh)!important;border:0!important;border-radius:var(--r)!important;transition:transform .16s cubic-bezier(.3,.7,.4,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad button,.tiles span,.sch button:not(.done),.btn,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down):not(:disabled){transform:translateY(3px)!important;transition-duration:.03s!important;box-shadow:var(--key-dn-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .btn.pri:active:not(:disabled){box-shadow:0 1px 0 #2A6E20!important}
+/* off: cut flat, only its outline is left */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn,.kpad button,.cpad button,.pad button):disabled{background:none!important;color:var(--muted)!important;box-shadow:var(--off-sh)!important;opacity:1!important;transform:none!important}
+/* the plain faces show the grain of the marble; keys with a picture on them stay clean */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.inkbtns>button,.vopts>button,.pgrid button){background:var(--kvein),var(--key-bg)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kpad button:not(.fn){background:var(--wear,none),var(--key-bg)!important}
+/* displays: everything on them is limestone, the accent is the light green */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.rtgt,.vq.veq,.uslots,.ckey,.cue){--ink:var(--tile-ink);--muted:var(--tile-muted);--line:rgba(255,255,255,.18);--red:var(--lime);--red-hi:var(--lime);--bad:#FF9A98;--good:#7BE0A6;background:var(--disp-bg)!important;color:var(--tile-ink)!important;box-shadow:var(--disp-sh)!important;border:0!important;border-radius:var(--r)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.vq.veq,.cue){font-family:"Cinzel",Georgia,serif;font-weight:800}
+/* the question starts under the band */
+@media (min-height:621px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) [data-ask]::before{top:23px!important}}
+@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y){--band:linear-gradient(transparent,transparent)}}

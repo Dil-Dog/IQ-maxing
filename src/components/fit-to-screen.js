@@ -34,7 +34,7 @@
     raf = 0; set = set.filter(x => x[0].isConnected);
     const stage = document.getElementById("stage");
     if (!stage || !phone() || busy || stage.querySelector(".panel.result") || document.documentElement.classList.contains("help")) return;
-    // every game but Chess Coach lays itself out (themes/lab/screens/play.css, both looks)
+    // every game but Chess Coach is laid out by themes/lab/screens/play.css, in both looks
     if (!stage.querySelector(".cc")) return;
     if (stage.querySelector(".cc-play, .les")) return; // a chess game and a lesson have one board size of their own (chess-coach/play-screen.css)
     if (document.querySelector(".morph, .ghost") || (typeof wiping !== "undefined" && wiping)) { setTimeout(soon, 250); return; }

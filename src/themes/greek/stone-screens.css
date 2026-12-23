@@ -1,17 +1,12 @@
 /* ABOUT THIS FILE
-   Greek theme: papyrus Settings words that read, a chosen Sudoku square that looks chosen,
-   and Progress headings the size of the other lists. Listed by list-screens.css.
+   Greek theme: papyrus Settings words that read, and Progress headings the size of the other lists. Listed by list-screens.css.
 */
 /* papyrus: brown ink strong enough to read, group names in the same ink */
 html[data-skin]:not(#x):not(#y) #sheet{--muted:#66563A}
 html[data-skin][data-theme="dark"]:not(#x):not(#y) #sheet{--muted:#CDBD98}
 html[data-skin]:not(#x):not(#y) #sheet .srow :is(small,span:not([class])){color:var(--muted)!important}
-/* Sudoku: the chosen square is tinted with a green frame, not a dark hole */
-html[data-skin]:not(#x):not(#y) .sd .c.sel{background:#CFE0C0!important;color:#1F2A36!important;box-shadow:inset 0 0 0 3px var(--c-acc)!important}
 /* Progress: the title stands where the other pages have it, and its parts are named in the same size as the lists */
 html[data-skin]:not(#x):not(#y) .prog .plab{margin:24px 0 0;font:800 22px/1 "Cinzel",Georgia,serif!important;letter-spacing:0;color:var(--ink)}
-/* Number Hunt: limestone keys like every other game */
-html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sch button:not(.done,.bad){background:var(--c-plaque)!important;border:0!important;box-shadow:inset 0 -4px 0 #A39884!important;color:#2F2920!important}
 /* the header that slides in is slate, so its marks use the light green */
 html[data-skin]:not(#x) #minibar{--red:var(--c-tacc)}
 /* Games: the most played game's tile is slate, with the light green for its picture */

@@ -1,18 +1,15 @@
 /* ABOUT THIS FILE
    Greek theme: the marks a game needs you to see: the lit square, and right (green) and wrong (red) answers.
-   The stone and marble backgrounds use !important, so these states need it too (v178: they were hidden before).
+   The stone backgrounds use !important, so these states need it too.
 */
-html[data-skin]:not(#x):not(#y) .pgrid button.lit{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--red) 45%,#fff),var(--red) 62%)!important;box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--red) 65%,#000),0 0 26px rgba(var(--red-rgb),.6)!important}
-html[data-skin]:not(#x):not(#y) .pgrid button.bad{background:var(--bad)!important}
-html[data-skin]:not(#x):not(#y) .pgrid button.miss{box-shadow:0 0 0 3px var(--good),0 0 26px rgba(var(--red-rgb),.6)!important}
-html[data-skin]:not(#x):not(#y) :is(.opts,.vopts,.ropts,.fopts) button.no{background:color-mix(in srgb,var(--bad) 22%,var(--c-panel))!important;border-color:var(--bad)!important;box-shadow:inset 0 0 0 2px var(--bad)!important}
-html[data-skin]:not(#x):not(#y) :is(.opts,.vopts,.ropts,.fopts) button.ok{background:color-mix(in srgb,var(--good) 22%,var(--c-panel))!important;border-color:var(--good)!important;box-shadow:inset 0 0 0 2px var(--good)!important}
-html[data-skin]:not(#x):not(#y) .cpad button.flash-bad{background:var(--bad)!important;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)!important;color:#fff!important}
-html[data-skin]:not(#x):not(#y) .inkbtns button.inkans{border-color:var(--ic)!important;box-shadow:inset 0 0 0 3px var(--ic)!important}
-html[data-skin]:not(#x):not(#y) .sch button.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
-html[data-skin]:not(#x):not(#y) .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
-html[data-skin]:not(#x):not(#y) .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important}
-html[data-skin]:not(#x):not(#y) .prob.plate .mans{color:var(--bad)!important}
-/* Sudoku: the 3x3 boxes keep a darker line than the cells inside them */
-html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.br{border-right-color:#8F8571!important}
-html[data-skin]:not([data-theme="dark"]):not(#x):not(#y) .sd .c.bb{border-bottom-color:#8F8571!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .pgrid button.lit{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 4px 0 #2F7A22!important;color:#12300B!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .pgrid button.bad{background:var(--bad)!important;color:#fff!important;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .pgrid button.miss{box-shadow:0 0 0 3px var(--good)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) :is(.opts,.vopts,.ropts,.fopts)>button.no{background:color-mix(in srgb,var(--bad) 16%,var(--c-panel))!important;box-shadow:inset 0 0 0 3px var(--bad),0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) :is(.opts,.vopts,.ropts,.fopts)>button.ok{background:color-mix(in srgb,var(--good) 18%,var(--c-panel))!important;box-shadow:inset 0 0 0 3px var(--good),0 4px 0 color-mix(in srgb,var(--good) 65%,#000)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .cpad button.flash-bad{background:var(--bad)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important;color:#fff!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .inkbtns button.inkans{box-shadow:inset 0 0 0 4px var(--ic),var(--key-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sch button.bad{background:var(--bad)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important;color:#fff!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .tiles span:is(.win,.skp){background:#3E9B2F!important;color:#fff!important;box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #2A6E20!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important;box-shadow:none!important}

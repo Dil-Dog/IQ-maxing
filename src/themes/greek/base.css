@@ -13,9 +13,8 @@ html[data-skin]:not(#x) :is(.pk,.pk.done,.skt){background:var(--c-tile)!importan
 html[data-skin]:not(#x) :is(.pk .pcat,.pk small,.pk .st,.pk .pst,.skt small,.skt span){color:var(--c-tile-mute)!important}
 html[data-skin]:not(#x) :is(.brand .mk,span.mk){background:var(--c-tile)!important;color:var(--c-tile-ink)!important;box-shadow:0 3px 0 var(--c-edge)!important}
 html[data-skin]:not(#x) :is(.btnC,.back,.btn.pri,.lbbtn.pri,.tsheet .pri){background:var(--c-btn)!important;color:#fff!important;border-color:var(--c-btn)!important;box-shadow:0 4px 0 var(--c-acc-edge)!important}
-html[data-skin]:not(#x) :is(.pad button,.kpad button,.opts button,.pgrid button,.ropts button,.mode,.seg2,.browse,.dkey,.card,.pcard,.psk,.pt,.sisy,.grow,.panel,.lbc,.chip,.tgl,.trc,.trghost,.ccard,.plate){box-shadow:0 3px 0 var(--c-line)!important;border-color:var(--c-line)!important}
-html[data-skin]:not(#x) :is(.sd,.board,.crowns,.trail,.mx){box-shadow:0 5px 0 var(--c-line)!important;border-radius:14px!important}
-html[data-skin]:not(#x) .sd .c.peer{background:var(--c-panel2)!important}
+html[data-skin]:not(#x) :is(.mode,.seg2,.browse,.dkey,.card,.pcard,.psk,.pt,.sisy,.grow,.panel,.lbc,.chip,.tgl,.trc,.trghost,.ccard){box-shadow:0 3px 0 var(--c-line)!important;border-color:var(--c-line)!important}
+html[data-skin]:not(#x) .board{box-shadow:0 5px 0 var(--c-line)!important;border-radius:14px!important}
 html[data-skin]:not(#x) header.top{border-bottom-color:transparent!important}
 /* Today hero = the ruins */
 html[data-skin]:not(#x) .h2inst{position:relative;border:0!important;border-radius:16px!important;min-height:232px;align-items:start!important;padding:16px!important;background:var(--c-scene) center bottom/cover no-repeat!important;box-shadow:0 5px 0 var(--c-scene-edge)!important;color:#fff}
@@ -50,8 +49,5 @@ html[data-skin]:not(#x) #tabbar button[data-tab="trials"].on:not(.startk) svg{vi
    The hard shade on the right is only for small stone keys: down a wide card it read as a scroll bar (Dec 2026)  */
 html[data-skin]:not(#x){--c-lo:color-mix(in srgb,var(--c-tile) 84%,#000);--c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);
  --c-block:linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
-html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate:is(.me,.tdempty),.plate,.seq,.ckey,.vq.veq,.rtgt){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
-html[data-skin]:not(#x) :is(.kpad button,.cpad button,.tiles span,.pgrid button){background:var(--c-block)!important;color:var(--c-tile-ink)!important;border:0!important;box-shadow:var(--c-blocksh)!important}
-html[data-skin]:not(#x) :is(.pk,.skt,.pgrid button,.kpad button,.cpad button,.tiles span){border-radius:10px!important}
-html[data-skin]:not(#x) .pairs .bk{background:var(--c-wreath) center/50% no-repeat,linear-gradient(90deg,transparent calc(100% - 7px),#D2CAB9 0),#EFEADF!important;box-shadow:inset 0 -5px 0 #A39884!important;border-radius:10px!important}
-html[data-skin]:not(#x) .ckey .kc b{color:var(--c-tacc)!important}
+html[data-skin]:not(#x) :is(.pk,.pk.done,.skt,.tdplate:is(.me,.tdempty)){background:var(--c-block)!important;box-shadow:var(--c-blocksh)!important}
+html[data-skin]:not(#x) :is(.pk,.skt){border-radius:10px!important}

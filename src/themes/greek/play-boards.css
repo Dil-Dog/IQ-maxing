@@ -1,0 +1,66 @@
+/* ABOUT THIS FILE
+   Greek theme: what each game does with the marble and slate of play-materials.css. Right and wrong answers: answer-marks.css.
+   Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button){font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
+/* Matrix: nine marble tiles on a slate slab; the missing one is a hole */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx{background:var(--tile)!important;border:0!important;border-radius:var(--r)!important;box-shadow:var(--disp-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile{background:var(--key-bg)!important;border:0!important;box-shadow:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile.q{background:var(--side)!important;color:var(--lime)!important;border:2px dashed var(--lime)!important}
+/* Quick Math, Series and Digit Span: question and answer on one slab. The band is on the upper part, the side under the lower */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .prob.plate{border-radius:var(--r) var(--r) 0 0!important;box-shadow:none!important;text-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .prob.plate+input.ans.kin{box-shadow:var(--disp-sh)!important;border-radius:0 0 var(--r) var(--r)!important;font-family:"Cinzel",Georgia,serif;font-weight:800;border:0!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform input.ans.kin{background-color:var(--side)!important;color:var(--tile-ink)!important;-webkit-text-fill-color:var(--tile-ink);caret-color:var(--lime);box-shadow:var(--disp-sh)!important;border:0!important;font-family:"Cinzel",Georgia,serif;font-weight:800;opacity:1}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.seq,.digit.plate):has(~.kform){border-radius:var(--r) var(--r) 0 0!important;box-shadow:0 5px 0 var(--tile)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .seq span{border:0!important;background:none!important;color:var(--tile-ink)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .seq span.q{background:rgba(255,255,255,.08)!important;border:2px dashed var(--lime)!important;color:var(--lime)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .seq span+span::before{left:-6px;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#8395A6;opacity:1}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .seq span.q::before{display:none}
+/* while you read the digits, the keys are only outlines */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden]{opacity:1!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden] :is(.kpad button,.btn){background:none!important;box-shadow:var(--off-sh)!important;color:color-mix(in srgb,var(--muted) 55%,transparent)!important}
+/* Word Logic: words cut into the slab */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w:not(.q){background:rgba(255,255,255,.07)!important;border:0!important;box-shadow:none!important;color:var(--tile-ink)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq .w.q:not(.ok,.no){background:none!important;border:2px dashed var(--lime)!important;color:var(--lime)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:15px;color:var(--tile-muted)!important}
+/* Cube Fold: the paper net lies on a pale tablet */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fnet{background:var(--board)!important;border:0!important;border-radius:var(--r)!important;box-shadow:0 4px 0 var(--grid)!important}
+/* Unscramble */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .uslots i{background:rgba(255,255,255,.08);border-radius:var(--r-in)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .uslots i.f{background:#F4EFE4!important;color:#1F2A36!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .uslots i.cur{border:2px dashed var(--lime)!important}
+/* Symbol Code */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ckey .kc b{color:var(--lime)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cstrip .cs:not(.nx){background:var(--board)!important;border:0!important;box-shadow:inset 0 0 0 3px var(--c-acc),0 4px 0 var(--c-acc-edge)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cstrip .cs.nx{background:var(--key-bg)!important;border:0!important;box-shadow:0 3px 0 var(--grid)!important}
+@media (min-height:741px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ckey{padding-top:22px!important}}
+/* Sudoku, Trail, Crowns: marble boards with a stone rule */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.sd,.trail){background:var(--board)!important;border:2px solid var(--rule)!important;border-radius:var(--r)!important;box-shadow:0 4px 0 var(--rule)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.trail .cell,.sd .c){border-color:var(--grid)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.br{border-right-color:var(--rule)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.bb{border-bottom-color:var(--rule)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.peer{background:color-mix(in srgb,var(--grid) 45%,var(--board))!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.sel{background:color-mix(in srgb,var(--c-acc) 26%,var(--board))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px var(--c-acc)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .trail .num{background:var(--piece-bg)!important;color:var(--piece-ink)!important;box-shadow:var(--piece-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns{border-radius:var(--r)!important;box-shadow:0 4px 0 var(--rule)!important;border-color:var(--ink)!important}
+/* Number Hunt: a number found leaves an empty place */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sch button.done{background:none!important;box-shadow:var(--off-sh)!important;color:transparent!important}
+/* Pairs: slate backs with the laurel, marble faces */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .pairs .bk{background:var(--c-wreath) center/min(74%,96px) no-repeat,linear-gradient(var(--tile),var(--tile))!important;border:0!important;border-radius:var(--r)!important;box-shadow:inset 0 0 0 5px var(--tile),inset 0 0 0 6px #62758A,0 4px 0 var(--side)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .pairs .fr{background:var(--key-bg)!important;border:0!important;border-radius:var(--r)!important;box-shadow:var(--key-sh)!important}
+/* N-Back: squares to watch, cut into the same slab as the words */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.cue{border-radius:var(--r) var(--r) 0 0!important;box-shadow:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{box-shadow:var(--disp-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button:not(.lit){background:rgba(255,255,255,.1)!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.22)!important}
+/* the words beside a big cue are plain text, not capitals */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue small{font:500 17px/22px var(--f-body)!important;color:var(--tile-muted)}
+/* Match: the green key once there is something to compare */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{border-radius:var(--r)!important;font-family:"Cinzel",Georgia,serif!important;font-size:24px!important;font-weight:800!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm:not(:disabled,.ok,.no){background:var(--key-bg)!important;color:var(--key-ink)!important;box-shadow:var(--key-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),var(--tile)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt svg rect:not([class]){fill:#F6F2E9}
+@media (min-height:741px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .digit.plate:not(:empty){padding-top:20px!important}}
+/* Cube Fold in the dark: night-blue paper */
+html[data-skin="greek"][data-theme="dark"]:not(#x):not(#y) .fnet .cf.n{fill:#223140;stroke:#6B8096}
+/* a tablet or computer: the same slab, on its own */
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{padding:12px!important;background:var(--tile)!important;border-radius:var(--r)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button{border-radius:var(--r-in)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .prob.plate{border-radius:var(--r)!important;box-shadow:var(--disp-sh)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) input.ans{background:var(--tile)!important;color:var(--tile-ink)!important;box-shadow:var(--disp-sh)!important;border:0!important;border-radius:var(--r)!important}}
+/* a low slab has no room for the band over its words */
+@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.ckey){background:var(--vein),var(--tile)!important}}
