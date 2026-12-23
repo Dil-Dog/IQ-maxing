@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   The materials of the game screens: one light from straight above, five surfaces. Listed by play.css.
+   Key (you tap it), go key (the one red key), display (dark glass you read), well (a board cut into the page), piece (it lies on a board).
+   Use the ready-made backgrounds and shadows (--key-bg, --key-sh ...) and never invent another shadow in a game.
+*/
+html:not([data-skin="greek"]){
+--key-bg:linear-gradient(#FFF,#F6F6F8);--key-sh:inset 0 1px 0 #FFF,0 2px 0 #CDCDD5,0 5px 8px -2px rgba(23,23,40,.12);--key-dn:#E9E9ED;--key-dn-sh:inset 0 1px 3px rgba(23,23,40,.16);
+--tool-bg:linear-gradient(#E6E6EA,#DEDEE3);--tool-sh:inset 0 1px 0 rgba(255,255,255,.75),0 2px 0 #C3C3CC,0 4px 6px -2px rgba(23,23,40,.10);
+--ink-bg:linear-gradient(#2C2C33,#1B1B20);--ink-sh:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507,0 5px 8px -2px rgba(23,23,40,.28);
+--go-bg:linear-gradient(transparent,rgba(0,0,0,.07)),var(--red);--go-sh:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 color-mix(in srgb,var(--red) 70%,#000),0 5px 8px -2px rgba(23,23,40,.22);
+--off-sh:inset 0 0 0 1px var(--line);
+--disp-bg:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.055),transparent 70%),linear-gradient(#202026,#141418);--disp-sh:inset 0 2px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.7);
+--well-bg:linear-gradient(#DBDBE1,#E3E3E8);--well-sh:inset 0 2px 3px rgba(23,23,40,.17),0 1px 0 #FFF;
+--piece-bg:radial-gradient(circle at 50% 22%,#3A3A42,#17171B 72%);--piece-sh:inset 0 1px 0 rgba(255,255,255,.22),0 1px 1px rgba(23,23,40,.30),0 4px 6px -1px rgba(23,23,40,.26);--piece-ink:#F4F4F6}
+html[data-theme="dark"]:not([data-skin="greek"]){
+--key-bg:linear-gradient(#32323A,#292930);--key-sh:inset 0 1px 0 rgba(255,255,255,.11),0 2px 0 #050507,0 5px 8px -2px rgba(0,0,0,.5);--key-dn:#1F1F24;--key-dn-sh:inset 0 1px 3px rgba(0,0,0,.5);
+--tool-bg:linear-gradient(#222228,#1C1C21);--tool-sh:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #050507,0 4px 6px -2px rgba(0,0,0,.45);
+--ink-bg:linear-gradient(#FFF,#E4E4E9);--ink-sh:inset 0 1px 0 #FFF,0 2px 0 #8E8E98,0 5px 8px -2px rgba(0,0,0,.5);
+--disp-bg:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.05),transparent 70%),linear-gradient(#1E1E23,#151519);--disp-sh:inset 0 2px 3px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.07);
+--well-bg:linear-gradient(#08080A,#0B0B0E);--well-sh:inset 0 2px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08);
+--piece-bg:radial-gradient(circle at 50% 22%,#FFF,#D2D2D9 74%);--piece-sh:inset 0 1px 0 #FFF,0 1px 1px rgba(0,0,0,.5),0 4px 6px -1px rgba(0,0,0,.5);--piece-ink:#17171B}
+/* every key: white cap, a 2px side, 2px of travel */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button:not(.done),:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):not(.win):not(.skp):not(.go):not(.flash-bad){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1),opacity .2s}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.btn:not(.pri),.pad .tools button,.kpad button.fn,.pad:not(.cpad)>button.er):not(.go):not(#y){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;border:0!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) .btn.pri{background:var(--ink-bg)!important;box-shadow:var(--ink-sh)!important;border:0!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad button,.tiles span,.sch button:not(.done),.btn,:is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button):is(:active,.down):not(:disabled){transform:translateY(2px)!important;transition-duration:.03s!important;box-shadow:var(--key-dn-sh)!important}
+/* every dark display */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage:not(:has(.cc,.les)) :is(.plate,.seq,.rtgt,.vq.veq,.uslots,.ckey){background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}
