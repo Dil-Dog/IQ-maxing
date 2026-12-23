@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Progress, activity: one square a day, Monday to Sunday, today outlined, beside the days and rounds played in all.
+   Progress, activity: one square a day, Monday to Sunday, beside the days and rounds played in all. This week is in the accent color,
+   the same days as the red part of the stone at the top; older weeks are graphite; today is outlined.
    It starts at the first week played (never fewer than 10 weeks or more than 14), so there is no empty half.
    A part of progress-lab.js.
 */
@@ -15,7 +16,7 @@ function activityHtml(total) {
     if (isNew && w - lab >= 2) { months += `<span style="grid-column:${w + 1}">${day(w, 6).toLocaleDateString(undefined, { month: "short" })}</span>`; lab = w; }
     for (let i = 0; i < 7; i++) {
       const t = day(w, i), n = per[todayKey(t)] || 0;
-      cells += `<i class="${w === weeks - 1 && t <= today && todayKey(t) === todayKey(today) ? "now " : ""}h${t > today ? "f" : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 12 ? 3 : 4}" title="${PROG_DAY.format(t)}: ${plural(n, "round")}"></i>`;
+      cells += `<i class="${w === weeks - 1 ? "wk " : ""}${w === weeks - 1 && t <= today && todayKey(t) === todayKey(today) ? "now " : ""}h${t > today ? "f" : n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 12 ? 3 : 4}" title="${PROG_DAY.format(t)}: ${plural(n, "round")}"></i>`;
     }
   }
   return `<section class="acts"><h3>Activity</h3><div class="actrow"><div class="actg" style="--w:${weeks}"><div class="mo">${months}</div><div class="wd" aria-hidden="true"><span>M</span><span>W</span><span>F</span></div><div class="hgrid">${cells}</div>

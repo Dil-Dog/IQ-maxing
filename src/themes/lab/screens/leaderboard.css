@@ -42,7 +42,6 @@ html:root .tdc em.win{background:var(--ink);box-shadow:none;color:var(--tdon,var
 html:root .tdc b{font:900 22px/.9 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;color:var(--ink)}
 html:root .tdl{margin-top:6px;font-size:13px;line-height:1.2;color:var(--pm);white-space:nowrap}
 html:root .tdc.no b{color:var(--pm)}
-html:root .lbhow{margin:12px 16px 0;font-size:13px;line-height:18px;color:var(--muted);text-wrap:pretty}
 html:root .tdempty{--pm:var(--muted);padding:16px}
 html:root .tdline.me{background:var(--tile);border-radius:var(--r);--pm:var(--tile-muted);--ink:var(--tile-ink);--tdon:var(--tile);color:var(--tile-ink)}
 html:root .tdline.me .tdico{--panel:var(--tile)}
@@ -102,3 +101,4 @@ html:root .lbnote{display:grid;gap:12px;padding:0}
 html:root .lbnote p{margin:0;font-size:15px;line-height:1.45;color:var(--muted);text-wrap:pretty}
 html:root .lbnote .lbbtn{height:60px;margin:4px 0 0;font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118}
 @media (max-height:700px){html:root .mc{padding:8px 0;gap:6px}html:root .mine{padding:16px 12px 8px}html:root .mico{width:38px;height:38px}}
+@include themes/lab/screens/leaderboard-rows.css

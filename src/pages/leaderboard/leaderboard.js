@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The Leaderboard tab: the page, one game's ranking, friends and their profiles. Its parts: podium.js (the first three) and todays-ranking.js (Today's Six).
+   The Leaderboard tab: the page, one game's ranking, friends and their profiles. Its parts: podium.js (the first three), todays-ranking.js (Today's Six) and next-step.js (what to play to move up).
    Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- v95: the Leaderboard tab (#boards) ---- */
@@ -49,6 +49,7 @@
   }
 @include pages/leaderboard/podium.js
 @include pages/leaderboard/todays-ranking.js
+@include pages/leaderboard/next-step.js
 
   /* friend profile sheet */
   let sheet = null;
@@ -113,7 +114,7 @@
       box.innerHTML = lead(you ? many ? `${ord(you.rank)} of ${b.players} players` : "You're the first here" : `${esc(top[0].name)} leads`,
           (you && many && b.pct != null ? `You're ahead of ${b.pct}%. ` : "") + (k0 === "mate" || g.statLabel === "Rating" ? "The numbers are ratings." : g.statLabel + ", all time."))
         + podium(top.map(r => ({ rank: r.rank, name: r.name, me: r.me, ...cut(r.best) })), null, d ? `${d} to catch ${esc(up.name)}` : "")
-        + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
+        + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="lbdc" aria-hidden="true">${first(r.name)}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
   async function paintFriends() {
@@ -157,7 +158,7 @@
   /* clicks on the page (set once; renderBoards replaces #app.onclick-less content) */
   document.addEventListener("click", async e => {
     if (!here()) return;
-    const mp = e.target.closest(".mine [data-play]"); if (mp) { if (mp.dataset.play === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(mp.dataset.play, mp); return; }
+    const mp = e.target.closest(".mine [data-play],.lbstep"); if (mp) { if (mp.dataset.play === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(mp.dataset.play, mp); return; }
     const v = e.target.closest("#lbboard [data-v]"); if (v) { if (B.view !== v.dataset.v) { B.view = v.dataset.v; renderBoards(); } return; }
     const fp = e.target.closest("#lbfr [data-fp]"); if (fp) { openProfile(fp.dataset.fp); return; }
     const pl = e.target.closest("#lbboard [data-pl]"); if (pl) { openProfile(pl.dataset.pl); return; }

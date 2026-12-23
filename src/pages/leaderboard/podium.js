@@ -14,18 +14,12 @@
     return `<ol class="pod${on == null ? "" : " base"}">${[0, 1, 2].map(i => step(three[i], i)).join("")}</ol>`;
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
-  // "0.5 to catch Alex": the gap to the next player up, or how far ahead the first one is; "" for a tie or with nobody to compare
+  // for the first one, cut into the top step: how far ahead of the second. How to move up from below is next-step.js
   function dayGap(list) {
-    const p = list.find(x => x.me && x.done), up = list.filter(x => x.done), one = x => x.toFixed(1); if (!p || up.length < 2 || up.some(x => x !== p && x.rank === p.rank)) return "";
-    const next = p.rank === 1 ? up[1] : up.filter(x => x.rank < p.rank).pop(), d = one(Math.abs(p.apS - next.apS)); return p.rank === 1 ? `${d} ahead of ${esc(next.name)}` : `${d} to catch ${esc(next.name)}`;
+    const p = list.find(x => x.me && x.done), up = list.filter(x => x.done); if (!p || p.rank !== 1 || up.length < 2 || up[1].rank === 1) return "";
+    return `${Math.abs(p.apS - up[1].apS).toFixed(1)} ahead of ${esc(up[1].name)}`;
   }
-  // where the next player up is ahead of you, as far as there is something to win back: "Alex is ahead in Series and N-Back."
-  function dayWhere(list, picks) {
-    const p = list.find(x => x.me && x.done), next = p && list.filter(x => x.done && x.rank < p.rank).pop(); if (!next) return "";
-    const g = picks.filter((x, i) => p.g[i] && next.g[i] && next.g[i].place < p.g[i].place).map(x => x.name); if (!g.length) return "";
-    return `${esc(next.name)} is ahead in ${g.length > 3 ? `${g.length} of the six` : g.length > 1 ? g.slice(0, -1).join(", ") + " and " + g[g.length - 1] : g[0]}.`;
-  }
-  // your place in today's six, from the numbers on the page. On the podium your step says how far the next player is, so here only below it in today's six and how far the next player is, both from the numbers on the page
+  // your place in today's six, from the numbers on the page. Below the podium also how far the next player is, from the numbers on the page
   function dayLead(list) {
     const one = x => x.toFixed(1), i = list.findIndex(p => p.me && p.done), up = list.filter(p => p.done);
     if (i < 0) { const top = up.filter(p => p.rank === 1).map(p => esc(p.name)); return `${top.length > 2 ? `${top.length} players lead` : top.join(" and ") + (top.length > 1 ? " lead" : " leads")} today`; }

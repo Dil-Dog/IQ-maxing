@@ -1,0 +1,46 @@
+/* ABOUT THIS FILE
+   A skill's page (pages/games-list/skill-page.js): each row is a key that starts the game, over a line that folds out its facts.
+   And the small drawing in every game row (pages/games-list/row-art.js). Both themes. Listed by lists.css.
+*/
+/* the drawing stands on the row itself, as big as the row allows */
+html:root .gart{--hero-acc:var(--red);flex:none;display:block;width:76px;height:60px;margin:0;contain:layout style}
+html:root .gart .hart{width:100%;height:100%;overflow:visible}
+/* the chessboard goes on past the picture, so it fades out on both sides */
+html:root .gart .hart:is(.ha-mate,.ha-coach){overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent)}
+html:root .gart .gico{width:100%;height:100%}
+html:root .sksub{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;margin:0;font-size:15px;color:var(--ink)}
+html:root .sksub span{flex:none;font-size:13px;color:var(--muted)}
+html:root .rows.sk{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;min-height:calc(100dvh - 286px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html:root .rows.sk.n2{min-height:380px}
+html:root .skrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(56px,1fr) auto;min-width:0;min-height:136px}
+html:root .skrow.empty{grid-template-rows:1fr}
+html:root .skrow+.skrow::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+html:root .grow.big{width:100%;height:76px;padding:6px 16px 0 12px}
+html:root .skrow.empty .grow.big{height:100%;padding-bottom:6px}
+html:root .grow.big .gn b{display:flex;align-items:center;gap:5px;overflow:visible;font-size:16px;line-height:26px;font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+html:root .grow.big small{font-size:13px}
+html:root .grow.big em{display:inline-flex;align-items:center;gap:5px;font-style:normal;color:var(--good);font-weight:600}
+html:root .grow.big em.dn{color:var(--bad)}
+html:root .grow.big em svg{width:9px;height:9px}
+html:root .grow.big .gv b{font-size:30px;font-variation-settings:"wdth" 118}
+html:root .grow.big .gv.new b{font-size:17px}
+/* the arrow of Up next, quiet: this key starts the game */
+html:root .grow.big .go{flex:none;width:13px;height:13px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* the line, itself a key: more about these rounds */
+html:root .sktr{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;min-height:56px;padding:2px 16px 14px;-webkit-tap-highlight-color:transparent}
+html:root .sktr:focus-visible{outline:2px solid var(--red);outline-offset:-4px;border-radius:var(--r-in)}
+html:root .sktr .mvt{--gut:92px}
+html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
+html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
+html:root .sktr .mvt>small{font-size:13px}
+html:root .sktr .chev{position:absolute;right:16px;bottom:14px;width:12px;height:8px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+html:root .sktr[aria-expanded="true"] .chev{transform:rotate(180deg)}
+html[data-theme="dark"]:not([data-skin="greek"]) .sktr{--band:#34343C}
+html:root .skx{display:flex;justify-content:space-between;gap:12px;padding:0 16px 14px}
+html:root .skx[hidden]{display:none}
+html:root .skx span{display:grid;gap:2px}
+html:root .skx small{font-size:13px;line-height:16px;color:var(--muted)}
+html:root .skx b{font-size:15px;line-height:20px;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:385px){html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}html:root .grow.big small{font-size:12px}}
+@media (max-width:345px){html:root:not(#x) .gart{width:58px;height:46px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){html:root .sktr .chev{transition:none}}

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The Games list: a row of six skill keys, then one block per skill: the game you play most as a dark tile with its picture and best score
-   (featTile), the skill's other games as rows under it. A small accent mark says a game is in Today's Six and not played yet.
+   (featTile), the skill's other games as rows under it, each with a small drawing (row-art.js). A small accent mark says a game is in Today's Six and not played yet.
    A skill's own page is in skill-page.js.
 */
 function applyLay() {
@@ -32,7 +32,7 @@ const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
 const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
 function gameRow(g) {
   const f = rowFacts(g);
-  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}${todayMark(g)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}${todayMark(g)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
@@ -53,4 +53,5 @@ function gamesView(view) {
   return `<div class="gbar lhd"><h2>Games</h2>${gearKey()}</div>${skillKeys("data-cat")}
     ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs)}</section>`; }).join("")}`;
 }
+@include pages/games-list/row-art.js
 @include pages/games-list/skill-page.js

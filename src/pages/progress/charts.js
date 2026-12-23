@@ -41,6 +41,12 @@ function progTrend(hist, dir, pts) {
 const trArw = up => `<svg class="trarw" viewBox="0 0 10 10" aria-hidden="true"><path d="${up ? "M5 1.5 9.2 8.5H.8z" : "M5 8.5 .8 1.5h8.4z"}" fill="currentColor"/></svg>`;
 const trendTxt = (t, pts, k) => t == null ? `<span class="tr nil">${k >= 2 ? "No trend yet: your first rounds scored 0" : "Play 8+ rounds for a trend"}</span>` : `<span class="tr ${t > 0 ? "up" : t < 0 ? "down" : ""}">${t > 0 ? trArw(true) + t + (pts ? " points" : "% better") : t < 0 ? trArw(false) + (-t) + (pts ? " points" : "% worse") : "Holding steady"}</span><span class="tr-sub"> ${pts ? "rating, " : ""}last ${k} vs first ${k} ${pts ? "games" : "rounds"}</span>`;
 const PROG_DAY = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+// a line through the points: straight between real scores, soft for the middles (it never runs past one of them)
+function bigPath(p, soft) {
+  const f = c => c.toFixed(1); if (!soft || p.length < 3) return "M" + p.map(q => q.map(f).join(" ")).join("L");
+  const d = p.slice(1).map((q, i) => (q[1] - p[i][1]) / Math.max(.01, q[0] - p[i][0])), m = p.map((q, i) => { const a = d[i - 1], b = d[i]; return a == null || b == null ? 0 : a * b <= 0 ? 0 : 2 * a * b / (a + b); });
+  return p.map((q, i) => { if (!i) return `M${f(q[0])} ${f(q[1])}`; const o = p[i - 1], w = (q[0] - o[0]) / 3; return `C${f(o[0] + w)} ${f(o[1] + m[i - 1] * w)} ${f(q[0] - w)} ${f(q[1] - m[i] * w)} ${f(q[0])} ${f(q[1])}`; }).join("");
+}
 function progChart(el, s, dir) {
   const h = s.hist, W = Math.max(220, el.clientWidth), H = 150, L = 8, R = 8, T = 16, B = 22;
   const v = h.map(x => x[1]); let lo = Math.min(...v), hi = Math.max(...v);

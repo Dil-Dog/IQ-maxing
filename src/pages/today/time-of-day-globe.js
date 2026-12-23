@@ -1,19 +1,20 @@
 /* ABOUT THIS FILE
-   Today's globe follows the time of day.
+   The light on Today's globe (dot-planet.js) follows the clock: from the left at dawn, high at day, low from the right at dusk, from the
+   upper right at night (the same hours as the Greek sky). The dots are graphite; only the lit side takes a trace of the hour's color.
+     IQTOD.get(ink)  { L: the light's direction, dark: is the page black, dot(lam, a): a dot's color, lam = how much light falls on it }
+   window.__todForce overrides the hour.
 */
-/* time-of-day globe (demo): tint + light direction follow the device clock.
-   dawn 5-8, day 8-17, dusk 17-20, night 20-5 (same hours as the Greek sky). window.__todForce overrides. */
 window.IQTOD = (() => {
   const phase = () => { if (window.__todForce) return window.__todForce; const h = new Date().getHours(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20 ? "dusk" : "night"; };
-  // light direction in view space (x right, y up, z toward viewer), ambient, tint (light page / dark page)
+  // light direction in view space (x right, y up, z toward the viewer), and the color in it (light page, dark page)
   const P = {
-    dawn:  { L: [-.78, .05, .62], amb: .5, t: ["#A4532F", "#F0A983"] },
-    day:   { L: [-.15, .55, .82], amb: .78, t: null },
-    dusk:  { L: [.80, -.05, .60],  amb: .5, t: ["#6E3D6A", "#C79BC4"] },
-    night: { L: [.55, .55, -.62], amb: .4, t: ["#2E4468", "#8FA8D4"] }
+    dawn:  { L: [-.80, .22, .56], t: ["#A4532F", "#F0A983"] },
+    day:   { L: [-.52, .64, .56], t: null },
+    dusk:  { L: [.80, .22, .56],  t: ["#8A4A2E", "#F0BFA0"] },
+    night: { L: [.52, .64, .56],  t: ["#2E4468", "#A9BEE0"] }
   };
   for (const k in P) { const l = P[k].L, m = Math.hypot(...l); P[k].L = l.map(v => v / m); }
   const dark = () => { const b = getComputedStyle(document.documentElement).backgroundColor.match(/\d+/g); return b ? (+b[0] + +b[1] + +b[2]) < 300 : false; };
-  return { phase, get: (ink) => { const p = P[phase()]; return { ...p, ink: p.t ? p.t[dark() ? 1 : 0] : ink }; } };
+  const rgb = h => { h = h.trim().replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  return { phase, get: ink => { const p = P[phase()], d = dark(), a = rgb(ink), b = p.t ? rgb(p.t[d ? 1 : 0]) : a, mix = lam => a.map((v, i) => Math.round(v + (b[i] - v) * .3 * lam)); return { L: p.L, dark: d, dot: (lam, alpha) => `rgba(${mix(lam)},${alpha})` }; } };
 })();
-

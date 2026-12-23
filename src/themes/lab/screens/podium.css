@@ -66,7 +66,6 @@ html:root .tds em.win{font-weight:700;color:var(--ink)}
 html:root .tds .no b{color:var(--pm)}
 html:root .tds .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* everyone after the third */
-html:root .podbox+.tdrows{margin-top:8px}
 html:root .pod+.lbrows{margin-top:12px}
 /* the steps rise one after another: third, second, first */
 @keyframes podup{from{transform:translateY(28px);opacity:0}}
