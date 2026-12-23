@@ -2,16 +2,18 @@
    Greek theme: time-of-day sky, podium crowns, skill columns, streak torch.
 */
 /* round 13: time-of-day sky, podium crowns, skill columns, streak torch */
-html[data-skin][data-gktod="dawn"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-dawn.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-dawn.svg}}")}
-html[data-skin][data-gktod="dusk"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-dusk.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-dusk.svg}}")}
-html[data-skin][data-gktod="night"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-night.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-night.svg}}")}
+html[data-skin][data-gktod="dawn"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-dawn.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-dawn.svg}}")}
+html[data-skin][data-gktod="dusk"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-dusk.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-dusk.svg}}")}
+html[data-skin][data-gktod="night"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-night.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-night.svg}}")}
 @media (prefers-reduced-motion:reduce){
-html[data-skin][data-gktod="dawn"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-dawn.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-static-dawn.svg}}")}
-html[data-skin][data-gktod="dusk"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-dusk.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-static-dusk.svg}}")}
-html[data-skin][data-gktod="night"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-night.svg}}");--c-theatre:url("data:image/svg+xml,{{svg-url assets/greek/theatre-static-night.svg}}")}}
-html[data-skin]:not(#x) .lbrows li.gkpod .rk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none}
-html[data-skin]:not(#x) .lbrows li.gkpod .rk svg{position:absolute;inset:0;width:100%;height:100%}
-html[data-skin]:not(#x) .lbrows li.gkpod .rk b{position:relative;font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:13px;color:var(--ink)}
+html[data-skin][data-gktod="dawn"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-dawn.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static-dawn.svg}}")}
+html[data-skin][data-gktod="dusk"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-dusk.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static-dusk.svg}}")}
+html[data-skin][data-gktod="night"]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static-night.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static-night.svg}}")}}
+html[data-skin]:not(#x) li.gkpod .rk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
+html[data-skin]:not(#x) li.gkpod .rk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html[data-skin]:not(#x) .lbrows li:not(.gkpod) .rk,html[data-skin]:not(#x) li.tdline:not(.gkpod) .rk{width:36px;text-align:center}
+html[data-skin]:not(#x) .lbmsg b{font-family:var(--f-body)!important}
+html[data-skin]:not(#x) li.gkpod .rk b{position:relative;font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:14px;line-height:1;letter-spacing:0;color:var(--ink)}
 html[data-skin]:not(#x) .pskills .psk{position:relative;padding-right:46px!important}
 html[data-skin]:not(#x) .gkcol{position:absolute;right:10px;bottom:10px;top:10px;width:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-style:normal;pointer-events:none}
 html[data-skin]:not(#x) .gkcol svg{display:block;width:100%}
