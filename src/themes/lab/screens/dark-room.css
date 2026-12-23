@@ -16,8 +16,8 @@ html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .pgrid){overflow
 html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)>.status::after{display:none}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)>:is(.cue,.nbx){margin-top:var(--room-lip)}
 /* keys: the same caps, their sides in the shade. Keys that are off are only cut lines */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--key-sh:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 8px 12px rgba(0,0,0,.6);--tool-bg:linear-gradient(#B9B9C3,#A6A6B1);--tool-sh:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #63636E,0 8px 12px rgba(0,0,0,.6)}
-html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--key-sh:inset 0 1px 0 rgba(255,255,255,.26),0 3px 0 #17171B,0 8px 12px rgba(0,0,0,.6);--tool-bg:linear-gradient(#26262C,#1E1E23);--tool-sh:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #0E0E11}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--k-side:#8E8E9A;--k-foot:#5C5C67;--k-cast:rgba(0,0,0,.6);--tool-bg:linear-gradient(#B9B9C3,#A6A6B1);--t-hi:rgba(255,255,255,.5);--t-lip:#9696A2;--t-side:#6A6A75;--t-foot:#43434D}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--tool-bg:linear-gradient(#26262C,#1E1E23);--k-side:#1E1E24;--k-foot:#000;--t-side:#131317;--t-foot:#000;--t-lip:#1B1B20;--t-hi:rgba(255,255,255,.16)}
 @media (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)::before{top:28px}}
 }
 @include themes/lab/screens/room-header.css
