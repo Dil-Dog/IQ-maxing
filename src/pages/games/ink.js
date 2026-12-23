@@ -11,7 +11,7 @@ G({
     const C = [["RED", "#E5242B", "#FF4A4F"], ["BLUE", "#2563EB", "#5B8DFF"], ["GREEN", "#15925A", "#2FBF7A"], ["YELLOW", "#E8B400", "#FFD23F"]];
     const dark = document.documentElement.dataset.theme === "dark";
     let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
-    stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="inkword plate" id="iw"></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}</button>`).join("")}</div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="inkword plate" id="iw" data-ask="Tap the ink color, not the word"></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}</button>`).join("")}</div>`;
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
     function next() { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.textContent = w[0]; iw.style.setProperty("color", ink[2], "important"); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); shownAt = performance.now(); }
     $("#ib", stage).onclick = e => {

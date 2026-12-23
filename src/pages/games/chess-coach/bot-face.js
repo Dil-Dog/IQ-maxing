@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Bot faces, part 2: draws a bot's face as a small SVG portrait. ccBotFace(bot) returns the SVG text.
-   Every feature (face shape, skin, hair, eyes, glasses, beard, clothes) is picked by a random number
+   Every feature (face shape, skin, hair, eyes, glasses, beard, clothes, tilt of the head) is picked by a random number
    generator seeded with the bot's id, so a bot always gets the same face, and a bot added later gets
    one with no extra work. bot-face-looks.js nudges the picks; bot-face.css recolors the face for
    dark mode and the Greek theme (red-figure pottery). Stronger bots lean older and greyer.
@@ -10,6 +10,9 @@ function ccFaceHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) 
 const CC_FACE_SKIN = ["#F2D6C2", "#E6BD9C", "#CF9A74", "#AE7752", "#87593B", "#5F3F2B"];
 const CC_FACE_HAIR = ["#1B1B1F", "#3A2A20", "#5E4330", "#8C6440", "#C9A56B", "#7A2E1C"];
 const CC_FACE_GREY = ["#B9B9BF", "#D8D8DC", "#8E8E95"];
+
+const CC_FACE_CLOTH = { light: "#FAFAFB", stripe: "#FAFAFB", hood: "#A9ABB6" };
+const CC_FACE_WEAR = ["dark", "light", "stripe", "hood", "jacket", "scarf"]; // clothes and pose have their own seeds, so older faces keep their features
 
 // pick every feature. The random numbers are always drawn in the same order, so a hand-picked
 // feature (CC_FACE_FIX) never changes the rest of the face.
@@ -40,6 +43,8 @@ function ccFaceLook(b) {
     age,
   };
   Object.assign(L, fix);
+  if (!fix.wear) L.wear = CC_FACE_WEAR[ccFaceHash("w:" + b.id) % CC_FACE_WEAR.length];
+  const pose = ccFaceHash("t:" + b.id); L.tilt = fix.tilt != null ? fix.tilt : [-6, -3, 0, 4, 7][pose % 5]; L.look = fix.look != null ? fix.look : [-1.6, 0, 1.6][(pose >>> 4) % 3];
   if (L.beard) L.stache = false;
   if (fix.age === 2 && !fix.hairC) L.hairC = CC_FACE_GREY[ccFaceHash(b.id) % 3];
   return L;
@@ -92,10 +97,15 @@ function ccFaceFeatures(L, cx, cy, rx, ry) {
 
 // shoulders, collar and neck
 function ccFaceBody(L, cx, cy, ry) {
-  const sy = cy + ry + 3, sk = `class="fsk" fill="${L.skin}"`;
+  const sy = cy + ry + 3, sk = `class="fsk" fill="${L.skin}"`, body = `M6 66 C7 ${sy + 6} 16 ${sy} ${cx - 6} ${sy} H${cx + 6} C48 ${sy} 57 ${sy + 6} 58 66Z`;
   let s = `<path ${sk} d="M${cx - 4.5} ${cy + ry - 4} V${cy + ry + 6} H${cx + 4.5} V${cy + ry - 4}Z"/>`
     + `<path class="fsd" fill="rgba(0,0,0,.18)" d="M${cx - 4.5} ${cy + ry - 1} Q${cx} ${cy + ry + 3} ${cx + 4.5} ${cy + ry - 1} V${cy + ry + 1} Q${cx} ${cy + ry + 4} ${cx - 4.5} ${cy + ry + 1}Z"/>`
-    + `<path class="fsh" fill="#2A2A30" d="M6 66 C7 ${sy + 6} 16 ${sy} ${cx - 6} ${sy} H${cx + 6} C48 ${sy} 57 ${sy + 6} 58 66Z"/>`;
+    + (L.wear === "hood" ? `<path class="fsh fwl" fill="#8E8F9A" d="M${cx - 15} ${sy + 7} Q${cx - 14} ${sy - 9} ${cx} ${sy - 8} Q${cx + 14} ${sy - 9} ${cx + 15} ${sy + 7}Z"/><path ${sk} d="M${cx - 4.5} ${cy + ry - 6} H${cx + 4.5} V${sy + 3} H${cx - 4.5}Z"/>` : "")
+    + `<path class="fsh${L.wear === "light" || L.wear === "stripe" ? " fwl" : L.wear === "hood" ? " fwm" : ""}" fill="${CC_FACE_CLOTH[L.wear] || "#2A2A30"}" d="${body}"/>`;
+  if (L.wear === "stripe") s += [5, 10, 15].map(d => `<path class="fst" fill="none" stroke="#2A2A30" stroke-width="2.2" d="M${11 - d * .3} ${sy + d} Q${cx} ${sy + d + 4} ${53 + d * .3} ${sy + d}"/>`).join("");
+  if (L.wear === "hood") return s + `<path class="fst" fill="none" stroke="#F4F4F6" stroke-width="1.3" stroke-linecap="round" d="M${cx - 4} ${sy + 3} v7 M${cx + 4} ${sy + 3} v7"/>`;
+  if (L.wear === "jacket") return s + `<path class="fcl" fill="#F4F4F5" d="M${cx - 6} ${sy} L${cx} ${sy + 15} L${cx + 6} ${sy}Z"/><path class="fac" fill="currentColor" d="M${cx - 1.6} ${sy + 2.5} h3.2 l1 12 h-5.2z"/><path class="fcl2" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1" d="M${cx - 6} ${sy} L${cx - 9} ${sy + 5} L${cx} ${sy + 15} L${cx + 9} ${sy + 5} L${cx + 6} ${sy}"/>`;
+  if (L.wear === "scarf") return s + `<path class="fac" fill="currentColor" d="M${cx - 9} ${sy - 3} Q${cx} ${sy + 4} ${cx + 9} ${sy - 3} L${cx + 10} ${sy + 3} Q${cx} ${sy + 10} ${cx - 10} ${sy + 3}Z M${cx + 3} ${sy + 5} l7 0 l2 14 h-8z"/>`;
   if (L.collar === "v") s += `<path ${sk} d="M${cx - 5.5} ${sy} L${cx} ${sy + 7} L${cx + 5.5} ${sy}Z"/>`;
   if (L.collar === "turtle") s += `<rect class="fsh fsh2" fill="#2A2A30" stroke="rgba(255,255,255,.12)" stroke-width=".8" x="${cx - 6}" y="${sy - 3}" width="12" height="5" rx="2"/>`;
   if (L.collar === "coll") s += `<path class="fcl" fill="#F4F4F5" d="M${cx - 6} ${sy} L${cx - 1} ${sy + 5} L${cx - 3} ${sy + 7}Z M${cx + 6} ${sy} L${cx + 1} ${sy + 5} L${cx + 3} ${sy + 7}Z"/>`;
@@ -122,6 +132,6 @@ function ccBotFace(b) {
   const sk = `class="fsk" fill="${L.skin}"`;
   const head = L.shape === "square" ? `<rect ${sk} x="${cx - rx}" y="${cy - ry}" width="${2 * rx}" height="${2 * ry}" rx="${rx * .8}"/>` : `<ellipse ${sk} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
   const ears = `<circle ${sk} cx="${cx - rx}" cy="${cy + 2}" r="2.6"/><circle ${sk} cx="${cx + rx}" cy="${cy + 2}" r="2.6"/>` + (L.earring ? `<circle class="fac" fill="currentColor" cx="${cx - rx - .3}" cy="${cy + 5}" r="1"/>` : "");
-  const [back, front] = ccFaceHair(L, cx, cy, rx, ry);
-  return `<svg class="bface" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/>${back}${ccFaceBody(L, cx, cy, ry)}${ears}${head}${front}${ccFaceFeatures(L, cx, cy, rx, ry)}</g></svg>`;
+  const [back, front] = ccFaceHair(L, cx, cy, rx, ry), turn = s => L.tilt ? `<g transform="rotate(${L.tilt} ${cx} ${cy + ry})">${s}</g>` : s;
+  return `<svg class="bface" viewBox="0 0 64 64">${clip}<g clip-path="url(#${id})"><rect class="fbg" fill="#E4E4E8" width="64" height="64"/>${turn(back)}${ccFaceBody(L, cx, cy, ry)}${turn(ears + head + front + ccFaceFeatures(L, cx + L.look, cy, rx, ry))}</g></svg>`;
 }

@@ -45,8 +45,8 @@
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
       const maxW = innerWidth - 24;
-      // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131)
-      const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - (board.parentElement.querySelector(".ccevbar")?.offsetWidth ? 15 : 0) : maxW;
+      // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131). In Lab the bar lies under the board and takes no width
+      const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - ((e => e && e.offsetHeight > e.offsetWidth)(board.parentElement.querySelector(".ccevbar")) ? 15 : 0) : maxW;
       for (let pass = 0; pass < 3; pass++) {
         let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
         if (over > 0) {
