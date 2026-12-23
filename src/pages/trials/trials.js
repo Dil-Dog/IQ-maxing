@@ -129,7 +129,7 @@
     const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.l}" alt=""><img class="r" src="${IMG.r}" alt="The hands from The Creation of Adam${+gap === 0 ? ", touching" : ", apart"}"><span class="gm"></span></div>`;
     const bar = (l, v, m) => `<li><span>${l}</span><b>${Math.min(v, m)}<em> of ${m}</em></b><i style="--f:${Math.min(1, v / m)}"></i></li>`;
     // blank until the trial is cleared; before it opens a skill's rim fills on the way to its first rounds
-    const six = trialPath(P.skills.map(k => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? {} : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })));
+    const six = trialPath(P.skills.map(k => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? {} : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), themePicture("greek"));
     const wins = done && trialRounds(done), step = !open && !done && gapStep(P.skills, P.total, GOAL);
     const body = done ? `<p class="tsay">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
@@ -141,14 +141,14 @@
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}<li><span>Skills with ${GOAL.per * GOAL.lvl} rounds</span><b>${P.done}<em> of 6</em></b></li></ul>${six}
         ${step.note ? `<p class="tsay last">${step.note}</p>` : ""}${step.id ? `<button class="start step" data-id="${step.id}">${step.label}</button>` : ""}`;
     const card = `<article class="grc trc ${done ? "done" : open ? "open" : "sealed"}">${art}<div class="tin"><h3>Greatness</h3>${body}</div>
-        <button class="pv">${themePicture("greek")}<span>Reward${done ? ", unlocked" : ""}<b>Greek theme</b></span><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
+        <button class="pv">${wins ? themePicture("greek") : ""}<span>Reward${done ? ", unlocked" : ""}<b>Greek theme</b></span><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
     $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span>${gearKey()}</div><section class="trp">${card}
       <div class="trghost">${LOCK}<b>Trial 02</b><span>Coming later</span></div></section>`;
     applyTheme(); try { enter(); } catch (e) {}
     const gp = $("#app .trc .gap"); if (gp && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => gp.style.setProperty("--gap", gap)));
     $("#app").onclick = e => {
       if (navClick(e)) return;
-      if (e.target.closest(".pv")) comingSoon();
+      if (e.target.closest(".pv,.tprize")) comingSoon();
       else if (e.target.closest(".step")) { const b = e.target.closest(".step"); if (b.dataset.id === "mate") { S().modes = S().modes || {}; S().modes.mate = "rush"; } go(b.dataset.id, b); }
       else if (e.target.closest(".start")) startRun();
     };

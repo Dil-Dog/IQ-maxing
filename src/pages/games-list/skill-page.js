@@ -12,7 +12,7 @@ function steadyLine(g, s, f, v) {
   const band = vdBand(g, s), low = lowBetter(g);
   if (!band) return `<span class="skst"><span>${v && v.v === "wait" ? `${plural(v.need, "more round")} to see a trend` : roundsTxt(f.plays)}</span></span>`;
   const now = vdUsual(g, s), pos = lanePlace(g, now, band);
-  return `<span class="skst"><span><b>Steady</b>, now ${rtNum(g, now)}, usually ${rtBand(g, band).replace("–", " to ")}</span><span class="skrc"><i class="skrl" aria-hidden="true"><i style="left:${pos.toFixed(1)}%"></i></i>${low ? `<small>${low}</small>` : ""}</span></span>`;
+  return `<span class="skst"><span><b>${laneWord(g, { v: "level" }, pos)}</b>, now ${rtNum(g, now)}, usually ${rtBand(g, band).replace("–", " to ")}</span><span class="skrc"><i class="skrl" aria-hidden="true"><i style="left:${pos.toFixed(1)}%"></i></i>${low ? `<small>${low}</small>` : ""}</span></span>`;
 }
 function skillRow(g) {
   const f = rowFacts(g), r = gameReport(g), s = r.rating || !f.st ? r.s : r.all.find(x => x.hist === f.st.hist) || r.s; // a game with a rating shows the rating, not one mode's rounds

@@ -13,17 +13,29 @@ html:root .tpath li.no .coin{color:#FF8A8D;--rim:#FF7478}
 html:root .tpath li.now .coin{--rim:var(--acc);color:#fff;--lit:rgba(0,0,0,.6);box-shadow:inset 0 0 0 3px var(--acc),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
 /* on the way to a stop's first ten rounds: the rim fills */
 html:root .tpath li[style*="--f"] .coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#F4F4F6 calc(var(--f)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px))}
-/* the stair: each step a block of the plate, a little higher than the one before; the coins stand on them. */
-html:root .tpath{--up1:10px;align-items:end;--step:#41414B;--edge:#7A7A88}
-html:root .tpath li{gap:0;grid-template-rows:44px auto}
-html:root .tpath li::after{content:"";grid-row:2;grid-column:1;justify-self:stretch;height:calc(26px + var(--i)*var(--up1));background:linear-gradient(var(--step),color-mix(in srgb,var(--step) 40%,transparent) 92%);box-shadow:inset 0 2px 0 var(--edge),inset 1px 0 0 rgba(0,0,0,.35)}
-html:root .tpath li:first-child::after{border-radius:4px 0 0 0}html:root .tpath li:last-child::after{border-radius:0 4px 0 0}
-html:root .tpath li small{grid-row:2;grid-column:1;align-self:start;z-index:1;padding-top:8px}
-html:root .tpath li.ok::after{--edge:var(--tile-ink)}
-/* the coin sinks a hair into its step, so it stands and does not float */
-html:root .tpath .coin{margin-bottom:-1px}
-html[data-skin]:not(#x) .tpath{--step:#4C5B69;--edge:#7C8E9F}html[data-skin]:not(#x) .tpath li.ok::after{--edge:#D9A21E}
-@media (max-height:700px){html:root .tpath{--up1:5px}}
+/* the stair: six blocks, each a little higher than the one before, seen from the right and a little above, like the podium. Every top runs back toward the
+   right (--l and --r, in % of a step), and the higher a top, the less of it shows (--top) and the more light from above it catches. The coins stand on the tops. */
+html:root .tpath{--up1:12px;align-items:end;--step:#3E3E48;--edge:#8E8E9B;--lite:#C9C9D2}
+html:root .tpath li{--top:calc(24px - var(--i)*1.500px);--l:calc((6.600 - var(--i))*9%);--r:calc(100% + (5.600 - var(--i))*9%);gap:0;grid-template-rows:44px auto}
+html:root .tpath li:last-child{--r:100%}
+html:root .tpath li::after{content:"";grid-row:2;grid-column:1/-1;justify-self:stretch;height:calc(26px + var(--i)*var(--up1));background:linear-gradient(var(--step),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 1px 0 0 rgba(0,0,0,.45)}
+html:root .tpath li::before{content:"";position:absolute;left:0;width:100%;bottom:calc(26px + var(--i)*var(--up1));height:var(--top);background:linear-gradient(color-mix(in srgb,var(--edge) 70%,#000),color-mix(in srgb,var(--edge),var(--lite) calc(var(--i)*18%)));clip-path:polygon(var(--l) 0,var(--r) 0,100% 100%,0 100%)}
+html:root .tpath li small{grid-row:2;grid-column:1/-1;align-self:start;z-index:1;padding-top:7px;letter-spacing:0;font-variation-settings:"wdth" 80}
+html:root .tpath li.ok{--edge:#C4C4CD;--lite:#FFF}
+/* the coin stands in the middle of its top and throws a small shadow there */
+html:root .tpath .coin{margin-bottom:calc(var(--top)*-.36)}
+html:root .tpath .coin::before{content:"";position:absolute;z-index:-1;left:7px;right:7px;bottom:-4px;height:7px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(1.500px)}
+/* the summit is wider: the reward stands there, beside the sixth stop. This stair runs from edge to edge of the plate */
+html:root .trc .tpath.summit{margin:0 -20px 4px;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.950fr)}
+html:root .tpath.summit .coin{width:40px;height:40px}html:root .tpath.summit li{grid-template-rows:40px auto}html:root .tpath.summit .coin svg{width:24px;height:24px}
+html:root .tpath.summit li:last-child{grid-template-columns:1fr 1fr;--l:0%}
+html:root .tpath.summit li:last-child .coin{grid-column:1;justify-self:end;margin-right:4px}
+html:root .tpath.summit li:last-child small{grid-column:1;justify-self:end;width:48px;margin-right:0}
+html:root .tprize{position:relative;z-index:1;grid-area:1/2;justify-self:start;align-self:end;margin:0 0 calc(var(--top)*-.2) 4px;width:39px;height:52px;cursor:pointer}
+html:root .tprize .tp{display:block;width:100%;height:100%;border-radius:4px;box-shadow:0 0 0 2px #F4F4F6,0 3px 0 1px #A4A4AF,0 5px 6px 1px rgba(0,0,0,.6)}
+@media (max-width:359px){html:root .trc .tpath.summit{grid-template-columns:repeat(6,minmax(0,1fr))}html:root .tpath.summit li:last-child{grid-template-columns:1fr}html:root .tpath.summit li:last-child :is(.coin,small){justify-self:center;margin-right:0}html:root .tprize{display:none}}
+html[data-skin]:not(#x) .tpath{--step:#4C5B69;--edge:#8698A9;--lite:#C5D2DE}html[data-skin]:not(#x) .tpath li.ok{--edge:#C8921C;--lite:#F3D27A}
+@media (max-height:700px){html:root .tpath{--up1:6px}}
 /* the last attempt, in one line */
 html:root .trc .ltry{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;line-height:20px;color:var(--tile-muted)}
 html:root .trc .ltry .pips{flex:1;margin:0}
@@ -36,7 +48,7 @@ html:root .tsheet .tpath{margin:4px 0;padding:16px 4px 12px;border-radius:var(--
 /* Greek: a cleared stop is gold */
 html[data-skin]:not(#x) .tpath{--coin:linear-gradient(#5E7082,#3E4C5A);--rim:#A3B1BF;--low:#2B3642;--cut:#FFF;--mark:#8BE06C}
 html[data-skin]:not(#x) .tpath li.ok .coin{--coin:linear-gradient(#F3D27A,#C8921C);--rim:#FBE7AE;--low:#94680F;--cut:#3A2A05;--red:#3A2A05;--lit:rgba(255,240,200,.8)}
-html[data-skin]:not(#x) .trc .pv{height:97px;padding-bottom:5px}
+html[data-skin]:not(#x) .trc .pv{height:73px;padding-bottom:5px}html[data-skin]:not(#x) .trc .pv:has(.tp){height:97px!important}
 html[data-skin]:not(#x):not(#y) .trghost{background:var(--c-edge);color:#D5DEE6;box-shadow:none!important}
 html[data-skin]:not(#x) .trghost b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
 /* a very short phone: Start stays clear of the home key */

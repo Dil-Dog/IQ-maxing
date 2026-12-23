@@ -16,7 +16,7 @@ html:not([data-skin="greek"]) .prog.lab .bcv{display:flex;align-items:baseline;g
 html:not([data-skin="greek"]) .prog.lab .bcv b{font:900 44px/.8 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;font-feature-settings:"tnum"}
 html:not([data-skin="greek"]) .prog.lab .bcv span{font-size:15px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .bcw{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:15px;line-height:20px;color:var(--muted)}
-html:not([data-skin="greek"]) .prog.lab .bcw .trarw{width:11px;height:11px}
+html:not([data-skin="greek"]) .prog.lab .bcw .trarw{width:11px;height:11px;margin:0}
 html:not([data-skin="greek"]) .prog.lab .bcw.up{color:var(--good);font-weight:600}
 html:not([data-skin="greek"]) .prog.lab .bcw.down{color:var(--bad);font-weight:600}
 /* the chart */
@@ -26,7 +26,9 @@ html:not([data-skin="greek"]) .prog.lab .bct .gl{stroke:var(--line);stroke-width
 /* green above the usual band: it starts softly, is full where the gain is won, and is gone before the end of the line */
 html:not([data-skin="greek"]) .prog.lab .bct .gain{position:absolute;left:0;top:0;overflow:hidden;fill:#3CCB87;opacity:.5;-webkit-mask:linear-gradient(#000,transparent),linear-gradient(90deg,#000 62%,transparent 99%);-webkit-mask-composite:source-in;mask:linear-gradient(#000,transparent),linear-gradient(90deg,#000 62%,transparent 99%);mask-composite:intersect}
 html:not([data-skin="greek"]) .prog.lab .bct .draw{position:relative}
-html:not([data-skin="greek"]) .prog.lab .bct .ln{stroke:var(--ink);stroke-width:5}
+html:not([data-skin="greek"]) .prog.lab .bct .ln{stroke:var(--ink);stroke-width:5}html:not([data-skin="greek"]) .prog.lab .bct .ln.rt{stroke-width:3.500}
+html:not([data-skin="greek"]) .prog.lab .bct svg{color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .bct .mk{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 html:not([data-skin="greek"]) .prog.lab .bct .usb{fill:var(--heat0)}
 html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red);stroke:var(--bg);stroke-width:3}
 html:not([data-skin="greek"]) .prog.lab .bct text{font:400 11px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted);stroke:none}
@@ -40,6 +42,7 @@ html:not([data-skin="greek"]) .prog.lab .bct .tip b{font-size:15px}
 html:not([data-skin="greek"]) .prog.lab .bigc .psel{display:flex;flex-wrap:nowrap;gap:0;margin:16px 0 0;padding:3px;border-radius:999px;background:var(--heat0)}
 html:not([data-skin="greek"]) .prog.lab .bigc .psel button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-height:38px;padding:0 6px;border-radius:999px;text-align:center;font-size:13px;line-height:16px;display:grid;place-items:center;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bigc .psel button[aria-pressed="true"]{background:var(--panel);box-shadow:0 1px 2px rgba(23,23,40,.2);font-weight:600}
+html[data-theme="dark"]:not([data-skin="greek"]) .prog.lab .bigc .psel button[aria-pressed="true"]{background:#4A4A55}
 html:not([data-skin="greek"]) .prog.lab .bigc dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:16px 0 0;padding-right:16px}
 html:not([data-skin="greek"]) .prog.lab .bigc dt{font-size:13px;line-height:18px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .bigc dd{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;white-space:nowrap}
