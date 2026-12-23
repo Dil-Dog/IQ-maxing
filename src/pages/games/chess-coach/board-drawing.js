@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach: drawing static boards, arrows and the evaluation graph.
+   Chess Coach: drawing static boards and arrows, and the saved reviews. The advantage graph is in review-graph.js.
 */
 // live helpers
 async function ccWhy(before, u, r, p0, opp, prev) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s", prev }).t; }
@@ -47,20 +47,6 @@ function ccMoveFx(bd, m, ctx, game) {
     SFX.p("mate.check");
     const k = bd.querySelector(".sq.chk"); if (k) FX.a(k, FX.tint(FX.RED, 0.5), { duration: 700, delay: 200 });
   }
-}
-// evaluation graph (white-positive evals in cp), from your side
-function ccGraph(ev, you, at, cls) {
-  const W = 320, H = 84, n = ev.length; if (n < 2) return "";
-  const y = s => { const w = ccWin(ccCp(you === "w" ? s : -s)); return 4 + (1 - w / 100) * (H - 8); };
-  const x = i => i / (n - 1) * W;
-  const pts = ev.map((s, i) => `${x(i).toFixed(1)},${y(s).toFixed(1)}`).join(" ");
-  const hits = ev.slice(1).map((s, i) => `<rect data-gi="${i}" x="${(x(i + 1) - W / (n - 1) / 2).toFixed(1)}" y="0" width="${(W / (n - 1)).toFixed(1)}" height="${H}" fill="transparent"/>`).join("");
-  const dots = (cls || []).map((k, i) => ["brilliant", "only", "mistake", "miss", "blunder"].includes(k) ? `<circle cx="${x(i + 1).toFixed(1)}" cy="${y(ev[i + 1]).toFixed(1)}" r="${i === at ? 4.2 : 3.2}" fill="${CC_CLS[k].c}" stroke="#fff" stroke-width="1.4" vector-effect="non-scaling-stroke"/>` : "").join("");
-  // move numbers under the chart (v131), about five of them, at round numbers
-  const full = Math.ceil((n - 1) / 2), step = [5, 10, 20, 25, 50, 100].find(s => full / s <= 5) || 100;
-  let ax = ""; for (let m = step; m < full; m += step) ax += `<span style="left:${(x(2 * m - 1) / W * 100).toFixed(1)}%">${m}</span>`;
-  ax = `<div class="ax" aria-hidden="true"><span style="left:0">1</span>${ax}<span class="end" style="left:100%">${full}</span></div>`;
-  return `<div class="ccgraph"><div class="gt"><span class="eyebrow">Advantage</span><span class="gl">Above the line: you're better · Tap to jump</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Who was winning over the game"><defs><linearGradient id="ccgy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9C9D0"/></linearGradient></defs><rect width="${W}" height="${H}" class="bgb"/><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#ccgy)"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".7"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" class="mid"/>${at >= 0 ? `<line x1="${x(at + 1)}" x2="${x(at + 1)}" y1="0" y2="${H}" class="at"/>` : ""}${dots}${hits}</svg>${ax}</div>`;
 }
 // review cache in this browser only (full text is cheap to rebuild)
 function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 11 ? all[id] : null; } catch (e) { return null; } }

@@ -9,7 +9,7 @@
       const n = sans.length, you = rec.color, bot = ccBot(rec.bot);
       let R = ccRevCache(rec.id);
       if (!R) {
-        stage.innerHTML = `<div class="cc cc-rev"><div class="panel ccload"><span class="eyebrow">Reviewing · vs ${esc(bot.name)}</span>${coachAv}<p id="ccprog">Going through your game…</p><div class="timerbar"><i id="ccpb" style="width:0%"></i></div><small>Runs on your phone. No internet or Claude usage needed.</small></div></div>`;
+        stage.innerHTML = `<div class="cc cc-rev"><div class="ccload">${coachAv}<h3>Reviewing your game</h3><p id="ccprog">Going through your game…</p><div class="timerbar"><i id="ccpb" style="width:0%"></i></div><small>Runs on your phone. No internet or Claude usage needed.</small></div></div>`;
         R = await ccAnalyse(fens, movs, you, (k, N) => { if (!live()) return; const pb = $("#ccpb", stage); if (pb) { pb.style.width = (k / N * 100) + "%"; $("#ccprog", stage).textContent = `Checking move ${Math.min(Math.ceil(k / 2), Math.ceil(n / 2))} of ${Math.ceil(n / 2)}…`; } }, live, bot.name, rec);
         if (!R || !live()) return;
         ccRevSave(rec.id, R);
@@ -31,8 +31,7 @@
       // "Key moves" stops only on moves that changed something, plus the turning point (v131: no more small inaccuracies)
       const KEYSET = ["brilliant", "only", "mistake", "miss", "blunder"];
       const isKey = i => KEYSET.includes(R.cls[i]) || i === R.turn;
-      // the mark after a move in the list: chess signs (!, ?, ??) as text, the others drawn (no emoji-looking glyphs on iPhone, v170)
-      const mvMark = k => /^[!?×]+$/.test(CC_CLS[k].s) ? `<i style="color:${CC_CLS[k].c}">${CC_CLS[k].s}</i>` : ccMark(k).replace('class="ccm"', 'class="ccm mini"');
+      const mvMark = k => ccMark(k).replace('class="ccm"', 'class="ccm mini"'); // the mark after a move in the list
       // the lesson that covers each of your mistakes, and the one for this game's opening (v150)
       const lesAt = i => who[i] === you && ["mistake", "miss", "blunder"].includes(R.cls[i]) ? ccLesFor(`${R.text[i]} ${R.why[i] || ""}`, fens[i], i, movs[i], R.best[i]) : null;
       const lesBtn = (lid, cls = "btn") => { const l = lid && ccLes(lid); return l ? `<button class="${cls}" data-les="${lid}">Lesson: ${esc(l.n)}</button>` : ""; };
@@ -42,7 +41,7 @@
       const stop = () => { if (play) { play.stop = true; play = null; } };
       function dial(v, label, mine) {
         const L = 2 * Math.PI * 42, f = Math.max(0, Math.min(100, v)) / 100;
-        return `<div class="ccdial${mine ? " me" : ""}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/><circle cx="50" cy="50" r="42" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div><b data-count="${Math.round(v)}">${Math.round(v)}</b><em>${label}</em></div></div>`;
+        return `<div class="ccdial${mine ? " me" : ""}"><span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="trk"/><circle cx="50" cy="50" r="42" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b data-count="${Math.round(v)}">${Math.round(v)}</b></span><em>${label}</em></div>`;
       }
       // key-move card text: your slips say what was better; the opponent's say what went wrong and whether you made them pay (v131)
       function keyTxt(i) {
@@ -57,11 +56,11 @@
       function grHtml() {
         const wait = R.grm === undefined, me = you, op = you === "w" ? "b" : "w";
         const mine = rec.res === "win" ? 1 : rec.res === "loss" ? 0 : 0.5, GR = wait ? null : ccGameRatings(R, R.grm || null, you === "w" ? mine : 1 - mine);
-        const cell = (side, r) => {
+        const cell = (side, r, whose) => {
           const v = wait ? null : GR[side], d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
-          return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? "+" + d : d < 0 ? "−" + -d : "±0"} vs ${Math.round(r)}</small>` : ""}</div>`;
+          return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? d + " above" : d < 0 ? -d + " below" : "Same as"} ${whose} ${Math.round(r)}</small>` : v == null ? "<small>Too few moves</small>" : ""}</div>`;
         };
-        return `<div class="ccgr">${cell(me, rec.before)}<span class="eyebrow">Game rating</span>${cell(op, rec.botR)}</div>`;
+        return `<div class="ccgr">${cell(me, rec.before, "your")}<span>Game rating</span>${cell(op, rec.botR, "their")}</div>`;
       }
       const grCount = () => stage.querySelectorAll(".ccgr b[data-count]:not([data-count='0'])").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x))));
       function summary() {
@@ -70,24 +69,21 @@
         const max = Math.max(1, ...CC_ORDER.map(k => Math.max(R.counts[me][k] || 0, R.counts[op][k] || 0)));
         const rows = CC_ORDER.map(k => { const a = R.counts[me][k] || 0, b = R.counts[op][k] || 0; return `<div class="ccrow${a + b ? "" : " zero"}" style="--mc:${CC_CLS[k].c}"><span class="cnt">${a}</span><i class="bar l"><b style="width:${a / max * 100}%"></b></i><span class="lb">${clsMark(k)}<em>${CC_CLS[k].n}</em></span><i class="bar r"><b style="width:${b / max * 100}%"></b></i><span class="cnt">${b}</span></div>`; }).join("");
         const keysH = R.key.map(i => `<button class="cckey" data-go="${i}" style="--mc:${CC_CLS[R.cls[i]].c}">${clsMark(R.cls[i], true)}<b>${mvLabel(i)}<em class="kw${who[i] === you ? "" : " op"}">${esc(sideName(who[i]))}</em></b><span>${keyTxt(i)}</span><i><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button>`).join("");
-        const res = rec.res === "win" ? "Won" : rec.res === "loss" ? "Lost" : "Draw";
+        const res = rec.res === "win" ? "You won" : rec.res === "loss" ? "You lost" : "Draw";
         const lesIds = [...new Set([...Array(n).keys()].map(lesAt).concat(ccLesOpening(sans, you)).filter(Boolean))].slice(0, 4);
         stage.innerHTML = `<div class="cc cc-rev cc-sum">
-          <div class="ccplate">
-            <div class="top"><span class="eyebrow">Game review · vs ${esc(bot.name)} ${rec.botR}</span><span class="res ${rec.res}">${res}</span></div>
-            <div class="dials">${dial(R.acc[me], "You", true)}<div class="mid"><span class="ccbig">${res}</span><small>${esc(rec.why || "")}</small><small>${Math.ceil(n / 2)} moves</small></div>${dial(R.acc[op], esc(bot.name), false)}</div>
-            ${grHtml()}
-          </div>
-          <div class="ccard coachcard lg">${coachAv}<div><span class="eyebrow">Coach</span><p>${R.story}</p></div></div>
-          ${ccGraph(R.ev, you, -1, R.cls)}
-          ${keysH ? `<span class="eyebrow ccsec">Moves that changed the game</span><div class="cckeys">${keysH}</div>` : ""}
-          ${lesIds.length ? `<span class="eyebrow ccsec">Lessons for this game</span><div class="row cclesl">${lesIds.map(x => lesBtn(x)).join("")}</div>` : ""}
-          <span class="eyebrow ccsec">Every move, rated</span>
+          <header class="rvtop"><h3>${res}</h3><p>${rec.why ? esc(rec.why) + ", " : ""}${Math.ceil(n / 2)} moves</p></header>
+          <div class="rvscore"><div class="dials">${dial(R.acc[me], "You", true)}<span>Accuracy</span>${dial(R.acc[op], esc(bot.name), false)}</div>${grHtml()}</div>
+          <div class="ccard coachcard lg">${coachAv}<div><p>${R.story}</p></div></div>
+          <div class="rvwho"><div class="rvev"><b>Who was better</b><small>Above the line is you</small></div>${rvGraph(R.ev, you, -1, R.cls)}</div>
+          ${keysH ? `<div class="rvsec"><h4>Moves that changed the game</h4><div class="cckeys">${keysH}</div></div>` : ""}
+          ${lesIds.length ? `<div class="rvsec"><h4>Lessons for this game</h4><div class="cclesl">${lesIds.map(x => lesBtn(x, "rvlr").replace("Lesson: ", "")).join("")}</div></div>` : ""}
+          <div class="rvsec"><h4>Every move, rated</h4>
           <div class="cctable"><div class="ccrow hd"><span>You</span><i></i><span></span><i></i><span>${esc(bot.name)}</span></div>${rows}</div>
-          ${R.opening ? `<p class="ccopen"><span class="eyebrow">Opening</span> ${esc(R.opening)}</p>` : ""}
-          <div class="row ccsumgo"><button class="btnC" data-go="play">${keys.length ? "Play through key moves" : "Step through"}<i>→</i></button><button class="btn" data-x="lobby">Lobby</button></div>
+          ${R.opening ? `<p class="ccopen">Opening: <b>${esc(R.opening)}</b></p>` : ""}</div>
+          <div class="ccsumgo"><button class="rvk" data-x="lobby">Lobby</button><button class="rvk go" data-go="play">${keys.length ? "Play key moves" : "Step through"}${RV_IC.play}</button></div>
         </div>`;
-        stage.querySelectorAll(".ccdial b").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x)))); grCount();
+        stage.querySelectorAll(".ccdial b").forEach(b => countUp(b, +b.dataset.count, x => String(Math.round(x)))); grCount(); rvStory(stage);
         stage.onclick = e => {
           const go = e.target.closest("[data-go]"); if (go) { if (go.dataset.go === "play") { build(); render(-1); ctx.t(() => next(), 350); } else { build(); render(+go.dataset.go); } return; }
           const gx = e.target.closest("[data-gi]"); if (gx) { build(); render(+gx.dataset.gi); return; }
@@ -98,21 +94,25 @@
       // the step-through screen is built once; each move only updates it in place, so nothing flashes
       function build() {
         stage.innerHTML = `<div class="cc cc-rev cc-step">
-          <div class="ccbwrap"><div class="ccevbar ${you}" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><span class="ccevt" id="ccevt"></span></div>
+          <div class="ccbwrap"><div class="board" id="ccb"></div></div>
           <div class="ccoach rv" id="ccrv"></div>
-          <div class="ccnav"><button class="ccib" data-s="sum" aria-label="Summary" title="Summary">${CC_IC.list}</button><button class="ccib" data-s="prev" aria-label="Back" title="Back">${CC_IC.prev}</button><button class="ccib main" data-s="next" aria-label="Next" title="Next">${CC_IC.next}</button>
-            <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div></div>
-          <div class="row" id="ccretry"></div>
+          <div id="ccretry"></div>
+          <div class="rvev"><b id="rvwords"></b><small>Tap to jump</small><i class="${you}" aria-hidden="true"><i id="rvbar"></i></i></div>
           <div id="ccgr"></div>
-          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `${mvMark(R.cls[j])}` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div>
+          <div class="ccseg sm" role="group" aria-label="Which moves to stop on"><button data-s="keys" aria-pressed="${keyMode}">Key moves</button><button data-s="all" aria-pressed="${!keyMode}">Every move</button></div>
+          <button class="rvk ls" data-s="list" aria-label="List of moves" aria-expanded="false">${CC_IC.list}</button><button class="rvk pv" data-s="prev" aria-label="Back">${CC_IC.prev}</button><button class="rvk go nx" data-s="next" id="rvnext"></button>
+          <div class="rvlist" id="rvlist" hidden><div class="rvlh"><h4>Moves</h4><button class="rvk" data-s="sum">Game summary</button></div>
+          <div class="ccmoves rv" id="ccml">${sans.map((s, j) => `${j % 2 === 0 ? `<em>${j / 2 + 1}.</em>` : ""}<button data-gi="${j}">${s}${isKey(j) || R.cls[j] === "inacc" ? `${mvMark(R.cls[j])}` : ""}</button>`).join("")}${n % 2 ? "<span></span>" : ""}</div></div>
         </div>`;
         stage.onclick = e => {
           const s = e.target.closest("[data-s]")?.dataset.s;
           if (s === "next") { if (play) { const t = play.to; stop(); render(t); } else next(); }
           if (s === "prev") prev();
           if (s === "sum") summary();
+          rvList(stage, s === "list");
           if (s === "keys" || s === "all") { keyMode = s === "keys"; C.set.revAll = !keyMode; Store.saveLocal(); $$(".ccseg.sm button", stage).forEach(b => b.setAttribute("aria-pressed", String((b.dataset.s === "keys") === keyMode))); }
           if (s === "retry") { stop(); startRetry(); }
+          if (s === "show" && stage.rvShow) stage.rvShow();
           const lb = e.target.closest("[data-les]"); if (lb) { stop(); SFX.p("mate.select"); lesHome(lb.dataset.les); return; }
           const gi = e.target.closest("[data-gi]"); if (gi) { stop(); render(+gi.dataset.gi); }
         };
@@ -134,7 +134,7 @@
         const t = [...keys].reverse().find(i => i < at); render(t == null ? -1 : t);
       }
       function render(i, anim, quick) {
-        const bd = $("#ccb", stage); if (!bd) return;
+        const bd = $("#ccb", stage); if (!bd || !$("#rvbar", stage)) return;
         const back = i < at; at = Math.max(-1, Math.min(n - 1, i)); bd.onclick = null;
         const ev = R.ev[at + 1], k = at >= 0 ? R.cls[at] : null, c = k ? CC_CLS[k] : null, uci = at >= 0 ? movs[at] : null;
         const gpos = new Chess(fens[at + 1]);
@@ -142,21 +142,24 @@
         const arrows = bestDiff && !quick ? [{ f: R.best[at].slice(0, 2), t: R.best[at].slice(2, 4), c: "var(--good)" }] : [];
         ccBoard(bd, gpos, you === "b", uci ? { from: uci.slice(0, 2), to: uci.slice(2, 4) } : null, arrows, uci && !quick ? { sq: uci.slice(2, 4), k } : null);
         if (anim && uci && !back) { const mm = { from: uci.slice(0, 2), to: uci.slice(2, 4), captured: /x/.test(sans[at]) }; ccMoveFx(bd, mm, ctx, gpos); }
-        const wp = ccWin(ccCp(you === "w" ? ev : -ev)), wi = wp + "%", bar = $(".ccevbar i", stage); bar.style.height = wi; bar.style.setProperty("--ev", wi); $("#ccevt", stage).textContent = ccEvWords(wp);
-        const rv = $("#ccrv", stage); rv.style.setProperty("--mc", c ? c.c : "var(--line)"); rv.classList.toggle("quick", !!quick);
+        $("#rvbar", stage).style.width = ccWin(ccCp(you === "w" ? ev : -ev)) + "%"; $("#rvwords", stage).textContent = rvWords(you === "w" ? ev : -ev, bot.name);
+        $("#rvnext", stage).innerHTML = rvNextKey(at < 0, quick, at >= n - 1); $(".cc-step", stage).classList.remove("try");
+        const rv = $("#ccrv", stage); rv.className = "ccoach rv" + (quick ? " quick" : "") + (at < 0 ? " st" : "");
         if (at < 0) rv.innerHTML = `${coachAv}<div class="ctxt"><p class="hd"><b>Starting position</b></p><p>${keys.length ? `${keys.length} move${keys.length === 1 ? "" : "s"} changed this game. Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> and I'll play straight to the first one.` : "Tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to go through the game."}</p></div>`;
-        else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to skip ahead.</p></div>`;
-        else rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span style="color:${c.c}">${c.n}</span><span class="who">${esc(sideName(who[at]))}</span><span class="ev">${ccEvTxt(ev)}</span></p><p>${R.text[at]}</p>${bestDiff && R.line[at] ? `<p class="ln"><span class="eyebrow">Best line</span> ${R.line[at]}</p>` : ""}<div class="row" id="ccact"></div></div>`;
-        if (!quick) { rv.classList.remove("in"); void rv.offsetWidth; rv.classList.add("in"); }
+        else if (quick) rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span>${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p class="dim">Playing through… tap <svg class='plyi t' viewBox='0 0 12 12' aria-hidden='true'><path d='M3.5 2.2v7.6L10 6z' fill='currentColor'/></svg> to skip ahead.</p></div>`;
+        else rv.innerHTML = `${clsMark(k, true)}<div class="ctxt"><p class="hd"><b>${mvLabel(at)}</b> <span>${c.n}</span><span class="who">${esc(sideName(who[at]))}</span></p><p>${R.text[at]}</p>${bestDiff && R.line[at] ? `<p class="ln">Best line: ${R.line[at]}</p>` : ""}${lesBtn(lesAt(at), "rvles")}</div>`;
+        if (!quick) { void rv.offsetWidth; rv.classList.add("in"); }
         const mine = at >= 0 && who[at] === you;
-        $("#ccretry", stage).innerHTML = !quick && mine && CC_BAD.includes(k) ? `<button class="btn pri" data-s="retry">Retry this moment</button>${lesBtn(lesAt(at))}` : "";
-        $("#ccgr", stage).innerHTML = ccGraph(R.ev, you, at, R.cls);
+        $("#ccretry", stage).innerHTML = !quick && mine && CC_BAD.includes(k) ? `<button class="rvk out" data-s="retry">Retry<span> this move</span></button>` : "";
+        $("#ccgr", stage).innerHTML = rvGraph(R.ev, you, at, R.cls); rvFit(rv);
         $$("#ccml button", stage).forEach(b => b.classList.toggle("on", +b.dataset.gi === at));
-        const on = $("#ccml button.on", stage); if (on && !quick) { const ml = $("#ccml", stage), r1 = on.getBoundingClientRect(), r2 = ml.getBoundingClientRect(); if (r1.top < r2.top || r1.bottom > r2.bottom) ml.scrollTop += r1.top - r2.top - 30; }
+        const on = $("#ccml button.on", stage); if (on && !quick) { const ml = $("#ccml", stage), r1 = on.getBoundingClientRect(), r2 = ml.getBoundingClientRect(); if (r2.height && (r1.top < r2.top || r1.bottom > r2.bottom)) ml.scrollTop += r1.top - r2.top - 30; }
       }
       function startRetry() {
         const gpos = new Chess(fens[at]), bd = $("#ccb", stage), idx = at; let selq = null, tries = 0;
-        $(".ccoach.rv .ctxt", stage).innerHTML = `<p class="hd"><b>Your move</b></p><p>You played ${sans[idx]} here. Find something better.</p><div class="row" id="ccact"><button class="btn" data-r="show">Show me</button></div>`;
+        const rv = $("#ccrv", stage), keyRow = $("#ccretry", stage), over = () => { keyRow.innerHTML = ""; bd.onclick = null; $(".cc-step", stage).classList.remove("try"); };
+        $(".cc-step", stage).classList.add("try"); rv.className = "ccoach rv in"; $(".ctxt", rv).innerHTML = `<p class="hd"><b>Your move</b></p><p>You played ${sans[idx]} here. Find something better.</p>`;
+        keyRow.innerHTML = `<button class="rvk out" data-s="show">Show me</button>`;
         const redraw = () => ccBoard(bd, gpos, you === "b", null, [], null, selq);
         redraw(); ccDrag(bd, () => selq);
         bd.onclick = async e => {
@@ -169,15 +172,15 @@
               if (!ok) { const r = await Eng.run({ op: "think", an: true, fen: gpos.fen(), hist: fens.slice(0, idx + 1), ms: 500, depth: 12 }); const lossW = ccWin(ccCp(R.sc[idx])) - ccWin(ccCp(-r.score)); ok = lossW < 5; }
               if (!live() || at !== idx) return;
               const msg = $(".ccoach.rv .ctxt p:nth-child(2)", stage);
-              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
-              else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; ctx.t(() => { gpos.undo(); redraw(); }, 650); if (tries >= 2) showBest(); }
+              if (ok) { SFX.p("mate.mate"); msg.innerHTML = `<b style="color:var(--good)">That's it.</b> ${m.san} works. ${u === R.best[idx] && R.why[idx] || ""}`; over(); rvFit(rv); }
+              else { SFX.p("mate.wrong"); msg.innerHTML = `${m.san} isn't better. ${tries >= 2 ? "" : "Try again."}`; if (tries >= 2) { showBest(); return; } ctx.t(() => { gpos.undo(); if (at === idx && bd.onclick) redraw(); }, 650); }
               return;
             }
           }
           selq = p && p.color === gpos.turn() ? (selq === sq ? null : sq) : null; redraw();
         };
-        function showBest() { const b = R.best[idx]; ccBoard(bd, new Chess(fens[idx]), you === "b", null, [{ f: b.slice(0, 2), t: b.slice(2, 4), c: "var(--good)" }]); $(".ccoach.rv .ctxt p:nth-child(2)", stage).innerHTML = `The move was <b>${ccSan(fens[idx], b)}</b>. ${R.why[idx] || ""}`; $("#ccact", stage).innerHTML = `<button class="btn pri" data-s="next">Next move</button>`; bd.onclick = null; }
-        $("#ccact", stage).onclick = e => { if (e.target.closest("[data-r=show]")) showBest(); };
+        function showBest() { const b = R.best[idx]; ccBoard(bd, new Chess(fens[idx]), you === "b", null, [{ f: b.slice(0, 2), t: b.slice(2, 4), c: "var(--good)" }]); $(".ccoach.rv .ctxt p:nth-child(2)", stage).innerHTML = `The move was <b>${ccSan(fens[idx], b)}</b>. ${R.why[idx] || ""}`; over(); rvFit(rv); }
+        stage.rvShow = showBest;
       }
       summary();
     }
