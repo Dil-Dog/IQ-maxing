@@ -1,0 +1,13 @@
+/* ABOUT THIS FILE
+   The right answer when the player did not find it (.rvl, and .skp in Unscramble): the thing as it was, white or graphite, with a green outline and no tick.
+   Solid green with a tick is only for what the player earned. Word Logic, Matrix, Series and Unscramble; both looks. Listed by round-lamps.css.
+*/
+html{--shown:#17A062}html[data-theme="dark"]{--shown:#2FBF7A}html[data-skin="greek"]{--shown:#4FA83A}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage :is(.vopts,.opts)>button.rvl{box-shadow:inset 0 0 0 4px var(--shown),var(--key-sh)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.rvl{z-index:2;box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .vq .w.q.rvl{background:var(--type-bg)!important;color:var(--type-ink)!important;box-shadow:inset 0 0 0 4px var(--shown),var(--type-sh)!important;border:0!important;margin-bottom:0}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .slots i.skp{box-shadow:inset 0 0 0 3px var(--shown),var(--up-sh)}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .nums .n.q.rvl{background:var(--up-bg);box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .nums .n.q.rvl u{color:var(--up-ink)}
+/* Matrix: the same ring lies round the tile in the grid */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .mx.rvl .tile.won{box-shadow:inset 0 0 0 4px var(--shown),0 4px 0 var(--tside,#8E8E9A)!important}html[data-theme="dark"]{--tside:#1D1D22}html[data-skin="greek"]{--tside:#A99F8A}
+html .stage .mx.rvl .mrule.here{color:var(--q);--c1:#F4F4F6;--c2:#7DA7FF}html .stage .mx.rvl .mrule.here>i{background:#4B4B57}html[data-skin="greek"]:not(#x) .stage .mx.rvl .mrule.here>i{background:#4A2A1D}

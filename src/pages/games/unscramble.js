@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   Unscramble: anagrams. The letters you tap go up into the rack; every word you solve drops onto the steel shelf
-   under it in small type. The tray grows by a line only when a word needs one, and only between two words, never under a finger.
-   Looks: themes/lab/screens/letter-rack.css (the rack), word-and-code.css (the letter keys), type-tray.css (the tray).
+   Unscramble: anagrams. The letters you tap go up into the slots; every word you solve drops onto the rack at the tray's foot, two words
+   a line. The rack is there from the start and never changes size, so nothing moves under a finger.
+   Looks: themes/lab/screens/letter-rack.css (slots and rack), word-and-code.css (the letter keys).
 */
 /* ---------- Unscramble (anagrams) ---------- */
 // other real words made from the same letters as a word in the list: typing one of these also counts
@@ -15,8 +15,8 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, words = 0, hint = 0;
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ttray ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="slots" id="usl" aria-hidden="true"></div><div class="uset" id="ug" aria-hidden="true"></div><div class="ledge solved" id="uw"><small>0 solved</small></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
-    const ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage), solved = []; let from = []; // from[k] = which key the k-th letter came from
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="slots" id="usl" aria-hidden="true"></div><div class="urack"><div class="ucount" id="uw"><b>0</b> solved</div><div class="uset" id="ug" aria-hidden="true"></div></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
+    const ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage); let from = []; // from[k] = which key the k-th letter came from
     function mark() {
       const tiles = $$("span", ul), used = new Set(), v = ua.value.toLowerCase(), is = (i, ch) => tiles[i] && !used.has(i) && tiles[i].textContent === ch;
       from = [...v].map((ch, k) => { const t = is(from[k], ch) ? from[k] : tiles.findIndex((el, i) => is(i, ch) && !from.slice(k + 1).includes(i)); const u = t < 0 ? tiles.findIndex((el, i) => is(i, ch)) : t; if (u >= 0) used.add(u); return u; });
@@ -38,27 +38,28 @@ G({
     function next() {
       cur = pool[k++ % pool.length]; let sc;
       let tries = 0; do sc = shuffle(cur.split("")).join(""); while ((sc === cur || WORDS.includes(sc) || ALT_WORDS.includes(sc)) && tries++ < 50);
-      hint = 0; ul.classList.remove("won"); ul.innerHTML = sc.split("").map(c => `<span role="button">${c}</span>`).join(""); ua.value = ""; from = []; mark(); uFocus();
+      hint = 0; ul.innerHTML = sc.split("").map(c => `<span role="button">${c}</span>`).join(""); ua.value = ""; from = []; mark(); uFocus();
     }
-    // a solved word lands in small type on the shelf, the newest last; the oldest leave when the shelf has all its lines (--umax). --ur = lines in use
+    // a solved word lands on the rack, the newest last. A full rack of two lines moves up one line; a rack of one line drops its oldest word
     function stack(w, from) {
-      const g = $("#ug", stage), max = +getComputedStyle(g).getPropertyValue("--umax") || 0, b = document.createElement("b"); if (!max) return;
+      const g = $("#ug", stage), max = +getComputedStyle(g).getPropertyValue("--umax") || 1, b = document.createElement("b"), old = [...g.children], was = old.map(x => x.getBoundingClientRect());
       b.innerHTML = [...w].map(c => `<i>${c}</i>`).join(""); g.append(b);
-      const lines = () => Math.round((b.offsetTop - g.firstElementChild.offsetTop) / b.offsetHeight) + 1; while (lines() > max) g.firstElementChild.remove();
-      stage.style.setProperty("--ur", lines());
-      if (from) [...b.children].forEach((el, k) => { const r = el.getBoundingClientRect(), f = from[k]; if (f) FX.a(el, [{ transform: `translate(${f.left + f.width / 2 - r.left - r.width / 2}px,${f.top + f.height / 2 - r.top - r.height / 2}px) scale(${f.width / r.width})` }, { transform: "none" }], { duration: 260, delay: k * 15, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" }); });
+      const line = x => Math.round((x.offsetTop - g.firstElementChild.offsetTop) / b.offsetHeight);
+      if (line(b) >= max) g.replaceChildren(...(max > 1 ? old.filter(x => line(x)) : old.slice(1)), b);
+      if (!from) return;
+      old.forEach((x, k) => { const r = x.getBoundingClientRect(); if (x.isConnected && (r.left !== was[k].left || r.top !== was[k].top)) FX.a(x, [{ transform: `translate(${was[k].left - r.left}px,${was[k].top - r.top}px)` }, { transform: "none" }], { duration: 200 }); });
+      [...b.children].forEach((el, k) => { const r = el.getBoundingClientRect(), f = from[k]; if (f) FX.a(el, [{ transform: `translate(${f.left + f.width / 2 - r.left - r.width / 2}px,${f.top + f.height / 2 - r.top - r.height / 2}px) scale(${f.width / r.width})` }, { transform: "none" }], { duration: 260, delay: k * 15, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" }); });
     }
     function uWin(w) {
       SFX.p("anagram.ok", cur.length);
       if (!FX.ok()) { next(); stack(w); return; }
-      uSkip = true; ul.classList.add("won"); [...sl.children].forEach(s => s.classList.add("win"));
+      uSkip = true; [...sl.children].forEach(s => s.classList.add("win"));
       [...sl.children].forEach((s, k) => FX.a(s, [{ transform: "none" }, { transform: "translateY(-10px)", offset: 0.45 }, { transform: "none" }], { duration: 360, delay: k * 40 }));
       ctx.t(() => { uSkip = false; const from = [...sl.children].map(s => s.getBoundingClientRect()); next(); stack(w, from); }, 280 + cur.length * 40);
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
-      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; us.innerHTML = `<b>${got} pts</b>`; ask();
-        solved.unshift(w); $("#uw", stage).innerHTML = `<small>${words} solved</small>${solved.slice(0, 6).map(x => `<b>${x}</b>`).join("")}`; uWin(w); }
+      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; rollCount(us, got, ptsWord(got)); ask(); $("#uw b", stage).textContent = words; uWin(w); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
     let uSkip = false, hold = false;

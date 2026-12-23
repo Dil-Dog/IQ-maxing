@@ -69,11 +69,11 @@ G({
       const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
       const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
       b.classList.add(ok ? "ok" : "no");
-      $$("button", xo)[cur.opts.indexOf(cur.ans)].classList.add("ok");
+      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); xm.classList.add("rvl"); }
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
       SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
-      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; from.classList.add("went"); FX.flyFrom(t, from, 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); } else FX.shake(b);
-      sayVerdict(xe, ok, ok ? "Correct" : "Not this one", ruleWords(cur.rule));
+      FX.flyFrom(t, from, 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); } else FX.shake(b);
+      if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not this one", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);
     };

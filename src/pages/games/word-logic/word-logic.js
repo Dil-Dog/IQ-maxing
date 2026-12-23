@@ -31,7 +31,7 @@ G({
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
-      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
+      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
       if (odd) vo.classList.remove("shut");
       else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
@@ -45,7 +45,7 @@ G({
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); good.classList.add("ok"); if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (!ok) good.classList.add("rvl"); if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -53,10 +53,10 @@ G({
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); if (!odd) FX.shake(b); }
       if (odd) wlClose(vo, good); // the four close up on the rail, the odd one drops off
       else { // the right cap leaves its key, drops into the socket, and the link shuts over it
-        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add("ok"); good.classList.add("went"); FX.flyFrom(bl, good, 230);
+        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); FX.flyFrom(bl, good, 230);
         const shut = () => $(".wlk.open", vq).classList.remove("open"); if (FX.ok()) ctx.t(shut, 180); else shut();
       }
-      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} pts</b> ${pips()}`;
+      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; if (ok) rollCount(vs, pts, ptsWord(pts));
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`);
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);

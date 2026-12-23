@@ -30,7 +30,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no){border-color:transparent!important;box-shadow:var(--key-sh),inset 0 0 0 3px var(--c)!important}
 :is(.opts,.ropts,.fopts,.vopts)>button.ok{--c:var(--good)}:is(.opts,.ropts,.fopts,.vopts)>button.no{--c:var(--bad)}
 /* off: no cap at all, just its outline, so it reads as "not now" and not as faded */
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.kform[hidden] :is(.kpad button,.btn),.kform:has(input:placeholder-shown) .btn.pri,.btn:disabled,.vopts.lock>button:not(.ok):not(.no)){background:none!important;box-shadow:var(--off-sh,inset 0 0 0 1px var(--line))!important;color:var(--muted)!important;opacity:1!important;filter:none;transform:none!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.kform[hidden] :is(.kpad button,.btn),.kform:has(input:placeholder-shown) .btn.pri,.btn:disabled,.vopts.lock>button:not(.ok):not(.no):not(.rvl)){background:none!important;box-shadow:var(--off-sh,inset 0 0 0 1px var(--line))!important;color:var(--muted)!important;opacity:1!important;filter:none;transform:none!important}
 /* while you memorise, the keys lie flush in the page and hardly show; they rise when it is your turn */
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .kform[hidden]:not(:has(~#z)) :is(.kpad button,.btn){color:color-mix(in srgb,var(--muted) 34%,var(--bg))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 45%,transparent)!important;transform:translateY(3px)!important}
 /* a tool that is switched on (Notes) is an ink key */
