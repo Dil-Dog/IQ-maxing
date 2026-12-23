@@ -41,7 +41,10 @@ function drawBig() {
     <div class="bct"></div>${s.rating || s.hist.length < VD_RECENT ? "" : `<p class="bck">Thin line: every round. Bold line: the middle of five.</p>`}${r.all.length > 1 ? `<div class="psel">${r.all.map((x, j) => `<button data-s="${j}" aria-pressed="${j === i}">${x.label}</button>`).join("")}</div>` : ""}
     <dl>${s.best == null ? "" : cell(s.rating ? "Highest" : "Best", short(s.best))}${cell("Last", short(s.hist[s.hist.length - 1][1]))}${cell("Rounds", s.plays)}</dl>
     <button class="playgame" data-play="${g.id}">Play ${g.name}</button>`;
-  bigTrace(box.querySelector(".bct"), g, s, f);
+  // drawn to the panel's width, and again whenever that changes (the page settles, the phone turns)
+  const el = box.querySelector(".bct"); let w = 0;
+  const fit = () => { if (el.clientWidth && el.clientWidth !== w) { w = el.clientWidth; bigTrace(el, g, s, f); } };
+  fit(); new ResizeObserver(fit).observe(el);
 }
 // a line through the points: straight between real scores, soft for the middles (it never runs past one of them)
 const bigPath = (p, soft) => !soft ? "M" + p.map(q => q.map(c => c.toFixed(1)).join(" ")).join("L") : p.map((q, i) => { if (!i) return `M${q[0].toFixed(1)} ${q[1].toFixed(1)}`; const o = p[i - 1], m = ((o[0] + q[0]) / 2).toFixed(1); return `C${m} ${o[1].toFixed(1)} ${m} ${q[1].toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; }).join("");

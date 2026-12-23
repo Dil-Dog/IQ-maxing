@@ -15,7 +15,7 @@
     $("#app").innerHTML = App.header() + `<div class="gbar tabhead"><h2>Progress</h2>${gearKey()}</div>
       <section class="prog lab${total ? "" : " fresh"}">${statueTop()}<div class="answer"><h3>${head}</h3><p>${text}</p>${total ? "" : `<button class="firstplay" data-play="${next.id}">Play ${next.name}</button>`}</div>
       ${skillTiles(rs, total)}${total ? bigChartHtml(rs) + percentilesHtml() + activityHtml(total) : ""}</section>`;
-    applyTheme(); enter(); drawBig(); requestAnimationFrame(drawBig); /* again once the page has its final width */ const pick = $(".bigc select"); if (pick) pick.onchange = () => { BIG.id = pick.value; BIG.i = null; drawBig(); SFX.p("ui.pick"); };
+    applyTheme(); enter(); drawBig(); const pick = $(".bigc select"); if (pick) pick.onchange = () => { BIG.id = pick.value; BIG.i = null; drawBig(); SFX.p("ui.pick"); };
     SisyArt.fill($(".sisy.free"), Math.min(7, daysThisWeek()));
     if (pendingNorms) { pendingNorms = false; const n = document.getElementById("norms"); if (n) setTimeout(() => n.scrollIntoView(), 60); }
     $("#app").onclick = e => {
@@ -28,8 +28,6 @@
     };
   }
   renderProgress = function () { return greek() ? greekPage.apply(this, arguments) : labPage(); };
-  let w = innerWidth;
-  addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; drawBig(); } });
   // changing the look while Progress is open draws the right page for it
   new MutationObserver(() => { const p = document.querySelector("section.prog"); if (p && p.classList.contains("lab") === greek()) renderProgress(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-skin"] });
 })();
