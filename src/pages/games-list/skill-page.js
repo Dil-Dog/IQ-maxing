@@ -1,16 +1,25 @@
 /* ABOUT THIS FILE
-   One skill's page: its games as big rows, each with the best score and a small chart of its rounds (round-trace.js).
-   The arrow after a name says the row starts the game. Listed by games-list.js.
+   One skill's page: its games as big rows. A row's upper half starts the game: its drawing, name, verdict and best score.
+   Its lower half is the line of its rounds (round-trace.js); a tap there folds out the rest: rounds, usual range and last round.
+   Listed by games-list.js.
 */
 @include pages/games-list/round-trace.js
 const PLAY_ARW = `<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
-function skillRow(g) {
-  const f = rowFacts(g), r = gameReport(g), t = r.rating || !f.st ? r : { ...r, s: { ...f.st } }; // a game with a rating shows the rating, not one mode's rounds
-  const say = r.v === "up" ? ` <em>clearly up</em>` : r.v === "down" ? ` <em class="dn">down</em>` : ""; // the same verdict as on Progress
-  return `<button class="grow big" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}${PLAY_ARW}</b><small>${roundsTxt(f.plays)}${say}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.st && rtHasBest(f.st, r) ? `<i class="ring" aria-hidden="true"></i>` : ""}${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}${roundTrace(g, t)}</button>`;
+function skillRow(g, i) {
+  const f = rowFacts(g), r = gameReport(g), s = r.rating || !f.st ? r.s : r.all.find(x => x.hist === f.st.hist) || r.s; // a game with a rating shows the rating, not one mode's rounds
+  const v = !s ? null : r.rating ? null : vdOf(g, s), say = v && v.v === "up" ? `<em>${trArw(true)}Clearly up</em>` : v && v.v === "down" ? `<em class="dn">${trArw(false)}Down</em>` : f.plays ? v && v.v === "wait" ? `${v.need} more to see a trend` : v ? roundsTxt(f.plays) : r.gain ? `${r.gain > 0 ? "+" : "−"}${Math.abs(r.gain)} in 30 days` : "" : "Not played yet";
+  const head = `<button class="grow big" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}${PLAY_ARW}</b><small>${say}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  if (!s) return `<div class="skrow empty">${head}</div>`;
+  const last = s.hist[s.hist.length - 1][1], band = vdBand(g, s), cell = (n, w) => `<span><small>${n}</small><b>${w}</b></span>`;
+  return `<div class="skrow">${head}<button class="sktr" aria-expanded="false" aria-label="${g.name}: rounds, usual range and last round">${moveTrace(g, s, { now: `<i>now</i> ${rtNum(g, s.rating ? last : vdUsual(g, s))}`, usual: "usual" })}<svg class="chev" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button>
+    <div class="skx" hidden>${v && v.v === "level" ? "" : cell("Rounds", f.plays)}${band ? cell("Usual before", rtBand(g, band)) : ""}${cell("Last round", rtNum(g, last, true))}</div></div>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".skrow .sktr"); if (!b) return;
+  const x = b.nextElementSibling, on = x.hidden; x.hidden = !on; b.setAttribute("aria-expanded", on); SFX.p(on ? "ui.more" : "ui.less");
+});
 function skillPage(k) {
   const c = catOf(k) || CATS[0], gs = GAMES.filter(g => g.cat === c.k), n = skillWeek(c.k);
   return `<div class="gbar lhd"><button type="button" class="back" data-tab="games" aria-label="All games">←</button><h2>${c.name}</h2>${gearKey()}</div>${skillKeys("data-skill", c.k)}
-    <p class="sksub">${c.sub}<span>${n ? roundsTxt(n) : "No rounds"} this week</span></p>${gs.some(g => rowFacts(g).plays) ? rtKey : ""}<div class="rows sk n${gs.length}">${gs.map(skillRow).join("")}</div>`;
+    <p class="sksub">${c.sub}<span>${n ? roundsTxt(n) : "No rounds"} this week</span></p><div class="rows sk n${gs.length}">${gs.map(skillRow).join("")}</div>`;
 }

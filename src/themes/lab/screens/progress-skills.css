@@ -1,0 +1,45 @@
+/* ABOUT THIS FILE
+   Progress, the six skills (pages/progress/skill-cards.js): dark cards for what clearly moved, a quiet strip for the rest.
+   Listed by progress.css. Only used outside the Greek look. The small line itself is styled in move-trace.css.
+*/
+html:not([data-skin="greek"]) .prog.lab .sktop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 32px}
+html:not([data-skin="greek"]) .prog.lab .skcard{--ink:var(--tile-ink);--muted:var(--tile-muted);--gain:#3CCB87;--panel:var(--tile);--band:rgba(255,255,255,.13);position:relative;display:grid;grid-template:28px 17px auto 64px/minmax(0,1fr);box-sizing:border-box;padding:14px 16px 16px;border-radius:var(--r);background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+html:not([data-skin="greek"]) .prog.lab .skcard:active{filter:brightness(1.15)}
+html:not([data-skin="greek"]) .prog.lab .skcard.wide{grid-column:1/-1;grid-template-rows:28px 17px auto 72px}
+html:not([data-skin="greek"]) .prog.lab .skname{display:flex;align-items:center;gap:10px;min-width:0}
+html:not([data-skin="greek"]) .prog.lab .skname .cico{flex:none;width:24px;height:24px}
+html:not([data-skin="greek"]) .prog.lab .skname b{font:900 17px/28px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .skcard small{font-size:13px;line-height:17px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* before, and now */
+html:not([data-skin="greek"]) .prog.lab .scv{display:flex;align-items:baseline;gap:8px;margin:14px 0 12px;white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .scv i{font:800 22px/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .scv b{font:900 44px/.8 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;font-feature-settings:"tnum"}
+html:not([data-skin="greek"]) .prog.lab .skto{flex:none;align-self:center;width:18px;height:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .scv em{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:15px;font-weight:600;color:var(--gain)}
+html:not([data-skin="greek"]) .prog.lab .down .scv em{color:#FF7478}
+html:not([data-skin="greek"]) .prog.lab .scv .trarw{width:11px;height:11px}
+/* two in a row: the same card, closer */
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide){padding:12px 12px 14px;grid-template-rows:28px 17px auto 52px}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .skname{gap:8px}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .skname b{font-size:15px;font-variation-settings:"wdth" 108}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .scv{gap:6px;margin:12px 0}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .scv i{font-size:15px}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .scv b{font-size:30px;font-variation-settings:"wdth" 112}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .skto{width:13px;height:10px}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .scv em{position:absolute;right:12px;top:16px;font-size:0;gap:0}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide).long .scv b{font-size:22px}
+html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .mvt{--gut:30px}
+/* the rest: one strip of small keys */
+html:not([data-skin="greek"]) .prog.lab .skrest{grid-column:1/-1;padding:12px 4px 4px;border-radius:var(--r);background:var(--panel)}
+html:not([data-skin="greek"]) .prog.lab .skrest h4{margin:0 12px;font-size:13px;line-height:18px;font-weight:600;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .skrest>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+html:not([data-skin="greek"]) .prog.lab .skrest a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:64px;border-radius:var(--r-in);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+html:not([data-skin="greek"]) .prog.lab .skrest a:active{background:var(--panel2)}
+html:not([data-skin="greek"]) .prog.lab .skrest .cico{width:26px;height:26px}
+html:not([data-skin="greek"]) .prog.lab .skrest b{font-size:13px;line-height:16px;font-weight:600;letter-spacing:-.01em}
+html:not([data-skin="greek"]) .prog.lab .skrest .n6 b{font-size:min(12px,3.15vw)}
+/* one or two: name beside its picture, from the left */
+html:not([data-skin="greek"]) .prog.lab .skrest .n1,html:not([data-skin="greek"]) .prog.lab .skrest .n2{justify-content:start;grid-auto-columns:max-content;gap:12px}
+html:not([data-skin="greek"]) .prog.lab .skrest :is(.n1,.n2) a{grid-auto-flow:column;align-items:center;gap:10px;min-height:48px;padding:0 12px}
+/* the narrowest phones: a card in a pair shows only the score now */
+@media (max-width:359px){html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) :is(.scv i,.skto){display:none}html:not([data-skin="greek"]) .prog.lab .skcard:not(.wide) .skname b{font-size:13px}html:not([data-skin="greek"]) .prog.lab .skrest b{font-size:11px}}

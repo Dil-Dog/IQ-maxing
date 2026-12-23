@@ -12,15 +12,15 @@
 html[data-theme=dark] .tp.lab{--b:#0E0E11;--i:#F4F4F6;--t:#2C2C33;--w:#1C1C21;--d:#8A8A93}
 .tp.lab text{font-family:var(--lab-wide,"Archivo",sans-serif);font-variation-settings:"wdth" 125;font-weight:900;fill:var(--i)}
 .tp.lab .bg{fill:var(--b)}.tp.lab .ti{fill:var(--t)}.tp.lab .ac{fill:var(--red)}.tp.lab .br{fill:var(--w)}
-.tp.lab :is(.pl,.tb){fill:var(--d)}.tp.lab .ob{stroke:var(--d);stroke-width:.6}
+.tp.lab .tb{fill:var(--d)}.tp.lab .pl{fill:var(--i)}.tp.lab .ob{stroke:var(--d);stroke-width:.6}.tp.lab .mo{fill:var(--b);stroke:var(--d);stroke-width:.7}
 .tp.lab .hk{fill:var(--i);stroke:var(--w);stroke-width:1.5}.tp.lab .hi{fill:var(--w)}
 html[data-skin=greek] .tp.lab .ac{fill:#E5242C}
-/* Greek: a temple under a blue sky, green tiles and slate ones */
+/* Greek: ruins under a blue sky, and six bright green tiles */
 .tp.greek{--b:#EEF3F7;--i:#1E2A36;--w:#FFF;--d:#55636F}
 html[data-theme=dark] .tp.greek{--b:#101A28;--i:#EEF3F7;--w:#1A2635;--d:#9DB0C2}
 .tp.greek text{font-family:"Cinzel",Georgia,serif;font-weight:800;fill:var(--i)}
 .tp.greek .t2{font-size:16px;letter-spacing:0;fill:#fff}
 .tp.greek .bg{fill:var(--b)}.tp.greek .br{fill:var(--w)}.tp.greek .tb{fill:var(--d)}
 .tp .sk{fill:#5E9CC8}.tp .m1{fill:#47789E}.tp .gr{fill:#7FA043}.tp .mb{fill:#F4EEDD}.tp .ms{fill:#D3C7A8}
-.tp .mg{fill:#3F7D2B}.tp .st{fill:#4B5866}.tp .bl{fill:#A9CDF2}
+.tp .mg{fill:#3C9A2E}.tp .mh{fill:#4FA93C}.tp .mf{fill:#2B6E20}.tp .bk{fill:#1F5FBF}
 .tp .ky{stroke:#fff;stroke-width:1.2;stroke-dasharray:1.4 1.4;stroke-linecap:butt;opacity:.55}

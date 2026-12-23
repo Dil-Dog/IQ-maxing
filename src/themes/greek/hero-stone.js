@@ -13,5 +13,5 @@ function HeroStone(on) {
   if (heroFlat === on) return;
   heroFlat = on;
   if (on && !goldCrown.done) { goldCrown.done = true; document.documentElement.style.setProperty("--crown-gold", goldCrown()); }
-  document.querySelectorAll("svg.hart").forEach(old => { const id = (old.getAttribute("class").match(/\bha-(\w+)/) || [])[1], art = id && heroArt(id); if (art) old.outerHTML = art; });
+  document.querySelectorAll("svg.hart").forEach(old => { const id = (old.getAttribute("class").match(/\bha-(\w+)/) || [])[1], art = id && heroArt(id); if (art) old.outerHTML = art.replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="${old.getAttribute("viewBox")}" preserveAspectRatio="${old.getAttribute("preserveAspectRatio")}"`); }); // a cut-out keeps its cut (row-art.js)
 }

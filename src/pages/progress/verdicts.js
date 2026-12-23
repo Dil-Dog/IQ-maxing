@@ -20,6 +20,14 @@ function vdOf(g, s) {
 }
 // where a line of moving middles starts: at its first full five, and past the first 3 rounds ever as long as enough line is left
 const vdStart = n => n >= VD_NEED ? VD_SKIP + VD_RECENT - 1 : Math.min(n - 1, VD_RECENT - 1);
+// "usual before": the middle half of the rounds before the last five, [low, high]; null while there is no verdict
+function vdBand(g, s) {
+  if (s.rating || vdOf(g, s).v === "wait") return null;
+  const old = vdRounds(s).slice(-VD_RECENT - VD_USUAL, -VD_RECENT).map(e => e[1]).sort((a, b) => a - b), q = f => old[Math.round((old.length - 1) * f)];
+  return [q(.25), q(.75)];
+}
+// "now", round by round: the middle of the five rounds up to each one. A rating or an old average stands for itself
+const vdMiddles = (g, h, rating) => h.map((e, i) => { const w = h.slice(Math.max(0, i - VD_RECENT + 1), i + 1); return rating || w.some(x => x[2]) ? e[1] : vdMiddle(g, w); });
 // the middle of the last five rounds, always a score that was really made
 const vdUsual = (g, s) => vdMiddle(g, s.hist.slice(-VD_RECENT));
 function vdMiddle(g, hist) {

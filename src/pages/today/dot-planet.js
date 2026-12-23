@@ -46,9 +46,9 @@
       const x0 = Math.cos(la) * Math.sin(lo + rot), y0 = Math.sin(la), z0 = Math.cos(la) * Math.cos(lo + rot);
       const y = y0 * Math.cos(ptilt) - z0 * Math.sin(ptilt), z = y0 * Math.sin(ptilt) + z0 * Math.cos(ptilt); if (z < -.05) continue;
       const L = LAND[i]; if (!L && S < 60 && i % 2) continue;
-      const tl = col.tod, lam = Math.max(0, x0 * tl.L[0] + y * tl.L[1] + z * tl.L[2]), lit = tl.amb + (1 - tl.amb) * lam;
+      const tl = col.tod, lam = Math.max(0, x0 * tl.L[0] + y * tl.L[1] + z * tl.L[2]), m = tl.dark ? lam : 1 - lam; // like print: on a light page the shaded side has the big dark dots, on a black page the lit side has the big bright ones
       const inside = fill > Math.hypot(x0, y) * R;
-      g.fillStyle = inside ? `rgba(255,255,255,${L ? .5 + .5 * z : .1 + .26 * z})` : hex(tl.ink, L ? (.2 + .8 * lit) * (.6 + .4 * z) : (.08 + .22 * lit) * (.6 + .4 * z)); g.beginPath(); g.arc(C + x0 * R, C - y * R, S * (L ? .012 : .0075) * sc * (.6 + .4 * z) * 1.4, 0, 7); g.fill(); }
+      g.fillStyle = inside ? `rgba(255,255,255,${L ? .5 + .5 * z : .1 + .26 * z})` : tl.dot(lam, L ? .34 + .66 * m : .14 + .38 * m); g.beginPath(); g.arc(C + x0 * R, C - y * R, S * (inside ? (L ? .0104 : .0065) : L ? .0072 + .0072 * m : .0038 + .0042 * m) * (.55 + .45 * z), 0, 7); g.fill(); }
     layer(true);
   }
   const size = (cv, S) => { cv._s = S; cv._dpr = Math.min(3, devicePixelRatio || 1); cv.width = S * cv._dpr; cv.height = S * cv._dpr; cv.style.width = cv.style.height = S + "px"; };
