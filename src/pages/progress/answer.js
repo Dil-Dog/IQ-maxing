@@ -11,22 +11,28 @@ function statueTop() {
 }
 function answerText(rs) {
   const k = skillReport(rs), names = l => { const a = l.map(r => `<b>${r.g.name}</b>`); return a.length < 2 ? a.join("") : a.length > 4 ? a.slice(0, 3).join(", ") + ` and ${a.length - 3} more` : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
-  const rule = k.up.length + k.down.length + k.level.length < rs.length ? `<br>A game is rated after ${VD_NEED} rounds in one mode.` : "";
-  if (k.up.length) return [`${plural(k.up.length, "game")} <br>clearly up`, `${names(k.up)} beat your earlier rounds.${k.down.length ? ` ${names(k.down)} ${k.down.length === 1 ? "is" : "are"} down.` : ""}${rule}`];
-  if (k.down.length) return [`${plural(k.down.length, "game")} <br>down`, `${names(k.down)} fell below your earlier rounds.${rule}`];
-  if (k.level.length) return ["All steady", "No game has moved beyond your normal ups and downs." + rule];
+  if (k.up.length) return [`${plural(k.up.length, "game")} <br>clearly up`, `${names(k.up)} beat your earlier rounds.${k.down.length ? ` ${names(k.down)} ${k.down.length === 1 ? "is" : "are"} down.` : ""}`];
+  if (k.down.length) return [`${plural(k.down.length, "game")} <br>down`, `${names(k.down)} fell below your earlier rounds.`];
+  if (k.level.length) return ["All steady", "No game has moved beyond your normal ups and downs."];
   return ["Still learning <br>your usual", `${VD_NEED} rounds of one game in one mode sets it. After that, this page says when you clearly improve.`];
 }
-// a skill in one word, then how many of its games have enough rounds to be judged
-function skillVerdict(k, n) {
-  const up = k.up.length, down = k.down.length, rated = up + down + k.level.length;
-  if (!rated && k.new === n) return ["", "Not played", plural(n, "game")];
-  return [up ? "up" : down ? "down" : "", up ? plural(up, "game") + " up" : down ? plural(down, "game") + " down" : rated ? "Steady" : "Too early", up && down ? `${down} down` : `${rated} of ${n} rated`];
+// a skill in one word, then one dot per game: an arrow has moved, a full dot is steady, an open one needs more rounds
+const skillState = rs => { const k = skillReport(rs); return { up: k.up.length, down: k.down.length, level: k.level.length, open: rs.length - k.up.length - k.down.length - k.level.length, unplayed: rs.every(r => !r.s) }; };
+function skillVerdict(k) {
+  if (k.up && k.down) return ["up", `${k.up} up, ${k.down} down`];
+  if (k.up || k.down) return k.up ? ["up", plural(k.up, "game") + " up"] : ["down", plural(k.down, "game") + " down"];
+  return ["", k.level ? "Steady" : k.unplayed ? "Not played" : "Too early"];
 }
+function skillPips(k) {
+  const pip = (n, html) => html.repeat(n);
+  return `<span class="gpips" role="img" aria-label="${[k.up && k.up + " up", k.down && k.down + " down", k.level && k.level + " steady", k.open && k.open + (k.open === 1 ? " needs" : " need") + " more rounds"].filter(Boolean).join(", ")}">${pip(k.up, trArw(true)) + pip(k.down, trArw(false)) + pip(k.level, "<i></i>") + pip(k.open, '<i class="o"></i>')}</span>`;
+}
+// skills that moved come first
 function skillTiles(rs, total) {
-  return `<div class="sktop">${CATS.map(c => {
-    const mine = rs.filter(r => r.g.cat === c.k), n = mine.length, k = { ...skillReport(mine), new: mine.filter(r => !r.s).length };
-    const [cls, say, rest] = total ? skillVerdict(k, n) : ["", "", plural(n, "game")];
-    return `<a class="sktile ${cls}" ${total ? `data-jump="skillrows-${c.k}" href="#progress"` : `href="#skill-${c.k}"`}>${catIco(c.k)}<b>${c.name}</b>${say ? `<em>${cls ? trArw(cls === "up") : ""}${say}</em>` : ""}<small>${rest}</small></a>`;
-  }).join("")}</div>`;
+  const all = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return { c, n: mine.length, k: skillState(mine) }; });
+  if (total) all.sort((a, b) => (b.k.up > 0) - (a.k.up > 0) || (b.k.down > 0) - (a.k.down > 0));
+  return `<div class="sktop">${all.map(({ c, n, k }) => {
+    const [cls, say] = total ? skillVerdict(k) : ["", ""];
+    return `<a class="sktile ${cls}" ${total ? `data-jump="skillrows-${c.k}" href="#progress"` : `href="#skill-${c.k}"`}>${catIco(c.k)}<b>${c.name}</b>${total ? `<em>${say}</em>${skillPips(k)}` : `<small>${plural(n, "game")}</small>`}</a>`;
+  }).join("")}</div>${total && all.some(x => x.k.open) ? `<p class="pipkey"><span class="gpips"><i></i></span>steady<span class="gpips"><i class="o"></i></span>needs more rounds</p>` : ""}`;
 }

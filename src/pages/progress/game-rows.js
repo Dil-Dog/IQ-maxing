@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Progress, every game as one row: icon, name, its smoothed line (trendPath, games-list/round-trace.js), usual score and
+   Progress, every game as one row: icon, name, its line (miniTrace, games-list/round-trace.js), usual score and
    how far that is from earlier rounds. Games that clearly changed come first, under "Clearly up" or "Down"; the rest is folded by skill. Tapping a row opens its chart with Best, Last, Rounds and the mode buttons.
    A part of progress-lab.js.
 */
@@ -18,10 +18,15 @@ function gameRowHtml(r) {
   const say = r.stale ? `<em>${day}</em>` : r.v === "up" ? `<em class="up">${rush}${vdGap(g, r)}</em>` : r.v === "down" ? `<em class="down">${rush}${vdGap(g, r)}</em>` : r.v === "level" ? `<em>${rush}steady</em>` : r.v === "wait" ? `<em>${r.need} more round${r.need === 1 ? "" : "s"}</em>` : "";
   return `<div class="prow${r.stale ? " stale" : ""}" data-row="${g.id}" data-si="${r.all.indexOf(s)}"><button class="prhead" aria-expanded="false"><span class="gi">${gameIco(g.id)}</span><span class="nm"><b>${g.name}</b><small>${sub[0].toUpperCase() + sub.slice(1)}</small></span>${miniTrace(g, s)}<span class="sc"><b>${val}</b>${say}</span></button><div class="prmore" hidden></div></div>`;
 }
+// a closed skill says where its games stand: "1 up, 2 steady, 1 too early"
+function skillSays(rs) {
+  const k = skillState(rs); if (k.unplayed) return "Not played";
+  return [k.up && `<em class="up">${k.up} up</em>`, k.down && `<em class="down">${k.down} down</em>`, k.level && k.level + " steady", k.open && k.open + " too early"].filter(Boolean).join(", ");
+}
 function gameRowsHtml(rs) {
   const group = (name, l) => l.length ? `<h4>${name}<span>compared with earlier rounds</span></h4><div class="rowpanel">${l.map(gameRowHtml).join("")}</div>` : "";
   const first = group("Clearly up", rs.filter(r => r.v === "up")) + group("Down", rs.filter(r => r.v === "down"));
-  const folds = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return `<div class="skfold" id="skillrows-${c.k}"><button class="skhead" aria-expanded="false">${catIco(c.k)}<b>${c.name}</b><span>${plural(mine.length, "game")}</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="skrows" hidden>${mine.map(gameRowHtml).join("")}</div></div>`; }).join("");
+  const folds = CATS.map(c => { const mine = rs.filter(r => r.g.cat === c.k); return `<div class="skfold" id="skillrows-${c.k}"><button class="skhead" aria-expanded="false">${catIco(c.k)}<b>${c.name}</b><span>${skillSays(mine)}</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="skrows" hidden>${mine.map(gameRowHtml).join("")}</div></div>`; }).join("");
   return `<section class="everyg"><h3>Every game</h3><p class="cap">The score is the middle of your last five rounds.</p>${first}${first ? "<h4>By skill</h4>" : ""}<div class="rowpanel">${folds}</div></section>`;
 }
 function toggleSkill(fold, on = fold.querySelector(".skrows").hidden) {
