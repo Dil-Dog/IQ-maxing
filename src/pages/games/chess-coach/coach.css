@@ -80,11 +80,11 @@
 .ccbwrap>.board:only-child{grid-column:1/-1}
 .cc .board{width:100%;max-width:none}
 /* the letters and numbers sit on the board's frame, where no piece can cover them */
-.cc .ccbwrap>.board{border-width:14px;overflow:visible}
-.cc .sq .coord{color:#C9C9D1;opacity:1;font-size:10px;line-height:14px;text-align:center;pointer-events:none}
-.cc .sq .coord.f{left:0;right:0;bottom:-14px}
-.cc .sq .coord.r{left:-14px;width:14px;top:calc(50% - 7px)}
-html[data-skin] .cc .sq .coord{color:#2A2419}
+.cc .ccbwrap>.board,html[data-skin] .stage>.board{border-width:14px;overflow:visible}.ccevt{display:none}
+.cc .sq .coord,.stage>.board .coord{color:#C9C9D1;opacity:1;font-size:10px;line-height:14px;text-align:center;pointer-events:none}
+.cc .sq .coord.f,.stage>.board .coord.f{left:0;right:0;bottom:-14px}
+.cc .sq .coord.r,.stage>.board .coord.r{left:-14px;width:14px;top:calc(50% - 7px)}
+html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 @media (max-width:699px){.cc .ccbwrap{margin:0 -8px}}
 .ccevbar{border-radius:5px;background:#16161A;position:relative;overflow:hidden;border:1px solid var(--line)}
 .ccevbar i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#F4F4F5;transition:height .5s cubic-bezier(.2,.8,.2,1)}

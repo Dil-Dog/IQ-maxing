@@ -22,14 +22,14 @@
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="turn" id="trT"></span><span class="clk" id="clkT"></span></div>
-        <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
+        <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><span class="ccevt" id="ccevt">Even</span><div class="ccpromo" id="ccpromo" hidden></div></div>
         <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="turn" id="trM"></span><span class="clk" id="clkM"></span></div>
         <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
           <div class="ccmoves" id="ccmv"></div></div>
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("long", txt.textContent.length > 150); const mv = $("#ccmv", stage); mv.scrollTop = mv.scrollHeight; };
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("long", txt.textContent.length > 150); co.classList.toggle("short", txt.textContent.length <= 90); const mv = $("#ccmv", stage); mv.scrollTop = mv.scrollHeight; };
       const hist = () => fens.slice(0, -1);
       const save = () => { G0.moves = game.history({ verbose: true }).map(ccUci); const mt = G0.mt || (G0.mt = []); if (mt.length > G0.moves.length) mt.length = G0.moves.length; while (mt.length < G0.moves.length) mt.push(Date.now()); G0.ts = Date.now(); Store.saveLocal(); };
       const turn = () => game.turn();
@@ -89,7 +89,7 @@
       }
       if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
-        const w = ccWin(ccCp(scoreYou)) + "%", i = $("#ccev i", stage); i.style.height = w; i.style.setProperty("--ev", w);
+        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); $("#ccevt", stage).textContent = ccEvWords(p); i.style.height = w; i.style.setProperty("--ev", w);
       }
 
       // ---------- coach: analyse your position in the background ----------

@@ -3,20 +3,23 @@
    on the squares; who stands better is a thin bar under it. Below, one panel holds the coach's words and the list of moves.
    A part of chess.css, which lists it. Layout for both themes is in pages/games/chess-coach/play-screen.css.
 */
-/* ---- every chess board: thin frame, letters and numbers in the corners of the squares ---- */
-html:not([data-skin="greek"]) .cc .ccbwrap{grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding-left:0!important}
-html:not([data-skin="greek"]) .cc .ccbwrap>.board{grid-column:1;border-width:3px;border-radius:10px;overflow:hidden;margin:0 auto}
-html:not([data-skin="greek"]) .cc .sq .coord{font:600 10px/1 var(--f-body);width:auto}
-html:not([data-skin="greek"]) .cc .sq.l .coord{color:#6A6A75}html:not([data-skin="greek"]) .cc .sq.d .coord{color:#26262C}
-html[data-theme="dark"]:not([data-skin="greek"]) .cc .sq.l .coord{color:#3E3E46}html[data-theme="dark"]:not([data-skin="greek"]) .cc .sq.d .coord{color:#E4E4EA}
-html:not([data-skin="greek"]) .cc .sq .coord.f{left:auto;right:3px;bottom:3px}
-html:not([data-skin="greek"]) .cc .sq .coord.r{left:3px;top:3px}
-/* who stands better: your pieces' color from the left, a notch at even */
-html:not([data-skin="greek"]) .cc .ccevbar{order:1;height:8px;box-sizing:border-box;border:1px solid #17171B;border-radius:4px;background:#17171B}
+/* ---- every chess board (Mate Finder's too): thin frame, its letters under it and its numbers in a narrow column left of it, so no piece meets them ---- */
+html:not([data-skin="greek"]) .cc .ccbwrap{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:0 0 0 14px;padding-left:0!important}
+html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-width:3px;border-radius:10px;overflow:visible;background:#16161A}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{background:#2A2A30}
+html:not([data-skin="greek"]) .cc .ccbwrap>.board{grid-column:1/-1;margin:0 auto 15px}
+html:not([data-skin="greek"]) .board .sq:nth-child(1){border-top-left-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(8){border-top-right-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(57){border-bottom-left-radius:7px}html:not([data-skin="greek"]) .board .sq:nth-child(64){border-bottom-right-radius:7px}
+html:not([data-skin="greek"]) .board .sq::before{border-radius:inherit}
+html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:500 11px/12px var(--f-body);color:var(--muted);opacity:1}
+html:not([data-skin="greek"]) .board .sq .coord.f{left:0;right:0;bottom:-19px;text-align:center}
+html:not([data-skin="greek"]) .board .sq .coord.r{left:-17px;top:calc(50% - 6px);width:10px;text-align:left}
+/* who stands better: your pieces' color from the left, a gray mark at even, and the same in two words */
+html:not([data-skin="greek"]) .cc .ccevbar{order:1;margin-left:-14px;height:8px;box-sizing:border-box;border:1px solid #17171B;border-radius:4px;background:#17171B}
 html:not([data-skin="greek"]) .cc .ccevbar i{top:0;bottom:0;right:auto;width:var(--ev,50%);height:100%!important;background:#FFF;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 html:not([data-skin="greek"]) .cc .ccevbar.b{background:#FFF}html:not([data-skin="greek"]) .cc .ccevbar.b i{background:#17171B}
 html[data-theme="dark"]:not([data-skin="greek"]) .cc .ccevbar{border-color:#6A6A75}
-html:not([data-skin="greek"]) .cc .ccevbar::after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--red)}
+html:not([data-skin="greek"]) .cc .ccevbar::after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#8C8C96}
+html:not([data-skin="greek"]) .cc .ccevt{display:block;order:2;min-width:86px;text-align:right;font:500 13px/16px var(--f-body);color:var(--muted);white-space:nowrap}
 /* ---- the players ---- */
 html:not([data-skin="greek"]) .cc-play .ccbar{padding:2px 0;min-height:44px;box-sizing:border-box}
 html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-size:15px}
@@ -34,6 +37,7 @@ html:not([data-skin="greek"]) .cc-play .ccoach{padding:12px 0!important;min-heig
 html:not([data-skin="greek"]) .cc-play .ccoach-av{width:40px;height:40px;flex:none}
 html:not([data-skin="greek"]) .cc-play .ccoach .ctxt{min-height:40px;display:flex;flex-direction:column;justify-content:center;padding-right:40px}
 html:not([data-skin="greek"]) .cc-play .ccoach p{font-size:17px;line-height:1.35;text-wrap:pretty}
+html:not([data-skin="greek"]) .cc-play .ccpanel:has(.none) .ccmoves{visibility:hidden}
 /* the speaker: level with the coach's face, its drawing on the panel's own right edge */
 html:not([data-skin="greek"]) .cc-play .vtgl,html:not([data-skin="greek"]) .cc-play .ccoach.alert .vtgl{top:10px;right:-13px}
 html:not([data-skin="greek"]) .cc-play .ccoach .row:not(:empty){margin-right:-40px}
@@ -43,12 +47,19 @@ html:not([data-skin="greek"]) .cc-play .ccmoves .now{font-weight:700}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccpanel{flex:1 1 auto}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccmoves{margin:0;padding:8px 0;min-height:24px;box-sizing:content-box}
 }
-/* a tall phone: moves in two columns, the newest always in view */
+/* a tall phone: the coach's words have the room, and the last few moves stand in two columns on the panel's bottom edge */
 @media (max-width:699px) and (min-height:761px){
-html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccmoves{flex:1 1 0px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;overflow-y:auto;white-space:nowrap}
+html:not([data-skin="greek"]) .cc-play .ccoach.short p{font-size:22px;line-height:1.3;letter-spacing:-.01em}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccoach{flex:1 0 auto;align-items:center}
+html:not([data-skin="greek"]) .cc-play .ccpanel:not(:has(.none)) .ccoach{border-bottom:1px solid var(--line)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccmoves{flex:0 0 auto;max-height:48px;margin:8px 0 12px;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start;overflow-y:auto;white-space:nowrap}
 html:not([data-skin="greek"]) .cc-play .ccmoves>span:not(.none){display:grid;grid-template-columns:28px 1fr 1fr;gap:4px}
-html:not([data-skin="greek"]) .cc-play .ccmoves>.none{grid-column:1/-1}
 html:not([data-skin="greek"]) .cc-play .ccmoves em{margin:0}
+/* a lot to say: smaller words and one line of moves, so the board keeps its size; a question hides the list */
+html:not([data-skin="greek"]) .cc-play .ccoach.long p{font-size:15px}html:not([data-skin="greek"]) .cc-play .ccpanel:has(.none) .ccmoves{display:none!important}
+html:not([data-skin="greek"]) .cc-play .ccoach:not(.long,.alert) .vtgl{top:calc(50% - 22px)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccoach:is(.long,.alert){align-items:flex-start}html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccpanel:has(.alert){justify-content:center}html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccoach.alert{flex:none}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccoach.long+.ccmoves{max-height:24px}html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(.help) .cc-play .ccoach.alert+.ccmoves{display:none}html:not([data-skin="greek"]) .cc-play .ccpanel:has(.alert) .ccoach{border-bottom:0!important}
 }
 /* ---- the keys: help on the left; ending the game stands apart and quieter ---- */
 html:not([data-skin="greek"]) .cc-play .ccib{border:0;box-shadow:none}
@@ -58,6 +69,8 @@ html:not([data-skin="greek"]) .cc-play:not(.rk) .ccbtns{grid-auto-flow:row;grid-
 html:not([data-skin="greek"]) .cc-play .ccib.arm{background:var(--bad)!important}
 /* short phones: smaller words, one line of moves. While the coach asks "take it back?", only the two answers are keys, so the board keeps its size */
 @media (max-height:760px){
+/* the line for the moves is kept from the start, so the board never changes size; until then the words sit in the middle */
+html:not([data-skin="greek"]) .cc-play .ccpanel:has(.none) .ccoach{position:relative;top:14px}@media (max-height:620px){html:not([data-skin="greek"]) .cc-play .ccpanel:has(.none) .ccoach{top:0}}
 html:not([data-skin="greek"]) .cc-play:has(.ccoach.alert) .ccbtns{display:none}
 html:not([data-skin="greek"]) .cc-play .ccoach{padding:8px 0!important}html:not([data-skin="greek"]) .cc-play .ccoach p{font-size:15px}
 html:not([data-skin="greek"]) .cc-play .vtgl,html:not([data-skin="greek"]) .cc-play .ccoach.alert .vtgl{top:6px}

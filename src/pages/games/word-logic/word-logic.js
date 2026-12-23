@@ -9,7 +9,7 @@ for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map
 G({
   id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
   blurb: "Word analogies and odd-one-out puzzles. The words get rarer and the links subtler as you improve.",
-  how: "Analogies: A is to B as C is to what? Odd one out: tap the word that doesn't belong. 12 questions. Two right in a row moves you up a tier, and harder tiers score more.",
+  how: "Analogies: A is to B as C is to what? Odd one out: tap the word that doesn't belong. 12 questions. Two right in a row moves you up a level, and higher levels score more.",
   modes: [{ k: "analogy", label: "Analogies" }, { k: "odd", label: "Odd one out" }],
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
@@ -18,11 +18,11 @@ G({
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     stage.innerHTML = `<div class="status" id="vs"></div><div class="vq" id="vq"></div><div class="vopts${odd ? " odd" : ""}" id="vo"></div><div class="explain" id="ve"></div>`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
-    const pips = () => `<span class="tiers" aria-label="Tier ${tier} of 3">${[1, 2, 3].map(k => `<i class="${k <= tier ? "on" : ""}"></i>`).join("")}</span>`;
+    const pips = () => `· level ${tier}`;
     function next() {
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
-        ctx.done(pts, `${right} of 12 correct · reached tier ${peak}`); return;
+        ctx.done(pts, `${right} of 12 correct · reached level ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
