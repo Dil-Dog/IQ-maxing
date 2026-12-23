@@ -2,9 +2,10 @@
    Matrix: the nine tiles stand in the question's display, under its message strip. After an answer they move over a little and
    every row stands on a strip that ends in a tag with the row's rule (pages/games/matrix-rule.js); the last row's is green. A part of play.css, which lists it.
 */
+/* shapes are graphite, so the one accent is the missing tile. Where color is the rule: graphite, blue, amber, the same in the grid and the answers */
+html[data-scr="game"] .stage:has(>.mxbox) :is(.mx,.opts){--c1:#17171B;--c2:#2A66D9;--c3:#E39A22}html[data-theme="dark"][data-scr="game"] .stage:has(>.mxbox) :is(.mx,.opts){--c1:#F4F4F6;--c2:#6C9BF5}
 html[data-scr="game"]:not(#m) .stage>.mxbox{min-height:0;flex:none;max-width:none}
-html[data-scr="game"] .stage .mxbox>.mx{--c1:#17171B;--c2:#2A66D9;--c3:#E39A22;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;box-sizing:border-box;width:auto!important;max-width:none;height:min(100vw - 56px,100dvh - var(--rest,490px));margin:0 -3px;padding:8px 0 0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none}
-html[data-theme="dark"][data-scr="game"] .stage .mxbox>.mx{--c1:#F4F4F6;--c2:#6C9BF5}
+html[data-scr="game"] .stage .mxbox>.mx{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;box-sizing:border-box;width:auto!important;max-width:none;height:min(100vw - 56px,100dvh - var(--rest,490px));margin:0 -3px;padding:8px 0 0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none}
 html .stage .mxbox .tile{aspect-ratio:auto;min-height:0;border-radius:8px;overflow:visible}
 html .stage .mxbox .tile svg{width:100%;height:94%}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q){background:#3A3A44!important}
@@ -18,6 +19,6 @@ html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minm
 .mxbox .mx.told{isolation:isolate;row-gap:12px!important}.mxbox .told .tile{z-index:1}
 .mrule>i{position:absolute;z-index:-1;right:0;top:-4px;bottom:-4px;width:calc(100vw - 48px);border-radius:10px;background:#4B4B57;transform-origin:0 50%}
 .mrule.here{color:#FFF;--c1:#FFF;--c2:#A9C6FF;--c3:#F0AE3C}.mrule.here>i{background:#13804B}html[data-skin="greek"] .mrule>i{background:#5B6F82}html[data-skin="greek"] .mrule.here>i{background:#2F7A22}
-@media (min-width:700px){.mrule>i{width:min(496px,100vw - 48px)}html[data-scr="game"] .stage .mxbox>.mx{height:min(340px,100dvh - 520px)}}
+@media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.mxbox{max-width:440px}.mrule>i{width:422px}html[data-scr="game"] .stage .mxbox>.mx{height:min(340px,100dvh - 520px)}}
 @media (max-height:740px){html[data-scr="game"] .stage .mxbox>.mx{--rest:412px}}
 @media (max-height:620px){html[data-scr="game"] .stage .mxbox>.mx{--rest:324px;gap:5px;padding-top:6px}html[data-scr="game"] .stage .mxbox .tile.q{font-size:26px}.mrule{padding:3px;gap:2px}}

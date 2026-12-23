@@ -10,6 +10,7 @@
 --hole-bg:rgba(0,0,0,.34);--hole-sh:inset 0 3px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}
 html[data-skin="greek"] :is(.qbox,.inkbox){--up-bg:linear-gradient(#F6F2E9,#F6F2E9);--up-bg2:linear-gradient(#C9D2DA,#C9D2DA);--up-ink:#1F2A36;--up-sh:inset 0 2px 0 #FFFDF8,0 5px 0 #A99F8A;--ok-bg:linear-gradient(#2F7A22,#2F7A22);--ok-sh:inset 0 2px 0 #62B64F,0 5px 0 #1D4E14;--no-bg:linear-gradient(#B8322D,#B8322D);--no-sh:inset 0 2px 0 #D8625C,0 5px 0 #701B18;--hole-bg:rgba(0,0,0,.22);--hole-sh:inset 0 3px 0 rgba(0,0,0,.25)}
 .qbox svg[viewBox="0 0 20 20"]{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.qbox,.inkbox){--hole-bg:#121216;--hole-sh:inset 0 0 0 1px #45454F,inset 0 4px 5px #000}
 /* the answer you gave: red, crossed, struck out */
 .qbox s,.qbox .was{color:var(--q-no)!important}.qbox s{text-decoration-thickness:2px}
 .say.no>b s{margin-left:4px}
@@ -28,7 +29,7 @@ html[data-skin="greek"] .flap>.t{background:#F6F2E9}html[data-skin="greek"] .fla
 .cells i{width:var(--w);height:calc(var(--w)*1.2);display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-style:normal;font-size:calc(var(--w)*.66);line-height:1}
 .cells i.f{background:var(--up-bg);box-shadow:var(--up-sh);color:var(--up-ink)}.cells i.cur{box-shadow:inset 0 0 0 2px var(--q-now),var(--hole-sh)}
 .cells i.y{background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.cells i.n{background:var(--no-bg);box-shadow:var(--no-sh);color:#FFF}
-.twice{display:grid;gap:6px;width:100%;justify-items:center}.twice small{display:flex;align-items:center;gap:6px;font:600 13px/18px var(--f-body);letter-spacing:0}.twice small svg{width:13px;height:13px}.twice .ok{color:var(--q-ok)}.twice .no{color:var(--q-no)}
+.twice{display:grid;gap:6px;width:100%;justify-items:center}.twice small{display:flex;align-items:center;gap:6px;font:600 16px/20px var(--f-body);letter-spacing:0}.twice small svg{width:14px;height:14px}.twice .ok{color:var(--q-ok)}.twice .no{color:var(--q-no)}
 .twice .cells{--w:min(60px,calc((min(100vw,520px) - 64px - (min(var(--n),12) - 1)*4px)/min(var(--n),12)));gap:4px}.twice .cells i{height:calc(var(--w)*1.12)}.twice .cells+small{margin-top:12px}
 @media (max-width:699px){
 /* the flap gets a little of the keys' height */

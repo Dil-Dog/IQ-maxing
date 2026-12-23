@@ -12,8 +12,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch button.done{background:non
 /* dark: answers you tap stand a step above the page */
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage :is(.opts,.ropts,.fopts,.vopts,.inkbtns)>button:not(.ok):not(.no){background:var(--panel2)!important}
 /* Matrix */
-/* shapes are graphite, so the one accent on the board is the missing cell. Where color is the rule: graphite, blue, amber */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.mx,.opts){--c1:var(--ink);--c2:#2A66D9;--c3:#E39A22}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage>:is(.mx,.opts){--c2:#6C9BF5}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts{width:100%;max-width:none;flex:1 1 0;min-height:0;max-height:300px;grid-auto-rows:minmax(0,1fr);gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button{aspect-ratio:auto;height:auto;max-height:none;box-sizing:border-box;border-width:2px;border-color:transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.no{border-color:var(--bad)}

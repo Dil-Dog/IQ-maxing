@@ -35,7 +35,7 @@ G({
     df.onsubmit = e => {
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
-      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : "Not quite", ok ? `Next: ${len + 1} digits` : "");
+      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : "Not quite", ok ? `Next: ${len + 1} digits` : lives > 1 ? `One more try at ${len} digits` : `That was the second try at ${len} digits`);
       if (ok) { dd.innerHTML = cells(want, () => "y"); best = len; len++; lives = 2; } else lives--;
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;

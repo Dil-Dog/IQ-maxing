@@ -72,10 +72,10 @@ function foldAnim(svg, cells, model, R, { pace = 1, marks = [], out = -1 } = {})
     const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, dark: ((x, y) => Math.max(0, x) * 0.42 + Math.max(0, -x) * 0.2 + Math.max(0, y) * 0.06)((n[0] - c[0]) / sc, (n[1] - c[1]) / sc), depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
     layer.innerHTML = faces.map(f => {
       const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
-      if (!f.front && !(away && f.i === out)) return poly + edge(f);
+      if (!f.front && !(away && f.i === out)) return poly;
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
-      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/>` + edge(f);
-    }).join("");
+      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/>` + (f.front ? "" : edge(f));
+    }).join("") + faces.filter(f => f.front).map(edge).join(""); // the outlines last, whole, over every face
     if (el < TOTAL) requestAnimationFrame(frame);
   }
   if (still) frame(0); else requestAnimationFrame(frame);

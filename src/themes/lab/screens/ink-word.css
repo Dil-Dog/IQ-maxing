@@ -16,3 +16,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding:calc(var(--vo
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding-bottom:64px}.iword{width:min(86%,400px)}.ipool{width:36%;bottom:8px}
 }
+/* a computer: the word stays under the run counter */
+@media (min-width:700px){html .inkbox{min-height:280px}html .inkbox .inkword{padding-top:66px}}
+@media (max-width:340px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{font-size:18px}}
