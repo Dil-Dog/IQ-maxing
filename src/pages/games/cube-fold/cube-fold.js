@@ -75,9 +75,9 @@ function makeFold(level) {
   const AX = ["0,1,0", "0,0,1", "1,0,0"], byId = id => model.find(f => f.g.id === id);
   function classify(m, R) {
     const vis = AX.map(ax => m.find(f => CV.k(R(f.n)) === ax)), ids = vis.map(f => f.g.id);
-    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", why: `The ${CG_NAME[ids[a]]} and the ${CG_NAME[ids[b]]} are on opposite sides of the cube, so you can never see both at once.` };
+    for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", why: `The ${CG_NAME[ids[a]]} and the ${CG_NAME[ids[b]]} are on opposite sides, so you never see both at once.` };
     const R2 = CUBE_ROTS.find(Q => AX.every((ax, k) => model.find(f => CV.k(Q(f.n)) === ax).g.id === ids[k]));
-    if (!R2) return { cls: "mirror", why: `The ${CG_NAME[ids[0]]}, ${CG_NAME[ids[1]]} and ${CG_NAME[ids[2]]} do meet at one corner, but in the opposite order. That cube is a mirror image.` };
+    if (!R2) return { cls: "mirror", why: `The ${CG_NAME[ids[0]]}, ${CG_NAME[ids[1]]} and ${CG_NAME[ids[2]]} meet in the opposite order. It is a mirror image.` };
     const k = AX.findIndex((ax, k) => faceKey(model.find(f => CV.k(R2(f.n)) === ax), R2) !== faceKey(vis[k], R));
     return { cls: "turn", why: `The faces are in the right places, but the ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
   }
@@ -120,7 +120,7 @@ G({
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
         right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
-        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); ctx.t(() => FX.ring(b, "#1FAA69", 1.15, 460), 120);
+        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl);
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
       } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); const c0 = cur; ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, c0.opts[c0.ans].R); }, 550); }
       { const R = cur.opts[cur.ans].R, show = new Set(cur.model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1)); $$(".nf", fn).forEach(g => g.classList.toggle("hl", show.has(+g.dataset.f))); }

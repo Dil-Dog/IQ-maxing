@@ -6,8 +6,6 @@
 @media (max-width:699px){
 /* ---- the clock: first thing on the readout line of every timed game ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage [data-clock]::before{content:attr(data-clock);display:inline-block;min-width:40px;margin-right:12px;color:var(--ink);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:800;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:left}
-/* the streak meter stands beside your best, clear of the clock and the points */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.timerbar)>.combo{left:auto;right:108px;transform:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.status .cq{display:none}
 /* ---- Mate Finder: rating line under the switch like every other game, the move wanted as the cue ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){position:absolute;left:0;right:0;top:112px;height:24px;margin:0;z-index:1}

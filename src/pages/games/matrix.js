@@ -69,7 +69,7 @@ G({
       b.classList.add(ok ? "ok" : "no");
       $$("button", xo)[cur.opts.indexOf(cur.ans)].classList.add("ok");
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
-      { SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.style.animation = "none"; FX.flyFrom(t, $$("button", xo)[cur.opts.indexOf(cur.ans)], 420); if (ok) { FX.ring(b, "#1FAA69"); ctx.t(() => FX.wave($$(".tile", xm), t, 40, FX.tint(FX.GOOD, 0.3)), 300); } else FX.shake(b); }
+      { SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.style.animation = "none"; t.classList.add("won"); FX.flyFrom(t, $$("button", xo)[cur.opts.indexOf(cur.ans)], 280); if (ok) { floatPts(b, "+1"); FX.lit(xm); ctx.t(() => FX.wave($$(".tile", xm), t, 40, FX.tint(FX.GOOD, 0.3)), 300); } else FX.shake(b); }
       const parts = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `${a} ${names[k]}`);
       const SN = { const: "stays the same", row: "same across each row", latin: "cycles", prog: "steps", alt: "checkerboard" }, AN = { shape: "Shape", count: "Count", color: "Color", fill: "Fill" };
       const chips = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `<span><b>${AN[a]}</b> ${SN[k]}</span>`).join("");

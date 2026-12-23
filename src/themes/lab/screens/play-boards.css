@@ -37,7 +37,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts{order:1;width:100%;gap:8
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{aspect-ratio:auto;height:clamp(120px,20.6dvh,176px);border:2px solid transparent;padding:6px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button.no{border-color:var(--bad)}
 /* Ink */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkword.plate{flex:1 1 0;height:auto;margin:0;justify-content:center;font-variation-settings:"wdth" 110;letter-spacing:-.03em;font-size:clamp(48px,17.2vw,76px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns{width:100%;flex:none;gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{height:clamp(80px,15dvh,136px);font-size:20px;border:2px solid transparent;border-radius:var(--r)!important}
 /* Word Logic */

@@ -12,6 +12,7 @@ function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>$
 function sayVerdict(el, ok, big, why = "") {
   el.className = "say " + (ok ? "ok" : "no");
   el.innerHTML = `<b>${QMARK[ok ? "ok" : "no"]}${big}</b>${why ? `<span>${why}</span>` : ""}`;
+  if (ok) FX.lit(el.closest(".plate"));
   FX.a(el.firstElementChild, [{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });
 }
 // draw(what is typed, with a real minus sign) runs on every key press; call the function it returns after clearing the box
