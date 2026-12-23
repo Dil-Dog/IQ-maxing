@@ -4,7 +4,7 @@
 */
 (() => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
-  const THEMES = [{ k: "lab", n: "Lab" }, { k: "greek", n: "Greek", req: "Clear Trial 01" }, { k: "t2", n: "Trial 02", req: "Clear Trial 02", soon: true }];
+  const THEMES = [{ k: "lab", n: "Lab" }, { k: "greek", n: "Greek", req: "Clear Trial 01" }, { k: "t2", n: "Trial 02", req: "Coming later", soon: true }];
   const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
   const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const won = () => { try { const t = S().trials; return !!(t && t.g1 && t.g1.done); } catch (e) { return false; } };
@@ -51,7 +51,7 @@
     const data = plate("dplate", bk, ver); if (ver) { const v = ver.querySelector(".verln b"); if (v && !/^v/.test(v.textContent)) v.textContent = "v" + v.textContent; }
     if (ver && prog) { const sm = prog.querySelector("small"), lab = ver.querySelector(":scope>span"); if (sm && lab) lab.textContent = sm.textContent.replace(/\.$/, ""); }
     shp.innerHTML = ""; if (grab) shp.appendChild(grab);
-    shp.append(hd, ptl(rem ? "Sound and alerts" : "Sound"), sound, ptl("Look"), look, ptl("Data"), data);
+    shp.append(hd, ptl(rem ? "Sound, touch and alerts" : "Sound and touch"), sound, ptl("Look"), look, ptl("Data"), data);
     // keep the hidden original controls in the DOM (their handlers do the work)
     const keep = document.createElement("div"); keep.hidden = true; keep.append(snd, app, col, skn); if (hap) keep.appendChild(hap); if (vce) keep.appendChild(vce); if (rem) keep.appendChild(rem); if (prog) keep.appendChild(prog); shp.appendChild(keep);
     shp.scrollTop = top;

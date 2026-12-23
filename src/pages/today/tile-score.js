@@ -3,6 +3,8 @@
 */
 /* a score short enough for a tile: no units, and no accuracy on N-Back */
 const tileFmt = (g, v) => g.fmt(v).split(" · ")[0].replace(/ (pts|correct|steps|digits|moves)$/, "");
+/* the word after the number: "13 solved", "60 pts"; "" for scores that explain themselves (10/12, 3-back, 0:42, 25.0s) */
+const tileUnit = (g, v) => g.id === "mate" ? "solved" : (g.fmt(v).match(/ (pts|correct|steps|digits|moves)$/) || ["", ""])[1];
 /* the newest round played today in any of the game's modes: { v: score, best: beats every earlier round of that mode } */
 function todayRound(g) {
   const t = todayKey(); let last = null;
@@ -49,9 +51,12 @@ function oneMore() {
 /* the lines of one tile; `all` = all six are done, so there is room for the best score too; `top` = the day's best round */
 function tileStat(g, next, all, top) {
   const r = playedToday(g.id) ? todayRound(g) : null;
-  if (r) return `<span class="pst"><i>Today </i><em>${tileFmt(g, r.v)}</em></span>` + (all ? `<span class="pbest${r.best ? " nb" : ""}">${top ? top.line : r.best ? "New best" : `Best ${tileFmt(g, r.top)}`}</span>${top ? beatTicks(top) : ""}` : "");
+  if (r) return `<span class="pst"><i>Today </i><em>${tileFmt(g, r.v)}</em>${S().skin !== "greek" && tileUnit(g, r.v) ? `<small>${tileUnit(g, r.v)}</small>` : ""}</span>` + (all ? `<span class="pbest${r.best ? " nb" : ""}">${top ? top.line : r.best ? "New best" : `Best ${tileFmt(g, r.top)}`}</span>${top ? beatTicks(top) : ""}` : "");
   // Mate Finder opens Puzzle Rush from Today, so its best is the best rush
   const st = S().stats[g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g))];
-  if (st && st.best != null) return `<span class="pst">Best ${tileFmt(g, st.best)}</span>`;
+  if (st && st.best != null) {
+    const u = S().skin === "greek" ? "" : tileUnit(g, st.best); // a small tile has no room for "correct"
+    return `<span class="pst">Best ${tileFmt(g, st.best)}${u && (next || u.length < 7) ? " " + u : ""}</span>`;
+  }
   return `<span class="pst new">${next ? "Not played yet" : "New"}</span>`;
 }
