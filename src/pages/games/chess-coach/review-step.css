@@ -27,7 +27,7 @@ html:root .cc-step .ccseg button[aria-pressed="true"]{background:var(--panel);co
 html[data-theme="dark"] .cc-step .ccseg button[aria-pressed="true"]{background:#44444D}
 /* the comment: badge, move and rating on one line, then the words over the whole width */
 html:root .cc-step .ccoach.rv{display:block;position:relative;box-sizing:border-box;min-height:0;overflow:hidden;border:0;border-radius:var(--r);background:var(--panel);padding:12px;box-shadow:none!important}
-html:root .cc-step .ccoach.rv:not(.quick):has(+#ccretry:not(:empty)){padding-bottom:64px}
+html:root .cc-step .ccoach.rv:not(.quick):has(+#ccretry:not(:empty)){padding-bottom:60px}
 .cc-step .rv>:is(.ccm,.ccoach-av){position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%}
 .cc-step .rv>.ccoach-av{border-radius:var(--r-in)!important}
 html:root .cc-step .rv .ctxt{padding:0}
@@ -44,7 +44,7 @@ html:root .cc-step .rv p.dim{color:var(--muted)}
 .cc-step .rv.in .ctxt{animation:ccfadeup .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes ccfadeup{from{opacity:0}}
 /* a long comment in a small card */
-html:root .cc-step .rv.f1 p:not(.hd,.ln){font-size:15px;line-height:1.4}
+html:root .cc-step .rv.f1 p:not(.hd,.ln){font-size:15px;line-height:1.35}html:root .cc-step .rv.f1 p.hd{margin-bottom:4px}.cc-step .rv.f1 .rvles{margin-top:4px}
 html:root .cc-step .rv.f2 p.ln{display:none}
 html:root .cc-step .rv.f3 p.hd{margin-bottom:2px}html:root .cc-step .rv.f3 p:not(.hd),.cc-step .rv.f3 .rvles{font-size:13px;line-height:1.35}
 .cc-step .rv.f3 .rvles{margin-top:4px}
@@ -86,6 +86,7 @@ html:root:not(.help) .cc-step .rvlist{grid-row:bd-start/rv-end}
 @container rvstage (max-height:520px){
 html:root:not(.help) .cc-step{gap:6px}
 html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--rest:216px}
+@media (max-width:340px){html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--rest:252px}}
 /* the switch stands with the list of moves here */
 html:root .cc-step:not(:has(.rvlist:not([hidden]))) .ccseg{display:none}
 html:root:not(.help) .cc-step .ccoach.rv{padding:8px 12px!important}
@@ -94,10 +95,22 @@ html:root .cc-step .rv p.hd{min-height:28px;margin-bottom:2px}html:root .cc-step
 .cc-step .rvk{min-height:44px}html:root .cc-step .ccseg{padding:3px}html:root .cc-step .ccseg button{min-height:32px}
 }
 }
+/* a computer: the board on the left, everything else beside it; the note about the game steps away */
+@media (min-width:1000px){
+html.lay-d .gwrap:has(.cc-step){grid-template-columns:minmax(0,1fr)}html.lay-d .gwrap:has(.cc-step) .gside{display:none}
+html:root:root .cc-step:nth-child(n){width:fit-content;margin:0;grid-template-columns:auto 48px 48px 76px 164px;grid-template-rows:minmax(0,1fr) repeat(5,auto);
+  grid-template-areas:"bd rv rv rv rv" "bd rt rt rt rt" "bd ev ev ev ev" "bd gr gr gr gr" "bd sg sg sg sg" "bd ls pv nx nx"}
+html:root:root .cc-step:nth-child(n) .ccbwrap{width:min(560px,calc(100vh - 220px),calc(100vw - 740px));margin-right:16px}
+html:root:root .cc-step :is(.ccoach.rv,.rvlist){grid-column:2/-1}
+html:root:root .cc-step .ccgraph svg{height:80px}
+html:root:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd rv rv rv rv" "bd rt rt rt rt" "bd ls ls nx nx"!important;grid-template-rows:minmax(0,1fr) auto auto!important}
+}
 /* practice from your own mistakes: the same screen without the graph and the switch */
-html:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ls ls nx nx"!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;--rest:260px!important}
+html:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ls ls nx nx"!important;grid-template-rows:auto minmax(0,1fr) auto auto!important}
 html:root .cc-drill .rvk:is(.ls,.pv){padding:0 20px}
 html:root .cc-step .rv p.say{margin-top:8px;color:var(--ink);font-weight:600}
 html:root .cc-step .rv p.say:empty,html:root .cc-drill.done .rv p:not(.hd,.say){display:none}
 html:root .cc-step .rv p.say.good{color:var(--good)}html:root .cc-step .rv p.say.bad{color:var(--bad)}
+html.lay-d[data-scr="game"]:not(.help) .cc-step.cc-drill .ccbwrap{--rest:262px!important}
+@media (max-height:620px){html.lay-d[data-scr="game"]:not(.help) .cc-step.cc-drill .ccbwrap{--rest:236px!important}}
 @media (prefers-reduced-motion:reduce){.cc-step .rv.in .ctxt{animation:none}}
