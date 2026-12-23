@@ -18,7 +18,8 @@ const QT = {
     const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s; return a.map((x, i) => x * wa + b[i] * wb); },
 };
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-function foldAnim(svg, cells, model, R, onEnd) {
+// pace: 1 = slowly, to show you; .22 = quickly, after a right answer
+function foldAnim(svg, cells, model, R, onEnd, pace = 1) {
   if (!svg || !FX.ok()) { onEnd && onEnd(); return; }
   const at = new Map(cells.map((c, i) => [c.join(","), i])), par = [-1], order = [0], kids = cells.map(() => []), depth = [0], seen = new Set([0]);
   for (let qi = 0; qi < order.length; qi++) { const i = order[qi], [r, c] = cells[i]; for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const j = at.get((r + dr) + "," + (c + dc)); if (j === undefined || seen.has(j)) continue; seen.add(j); par[j] = i; kids[i].push(j); depth[j] = depth[i] + 1; order.push(j); } }
@@ -37,7 +38,7 @@ function foldAnim(svg, cells, model, R, onEnd) {
   const q0 = QT.fromM([[1, 0, 0], [0, -1, 0], [0, 0, -1]]), q1 = QT.fromM(M1);
   const S = 40, ox = W * 20, oy = H * 20; // net svg units: 40 per cell, origin at the net's top-left
   const layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.setAttribute("class", "fold3d"); svg.appendChild(layer); svg.classList.add("folding");
-  const T0 = performance.now(), FOLD = 1500, TURN = 1300, TOTAL = FOLD + 250 + TURN;
+  const T0 = performance.now(), FOLD = 1500 * pace, TURN = 1300 * pace, TOTAL = FOLD + 250 * pace + TURN;
   let crease = 0;
   function frame(now) {
     if (!svg.isConnected) return;
@@ -57,12 +58,12 @@ function foldAnim(svg, cells, model, R, onEnd) {
     const cen = P.reduce((s, f) => V3.add(s, f.ctr), [0, 0, 0]).map(x => x / 6), mix = easeIO(Math.min(1, el / (FOLD + TURN * 0.3))), C = cen, offX = (flatCen[0] - flatC[0]) * S * (1 - mix), offY = -(flatCen[1] - flatC[1]) * S * (1 - mix);
     const M = QT.toM(QT.slerp(q0, q1, tt)), sc = S * (1 + 0.35 * tt);
     const pr = p => { const d = V3.sub(p, C); return [ox + offX + V3.dot(M[0], d) * sc, oy + offY + V3.dot(M[1], d) * sc, V3.dot(M[2], d)]; };
-    const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, lit: Math.abs(n[2] - c[2]) / sc, depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
+    const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, dark: ((x, y) => Math.max(0, x) * 0.42 + Math.max(0, -x) * 0.2 + Math.max(0, y) * 0.06)((n[0] - c[0]) / sc, (n[1] - c[1]) / sc), depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
     layer.innerHTML = faces.map(f => {
       const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
       if (!f.front) return poly;
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
-      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${((1 - f.lit) * 0.12).toFixed(3)}"/>`;
+      return poly + `<g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g><path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.dark.toFixed(3)}"/>`;
     }).join("");
     if (el < TOTAL) requestAnimationFrame(frame); else onEnd && onEnd();
   }

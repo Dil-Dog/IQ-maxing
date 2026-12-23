@@ -11,7 +11,7 @@ G({
     let got = 0, left = 60, cur, solved = 0, mWait = false;
     stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox"><div class="sum" id="mp"></div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div><span class="was" id="mw"></span></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kpad" id="mkp"></div><div class="row"><button class="btn" id="mk">Skip</button></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mw = $("#mw", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // the answer you got right stays in its slot for a blink, locked green, while the next sum is already up
+    // the sum you got right, whole and true, locks across the lower rails for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
     function make() {
       const L = Math.floor(solved / 4), op = pick(L < 1 ? ["+", "−"] : L < 3 ? ["+", "−", "×"] : ["+", "−", "×", "÷"]);
@@ -20,10 +20,10 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; mw.innerHTML = ""; mv.className = "aslot"; mp.style.setProperty("--n", `${a}${b}`.length); mp.innerHTML = `<span>${a}</span><em>${op}</em><span>${b}</span>`; FX.a(mp, [{ transform: "translateY(20px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 }); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans }; mw.innerHTML = ""; mv.className = "aslot"; mp.parentNode.style.setProperty("--n", Math.max(`${a}`.length, `${b}`.length)); mp.innerHTML = `<span>${a}</span><em>${op}</em><span>${b}</span>`; $$("span,em", mp).forEach((el, k) => FX.a(el, [{ transform: "translateX(60px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 190, delay: k * 20, fill: "backwards" })); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
-      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { locked(cur.ans); got += combo.hit(mp); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
+      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
         mv.className = "aslot ok"; mv.innerHTML = `<b class="mans">${cur.ans}</b>${QMARK.ok}`; mw.innerHTML = `${QMARK.no}<s>${ma.value.replace(/\D/g, "")}</s>`; FX.a($(".mans", mv), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }

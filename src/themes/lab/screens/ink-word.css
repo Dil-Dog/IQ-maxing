@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Ink: a word as wide as the display, wet, with ink running out of its letters into a small pool on the display's floor.
+   Its color is one flat color, exactly the answer's: no shine, no shade. The shapes are in pages/games/ink/ink-words.js.
+   A part of play.css, which lists it.
+*/
+html .inkbox{position:relative;display:flex;align-items:center;justify-content:center;width:min(92vw,520px);min-height:210px}
+html .inkbox .inkword{position:absolute;inset:0;box-sizing:border-box;width:100%;height:auto;display:flex;align-items:center;justify-content:center;padding:0 0 26px;line-height:0}
+.isr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.iword{display:block;flex:none;width:min(92%,400px);overflow:visible;fill:currentColor}
+.idrip{transform-box:fill-box;transform-origin:50% 0}
+.ipool{position:absolute;bottom:12px;left:clamp(28%,calc(4% + var(--x)*.92),72%);width:52%;transform:translateX(-50%);fill:currentColor}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbox{flex:1 1 0;min-height:0;padding:0}
+html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding:calc(var(--voice) + 4px) 0 48px}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding-bottom:64px}.iword{width:min(86%,400px)}.ipool{width:36%;bottom:8px}
+}

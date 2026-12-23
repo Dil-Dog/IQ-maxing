@@ -15,7 +15,7 @@ G({
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
-    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0;
+    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, prev = "";
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
@@ -24,10 +24,12 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g])}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
-      if (slide) $$(".cs", cq).forEach((el, i) => FX.a(el, [{ transform: `translateX(${i ? 56 : 70}px)`, opacity: i ? 0.2 : 0.4 }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }));
+      cq.innerHTML = prev + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      if (slide) $$(".cs,.cpv", cq).forEach(el => FX.a(el, [{ transform: `translateX(${el.className === "cs" ? 90 : 38}px)` }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }));
       shownAt = performance.now();
     };
+    // the symbol you just answered moves left on the belt, with a tick or a cross
+    const done = ok => prev = `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}${QMARK[ok ? "ok" : "no"]}</div>`;
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -37,12 +39,12 @@ G({
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq.children[0], lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.pop(btn, 0.9, 150);
-        queue.shift(); queue.push(newSym()); drawQ(true);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 180);
+        done(true); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 450); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        queue.shift(); queue.push(newSym()); drawQ(true);
+        done(false); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }

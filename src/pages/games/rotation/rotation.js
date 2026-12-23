@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Rotation: mental rotation of shapes.
+   Rotation: mental rotation of shapes. The shape lies on a turntable with a ring of ticks; once you have answered, the table turns
+   it to the right option's angle and a green arc shows how far that was.
 */
 /* ---------- Rotation (mental rotation) ---------- */
 const PDIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -46,7 +47,11 @@ function polySVG(cs, scale, a = 0, id = "t") {
   const light = `<defs><linearGradient id="blk${id}" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(${-a} .5 .5)"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>`;
   return `<svg viewBox="-60 -60 120 120" aria-hidden="true" style="--blk:url(#blk${id});--sx:${(3 * Math.sin(t)).toFixed(1)}px;--sy:${(3 * Math.cos(t)).toFixed(1)}px">${light}${cs.map(([x, y]) => `<rect x="${((x - cx) * s + .7).toFixed(1)}" y="${((y - cy) * s + .7).toFixed(1)}" width="${s - 1.4}" height="${s - 1.4}" rx="${(s * 0.12).toFixed(1)}"/>`).join("")}</svg>`;
 }
-const polyScale = cs => { const cx = cs.reduce((a, c) => a + c[0], 0) / cs.length + 0.5, cy = cs.reduce((a, c) => a + c[1], 0) / cs.length + 0.5; let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
+// the biggest block size that keeps the shape inside its circle, however it is turned
+const polyScale = cs => { const [cx, cy] = polyMid(cs, 0); let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
+// the turntable's ring: a tick every 5 degrees, longer at 15 and 90. It turns with the shape; the white pointer on top stays
+const TURN_RING = [[90, 6.4, "a"], [15, 4.4, "b"], [5, 2.6, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
+const turntable = shape => `<div class="rtab"><div class="rturn"><svg class="rring" viewBox="-60 -60 120 120" aria-hidden="true">${TURN_RING}</svg>${shape}</div><svg class="rptr" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="arc" r="55.500" pathLength="360" stroke-dasharray="0 360" transform="rotate(-90)"/><path class="ptr" d="M-4.500-60.500H4.500L0-51.500Z"/></svg></div>`;
 G({
   id: "rotate", name: "Rotation", cat: "spatial", dir: "hi",
   blurb: "Turn shapes in your head. Find the one that is the same shape rotated, not flipped. Shapes grow and angles get stranger as you level up.",
@@ -54,7 +59,7 @@ G({
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
     const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
-    stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same, turned?"></div><div class="ropts" id="ro"></div></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same shape, turned?"></div><div class="ropts" id="ro"></div></div>`;
     const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
     const stat = () => rs2.innerHTML = `<b>${got} pts</b> · level ${lvl}`;
     function make() {
@@ -70,24 +75,27 @@ G({
       const seen = new Set(), turn = it => { const n = 360 / polyTurns(it.cs), id = polyNorm(it.cs); let a; do a = ang(); while (seen.has(id + a % n)); seen.add(id + a % n); return a; };
       cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
-      rg.innerHTML = polySVG(cs, sc);
+      rg.innerHTML = turntable(polySVG(cs, sc * .87));
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       locked = false; SFX.p("rotate.deal");
-      FX.a($("svg", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+      FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
       $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
     }
     // show the answer: the target turns into the right option's angle, with the angle named; a wrong pick is labelled
     function reveal(i, ok) {
-      const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, svg = $("svg", rg), good = ro.children[cur.ans];
+      const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, table = $(".rturn", rg), arc = $(".arc", rg), good = ro.children[cur.ans];
       const tag = (btn, txt, cls) => { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = txt; btn.appendChild(t); };
       const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `Turned ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
-      const dur = ok ? 520 : 1000, wait = ok ? 0 : 280;
-      if (svg) FX.a(svg, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+      const dur = ok ? 280 : 700, wait = ok ? 0 : 280;
+      $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * .87, d); // lit from above again once it has turned
+      table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");
+      FX.a(table, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
+      FX.a(arc, [{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: wait, fill: "backwards" });
       if (!ok) {
         good.classList.add("ok", "pulse");
         tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
         tag(good, "Answer", "okt");
-      } else tag(good, "Correct", "okt");
+      }
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;

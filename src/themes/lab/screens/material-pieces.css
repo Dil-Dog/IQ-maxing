@@ -1,25 +1,8 @@
 /* ABOUT THIS FILE
-   Things that lie on a board, in the Lab look: Rotation's blocks, Cube Fold's paper net and Sudoku's board, where the numbers you
+   Things that lie on a board, in the Lab look: Matrix's tiles and Sudoku's board, where the numbers you
    place are small white tiles and the given ones are printed on the board. Light from straight above, as everywhere.
    Listed by materials.css.
 */
-/* ---- Rotation: blocks with light on top. Graphite on the keys, white on the display ---- */
-html:not([data-skin="greek"]) .ropts{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.35)}
-html:not([data-skin="greek"]) .rtgt,html[data-theme="dark"]:not([data-skin="greek"]) .ropts{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.55)}
-html:not([data-skin="greek"]) .ropts button.ok{--b1:#3BB57C;--b2:#17895A;--b3:#0C6440}html:not([data-skin="greek"]) .ropts button.no{--b1:#FF7A7E;--b2:#E5242B;--b3:#B3141A}
-html:not([data-skin="greek"]) .rot stop{stop-color:var(--b2)}html:not([data-skin="greek"]) .rot stop:first-child{stop-color:var(--b1)}html:not([data-skin="greek"]) .rot stop:last-child{stop-color:var(--b3)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .rot button rect,html[data-scr="game"]:not([data-skin="greek"]):not(#m) .rot .rtgt rect{fill:var(--blk)}
-html[data-scr="game"]:not(#m) .rot rect{stroke:none}
-html:not([data-skin="greek"]) .rot :is(.spin,.rtgt)>svg{filter:drop-shadow(var(--sx) var(--sy) 2px var(--bs))}
-/* ---- Cube Fold: white paper, folded along the gray lines ---- */
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .cf.n{fill:#FBFBFC;stroke:#A6A6B0;stroke-width:1.6;stroke-dasharray:7 5}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .cf.bk{fill:#C9C9D1;stroke:#8A8A94}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .gi{fill:#17171B}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .gl{stroke:#17171B}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet .nf.hl .cf{stroke:#1FAA69;stroke-width:7;stroke-dasharray:none}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
-/* the cubes are folded from the same white paper, in the dark too */
-html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf{stroke:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.t{fill:#FBFBFC}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.l{fill:#D5D5DC}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.r{fill:#B4B4BF}
-html[data-theme="dark"]:not([data-skin="greek"]) .fopts .gi{fill:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .gl{stroke:#17171B}
 /* ---- Matrix: the grid is a display, its squares are caps like the answers, but flat ---- */
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx .tile:not(.q){background:#303038!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.mx{background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important}

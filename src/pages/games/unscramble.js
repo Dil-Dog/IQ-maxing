@@ -47,7 +47,7 @@ G({
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
-      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl); words++; us.innerHTML = `<b>${got} pts</b>`; ask();
+      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; us.innerHTML = `<b>${got} pts</b>`; ask();
         solved.unshift(w); $("#uw", stage).innerHTML = `<small>${words} solved</small>${solved.slice(0, 6).map(x => `<b>${x}</b>`).join("")}`; uWin(); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
