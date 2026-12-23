@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The Leaderboard tab: the page, one game's ranking, friends and their profiles. Today's Six ranking is its part todays-ranking.js.
+   The Leaderboard tab: the page, one game's ranking, friends and their profiles. Its parts: podium.js (the first three) and todays-ranking.js (Today's Six).
    Part of online.js: it shares that file's variables, so online.js lists it instead of app.html.
 */
   /* ---- v95: the Leaderboard tab (#boards) ---- */
@@ -35,7 +35,7 @@
     if (!B.key || !(played.includes(B.key) || rest.includes(B.key))) B.key = played[0] || rest[0];
     const opt = k => `<option value="${esc(k)}"${k === B.key ? " selected" : ""}>${esc(label(k))}</option>`;
     const views = `<div class="lbseg lbview" role="group" aria-label="View"><button type="button" data-v="today" aria-pressed="${B.view === "today"}">Today's Six</button><button type="button" data-v="game" aria-pressed="${B.view === "game"}">Every game</button></div>`;
-    const who = `<div class="lbwho" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button><span class="lbcol" aria-hidden="true"></span></div>`;
+    const who = `<div class="lbwho" role="group" aria-label="Board"><button type="button" data-t="all" aria-pressed="${B.tab === "all"}">Everyone</button><button type="button" data-t="fr" aria-pressed="${B.tab === "fr"}">Friends</button></div>`;
     const sel = B.view === "today" ? "" : `<label class="lbsel">${keyIco()}<select aria-label="Game">${played.length ? `<optgroup label="You've played">${played.map(opt).join("")}</optgroup><optgroup label="Not played yet">${rest.map(opt).join("")}</optgroup>` : rest.map(opt).join("")}</select>${TDV}</label>`;
     return `<div class="lbboard" id="lbboard">${views}${sel}${who}<div class="lblist" aria-live="polite"><p class="lbmsg">Loading…</p></div></div>`;
   }
@@ -46,6 +46,7 @@
       <form class="lbform" data-lbf="friend"><input name="c" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Friend's code" aria-label="Friend's code"><button class="lbbtn">Add</button></form><small class="lbm" aria-live="polite"></small>
       <div class="lbme" id="lbyou"><span>You play as <b>${esc(m.name)}</b></span><span class="lbcode"><span>Your code</span><code>${esc(m.code)}</code></span><button type="button" class="lbbtn" data-lb="share">${navigator.share ? "Share" : "Copy"}</button><small class="lbm" aria-live="polite">${esc(B.msg)}</small></div></div>`;
   }
+@include pages/leaderboard/podium.js
 @include pages/leaderboard/todays-ranking.js
 
   /* friend profile sheet */
@@ -94,19 +95,22 @@
 
   async function paintList() {
     const box = document.querySelector("#lbboard .lblist"); if (!box) return;
-    const col = document.querySelector("#lbboard .lbcol"); col.textContent = ""; // the word over the numbers, once there are any
-    if (B.view === "today") return paintToday(box, col);
+    if (B.view === "today") return paintToday(box);
     const m = me(), k0 = B.key, t0 = B.tab;
     if (t0 === "fr" && !m) { box.innerHTML = `<p class="lbmsg">Join first, then add friends with their code.</p>`; return; }
     box.innerHTML = `<p class="lbmsg">Loading…</p>`;
     try {
       const b = await call(`/board?game=${encodeURIComponent(k0)}${m ? "&me=" + m.id : ""}${t0 === "fr" ? "&friends=1" : ""}`);
       if (!box.isConnected || B.key !== k0 || B.tab !== t0) return;
-      if (!b.top.length) { box.innerHTML = `<p class="lbmsg">${t0 === "fr" ? "No friends on this board yet." : "Nobody has played this one online yet. Be the first."}</p>`; return; }
-      col.textContent = k0 === "mate" ? "Rating" : gameById(k0.split(".")[0]).statLabel;
-      const rows = b.top.slice(); if (b.me && !rows.some(r => r.me)) rows.push(Object.assign({ gap: 1 }, b.me));
-      box.innerHTML = `<ol class="lbrows">${rows.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>
-        <p class="lbmsg">${b.players} player${b.players === 1 ? "" : "s"}.${b.pct != null && b.players > 1 ? ` You're ahead of <b>${b.pct}%</b>.` : ""}</p>`;
+      if (!b.top.length) { box.innerHTML = lead(t0 === "fr" ? "No friends here yet" : "Nobody here yet", "Finish a round of this game and the top step is yours.") + podium([]); return; }
+      const g = gameById(k0.split(".")[0]), top = b.top.slice(0, 3), rest = b.top.slice(3); if (b.me && !b.top.some(r => r.me)) rest.push(Object.assign({ gap: 1 }, b.me));
+      // a score in two sizes: "3-back" over "79%", "46" over "pts"
+      const cut = v => { const t = fmt(k0, v), m = t.match(/^(.*\d\S*)(?: · | )(\S.*)$/); return m ? { val: m[1], unit: m[2] } : { val: t, unit: "" }; };
+      const you = b.me || b.top.find(r => r.me), many = b.players > 1;
+      box.innerHTML = lead(you ? many ? `${ord(you.rank)} of ${b.players} players` : "You're the first here" : `${esc(top[0].name)} leads`,
+          (you && many && b.pct != null ? `You're ahead of ${b.pct}%. ` : "") + (k0 === "mate" || g.statLabel === "Rating" ? "The numbers are ratings." : g.statLabel + ", all time."))
+        + podium(top.map(r => ({ rank: r.rank, name: r.name, me: r.me, ...cut(r.best) })))
+        + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
   async function paintFriends() {

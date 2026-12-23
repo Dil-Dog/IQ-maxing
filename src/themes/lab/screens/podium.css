@@ -1,0 +1,49 @@
+/* ABOUT THIS FILE
+   The podium at the top of the Leaderboard (pages/leaderboard/podium.js) and the base it stands on, which holds one player's six scores.
+   Listed by leaderboard.css. Both themes use this layout; Greek's stone and wreaths are in themes/greek/leaderboard-rows.css.
+*/
+/* the one line that says where you stand */
+html:root .lblead{margin:4px 0 0}
+html:root .lblead h3{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+html:root .lblead p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted);text-wrap:pretty}
+/* three steps, first in the middle; the light comes from above, so each has a bright top face */
+html:root .pod{--pf:linear-gradient(#34343C,#1D1D22 70%);--pt:#55555F;--pn:#F4F4F6;list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;align-items:end}
+html[data-theme="dark"]:not([data-skin="greek"]) .pod{--pf:linear-gradient(#3C3C45,#2A2A31 70%);--pt:#62626D}
+html:root .pod .pc0{order:2}html:root .pod .pc1{order:1}html:root .pod .pc2{order:3}
+html:root .pod li{--h:100px;min-width:0}
+html:root .pod .ph1{--h:140px}html:root .pod .ph3{--h:72px}
+html:root .pod .pst0{--h:28px}
+html:root .pds{all:unset;box-sizing:border-box;width:100%;display:grid;justify-items:center;-webkit-tap-highlight-color:transparent}
+html:root button.pds{cursor:pointer}
+html:root .pdn{max-width:100%;box-sizing:border-box;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:600;color:var(--muted)}
+html:root .pdv{margin:2px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 4px;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:var(--ink);white-space:nowrap}
+html:root .pdv small{font:400 13px/16px var(--f-body,inherit);letter-spacing:0;color:var(--muted)}
+html:root .pdb{position:relative;box-sizing:border-box;width:100%;height:var(--h);display:grid;place-items:center;padding-top:8px;border-radius:var(--r-in) var(--r-in) 0 0;background:linear-gradient(var(--pt),var(--pt)) 0 0/100% 8px no-repeat,var(--pf);overflow:hidden}
+html:root .pod:not(.base) .pdb{border-radius:var(--r-in)}
+html:root .pdb .rk{font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.03em;color:var(--pn)}
+html:root .ph1 .pdb .rk{font-size:80px;line-height:.74}
+html:root .ph2 .pdb .rk{font-size:56px;line-height:.74}
+html:root .pst0 .pdb{padding:0;background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+html:root .pst0 .pdb b{font:700 15px/1 var(--f-body,inherit)}
+/* nobody yet: the three steps stand empty at their real heights */
+html:root .pod:not(:has(.pds)) .pc0{--h:140px}html:root .pod:not(:has(.pds)) .pc1{--h:100px}html:root .pod:not(:has(.pds)) .pc2{--h:72px}
+html:root .pod:not(:has(.pds)) .pdb{background:var(--well-bg,var(--heat0));box-shadow:var(--well-sh,none)}
+html:root .pod:not(:has(.pds)) .pdb b{font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 125}
+/* yours is the accent one */
+html:root .pod .me{--pf:linear-gradient(transparent,rgba(0,0,0,.14)),var(--red);--pt:color-mix(in srgb,var(--red) 72%,#fff);--pn:#fff}
+html:root .pod :is(.me .pdn,[aria-pressed="true"] .pdn){color:var(--ink);font-weight:700}
+html:root .pds:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:var(--r-in)}
+/* the base: a small notch points up at the step whose scores it holds */
+html:root .podbox .tdplate{--tdon:var(--tile);--ink:var(--tile-ink);--pm:var(--tile-muted);margin-top:4px;padding:0 16px 20px;border-radius:0 0 var(--r) var(--r);background:var(--tile);color:var(--tile-ink)}
+html:root .tdhd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px}
+html:root .tdhd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase}
+html:root .tdhd :is(span,button){flex:none;font-size:13px;color:var(--pm)}
+html:root .tdhd button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;height:44px;flex:none;font-size:13px;color:var(--pm);-webkit-tap-highlight-color:transparent}
+html:root .tdhd button:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+html:root .tdhd svg{width:7px;height:12px}
+/* everyone after the third */
+html:root .podbox+.tdrows{margin-top:8px}
+html:root .pod+.lbrows{margin-top:12px}
+/* the steps rise one after another: third, second, first */
+@keyframes podup{from{transform:translateY(28px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){html:root .pod li{animation:podup .28s cubic-bezier(.2,.8,.3,1) calc((2 - var(--i))*70ms) backwards}}
