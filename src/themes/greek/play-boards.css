@@ -42,7 +42,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* the words beside a big cue are plain text, not capitals */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue small{font:500 17px/22px var(--f-body)!important;color:var(--tile-muted)}
 /* Match: the green key once there is something to compare */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{border-radius:var(--r)!important;font-family:"Cinzel",Georgia,serif!important;font-size:24px!important;font-weight:800!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{border-radius:var(--r)!important;font-family:"Cinzel",Georgia,serif!important;font-size:36px!important;font-weight:800!important}@media (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{font-size:28px!important}}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm:not(:disabled,.ok,.no){background:var(--key-bg)!important;color:var(--key-ink)!important;box-shadow:var(--key-sh)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),linear-gradient(var(--tile),var(--tile))!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt svg rect:not([class]){fill:#F6F2E9}

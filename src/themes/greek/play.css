@@ -22,4 +22,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @include themes/greek/play-vase.css
 @include themes/greek/play-boards.css
 @include themes/greek/play-props.css
+@include themes/greek/play-pads.css
 @include themes/greek/how-to.css

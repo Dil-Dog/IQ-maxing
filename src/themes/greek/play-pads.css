@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   Greek theme: the nine squares of N-Back and Echo Grid. Tiles of fired clay under dark glaze, a painted terracotta border and rosette on every one
+   (all nine alike, so nothing marks a place). Lit, the same rosette burns pale in green and light falls on the tiles beside it. On your turn in
+   Echo Grid the tiles stand higher and their border turns pale. Also the lamps that count a pattern, and the Match key. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad:#42241A;--pad-hi:#74432E;--pad-lo:#120B08;--pad-line:#B9603A;--pad-ros:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette.svg}}");--pad-roslit:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-lit.svg}}");--pad-rosup:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-up.svg}}");--padin:6px}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--pad:#371E15;--pad-hi:#5E3525;--pad-lo:#000;--pad-line:#A5532F}
+/* a tile at rest: glaze to the edge, a fine painted line inside it, the rosette in the middle */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:not(.lit,.bad){background:var(--pad-ros) center/56% auto no-repeat,var(--pad)!important;box-shadow:inset 0 2px 0 var(--pad-hi),inset 0 0 0 var(--padin) var(--pad),inset 0 0 0 calc(var(--padin) + 1.5px) var(--pad-line),0 4px 0 var(--pad-lo)!important}
+/* your turn: it stands higher, its border is pale stone */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:not(.lit,.bad,.miss){background:var(--pad-rosup) center/56% auto no-repeat,color-mix(in srgb,var(--pad) 84%,#D9713F)!important;box-shadow:inset 0 0 0 2px #EBD9C3,0 6px 0 var(--pad-lo)!important;transform:translateY(-2px)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:active{transform:translateY(2px)!important;box-shadow:inset 0 0 0 2px #EBD9C3,0 2px 0 var(--pad-lo)!important}
+/* lit */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:not(.bad){background:var(--pad-roslit) center/62% auto no-repeat,radial-gradient(circle closest-side,#A6EE86 0 78%,transparent 78.6%),#5FC23F!important;box-shadow:inset 0 0 0 2px #D8F9C8,0 4px 0 #2F7A22,0 0 0 5px rgba(126,217,87,.34),0 0 0 12px rgba(126,217,87,.15)!important;z-index:1}
+/* wrong: the tile you tapped is red with a cross. In the replay the order is written where the rosette was, and the one you missed has a green edge */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.bad{background:#C33A33!important;color:#fff!important;box-shadow:inset 0 0 0 2px #FFC9C4,0 4px 0 #6E1B17!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:has(.eno):not(.lit,.bad){background:var(--pad)!important;color:#fff!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:has(.eno){background:#5FC23F!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .pgrid button.lit .eno{color:#123008!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.miss:not(.lit,.bad){box-shadow:inset 0 0 0 3px #7ED957,0 4px 0 var(--pad-lo)!important}
+/* phones: the tiles hang in the dark room every memory game shares (dark-room.css). Wider screens: the same painted slab as the other stages */
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les))>.pgrid{padding:28px 12px 16px!important;gap:10px!important;background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important;border-radius:var(--r)!important}}
+/* the lamps that count the pattern: small flames of gold; green once all of it is right */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cin .lamps i.on{background:#EDBB4C!important;box-shadow:inset 0 2px 0 #FBE3A0,0 3px 0 #7A5A17!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue.good .cin .lamps i{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 3px 0 #2F7A22!important}
+/* Match: always a block of stone. Until there is something to compare it is sunk and its word is only cut in */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#ABA392!important;color:#38322A!important;box-shadow:inset 0 3px 0 #857D6D,0 1px 0 #857D6D!important;opacity:1!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#1F2C3A!important;color:#A9B7C5!important;box-shadow:inset 0 3px 0 #111B26,0 1px 0 #060C13!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}
