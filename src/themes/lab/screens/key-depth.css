@@ -1,15 +1,15 @@
 /* ABOUT THIS FILE
    One recipe for every key you press in a game, Lab look: a cap lit along its top edge, a turned front edge, a side wall you can see, and a
-   short shadow where it touches the page. --kd is the wall's height, --kt how far the key sinks: 6px and 5px; 4px and 3px on dense pads
+   short shadow where it touches the page. --kd is the wall's height, --ksink how far the key sinks: 6px and 5px; 4px and 3px on dense pads
    (number pads, Sudoku's digits, Number Hunt) and on low phones. Colors: --k-*. It fills the --key-sh, --tool-sh, --ink-sh and --go-sh of
    materials.css, which lists this file; a game never writes a key shadow of its own. Results screens and Chess Coach keep the flat key.
 */
 html:not([data-skin="greek"]){--k-hi:#FFF;--k-lip:#DEDEE5;--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26);--t-hi:rgba(255,255,255,.8);--t-lip:#CFCFD7;--t-side:#A5A5B1;--t-foot:#7C7C88}
 html[data-theme="dark"]:not([data-skin="greek"]){--k-hi:rgba(255,255,255,.3);--k-lip:#2A2A32;--k-side:#1E1E24;--k-foot:#000;--k-cast:rgba(0,0,0,.6);--t-hi:rgba(255,255,255,.17);--t-lip:#1B1B20;--t-side:#131317;--t-foot:#000}
-html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:6px;--kt:5px;--key-bg:linear-gradient(#FFF 30%,#F1F1F5)}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:6px;--ksink:5px;--key-bg:linear-gradient(#FFF 30%,#F1F1F5)}
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--key-bg:linear-gradient(#464651,#34343D)}
-html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--kt:3px}
-@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--kt:3px}}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--ksink:3px}
+@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--ksink:3px}}
 /* written out again on the dense pads, so that they take their own --kd */
 html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)),html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){
 --k-wall:0 calc(var(--kd) + 1px) 1px var(--k-cast),0 calc(var(--kd) + 4px) 7px -1px var(--k-cast);
