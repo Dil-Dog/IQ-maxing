@@ -1,5 +1,7 @@
 /* ABOUT THIS FILE
-   The Games list: a row of six skill keys, then one panel of games per skill. A skill's own page is in skill-page.js.
+   The Games list: a row of six skill keys, then one block per skill: the game you play most as a dark tile with its picture and best score
+   (featTile), the skill's other games as rows under it. A small accent mark says a game is in Today's Six and not played yet.
+   A skill's own page is in skill-page.js.
 */
 function applyLay() {
   const h = document.documentElement;
@@ -26,9 +28,22 @@ function rowFacts(g) {
 }
 const roundsTxt = n => n ? `${n} round${n === 1 ? "" : "s"}` : "Not played yet";
 const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
+// in Today's Six and still to play; the red dot is said in words too
+const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
 function gameRow(g) {
   const f = rowFacts(g);
-  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow" data-g="${g.id}"><span class="gi">${gameIco(g.id)}</span><span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}${todayMark(g)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+}
+// the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
+const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
+function featTile(g) {
+  const f = rowFacts(g);
+  return `<button class="gfeat" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${roundsTxt(f.plays)}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+}
+// the game with the most rounds leads its skill; before any round it is the one in Today's Six
+function skillBlock(gs) {
+  const n = gs.map(g => rowFacts(g).plays), top = Math.max(...n), lead = top ? gs[n.indexOf(top)] : gs.find(g => dailyPicks().includes(g)) || gs[0];
+  return `<div class="rows">${featTile(lead)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 // the six keys: on the Games list they jump down to that skill (data-cat), on a skill's page they switch skill (data-skill)
@@ -36,6 +51,6 @@ const skillKeys = (attr, on) => `<div class="sktiles">${CATS.map((c, i) => `<but
 function gamesView(view) {
   if (view.startsWith("skill-")) return skillPage(view.slice(6));
   return `<div class="gbar lhd"><h2>Games</h2>${gearKey()}</div>${skillKeys("data-cat")}
-    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="rows">${gs.map(gameRow).join("")}</div></section>`; }).join("")}`;
+    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs)}</section>`; }).join("")}`;
 }
 @include pages/games-list/skill-page.js
