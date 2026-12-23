@@ -1,47 +1,41 @@
 /* ABOUT THIS FILE
-   Pairs: a deck of thick cards. Backs with the dotted planet, faces with one big solid shape (pages/games/card-faces.js), found
-   pairs that lie flat. Above them a tray with a place for every pair, where the ones you found stack up. Layout is shared; the material is Lab's. Listed by play.css.
+   Pairs: a deck of thick cards lying in the dark room (dark-room.css). Backs: graphite with a dotted planet, all exactly alike; faces: one big solid
+   shape (pages/games/card-faces.js); found pairs go dark. Above them a slim rail where a small card lands for every pair you find.
+   Layout is shared; the material is Lab's. Listed by play.css.
 */
 .cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
 html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 @media (max-width:699px){
-/* ---- Pairs: real cards, three wide to four tall ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--cg:8px;--cw:min((100vw - 32px - 3 * var(--cg)) / 4,((100dvh - var(--rest,196px)) / 4 - var(--cg)) * var(--ca,.75));flex:none;max-height:none;width:auto!important;margin:0 auto;gap:var(--cg);grid-template-columns:repeat(4,var(--cw))!important;grid-auto-rows:calc(var(--cw) / var(--ca,.75));justify-content:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs:has(button:nth-child(17)){--cg:6px;--cw:min((100vw - 32px - 5 * var(--cg)) / 6,((100dvh - var(--rest,196px)) / 6 - var(--cg)) * var(--ca,.75));grid-template-columns:repeat(6,var(--cw))!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage :is(.pairs,.caught){--c1:#42424D;--c2:#2A66D9;--c3:#D58209}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
-/* a back: graphite lacquer, a frame the same distance from every edge, and the planet pressed in silver foil (--planet is its stencil, made in pairs.js) */
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{--in:6px;display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;background:linear-gradient(165deg,#3A3A43,#1F1F25 46%,#141418)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #050507,0 5px 8px -2px rgba(23,23,40,.28)!important}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk{background:linear-gradient(165deg,#4A4A55,#2D2D35 46%,#212127)!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk::before{content:"";display:block!important;position:absolute;inset:var(--in);border:1.5px solid rgba(255,255,255,.26);border-radius:5px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .bk::after{display:none!important}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .foil{display:block!important;grid-area:1/1;width:calc(100% - 2 * var(--in) - 5px);aspect-ratio:1;background:linear-gradient(118deg,#74747F 8%,#C9C9D2 26%,#FFF 38%,#A9A9B5 50%,#6F6F7B 62%,#D5D5DD 78%,#8F8F9B 94%);-webkit-mask:var(--planet) center/contain no-repeat;mask:var(--planet) center/contain no-repeat}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .core{display:block!important;grid-area:1/1;width:13%;aspect-ratio:1;border-radius:50%;background:var(--red)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) .bk{--in:4px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) .foil{width:calc(100% - 2 * var(--in) - 3px)}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs:has(button:nth-child(17)) .bk::before{border-radius:3px;border-width:1px}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#FFF,#F1F1F4)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #CDCDD5,0 5px 8px -2px rgba(23,23,40,.16)!important}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs .fr{background:linear-gradient(#F6F6F8,#D9D9E0)!important;box-shadow:0 2px 0 #050507!important}
-/* a found pair lies flat and steps back, still readable */
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{opacity:1;background:rgba(23,23,40,.05)!important;box-shadow:inset 0 1px 2px rgba(23,23,40,.10)!important}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{opacity:.38}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr{background:#2B2B31!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)!important}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got .fr svg{--c1:#8A8A96;opacity:.6}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pairs button.got{opacity:1;box-shadow:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr{display:flex;align-items:center;justify-content:center;padding:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs .fr svg{flex:none;width:106%;height:auto;filter:none;overflow:visible}
+/* ---- the cards: --rest is everything on the screen but them ---- */
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cg:8px;--ca:.62;--rest:270px;--cw:min((100vw - 32px - (var(--n) - 1)*var(--cg))/var(--n),((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip))/var(--n) - var(--cg))*var(--ca));flex:none;max-height:none;width:auto!important;margin:auto;gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:calc(var(--cw)/var(--ca));justify-content:center}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6;--cg:6px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage :is(.pairs,.caught){--c1:#42424D;--c2:#2A66D9;--c3:#D58209}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
+/* a back: graphite, lit from above, and the planet in dull foil, quiet enough that sixteen of them stay calm (--planet is its stencil, made in pairs.js) */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;background:linear-gradient(#4B4B56,#34343D 40%,#292930)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 3px 0 #131317,0 4px 0 #000,0 10px 12px rgba(0,0,0,.45)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs .bk::before,html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs .bk::after{display:none!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs .foil{display:block!important;grid-area:1/1;width:90%;aspect-ratio:1;background:linear-gradient(#D2D2DC,#8A8A96 80%);opacity:.6;-webkit-mask:var(--planet) center/contain no-repeat;mask:var(--planet) center/contain no-repeat}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs .core{display:block!important;grid-area:1/1;width:12%;aspect-ratio:1;border-radius:50%;background:var(--red)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#EDEDF1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 4px 0 #5C5C67,0 10px 14px rgba(0,0,0,.5)!important}
+/* Greek: slate cards, a step above the black glaze of the room; the rail is cut into it */
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs .bk{--tile:#33414E;--glaze:#33414E}html[data-skin="greek"]:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{background:var(--glaze-lo)!important;box-shadow:inset 0 3px 0 #000!important}
+/* a found pair steps back into the dark, still readable */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got{opacity:1;box-shadow:none;background:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got .fr{opacity:1;background:#17171B!important;box-shadow:inset 0 0 0 1px #2B2B32!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs button.got .fr svg{--c1:#8A8A96;opacity:.56}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr{display:flex;align-items:center;justify-content:center;padding:0}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr svg{flex:none;width:106%;height:auto;filter:none;overflow:visible}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.status .cq{display:inline}
 }
-/* ---- the tray (tall phones): one place for each pair; the count is on the readout line ---- */
+/* ---- the rail (tall phones): a slot in the wall. A notch for every pair, a small card once it is found ---- */
 @media (max-width:699px) and (min-height:741px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.status .cq{display:inline}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue{flex:1 1 0;min-height:60px;max-height:110px;margin-bottom:auto}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage:has(>.pairs)>.cue{background:var(--well-bg);box-shadow:var(--well-sh)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue .cin.cin.cin{display:flex;align-items:center;justify-content:center;padding:8px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue .cin.cin.cin>:is(b,small){display:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin .caught.caught{--cc:min(38px,(100cqh - 18px) * .66);flex:1 1 0;height:100%;padding:0;gap:0;justify-content:space-between!important;align-items:center!important}
-/* eighteen pairs: two rows of nine */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin .caught[data-n="18"]{--cc:min(30px,(100cqh - 34px) * .33);display:grid;grid-template:1fr 1fr/repeat(9,1fr);justify-items:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught i,html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught i:not(.on){position:relative;display:block;flex:none;width:var(--cc);height:calc(var(--cc) / .66)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught i::before{content:"";position:absolute;left:0;top:0;width:var(--cc);height:100%;box-sizing:border-box;border-radius:6px;background:rgba(120,120,140,.13);box-shadow:inset 0 1px 2px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.3)}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage .caught.caught i::before{box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.08)}
-/* a found pair: two cards, one on the other */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught i>span,html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught i:nth-child(even)>span{left:-1px;top:-2px;width:var(--cc);height:100%;padding:0;overflow:hidden;border-radius:5px;transform:none;background:linear-gradient(#FFF,#F1F1F4);box-shadow:0 0 0 .5px rgba(23,23,40,.3),2px 3px 0 0 #E2E2E9,2px 3px 0 .5px rgba(23,23,40,.45),3px 6px 6px -1px rgba(23,23,40,.3)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .caught.caught svg{flex:none;width:108%}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{flex:none;height:48px;min-height:0;border-radius:var(--r-in)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>.pairs)>.cue{background:linear-gradient(#050507,#131317);box-shadow:inset 0 3px 5px #000,0 1.5px 0 rgba(255,255,255,.2)}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin.cin.cin{display:block;height:100%;padding:0 6px!important}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin>:is(b,small){display:none!important}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{--cc:25px;display:grid;grid-template-rows:100%;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;height:100%;padding:0;gap:0;place-items:center}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"]{--cc:17px}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i,html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i:not(.on){position:relative;display:block;width:var(--cc);height:36px}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i:not(.on)::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(255,255,255,.3)}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i>span{left:0;top:50%;width:var(--cc);height:calc(var(--cc)/.7);margin-top:calc(var(--cc)/-1.4);padding:0;overflow:hidden;border-radius:4px;transform:none;background:linear-gradient(#FFF,#E9E9EE);box-shadow:0 2px 0 #8E8E9A,0 3px 4px #000}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught svg{flex:none;width:112%}
 }
-@media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--ca:.66;--rest:calc(306px + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))}
-}
+@media (max-width:699px) and (max-height:740px){html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--ca:.74;--rest:210px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--ca:.92;--cg:6px;--rest:176px}}

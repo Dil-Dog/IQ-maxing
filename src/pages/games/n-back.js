@@ -15,9 +15,9 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
-    stage.innerHTML = `<div class="status" id="ne">Level ${N} of 8<span class="cq"> · <b>step 0/${T}</b></span></div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div></div><div class="row"><button class="btn pri" id="nm" disabled><span class="gsay" id="ns"></span><b>Match</b></button></div>`;
+    stage.innerHTML = `<div class="status" id="ne">Level ${N} of 8<span class="cq"> · <b>step 0/${T}</b></span></div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, marks = [];
-    // one display (.nbx, themes/lab/screens/nback.css): "1-BACK", a tick for every step, the nine squares. The Match key under it carries the line of words (the whole rule until the first square)
+    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), a tick for every step, the nine lamps. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Tap Match when the square is the same as <b>${ago}</b></span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); const ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));

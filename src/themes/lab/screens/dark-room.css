@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   The stage of the memory games (N-Back, Echo Grid, Digit Span, Pairs): a dark room. Under the readout line the phone goes black from edge to
+   edge, with light falling in from above, and the game's things stand in it without a case. Here are the room (--room), its light, and how keys
+   look in it. What stands in it: nback.css, boards-lamps.css, digit-flap.css, pairs-look.css. Phones only; listed by boards-lamps.css.
+*/
+html{--room:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F;--on:#F4F4F6;--on-soft:#B4B4BE;--room-lip:0px;--room-foot:24px}
+html[data-theme="dark"]{--room:radial-gradient(130% 62% at 50% -6%,#22222A,rgba(0,0,0,0) 74%),#000}
+html[data-skin="greek"][data-scr="game"]:not(#x){--room:var(--band),var(--glaze);--on:var(--tile-ink);--on-soft:var(--tile-muted);--room-lip:12px}
+@media (max-height:620px){html{--room-foot:12px}html[data-skin="greek"][data-scr="game"]:not(#x){--room-lip:0px}}
+@media (max-width:699px){
+html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){isolation:isolate;--disp-bg:none;--disp-sh:none}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)::before{content:"";position:absolute;z-index:-1;inset:32px -16px calc(-1*var(--room-foot) - env(safe-area-inset-bottom,0px));background:var(--room)}
+/* the light of a lamp may reach the side of the phone, but never makes the page wider or longer. (The page takes in the strip under the home bar, so the room is not cut there) */
+html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .pgrid){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
+/* the room's edge is the line under the readouts */
+html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)>.status::after{display:none}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)>:is(.cue,.nbx){margin-top:var(--room-lip)}
+/* keys: the same caps, their sides in the shade. Keys that are off are only cut lines */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--key-sh:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 8px 12px rgba(0,0,0,.6);--tool-bg:linear-gradient(#B9B9C3,#A6A6B1);--tool-sh:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #63636E,0 8px 12px rgba(0,0,0,.6)}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig){--key-sh:inset 0 1px 0 rgba(255,255,255,.26),0 3px 0 #17171B,0 8px 12px rgba(0,0,0,.6);--tool-bg:linear-gradient(#26262C,#1E1E23);--tool-sh:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #0E0E11}
+@media (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>:is(.nbx,.pgrid,.pairs),>.qbox>.dig)::before{top:28px}}
+}
