@@ -29,7 +29,7 @@
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); const mv = $("#ccmv", stage); mv.scrollTop = mv.scrollHeight; };
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); };
       const hist = () => fens.slice(0, -1);
       // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
       const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
@@ -65,9 +65,11 @@
         show(you, "#capM"); show(them, "#capT");
       }
       function moveList() {
-        const h = game.history(); let s = "";
+        const h = game.history(), n = Math.ceil(h.length / 2), full = Math.max(8, Math.ceil(n / 4) * 4); let s = "";
         for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${[h[i], h[i + 1]].map((m, k) => m ? `<i${i + k === h.length - 1 ? ` class="now"` : ""}>${m}</i>` : "").join(" ")}</span>`;
-        const el = $("#ccmv", stage); el.innerHTML = s || `<span class="none">Moves are listed here.</span>`; el.scrollLeft = el.scrollWidth; el.scrollTop = el.scrollHeight;
+        // the score sheet's next lines, still empty (score-sheet.css; "far" ones only fit while the coach says little)
+        for (let i = n; i < full; i++) s += `<span class="blank${i >= Math.max(4, n + n % 2) ? " far" : ""}" aria-hidden="true"><em>${i + 1}.</em></span>`;
+        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !n); el.scrollLeft = el.scrollWidth;
       }
       // whose move it is, said beside that player (with a clock, the running clock says it)
       function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? "Your move" : ""; $("#trT", stage).textContent = t === them ? "Thinking" : ""; }
@@ -91,7 +93,7 @@
       }
       if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
-        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); i.style.height = w;
+        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); i.style.height = game.history().length ? w : "50%"; // nobody has moved: even
       }
 
       // ---------- coach: analyse your position in the background ----------

@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   The materials of materials.css in every Chess Coach screen (materials.css leaves Chess Coach out): white and gray keys, the one
+   accent key, and the dark display that everything the coach says is read on, in a game, a lesson and a review.
+   A part of chess.css, which lists it.
+*/
+/* ---- keys ---- */
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.ccib,.cscell,.stage .cc .btn:not(.pri),.rvk:not(.go),.cclvl,.lespv,.rvlr,.cckey){border:0!important;background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink);border-radius:var(--r)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.cc-play:not(.rk) .ccib:is([data-a="draw"],[data-a="resign"]),.rvk:is(.ls,.pv,.out),.cc-rev .ccsumgo .rvk:not(.go),.cc .csnote .btn:not(.pri)):not(.arm){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o) :is(.cskey,.cc .btn.pri,.rvk.go,.ccib.arm){border:0!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;color:var(--hero-ink)!important;border-radius:var(--r)!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .ccib.arm{--red:var(--bad);background:linear-gradient(transparent,rgba(0,0,0,.07)),#D91F27!important;color:#FFF!important}
+/* while you try a move again, the board is the thing to do and Next steps back */
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cc-step.try .rvk.nx{background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink)!important}
+/* with a game waiting, Resume is the thing to do now, so Play steps back */
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .ccs:has([data-a="resume"]) .cskey{background:var(--ink-bg)!important;box-shadow:var(--ink-sh)!important;color:var(--bg)!important}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cc :is(.ccib,.cscell,.btn,.rvk,.cclvl,.lespv,.rvlr,.cckey,.cskey):active:not(:disabled){transform:translateY(2px);transition-duration:.03s;box-shadow:var(--key-dn-sh)!important}
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .rvlh .rvk{background:none!important;box-shadow:none!important}
+/* lists you can tap: every row its own key */
+html:not([data-skin="greek"]) .cc-sum :is(.cckeys,.cclesl){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;background:none}
+html:not([data-skin="greek"]) .cc-sum :is(.cckey,.rvlr){padding-inline:16px}
+/* the switch: a groove with one white key in it */
+html:not([data-skin="greek"]) .cc-step .ccseg{background:var(--well-bg)!important;box-shadow:var(--well-sh);border-radius:var(--r)}
+html:not([data-skin="greek"]) .cc-step .ccseg button{border-radius:var(--r-in)}
+html:not([data-skin="greek"]) .cc-step .ccseg button[aria-pressed="true"]{background:var(--key-bg)!important;box-shadow:0 1px 0 #CDCDD5,0 2px 3px rgba(23,23,40,.14)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cc-step .ccseg button[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 1px 0 #050507}
+/* the graph lies in the page */
+html:not([data-skin="greek"]) .cc .ccgraph svg{background:var(--well-bg);border-radius:var(--r-in)}
+html:not([data-skin="greek"]) .cc .ccgraph .plot::after{content:"";position:absolute;inset:0;border-radius:var(--r-in);box-shadow:var(--well-sh);pointer-events:none}
+/* ---- the display: dark glass in both modes, so what is on it takes the light colors ---- */
+html:not([data-skin="greek"]) :is(.cc-play .ccpanel,.les:has(.lesseg)>.coachcard,.cc-step .ccoach.rv,.cc-sum .coachcard,.cshero,.lesnext,.rk .rkpick,.ccover .panel){--ink:#F4F4F6;--muted:#A9A9B4;--line:rgba(255,255,255,.13);--panel:#1D1D22;--panel2:#2A2A31;--good:#3CCB87;--bad:#FF5A5F;--red:var(--red-hi,#FF4A4F);
+--key-bg:linear-gradient(#3A3A43,#2F2F37);--key-sh:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507;--key-dn-sh:inset 0 1px 3px rgba(0,0,0,.5);
+color:var(--ink);background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important;border:0!important;border-radius:var(--r)!important}
+html:not([data-skin="greek"]) .ccopenw:is(.ccpanel,.coachcard){box-shadow:0 0 0 8px var(--bg)!important}
+html:not([data-skin="greek"]) .les .status.good{color:var(--good)}
+/* the coach's helmet stands on the glass itself, with a little more light on its edge */
+html:not([data-skin="greek"]) :is(.cc-play,.les,.cc-rev) .ccoach-av{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+html:not([data-skin="greek"]) :is(.cc-play,.les,.cc-rev) .ccoach-av svg{width:124%;height:124%;margin:-4% -12% -20% -22%;flex:none;overflow:visible}
+html:not([data-skin="greek"]) .ccface linearGradient stop{stop-color:#777783}
+html:not([data-skin="greek"]) .ccface linearGradient stop:nth-child(2){stop-color:#3C3C45}
+html:not([data-skin="greek"]) .ccface linearGradient stop:nth-child(3){stop-color:#202026}
+html:not([data-skin="greek"]) .ccface>path[stroke="#5C5C66"]{stroke:#8A8A97}
