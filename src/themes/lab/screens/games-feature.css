@@ -28,3 +28,5 @@ html:root .gfeat .fart.ico svg{color:var(--tile-ink)}
 /* in Today's Six, not played yet */
 html:root .tdm{display:inline-flex;align-items:center;gap:5px;margin-left:10px;font:600 inherit;font-style:normal;font-weight:600;color:var(--ink)}
 html:root .tdm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+html:root .gfeat>small>.tdm:first-child{margin-left:0}
+@media (max-width:345px){html:root .gfeat .fart{right:-32px}html:root .gfeat .fart.ico{right:12px;top:50px;width:92px;height:92px}html:root .gfeat .fv b{font-size:36px}}
