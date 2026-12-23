@@ -34,7 +34,7 @@ function miniTrace(g, s) {
 // true when the best round is one of those drawn, so its ring can be
 const rtHasBest = (s, r) => !r.rating && s.hist.slice(-RT_MAX).some(e => histBest(e) === s.best);
 function roundTrace(g, r) {
-  const s = r.s; if (!s) return `<span class="sktr none"></span>`;
+  const s = r.s; if (!s || !s.hist.length) return `<span class="sktr none"></span>`;
   const us = r.rating ? null : rtUsual(g, s.hist), d = rtDraw(g, s.hist.slice(-RT_MAX), r.rating ? null : s.best, us ? us.band : [], true), { n, best, at } = d;
   const more = Math.max(1, UR_NEED - s.hist.filter(e => !e[2]).length), top = us && Math.min(...us.band.map(d.Y)), tall = us && Math.max(...us.band.map(d.Y)) - top;
   const left = r.rating ? (r.gain == null ? "" : `${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : us ? `<i class="us"></i>${us.text}` : `${more} more round${more === 1 ? "" : "s"} to set your usual`;

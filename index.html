@@ -7986,7 +7986,6 @@ function ccChance(fen, r, prev) {
 // live helpers
 async function ccWhy(before, u, r, p0, opp, prev) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s", prev }).t; }
 async function ccWhyGood(fen, r, prev) { return ccGood(fen, r.best, r.pv, r.score, { prev }); }
-const ccEvTxt = s => { if (ccMate(s)) { const k = ccMateIn(s); return (s > 0 ? "White" : "Black") + " mates in " + k; } const v = s / 100; return (v > 0 ? "+" : "") + v.toFixed(1); };
 // the few words beside the advantage bar. p: your winning chance, 0 to 100
 const ccEvWords = p => p > 80 ? "You're winning" : p > 60 ? "You're better" : p < 20 ? "They're winning" : p < 40 ? "They're better" : "Even";
 // draw a static board (review, drills)
@@ -10442,26 +10441,6 @@ function bellSvg(N, x, tag) {
 const normPct = (N, x) => { const z = normDist(N).z(x); return Math.max(1, Math.min(99, Math.round(normCdf(N.lo ? -z : z) * 100))); };
 const normCdf = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-// past = the earlier rounds as saved. Old entries can stand for a block of 10 or more rounds, where only the average is known,
-// so a player with blocks is compared with their last 100 rounds, which are always kept one by one (history.js)
-function normBlock(g, mode, score, extra, past) {
-  const all = past.reduce((a, e) => a + histN(e), 0), cut = past.some(e => e[2]); if (cut) past = past.filter(e => !e[2]).slice(-100);
-  const rounds = past.length;
-  const key = g.modes ? g.id + "." + mode : g.id, N = NORMS[key], out = [];
-  if (N && (!N.maxLvl || !extra || extra.lvl <= N.maxLvl)) {
-    const x = N.raw && extra ? extra.raw : score, p = normPct(N, x), S = NORM_SRC[N.src], better = N.lo ? x <= N.mean : x >= N.mean;
-    out.push(`<div class="pctl">${bellSvg(N, x)}<b>${ordinal(p)} percentile</b><span>${N.raw ? `${x} correct · ` : ""}vs adults on the ${N.test}. Average ${N.mean}${N.unit ? " " + N.unit : ""}, so you did ${better ? "better" : "worse"} than average.</span><small>${N.note} <a href="#progress" data-norms="1">Sources</a></small></div>`);
-  } else if (N && N.maxLvl) out.push(`<div class="pctl nil"><span>No percentile at level ${extra.lvl}: shuffling and hiding the key make it harder than the published test.</span></div>`);
-  else if (NO_NORM[g.id]) out.push(`<div class="pctl nil"><span>No published percentile: ${NO_NORM[g.id]}</span></div>`);
-  else out.push(`<div class="pctl nil"><span>No published norms exist for this exact game, so here's how it compares with your own rounds.</span></div>`);
-  // personal percentile: always, once there's history
-  if (rounds >= 4) {
-    const beat = past.filter(e => betterScore(g.id, score, e[1])).length, lost = past.filter(e => betterScore(g.id, e[1], score)).length;
-    const pp = Math.round((beat + (rounds - beat - lost) / 2) / rounds * 100);
-    out.push(`<div class="pctl me"><b>Better than ${pp}% of your ${cut ? "last " + rounds : "past"} rounds</b><span>${cut ? `The newest ${rounds} of your ${all}` : rounds} earlier rounds of ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === mode).label : ""}</span></div>`);
-  } else out.push(`<div class="pctl me nil"><span>Play ${4 - rounds} more round${4 - rounds === 1 ? "" : "s"} to see how this compares with your own history.</span></div>`);
-  return `<div class="pctls">${out.join("")}</div>`;
-}
 function normsSection() {
   const rows = Object.entries(NORMS).map(([k, n]) => { const g = gameById(k.split(".")[0]), m = g && g.modes ? g.modes.find(x => x.k === k.split(".")[1]) : null; return `<li><b>${g ? g.name : k}${m ? " · " + m.label : ""}</b> vs ${n.test}: average ${n.mean}, SD ${n.sd}. ${n.note}</li>`; }).join("");
   const curves = Object.entries(NORMS).map(([k, n]) => { const g = gameById(k.split(".")[0]), m = g && g.modes ? g.modes.find(x => x.k === k.split(".")[1]) : null, st = S().stats[k], cv = n.cur ? n.cur() : null, b = n.cur ? (cv ? Math.round(cv) : null) : !n.raw && st && st.best != null ? st.best : null;
@@ -11287,7 +11266,7 @@ function miniTrace(g, s) {
 // true when the best round is one of those drawn, so its ring can be
 const rtHasBest = (s, r) => !r.rating && s.hist.slice(-RT_MAX).some(e => histBest(e) === s.best);
 function roundTrace(g, r) {
-  const s = r.s; if (!s) return `<span class="sktr none"></span>`;
+  const s = r.s; if (!s || !s.hist.length) return `<span class="sktr none"></span>`;
   const us = r.rating ? null : rtUsual(g, s.hist), d = rtDraw(g, s.hist.slice(-RT_MAX), r.rating ? null : s.best, us ? us.band : [], true), { n, best, at } = d;
   const more = Math.max(1, UR_NEED - s.hist.filter(e => !e[2]).length), top = us && Math.min(...us.band.map(d.Y)), tall = us && Math.max(...us.band.map(d.Y)) - top;
   const left = r.rating ? (r.gain == null ? "" : `${r.gain < 0 ? "−" : "+"}${Math.abs(r.gain)} in 30 days`) : us ? `<i class="us"></i>${us.text}` : `${more} more round${more === 1 ? "" : "s"} to set your usual`;
@@ -12494,7 +12473,7 @@ html.pin,html.pin body{overflow:hidden;overscroll-behavior:none}
 #egg.snap{transition:clip-path .55s var(--spring)}
 </style>
 <script>
-window.IQM_VERSION = 180;
+window.IQM_VERSION = 183;
 /* v83: version row at the end of Settings, with an update check in the Home Screen app */
 (() => {
   const V = window.IQM_VERSION, HOME = !!window.IQM_HOME;

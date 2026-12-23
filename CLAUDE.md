@@ -73,13 +73,19 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`
 - `components/effects.js` (`FX`; `FX.accent()` = the current accent color), `components/motion.js` (`go`, `buildIn`, `countUp`)
 - `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
-- `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
+- `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`)
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
 - The bold look (v180), rule: the accent color fills one big thing per screen (what to do now); things you only read get no box.
   `pages/progress/verdicts.js` (`gameReport()`): is a game clearly up, steady or down (last 5 rounds vs up to 20 before);
-  `pages/progress/progress-lab.js` lists the new Progress parts (Greek keeps the older Progress and results);
+  `pages/progress/progress-lab.js` lists the new Progress parts (Greek keeps the older Progress; results are shared since v183);
   `pages/today/tile-score.js` (a Today tile's score line), `pages/games-list/skill-page.js` (one skill's games with trend lines),
   `pages/games/results-page.js` (`resultPage()`, results with your usual range), `themes/greek/list-screens.css` (those lists in Greek)
+- v183 (five review loops on the bold look): `components/manual/` (`manual.js`: the how-to card, with a worked example drawn for every game),
+  `components/tab-bar/scroll-header.js`, `pages/games/readouts.js` (the line above a game: time, points, level, best),
+  `pages/games-list/round-trace.js` (a skill page's round charts), `pages/leaderboard/todays-ranking.js`, `pages/trials/trial-facts.js`,
+  `pages/settings/theme-pictures.js`; Chess Coach: `coach-words.js` (fits the coach's text without changing the board's size),
+  `review-graph.js` (who was better), `lessons/lesson-frame.js` (name, step bar and keys around every lesson step).
+  Dylan's own picks, keep them: the round color dial, the Colosseum, green Greek Today tiles, time-of-day Greek skies
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines

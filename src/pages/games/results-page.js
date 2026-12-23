@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   The results screen (Lab look): the red ring with the score, one verdict line, your usual range, then the next game.
-   No boxes: only things you tap have a shape. The Greek look keeps its own markup in router.js.
+   The results screen (Lab and Greek): the red ring with the score, one verdict line, your usual range, then the next game.
+   No boxes: only things you tap have a shape. Greek draws a laurel for the ring (themes/greek/results.css).
      earlyLine()   the headline of a round played before there is a usual range: a plain fact about this round
      usualRange()  the band picture: the middle half of your last 20 rounds, every one of those rounds as a small dot (equal scores
                    pile up), and this round as the red dot that lands on its pile; a game with only a few possible scores gets one solid
