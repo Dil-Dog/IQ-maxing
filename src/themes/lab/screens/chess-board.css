@@ -1,12 +1,18 @@
 /* ABOUT THIS FILE
    The one chess board of the Lab look: Chess Coach, its lessons and review, Mate Finder, and the small pictures of a position.
-   A graphite frame carries the letters, the squares are cut into it, and the classic pieces stand on them under one light from
-   above (turned in graphite and porcelain by components/chess/turned-pieces.js). The bar beside it says who stands better.
+   A thick graphite slab carries the letters, the squares are let into it, and a Staunton set in graphite and porcelain stands on
+   them under one light from above (components/chess/turned-pieces.js). The bar beside it says who stands better.
    A part of chess.css, which lists it.
 */
 /* the frame and its letters, so no piece meets them */
 html:not([data-skin="greek"]) .cc .ccbwrap{padding-left:0!important}
-html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border:14px solid #26262C;border-radius:12px;background:#26262C;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 10px -4px rgba(23,23,40,.3)!important}
+html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border:14px solid #26262C;border-radius:12px;background:#26262C}
+/* the slab's side, and the shadow it throws on the table */
+html:not([data-skin="greek"]):not(#m):not(#n) .cc .ccbwrap>.board{--ce:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 var(--ce) 0 #0E0E12,0 calc(var(--ce) + 10px) 9px -5px rgba(23,23,40,.44),0 calc(var(--ce) + 18px) 22px -4px rgba(23,23,40,.26)!important}
+html[data-theme="dark"]:not([data-skin="greek"]):not(#m):not(#n) .cc .ccbwrap>.board{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 var(--ce) 0 #101014,0 calc(var(--ce) + 10px) 9px -5px rgba(0,0,0,.8),0 calc(var(--ce) + 18px) 22px -4px rgba(0,0,0,.55)!important}
+/* a thinner slab where the words follow close under it */
+html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc:not(.cc-play) .ccbwrap>.board{--ce:4px}
+@media (max-height:799px){html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc .ccbwrap>.board{--ce:4px}}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-color:#33333B;background:#33333B}
 html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 10px/14px var(--f-body);color:#C9C9D1;opacity:1}
 /* the squares: the same two grays on every board */
@@ -22,10 +28,10 @@ html[data-theme="dark"]:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,
 html[data-skin="greek"] .pcturn,html:not([data-skin="greek"]) .pcline{display:none}
 /* the pieces: lit from above, with a small shadow where the foot meets the square */
 html:not([data-skin="greek"]) .pc svg,html:not([data-skin="greek"]) .stage>.board .pc{filter:none}
-html:not([data-skin="greek"]) .pc svg{position:relative;width:96%;height:96%}
+html:not([data-skin="greek"]) .pc svg{position:relative;width:100%;height:100%}
 /* a very small board: a hair more outline, so white stays readable on the pale squares */
-html:not([data-skin="greek"]) .ccmini .pc.w svg{filter:drop-shadow(0 0 .4px #15151B) drop-shadow(0 0 .4px #15151B)}
-html:not([data-skin="greek"]) .pc::before{content:"";position:absolute;left:12%;right:12%;top:78%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(15,15,28,.62),rgba(15,15,28,.28) 60%,transparent)}
+html:not([data-skin="greek"]) .ccmini .pc.w svg{filter:drop-shadow(0 0 .35px #15151B)}
+html:not([data-skin="greek"]) .pc::before{content:"";position:absolute;left:9%;right:9%;top:81%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(15,15,28,.62),rgba(15,15,28,.28) 60%,transparent)}
 html:not([data-skin="greek"]) .sq.sel .pc::before{top:88%;opacity:.6}
 html:not([data-skin="greek"]) :is(.pc.mated,.ccghost .pc)::before{display:none}
 html:not([data-skin="greek"]) .ccmini{border-radius:4px;box-shadow:0 0 0 3px #26262C}

@@ -78,3 +78,6 @@ html .cc-play .ccbtns[inert]{display:none}
 .cc-play{--rest:304px}html .cc-play{gap:4px}html .cc-play .ccpanel .ccmoves{display:none}html .cc-play .ccpanel .ccoach{border-bottom:0!important}
 html .cc-play .ccoach{padding:4px 0}html .cc-play .ccoach.alert{padding:7px 0 6px}html .cc-play .ccoach.alert .row:not(:empty){margin-top:4px}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}
 }
+/* choosing a piece for a pawn that got through: the squares go dim (not the bar or the page), the four keys stand in their middle */
+html:not(#m):not(#n) .cc-play .ccpromo{grid-area:1/2/2/3;inset:14px 0;width:calc(var(--bw) - 28px);margin:0 auto;border-radius:0!important}
+.cc-play.rk .ccpromo{grid-column:1/-1}
