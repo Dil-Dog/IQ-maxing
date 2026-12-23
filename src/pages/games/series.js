@@ -113,12 +113,12 @@ G({
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true;
-      sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `It was ${cur.ans}`, "Rule: " + cur.e + ".");
+      sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, "Rule: " + cur.e + ".");
       const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$(".n", eq), st = FX.ok() ? 200 : 0;
       if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
       else { hops(sq, H.show === "ratio", "fin", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
       const tq = (sq.length - 1) * st;
-      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "no"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); if (ok) FX.ring(q, "#1FAA69"); else ctx.t(() => FX.shake(q), 340); }, tq);
+      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add("ok"); q.insertAdjacentHTML("beforeend", QMARK.ok); if (ok) floatPts(q, hint ? "+½" : "+1"); FX.a(q, [{ transform: "perspective(300px) rotateX(90deg)" }, { transform: "none" }], { duration: 340 }); }, tq);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };

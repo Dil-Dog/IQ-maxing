@@ -33,6 +33,12 @@ const FX = {
     const an = d.animate([{ transform: "translate(-50%,-50%) scale(.55)", opacity: 0.95 }, { transform: `translate(-50%,-50%) scale(${size})`, opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.8,.2,1)" });
     an.finished.then(() => d.remove(), () => d.remove());
   },
+  // the display's edge lights up green once: a right answer
+  lit(el) {
+    if (!el || !this.ok()) return; if (el._lit) el._lit.remove();
+    const d = el._lit = document.createElement("i"); d.className = "fxedge"; d.setAttribute("aria-hidden", "true"); el.appendChild(d);
+    const off = () => d.remove(); d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 260, easing: "ease-out" }).finished.then(off, off);
+  },
   // cascade a keyframe set across elements by distance from an origin element
   wave(els, origin, step = 26, kf, o) {
     if (!this.ok() || !origin) return; const R = origin.getBoundingClientRect(), ox = R.left + R.width / 2, oy = R.top + R.height / 2;

@@ -13,14 +13,14 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, words = 0, hint = 0;
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="slots" id="usl" aria-hidden="true"></div><div class="solved" id="uw"></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="rack"><div class="slots" id="usl" aria-hidden="true"></div><div class="ledge solved" id="uw"></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
     const ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage), solved = []; let from = []; // from[k] = which key the k-th letter came from
     function mark() {
       const tiles = $$("span", ul), used = new Set(), v = ua.value.toLowerCase(), is = (i, ch) => tiles[i] && !used.has(i) && tiles[i].textContent === ch;
       from = [...v].map((ch, k) => { const t = is(from[k], ch) ? from[k] : tiles.findIndex((el, i) => is(i, ch) && !from.slice(k + 1).includes(i)); const u = t < 0 ? tiles.findIndex((el, i) => is(i, ch)) : t; if (u >= 0) used.add(u); return u; });
       tiles.forEach((el, i) => el.classList.toggle("used", used.has(i)));
       $("#un", stage).disabled = v.length < cur.length;
-      { if (sl.children.length !== cur.length) sl.innerHTML = "<i></i>".repeat(cur.length); [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el.textContent !== ch) el.textContent = ch; el.className = ch ? "f" : k === v.length ? "cur" : ""; }); }
+      { if (sl.children.length !== cur.length) { sl.innerHTML = "<i></i>".repeat(cur.length); sl.style.setProperty("--n", cur.length); } [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el.textContent !== ch) el.textContent = ch; el.className = ch ? "f" : k === v.length ? "cur" : ""; }); }
     }
     const ask = () => sayAsk(ue, "Make one word");
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
@@ -51,13 +51,14 @@ G({
         solved.unshift(w); $("#uw", stage).innerHTML = `<small>${words} solved</small>${solved.slice(0, 6).map(x => `<b>${x}</b>`).join("")}`; uWin(); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
-    let uSkip = false;
-    $("#uk", stage).onclick = () => { if (uSkip) return; SFX.p("anagram.skip"); combo.miss(); sayAsk(ue, FX.ok() ? "It was" : `It was ${cur.toUpperCase()}`);
-      if (!FX.ok()) { next(); return; }
+    let uSkip = false, hold = false;
+    $("#uk", stage).onclick = () => { if (uSkip) return; SFX.p("anagram.skip"); combo.miss(); sayAsk(ue, "It was"); // the word stands in the slots, then the next letters come
       uSkip = true; const v = ua.value; ua.value = cur; mark();
       [...sl.children].forEach((el, k) => { el.classList.add("skp"); if (v[k] !== cur[k]) { const o = $$("span", ul)[from[k]], r = el.getBoundingClientRect(), q = o && o.getBoundingClientRect(); if (o) FX.a(el, [{ transform: `translate(${q.left - r.left}px,${q.top - r.top}px)` }, { transform: "none" }], { duration: 420, delay: k * 35, easing: "cubic-bezier(.5,0,.2,1)", fill: "backwards" }); } });
-      $("#un", stage).disabled = true; ctx.t(() => { uSkip = false; ask(); next(); }, 1300 + cur.length * 35); };
-    ctx.iv(() => { left--; roundClock(stage, left, 90); if (left <= 0) ctx.done(got, `${words} word${words === 1 ? "" : "s"} · best streak ${combo.best}`); }, 1000);
+      $("#un", stage).disabled = true;
+      hold = !FX.ok(); // with motion off a skip used to take no time, so the clock waits while the word is shown
+      ctx.t(() => { uSkip = hold = false; ask(); next(); }, hold ? 800 : 1300 + cur.length * 35); };
+    ctx.iv(() => { if (hold) return; left--; roundClock(stage, left, 90); if (left <= 0) ctx.done(got, `${words} word${words === 1 ? "" : "s"} · best streak ${combo.best}`); }, 1000);
     window.IQ_test = { get cur() { return cur; } };
     roundClock(stage, left, 90); ask(); next();
   }

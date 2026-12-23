@@ -54,7 +54,7 @@ G({
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
     const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
-    stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same shape, turned?"></div><div class="ropts" id="ro"></div></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same, turned?"></div><div class="ropts" id="ro"></div></div>`;
     const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
     const stat = () => rs2.innerHTML = `<b>${got} pts</b> · level ${lvl}`;
     function make() {
@@ -87,7 +87,6 @@ G({
         good.classList.add("ok", "pulse");
         tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
         tag(good, "Answer", "okt");
-        ctx.t(() => { FX.ring(good, "#1FAA69", 1.25, 520); FX.ring(rg, "#1FAA69", 1.12, 520); }, wait + dur);
       } else tag(good, "Correct", "okt");
     }
     function answer(i) {
@@ -96,7 +95,6 @@ G({
       if (ok) {
         got += combo.hit(b, lvl); solved++; run++; miss = 0; SFX.p("rotate.ok", lvl); b.classList.add("ok");
         reveal(i, true);
-        ctx.t(() => FX.ring(b, "#1FAA69", 1.2, 420), 360);
         if (run >= 3 && lvl < 6) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("rotate.up"), 300); }
         stat(); ctx.t(make, 1050);
       } else {

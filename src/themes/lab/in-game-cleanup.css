@@ -3,9 +3,6 @@
 */
 /* ===== v56: in-game cleanup ===== */
 /* 1. one slim status line: hide the streak pill until there is a streak; thin timer */
-html .combo.m1{display:none!important}
-html .combo{width:auto!important;border-radius:var(--r-s)!important;box-shadow:none!important;padding:4px 10px}
-html .combo i{display:none}
 html .timerbar{height:3px!important;border-radius:0!important}
 /* 2. flat keys and tiles */
 html .kpad button,html .kpad button:active,html .kpad button.down{box-shadow:none!important;background:var(--key2,#1C1C21)!important;border-radius:var(--r-s)!important;transform:none!important}
@@ -39,7 +36,6 @@ html .rot .ropts button{background:var(--panel)!important;box-shadow:none!import
 /* 6. game text at least 12px */
 html .status{font-size:12px!important}
 html .explain{font-size:14px!important}
-html .combo{font-size:12px!important}
 /* 7. one clear main button */
 html .stage .btn.pri{min-height:44px;padding-inline:24px}
 html .ckey,html .cstrip .cs,html .cstrip .cs.nx,html .cpad button,:root[data-theme="dark"] .ckey{box-shadow:none!important}
