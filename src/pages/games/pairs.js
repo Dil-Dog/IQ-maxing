@@ -3,17 +3,17 @@
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
-// the back of a card: a planet of dots pressed into it, tone on tone. The dots are a stencil (--planet) used twice, once for the shade
-// in each dot and once for the light on its lower edge: themes/lab/screens/pairs-look.css
+// the back of a card: one planet of foil dots in a thin printed frame, a small dot of the accent color at its middle. The planet is a stencil
+// (--planet; the small cards of 6×6 have fewer, larger dots); every back is the same picture: themes/lab/screens/pairs-look.css
 const cardBack = `<i class="foil"></i><i class="core"></i>`;
-const cardPlanet = () => cardPlanet.made = cardPlanet.made || (() => {
-  const sizes = ["", "", ""];
-  for (let i = 0; i < 132; i++) {
-    const y = 1 - (i + .5) / 66, r = Math.sqrt(1 - y * y), lo = i * 2.39996, x = r * Math.sin(lo), z = r * Math.cos(lo), land = Math.sin(lo * 2 + .6) * Math.cos(Math.asin(y) * 3) > .2;
-    if (z > .08) sizes[z < .4 ? 0 : land ? 2 : 1] += `M${(50 + x * 46).toFixed(1)} ${(50 + y * 46).toFixed(1)}h0`;
+const cardPlanet = () => cardPlanet.made = cardPlanet.made || [[9, 6.6], [6, 9.4]].map(([rows, big]) => {
+  let d = ""; // rows of dots round a ball seen from the front: they crowd and shrink toward its rim
+  for (let r = 0; r < rows; r++) {
+    const a = (r + .5) / rows * Math.PI, y = -Math.cos(a), w = Math.sin(a), n = Math.max(3, Math.round(w * rows * 2));
+    for (let k = 0; k < n; k++) { const b = (k + (r % 2 ? .5 : 0)) / n * 2 * Math.PI, x = w * Math.sin(b), z = w * Math.cos(b); if (z > .12 && Math.hypot(x, y) > .2) d += `<path d="M${(50 + x * 45).toFixed(1)} ${(50 + y * 45).toFixed(1)}h0" stroke-width="${(big * (.4 + .6 * z)).toFixed(1)}"/>`; }
   }
-  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-linecap="round">${sizes.map((d, k) => `<path d="${d}" stroke-width="${[2.6, 4, 6.4][k]}"/>`).join("")}</svg>`)}")`;
-})();
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-linecap="round">${d}</svg>`)}")`;
+});
 G({
   id: "pairs", name: "Pairs", cat: "memory", dir: "lo",
   blurb: "Flip two cards at a time and find every matching pair in as few moves as you can.",
@@ -28,7 +28,7 @@ G({
     const state = deck.map(() => 0); let open = [], moves = 0, found = 0, lock = false, flipBack = null, lockAt = 0;
     const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b><span class="cq"> · ${found} of ${N / 2} pairs</span>`;
     stage.innerHTML = `<div class="status" id="ps"><b>0 moves</b><span class="cq"> · 0 of ${N / 2} pairs</span></div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
-    stage.style.setProperty("--planet", cardPlanet()); const pg = $("#pg", stage), ps = $("#ps", stage);
+    stage.style.setProperty("--planet", cardPlanet()[N > 16 ? 1 : 0]); const pg = $("#pg", stage), ps = $("#ps", stage);
     const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), caught = [], /* its colors need names of their own: a hidden tray must not take the cards' */ cue = makeCue(ps), tray = () => { cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); cue.foot("caught", N / 2, k => caught[k] === undefined ? "" : ["on", `<span>${cardFace(kinds[caught[k]].s, kinds[caught[k]].c).replace(/\bha(?=\d)|(?<=url\(#)ha/g, "hc")}</span>`]); }; tray();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="card ${i + 1}"><span class="in"><span class="bk">${cardBack}</span><span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg);

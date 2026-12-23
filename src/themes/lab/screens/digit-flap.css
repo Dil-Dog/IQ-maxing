@@ -27,6 +27,7 @@ html[data-skin="greek"] .flap.flap::before,html[data-skin="greek"] .flap.flap::a
 .dcells i.f{background:linear-gradient(#FFF,#F1F1F4 49.5%,#DCDCE2 50%,#F2F2F5 70%);box-shadow:var(--up-sh);color:var(--up-ink)}
 .dcells i.cur{box-shadow:inset 0 0 0 3px var(--q-now),0 4px 0 #131317,0 5px 0 #000,0 14px 14px rgba(0,0,0,.45)}
 html[data-skin="greek"] .dcells i:not(.f,.y,.n){background:linear-gradient(#3C4956 49.5%,#34404C 50%)}html[data-skin="greek"] .dcells i.f{background:linear-gradient(#F6F2E9 49.5%,#EDE7DA 50%)}
+html:not([data-skin="greek"]) .dcells{--no-bg:linear-gradient(#C41F28,#A3131B)}
 .dcells i.y{background:var(--ok-bg);box-shadow:var(--ok-sh);color:#FFF}.dcells i.n{background:var(--no-bg);box-shadow:var(--no-sh);color:#FFF}.dcells i:is(.y,.n)::after{background:rgba(0,0,0,.4)}
 /* and the collars at both ends of a single row */
 .dig>.dcells:not(:has(i:nth-child(8))) i:is(:first-child,:last-child)::before{content:"";position:absolute;top:50%;width:8px;height:32px;margin-top:-16px;border-radius:2px;background:linear-gradient(#C6C6D0,#74747F 30%,#34343C)}.dig>.dcells i:first-child::before{right:calc(100% + 4px)}.dig>.dcells i:last-child::before{left:calc(100% + 4px)}html[data-skin="greek"] .dig>.dcells:not(:has(i:nth-child(8))) i::before{background:linear-gradient(#F0D3A0 0 3px,#B4884C 3px 62%,#74542A 62%)!important}

@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
    Crowns: the regions are raised slabs of enamel in a dark tray, with grooves between them (drawn by pages/games/region-slabs.js), and cast crowns
-   (pictures made in pages/games/crown-piece.js) that sit in a pressed seat. The rail of the frame holds the crowns still to place (logic-stage.css).
+   (pictures made in pages/games/crown-piece.js) that stand on the enamel with a shadow at their foot. The rail of the frame has a round socket for every crown, empty once it is placed (logic-stage.css).
    Layout and slabs are shared; Greek has its own gold crown (themes/greek/). Listed by play.css.
 */
 .cast{display:none}
 /* eight region colors: one family of soft enamel, near in lightness. Small steps in it keep them apart for color-blind players too; sky and cobalt are far apart */
-html[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#F09667;--rg1:#F8DA80;--rg2:#B1D97E;--rg3:#55AF8F;--rg4:#B6EBF3;--rg5:#749AE6;--rg6:#CEB9EC;--rg7:#EA90B0}
-html[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#B05E35;--rg1:#C1A147;--rg2:#779E4B;--rg3:#2A6550;--rg4:#5CA5B2;--rg5:#395CA9;--rg6:#9678C0;--rg7:#9B436B}
+html[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#E79A72;--rg1:#F4DB8F;--rg2:#B5D78A;--rg3:#62AD91;--rg4:#BCE9F0;--rg5:#799BDC;--rg6:#CDBAE7;--rg7:#E395B0}
+html[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A96340;--rg1:#BDA258;--rg2:#7A9C56;--rg3:#336352;--rg4:#67A4AE;--rg5:#3F5E9F;--rg6:#947BB9;--rg7:#94496A}
 /* ---- the slabs, in a tray that is dark in every look ---- */
 html .crowns.crowns{background:var(--slab)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .crowns{border-color:var(--slab)!important}
 .crowns{position:relative}.crowns>.slabs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}html .crowns .cell{border:0;background:none}
@@ -19,16 +19,16 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crown
 /* a mark: a cross pressed into the enamel */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{content:"";width:28%;height:28%;opacity:.62;background:linear-gradient(45deg,transparent 41%,#17171B 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#17171B 41% 59%,transparent 59%)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
-/* a cell with a crown in it is pressed into its slab */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::after{content:"";position:absolute;inset:7% 6%;width:auto;height:auto;opacity:1;border-radius:18%;background:rgba(15,15,30,.13);box-shadow:inset 0 3px 3px rgba(15,15,30,.34),inset 0 0 0 1px rgba(15,15,30,.08),0 1.5px 0 rgba(255,255,255,.5);animation:none}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage>.crowns .cell.seated::after{background:rgba(0,0,0,.24);box-shadow:inset 0 3px 3px rgba(0,0,0,.5),0 1.5px 0 rgba(255,255,255,.18)}
+/* a crown stands on its cell: only a soft shadow under its foot */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::before{content:"";position:absolute;left:17%;right:17%;top:68%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(12,12,28,.6),rgba(12,12,28,.26) 58%,transparent);pointer-events:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::after{content:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell :is(.cast,svg){position:relative;z-index:2}
-/* two crowns that clash: the rest of the board steps back, what they share stays bright, and both cells get a solid frame in the wrong color */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell::before{content:"";position:absolute;inset:0;background:var(--slab);opacity:0;transition:opacity .18s;pointer-events:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns.clash .cell:not(.shared,.bad)::before{opacity:.36}
+/* two crowns that clash: the colors stay as they are; a red strip runs round the row, column or region they share (region-slabs.js), and each crown gets an X */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .crclash{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none}.crclash .halo{stroke:#FFF;stroke-width:17}.crclash .strip{stroke:var(--bad);stroke-width:11}html[data-theme="dark"] .crclash .halo{stroke:#101014}
 html.lay-d[data-scr="game"]:not(#m) .stage>.crowns .cell.bad{box-shadow:none!important;background:none!important}
-html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.crowns .cell.bad::after{inset:2%;z-index:1;border-radius:20%;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 4px var(--bad),inset 0 0 0 5.5px #FFF}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not(#m) .stage>.crowns .cell.bad::after{background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 4px var(--bad),inset 0 0 0 5.5px #000}
+html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.crowns .cell.bad::after{content:"";position:absolute;z-index:3;inset:7% 7% auto auto;width:18px;height:18px;border-radius:50%;opacity:1;animation:none;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,var(--bad);box-shadow:0 0 0 1.5px #FFF}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast{display:block;background:var(--crown-g) center/contain no-repeat}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast+svg{display:none}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage .cast{background-image:var(--crown-w)}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell .cast{width:98%;height:98%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:88%;height:88%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell .cast{width:80%;height:80%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:78%;height:78%}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:78%;height:78%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
 /* ---- the line: the four rules; a broken one stands there alone with its reason ---- */
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline .cin.cin{min-height:24px;gap:0 10px}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline .cin.cin>small{font-size:13px;line-height:24px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline.bad .cin.cin>small{display:none}
@@ -36,13 +36,12 @@ html.lay-d[data-scr="game"]:not(#m) .stage .rules{flex:1 1 0;width:auto;min-widt
 html.lay-d[data-scr="game"]:not(#m) .stage .rules i{display:flex;align-items:center;gap:5px;font-style:normal}html.lay-d[data-scr="game"]:not(#m) .stage .rules small{font:600 13px/24px var(--f-body);color:var(--ink);white-space:nowrap}
 html.lay-d[data-scr="game"]:not(#m) .stage .rules svg{width:17px;height:17px;flex:none}html.lay-d[data-scr="game"]:not(#m) .stage .rules rect{fill:color-mix(in srgb,var(--muted) 34%,transparent)}html.lay-d[data-scr="game"]:not(#m) .stage .rules :is(.s,.t){fill:var(--ink)}
 html.lay-d[data-scr="game"]:not(#m) .stage .rules:has(.bad) i:not(.bad){display:none}html.lay-d[data-scr="game"]:not(#m) .stage .rules i.bad{gap:8px}html.lay-d[data-scr="game"]:not(#m) .stage .rules i.bad :is(.s,.t){fill:var(--bad)}html.lay-d[data-scr="game"]:not(#m) .stage .rules i.bad svg{width:24px;height:24px}html.lay-d[data-scr="game"]:not(#m) .stage .rules i.bad small{font-size:17px;color:var(--bad)}
-/* ---- the rail: a colored cup for each region with its crown waiting; empty once the crown is on the board ---- */
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets{gap:6px}
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets i{position:relative;flex:1 1 0;min-width:0;border-radius:var(--r-in);display:flex;align-items:center;justify-content:center;background:var(--rc);box-shadow:inset 0 3px 3px rgba(10,10,25,.34),0 1px 0 rgba(255,255,255,.2);transition:background .2s}
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets svg{width:30px;height:auto;color:var(--ink);animation:none}html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage .sockets .cast{position:relative;width:34px;aspect-ratio:1;transition:transform .2s,opacity .2s}
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.out{background:color-mix(in srgb,var(--rc) 26%,var(--slab));box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.out>*{opacity:0;transform:translateY(-10px)}
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.out::after{content:"";position:absolute;width:14px;height:7px;margin-top:-5px;border:solid color-mix(in srgb,var(--rc) 60%,#FFF);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.bad{box-shadow:inset 0 0 0 3px var(--bad)}html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.bad::after{width:16px;height:16px;margin:0;border:0;transform:none;background:linear-gradient(45deg,transparent 41%,#FFF 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#FFF 41% 59%,transparent 59%)}
+/* ---- the rail: a round socket in each region's color with its crown waiting; a dark hole with a colored rim once the crown is on the board ---- */
+html.lay-d[data-scr="game"]:not(#m) .stage .sockets{gap:0;justify-content:space-around;align-items:center!important}
+html.lay-d[data-scr="game"]:not(#m) .stage .sockets i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--rc);box-shadow:inset 0 3px 4px rgba(10,10,25,.4),0 1px 0 rgba(255,255,255,.24);transition:background .2s}html.lay-d[data-scr="game"]:not(#m) .stage .sockets[data-n="8"] i{width:39px;height:39px}
+html.lay-d[data-scr="game"]:not(#m) .stage .sockets svg{width:26px;height:auto;color:var(--ink);animation:none}html.lay-d[data-scr="game"]:not(#m) .stage .sockets i>.cast.cast{position:relative;width:32px;aspect-ratio:1;transition:transform .2s,opacity .2s}html.lay-d[data-scr="game"]:not(#m) .stage .sockets[data-n="8"] i>.cast.cast{width:28px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sockets .cast{width:34px}
+html.lay-d[data-scr="game"]:not(#m) .stage:not(#x):not(#y) .sockets i.out{background:#0C0C10;box-shadow:inset 0 3px 4px #000,inset 0 0 0 2.5px color-mix(in srgb,var(--rc) 82%,#17171B)!important}html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.out>*{opacity:0;transform:translateY(-10px)}
+html.lay-d[data-scr="game"]:not(#m) .stage:not(#x):not(#y) .sockets i.bad{box-shadow:inset 0 0 0 2.5px #FFF!important;background:var(--bad)}html.lay-d[data-scr="game"]:not(#m) .stage .sockets i.bad::after{content:"";position:absolute;width:16px;height:16px;background:linear-gradient(45deg,transparent 41%,#FFF 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#FFF 41% 59%,transparent 59%)}
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not(#m) .stage .cast{animation:none!important;transition:none!important}}
 }
 @media (max-width:699px) and (min-height:780px){

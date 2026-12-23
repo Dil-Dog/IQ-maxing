@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Mate Finder on a phone: who moves and the mate wanted in the line over the board, the framed board of Chess Coach (chess-board.css), and in the
-   rail of its frame ten small places for the last puzzles of this visit or run. Prompt, board and rail share one frame. Both looks.
+   rail of its frame ten places for the last puzzles of this visit or run. The squares reach the edge of the frame, their letters stand in them. Prompt, board and rail share one frame. Both looks.
    The slab, the line and the rail themselves: logic-stage.css. Listed by play.css.
 */
 @media (max-width:699px){
@@ -30,7 +30,15 @@ html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.good .moves i.on{background:#
 /* mate: the king tips over and lies there */
 html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip{transform:translateY(13%) rotate(88deg);animation:mtip .28s cubic-bezier(.5,0,.6,1)}@keyframes mtip{from{transform:none}22%{transform:rotate(-7deg)}}html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip::before{display:none}
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip{animation:none}}
+@media (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.lgline{padding-block:22px 18px}}/* no keys under a rush: the plate takes their room */
 /* ---- the board: the piece you picked stands in a ring, the last move is a quiet tint, the move that did not work stays marked ---- */
+html.lay-d[data-scr="game"]:not(#m) .stage>.board.board{border-width:6px!important}
+html.lay-d[data-scr="game"]:not(#m) .stage>.board .sq:nth-child(n) .coord{font:700 10px/12px var(--f-body);color:#4B4B57;text-align:left}html.lay-d[data-scr="game"]:not(#m) .stage>.board .sq.d:nth-child(n) .coord{color:#26262E}
+html.lay-d[data-scr="game"]:not(#m) .stage>.board .coord.f{left:auto;right:2px;bottom:1px}html.lay-d[data-scr="game"]:not(#m) .stage>.board .coord.r{left:2px;top:1px;width:auto}
+html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.board .sq:nth-child(n) .coord{color:#2A2419}html.lay-d[data-theme="dark"][data-scr="game"]:not(#m) .stage>.board .sq:nth-child(n) .coord{color:#17171B}
+/* satin squares, and one soft light on the whole board from above */
+html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board .sq{--sat:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 62%);background:var(--sat),#ECECF0}html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board .sq.d{background:var(--sat),#9C9CA8}html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board .sq{background:var(--sat),#C4C4CD}html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board .sq.d{background:var(--sat),#6C6C78}
+html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board::after{z-index:3;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,0) 42%,rgba(20,20,40,.1))}
 html.lay-d[data-scr="game"]:not(#m) .stage>.board{overflow:visible}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.status{-webkit-text-fill-color:transparent}
 html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>.board .sq.last::before{background:var(--red);opacity:.2}
@@ -41,22 +49,22 @@ html.lay-d[data-scr="game"]:not(#m) .gmeta .chip .up{color:#11804B;font-weight:6
 }
 @media (max-width:699px) and (min-height:780px){
 /* ---- who moves, large: the king on a tile as tall as three lines ---- */
-html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline{--kt:76px;--rest:400px;flex:1 1 auto;padding-top:8px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin{height:100%}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cking,html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline:is(.good,.bad) .cin.cin.cin::before{top:calc(50% - var(--kt)/2)}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline.good .cin.cin.cin::after{top:calc(50% - 9px)}
-html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin{grid-template:28px 40px/minmax(0,1fr) auto;align-content:center;min-height:76px;padding-left:92px}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline{--kt:68px;--rest:400px;flex:0 1 auto;padding:12px 14px 12px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin{height:100%}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cking,html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline:is(.good,.bad) .cin.cin.cin::before{top:calc(50% - var(--kt)/2)}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline.good .cin.cin.cin::after{top:calc(50% - 9px)}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin{grid-template:28px 40px/minmax(0,1fr) auto;align-content:center;min-height:68px;padding-left:84px}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin>small{font-size:17px;line-height:24px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin>b{font-size:30px;line-height:36px}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board) .moves i{width:16px;height:16px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board) .moves i.now{border-width:4.5px}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.row .btn{min-height:64px}
 /* Puzzle Rush has no keys below the board: the plate takes that room */
-html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.board+.lgrail{margin-bottom:22px}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.board+.lgrail{margin-bottom:16px;max-height:148px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.lgline{padding-block:18px;--kt:76px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.lgline .cin.cin{min-height:76px;padding-left:92px}
 html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage:has(>.board)>.lgline~.board{box-shadow:none!important}
 /* ---- the rail: ten small places cut in the frame; a green or red disc drops into one for every puzzle played ---- */
-html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail{--edge:16px;flex:none;min-height:0;max-height:none;height:50px;align-items:center;gap:12px;padding:0 14px 6px}
-html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail::before{content:"This session";flex:1 1 0;font:600 13px/20px var(--f-body);color:#C9C9D1}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.board+.lgrail::before{content:"This run"}html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.board+.lgrail::before{color:#1F2A36}
-html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail .cfoot{flex:none;width:auto;height:20px;display:flex;justify-content:flex-end;gap:6px}
-html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i{position:relative;box-sizing:border-box;flex:none;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.42);box-shadow:inset 0 2px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.16)}
-html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i:is(.on,.no)::before{content:"";position:absolute;inset:1px;border-radius:50%;background:linear-gradient(#2FBF7A,#148A53);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px #000;animation:tendrop .26s cubic-bezier(.4,0,.7,1)}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.half::before{background:linear-gradient(#9A9AA8,#6A6A77)}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.no::before{background:linear-gradient(#EE4A50,#BE1F27)}
-html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.on::after{content:"";position:absolute;left:6px;top:6.5px;width:7px;height:3.5px;border:solid #FFF;border-width:0 0 2px 2px;transform:rotate(-45deg)}
-html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.no::after{content:"";position:absolute;inset:6px;background:linear-gradient(45deg,transparent 39%,#FFF 39% 61%,transparent 61%),linear-gradient(-45deg,transparent 39%,#FFF 39% 61%,transparent 61%)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail{--edge:14px;flex:1 1 0;flex-direction:column;justify-content:center;min-height:72px;max-height:96px;align-items:stretch;gap:8px;padding:12px 14px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail::before{content:"This session";flex:none;font:600 13px/16px var(--f-body);color:#C9C9D1}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.board+.lgrail::before{content:"This run"}html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.board+.lgrail::before{color:#1F2A36}
+html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail .cfoot{flex:none;width:100%;height:28px;display:flex;justify-content:space-between;align-items:center;gap:0}
+html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i{position:relative;box-sizing:border-box;flex:none;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.42);box-shadow:inset 0 2px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.16)}
+html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i:is(.on,.no)::before{content:"";position:absolute;inset:1px;border-radius:50%;background:linear-gradient(#2FBF7A,#148A53);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px #000;animation:tendrop .26s cubic-bezier(.4,0,.7,1)}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.half::before{background:linear-gradient(#9A9AA8,#6A6A77)}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.no::before{background:linear-gradient(#D23239,#A5121A)}
+html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.on::after{content:"";position:absolute;left:8px;top:8.5px;width:11px;height:6px;box-sizing:border-box;border:solid #FFF;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.no::after{content:"";position:absolute;inset:8px;background:linear-gradient(45deg,transparent 39%,#FFF 39% 61%,transparent 61%),linear-gradient(-45deg,transparent 39%,#FFF 39% 61%,transparent 61%)}
 @keyframes tendrop{from{transform:translateY(-14px);opacity:0}}@media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i::before{animation:none!important}}
 }
 @media (max-width:699px) and (max-height:620px){
@@ -65,5 +73,5 @@ html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin.cin{gri
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.board.board{--rest:282px}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.lgline.lgline,html.lay-d[data-scr="game"]:not(#m) .stage:has(>.rushbar)>.board.board{--rest:232px}
 }
-@media (max-width:389px) and (min-height:780px){html.lay-d[data-scr="game"]:not(#m) .stage .tenrow.tenrow{gap:5px}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i{width:18px;height:18px}html.lay-d[data-scr="game"]:not(#m) .stage .tenrow i.on::after{left:5px;top:5.5px}html.lay-d[data-scr="game"]:not(#m) .stage>.board+.lgrail::before{white-space:nowrap}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board):not(:has(>.rushbar))>.lgline{--kt:64px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board):not(:has(>.rushbar))>.lgline .cin.cin.cin{padding-left:76px}}
+@media (max-width:389px) and (min-height:780px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board):not(:has(>.rushbar))>.lgline{--kt:64px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board):not(:has(>.rushbar))>.lgline .cin.cin.cin{padding-left:78px}}
 @media (max-width:389px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar .lives{gap:4px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar .lives i{width:8px;height:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar [data-clock]::before{min-width:34px;margin-right:6px}}

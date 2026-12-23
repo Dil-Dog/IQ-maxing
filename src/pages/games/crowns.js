@@ -71,8 +71,8 @@ G({
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button></div>`;
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts();
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
-    cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
-    const els = $$(".cell", cb), order = [...new Set(reg)]; // regions in reading order: their own numbers would give away the rows
+    cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
+    const els = $$(".cell", cb), ring = $(".crclash", cb), order = [...new Set(reg)]; // regions in reading order: their own numbers would give away the rows
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
       const bad = new Set(); let why = "", clash = () => false, rule = -1;
@@ -80,14 +80,14 @@ G({
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); if (why) continue;
-          // the first clash is explained: the row, column or region the two crowns share is tinted
+          // the first clash is explained: a red strip goes round the row, column or region the two crowns share
           const [w, same, r] = ra === rb ? ["Two crowns in one row", i => Math.floor(i / n) === ra, 0] : ca === cb2 ? ["Two crowns in one column", i => i % n === ca, 1] : reg[a] === reg[b] ? ["Two crowns in one region", i => reg[i] === reg[a], 2] : ["Two crowns touch", i => i === a || i === b, 3];
           why = w; clash = same; rule = r;
         }
       }
-      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : "") + (clash(i) ? " shared" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
+      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
-      cs.style.setProperty("--qp", crowns.length / n); cb.classList.toggle("clash", bad.size > 0);
+      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
       // the four rules on the line over the board: a broken one stands there alone with its reason. A crown waits on each region's color in the rail and leaves it once placed
       cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", k === rule ? CROWN_RULES[k].replace(/<small>.*/, `<small>${why}</small>`) : CROWN_RULES[k]]);
       cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });

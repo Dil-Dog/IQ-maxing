@@ -1,54 +1,52 @@
 /* ABOUT THIS FILE
-   Trail: a machined plate with one calm network of grooves, metal gates on pegs, and a glossy tube in the accent color with a ball at its head. A number the line
-   has passed sinks into the plate and takes the accent. Drawn by pages/games/trail-board.js. Colors: --plate, --floor (bottom of a groove), --deep (its shaded
-   edge), --lip (the edge that catches the light), --bar (the gates). Both looks. Listed by play.css.
+   Trail: a graphite tray with deep channels milled into it, pale discs lying in them, slim steel gates let into the posts, and a glossy tube in the accent
+   color with a ball at its head. A number the line has passed sinks and takes the accent. Drawn by pages/games/trail-board.js. Colors: --plate, --floor
+   (bottom of a channel), --deep (its shaded edge), --lip (the edge that catches the light), --post, --bar (the gates). Both looks. Listed by play.css.
 */
 .trail svg path,.trail .cord{fill:none;stroke-linecap:round;stroke-linejoin:round}
-html{--plate:linear-gradient(#FCFCFD,#F2F2F5);--floor:#D3D3DB;--deep:#A9A9B6;--lip:#FFF;--bar:#6B6B78;--bar-hi:#C4C4CE;--bar-lo:#2C2C34;--seat:rgba(23,23,40,.22)}
-html[data-theme="dark"]{--plate:linear-gradient(#3B3B44,#303038);--floor:#1D1D22;--deep:#08080A;--lip:rgba(255,255,255,.2);--bar:#A2A2AE;--bar-hi:#F0F0F4;--bar-lo:#4C4C57;--seat:rgba(0,0,0,.6)}
-html[data-skin="greek"]{--floor:#D8CCB4;--deep:#A3957A;--lip:#FFF;--bar:#9A7440;--bar-hi:#D9B77E;--bar-lo:#5A4120;--seat:rgba(60,45,20,.4)}html[data-skin="greek"][data-theme="dark"]{--floor:#0C151E;--deep:#04090E;--lip:rgba(255,255,255,.16);--bar:#B4884C;--bar-hi:#E9CB97;--bar-lo:#5E431F;--seat:#04090E}
-/* ---- grooves, and a dimple in every cell the line has not reached (the tube covers it) ---- */
+html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--post:#42424C;--post-hi:#6A6A77;--post-lo:#0A0A0D;--bar:#C3C3CE;--bar-hi:#FFF;--bar-lo:#5C5C69;--seat:rgba(0,0,0,.55)}
+html[data-theme="dark"]{--plate:linear-gradient(#3F3F49,#33333B);--floor:#141418;--post:#474752;--post-hi:#7A7A88}
+html :is(.trail,.trail+.lgrail){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] .trail{--tube:var(--red);--post:var(--slab);--post-hi:var(--lip);--post-lo:var(--deep)}
+/* ---- channels, posts, and a dimple in every cell the line has not reached (the tube covers it) ---- */
 .trail>.trbed{overflow:visible}.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plate */
-.trail .trbed .cut{stroke:none;fill-rule:evenodd}.trbed .rim{fill:var(--lip);transform:translateY(3px)}.trbed .cut.deep{fill:var(--deep)}.trbed .cut.floor{fill:var(--floor);transform:translateY(4px)}
-.trbed .dimple{stroke:color-mix(in srgb,var(--deep) 70%,var(--floor));stroke-width:9}
-/* ---- gates: a round bar on two pegs, its shadow on the plate ---- */
-.trbed .fall{stroke:rgba(10,10,25,.26);transform:translateY(12px)}.trbed .gate{stroke-width:18}.trbed .gate.side{stroke:var(--bar-lo);transform:translateY(3px)}.trbed .gate.face{stroke:var(--bar);stroke-width:16}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:4;transform:translate(-2.5px,-3.5px)}
-.trbed .peg{stroke-width:31}.trbed .peg.side{stroke:var(--bar-lo);transform:translateY(4px)}.trbed .peg.face{stroke:var(--bar)}.trbed .peg.cap{stroke:color-mix(in srgb,var(--bar-hi) 70%,var(--bar));stroke-width:17;transform:translateY(-2px)}
-html[data-skin="greek"] .trbed{--bar:#BC8D4A;--bar-hi:#F0D3A0;--bar-lo:#553A17}/* bronze */
+.trail .trbed :is(.cut,.post){stroke:none}.trbed .rim{fill:var(--lip);transform:translateY(3px)}.trail .trbed .cut.deep{fill:var(--deep)}.trail .trbed .cut.floor{fill:var(--floor);transform:translateY(7px)}
+.trail .trbed .pfall{fill:rgba(0,0,0,.42);transform:translateY(11px)}.trail .trbed .pside{fill:var(--post-lo,var(--deep));transform:translateY(5px)}.trail .trbed .plit{fill:var(--post-hi,var(--lip))}.trail .trbed .pface{fill:var(--post,var(--slab));transform:translateY(2.5px)}
+.trbed .dimple{stroke:color-mix(in srgb,var(--lip) 45%,var(--floor));stroke-width:9}
+/* ---- gates: a slim bar of steel across the channel, its two ends let into the posts ---- */
+.trbed .gate.seat{stroke:rgba(0,0,0,.5);stroke-width:18;transform:translateY(5px)}.trbed .gate.side{stroke:var(--bar-lo);stroke-width:13;transform:translateY(3.5px)}.trbed .gate.face{stroke:var(--bar);stroke-width:13}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:4;transform:translate(-2px,-2.500px)}
 /* ---- the tube ---- */
-.trail .cord,html .trail svg .cord.seg{stroke-width:32;opacity:1;filter:none}
-.trail .cord.fall,html .trail svg .cord.fall{stroke:rgba(10,10,25,.28);transform:translateY(7px)}.trail .cord.side,html .trail svg .cord.side{stroke:color-mix(in srgb,var(--red) 58%,#000)}
-.trail .cord.body,html .trail svg .cord.body{stroke:var(--red);stroke-width:27;transform:translate(-1px,-2px)}.trail .cord.sheen,html .trail svg .cord.sheen{stroke:color-mix(in srgb,var(--red) 78%,#FFF);stroke-width:13;transform:translate(-3px,-5px)}.trail .cord.shine,html .trail svg .cord.shine{stroke:color-mix(in srgb,var(--red) 18%,#FFF);stroke-width:4;transform:translate(-5px,-7.5px)}
-.trball .b0{stop-color:color-mix(in srgb,var(--red) 40%,#FFF)}.trball .b1{stop-color:color-mix(in srgb,var(--red) 88%,#FFF)}.trball .b2{stop-color:color-mix(in srgb,var(--red) 82%,#000)}.trball .b3{stop-color:color-mix(in srgb,var(--red) 46%,#000)}
-.trball .bfall{fill:rgba(10,10,25,.3)}.trball .bspot{fill:#FFF;opacity:.92;transform-box:fill-box;transform-origin:center;transform:rotate(-24deg)}
+.trail .cord,html .trail svg .cord.seg{stroke-width:42;opacity:1;filter:none}
+.trail .cord.fall,html .trail svg .cord.fall{stroke:rgba(0,0,0,.5);transform:translateY(8px)}.trail .cord.side,html .trail svg .cord.side{stroke:color-mix(in srgb,var(--tube) 58%,#000)}
+.trail .cord.body,html .trail svg .cord.body{stroke:var(--tube);stroke-width:37;transform:translate(-.5px,-2.5px)}.trail .cord.sheen,html .trail svg .cord.sheen{stroke:color-mix(in srgb,var(--tube) 74%,#FFF);stroke-width:19;transform:translate(-3px,-7px)}.trail .cord.shine,html .trail svg .cord.shine{stroke:color-mix(in srgb,var(--tube) 12%,#FFF);stroke-width:5;transform:translate(-6px,-11px)}
+.trball .b0{stop-color:color-mix(in srgb,var(--tube) 40%,#FFF)}.trball .b1{stop-color:color-mix(in srgb,var(--tube) 88%,#FFF)}.trball .b2{stop-color:color-mix(in srgb,var(--tube) 82%,#000)}.trball .b3{stop-color:color-mix(in srgb,var(--tube) 46%,#000)}
+.trball .bfall{fill:rgba(0,0,0,.45)}.trball .bspot{fill:#FFF;opacity:.92;transform-box:fill-box;transform-origin:center;transform:rotate(-24deg)}
 .trball.rolls{animation:trrolls .13s linear}@keyframes trrolls{from{transform:translate(var(--fx),var(--fy))}}@media (prefers-reduced-motion:reduce){.trball.rolls{animation:none}}
 html:not(#m):not(#n) .trail.trail{background:var(--plate)!important}html[data-skin="greek"]:not(#m):not(#n):not(#o) .trail.trail{background:var(--board)!important}
 html[data-skin][data-scr="game"] .stage>.trail.trail .cell,html .stage>.trail .cell{border:0!important;border-radius:50%;background:none!important}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail{border:0}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail>svg,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .cells{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);gap:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail>svg,html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .cells{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);gap:0}
 /* pucks: exactly in the middle of their well, with the same 2px of shade all round (--seat). The turned side shows at the bottom, straight below the top, inside the round */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{--pw:calc(74% - 1px);--pk:#050507;--rim:rgba(255,255,255,.36);--th:4px;top:0;width:var(--pw);height:var(--pw);font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(15px,calc(33vw / var(--tn,5)),26px);line-height:1;padding-bottom:var(--th);box-sizing:border-box}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{background:linear-gradient(#484852,#1D1D22 88%);box-shadow:inset 0 1.5px 0 var(--rim),inset 0 calc(-1*var(--th)) 0 var(--pk),0 0 0 2px var(--seat);color:var(--piece-ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail .num{--pw:calc(74% - 1px);--pk:#9A9AA7;--rim:#FFF;--th:4px;top:0;width:var(--pw);height:var(--pw);font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(15px,calc(33vw / var(--tn,5)),26px);line-height:1;padding-bottom:var(--th);box-sizing:border-box}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{background:linear-gradient(#FFF,#DCDCE3 88%);box-shadow:inset 0 1.5px 0 var(--rim),inset 0 calc(-1*var(--th)) 0 var(--pk),0 0 0 2px var(--seat);color:#17171B}
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .trail .num{box-shadow:inset 0 2px 0 #6B7F92,inset 0 calc(-1*var(--th)) 0 #26313C,0 0 0 2px var(--seat)!important}
 html.lay-d[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .trail .num{box-shadow:inset 0 2px 0 #FFFDF8,inset 0 calc(-1*var(--th)) 0 #8F8672,0 0 0 2px var(--seat)!important}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.trail .num{--pk:#8B8B96;--rim:#FFF;background:linear-gradient(#FFF,#D5D5DC 88%)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail:has(.cell:nth-child(37)) .num{--th:3px}
 /* passed: the puck is pressed down into the plate and takes the accent; the one the line stands on wears a white ring */
-html.lay-d[data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.trail .on .num{padding:0;color:#FFF!important;background:linear-gradient(color-mix(in srgb,var(--red) 80%,#000),var(--red) 60%)!important;box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip),0 0 0 2px var(--seat)!important}
+html.lay-d[data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.trail .on .num{padding:0;color:#FFF!important;background:linear-gradient(color-mix(in srgb,var(--tube) 72%,#000),color-mix(in srgb,var(--tube) 89%,#000) 60%)!important;box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip),0 0 0 2px var(--seat)!important}
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.trail .on .num{background:#338527!important;box-shadow:inset 0 4px 0 #1F5A17,0 0 0 2px var(--seat)!important}
 html.lay-d[data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.trail .tip .num::after{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid #FFF}
 }
 /* ---- the rail: the numbers in order, pucks in a milled slot of the same plate; the cord joins those the line has reached ---- */
 @media (max-width:699px) and (min-height:780px){
 html.lay-d[data-scr="game"]:not(#m) .stage .chain i{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain i+i::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:14px;margin-top:-6px;box-sizing:border-box;background:var(--floor);box-shadow:inset 0 2px 1px var(--deep),0 1px 0 var(--lip)}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on+i::before{background:linear-gradient(var(--red) 0 0) 0 2px/100% 9px no-repeat,var(--floor)}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain b{position:relative;z-index:1;box-sizing:border-box;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px/1 var(--f-wide);background:var(--piece-bg);color:var(--piece-ink);box-shadow:var(--piece-sh)}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on b{color:#FFF;background:linear-gradient(color-mix(in srgb,var(--red) 80%,#000),var(--red) 60%);box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip)}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m) .stage .chain i.on b{background:#338527;box-shadow:inset 0 4px 0 #1F5A17}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="8"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] b{width:29px;height:29px;font-size:13px}
-html.lay-d[data-scr="game"]:not(#m) .stage .chain i.now b{outline:3px solid var(--red);outline-offset:3px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] i.now b{outline-offset:1px}
-html.lay-d[data-scr="game"]:not(#m) .stage>.trail+.lgrail{padding-inline:8px;max-height:112px}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i+i::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:18px;margin-top:-8px;box-sizing:border-box;background:var(--floor);box-shadow:inset 0 2px 1px var(--deep),0 1px 0 var(--lip)}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on+i::before{background:linear-gradient(var(--tube) 0 0) 0 3px/100% 11px no-repeat,var(--floor)}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain b{position:relative;z-index:1;box-sizing:border-box;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px/1 var(--f-wide);background:linear-gradient(#FFF,#DCDCE3 88%);color:#17171B;box-shadow:inset 0 1.5px 0 #FFF,inset 0 -4px 0 #9A9AA7,0 0 0 2px var(--seat);padding-bottom:4px}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m) .stage .chain b{background:var(--piece-bg);color:var(--piece-ink);box-shadow:var(--piece-sh);padding:0}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on b{padding:0;color:#FFF;background:linear-gradient(color-mix(in srgb,var(--tube) 72%,#000),color-mix(in srgb,var(--tube) 89%,#000) 60%);box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip)}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m) .stage .chain i.on b{background:#338527;box-shadow:inset 0 4px 0 #1F5A17}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="8"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] b{width:32px;height:32px;font-size:13px}
+html.lay-d[data-scr="game"]:not(#m) .stage .chain i.now b{outline:3px solid var(--red-hi);outline-offset:3px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] i.now b{outline-offset:1px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.trail+.lgrail{padding:2px 10px 12px;max-height:126px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status{margin-bottom:0}
 /* the count of cells is on the readout line, the number to go to is in the rail */
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cqn{display:none}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .btn{min-height:88px;flex-direction:column;gap:6px;font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .ki{width:24px;height:24px}
