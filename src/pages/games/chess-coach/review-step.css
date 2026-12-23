@@ -70,6 +70,16 @@ html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .gwrap{min-height:0;he
 html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-step) .stage{flex:1;min-height:0;padding:0;display:block;container:rvstage/size}
 html.lay-d[data-scr="game"]:not(.help) .cc-step{height:100%;grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto}
 html.lay-d[data-scr="game"]:not(.help) .cc-step .ccbwrap{--side:min(100cqw,calc(100cqh - var(--rest)));--rest:386px;width:var(--side);margin-inline:auto}
+/* my mistakes on a tall phone: the move you played, small, in the lower half of the card, with Show me beside it */
+.cc-drill .drpic{display:none}
+@container rvstage (min-height:740px){
+html:root:not(.help) .cc-drill .ccoach.rv:nth-child(n){padding-bottom:178px!important}
+.cc-drill .drpic{position:absolute;left:14px;bottom:14px;display:flex;gap:16px}
+.cc-drill .drpic .ccmini{width:148px;height:148px}
+.cc-drill .drwas{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:18px;color:var(--muted)}
+.cc-drill .drwas b{display:flex;align-items:center;gap:8px;font-size:22px;line-height:28px;color:var(--ink)}
+html:root:not(.help) .cc-drill #ccretry:not(:empty){margin:0 14px 14px 178px}
+}
 /* a tall phone: Retry stands with the keys, so the graph and the switch get room around them */
 @container rvstage (max-aspect-ratio:1/2) and (min-height:740px){
 html.lay-d[data-scr="game"]:not(.help) .cc-step:not(.cc-drill){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "ev ev ev ev" "gr gr gr gr" "sg sg sg sg" "ls pv rt nx";grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
@@ -119,7 +129,7 @@ html:root:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd rv rv
 /* practice from your own mistakes: the same screen without the graph and the switch */
 html:root .cc-drill:nth-child(n):nth-child(n){grid-template-areas:"bd bd bd bd" "rv rv rv rv" "rt rt rt rt" "ls ls nx nx"!important;grid-template-rows:auto minmax(0,1fr) auto auto!important}
 html:root .cc-drill .rvk:is(.ls,.pv){padding:0 20px}
-html:root .cc-step .rv p.say{margin-top:8px;color:var(--ink);font-weight:600}
+html:root .cc-step .rv p.say{margin-top:8px;text-align:left;color:var(--ink);font-weight:600}
 html:root .cc-step .rv p.say:empty,html:root .cc-drill.done .rv p:not(.hd,.say){display:none}
 html:root .cc-step .rv p.say.good{color:var(--good)}html:root .cc-step .rv p.say.bad{color:var(--bad)}
 html.lay-d[data-scr="game"]:not(.help) .cc-step.cc-drill .ccbwrap{--rest:262px!important}

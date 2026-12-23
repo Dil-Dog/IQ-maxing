@@ -1,24 +1,44 @@
 /* ABOUT THIS FILE
-   A tall phone in a Chess Coach game and lesson, both themes. Before the first move the coach has the whole card. Then the moves are
-   written under him, two to a line, and only the ones that were played: one line, two, up to four, and he makes room for them.
-   When he has more to say he steps back to a smaller size and the moves to two lines, so the board never changes.
+   A tall phone in a Chess Coach game and lesson, both themes. The coach's card is about 190 high: his words, and under them the last
+   moves, two to a line, only the ones that were played. The two players share the height that is left, so a longer phone gives them more.
+   When he has more to say he steps back to a smaller size, so the board never moves.
    Swipe the moves for older ones. Listed by play-screen.css.
 */
 @media (min-height:800px){
 /* the coach and his words, with the speaker key in the card's corner */
 html .cc-play .ccoach .ccoach-av,html .cc.les:has(.lesseg) .coachcard .ccoach-av{width:40px;height:48px}
 html .cc-play .ccoach.short .ccoach-av,html .cc.les:has(.lesseg) .coachcard.short .ccoach-av{width:72px;height:72px}
-html .cc-play .ccoach.lead .ccoach-av{width:104px;height:104px}
+html .cc-play .ccoach.lead .ccoach-av{width:92px;height:92px}
 html .cc-play .ccoach,html .cc.les:has(.lesseg) .coachcard{gap:16px}
+html .cc.les:has(.lesseg) .coachcard.short{align-items:center}html .cc.les:has(.lesseg) .coachcard.short .ccoach-av{width:88px;height:88px}
+html:not([data-skin="greek"]) .cc.les:has(.lesseg) .coachcard{padding:14px 16px}
 html .cc-play .ccoach.short{align-items:center}html .cc-play .ccoach.short .ctxt{align-self:center}
-html .cc-play .ccoach.lead p{font-size:30px;line-height:1.2;letter-spacing:-.02em}
 html .cc-play .ccoach .ctxt{padding-right:24px}html .cc-play .ccoach .row:not(:empty){margin-right:-24px}
 :is(.cc-play .ccoach,.les:has(.lesseg) .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:none}
 /* a computer: the page can be longer, so the coach always has his height */
 @media (min-width:700px){html .cc-play .ccoach.short{min-height:124px;box-sizing:border-box}}
+/* more than a few words: he keeps his size as long as they fit, then both step back together */
+html .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short) p{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+html .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short,.alert) .ccoach-av{width:72px;height:72px}
+html .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.alert){align-items:center}
+/* at his smallest the words run around the speaker key and use the whole width */
+html .cc-play .t2 .ccoach .ctxt{padding-right:0}html .cc-play .t2 .ccoach .row:not(:empty){margin-right:0}
+.cc-play .t2 .ccoach p#cctxt:not(:empty)::before{content:"";float:right;width:28px;height:22px}
+/* the heights: a fixed card, and the players take the rest */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel{flex:0 1 190px}
+.cc-play{--rest:410px;--av:clamp(40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 750px,56px)}.cc-play.rk{--rest:424px}
+html .cc-play .ccbar:nth-child(n){flex:1 0 44px;min-height:44px;max-height:88px;gap:12px;padding:0}
+html .cc-play .ccbar .ccav:nth-child(n){width:var(--av);height:var(--av);flex:none}
+/* while he asks "take it back?" the keys below can't be used, so his card stands over them if it has to (ovk, coach-words.js); nothing else moves */
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel.ovk{flex-basis:254px;margin-bottom:-64px;z-index:1}
+html .cc-play .ccpanel.ovk~.ccbtns{visibility:hidden}
+html .cc-play .ccbar .nm{gap:3px}html .cc-play .ccbar .nm b{font-size:17px}html .cc-play .ccbar .nm em{font-size:15px}
+html .cc-play .ccbar .capt svg{width:26px;height:26px;margin-right:-9px}
+html .cc-play .ccbar .clk{font-size:22px;padding:8px 12px;min-width:84px}
+}
 /* the moves */
 html .cc-play .ccpanel:not(.nomv) .ccmoves:not(.none){display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:24px;gap:0 16px;margin:8px 0 12px;padding:0;max-height:48px;overflow:hidden auto;overscroll-behavior:contain;white-space:nowrap}
-html .cc-play .ccpanel:has(.short) .ccmoves:nth-child(n){max-height:96px}
 html .cc-play .ccmoves>span{display:grid;grid-template-columns:24px 1fr 1fr;gap:8px}
 html .cc-play .ccmoves em{margin:0}
 }

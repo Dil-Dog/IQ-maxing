@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Chess Coach: the coach's words always fit their place, in a game and in a lesson, so the board never has to shrink for them.
-   When there is a lot to say, first the list of moves steps aside, then the words get one size smaller, and what still
+   When there is a lot to say, first the list of moves steps aside, then the words get a size or two smaller, and what still
    doesn't fit waits behind a More key. Part of coach.js: it shares that file's variables, so coach.js lists it instead of app.html.
 */
     /* ================= the coach's words fit ================= */
@@ -14,12 +14,14 @@
       wordsKey = key; p.dataset.fit = 1;
       const cs = getComputedStyle(say), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       const room = () => say.clientHeight - pad - words.offsetHeight;
-      box.classList.remove("nomv", "t2", "ccopenw"); p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
+      box.classList.remove("nomv", "ovk", "t1", "t2", "ccopenw"); p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
       if (p.id === "lest") say.classList.toggle("short", p.textContent.length <= (innerHeight >= 800 ? 240 : 110)); // a few words are said large (a game sets this itself)
       say.classList.toggle("lead", !!$("#ccmv.none", stage) && say.classList.contains("short")); // nobody has moved yet: he has the whole card (score-sheet.css)
       if (room() < 0) say.classList.remove("lead");
       if (room() < 0) say.classList.remove("short");
       if (room() < 0) box.classList.add("nomv");
+      if (room() < 0 && say.classList.contains("alert")) box.classList.add("ovk"); // he waits for an answer: his card may cover the keys
+      if (room() < 0) box.classList.add("t1");
       if (room() < 0) box.classList.add("t2");
       const mv = $("#ccmv", stage); if (mv) { mv.scrollLeft = mv.scrollWidth; mv.scrollTop = mv.scrollHeight; } // the newest move stays in view when the sheet changes size
       if (room() >= 0) return;

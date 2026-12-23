@@ -28,18 +28,19 @@
 .ccs .ccav>svg:not(.bface){display:none}
 .ccs .ccav .bface{top:0;left:0;width:100%;height:100%}
 
-/* every other bot, four across: face, name, rating. The picked one is the big face above, so it leaves this list. */
-.cspicks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
-.cspick{all:unset;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:8px;min-width:0;-webkit-tap-highlight-color:transparent}
-.cspick[hidden]{display:none}
+/* every opponent, five and then four: face, name, rating. The picked one stands big above and wears the accent ring here. */
+.cspicks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 0}
+.cspick{all:unset;cursor:pointer;flex:0 0 20%;display:grid;justify-items:center;align-content:center;gap:8px;min-width:0;-webkit-tap-highlight-color:transparent}
+.cspick .ccav{transition:transform .15s,box-shadow .15s}
+.cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--red)}
+.cspick[aria-pressed="true"] b{font-weight:800}
 .cspick>span:last-child{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .cspick b{font-size:13px;line-height:1.2;color:var(--ink);font-weight:600}
 .cspick em{font-style:normal;font-size:13px;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums}
-.cspick .ccav{transition:transform .15s}
 .cspick:active .ccav{transform:scale(.95)}
 .cspick:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
-@media (max-height:760px){.cspicks{gap:12px 8px}.cspick{gap:4px}.ccav.md{width:56px;height:56px}}
-@media (max-height:620px){.ccs{gap:6px}.cshero{grid-template-columns:80px minmax(0,1fr)}.ccav.xl{width:80px;height:80px}.cspicks{gap:4px 8px}.cspick>span:last-child{gap:0}.ccav.md{width:40px;height:40px}.ccs.pin{min-height:calc(100svh - 84px)}}
+@media (max-height:760px){.cspicks{gap:12px 0}.cspick{gap:6px}.ccav.md{width:56px;height:56px}}
+@media (max-height:620px){.ccs{gap:6px}.cshero{grid-template-columns:80px minmax(0,1fr)}.ccav.xl{width:80px;height:80px}.cspicks{gap:6px 0}.cspick{gap:4px}.cspick>span:last-child{gap:0}.ccav.md{width:40px;height:40px}.cspick b{font-size:13px!important}.ccs.pin{min-height:calc(100svh - 68px)}}
 
 /* settings: one ruled strip, tap a cell to step to the next value */
 .csstrip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -104,6 +105,7 @@ button.csrow{cursor:pointer}
 /* Lessons: the next lesson with its board, then numbered categories */
 .ccmini{display:grid;grid-template-columns:repeat(8,1fr);width:96px;aspect-ratio:1;flex:none;border-radius:4px;overflow:hidden}
 .ccmini i{position:relative;display:block}
+.ccmini i.mkd::before{content:"";position:absolute;inset:0;background:var(--bad);opacity:.42}
 .ccmini i.l{background:var(--sq-l)}.ccmini i.d{background:var(--sq-d)}
 .ccmini .pc{position:absolute;inset:0;width:auto;height:auto;margin:0;transform:none;animation:none}
 .ccmini svg{position:absolute;inset:0;width:100%;height:100%}
