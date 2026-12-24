@@ -48,12 +48,12 @@ G({
     function fit() {
       const w = cellsEl.offsetWidth, h = w ? Math.round(cellsEl.offsetHeight / w * 100) : 100; // as laid out, whatever moves in just now
       if (h === H) return;
-      H = h; $(".trbed", tb)?.remove(); tb.insertAdjacentHTML("afterbegin", trailBed(n, walls, H)); svg.setAttribute("viewBox", `0 0 ${n * 100} ${n * H}`); rope(false);
+      H = h; $$(".trbed", tb).forEach(e => e.remove()); tb.insertAdjacentHTML("afterbegin", trailBed(n, H)); cellsEl.insertAdjacentHTML("afterend", trailGates(n, walls, H)); svg.setAttribute("viewBox", `0 0 ${n * 100} ${n * H}`); rope(false);
     }
     // the rope; when it has just grown by one cell its end runs there from the cell before
     function rope(grew) {
       cancelAnimationFrame(pull); const tip = path[path.length - 1], P = path.map(i => trailCtr(n, i, H));
-      const coil = trailCoil(trailCtr(n, sol[0], H), path.length < 2);
+      const coil = path.length < 2 ? trailCoil(trailCtr(n, sol[0], H)) : "";
       if (!grew || !FX.ok()) { svg.innerHTML = coil + trailCord(n, path, !num[tip], H); return; }
       // only the last cells move; what lies before them is drawn once
       const [A, B] = P.slice(-2), k0 = P.length - 2, mid = k0 > 0 ? [(P[k0 - 1][0] + A[0]) / 2, (P[k0 - 1][1] + A[1]) / 2] : null, t0 = performance.now();
@@ -75,7 +75,7 @@ G({
       if (!done) { ts.innerHTML = (path.length ? `<span class="cq"><b>${path.length} of ${n * n}</b> cells${hints ? "" : `<span class="cqn">. Next: ${Math.min(nextNum(), K)}</span>`}</span>` : `<span class="cq"><b>0 of ${n * n}</b> cells<span class="cqn">. Start on 1.</span></span>`) + (hints ? `<span class="cq"> · </span>hints +${hints * 10}s` : ""); }
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
-      const got = nextNum() - 1; if (!done) cue("", !path.length ? "Start on 1" : got === K - 1 ? `Finish on ${K}` : `Go to ${Math.min(got + 1, K)}`); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
+      const got = nextNum() - 1; if (!done) cue(`Fill every cell, finish on ${K}`, !path.length ? "Start on 1" : got === K - 1 ? `Finish on ${K}` : `Go to ${Math.min(got + 1, K)}`); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
@@ -162,7 +162,7 @@ G({
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
         done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good"; cue("", "Complete", "good");
-        draw(); cancelAnimationFrame(pull); svg.innerHTML = trailCoil(trailCtr(n, sol[0], H)) + trailCord(n, path, false, H); // a light runs along the rope from 1 to the last number, and the numbers hop as it passes
+        draw(); cancelAnimationFrame(pull); svg.innerHTML = trailCord(n, path, false, H); // a light runs along the rope from 1 to the last number, and the numbers hop as it passes
         if (FX.ok()) { svg.insertAdjacentHTML("beforeend", `<path class="cord run" pathLength="100" d="${trailLine(path.map(i => trailCtr(n, i, H))).d}"/>`); FX.a(svg.lastChild, [{ strokeDashoffset: 14 }, { strokeDashoffset: -100 }], { duration: 440, easing: "linear", fill: "both" }); }
         path.forEach((c, k) => { const delay = k * 360 / (n * n); if (num[c]) FX.a(cellEls[c].querySelector(".num"), [{ transform: "none" }, { transform: "translateY(-7px) scale(1.08)", offset: 0.45 }, { transform: "none" }], { duration: 240, delay }); });
         ctx.t(() => ctx.done(secs(), hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
