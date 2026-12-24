@@ -23,4 +23,6 @@ html .gwrap .manual .btn.mgo{margin-top:auto;flex:none;width:100%;min-height:56p
 /* a computer: the card stands in the middle of the page instead of the side column */
 @media (min-width:1000px){html.help[data-scr="game"] .gwrap{display:flex;flex-direction:column;gap:16px;align-items:stretch;height:calc(100% - 24px);max-height:820px}html.help[data-scr="game"] .gwrap .gside{all:unset;display:flex;flex-direction:column;flex:1;min-height:0}}
 @media (prefers-reduced-motion:reduce){html.help .manual{animation:none!important}}
+/* Lab: a plain dark plate, like the chess lobby's */
+html:not([data-skin="greek"]) .mex{background:var(--plain-bg);box-shadow:var(--low-sh)}
 @include components/manual/manual-art.css

@@ -2,7 +2,7 @@
    The bold look: what Today's tiles are made of (materials.css), quietly. The red tile stands up from the page with its big picture (heroArt())
    running off the top and right edge; a game still to play is a white key; played, its tile turns to graphite with its thing in full color and the score big, so the board fills up. A part of today.css, which lists it.
 */
-html:not([data-skin="greek"]){--low-sh:inset 0 1px 0 rgba(255,255,255,.13),0 2px 0 #000,0 4px 6px -2px rgba(23,23,40,.22)}
+html:not([data-skin="greek"]){--plain-bg:linear-gradient(#26262C,#17171B);--low-sh:inset 0 1px 0 rgba(255,255,255,.13),0 2px 0 #000,0 4px 6px -2px rgba(23,23,40,.22)}
 html[data-theme="dark"]:not([data-skin="greek"]){--low-sh:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 #000,0 4px 6px -2px rgba(0,0,0,.5)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx){background:linear-gradient(rgba(255,255,255,.035),transparent),var(--tile)!important;box-shadow:var(--low-sh)!important}
 /* still to play: a white key, its words in ink */

@@ -2,7 +2,7 @@
    The bold look, results: today's six when the last one is done (sixPage() in pages/games/results-day.js). One dark display with two lit shelves; each game's solid thing stands on its shelf,
    the score and the name are on the shelf's front, under it. The one just finished is lit in the accent. A part of results-day.css, which lists it.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday{--rdh:74px;list-style:none;box-sizing:border-box;width:100%;margin:auto 0 0;padding:18px 5px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 0;border-radius:var(--r);background:var(--disp-bg);background-color:#17171B;box-shadow:var(--disp-sh);color:var(--tile-ink);--ink:var(--tile-ink);--panel:#1B1B20;animation:up .5s .8s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday{--rdh:74px;list-style:none;box-sizing:border-box;width:100%;margin:auto 0 0;padding:18px 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 0;border-radius:var(--r);background:var(--plain-bg);box-shadow:var(--low-sh);color:var(--tile-ink);--ink:var(--tile-ink);--panel:#1B1B20;animation:up .5s .8s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday li{position:relative;display:grid;justify-items:center;min-width:0}
 /* the thing stands on the shelf's top, in a soft pool of light, over one contact shadow; the bright front edge runs through all three */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdi{--lit:168,176,204;position:relative;display:block;width:100%;height:var(--rdh);border-bottom:3px solid #A3A3B0;box-shadow:0 1px 0 #55555F;background:linear-gradient(transparent,rgba(var(--lit),.5)) 0 100%/100% 15px no-repeat,radial-gradient(48% 96% at 50% 100%,rgba(var(--lit),.4),rgba(var(--lit),.14) 55%,transparent)}
@@ -16,5 +16,5 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdv i{margin-left:-1
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday small{margin-top:3px;font-size:13px;line-height:16px;color:#C9C9D2;white-space:nowrap}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rsig{left:0;white-space:normal}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .me small{color:var(--tile-ink);font-weight:700}
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday{--rdh:46px;padding:13px 5px 10px;gap:13px 0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdv{margin-top:7px;height:20px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdi{border-bottom-width:2px}}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday{--rdh:46px;padding:13px 0 10px;gap:13px 0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdv{margin-top:7px;height:20px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdi{border-bottom-width:2px}}
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday{--rdh:34px;gap:6px 0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday .rdv{margin-top:5px;height:18px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rday small{margin-top:0}}
