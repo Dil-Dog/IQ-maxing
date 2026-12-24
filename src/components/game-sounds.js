@@ -120,6 +120,7 @@ const SFX = {
     "rotate.deal": s => s.N(0, 0.22, { f: 500, to: 1900, q: 3, vol: 0.02, att: 0.08 }),
     "rotate.ok": (s, l) => { for (let k = 0; k < 3; k++) s.click(k * 0.035, 0.045, 2200 + k * 400); s.bell(s.semi(1047, (l - 1) * 2), 0.11, 0.6, 0.03); },
     "rotate.no": s => { s.O(130, 0, 0.2, { type: "square", vol: 0.03, lp: 500, to: 98 }); s.N(0, 0.06, { type: "lowpass", f: 400, vol: 0.04 }); },
+    "rotate.tick": (s, k) => s.click(0, 0.03, 2600 + k * 300),
     "rotate.up": s => s.arp([784, 988, 1319], 0.07, (f, t) => s.bell(f, t, 0.5, 0.025)),
     // Cube Fold: paper creasing, a cardboard box closing
     "fold.deal": s => { for (let k = 0; k < 3; k++) s.N(k * 0.07, 0.07, { f: 1800 - k * 300, to: 900, q: 1.5, vol: 0.03 }); },

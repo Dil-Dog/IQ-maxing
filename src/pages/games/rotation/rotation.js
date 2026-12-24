@@ -62,6 +62,7 @@ G({
     runLamps.className = "rotrun";
     const stat = () => rs2.innerHTML = `<b>${got} ${ptsWord(got)}</b>`;
     function make() {
+      if (combo.n % 5 === 0 && combo.n < 15) [...runLamps.children].forEach(l => l.className = "");
       const k = [5, 6, 7, 7, 8, 9][lvl - 1], step = lvl <= 2 ? 90 : lvl === 3 ? 45 : 15;
       let cs = polyGen(k); while (step === 90 && polyTurns(cs) > 1) cs = polyGen(k); // with only three turns to pick from, each must look different
       const sc = polyScale(cs), mir = polyMir(cs);
@@ -89,14 +90,25 @@ G({
       $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");
       FX.a(table, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
-      FX.a(arc, [{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: wait, fill: "backwards" });
       // a right answer: the blocks arrive, turn green, and the pin on the rim drops into its notch and locks the dial
       if (ok) fly(i, dur, () => { table.classList.add("won"); FX.a($(".ptr", rg), [{ transform: "translateY(-5px)" }, { transform: "translateY(2px)", offset: .6 }, { transform: "none" }], { duration: 160 }); FX.a(table, [{ transform: `rotate(${d + 2.5}deg)` }, { transform: `rotate(${d}deg)` }], { duration: 160 }); });
       else {
         good.classList.add("ok");
         answerTab(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
-        answerTab(good);
+        answerTab(good); grow(good, cur.cs, a); if (cur.opts[i].near) grow(ro.children[i], cur.opts[i].cs, cur.opts[i].a); else grow(ro.children[i], cur.cs, a);
       }
+    }
+    // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end
+    function grow(b, cs, a) {
+      const t = a * Math.PI / 180, C = Math.cos(t), S = Math.sin(t), [mx, my] = polyMid(cs, a), u = polyScale(cs), sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * u * .92; let h = 0, w = 0;
+      for (const [x, y] of cs) for (const [p, q] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) { w = Math.max(w, Math.abs((p - mx) * C - (q - my) * S)); h = Math.max(h, Math.abs((p - mx) * S + (q - my) * C)); }
+      b.style.setProperty("--rk", Math.max(1, Math.min(1.24, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
+    }
+    // the run's lamps count out loud: when the shape has landed they light one by one, the new one last. The fifth stays lit until the next question, then the row starts again
+    function runTick() {
+      const n = combo.n; if (n > 15) return; const on = n % 5 || 5, all = [...runLamps.children].slice(0, on), st = FX.ok() ? 60 : 0; all[on - 1].className = "";
+      all.forEach((l, k) => ctx.t(() => { if (combo.n === n) l.className = "on tick"; }, (st ? 280 : 0) + k * st));
+      if (st) ctx.t(() => SFX.p("rotate.tick", on), 280 + (on - 1) * st);
     }
     // a mirror image is tried against the answer in its own key: it turns to the answer's place, where it does not fit the dashed outline; turned over like a card, it does
     function mirrorTurn(sp, o) {
@@ -117,7 +129,7 @@ G({
       if (locked || !cur || i < 0 || i > 3) return; locked = true;
       const b = ro.children[i], ok = i === cur.ans, sp = $(".spin", b);
       if (ok) {
-        got += combo.hit(b, lvl); solved++; run++; miss = 0; SFX.p("rotate.ok", lvl); b.classList.add("ok");
+        got += combo.hit(b, lvl); solved++; run++; miss = 0; SFX.p("rotate.ok", lvl); b.classList.add("ok"); runTick();
         reveal(i, true);
         if (run >= 3 && lvl < 6) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("rotate.up"), 300); }
         stat(); ctx.t(make, 1050);

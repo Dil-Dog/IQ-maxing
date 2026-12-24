@@ -65,7 +65,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .rot .rtgt .rdeg.sa
 /* the run: five lamps let into the front edge of the table, one lit for each right answer in a row. --lr: from the rim of the disc to the middle of a lamp */
 .rotrun{--lr:5.5px;position:absolute;inset:0;pointer-events:none}.rotrun i{position:absolute;left:50%;top:50%;width:0;height:calc(50% + var(--lr));transform-origin:0 0;transform:rotate(var(--la))}
 .rotrun i:nth-child(1){--la:26deg}.rotrun i:nth-child(2){--la:13deg}.rotrun i:nth-child(3){--la:0deg}.rotrun i:nth-child(4){--la:-13deg}.rotrun i:nth-child(5){--la:-26deg}
-.rotrun i::after{content:"";position:absolute;left:calc(var(--lw,24px)/-2);bottom:-3px;width:var(--lw,24px);height:6px;border-radius:3px;background:#F4F4F7;box-shadow:0 0 0 1px #5E5E69}.rotrun i.on::after{background:#2FD07F;box-shadow:0 0 0 1px #0A5230}
+.rotrun i::after{content:"";position:absolute;left:calc(var(--lw,24px)/-2);bottom:-3px;width:var(--lw,24px);height:6px;border-radius:3px;background:#F4F4F7;box-shadow:0 0 0 1px #5E5E69}.rotrun i.on::after{background:#2FD07F;box-shadow:0 0 0 1px #0A5230}.rotrun i.tick::after{animation:rottick .16s ease-out}@keyframes rottick{0%{transform:scale(1,1)}35%{transform:scale(1.22,2)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.rotrun i.tick::after{animation:none}}
 html[data-theme="dark"]:not([data-skin="greek"]) .rotrun i:not(.on)::after{background:#A9A9B5;box-shadow:0 0 0 1px #08080A}
 @media (max-width:699px) and (min-height:621px) and (max-height:740px){.rotrun{--lw:18px}}
 /* Greek: the vase has no such edge, so they lie under it on the black, and the vase stands 9px higher */

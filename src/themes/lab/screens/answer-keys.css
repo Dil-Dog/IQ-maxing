@@ -28,8 +28,8 @@ html :is(.opts,.ropts,.fopts,.vopts)>button.no:has(>.rtag)::after{content:none}
 :is(.opts,.ropts,.fopts) .rtag.rtag{left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r,12px) var(--r,12px);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
 @keyframes akup{from{opacity:0}}
 html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
-html[data-scr="game"]:not(#m) .stage :is(.opts,.ropts,.fopts)>button:has(.rtag)>:is(svg,.spin){translate:0 calc(var(--ak-pl)*-.46);scale:.84}
-@media (min-height:741px){html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:.92}}
+html[data-scr="game"]:not(#m) .stage :is(.opts,.ropts,.fopts)>button:has(.rtag)>:is(svg,.spin){translate:0 calc(var(--ak-pl)*-.46);scale:calc(.84*var(--rk,1))}
+@media (min-height:741px){html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:calc(.92*var(--rk,1))}}
 html .fopts>button:has(.rtag)::before{bottom:calc(var(--ak-pl) + 3px)}
 @include themes/lab/screens/answer-won.css
 @media (max-height:620px){html{--ak-pl:18px}
