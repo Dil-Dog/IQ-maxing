@@ -87,7 +87,7 @@ G({
     const es = $("#es", stage), ea = $("#ea", stage), ee = $("#ee", stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // what was done to a number to get the next one
-    const step = (a, b, ratio) => a === b ? "+0" : ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
+    const step = (a, b, ratio) => a === b ? "=" : ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
     const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
     function showHint() {
       if (locked || hint >= 3) return; hint++; SFX.p("series.hint", hint);
