@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the how-to card (components/manual/). Its example stands on the same slab as the game: black glaze, a terracotta rim and key band;
-   words and numbers you would tap are marble, the chess board is marble and grass, crowns are gold. Listed by play.css.
+   words and numbers you would tap are marble (Rotation, Cube Fold and Quick Math: their own stage, play-stages.css, play-wax.css), the chess board is marble and grass, crowns are gold. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{padding-top:24px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}
 html[data-skin="greek"]:not(#x):not(#y) .msteps li::before{font:800 16px/1.35 "Cinzel",Georgia,serif;color:var(--ink)}
