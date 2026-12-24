@@ -39,8 +39,8 @@ const CG = [
   { id: "tee", p: 4, s: `<path d="M-30-30H30V-14H8V30H-8V-14H-30z" class="gi"/>` }, { id: "edge", p: 4, s: `<circle cx="0" cy="-30" r="11" class="gr"/>` },
   { id: "bar", p: 2, s: `<rect x="-34" y="-9" width="68" height="18" class="gr"/>` },
 ];
-// the reason fits two lines of the message strip; two long names are marked on the net anyway
-const foldOpp = (a, b) => { const s = `${a[0].toUpperCase() + a.slice(1)} and ${b} end up opposite, so they never touch.`; return s.length <= 66 ? s : "The two marked sides end up opposite, so they never touch."; };
+// what is said after an answer fits one line of the message strip. The two sides of a miss are marked on the net and on your cube, whose plate says "These never touch"
+const FOLD_LINE = 36, foldOpp = (a, b) => { const s = `${a[0].toUpperCase() + a.slice(1)} and ${b} are opposite.`; return s.length <= FOLD_LINE ? s : "These two sides are opposite."; };
 const CG_NAME = { dot: "big dot", ring: "ring", plus: "plus sign", four: "four dots", sq: "square", conc: "target", arrow: "arrow", tri: "triangle", half: "half-filled face", corner: "corner triangle", tee: "T", edge: "small dot", bar: "bar" };
 const ISO = p => [(p[0] - p[2]) * 0.866, -p[1] + (p[0] + p[2]) * 0.5];
 const faceKey = (f, R) => { const g = f.g; if (g.p === 1) return g.id; const u = CV.k(R(f.u)); if (g.p === 2) { const w = CV.k(CV.neg(R(f.u))); return g.id + ":" + (u < w ? u : w); } return g.id + ":" + u; };
@@ -119,8 +119,8 @@ G({
     }
     // the three sides of the cube you can see once it is turned by R
     const shownAt = ["0,1,0", "0,0,1", "1,0,0"], shown = (model, R) => model.map((f, k) => shownAt.includes(CV.k(R(f.n))) ? k : -1);
-    // a right answer: where two of its signs ended up, read off the cube itself
-    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); return `${t[0].toUpperCase() + t.slice(1)} on top, ${on("0,0,1")} on the left.`; };
+    // a right answer: where its signs ended up, two where they fit, read off the cube itself
+    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); const l = on("0,0,1"); return [`${t} on top, ${l} on the left.`, `${t} on top, ${l} left.`, `${t} on top.`].find(s => s.length <= FOLD_LINE).replace(/^./, c => c.toUpperCase()); };
     // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
     function showWhy(c0, o) {
       const at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
@@ -129,16 +129,16 @@ G({
       // the two that never touch are outlined on the cube you picked as well
       if (opp) $$("g", fo.children[c0.opts.indexOf(o)]).forEach((g, k) => { if (o.marks.includes(o.m.filter(f => shownAt.includes(CV.k(o.R(f.n))))[k].g.id)) { const c = g.cloneNode(false); c.setAttribute("class", "cbad"); c.innerHTML = '<rect x="-46" y="-46" width="92" height="92"/>'; g.parentNode.append(c); } });
       at.forEach(k => { const f = $(`.nf[data-f="${k}"]`, fn); f.classList.add("hl"); f.parentNode.appendChild(f); }); // on top, so the whole outline shows
-      ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, views, { pace: .19, marks: at, apart: opp }); }, FX.ok() ? 160 : 0);
+      ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, views, { pace: .19, marks: at, apart: opp }); }, FX.ok() ? 60 : 0);
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;
       const b = fo.children[i], ok = i === cur.ans, good = fo.children[cur.ans];
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
-        right++; pts += lvl; run++; SFX.p("fold.ok", lvl); ctx.t(() => fn.classList.add("fngot"), FX.ok() ? 370 : 0);
-        FX.a(fn, [{ transform: "none" }, { transform: "translateY(4px)", offset: .4 }, { transform: "none" }], { duration: 170, delay: 380 }); // the closed cube sets down on its mat (looks: themes/lab/screens/answer-won.css)
-        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, [cur.opts[i].R], { pace: .13, marks: shown(cur.model, cur.opts[i].R) });
+        right++; pts += lvl; run++; SFX.p("fold.ok", lvl); ctx.t(() => fn.classList.add("fngot"), FX.ok() ? 480 : 0);
+        FX.a(fn, [{ transform: "none" }, { transform: "translateY(4px)", offset: .4 }, { transform: "none" }], { duration: 170, delay: 490 }); // the closed cube sets down on its mat (looks: themes/lab/screens/answer-won.css)
+        FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, [cur.opts[i].R], { pace: .17, marks: shown(cur.model, cur.opts[i].R) });
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
       } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); answerTab(good); answerTab(b, { opp: "These never touch", mirror: "Mirror image", turn: "Turned wrong" }[cur.opts[i].kind] || "Not quite", "bad"); keyDrop(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
       fs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Puzzle ${qi + 1}/10</span>`; sayVerdict(fe, ok, ok ? "Correct" : "Not quite", ok ? foldSeen(cur.opts[i]) : cur.opts[i].why || "");
