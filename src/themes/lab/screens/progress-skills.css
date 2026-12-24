@@ -15,8 +15,8 @@ html:not([data-skin="greek"]) .prog.lab .slab .answer p{font-size:15px;line-heig
 html:not([data-skin="greek"]) .prog.lab .slab.short{padding-top:calc(var(--aw)*.284)}
 html:not([data-skin="greek"]) .prog.lab .slab .answer .ansg{font-weight:600;color:var(--gain)}
 /* the lanes. A skill that moved is tall: name and game, the way from your usual to now, the rail under both. The others are one line, their rails all in one column */
-html:not([data-skin="greek"]) .prog.lab .lanes{--ln:24px;--g:10px;--lh:clamp(40px,calc(40px + (100vh - 852px)*.1),52px);--th:78px;margin-top:4px}
-html:not([data-skin="greek"]) .prog.lab .lanes.many{--th:62px;--lh:40px}html:not([data-skin="greek"]) .prog.lab .slab:has(.lanes.many) .answer p{display:none}
+html:not([data-skin="greek"]) .prog.lab .lanes{--ln:24px;--g:10px;--lh:clamp(44px,calc(46px + (100vh - 852px)*.1),56px);--th:78px;margin-top:4px}
+html:not([data-skin="greek"]) .prog.lab .lanes.many{--th:62px;--lh:44px}html:not([data-skin="greek"]) .prog.lab .slab:has(.lanes.many) .answer p{display:none}
 html:not([data-skin="greek"]) .prog.lab .lnk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:var(--ln) 82px minmax(0,1fr) 88px;align-items:center;column-gap:var(--g);width:100%;height:var(--lh);-webkit-tap-highlight-color:transparent}
 html:not([data-skin="greek"]) .prog.lab .lane.lane{position:relative;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .lane+.lane{border-top:1px solid var(--line)}
@@ -40,17 +40,15 @@ html:not([data-skin="greek"]) .prog.lab .lnkey{position:absolute;left:calc(var(-
 html:not([data-skin="greek"]) .prog.lab .lane.tall .lnkey{left:0;right:0;bottom:8px}
 html:not([data-skin="greek"]) .prog.lab .lnkey>*{position:absolute;white-space:nowrap;font-weight:400}html:not([data-skin="greek"]) .prog.lab .lnkey b{color:var(--ink);right:0}html:not([data-skin="greek"]) .prog.lab .lane.tall.down .lnkey b{right:auto;left:0}html:not([data-skin="greek"]) .prog.lab .lane.tall.down .lnkey>span{left:auto!important;right:0}
 html:not([data-skin="greek"]) .prog.lab .lane:not(.tall) .lnkey{right:0}html:not([data-skin="greek"]) .prog.lab .lane:not(.tall) .lnkey>span{left:0!important}
-/* over the quiet ones */
-html:not([data-skin="greek"]) .prog.lab .lnq{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted)}html:not([data-skin="greek"]) .prog.lab .lnq+.lane{border-top:0}
-/* the rail: your usual range a band on it, the last five rounds five upright marks, the middle one tall; a bar runs from the band's end to a middle past it */
+/* the rail: your usual range a band on it, the last five rounds five upright marks, the middle one tall; a bar runs from the band's end to a middle past it. A quiet lane has one bold mark, as tall as its two lines of words */
 html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;height:16px}
 html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
-html:not([data-skin="greek"]) .prog.lab .lnt em{position:absolute;left:0;top:0;padding-right:8px;background:var(--panel);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .lnt i{position:absolute}
 html:not([data-skin="greek"]) .prog.lab .lnt .us{top:3px;height:10px;border-radius:3px;background:#50505D}
 html:not([data-skin="greek"]) .prog.lab .lnt .far{top:6px;height:4px;background:#777783}html:not([data-skin="greek"]) .prog.lab .lane.up .far{background:var(--gain)}html:not([data-skin="greek"]) .prog.lab .lane.down .far{background:var(--loss)}
 html:not([data-skin="greek"]) .prog.lab .lnt .tk5{top:3px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:#C9C9D2}
 html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-1px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#F4F4F6}
+html:not([data-skin="greek"]) .prog.lab .lane:not(.tall) .lnt .us{top:2px;height:12px;border-radius:4px;background:#43434E}html:not([data-skin="greek"]) .prog.lab .lane:not(.tall) .lnt .ndl{top:-5px;width:6px;height:26px;margin-left:-3px;border-radius:3px}
 html:not([data-skin="greek"]) .prog.lab .lane.tall .lnt .us{top:1px;height:14px;border-radius:4px}html:not([data-skin="greek"]) .prog.lab .lane.tall .lnt .tk5{top:1px;width:3px;height:14px;margin-left:-1.5px}html:not([data-skin="greek"]) .prog.lab .lane.tall .lnt .ndl{top:-3px;width:5px;height:22px;margin-left:-2.5px}
 /* a skill never played: its name and an empty rail */
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt{opacity:.6}

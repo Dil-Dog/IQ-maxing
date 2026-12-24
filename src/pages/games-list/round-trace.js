@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   The line chart of the one game a skill page tells in full, and of a Progress skill lane once it is opened: a single line, better always up, straight from one value to the next: nothing is drawn that was not scored.
+   The line chart of every game on a skill page (the first one with words, the others without), and of a Progress skill lane once it is opened: a single line, better always up, straight from one value to the next: nothing is drawn that was not scored.
    It is the middle of five rounds moving along, so it shows the way a game went and not every round's luck. The light band is your usual range before the last five;
-   the upright mark at the line's end is the middle of the last five, the same mark as on the rails (score-rail.js). A rating is its own line, with no band.
+   the upright mark at the line's end is the middle of the last five, the same mark as on the rails of Progress (rails.js). A rating is its own line, with no band.
    A part of skill-page.js.
      moveTrace(g, s, { now, usual, dates, best })  s = one kind of round (from progSeries), now = the words beside the mark, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, best = words in the right column on that line

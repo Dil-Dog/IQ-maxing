@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Results in the Lab look: this round against your usual and your best, on the same kind of picture as a skill page's row (round-trace.js): your last 20 rounds as one thin pale line,
-   your usual range a band behind it, your best a level line, and this round the one strong mark at the end, in the accent. An ordinary round gets it too, lower and quieter than a new best. Better is always up, also where less is better; there it says so.
+   Results in the Lab look: this round against your usual and your best, on the same kind of picture as a skill page's row (round-trace.js): your last 20 rounds as one line,
+   your usual range a band behind it, your best a level line, and this round the one strong mark at the end, in the accent. An ordinary round gets it too; where the dial above names the usual range and the best (.rpdial), it runs the full width without words. Better is always up, also where less is better; there it says so.
    Heights are places on a scale, not lengths, so the scale may begin where your scores begin. After a new best the ground between the old best and this round is green, with the gain beside it.
    The words stand right of the plot, each at the height of what it names. A part of results-page.js, which lists it. The look: themes/lab/screens/results-range.css.
      usualStrip(g, prev, now, { a, b, old, gain, best, na, nb })   old = the best before this round, given only when it was beaten; a, b = the ends of the usual range, na, nb = as printed; without them (fewer than 8 rounds) there is no band
@@ -16,7 +16,7 @@ function usualStrip(g, prev, now, { a, b, old, gain, best, na, nb }) {
   let t = has ? Math.min(Y(a), Y(b)) : 0, u = has ? Math.max(Y(a), Y(b)) : 9; if (u - t < 8) { const c = (t + u) / 2; t = c - 4; u = c + 4; } // a range of one score still shows
   const bare = v => String(g.fmt(v)).replace(/ [a-z]+$/, "").replace(" · ", " "), lvl = has && g.id === "nback" && na.split(" ")[0] === nb.split(" ")[0] && na.split(" ")[0], cut = v => lvl ? v.split(" ")[1] : v, range = !has ? "" : na === nb ? cut(na) : `${cut(na).replace("%", "")}–${cut(nb)}`;
   const [, big, unit] = (gain || "").match(/^(\S+)(.*)$/) || ["", "New", ""]; // "−1.8 sec": the number big, its unit small under it
-  const words = [[line, beat ? "" : `<b>best</b> ${bare(top)}`, "rsw1"], [(t + u) / 2, has && `<b>usual${lvl ? `<i class="rslv">, ${lvl}</i>` : ""}</b> ${range}`, "rsw2"]].filter(w => w[1]);
+  const words = [[line, beat ? "" : `<b>best</b> <span class="rswn">${bare(top)}</span>`, "rsw1"], [(t + u) / 2, has && `<b>usual${lvl ? `<i class="rslv">, ${lvl}</i>` : ""}</b> <span class="rswn">${range}</span>`, "rsw2"]].filter(w => w[1]);
   const at = stripSpread(beat ? [Math.max(20, (end + line) / 2), ...words.map(w => w[0])] : words.map(w => w[0]), [beat ? 42 : 34]), say = beat ? words.map((w, i) => [at[i + 1], w[1], w[2]]) : words.map((w, i) => [at[i], w[1], w[2]]);
   const pts = prev.map((v, i) => `${f(i / n * 100)} ${f(Y(v))}`);
   return `<div class="urng rstrip${beat ? " rsup" : " rsord"}" role="img" aria-label="${has ? `Your usual range is ${na} to ${nb}. ` : ""}${beat ? "Your old best" : "Your best"} is ${g.fmt(top)}. This round: ${g.fmt(now)}.">
