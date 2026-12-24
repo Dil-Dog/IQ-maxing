@@ -40,9 +40,7 @@ box-shadow:inset 0 2px 0 #FFF,inset 0 0 0 1.5px rgba(255,255,255,.72),inset 0 0 
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button:active{transform:translateY(3px)!important;transition-duration:.03s}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno{font-size:40px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno[data-n="2"]{font-size:26px}
 /* lit: the same rim, red glass */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit:not(.miss){box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 62%,#FFF),inset 0 0 0 8px rgba(255,255,255,.16),inset 0 0 0 9px rgba(90,0,0,.22),0 5px 0 color-mix(in srgb,var(--red) 60%,#000),0 6px 0 #000!important}
-/* the order written on a cap takes the place of its lamp */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button:has(.eno):not(.lit){background:linear-gradient(#484853,#2E2E37)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 62%,#FFF),inset 0 0 0 8px rgba(255,255,255,.16),inset 0 0 0 9px rgba(90,0,0,.22),0 5px 0 color-mix(in srgb,var(--red) 60%,#000),0 6px 0 #000!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button.ember::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,color-mix(in srgb,var(--red) 40%,#FFF) 12%,var(--red) 70%);opacity:0;animation:egember .3s ease-out}
 }
 @keyframes egember{from{opacity:.85}}
@@ -50,7 +48,7 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button.ember::befo
 @media (max-width:699px) and (max-height:779px){
 html:not([data-skin="greek"]){--eb:18px;--et:10px;--eh:14px}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid::before{border-radius:10px 10px 24px 24px}.pgrid>.egbed::before{display:none}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{inset:22px 26px 14px;gap:4px 12px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{inset:22px 26px 22px;gap:4px 12px}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:40px;line-height:40px}
 }
 @media (max-width:699px) and (max-height:620px){
