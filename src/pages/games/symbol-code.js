@@ -26,7 +26,7 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g], "5.5 5.5 29 29")}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = `<i class="cram"></i><i class="carm"></i><div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      cq.innerHTML = `<i class="cram"></i><div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
       if (slide) stamp();
       shownAt = performance.now();
     };
@@ -36,7 +36,7 @@ G({
       const card = $(".cpv:not(.out)", cq), out = $(".cpv.out", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
       FX.a(card, [{ transform: "translateX(26px) scale(1.12)", easing: "ease-out" }, { transform: "none", offset: .4 }, { transform: "none", offset: .66 }, { transform: "translateY(-4px)", offset: .74, easing: "ease-out" }, { transform: "none" }], opt(180));
       FX.a($("b", card), [{ transform: `translateY(${from}px)` }, { transform: `translateY(${from}px)`, offset: .3, easing: "ease-in" }, { transform: "none" }], opt(120));
-      FX.a(ram, [{ transform: rest }, { transform: rest, offset: .17, easing: "ease-in" }, { transform: `translateY(${up}px)`, offset: .57 }, { transform: `translateY(${up}px)`, offset: .66, easing: "ease-in" }, { transform: rest }], opt(210));
+      FX.a(ram, [{ transform: rest }, { transform: rest, offset: .17, easing: "ease-in" }, { transform: `translateY(${up}px)`, offset: .57 }, { transform: `translateY(${up}px)`, opacity: 1, offset: .66, easing: "ease-in" }, { transform: rest, opacity: 0 }], opt(210));
       if (out) FX.a(out, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: "translateX(-130%)", opacity: 0 }], opt(90, { easing: "ease-in" }));
       $$(".cs.nx", cq).forEach(q => FX.a(q, [{ transform: `translateX(${q.offsetWidth + 6}px)` }, { transform: "none" }], opt(110, { easing: FX.E })));
       // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim

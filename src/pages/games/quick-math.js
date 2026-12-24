@@ -2,6 +2,7 @@
    Quick Math: a calculating machine with two drums. The upper one shows the sum, the lower one what you type. A right answer turns both on,
    like a counter. Greek: a wax tablet, the solved sums on clay cards. Lab's looks: themes/lab/screens/math-drum.css and math-machine.css.
 */
+@include pages/games/quick-math-method.js
 /* ---------- Quick Math ---------- */
 G({
   id: "math", name: "Quick Math", cat: "speed", dir: "hi",
@@ -13,14 +14,14 @@ G({
     const greek = document.documentElement.dataset.skin === "greek", GRIPS = greek ? "" : `<i class="qmgrip"><u></u></i><i class="qmgrip r"><u></u></i>`;
     stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox ontray"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp">${GRIPS}</div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div>${GRIPS}</div><div class="mtrail" id="mr" aria-hidden="true"></div><div class="qmskip"><button class="btn" id="mk">Skip</button></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kform keytray"><div class="kpad" id="mkp"></div></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // Lab: your right answer leaves the answer drum over the top, green; the next one is already behind it. Typing takes it away at once
+    // Lab: your right answer leaves the answer drum over the top, the whole drum green; it stands while the sum above it turns, then rolls off. Typing takes it away at once
     const grip = o => $$(".qmgrip>u", mv.parentNode).forEach(g => FX.a(g, [{ transform: "none" }, { transform: "none", offset: o.rest }, { transform: "translateY(-30px)" }], o));
     const turn = v => {
       if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface ok"; lock.innerHTML = `<u>${v}</u>`; mv.parentNode.appendChild(lock);
-      const l = lock, off = () => l.remove(), rest = .42, o = { rest, duration: 290, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
+      const l = lock, off = () => l.remove(), rest = .6, o = { rest, duration: 430, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
       grip(o);
     };
-    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once. The strip on top says the whole sum, the drums stay bright, and only the keys go dark until they take the next answer
+    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once. The strip on top says a way to get there (quick-math-method.js), the drums stay bright, and only the keys go dark until they take the next answer
     const missed = said => {
       if (lock) lock.remove(); mv.className = "aslot shown"; mv.innerHTML = `<s class="qmine">${said}</s><b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */
       const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
@@ -57,12 +58,12 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans, way: mathMethod(a, op, b) }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        mq.className = "say told"; mq.innerHTML = `<u class="isr">Not quite:</u><span>${cur.t} = ${cur.ans}</span>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
+        mq.className = "say told"; mq.innerHTML = `<u class="isr">Not quite: ${cur.t} = ${cur.ans}.</u><span>${cur.way}</span>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

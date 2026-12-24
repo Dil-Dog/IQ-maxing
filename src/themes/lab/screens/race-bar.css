@@ -9,9 +9,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:rela
 .racebar.past i{background:var(--good)}
 /* played for time: the bar under it already shows how far you are */
 .racebar.bytime>div{visibility:hidden}
-/* under it, in gray, your best time running out; your best itself keeps its place on the line above */
-.racebar.bytime s{inset:6px 0 auto;height:4px;border-radius:2px}.racebar.bytime u{right:0;border-radius:2px;background:var(--rb-ghost,#9A9AA6);transform:translateX(-100%)}.racebar.bytime u::after{content:none}
-html[data-theme="dark"] .racebar,html[data-room] .racebar{--rb-ghost:#7C7C89}html[data-skin="greek"] .racebar{--rb-ghost:#9A8E76}
+/* on it the mark, moving at the pace of your best, with a rim in the color of the page so it shows on the filled bar too; your best itself keeps its place on the line above */
+.racebar.bytime u::after{box-shadow:0 0 0 2px var(--bg)}
 html.lay-d[data-scr="game"] .gwrap.gwrap.rdgo:not(.bst0):has(.racebar.bytime) .gmeta:not(:has(.chip+.chip)){opacity:1}
 /* the board games: your best time running out, and nothing under it */
 .racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.drain)>.status:not(.gsay)::after{opacity:0}
@@ -19,7 +18,7 @@ html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 /* the mark: as wide as the bar and moved along it, so it glides */
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
 .racebar u::after{content:"";position:absolute;left:0;top:0;width:3px;height:12px;border-radius:1.5px;background:var(--ink)}
-.racebar.over u::after,.racebar.bytime.over u{opacity:.45}
+.racebar.over u::after{opacity:.45}
 /* points: this bar stands in for the time bar, the clock above says the time */
 html.lay-d[data-scr="game"]:not([data-x]) #stage#stage:has(>.racebar)>.timerbar{display:none}
 }

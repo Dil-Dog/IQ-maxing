@@ -10,7 +10,7 @@ html:not([data-skin="greek"]) .cboard{--belt:#17171B;--win:inset 0 5px 6px rgba(
 html:not([data-skin="greek"]) .cboard>.cstrip{border-radius:0 0 11px 11px}
 @media (min-height:741px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.cpad.cpad button{font-size:34px}}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cboard.plate{margin-inline:-8px;width:calc(100% + 16px);max-width:none;padding:6px;border-radius:16px!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cboard.plate{margin-inline:-8px;width:calc(100% + 16px);max-width:none;padding:4px;border-radius:16px!important}
 html:not([data-skin="greek"]):not(#x) .stage>.keytray.cpad{--tray-bg:none;--tray-sh:none}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cpad.keytray{flex-grow:.68;padding:0!important}
 }

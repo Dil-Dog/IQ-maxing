@@ -17,6 +17,6 @@ html .cboard .ckey .kc.told::after{content:"";position:absolute;inset:0;border:3
 /* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air on both sides; under each its digit, white on the case itself */
 html:not([data-skin="greek"]) .cboard>.ckey{border-radius:11px 11px 0 0!important}html:not([data-skin="greek"]) .cboard .ckey .kc.kc{border-radius:0}
 html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#E9E9EE,#DFDFE5 64%)}
-html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,79%);color:#17171B;stroke-width:4.4}
+html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,87%);max-height:none;color:#17171B;stroke-width:4.6}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{background:#2C2C33;color:#FFF!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc:nth-child(even) b{background:#3E3E48}
