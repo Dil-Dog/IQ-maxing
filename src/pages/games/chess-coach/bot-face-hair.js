@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Bot faces: the hair, cut as one solid shape in two tones that turn softly into each other, with a sliver of light on the crown and a few combed lines.
-   Returns what lies behind the head, what lies on it, and the edge that throws the shadow on the brow. Listed by bot-face.js.
+   Returns what lies behind the head, what lies on it, the edge that throws the shadow on the brow, and the edge that catches the light from behind (rim). Listed by bot-face.js.
 */
 function ccFaceHair(L, G, id) {
   const { cx, w, T, B, ey, hy, j } = G, n = x => +x.toFixed(2), s = L.partSide;
@@ -51,5 +51,7 @@ function ccFaceHair(L, G, id) {
     front = ccFaceCut(id, "q", edge, "h") + shine(cx - w - 1.4, T + 10, cx - w + 2, T, cx + 5, T + .6, 1.4) + deep(`M${n(cx - 6)} ${n(hy + 2)} l.6 -4 M${cx} ${n(hy + 2.4)} v-4 M${n(cx + 6)} ${n(hy + 2)} l-.6 -4`, .6) + clip(cx + s * (w - .6), hy + .6, s * 64);
   }
   if (L.hair === "bald") { const side = k => `M${n(cx + k * (w + .7))} ${n(ey + 1.6)} C${n(cx + k * (w + 1.8))} ${n(ey - 5)} ${n(cx + k * (w + .8))} ${n(hy + 3)} ${n(cx + k * (w - 1))} ${n(hy + .6)} C${n(cx + k * (w - 1.6))} ${n(hy + 4)} ${n(cx + k * (w - 1))} ${n(ey - 3)} ${n(cx + k * (w - 1.2))} ${n(ey + 1)}Z`; front = `<path fill="var(--h2)" d="${side(1)}"/><path fill="var(--h1)" d="${side(-1)}"/>` + deep(`M${n(cx - w - .4)} ${n(ey)} V${n(ey - 5)} M${n(cx + w + .4)} ${n(ey)} V${n(ey - 5)}`); }
-  return { back, front, edge };
+  // the right outside edge alone, for the light from behind
+  const rim = L.hair === "curl" ? "" : L.hair === "long" ? edge.split(" C", 3).join(" C") : L.hair === "bob" ? `M${cx} ${n(T - 3.4)} C${n(cx + w)} ${n(T - 3.4)} ${n(cx + w + 3.8)} ${n(T + 6)} ${n(cx + w + 3.7)} ${n(ey + 3)} L${n(cx + w + 4.4)} ${n(B - 2.9)}` : edge.split("L")[0];
+  return { back, front, edge, rim };
 }

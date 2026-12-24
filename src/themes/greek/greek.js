@@ -88,7 +88,7 @@
   /* flat two-tone fills for the chess pieces (lit left, shaded right, like the ruins art), used by chess.css */
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="gkW" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#F4EFE5"/><stop offset=".6" stop-color="#D6CDBB"/></linearGradient>
-    <linearGradient id="gkB" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#667C95"/><stop offset=".6" stop-color="#4E6279"/></linearGradient></defs></svg>`);
+    <linearGradient id="gkB" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#4E6580"/><stop offset=".6" stop-color="#394C63"/></linearGradient></defs></svg>`);
   ban(); G.paint();
 })();
 

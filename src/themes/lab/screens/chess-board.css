@@ -16,18 +16,18 @@ html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc:not(.cc-play) .ccbwrap
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-color:#33333B;background:#33333B}
 html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 11px/14px var(--f-body);color:#C9C9D1;opacity:1}
 /* the squares: the same two grays on every board */
-html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#D6D6DE}
-html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#848492}
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#BEBEC9}
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#71717F}
+html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#E6E6EA}
+html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#A09FA6}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#D0D0D6}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#8B8A92}
 /* satin: every square is a flat tile a hair lighter at its upper edge, with a thin cut round it */
-html:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#DBDBE2,#D0D0D9)}
-html:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#8B8B99,#7C7C8A)}
-html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#C6C6D0,#B8B8C3)}
-html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#797987,#696976)}
+html:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#EBEBEF,#E1E1E6)}
+html:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#A6A5AC,#9A99A1)}
+html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#D6D6DC,#CACAD1)}
+html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#91909A,#85848D)}
 /* one lamp over the whole board: light spreads from the middle of the upper edge and falls off to the lower corners.
    The frame is cut down to the squares: its upper side throws a shadow in, its lower side catches the light */
-html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 62% at 50% 0,rgba(255,255,255,.12),transparent),radial-gradient(120% 105% at 50% 12%,transparent 58%,rgba(23,23,40,.17));box-shadow:inset 0 3px 4px -1px rgba(12,12,24,.5),inset 2px 0 3px -1px rgba(12,12,24,.3),inset -2px 0 3px -1px rgba(12,12,24,.3),0 0 0 1px #0E0E12,0 1.5px 0 1px rgba(255,255,255,.2)}
+html:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 62% at 50% 0,rgba(255,255,255,.12),transparent),radial-gradient(120% 105% at 50% 12%,transparent 58%,rgba(23,23,40,.09));box-shadow:inset 0 3px 4px -1px rgba(12,12,24,.5),inset 2px 0 3px -1px rgba(12,12,24,.3),inset -2px 0 3px -1px rgba(12,12,24,.3),0 0 0 1px #0E0E12,0 1.5px 0 1px rgba(255,255,255,.2)}
 /* the last move: a red square where the piece stands now, a paler one where it came from */
 html:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,.chk,.pre)::before{--lm:36%;opacity:1!important;background:color-mix(in srgb,var(--red) var(--lm),#F4F4F6)!important}
 html:not([data-skin="greek"]) .board .sq.last:not(.sel,.hint,.chk,.pre):has(.pc)::before{--lm:66%}

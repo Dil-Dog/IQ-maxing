@@ -2,10 +2,16 @@
    Bot faces: neck, shoulders and clothes. Graphite cloth, softly shaded, lit along the left shoulder, with the bot's one red thing on it
    (a scarf, a tie, a pin, hood cords) unless that is up on the head. Listed by bot-face.js.
 */
-function ccFaceClothes(L, G, id) {
-  const { cx, B, f } = G, sy = B + 4, nw = f ? 4.9 : 6, body = f ? 23 : 26, red = L.red, W = L.wear;
+// neck and shoulders: sy = the collar line, nw = half the neck, body = half the shoulders
+function ccFaceBody(L, G) {
+  const { cx, B, f } = G, sy = B + 4, nw = f ? 4.9 : 6, body = f ? 23 : 26, W = L.wear;
   const neckline = W === "light" || L.collar === "v" && W === "dark" ? 7.5 : 3.4;
   const shape = `M${cx - body - 1} 66 C${cx - body} ${sy + 7} ${cx - body + 5} ${sy + 3.6} ${cx - nw - 4} ${sy + .4} L${cx - nw - .4} ${sy - 1.8} Q${cx - nw * .8} ${sy + neckline - 1} ${cx} ${sy + neckline} Q${cx + nw * .8} ${sy + neckline - 1} ${cx + nw + .4} ${sy - 1.8} L${cx + nw + 4} ${sy + .4} C${cx + body - 5} ${sy + 3.6} ${cx + body} ${sy + 7} ${cx + body + 1} 66Z`;
+  return { sy, nw, body, neckline, shape };
+}
+function ccFaceClothes(L, G, id) { return ccFaceDressed(L, G, id) + ccFaceLit(id, ccFaceBody(L, G).shape, "w", "ly", 1.6); }
+function ccFaceDressed(L, G, id) {
+  const { cx, B } = G, { sy, nw, body, neckline, shape } = ccFaceBody(L, G), red = L.red, W = L.wear;
   const soft = ccFaceSoft(id, 1), lit = `<path fill="var(--c0)" ${soft} d="M${cx - body} ${sy + 11} C${cx - body + 2} ${sy + 5.4} ${cx - body + 7} ${sy + 3.4} ${cx - nw - 4} ${sy + .4} L${cx - nw - 2.6} ${sy + 1} C${cx - body + 8} ${sy + 4.8} ${cx - body + 4} ${sy + 6.6} ${cx - body} ${sy + 11}Z"/>`;
   const fold = `<path fill="none" ${soft} stroke="var(--c2)" stroke-width="1" stroke-linecap="round" d="M${cx - 15} 65 q-.4 -5 1.6 -8 M${cx + 15} 65 q.4 -5 -1.6 -8"/>`;
   let s = `<path fill="var(--s1)" d="M${cx - nw + .4} ${B - 12} H${cx + nw - .4} L${cx + nw + 1.6} ${sy + 1} L${cx + 3} ${sy + 9} H${cx - 3} L${cx - nw - 1.6} ${sy + 1}Z"/><path fill="var(--s2)" ${soft} d="M${cx + 1.6} ${B} H${cx + nw} L${cx + nw + 1.6} ${sy + 1} L${cx + 3} ${sy + 9} H${cx}Z"/><path fill="var(--s3)" ${soft} d="M${cx - nw + .2} ${B - 8} H${cx + nw - .2} L${cx + nw + .6} ${B + 3.6} Q${cx} ${B + 6.2} ${cx - nw + .2} ${B + .8}Z"/>`;

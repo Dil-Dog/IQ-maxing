@@ -5,7 +5,7 @@
    one with no extra work. bot-face-looks.js nudges the picks. The drawing is a modelled bust: soft planes lit from above and a
    little from the left, with a thin rim of light on the right, like the chess pieces, the mirror and the coach's helmet. Every material has a few tones (--s skin, --h hair,
    --c cloth, 0 = lit ... 3 = deepest), so bot-face.css can carve the same bust in marble for Greek.
-   Drawn by its parts, listed at the end: head, hair, clothes, mirror. Stronger bots lean older and greyer.
+   Drawn by its parts, listed at the end: head, hair, clothes, light, mirror. Stronger bots lean older and greyer.
 */
 let ccFaceN = 0; // makes each clip-path id unique on the page
 function ccFaceHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -76,6 +76,9 @@ function ccFaceCut(id, k, d, m) {
 // a sliver of light: a curve from a to b that is t thick in the middle and sharp at both ends
 function ccFaceLens(ax, ay, qx, qy, bx, by, t) { const n = v => +v.toFixed(2); return `M${n(ax)} ${n(ay)} Q${n(qx)} ${n(qy)} ${n(bx)} ${n(by)} Q${n(qx)} ${n(qy + t * 2)} ${n(ax)} ${n(ay)}Z`; }
 
+// the disc behind every bot: one tone, lightest behind the lit side of the head
+const ccFaceDisc = id => `<radialGradient id="${id}d" cx=".34" cy=".26" r=".86"><stop style="stop-color:var(--d0)"/><stop offset="1" style="stop-color:var(--d1)"/></radialGradient>`;
+
 // the whole portrait
 function ccBotFace(b, big) {
   const id = "ccf" + (++ccFaceN); ccFaceBig = !!big;
@@ -84,11 +87,12 @@ function ccBotFace(b, big) {
   const hair = ccFaceHair(L, G, id), dark = { "#25252B": 1, "#402E24": 1 }[L.hairC] ? " hd" : L.age === 2 ? " hg" : "";
   const turn = s => `<g transform="rotate(${L.tilt} 32 ${G.B})">${s}</g>`;
   return `<svg class="bface${dark}" viewBox="3 2 58 58" style="${ccFaceTones(L)}"><defs><clipPath id="${id}"><circle cx="32" cy="31" r="29"/></clipPath><clipPath id="${id}k"><path d="${G.head}"/></clipPath>`
-    + grad("d", [[0, "d0"], [1, "d1"]]) + grad("f", [[0, "c0"], [.45, "c0"], [1, "c1"]], ".7")
+    + ccFaceDisc(id) + grad("f", [[0, "c0"], [.45, "c0"], [1, "c1"]], ".7")
     + `<radialGradient id="${id}o" cx=".36" cy=".24" r=".8"><stop offset="0" style="stop-color:var(--h0)"/><stop offset=".38" style="stop-color:var(--h1)"/><stop offset=".95" style="stop-color:var(--h2)"/></radialGradient><linearGradient id="${id}b"><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>`
-    + ccFaceTurnDefs(id) + ccFaceSoftDefs(id) + `</defs><g clip-path="url(#${id})"><rect class="fbg" fill="url(#${id}d)" width="64" height="64"/>${turn(hair.back)}${ccFaceClothes(L, G, id)}${turn(ccFaceHead(L, G, id, hair))}</g></svg>`;
+    + ccFaceTurnDefs(id) + ccFaceSoftDefs(id) + ccFaceLightDefs(id) + `</defs><g clip-path="url(#${id})"><rect class="fbg" fill="url(#${id}d)" width="64" height="64"/>${turn(hair.back)}${ccFaceClothes(L, G, id)}${turn(ccFaceHead(L, G, id, hair))}</g></svg>`;
 }
 @include pages/games/chess-coach/bot-face-head.js
 @include pages/games/chess-coach/bot-face-hair.js
 @include pages/games/chess-coach/bot-face-clothes.js
+@include pages/games/chess-coach/bot-face-light.js
 @include pages/games/chess-coach/bot-face-mirror.js
