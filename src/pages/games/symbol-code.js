@@ -13,7 +13,7 @@ const codeSVG = (k, box = "4 4 32 32") => `<svg viewBox="${box}" aria-hidden="tr
 G({
   id: "coding", name: "Symbol Code", cat: "speed", dir: "hi",
   blurb: "Translate symbols into digits with the key as fast as you can. Works like the Symbol Digit Modalities Test: 9 symbols, 90 seconds.",
-  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
+  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol under the lens. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
