@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Mate Finder, what lies in the case under the board. mateMoves(): a row of squares, light for your moves and dark for the answers; the piece that was played
    stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there, so it never tells more than "mate in 2" does.
+   A mate in three says only 1, 2, 3, with a narrow place and a dot for the answers.
    mateRun(): the row of Puzzle Rush, three large places: the last two puzzles of this run and the next one. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
 */
 // puts the line at the top of the rail. show(played, n, now, bad): played = the moves so far as chess.js gives them, n = mate in how many,
@@ -14,7 +15,7 @@ function mateMoves(rail) {
       const m = played[k], word = m && m.san.replace(/^[KQRBN]/, "");
       const cls = [k % 2 ? "re" : "you", m ? "in" : "", m && m.color === "b" ? "bk" : "", k === now ? "now" : "", k === bad ? "bad" : "", m && /#/.test(m.san) ? "won" : "", m && word.length > 4 ? "long" : ""].filter(Boolean).join(" ");
       const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : "";
-      i.dataset.k = k / 2 + 1; i.dataset.w = k % 2 ? (side === "w" ? "Black" : "White") : `Move${N === 5 ? "\n" : " "}${k / 2 + 1}`; if (i.className !== cls) i.className = cls; if (i._h !== html) i.innerHTML = i._h = html;
+      i.dataset.k = k / 2 + 1; i.dataset.w = k % 2 ? (side === "w" ? "Black" : "White") : `Move ${k / 2 + 1}`; if (i.className !== cls) i.className = cls; if (i._h !== html) i.innerHTML = i._h = html;
     });
   };
 }

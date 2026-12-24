@@ -181,7 +181,7 @@ G({
       ctx.t(() => {
         const r = mateReply(game, m, left), stops = r && !check && mateThreat(game.fen()); if (r) game.move(r);
         const [small, big] = mateSays(m, r, left, check, game, stops); if (r) game.undo();
-        ms.textContent = `${small}. ${big}.`; cue(small, big, "bad");
+        ms.textContent = `${small}. ${big}.`; cue(/^(It|The king is) /.test(big) ? small : "", big, "bad"); // what he does stands alone, large: the board and the strip already show which move missed. A sentence about your own move keeps its name
         const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
         ctx.t(() => {
           if (game !== g0) return;

@@ -5,7 +5,7 @@
 */
 .cc-play .ccbar .nm{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:12px;row-gap:2px;white-space:nowrap}
 .cc-play .ccbar .nm em{grid-column:1/-1;font-variant-numeric:tabular-nums}
-.cc-play .ccbar .turn{font-size:13px;line-height:1.2}
+.cc-play .ccbar .turn{font-size:14px;line-height:1.2}.cc-play .ccbar.me .turn.chk{font-size:16px}
 .cc-play .ccbar.me .turn{color:var(--ink);font-weight:600}
 .cc-play .ccbar.me .turn:not(:empty)::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
 /* what each player has taken */
