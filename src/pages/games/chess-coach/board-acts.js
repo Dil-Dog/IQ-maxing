@@ -74,6 +74,8 @@ function ccPlayOut(bd, from, to) {
   const dx = b.offsetLeft - a.offsetLeft, dy = b.offsetTop - a.offsetTop, L = Math.hypot(dx, dy) || 1, S = b.offsetWidth, there = `translate(${dx}px,${dy}px)`, T = { duration: 1700, delay: 350, easing: "ease-in-out" };
   if (pc.getAnimations && pc.getAnimations().length) return; // still playing
   FX.a(pc, [{ transform: "none", zIndex: 4 }, { transform: `${there} translateY(-10%) scale(1.2)`, zIndex: 4, offset: 0.17 }, { transform: there, zIndex: 4, offset: 0.22 }, { transform: there, zIndex: 4, offset: 0.82 }, { transform: "none", zIndex: 4 }], T);
+  // the arrow says where the answer goes: it leaves as the piece lands and is back when the piece goes home
+  FX.a(bd.querySelector(".ccarrow"), [{ opacity: 1 }, { opacity: 1, offset: 0.15 }, { opacity: 0, offset: 0.23 }, { opacity: 0, offset: 0.84 }, { opacity: 1 }], T);
   if (hit) { const down = `translate(${dx / L * S * 0.72}px,${dy / L * S * 0.72}px) rotate(${dx < 0 ? -74 : 74}deg) scale(.86)`; FX.a(hit, [{ transform: "none" }, { transform: "none", offset: 0.16, easing: "cubic-bezier(.1,.7,.4,1)" }, { transform: down, offset: 0.28 }, { transform: down, offset: 0.8 }, { transform: "none" }], T); }
 }
 // ---------- the end ----------

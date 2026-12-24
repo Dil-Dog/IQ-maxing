@@ -33,7 +33,7 @@
       // his case always stands there. Nothing to say: his helmet goes dim and the last move stands beside it in plain words (last-move-line.js)
       const hush = on => { const box = $(".ccpanel", stage), was = box.classList.contains("hush"); box.classList.toggle("hush", on); if (was && !on) rise($(".ctxt", box)); lastLine(); };
       const rise = el => FX.a(el, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" });
-      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check()), el = $("#cclst", stage); if (el._s === s) return; el.innerHTML = el._s = s; rise(el); };
+      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check(), fens), el = $("#cclst", stage); if (el._s === s) return; el.innerHTML = el._s = s; rise(el); };
       const hist = () => fens.slice(0, -1);
       // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
       const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
