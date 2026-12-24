@@ -98,10 +98,12 @@ G({
         answerTab(good);
       }
     }
-    // a mirror image is turned over like a card, so you see it become the right shape: quick over its edge, a rest at full size, and back
-    function mirrorTurn(sp, a) {
-      const at = (y, s = 1) => `perspective(420px) scale(${s}) rotateY(${y}deg) rotate(${a}deg)`, E = "cubic-bezier(.45,0,.3,1)";
-      FX.a(sp, [{ transform: at(0), easing: E }, { transform: at(180, 1.06), offset: .2 }, { transform: at(180, 1.06), offset: .78, easing: E }, { transform: at(360) }], { duration: 1000, delay: 140 });
+    // a mirror image is tried against the answer in its own key: it turns to the answer's place, where it does not fit the dashed outline; turned over like a card, it does
+    function mirrorTurn(sp, o) {
+      const a = cur.opts[cur.ans].a, from = ((o.a + a) % 360 + 540) % 360 - 180, at = (r, y = 0) => `perspective(420px) rotateY(${y}deg) rotate(${r}deg)`, E = "cubic-bezier(.45,0,.3,1)";
+      sp.style.transform = "none"; sp.innerHTML = `<div class="rmis" style="transform:rotate(${-a}deg)">${polySVG(o.cs, polyScale(o.cs), -a, "m")}</div><div class="rghost" style="transform:rotate(${a}deg)">${polySVG(cur.cs, polyScale(cur.cs), a, "f")}</div>`;
+      const go = FX.a(sp.firstElementChild, [{ transform: at(from - a), easing: E }, { transform: at(-a), offset: .32 }, { transform: at(-a), offset: .75, easing: E }, { transform: at(-a, 180) }], { duration: 1700, delay: 140, easing: "linear", fill: "both" });
+      if (go) FX.a(sp.lastElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 240, fill: "backwards" });
     }
     // a right answer goes to its place: the blocks leave the key and land on the same blocks on the table, which turn green
     function fly(i, dur, land) {
@@ -113,7 +115,7 @@ G({
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;
-      const b = ro.children[i], ok = i === cur.ans, sp = $(".spin", b), a = cur.opts[i].a;
+      const b = ro.children[i], ok = i === cur.ans, sp = $(".spin", b);
       if (ok) {
         got += combo.hit(b, lvl); solved++; run++; miss = 0; SFX.p("rotate.ok", lvl); b.classList.add("ok");
         reveal(i, true);
@@ -121,7 +123,7 @@ G({
         stat(); ctx.t(make, 1050);
       } else {
         combo.miss(); run = 0; miss++; SFX.p("rotate.no"); b.classList.add("no"); keyDrop(b);
-        if (!cur.opts[i].near) mirrorTurn(sp, a);
+        if (!cur.opts[i].near) mirrorTurn(sp, cur.opts[i]);
         reveal(i, false); paused = true;
         if (miss >= 2 && lvl > 1) { lvl--; miss = 0; }
         stat(); ctx.t(() => { paused = false; make(); }, 2500);

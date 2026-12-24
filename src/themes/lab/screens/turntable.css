@@ -25,6 +25,9 @@ html:not(#m):not(#x):not(#y) .rtgt .rturn.won~.rptr .ptr{fill:#1FAA69;d:path("M-
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .rot :is(.rfly,.rturn.won) svg .rpb{fill:var(--blk)}
 html[data-scr="game"]:not([data-skin="greek"]) .rot .rturn.won{--b1:#3CC687;--b2:#1B9A5D;--b3:#0F6E41}
 html[data-skin="greek"] .rot :is(.rfly,.rturn.won) stop{stop-color:#4FA83A}
+/* wrong: the mirror image tries the answer's place (a dashed outline over it), pale red as every wrong pick */
+.ropts .rmis,.ropts .rmis>svg,.ropts .rghost>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}html[data-scr="game"] .stage .ropts>button.no>.spin:has(>.rmis){position:relative;opacity:1}.rmis{opacity:.6}
+html[data-scr="game"]:not(#m):not(#n) .rot .ropts .rghost.rghost{--rgh:#17171B}html[data-scr="game"]:not(#m):not(#n) .rot .ropts .rghost.rghost .rpb{stroke-width:2.2;stroke-dasharray:5 4}html[data-scr="game"][data-theme="dark"]:not(#m):not(#n) .rot .ropts .rghost.rghost{--rgh:#F4F4F6}
 /* the piece (pages/games/rotation/shape-piece.js): its cut edge, lit above and dark below, and the grooves between its squares */
 .rpu{fill:#FFF}.rpd{fill:#000}.rps,.rpl{fill:none;stroke:#000;stroke-width:1.1;stroke-opacity:.55}.rpl{stroke:#FFF;stroke-opacity:.2}
 html[data-theme="dark"] .rot,html[data-skin="greek"] .rtgt{--rpk:.5}html[data-skin="greek"][data-theme="dark"] .ropts{--rpk:.5}.rot :is(.rpd,.rps){opacity:var(--rpk,1)}.rot :is(.no,.won) .rpd{opacity:.6}
@@ -61,13 +64,14 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .rot .rtgt .rdeg.sa
 .rot>.combo.combo{top:calc(var(--sy) + var(--voice) + 1px);right:12px;width:58px}html:not([data-skin="greek"]) .rot>.combo b{height:29px;line-height:29px!important;font-size:18px!important}html[data-skin="greek"] .rot>.combo.combo{top:calc(var(--sy) + var(--voice) - 6px)}}
 /* the run: five lamps let into the front edge of the table, one lit for each right answer in a row. --lr: from the rim of the disc to the middle of a lamp */
 .rotrun{--lr:5.5px;position:absolute;inset:0;pointer-events:none}.rotrun i{position:absolute;left:50%;top:50%;width:0;height:calc(50% + var(--lr));transform-origin:0 0;transform:rotate(var(--la))}
-.rotrun i:nth-child(1){--la:20deg}.rotrun i:nth-child(2){--la:10deg}.rotrun i:nth-child(3){--la:0deg}.rotrun i:nth-child(4){--la:-10deg}.rotrun i:nth-child(5){--la:-20deg}
-.rotrun i::after{content:"";position:absolute;left:-6px;bottom:-2.5px;width:12px;height:5px;border-radius:2.5px;background:#3A3A44;box-shadow:0 .5px 0 rgba(255,255,255,.55)}.rotrun i.on::after{background:#2FD07F;box-shadow:0 0 0 1px #0A5230}
-html[data-theme="dark"]:not([data-skin="greek"]) .rotrun i:not(.on)::after{background:#6E6E7A;box-shadow:0 0 0 1px #08080A}
+.rotrun i:nth-child(1){--la:26deg}.rotrun i:nth-child(2){--la:13deg}.rotrun i:nth-child(3){--la:0deg}.rotrun i:nth-child(4){--la:-13deg}.rotrun i:nth-child(5){--la:-26deg}
+.rotrun i::after{content:"";position:absolute;left:calc(var(--lw,24px)/-2);bottom:-3px;width:var(--lw,24px);height:6px;border-radius:3px;background:#F4F4F7;box-shadow:0 0 0 1px #5E5E69}.rotrun i.on::after{background:#2FD07F;box-shadow:0 0 0 1px #0A5230}
+html[data-theme="dark"]:not([data-skin="greek"]) .rotrun i:not(.on)::after{background:#A9A9B5;box-shadow:0 0 0 1px #08080A}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){.rotrun{--lw:18px}}
 /* Greek: the vase has no such edge, so they lie under it on the black, and the vase stands 9px higher */
 html[data-skin="greek"] .rotrun{--lr:11px}html[data-skin="greek"] .rotrun i::after{background:#7E3D1F;box-shadow:none}html[data-skin="greek"] .rotrun i.on::after{background:#7ED957}
 @media (max-width:699px){html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.rot .rtgt{padding-bottom:26px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage .rot>.rtgt::before{font-size:19px;line-height:22px}html .rot>.combo.combo{width:50px}html:not([data-skin="greek"]) .rot>.combo b{height:23px;line-height:23px!important;font-size:15px!important}.rotrun i::after{left:-5px;width:10px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage .rot>.rtgt::before{font-size:19px;line-height:22px}html .rot>.combo.combo{width:50px}html:not([data-skin="greek"]) .rot>.combo b{height:23px;line-height:23px!important;font-size:15px!important}.rotrun{--lw:14px}}
 @include themes/lab/screens/studio.css
 @media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage>.rot .rtgt{padding:calc(var(--voice) + 5px) 0 27px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rot .ropts button{height:108px}}
 @media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{scale:1.08}}
