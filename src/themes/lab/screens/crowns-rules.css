@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Crowns: the four rules. You read them, so they have no wells: four places, in each a small drawing of nine cells (the row, the
-   column, the region that takes one crown, the cells round a crown that stay free) and one word (pages/games/crown-piece.js). A broken rule turns red and
+   column, the region that takes one crown, the cells round a crown that stay free) and one word (pages/games/crown-piece.js). A broken rule turns red, the one drawn on the board
    gets a cross, nothing is green before the board is solved. On a low phone they are one strip over the board, drawing and word side by side (where there is height, the word under it); on a tall one
    they lie in the foot of the case, right under the board: crowns-foot.css. Both looks. Listed by crowns-room.css.
    --rm: the size of a drawing.
@@ -13,11 +13,11 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rule
 .rules .crmap rect{fill:#0C0C0F;stroke:#FFF;stroke-opacity:.2;stroke-width:1;transition:fill .18s}.rules .crmap .is{fill:var(--rc);stroke:none}.rules .crmap .un{fill:none;stroke:var(--rc);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:2.500 2}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small{flex:none;text-align:left;font:700 14px/18px var(--f-body);letter-spacing:-.01em;color:var(--rc);white-space:nowrap}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad{--rc:#FF7D80}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.on{--rc:#4FD392}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad .crmap{opacity:1}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad::after{content:"";position:absolute;left:-6px;top:-5px;width:16px;height:16px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,#C4232A;box-shadow:0 0 0 1.5px #FFF}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad .crmap{opacity:1}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.now::after{content:"";position:absolute;left:-6px;top:-5px;width:16px;height:16px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,#C4232A;box-shadow:0 0 0 1.5px #FFF}
 }
 @media (max-width:374px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:26px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{gap:5px}}
 /* a middle-sized phone: a larger drawing with its word under it */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules{--rm:39px;height:66px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules i{flex-direction:column;gap:3px;height:64px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules small{font-size:15px;line-height:18px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules i.bad::after{left:calc(50% + 11px)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules i.now::after{left:calc(50% + 11px);top:1px}
 }

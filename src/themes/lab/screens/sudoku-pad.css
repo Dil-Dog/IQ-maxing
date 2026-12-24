@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Sudoku's keys on a phone: every number is a small stack of tiles. Under the key lie as many edges as there are of that number still to place, so a
    stack gets lower with every tile you lay on the board, and an empty seat is left when all nine are there. Five numbers a row; the tenth place
-   is Notes, and Undo, Hint and Erase are one row of three under them, all in the darker gray of a helper. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. The display over them: sudoku-say.css. Listed by board-fill.css.
+   is Notes, and Undo, Hint and Erase are one row of three under them, all in the darker gray of a helper. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. Listed by board-fill.css.
 */
 @media (max-width:699px){
 .stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
@@ -29,7 +29,7 @@ html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[dat
 }
 @media (max-width:699px) and (min-height:800px){
 .stage>.pad{--lay:3px}
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){padding-top:4px;grid-template-rows:44px minmax(0,1fr) minmax(0,1fr) 60px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){max-height:288px!important;padding-top:6px;grid-template-rows:minmax(0,1fr) minmax(0,1fr) 60px}
 }
 @media (max-width:699px) and (max-height:740px){.stage>.pad{--lay:2px}}
 @media (max-width:699px) and (max-height:620px){.stage>.pad{--lay:1.5px}}
@@ -45,4 +45,3 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>butt
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad .tools button.tl:not(#nb):not(#z){flex-direction:row;gap:7px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.sd.sd.sd{--rest:382px!important}
 }
-@include themes/lab/screens/sudoku-say.css
