@@ -35,11 +35,11 @@ html.kb .fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px
 .fp .dplate #ver .vermsg:empty{display:none}
 html[data-skin=greek] .fp .dplate #bk>.bkrow button{background:rgba(255,252,240,.55);box-shadow:inset 0 0 0 1px rgba(74,58,34,.18);color:inherit}
 html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,240,210,.14)}
-/* Look: the color dial with its name beside it, then the themes side by side */
-.fp .crow{align-items:flex-start;padding:10px 0 0;min-height:0}
-.fp .cn{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;height:160px;font-size:15px;font-weight:500;color:var(--ink)}
-.fp .cn b{font:900 min(17px,4.4vw)/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;color:var(--red)}
-.fp .trow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 0 14px}
+/* Look: the color dial with its name right beside it, then the themes side by side */
+.fp .crow{justify-content:flex-start;gap:20px;padding:6px 0 8px}
+.fp .cn{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;font-size:15px;font-weight:500;color:var(--ink)}
+.fp .cn b{font:900 min(26px,6.4vw)/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase;color:var(--red)}
+.fp .trow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 0 14px}
 .fp .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fp .tl .tc{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;min-width:0;text-align:center;-webkit-tap-highlight-color:transparent}
 .fp .tl .tc b{margin-top:6px;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink)}
@@ -53,7 +53,7 @@ html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:
 .fp .pv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
 .fp .pv>.lk{position:absolute;right:6px;bottom:6px;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel)}
 .fp .pv>.lk svg{width:14px;height:14px}
-.fp .pv.soon>.lk{inset:0;margin:auto;background:none;color:var(--muted)}
+.fp .pv.soon>.lk{left:35.4%;top:55%;translate:-50% -50%;background:none;color:var(--muted)}
 .fp .pv.soon>.lk svg{width:20px;height:20px}
 @include pages/settings/theme-pictures.css
 @include pages/settings/console.css
