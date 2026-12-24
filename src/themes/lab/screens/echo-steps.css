@@ -20,7 +20,7 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps 
 @media (min-height:621px){html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{justify-items:center;text-align:center}}
 /* full of light: one even tone to the edge of the glass, no rim and no shadow of a key */
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{text-shadow:none;box-shadow:none;color:#17171B;background:#F4F4F6}
-html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF;background:#6B6B78}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF;background:#6B6B78}html:not([data-skin="greek"]).lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin .lamps i.on{color:#17171B;background:#E4E4EA}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#06291A;background:#4AD494}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss{border-radius:6px;background:#4A1417;box-shadow:inset 0 3px 3px rgba(0,0,0,.4),inset 0 0 0 1px #8C3237}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss::after{content:"";width:min(30px,60%);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23FF9DA0' stroke-width='3.200' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat}

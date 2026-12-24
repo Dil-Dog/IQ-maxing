@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   N-Back's answer: the glass plate from N steps ago is drawn up out of the stack and laid over the front one, so you see where its square was. On a match the two squares
+   N-Back's answer: the glass plate from N steps ago slides down out of the stack over the front one, so you see where its square was. On a match the two squares
    are one square and turn green; on a false Match the plate does not seat: two squares, "2 ago" and "Now". Only ever shown after Match was pressed, and only
    for 0.7 s: then the squares go out and the bare plate goes back, so nobody gets a longer look at a square than the test gives. The looks: themes/lab/screens/nback-plate.css. Used by n-back.js.
 */
@@ -13,12 +13,12 @@ const NbPlate = {
     el.innerHTML = `<i class="nbsq now" style="${box(cells[now])}">${hit ? "" : "<em>Now</em>"}</i><div class="nbplate"><i class="nbsq old" style="${box(cells[old])}">${mark}</i></div>`;
     grid.appendChild(el); if (seen) back.classList.add("out");
     const plate = $(".nbplate", el), sq = $(".old", el), end = Math.max(0, Math.min(700, left - 60)), go = Math.min(260, end * .4), home = Math.min(240, left - 60 - end);
-    // end: when the squares go out, home: how long the bare plate takes back to its place. Where the plate stands in the stack, and where it comes to rest: in the wells, or just above them
+    // It only ever moves downward from there, so it never covers the words above the stack. end: when the squares go out, home: how long the bare plate takes back to its place. Where the plate stands in the stack, and where it comes to rest: in the wells, or just above them
     const far = seen ? `translateY(${back.offsetTop + lip}px) scale(${back.offsetWidth / W})` : "translateY(-14px) scale(.94)", rest = hit ? "translateY(0)" : "translateY(-9px)";
     plate.style.transform = rest;
     if (!FX.ok()) el.classList.add("met");
     else {
-      FX.a(plate, [{ transform: far, opacity: .3 }, { transform: "translateY(-44px) scale(.97)", opacity: 1, offset: .42 }, { transform: rest, opacity: 1 }], { duration: go, easing: "cubic-bezier(.45,0,.25,1)" });
+      FX.a(plate, [{ transform: far, opacity: .3 }, { transform: far, opacity: 1, offset: .16 }, { transform: rest, opacity: 1 }], { duration: go, easing: "cubic-bezier(.45,0,.25,1)" });
       ctx.t(() => {
         if (!el.isConnected) return; el.classList.add("met");
         if (hit) { FX.a(sq, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: .35 }, { transform: "scale(1)" }], { duration: 260 }); FX.ring(sq, "#1FAA69", 1.6, 460); }

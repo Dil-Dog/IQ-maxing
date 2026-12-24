@@ -27,9 +27,6 @@ html[data-skin="greek"] .flap.flap::before,html[data-skin="greek"] .flap.flap::a
 .dcells{--m:var(--n);--hh:90cqh;--gx:10px;--w:min(124px,calc(var(--hh)*var(--fw,.76)),calc((min(100vw,520px) - var(--dsw,32px) - (var(--m) - 1)*var(--gx))/var(--m)));--fh:min(calc(var(--w)*1.95 + (var(--m) - 3)*22px),var(--hh));max-width:calc(var(--m)*(var(--w) + var(--gx)));margin:0 -4px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px var(--gx);width:100%}
 .dcells i{position:relative;width:var(--w);height:var(--fh);display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:var(--r);background:linear-gradient(#54545F,#44444E 49.5%,#2E2E36 50%,#3E3E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 5px 0 #222228,0 9px 0 #121216,0 10px 0 #000,0 18px 16px rgba(0,0,0,.5);font-style:normal;font-variation-settings:"wdth" 92;font-size:min(calc(var(--w)*1.3),calc(var(--fh)*.9));line-height:1}
 .dcells:has(i:nth-child(5)) i{border-radius:var(--r-in)}
-/* after an answer the row has the room the keys left: taller cards, narrower and larger digits */
-@media (max-width:699px){.stage:is(.dsup,.dstold) .dcells i{font-variation-settings:"wdth" 66;font-size:min(calc(var(--w)*1.72),calc(var(--fh)*.86))}
-.stage.dsup .dcells{--fh:min(calc(var(--w)*3.3),var(--hh))}.stage.dsup .dcells i{font-variation-settings:"wdth" 62;font-size:min(calc(var(--w)*1.86),calc(var(--fh)*.86))}html[data-skin="greek"] #stage:is(.dsup,.dstold) .dcells i{font-size:min(calc(var(--w)*1.2),calc(var(--fh)*.86))}}
 /* six digits or more hang in two even rows */
 .dcells:has(i:nth-child(6)){--m:3;--hh:43cqh;--fw:.95}.dcells:has(i:nth-child(7)){--m:4}.dcells:has(i:nth-child(9)){--m:5}.dcells:has(i:nth-child(11)){--m:6}.dcells:has(i:nth-child(13)){--m:7}.dcells:has(i:nth-child(15)){--hh:20cqh}
 /* the seam in its middle, over the digit */
