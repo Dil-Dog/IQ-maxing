@@ -74,7 +74,7 @@ const App = {
         Sound.play(r.isBest && !r.first ? "win" : "end");
         if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
         };
-        if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
+        if (reduced) show(); else if (!handOver(stage, show)) { stage.classList.add("out"); setTimeout(show, 300); } // a finished board goes into the results (pages/games/results-handover.js)
       },
     };
     g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]));
