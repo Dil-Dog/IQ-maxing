@@ -29,13 +29,11 @@ function bestToday(picks) {
   }
   return top;
 }
-/* did today's round beat your usual score (the middle of the last 20 before it, 8 at least)? */
+/* was today's round above your usual range? The same test as "Above your usual" on its results screen (usualRange() in pages/games/results-page.js), or a new best */
 function beatsUsual(g) {
-  const r = todayRound(g), prev = r ? r.hist.slice(0, -1).filter(e => !e[2]).slice(-20).map(e => e[1]) : []; if (prev.length < 8) return false;
-  const worse = prev.filter(v => betterScore(r.key, r.v, v, g.dir)).length, better = prev.filter(v => betterScore(r.key, v, r.v, g.dir)).length;
-  return worse > prev.length / 2 && worse > better;
+  const r = todayRound(g); return !!r && (r.best || usualRange(g, r.hist.slice(0, -1), r.v).verdict === 1);
 }
-/* in how many of the six it did */
+/* how many of the six were */
 const beatUsual = picks => picks.filter(beatsUsual).length;
 /* the mark for it: a green arrow up, on the tile and beside the count (Lab, all six done) */
 const UP_MARK = `<span class="upm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1"/></svg></span>`;

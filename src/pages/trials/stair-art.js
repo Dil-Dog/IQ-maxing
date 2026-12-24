@@ -1,0 +1,45 @@
+/* ABOUT THIS FILE
+   The two drawings of a trial's path, both made with the camera and lamp of the big game pictures (components/hero-art/solids.js), so the steps and what stands on them
+   are one object: fronts level, seen a little from the left and above, lit from straight above. Greek cuts them in marble. A part of path.js.
+     stairSvg(land, first)  six steps, and a wide landing after them when land is true; first = the first step is where an open trial starts, in the accent.
+                            Each step catches a little more light than the one before, and warm light from the painting falls on the last ones
+     templeSvg()            the reward, the Greek look, as a small marble temple for that landing
+*/
+const STAIR = { in: 22, w: 56, rise: 26, foot: 40, deep: 59 }; // in the drawing's units: where the first step begins, a step's width and rise, the first step's height, how deep a tread is
+const stairCam = (cx, cy) => heroKit({ pitch: 24, slant: -.22, cx, cy }), STAIR_UP = Math.cos(24 * Math.PI / 180); // one unit up is this much on the page
+let stairN = 0;
+// drawn in the stone of the look that is on now, also when the page opens before the theme has switched the drawing set
+function inStone(draw) { const was = heroFlat; heroFlat = document.documentElement.dataset.skin === "greek"; try { return draw(); } finally { heroFlat = was; } }
+const stairSvg = (land, first) => inStone(() => stairDraw(land, first)), templeSvg = () => inStone(templeDraw);
+function stairDraw(land, first) {
+  const { in: at, w, rise, foot, deep } = STAIR, W = land ? 520 : 380, H = land ? 346 : 232, last = land ? 6 : 5, k = stairCam(0, H), id = "stg" + ++stairN; let fronts = "";
+  for (let i = 0; i <= last; i++) {
+    const x0 = i ? at + i * w : -40, x1 = at + i * w + (i === 6 ? 162 : w) + (i === last ? 40 : 0), h = (foot + i * rise + (i === 6 ? 14 : 0)) / STAIR_UP, lay = 12 - i, mat = first && !i ? "a" : heroFlat ? "w" : "g";
+    k.block(hBox(x1 - x0, deep, 0), h, mat, { x: (x0 + x1) / 2, y: deep / 2 }, { lay, bevel: 1.8, top: mat === "a" ? .1 : heroFlat ? .06 : .3 + i * .045, side: mat === "a" ? .1 : heroFlat ? .34 : .13 + i * .012 });
+    const [l, t] = k.to([x0, 0, h - 1.8]), r = k.to([x1, 0, 0])[0]; fronts += `M${l} ${t}H${r}V${H}H${l}Z`;
+    if (i) k.add(`<path d="M${l} ${t}V${H}" stroke="#000" stroke-opacity="${heroFlat ? .22 : .5}" stroke-width="1.5"/>`, 19, 0); // the joint between two fronts
+    // warm light on the last treads
+    if (i > 2 && !heroFlat) k.add(`<path d="M${[[x0, 1, h], [x1, 1, h], [x1, deep, h], [x0, deep, h]].map(p => k.to(p).join(" ")).join("L")}Z" fill="#FFCE96" fill-opacity="${(.1 * (i - 2)).toFixed(2)}" stroke="none"/>`, lay, 3e4);
+  }
+  // the fronts sink into the plate
+  k.add(`<path d="${fronts}" fill="url(#${id})" stroke="none"/>`, 20, 0);
+  return k.svg("stair").replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="0 0 ${W} ${H}"`).replace("<defs>", `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${H - foot - rise * 3}" x2="0" y2="${H}"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient>`);
+}
+function templeDraw() {
+  const k = stairCam(100, 158), w = 150, d = 50, col = 72, tone = heroFlat ? .3 : .34;
+  const slab = (dw, dd, h, z, lay, side = tone) => k.block(hBox(w + dw, d + dd), h, "w", { z }, { lay, bevel: 1.4, side, top: .05 });
+  k.shade(hBox(w + 14, d + 8, 4), { x: 3, y: -4 }, { lay: 0, soft: 4, dark: .6 });
+  slab(8, 8, 6, 0, 1); slab(-2, -2, 6, 6, 2);
+  k.block(hBox(w - 44, 16), col, "g", { y: 6, z: 12 }, { lay: 3, side: -.06 }); // the dark inside
+  const post = (x, y, lay) => { k.shade(hDisc(8), { x: x + 2, y: y - 1, z: 12.1 }, { lay: lay - .5, soft: 1.5, dark: .4 }); k.turned([[8.500, 0], [8.500, 3], [6.800, 5], [5.800, col - 8], [8.800, col - 3], [8.800, col]], "w", { x, y, z: 12 }, { lay }); };
+  [-1, 1].forEach(s => post(s * 62, 16, 3)); [-62, -21, 21, 62].forEach(x => post(x, -16, 5));
+  slab(-4, -4, 11, 12 + col, 6); slab(8, 8, 5, 23 + col, 7);
+  // the gable: a triangle as deep as the roof, its field a little lower and in shade
+  const top = 28 + col, half = w / 2 + 3, high = 33; k.block([[-half, 0], [half, 0], [0, high]], d + 6, "w", { y: d / 2 + 3, z: top, rx: 90 }, { lay: 8, bevel: 1.4, top: tone + .1, side: .02 });
+  k.mark(`<path d="M${-half + 20} -5.500H${half - 20}L0 ${-high + 9}Z" fill="#17171B" fill-opacity=".3"/>`, { y: -d / 2 - 3.1, z: top, rx: 90 }, "l", { lay: 9 });
+  return k.svg("temple").replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="0 0 200 168"`);
+}
+// another look while the page is open
+new MutationObserver(() => document.querySelectorAll(".tpath").forEach(p => {
+  const s = p.querySelector(".stair"), t = p.querySelector(".temple"); if (s) s.outerHTML = stairSvg(!!t, !!p.querySelector(".first")); if (t) t.outerHTML = templeSvg();
+})).observe(document.documentElement, { attributes: true, attributeFilter: ["data-skin"] });

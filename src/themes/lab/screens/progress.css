@@ -77,6 +77,9 @@ html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(2){grid-row:3}
 html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(3){grid-row:5}
 html:not([data-skin="greek"]) .prog.lab .mo{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:4px;height:18px;font-size:11px;line-height:14px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .mo span{grid-row:1;width:0;white-space:nowrap}
+/* this week: its name ends with its column, under an accent line as wide as the column */
+html:not([data-skin="greek"]) .prog.lab .mo b{position:relative;grid-row:1;grid-column:-2;justify-self:end;height:18px;font-weight:700;white-space:nowrap;color:var(--ink);direction:rtl;width:100%}
+html:not([data-skin="greek"]) .prog.lab .mo b::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:1px;background:var(--red)}
 html:not([data-skin="greek"]) .prog.lab .hgrid{gap:4px;max-width:none}
 html:not([data-skin="greek"]) .prog.lab .hgrid i{aspect-ratio:1.150;border-radius:5px}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h0{background:var(--heat0)}
@@ -85,11 +88,8 @@ html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h1{background:color-m
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h2{background:color-mix(in srgb,var(--hc) 36%,var(--heat0))}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h3{background:color-mix(in srgb,var(--hc) 56%,var(--heat0))}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey){--hc:var(--ink)}
-html:not([data-skin="greek"]) .prog.lab .hgrid .wk{--hc:var(--red)}
 html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h4{background:var(--hc)}
 /* a day played this week is as red as the stone, a little deeper the more you played */
-html:not([data-skin="greek"]) .prog.lab .hgrid .wk:is(.h1,.h2){background:color-mix(in srgb,var(--hc) 70%,var(--heat0))}
-html:not([data-skin="greek"]) .prog.lab .hgrid .wk.h3{background:color-mix(in srgb,var(--hc) 85%,var(--heat0))}
 html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin:12px 0 0}
 html:not([data-skin="greek"]) .prog.lab .hkey span:first-child{margin-left:0}
 html:not([data-skin="greek"]) .prog.lab .acts dl{margin:0;display:flex;gap:28px}

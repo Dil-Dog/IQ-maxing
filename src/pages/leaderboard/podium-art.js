@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The podium itself, one solid object drawn with the camera and lamp of the big game pictures (components/hero-art/solids.js): three steps on a plinth,
-   seen from the right and a little above, so every step shows its front, its side and its top. Yours is the accent one. A part of podium.js.
+   level at the foot, seen a little from the right and above, so every step shows its front, its side and its top. Yours is the accent one. A part of podium.js.
      podiumArt(steps)  steps, best first = [{ h, n, me, low, bare }]: h = height, n = the number cut into the front, low = nobody there yet, bare = nobody at all.
                        Gives { svg, at }: at[i] = where a player stands, in % of the picture (x from the left, y from the bottom), and m = how the front of that
                        step lies in the picture (a CSS matrix), px = its height; Greek hangs its wreaths there
@@ -10,7 +10,7 @@
   // (Greek: marble steps, a little lower, as the Colosseum stands above them)
   function podiumArt(steps) {
     if (heroFlat) steps = steps.map(s => ({ ...s, h: s.low ? s.h : s.h * .86 }));
-    const k = heroKit({ yaw: 18, pitch: 16.5, cx: 200, cy: 200 }), id = "pdg" + ++pdN, pale = heroFlat || steps[0].bare && document.documentElement.dataset.theme !== "dark", // nobody yet: white blocks by day, dark ones by night
+    const k = heroKit({ pitch: 17, slant: .26, cx: 200, cy: 200 }), id = "pdg" + ++pdN, pale = heroFlat || steps[0].bare && document.documentElement.dataset.theme !== "dark", // nobody yet: white blocks by day, dark ones by night
        f1 = v => +v.toFixed(1), W = PD_W * 3, base = 13, lip = 11;
     const face = (q, fill, lay, bias) => k.add(`<path d="M${q.map(p => k.to(p).join(" ")).join("L")}Z" fill="${fill}" stroke="none"/>`, lay, bias);
     // floor, plinth, steps from left to right (the right one is nearest)

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The drawing set behind the big game pictures (hero-art.js lists it): a tiny camera and lamp that turn solid shapes into SVG.
    Space: x to the right, y away from you, z up. Three materials: "g" graphite (the statue's), "w" white, "a" the player's accent color.
-     heroKit(name, camera)  starts a picture; its tools add solids, and svg() sorts them back to front and writes the picture
+     heroKit(camera)  starts a picture; camera = yaw, pitch, zoom, and slant: fronts stay level and square while the depth runs off to one side (steps, the podium); its tools add solids, and svg() sorts them back to front and writes the picture
      .block(outline, h, mat, place)  a flat outline given height h, with a small bevel that catches the light; place = {x,y,z, rx,ry,rz}
      .turned(profile, mat, place)    a shape turned on a lathe (chess king, ink bottle), profile = [[radius, height], ...]
      .ball(r, mat, place), .shade(outline, place)  a ball; a soft shadow lying at height z
@@ -42,13 +42,13 @@ const hInset = (o, b) => o.map((p, i) => { // every edge moved in by b
   return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k];
 });
 let heroCount = 0;
-function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1 }) {
+function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 }) {
   const id = "ha" + ++heroCount, Y = yaw * Math.PI / 180, P = pitch * Math.PI / 180, sY = Math.sin(Y), cY = Math.cos(Y), sP = Math.sin(P), cP = Math.cos(P);
   const items = [], defs = [], n2 = x => +x.toFixed(2);
-  const eye = [0, -cP, sP], lamp = hv.norm([-.42, -.34, .86]), box = hv.norm([-.5, .1, .86]), rim = hv.norm([.9, .2, .38]);
+  const eye = slant ? hv.norm([slant, -cP, sP]) : [0, -cP, sP], lamp = hv.norm([-.42, -.34, .86]), box = hv.norm([-.5, .1, .86]), rim = hv.norm([.9, .2, .38]);
   const spin = ([x, y, z]) => [x * cY + y * sY, -x * sY + y * cY, z]; // into the camera's own left, away, up
-  const to = p => { const [u, v, z] = spin(p); return [n2(cx + u * zoom), n2(cy - (v * sP + z * cP) * zoom)]; };
-  const near = p => { const [, v, z] = spin(p); return z * sP - v * cP; };
+  const to = p => { const [u, v, z] = spin(p); return [n2(cx + (u + v * slant) * zoom), n2(cy - (v * sP + z * cP) * zoom)]; };
+  const near = p => { const [u, v, z] = spin(p); return z * sP - v * cP + u * slant; };
   // how much light a surface sends to the eye: lamp from above, plus its soft reflection
   const lit = (n, mat) => {
     const e = hv.dot(n, eye), R = n.map((c, i) => 2 * e * c - eye[i]), d = Math.max(0, hv.dot(n, lamp)), g = Math.pow(Math.max(0, hv.dot(R, box)), 9), r = Math.pow(Math.max(0, hv.dot(R, rim)), 8);

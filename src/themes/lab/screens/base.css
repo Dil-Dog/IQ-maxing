@@ -21,3 +21,4 @@ html:not([data-skin="greek"]) .lhd h2,html:not([data-skin="greek"]) .tabhead h2{
 html:not([data-skin="greek"]) .skt b{letter-spacing:-.01em}
 html:not([data-skin="greek"]) .lbrows li.me{border-bottom-color:transparent!important}
 html:not([data-skin="greek"]) .rnext .gico [stroke-dasharray]{display:none}
+@include themes/lab/screens/bar-fade.css

@@ -1,26 +1,18 @@
 /* ABOUT THIS FILE
-   The bold look, results: your usual range under the ring, as one quiet rail, the same picture as a lane on Progress (progress-skills.css): the thin line runs from your
-   lowest to your highest of the last 20 rounds, the thick part is your usual range, the upright mark is this round. The ring leads, so nothing here is in the accent.
-   After a new best the green part runs from the old best (a small tick) to this round. The single rounds (.urt) are drawn only in the Greek look. A part of results.css, which lists it.
+   The bold look, results: your last 20 rounds under the verdict, one slim bar each (usualStrip() in pages/games/results-strip.js), your usual range as a band behind them,
+   this round last, in the accent. No dots: what you read is the row of heights. After a new best the bar of the old best is black. A part of results.css, which lists it.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:block;text-align:left;font-size:13px;line-height:16px;color:var(--muted);margin-bottom:8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx{position:relative;height:28px;margin:0 16px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx::before{content:"";position:absolute;left:-16px;right:-16px;top:13px;height:2px;border-radius:1px;background:color-mix(in srgb,var(--muted) 42%,transparent)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx .urb{position:absolute;top:8px;height:12px;border-radius:3px;background:#C3C3CC}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .urx .urb{background:#4E4E59}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt{display:none}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urt.old{display:block;position:absolute;top:6px;width:2px;height:16px;margin-left:-1px;background:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .uro{position:absolute;top:8px;height:12px;background:var(--good)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urx .urd{position:absolute;top:0;width:8px;height:28px;margin-left:-4px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);animation:urin .5s 1.05s var(--spring) backwards}
-@keyframes urin{from{transform:scaleY(0)}to{transform:none}}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url{position:relative;height:18px;margin:6px 16px 0;font:500 13px/18px var(--f-body,inherit);color:var(--muted)}
-/* each end stands centered under its own place on the rail; a long one keeps to the edge */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url .ue{left:auto;right:0;transform:translateX(50%)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url .wide{left:-16px;transform:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url .ue.wide{left:auto;right:-16px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url .um{transform:translateX(-50%);color:var(--ink)}
-/* a game with a few possible scores: columns (results-bars.css) */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urc .urb{position:absolute;top:0;bottom:0;border-radius:var(--r-in) var(--r-in) 0 0;background:var(--heat0)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urc .urd{border-radius:50%;background:var(--ink);animation:urin .5s 1.05s var(--spring) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:clamp(48px,calc(27dvh - 130px),104px);width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;line-height:16px;color:var(--muted);margin-bottom:8px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;display:flex;align-items:flex-end;gap:6px;height:var(--sh);border-bottom:2px solid var(--line)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr{position:relative;flex:1;border-radius:3px 3px 0 0;background:#8C8C98}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.was{background:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.now{background:var(--red);transform-origin:50% 100%;animation:rsnow .28s 1.05s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes rsnow{from{transform:scaleY(0)}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{position:absolute;left:0;right:0;border-radius:3px;background:#DADAE1}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{background:#33333C}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr:not(.now,.was){background:#787884}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;line-height:16px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{display:inline-block;width:16px;height:10px;margin-right:8px;border-radius:3px;background:#D0D0D8}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{background:#454550}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:6px}}
+@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:30px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}}
 /* a round that is no best leaves the accent to the ring: Up next is graphite, its white arrow is the key */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix){background:linear-gradient(#2C2C33,#1B1B20);box-shadow:var(--low-sh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix)>*{--red:var(--red-hi);--panel:var(--tile)}
