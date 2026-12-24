@@ -2,7 +2,7 @@
    What a round shows while you play: roundClock() writes the seconds left at the front of the status line and
    shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the stage above a board, which says what to do now ("Find 7", "Your turn").
    Looks: themes/lab/screens/stage.css.
-   Its parts: the live line under the name (live-line.js), the question's display (question-box.js) and the key that changes the size or difficulty (mode-key.js).
+   Its parts: the live line under the name (live-line.js), your best on the bar under it (race-bar.js), the question's display (question-box.js) and the key that changes the size or difficulty (mode-key.js).
 */
 function roundClock(stage, left, total) {
   const line = $(".rushbar span", stage) || $(".status", stage), bar = $(".timerbar i", stage);
@@ -43,4 +43,5 @@ function makeCue(status, board) {
 }
 @include pages/games/question-box.js
 @include pages/games/mode-key.js
+@include pages/games/race-bar.js
 @include pages/games/live-line.js

@@ -13,9 +13,13 @@ html.help[data-scr="game"] .gwrap{min-height:0}
 .msteps{margin:16px 0 24px;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px;font-size:15px;line-height:1.4;color:var(--muted)}
 .msteps li{counter-increment:s;display:grid;grid-template-columns:20px 1fr;gap:8px;text-wrap:pretty}
 .msteps li::before{content:counter(s);font-weight:700;color:var(--ink)}
+/* your best, one line across: manual-best.js */
+.mbest:empty{display:none}.mbest{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px;font-size:15px;line-height:20px;color:var(--ink);font-weight:700}
+.mbest small{margin-right:6px;font-size:15px;font-weight:500;color:var(--muted)}.mbest p{flex:1 0 100%;margin:0;font-weight:500;color:var(--muted)}.mbest b{font-weight:800;font-variant-numeric:tabular-nums}
 html .gwrap .manual .btn.mgo{margin-top:auto;flex:none;width:100%;min-height:56px;border:0;border-radius:var(--r)!important;background:var(--go-bg,var(--red))!important;box-shadow:var(--go-sh)!important;color:#fff!important;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:17px}
 @media (min-height:741px){.msay{margin-top:20px;font-size:19px}.msteps{gap:14px;font-size:16px;margin-bottom:20px}}
-@media (max-height:620px){.msay{margin-top:10px;font-size:15px}.msteps{margin:8px 0 12px;gap:4px;font-size:13px;line-height:1.35}html .gwrap .manual .btn.mgo{min-height:48px}html.help[data-scr="game"] #app{padding-bottom:12px!important}}
+@media (max-height:620px),(min-width:700px){.mbest p{display:none}}
+@media (max-height:620px){.mbest,.mbest small{font-size:13px}.mbest{margin-bottom:10px}.msay{margin-top:10px;font-size:15px}.msteps{margin:8px 0 12px;gap:4px;font-size:13px;line-height:1.35}html .gwrap .manual .btn.mgo{min-height:48px}html.help[data-scr="game"] #app{padding-bottom:12px!important}}
 /* a computer: the card stands in the middle of the page instead of the side column */
 @media (min-width:1000px){html.help[data-scr="game"] .gwrap{display:flex;flex-direction:column;gap:16px;align-items:stretch;height:calc(100% - 24px);max-height:820px}html.help[data-scr="game"] .gwrap .gside{all:unset;display:flex;flex-direction:column;flex:1;min-height:0}}
 @media (prefers-reduced-motion:reduce){html.help .manual{animation:none!important}}

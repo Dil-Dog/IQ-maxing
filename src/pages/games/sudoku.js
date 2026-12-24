@@ -75,7 +75,7 @@ G({
       boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); nb.lastChild.textContent = noteMode ? "Notes on" : "Notes"; sg.classList.toggle("noting", noteMode);
       const left = val.filter(v => !v).length;
-      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b> · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
+      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };

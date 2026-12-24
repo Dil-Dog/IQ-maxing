@@ -7,7 +7,6 @@ html[data-skin]{--now:var(--bad)}
 /* what the header and the switch above the game once took goes to the board (--fold); the play screens' own measures (--rest) are from then */
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap{--fold:12px}html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes){--fold:60px}
 @media (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){max-height:346px}}
-.gwrap:has(.modes) .qw{display:none}
 /* ---- the time bar and the ruler: graphite. Only the last ten seconds are red ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.timerbar,.nbar) i{background:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.timerbar.last i{background:var(--now,var(--red))}

@@ -59,7 +59,7 @@ G({
     const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
     stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same shape, turned?"></div><div class="ropts" id="ro"></div></div>`;
     const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
-    const stat = () => rs2.innerHTML = `<b>${got} pts</b> · level ${lvl}`;
+    const stat = () => rs2.innerHTML = `<b>${got} ${ptsWord(got)}</b>`;
     function make() {
       const k = [5, 6, 7, 7, 8, 9][lvl - 1], step = lvl <= 2 ? 90 : lvl === 3 ? 45 : 15;
       let cs = polyGen(k); while (step === 90 && polyTurns(cs) > 1) cs = polyGen(k); // with only three turns to pick from, each must look different

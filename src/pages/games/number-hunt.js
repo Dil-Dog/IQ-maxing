@@ -11,7 +11,7 @@ G({
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
     stage.innerHTML = `<div class="status" id="hs">Find 1</div><div class="sch keytray" id="hg">${nums.map(x => `<button data-n="${x}">${x}</button>`).join("")}</div>`;
     const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
-    const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<span class="cq">Find ${next} · </span><b>${next - 1} of 25</b> found`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
+    const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
     // the drum: the number you want in the window, its neighbours just showing at the edges
     // two pins on the frame point at it; they light up green for a moment as it clacks on to the next number
     const DRUM = `<span class="hpin"></span><span class="hdrum"><span class="hroll"><i></i><u></u><i></i></span></span><span class="hpin r"></span>`;

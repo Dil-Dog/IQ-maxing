@@ -1,7 +1,9 @@
 /* ABOUT THIS FILE
    The live line: the one line right under a game's name, in the same place in every game. LiveLine.tidy() takes whatever a game wrote on it
    ("Question 3/12 · <b>2 correct</b> · level 1") and sets the live number first and large, its unit small, and the rest after it in quiet words.
-   Words that no longer fit beside the best score give way. A game only writes its status line; nothing here changes what it says.
+   At most two values stand on it. Your best is there until your first answer, in games without a mode key (which has it otherwise); then the mark on
+   the bar takes over (race-bar.js). Class "rdk" = words only a computer shows, because a phone tells them another way (the lamps, the board).
+   Words that no longer fit give way. A game only writes its status line; nothing here changes what it says.
    Looks: themes/lab/screens/live-line.css. Listed by readouts.js.
 */
 const LiveLine = {
@@ -25,16 +27,18 @@ const LiveLine = {
       if (after && n.firstChild && n.firstChild.nodeType === 3) n.firstChild.data = n.firstChild.data.replace(/^\s*·\s*/, "");
     });
     if (!put.length) { const s = document.createElement("span"); s.className = "rdr"; put.push(s); }
-    const qw = $(":scope>.qw", line); if (qw && put[0]) { put[0].prepend(qw); } // "Question " stays with its number
     line.prepend(b); put.forEach(s => line.append(s));
   },
   // keep clear of the best score, and of the mode key beside it
   room(line) {
     const m = $("#gmeta"), w = $(".mlab"), key = (m ? m.textContent : "") + (w ? w.textContent : "") + innerWidth; if (line._room === key) return; line._room = key;
-    const c = m && !$(".chip+.chip", m) && $(".chip", m); line.style.setProperty("--rdx", (c ? c.offsetWidth + 10 : 0) + (w ? w.offsetWidth + 12 : 0) + "px");
+    const c = m && !$(".chip+.chip", m) && $(".chip", m); line.style.setProperty("--rdx", (c && c.offsetWidth ? c.offsetWidth + 10 : 0) + (w ? w.offsetWidth + 12 : 0) + "px");
   },
-  watch(stage) {
-    const go = () => { const l = $(":scope>.status", stage); if (l) this.tidy(l); }; go();
+  // a new round. race = the mark for your best on the bar, told whenever the line changes
+  watch(stage, race) {
+    const w = $(".gwrap"), nums = l => (l.textContent.match(/\d+/g) || []).join(); let was = null; w.classList.remove("rdgo");
+    stage._line = l => { this.tidy(l); if (was === null) was = nums(l); else if (nums(l) !== was) w.classList.add("rdgo"); if (race) race(l); };
+    const go = () => { const l = $(":scope>.status", stage); if (l) stage._line(l); }; go();
     if (stage._live) return; stage._live = 1; new MutationObserver(go).observe(stage, { childList: true, subtree: true });
   }
 };
