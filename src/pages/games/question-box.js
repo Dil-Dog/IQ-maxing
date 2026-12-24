@@ -19,8 +19,10 @@ function sayVerdict(el, ok, big, why = "", note = "") {
   FX.a(el.lastElementChild, [{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });
   FX.a(el.firstElementChild, [{ transform: "scale(.4)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });
 }
-// the small tab on the key that was the answer, when the player did not find it (looks: pages/games/rotation/answer-reveal.css)
+// the name plate along the foot of the key that was the answer, when the player did not find it (looks: themes/lab/screens/answer-keys.css)
 function answerTab(key, text = "Answer", cls = "okt") { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = text; key.appendChild(t); }
+// a wrong key drops: it jumps in its place, falls and stays down (looks: themes/lab/screens/answer-keys.css)
+function keyDrop(key) { FX.solo(key, [{ transform: "translateY(-6px)" }, { transform: "translateY(3px)", offset: .55 }, { transform: "translateY(-1px)", offset: .8 }, { transform: "none" }], { duration: 260, easing: "ease-in" }); }
 // draw(what is typed, with a real minus sign) runs on every key press; call the function it returns after clearing the box
 function typedInto(inp, draw) {
   inp.classList.add("typed"); const show = () => draw(inp.value.replace("-", "\u2212"));

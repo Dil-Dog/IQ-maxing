@@ -19,7 +19,7 @@ const QT = {
     const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s; return a.map((x, i) => x * wa + b[i] * wb); },
 };
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-// pace: 1 = slowly, to show you; .22 = quickly, after a right answer
+// pace: 1 = slowly, to show you; .13 = quickly, after a right answer
 // marks: the faces to outline; out: the one of them that floats out behind. With motion off, only the last picture is drawn
 function foldAnim(svg, cells, model, R, { pace = 1, marks = [], out = -1 } = {}) {
   if (!svg) return;

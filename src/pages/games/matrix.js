@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: every row ends in a tag that shows
-   what that row holds (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
+   Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: a green line
+   runs along the last row, with a tag on each of its tiles (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
 */
 @include pages/games/matrix-rule.js
 @include pages/games/matrix-inlay.js
@@ -61,7 +61,7 @@ G({
     // the chosen tile flies over the empty place, hangs there for a blink and drops in
     function mxDrop(t, key) {
       if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
-      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" });
+      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
     let cur;
     function next() {
@@ -78,7 +78,7 @@ G({
       const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); answerTab(from); xm.classList.add("rvl"); }
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
       SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
-      mxDrop(t, from); if (ok) floatPts(b, "+1"); else FX.shake(b);
+      mxDrop(t, from); if (ok) floatPts(b, "+1"); else keyDrop(b);
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);

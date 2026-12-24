@@ -95,7 +95,7 @@ G({
       // a right answer: the blocks arrive, turn green, and the pin on the rim drops into its notch and locks the dial
       if (ok) fly(i, dur, () => { table.classList.add("won"); FX.a($(".ptr", rg), [{ transform: "translateY(-5px)" }, { transform: "translateY(2px)", offset: .6 }, { transform: "none" }], { duration: 160 }); FX.a(table, [{ transform: `rotate(${d + 2.5}deg)` }, { transform: `rotate(${d}deg)` }], { duration: 160 }); });
       else {
-        good.classList.add("ok", "pulse");
+        good.classList.add("ok");
         answerTab(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
         answerTab(good);
       }
@@ -117,7 +117,7 @@ G({
         if (run >= 3 && lvl < 6) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("rotate.up"), 300); }
         stat(); ctx.t(make, 1050);
       } else {
-        combo.miss(); run = 0; miss++; SFX.p("rotate.no"); b.classList.add("no"); FX.shake(b);
+        combo.miss(); run = 0; miss++; SFX.p("rotate.no"); b.classList.add("no"); keyDrop(b);
         if (!cur.opts[i].near) FX.a(sp, [{ transform: `rotate(${a}deg) scaleX(1)` }, { transform: `rotate(${a}deg) scaleX(-1)`, offset: 0.5 }, { transform: `rotate(${a}deg) scaleX(1)` }], { duration: 700, delay: 200 });
         reveal(i, false); paused = true;
         if (miss >= 2 && lvl > 1) { lvl--; miss = 0; }

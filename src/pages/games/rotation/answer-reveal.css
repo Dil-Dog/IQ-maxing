@@ -1,17 +1,16 @@
 /* ABOUT THIS FILE
-   Rotation: how the right answer is revealed. And the small tab (.rtag) that hangs on the lower edge of an answer key in every game with keys to pick from:
-   "Answer" on the right one when you did not find it, in Rotation also what was wrong with your pick. Put there by answerTab() (question-box.js).
+   Rotation: how the right answer is revealed. And the name plate (.rtag) on an answer key: "Answer" on the right one when you did not find it, in Rotation
+   also what was wrong with your pick. Put there by answerTab() (question-box.js). Here it hangs on the key's lower edge, as in Word Logic, whose keys are low;
+   on the picture keys of Matrix, Rotation and Cube Fold it lies inside the key, along its foot (themes/lab/screens/answer-keys.css).
 */
 /* ===== Rotation: answer reveal ===== */
 .rtgt{position:relative}
 .rtgt>svg{transform-origin:50% 50%;will-change:transform}
 html[data-scr] .rtgt.rtgt:has(.rdeg)[data-ask]::before{opacity:0}
 .ropts button{position:relative}
-html[data-scr] .stage :is(.ropts,.fopts,.opts,.vopts)>button:has(.rtag){z-index:3;overflow:visible!important}
+html[data-scr] .stage .vopts>button:has(.rtag){z-index:3;overflow:visible!important}
 .rtag{position:absolute;z-index:3;left:0;right:0;bottom:-15px;width:max-content;margin:0 auto;box-sizing:border-box;height:22px;padding:0 10px;border-radius:8px;font:700 13px/22px var(--f-body);letter-spacing:0;text-transform:none;white-space:nowrap;pointer-events:none;animation:up .3s var(--ease) backwards}
 .rtag.bad{background:color-mix(in srgb,var(--bad) 86%,#000);color:#fff}
 .rtag.okt{background:#11804B;color:#fff}html[data-skin="greek"] .rtag.okt.okt{background:#2F7A22;color:#FFF}
-.ropts button.pulse{animation:rpulse 1s .9s ease-in-out 2}
-@keyframes rpulse{50%{box-shadow:0 0 0 4px rgba(31,170,105,.35)}}
 @media (max-height:620px){.rtag{height:18px;line-height:18px;bottom:-12px}}
-@media (prefers-reduced-motion:reduce){.ropts button.pulse,.rtag{animation:none}}
+@media (prefers-reduced-motion:reduce){.rtag{animation:none}}

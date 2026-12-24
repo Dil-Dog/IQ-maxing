@@ -27,11 +27,9 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.gotit,.sch but
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.opts,.ropts,.fopts,.vopts:not(.odd))>button.ok{background:linear-gradient(#1B9A5D,#11804B)!important;color:#FFF!important;border-color:transparent!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 0 #063A21!important;transform:translateY(var(--ksink,2px))!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .stage :is(.opts,.ropts,.fopts,.vopts)>button.ok{background:#2F7A22!important;box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .stage :is(.gotit,.sch button.gotit){background:#2F7A22!important;box-shadow:inset 0 2px 0 #62B64F,0 1px 0 #1D4E14!important}
-/* Matrix: its colors are part of the puzzle, so the key keeps its white face inside a solid green frame, the tick in the frame's corner */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>button.ok{--gn:#11804B;background:var(--key-bg)!important;box-shadow:inset 0 0 0 7px var(--gn),0 1px 0 #063A21!important}html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>button.ok{--gn:#2F7A22}
-.opts>button.ok svg{scale:.88}html .opts>button.ok::after{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.500l4.500 4.500L16.500 5.500'/%3E%3C/svg%3E");top:0;right:0;width:30px;height:30px;border-radius:0 var(--r) 0 var(--r);background-color:var(--gn)}
 @include themes/lab/screens/round-lamps.css
 @include themes/lab/screens/shape-shown.css
+@include themes/lab/screens/answer-keys.css
 /* the marks on an answer key */
 :is(.opts,.ropts,.fopts,.vopts)>button{position:relative}
 :is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{content:"";position:absolute;z-index:2;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--mk) center/15px no-repeat,var(--c);animation:none}
@@ -42,5 +40,4 @@ button.no{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .mx .tile.won{z-index:4;box-shadow:0 0 0 3px #1FAA69!important}.mxbox:has(.won){z-index:1}
 /* Sudoku: a wrong number has a small cross in its corner too */
 .sd .c.wrong::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;background:linear-gradient(45deg,transparent 40%,currentColor 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,currentColor 40% 60%,transparent 60%)}
-@media (max-height:740px){.opts>button.ok svg{scale:.8}html .opts>button.ok::after{width:22px;height:22px;background-size:13px,auto}}
 @media (max-width:699px) and (max-height:620px){.combo{top:calc(var(--sy) + (var(--voice) - 34px)/2);width:54px;gap:4px}.combo b{height:25px;font-size:16px!important;line-height:25px!important}.combo i{height:5px}:is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{top:5px;right:5px;width:18px;height:18px;background-size:11px,auto}}
