@@ -53,13 +53,14 @@ G({
     // the rope; when it has just grown by one cell its end runs there from the cell before
     function rope(grew) {
       cancelAnimationFrame(pull); const tip = path[path.length - 1], P = path.map(i => trailCtr(n, i, H));
-      if (!grew || !FX.ok()) { svg.innerHTML = trailCord(n, path, !num[tip], H); return; }
+      const coil = trailCoil(trailCtr(n, sol[0], H), path.length < 2);
+      if (!grew || !FX.ok()) { svg.innerHTML = coil + trailCord(n, path, !num[tip], H); return; }
       // only the last cells move; what lies before them is drawn once
       const [A, B] = P.slice(-2), k0 = P.length - 2, mid = k0 > 0 ? [(P[k0 - 1][0] + A[0]) / 2, (P[k0 - 1][1] + A[1]) / 2] : null, t0 = performance.now();
-      svg.innerHTML = `<g>${mid ? trailRope(trailLine([...P.slice(0, k0), mid])) : ""}</g><g></g>`; const live = svg.lastChild;
+      svg.innerHTML = coil + `<g>${mid ? trailRope(trailLine([...P.slice(0, k0), mid])) : ""}</g><g></g>`; const live = svg.lastChild;
       const frame = () => {
         const t = Math.min(1, (performance.now() - t0) / 110), q = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t], ln = trailLine(mid ? [mid, A, q] : [A, q]);
-        if (t === 1) { svg.innerHTML = trailCord(n, path, !num[tip], H); return; }
+        if (t === 1) { svg.innerHTML = coil + trailCord(n, path, !num[tip], H); return; }
         live.innerHTML = trailRope(ln) + (ln.L > 1 ? trailTip(ln.at(ln.L)) : ""); if (svg.isConnected) pull = requestAnimationFrame(frame);
       };
       frame();
@@ -161,7 +162,7 @@ G({
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
         done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good"; cue("", "Complete", "good");
-        draw(); cancelAnimationFrame(pull); svg.innerHTML = trailCord(n, path, false, H); // a light runs along the rope from 1 to the last number, and the numbers hop as it passes
+        draw(); cancelAnimationFrame(pull); svg.innerHTML = trailCoil(trailCtr(n, sol[0], H)) + trailCord(n, path, false, H); // a light runs along the rope from 1 to the last number, and the numbers hop as it passes
         if (FX.ok()) { svg.insertAdjacentHTML("beforeend", `<path class="cord run" pathLength="100" d="${trailLine(path.map(i => trailCtr(n, i, H))).d}"/>`); FX.a(svg.lastChild, [{ strokeDashoffset: 14 }, { strokeDashoffset: -100 }], { duration: 440, easing: "linear", fill: "both" }); }
         path.forEach((c, k) => { const delay = k * 360 / (n * n); if (num[c]) FX.a(cellEls[c].querySelector(".num"), [{ transform: "none" }, { transform: "translateY(-7px) scale(1.08)", offset: 0.45 }, { transform: "none" }], { duration: 240, delay }); });
         ctx.t(() => ctx.done(secs(), hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
