@@ -5,7 +5,6 @@
 @include pages/games/mate-finder/mate-king.js
 @include pages/games/mate-finder/mate-moves.js
 @include pages/games/mate-finder/mate-reply.js
-@include pages/games/mate-finder/mate-end.js
 G({
   id: "mate", name: "Mate Finder", cat: "logic", dir: "hi",
   blurb: "Spot the forced checkmate. Mate in 1, 2 or 3, rated so puzzles get harder as you improve. Or race the clock in Puzzle Rush.",
@@ -16,7 +15,7 @@ G({
     if (typeof Chess === "undefined") { stage.innerHTML = `<div class="panel"><p>The chess engine didn't load. Check your connection and reopen the page.</p></div>`; return; }
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
-    const r0 = ch.rating; let tries = 0; // how many puzzles this visit
+    const r0 = ch.rating; let peak = r0, tries = 0; // how many puzzles this visit
     let answered = null; // after a move that did not work: the opponent's answer, which stands on the board
     let notes = [], tried = null; // the moves behind the stage's pips, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
@@ -25,7 +24,8 @@ G({
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); const plies = rush ? () => {} : mateMoves(cue.rail), shelf = rush && mateRun(cue.rail);  // log: this rush so far, true for every puzzle solved
     // Puzzle Rush: on a phone the clock is the readout line under the name, and the count and the lives lie in the case under the board (on a low phone beside the clock); on a computer they stand above the board
     $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), score = $(".mtscore", stage), clockAt = () => { if (!bar) return; const phone = innerWidth < 700, to = phone ? $(".gbar") : stage, home = phone && innerHeight >= 740 ? cue.rail : bar; if (bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); if (score.parentNode !== home) home.append(score); }; clockAt();
-    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span>${(S().stats.mate || {}).best >= Math.round(ch.rating) ? `<span class="chip mtbest">Best ${Math.round(S().stats.mate.best)}</span>` : ""}`);
+    const best = () => Math.round(Math.max((S().stats.mate || {}).best || 0, peak)); // never below a rating you held on this visit (only shown, not saved)
+    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span>${tries ? `<span class="chip mtbest">Best ${best()}</span>` : ""}`);
     const lives = () => { if (rush) { $(".lives", score).innerHTML = [0, 1, 2].map(k => mateLife(k > 2 - rMiss)).join(""); $(".lives", score).setAttribute("aria-label", `${3 - rMiss} of 3 lives left`); }; };
     function choose() {
       if (rush) {
@@ -59,7 +59,7 @@ G({
     }
     function reset() { game = new Chess(P.f); answered = null; notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
-    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn()); slots(); }
+    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn(), game.in_checkmate()); slots(); }
     const mover = (tail = "to move") => `${game.turn() === "w" ? "White" : "Black"} ${tail}`;
     // one pip for each of your moves; a mate in one needs none
     const slots = () => {
@@ -84,7 +84,7 @@ G({
       if (decided || rush) return; decided = true; tries++;
       const score = win ? (hinted ? 0.5 : 1) : 0;
       const exp = 1 / (1 + Math.pow(10, (P.r - ch.rating) / 400));
-      ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
+      ch.rating = Math.max(400, ch.rating + 32 * (score - exp)); peak = Math.max(peak, ch.rating);
       if (win) ch.solved = (ch.solved || 0) + 1;
       if (!ch.seen.includes(P.idx)) ch.seen.push(P.idx);
       record("mate", Math.round(ch.rating), "hi"); meta();
@@ -109,7 +109,6 @@ G({
     function mvFx(m) {
       const a = sqEl(m.from), b = sqEl(m.to), pc = b && b.querySelector(".pc"); if (!a || !pc) return;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); SFX.p(m.captured ? "mate.capture" : "mate.move");
-      if (!rush && game.in_checkmate()) return mateLand(bd, m);
       FX.a(pc, [{ transform: `translate(${ra.left - rb.left}px,${ra.top - rb.top}px)` }, { transform: "none" }], { duration: 230, easing: "cubic-bezier(.3,.9,.3,1)" });
       if (m.captured) { ctx.t(() => { FX.ring(b, "var(--red)", 1.5, 480); FX.sparks(b, 8); }, 180); }
       if (game.in_check() && !game.in_checkmate()) { const k = kingSq(); if (k) SFX.p("mate.check"); if (k) FX.a(k, FX.tint(FX.RED, 0.5), { duration: 700, delay: 200 }); }
@@ -117,8 +116,7 @@ G({
     function mateFx() {
       const k = kingSq(); if (!k) return; SFX.p("mate.mate");
       // the losing king tips over and stays down (themes/lab/screens/mate-look.css)
-      const land = rush || !FX.ok() ? 150 : 300; if (land > 150) ctx.t(() => { if (k.isConnected) mateFall(bd, game, k); }, land);
-      ctx.t(() => { king(game.turn(), true); k.querySelector(".pc").classList.add("mtip"); if (rush) FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, land > 150 ? 480 : 150);
+      ctx.t(() => { king(game.turn(), true); k.querySelector(".pc").classList.add("mtip"); ccMateLine(game).forEach(s => sqEl(s) && sqEl(s).classList.add("mline")); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
     }
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;
