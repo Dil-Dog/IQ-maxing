@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Digit Span: remember the digits. While they show the keys are away (.spdeal) and the digit has the whole room; on your turn the keys come up.
-   After a wrong answer the wrong flaps turn to the right digit, and what you typed stands in a second row under them (themes/lab/screens/digit-told.css).
+   After a right answer the stairs of lengths stand where the keys were and the white tread climbs one step (.dsup, themes/lab/screens/digit-stairs.css).
+   After a wrong one the wrong flaps turn to the right digit, and what you typed drops into a second row under them (.dstold, themes/lab/screens/digit-told.css).
 */
 /* ---------- Digit Span ---------- */
 G({
@@ -27,13 +28,16 @@ G({
     const pips = on => { dn.innerHTML = Array.from({ length: len }, (_, k) => `<i${k < on ? ' class="on"' : ""}></i>`).join(""); };
     // a flap turns like the big one: the old half above falls out of the way, then the new one lies down over the old half below. cls: what it was (w: white, else dark)
     const turn = (el, cls = "", wait = 0) => { if (!el || !FX.ok()) return; [0, 1].forEach(k => { const u = document.createElement("u"); u.className = cls; el.appendChild(u); FX.a(u, [{ transform: "none" }, { transform: "scaleY(0)" }], { duration: 80, delay: wait + k * 80, easing: k ? "ease-out" : "ease-in", fill: "both" }); }); ctx.t(() => $$("u", el).forEach(u => u.remove()), wait + 175); };
-    // the ladder of lengths along the foot of the case: the ones you have, white the one you are at
-    const ladder = (words = "Length") => { const from = Math.max(3, len - 5); dl.innerHTML = `<small>${words}</small>${Array.from({ length: 7 }, (_, k) => `<i class="${from + k <= best ? "got" : from + k === len ? "now" : ""}">${from + k}</i>`).join("")}`; };
+    // the stairs of lengths: the ones you have, and the white tread (<u>) on the one you are at. won: the step just earned
+    const ladder = (words = "Length", won = 0) => { const from = Math.max(3, len - 5); dl.innerHTML = `<small>${words}</small>${Array.from({ length: 7 }, (_, k) => { const n = from + k; return `<i class="${n === won ? "won" : n <= best ? "got" : n === len ? "now" : ""}" style="--k:${k}">${n === len ? `<u>${won ? `<b>${won}</b>` : ""}</u>` : ""}<b>${n}</b></i>`; }).join("")}`; };
+    // the tread goes up from the step just earned to the next length, over the edge and down onto it; the old number fades as it leaves, the new one shows when it lands
+    const climb = () => { const u = $("u", dl), was = $(".won", dl); if (!u || !was || !was.offsetHeight) return; const x = was.offsetLeft - u.parentNode.offsetLeft, y = was.offsetTop - u.parentNode.offsetTop, o = { duration: 280, delay: 260, easing: "cubic-bezier(.35,0,.25,1)", fill: "backwards" };
+      FX.a(u, [{ transform: `translate(${x}px,${y}px)` }, { transform: `translate(${x * 0.8}px,-12px)`, offset: 0.55 }, { transform: "none" }], o); FX.a($("b", u), [{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], o); FX.a($(".now>b", dl), [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], o); };
     let typed = 0; const show = typedInto(da, v => { if (playing || df.hidden) return; const t = v.replace(/\D/g, ""), more = t.length > typed; typed = t.length; dd.innerHTML = cells(t); if (more) { const f = $$(".dcells i", dd); turn(f[t.length - 1], "w"); turn(f[t.length]); } });
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; flap(""); sayAsk(de, "Remember the digits"); pips(0); ladder(); // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
-      df.hidden = true; stage.classList.remove("dstold"); stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b>${lives === 2 ? "" : " · second try"}`; ds.className = "status";
+      df.hidden = true; stage.classList.remove("dstold", "dsup"); dd.style.flex = ""; stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b>${lives === 2 ? "" : " · second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { flap(d); pips(k + 1); SFX.p("span.flap"); }, 600 + k * 1000); at(() => flap(""), 600 + k * 1000 + 750); });
       at(() => { playing = false; stage.classList.remove("spdeal"); df.hidden = false; FX.a(df, [{ transform: "translateY(72px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); da.value = ""; typed = 0; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
     }
@@ -43,16 +47,17 @@ G({
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
       SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : "Not quite", ok ? `Next: ${len + 1} digits` : "");
-      if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2; } else lives--;
+      if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2;
+        const h = dd.offsetHeight; stage.classList.add("dsup"); if (innerWidth < 700) dd.style.flex = `0 0 ${h}px`; ladder("Length", best); FX.a(dl, [{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "cubic-bezier(.2,.8,.2,1)" }); climb(); } else lives--;
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
         const miss = k => you[k] !== want[k];
         const top = () => $(".dcells i", dd).getBoundingClientRect().top, was = top(); stage.classList.add("dstold"); ladder(lives > 0 ? `${len} digits, try 2 of 2` : best ? `Longest: ${best} digits` : `${len} digits, both tries missed`);
         dd.innerHTML = cells(want.padEnd(n), k => miss(k) ? "y" : "f", k => `<b class="sptag${miss(k) ? " n" : ""}">${you[k] || "–"}</b>`); $(".dcells", dd).classList.add("sptold");
         const f = $$(".dcells i", dd); FX.a($(".dcells", dd), [{ translate: `0 ${was - top()}px` }, { translate: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); // the row glides to the middle of the case, whose lower part the keys have left
-        f[0].insertAdjacentHTML("beforeend", "<small>It was</small>"); f[0].insertAdjacentHTML("beforeend", '<small class="u">You typed</small>');
-        // one after the other: the tag comes down out of the flap and, where it was wrong, the flap turns to the right digit
-        f.forEach((el, k) => { if (miss(k)) turn(el, "w", k * st); FX.a($(".sptag", el), [{ transform: "translateY(-60%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * st, easing: "cubic-bezier(.3,.7,.3,1.2)", fill: "backwards" }); });
+        f[0].insertAdjacentHTML("beforeend", "<small>It was</small>"); f[0].insertAdjacentHTML("beforeend", '<small class="u">You typed</small>'); FX.a($("small.u", dd), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 200, fill: "backwards" });
+        // one after the other: the card you typed drops down from behind the flap and, where it was wrong, the flap turns to the right digit
+        f.forEach((el, k) => { if (miss(k)) turn(el, "w", k * st); FX.a($(".sptag", el), [{ transform: "translateY(calc(-100% - var(--drop)))" }, { transform: "none" }], { duration: 240, delay: k * st, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" }); });
         extra = n * st + 1500; }
       if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }
       ctx.t(round, 1300 + extra);

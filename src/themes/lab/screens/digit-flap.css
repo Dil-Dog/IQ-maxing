@@ -70,3 +70,4 @@ html.lay-d:not([data-x]) #stage#stage#stage:has(.dig) .kpad button{height:40px!i
 @media (min-width:700px){.dig::before{left:-7px;right:-7px}}
 @include themes/lab/screens/digit-told.css
 @include themes/lab/screens/digit-case.css
+@include themes/lab/screens/digit-stairs.css
