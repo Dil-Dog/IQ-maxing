@@ -2,7 +2,7 @@
    Echo Grid: the steps of the pattern, flat numbered panes of glass let into the lid, one for each square (2 to 9). A pane is a third of the lid at most, so two are not slabs; they stand in the middle,
    in one row up to five and in two from six. They lie lower than the lid and have no raised edge, so nobody takes them for the square keys: the number is cut into the glass, and the whole pane
    fills with light. While you watch, one lights for each square shown; on your turn they are dark again and light up white with every right tap, green when the pattern is whole. A wrong tap
-   leaves a dark red pane with a cross at the step where the order broke, until the replay starts: then all go dark and light 1, 2, 3 with the squares (echo-again.css). It is only a count: which squares, it never
+   leaves a red pane with a white cross at the step where the order broke, until the replay starts: then all go dark and light 1, 2, 3 with the squares (echo-again.css). It is only a count: which squares, it never
    says. --pc: panes in a row, --p-*: their colors (Greek: panes of dark glaze in a terracotta line). In Lab they fill the foot of the lid (echo-case.css), in Greek they stand between the
    words and the slab. Phones. Listed by memory-deck.css.
 */
@@ -22,8 +22,8 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps 
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{text-shadow:none;box-shadow:none;color:#17171B;background:#F4F4F6}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF;background:#6B6B78}html:not([data-skin="greek"]).lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin .lamps i.on{color:#17171B;background:#E4E4EA}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#06291A;background:#4AD494}
-html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss{border-radius:6px;background:#4A1417;box-shadow:inset 0 3px 3px rgba(0,0,0,.4),inset 0 0 0 1px #8C3237}
-html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss::after{content:"";width:min(30px,60%);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23FF9DA0' stroke-width='3.200' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss{border-radius:6px;background:#D9252C;box-shadow:none}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss::after{content:"";width:min(30px,60%);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23FFF' stroke-width='3.600' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
 /* the light comes up in the whole pane at once */
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i:is(.on,.miss){animation:egstep .16s ease-out}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{grid-template:auto auto auto/minmax(0,1fr);column-gap:0}

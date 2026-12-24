@@ -1,13 +1,13 @@
 /* ABOUT THIS FILE
    Echo Grid: what a tapped square shows, and the replay after a miss. The words are always white; your turn is told by the lit hinge and the bright keys (echo-case.css). After an answer the big word stands at once and the small line follows.
-   The tap that completes the pattern turns all its squares green as it lands. The square you tapped wrong goes dark, deep red-black with a large white cross and a red edge: a square full of red light is always part of the pattern. The replay ("Watch again") is told in white: each square
+   The tap that completes the pattern turns all its squares green as it lands. The square you tapped wrong is bright red at once, with a large white cross and a white edge, for as long as the lid says "Not quite" (0.7 s); then it goes dark. The replay ("Watch again") is told in white: each square
    lights up white with a dark number and stays pale, so at the end the whole order can be read; the square you tapped keeps its cross, fainter (.wastap; a small one in the corner where it has a number too). Greek's glowing tiles: themes/greek/play-pads.css. Phones. Listed by echo-steps.css.
 */
 @media (max-width:699px){
 /* the verdict before its reason (!important outranks the fade every new word gets) */
-#stage:has(>.pgrid)>.cue:is(.good,.bad) .cin b{opacity:1!important;transform:none!important}
-/* the wrong square: pressed in, deep red-black, a red edge and a large white cross */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad{background:radial-gradient(circle,#4A0D12,#22070A 78%)!important;box-shadow:inset 0 3px 4px #000,inset 0 0 0 3px #FF4A4F!important;transform:translateY(3px)!important}
+#stage:has(>.pgrid)>.cue:is(.good,.bad,.again) .cin b{opacity:1!important;transform:none!important}
+/* the wrong square: pressed in, full of red light from the first moment, a white edge and a large white cross */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad{background:radial-gradient(circle,#FF5A5E,#E0252B 80%)!important;box-shadow:inset 0 0 0 3px #FFF,0 0 24px 5px rgba(255,74,79,.7)!important;transform:translateY(3px)!important}
 html{--egx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7L33 33M33 7L7 33' stroke='%23FFF' stroke-width='7.500' stroke-linecap='round'/%3E%3C/svg%3E");--egxr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7L33 33M33 7L7 33' stroke='%23B3131C' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E")}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad::after{width:64%;height:64%;background:var(--egx) 50%/contain no-repeat}
 /* the pattern is whole */
