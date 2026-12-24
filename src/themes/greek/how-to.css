@@ -5,6 +5,8 @@
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{padding-top:24px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}
 html[data-skin="greek"]:not(#x):not(#y) .msteps li::before{font:800 16px/1.35 "Cinzel",Georgia,serif;color:var(--ink)}
 html[data-skin="greek"]:not(#x):not(#y) .gwrap .manual .btn.mgo{border-radius:12px!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;margin-bottom:5px}
+/* N-Back and Echo Grid: the clay tiles of the game */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) :is(.manual[aria-label$="N-Back"],.manual[aria-label$="Echo Grid"]) .mex{--d1:#9A4F2F;--d2:#9A4F2F;--ds:#5A2912}
 /* Symbol Code and Number Hunt: the colors of the frieze and of the wall (play-crafts.css) */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .manual[aria-label$="Symbol Code"] .mex{--d1:#4A2A1D;--d2:#4A2A1D;--w1:#A4502D;--w2:#A4502D;--ws:#642F17;--wi:#FBF1DE}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .manual[aria-label$="Number Hunt"] .mex{--w1:#EFE9DC;--w2:#EFE9DC;--ws:#8F836D}

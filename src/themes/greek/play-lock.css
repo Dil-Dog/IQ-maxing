@@ -1,20 +1,20 @@
 /* ABOUT THIS FILE
-   Greek theme: Series is the bronze lock of a strongbox. Flat dark bronze with a bright rim, a key pattern along the top and a rivet in each corner,
+   Greek theme: Series is the bronze lock of a strongbox. Black glaze with a bronze rim and a rivet in each upper corner,
    a bronze shackle, a marble roller, marble keys. Same names as in themes/lab/screens/series-lock.css: --bow the shackle from its outer to its inner edge
    (hard steps, no sheen), --lb* the body, --rf* the roller. Listed by play.css.
 */
 html[data-skin="greek"]{--lkr:#B4884C;--bow:#5B4020 0,#5B4020 .08,#C99C5C .09,#C99C5C .2,#E9C98E .21,#E9C98E .34,#C99C5C .35,#C99C5C .52,#93692F .53,#93692F .78,#6E4C1E .79,#6E4C1E .92,#4A3216 .93,#4A3216 1;
---lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#22160A 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#22160A 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(#46321C,#46321C);
+--lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#000 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#000 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(#1B1C21,#1B1C21);
 --lb-sh:inset 0 0 0 2.500px var(--lkr),0 4px 0 #74542A,0 5px 0 #3F2D15;--lb-ink:#F6F1E6;--lb-dim:#D8B98A;--lb-ok:#A5E888;
---seat-bg:linear-gradient(#E9C98E 0 2px,#93692F 2px);--well-lk:#22160A;--well-lk-sh:inset 0 3px 0 #150D05,0 0 0 1.500px #74542A;
+--seat-bg:linear-gradient(#E9C98E 0 2px,#93692F 2px);--well-lk:#0A0B0E;--well-lk-sh:inset 0 3px 0 #000,0 0 0 1.500px #74542A;
 --rf:#F0EADD;--rf-ink:#1F2A36;--rf-ok:#338527;--rf-shade:linear-gradient(rgba(60,45,20,.5) 0 6%,rgba(60,45,20,.2) 6% 17%,rgba(255,255,255,0) 17% 28%,rgba(255,255,255,.55) 28% 46%,rgba(255,255,255,0) 46% 78%,rgba(60,45,20,.18) 78% 92%,rgba(60,45,20,.45) 92%);--rf-shade-ok:linear-gradient(rgba(10,35,5,.5) 0 6%,rgba(10,35,5,.22) 6% 17%,rgba(255,255,255,0) 17% 28%,rgba(255,255,255,.12) 28% 46%,rgba(255,255,255,0) 46% 78%,rgba(10,35,5,.18) 78% 92%,rgba(10,35,5,.45) 92%);--grip:repeating-linear-gradient(#C99C5C 0 2px,#93692F 2px 4px,#4A3216 4px 6px)}
-html[data-skin="greek"][data-theme="dark"]{--lkr:#A67C42;--bow:#3F2D15 0,#3F2D15 .08,#A67C42 .09,#A67C42 .2,#CBA76A .21,#CBA76A .34,#A67C42 .35,#A67C42 .52,#74542A .53,#74542A .78,#543A18 .79,#543A18 .92,#33220E .93,#33220E 1;--lb-sh:inset 0 0 0 2.500px var(--lkr),0 4px 0 #543A18,0 5px 0 #1B1207;--lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(#3A2917,#3A2917);--rf:#D9D1C0}
+html[data-skin="greek"][data-theme="dark"]{--lkr:#A67C42;--bow:#3F2D15 0,#3F2D15 .08,#A67C42 .09,#A67C42 .2,#CBA76A .21,#CBA76A .34,#A67C42 .35,#A67C42 .52,#74542A .53,#74542A .78,#543A18 .79,#543A18 .92,#33220E .93,#33220E 1;--lb-sh:inset 0 0 0 2.500px var(--lkr),0 4px 0 #543A18,0 5px 0 #1B1207;--lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(#0F1013,#0F1013);--rf:#D9D1C0}
 html[data-skin="greek"] .slk-body{border-radius:var(--r)}
 html[data-skin="greek"] .slk-seat{border-radius:3px}
 html[data-skin="greek"] :is(.slk-row,.slk-face) u{font-family:"Cinzel",Georgia,serif;letter-spacing:0}
 html[data-skin="greek"] .slk-grip::after{background:linear-gradient(rgba(21,13,5,.75) 0 16%,rgba(21,13,5,.3) 16% 34%,transparent 34% 66%,rgba(21,13,5,.3) 66% 84%,rgba(21,13,5,.75) 84%)}
 html[data-skin="greek"] .slk-face.ask{color:#2F7A22}html[data-skin="greek"] .slk-face .car{background:#2F7A22}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#2E1F0F,#2E1F0F);--rest-sh:inset 0 3px 0 #1B1207,inset 0 0 0 1.500px #5B4020;--rest-ink:#D3C2A4;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#111216,#111216);--rest-sh:inset 0 3px 0 #000,inset 0 0 0 1.500px #5B4020;--rest-ink:#D3C2A4;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#D3C2A4!important;text-shadow:none!important}
 /* these digits stand higher on their line than Lab's */
 html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
