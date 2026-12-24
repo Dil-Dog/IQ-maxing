@@ -22,6 +22,7 @@ html[data-skin]:not(#x) .rsub{margin:8px 0 0;font-size:16px;line-height:1.4;colo
 /* your rounds over your usual range, laid out by themes/lab/screens/results-range.css: here a band of pale stone, and the letters */
 html[data-skin]:not(#x) .urng{--rsband:#E0DACD;--rspale:#6F6650;--rsgain:#11804B}
 html[data-skin][data-theme="dark"]:not(#x) .urng{--rsband:#26374A;--rspale:#9FB0C2;--rsgain:#4CCB8B}
+html[data-skin]:not(#x) .urng.rstrip{--gut:114px}html[data-skin]:not(#x) .urng.rswide{--gut:138px}
 html[data-skin]:not(#x) .urng :is(.rsw,.rsl){font-size:15px;line-height:18px}
 html[data-skin]:not(#x) .urng .urg{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0}
 /* percentile, for games with a published test */
