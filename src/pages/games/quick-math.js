@@ -26,7 +26,7 @@ G({
       const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
       if (need > room) mv.style.fontSize = size * room / need + "px"; // two long numbers: both a little smaller
       const a = s.getBoundingClientRect(), o = { rest: .3, duration: 340, easing: "cubic-bezier(.3,.7,.3,1)" }; if (!a.width) return;
-      const big = `translate(${w.left + w.width / 2 - a.left - a.width / 2}px,${w.top + w.height / 2 - a.top - a.height / 2}px) scale(${Math.min(size / parseFloat(getComputedStyle(s).fontSize), w.width * .9 / a.width)})`;
+      const pad = greek ? w.width - 32 - room : 0; /* Greek: "=" stands in the same place */ const big = `translate(${w.left + (w.width + pad) / 2 - a.left - a.width / 2}px,${w.top + w.height / 2 - a.top - a.height / 2}px) scale(${Math.min(size / parseFloat(getComputedStyle(s).fontSize), (w.width - pad) * .9 / a.width)})`;
       FX.a(s, [{ transform: big }, { transform: big, offset: o.rest }, { transform: "none" }], o); FX.a(mv.lastChild, [{ transform: "translateY(150%)" }, { transform: "translateY(150%)", offset: .42 }, { transform: "none" }], o); grip(o);
     };
     // Greek, on a low phone: the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up

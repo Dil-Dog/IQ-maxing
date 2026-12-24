@@ -10,6 +10,8 @@ html[data-skin="greek"][data-scr="game"] #stage#stage .nbpane{border:2px solid r
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq{--face:#F3EDE0;--ring:#C99C5C;--cut:#5B4020;--low:#74542A;color:#1F2A36;background:radial-gradient(circle closest-side,var(--face) 0 77%,var(--cut) 78% 82%,var(--ring) 83% 100%);box-shadow:0 4px 0 var(--low)}
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq b{font-size:calc(var(--s)*.42)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq em{font-weight:800;font-size:calc(var(--s)*.19)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now em{font-size:calc(var(--s)*.24)}
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now{--face:#A4F07F}
+/* a false Match: the shield from now is red, for green is only what was right */
+html[data-skin="greek"][data-scr="game"] #stage#stage .other .nbsq.now{--face:#B3261E;--ring:#E98A7E;--cut:#5A0F0A;--low:#5A0F0A;color:#FFF}
 html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbsq.old{--face:#2F7A22;--ring:#8FE46B;--cut:#1D4E14;--low:#1D4E14}
 /* ---- Echo Grid: a bronze rod right across, a bead for each step ---- */
 @media (max-width:699px){

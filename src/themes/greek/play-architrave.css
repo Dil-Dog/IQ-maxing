@@ -16,9 +16,11 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x) .sign{--ink-
 --brick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 116'%3E%3Cpath d='M0 1H180M0 59H180M45 1V59M135 59V117' stroke='%23231F1B' stroke-width='1.500'/%3E%3Cpath d='M0 2.500H180M0 60.500H180M46.500 2V58M136.500 60V116' stroke='%235C554C' stroke-width='1.500'/%3E%3C/svg%3E");--now-c:#7ED957;--dn1:#A6EC86;--dn2:#14110E;--ok-c:139,224,108;--glow-c:200,185,160;
 --rip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 74'%3E%3Cg fill='none' stroke='%237A6846' stroke-width='1.500' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M-4 14C26 4 48 24 82 14S146 4 184 14M20 38C48 30 66 48 98 38S140 30 160 36M-4 60C30 52 56 70 90 60S150 50 184 60'/%3E%3C/g%3E%3C/svg%3E") 0 0/180px 74px;
 --l1:#F0CD92;--l2:#CB9A58;--l3:#A87638;--ls:#5C3A14;--ls2:#2B1805;--lt:#FFE9BF;--cast:rgba(0,0,0,.55);--print:#483C27;--print-lo:#2A2214;--print-hi:#7A6846;--on1:#E2B877;--on2:#A87638;--on3:#6A4319;--on4:#2B1805;--halo:rgba(0,0,0,.5)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="win"]{--on1:#2F8A22;--on2:#E9BF57;--on3:#B98A2C;--on4:#7A5514;--halo:rgba(47,122,34,.4)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="bad"]{--on1:#B0362C;--on2:#7E241C;--on3:#5E1811;--on4:#44100B;--halo:rgba(120,30,20,.35)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="win"]{--on1:#2F8A22;--on2:#E9BF57;--on3:#B98A2C;--on4:#7A5514;--halo:rgba(47,122,34,.4);--glow-c:var(--win-c)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="bad"]{--on1:#B0362C;--on2:#7E241C;--on3:#5E1811;--on4:#44100B;--halo:rgba(120,30,20,.35);--glow-c:214,72,54;--spill:200,54,40}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--on1:#1F5E14}
+/* a wrong letter on its way down to the sand is the same red clay as on the wall */
+html[data-skin="greek"] .sign-loose b.hot::before{color:#B0362C;text-shadow:1px 1px 0 #7E241C,2px 2px 0 #5E1811,3px 3px 0 #44100B,4px 4px 0 #44100B}
 /* told, not earned: a thick dark green outline round pale stone */
 html[data-skin="greek"][data-scr="game"]:not(#x) .sign{--told:#1F5E14}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x) .sign{--told:#8FE46B}
 html[data-skin="greek"] .sign .sign-frame .told b,html[data-skin="greek"] .sign[data-is="skip"] .sign-frame b{color:var(--ma-hi);-webkit-text-stroke:8px var(--told)}html[data-skin="greek"][data-theme="dark"] .sign .sign-frame .told b,html[data-skin="greek"][data-theme="dark"] .sign[data-is="skip"] .sign-frame b{color:var(--rec)}
@@ -38,6 +40,8 @@ html[data-skin="greek"] .sign-frame::after{box-shadow:0 1.5px 0 var(--ma-lo)}
 html[data-skin="greek"] .sign-wall::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--lg);background:repeating-linear-gradient(90deg,var(--ma) 0 11px,var(--ma-hi) 11px 12px,var(--ma-dk,#8C8069) 12px 18px) 0 0/100% 12px no-repeat,linear-gradient(var(--ma-lo),var(--ma-lo))}
 html[data-skin="greek"] .sign-frame>i{border-radius:0}
 /* the next place: a flat green tint under a green edge; the words so far are cut, they do not shine */
+/* the next place lights up once the fallen letters have left the wall */
+html[data-skin="greek"] .sign:has(.sign-loose b.hot) .sign-frame>i.now::after{opacity:0}
 html[data-skin="greek"] .sign-frame>i.now::after{background:linear-gradient(var(--now-c),var(--now-c)) 0 0/100% 4px no-repeat,color-mix(in srgb,var(--now-c) 34%,transparent)}
 /* the wall: large blocks, their joints */
 html[data-skin="greek"] .sign-wall::before{-webkit-mask:none;mask:none}
