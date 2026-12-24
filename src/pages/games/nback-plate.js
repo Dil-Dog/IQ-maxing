@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    N-Back's answer. A match: the square is green with a tick at once, and the plate from N steps ago sinks out of the stack onto the front one, whose edge turns green: the two are the same.
-   A false Match: nothing moves. The two squares stand in their own places, "Now" and "2 ago", joined by one line, until the next square lights up.
+   A false Match: nothing moves. The two squares stand in their own places, "Now" and "2 ago", joined by one line, for one second:
+   never until the next square, because a longer look than the test gives would make remembering easier.
    Only ever shown after Match was pressed. The looks: themes/lab/screens/nback-plate.css. Used by n-back.js.
 */
 const NbPlate = {
@@ -12,7 +13,7 @@ const NbPlate = {
     el.innerHTML = hit ? `<div class="nbplate"></div><i class="nbsq old" style="${box(a)}"><svg viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.7L19.4 7"/></svg></i>`
       : `<div class="nbplate"></div>${this.line(a, o)}<i class="nbsq old" style="${box(o)}"><em>${n} ago</em></i><i class="nbsq now" style="${box(a)}"><em>Now</em></i>`;
     grid.appendChild(el);
-    if (!hit) { if (FX.ok()) FX.a($(".nbline s", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 200, easing: "ease-out" }); return; } // it goes with the next square (clear)
+    if (!hit) { if (FX.ok()) FX.a($(".nbline s", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 200, easing: "ease-out" }); ctx.t(() => { if (el.isConnected) this.clear(grid); }, Math.max(0, Math.min(1000, left - 60))); return; }
     grid.classList.add("nbmet"); // the names leave the rims while a plate passes over them
     if (FX.ok()) {
       const back = $(".nbback", grid), W = grid.offsetWidth + 24, lip = parseFloat(getComputedStyle(grid).getPropertyValue("--over")) || 12, sq = $(".old", el);
