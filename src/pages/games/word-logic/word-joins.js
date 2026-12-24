@@ -15,7 +15,7 @@ function wlLatch(vq, ok, t) {
 // a wrong word: it drops into the socket, the link slides but stops short of the pin and falls back, and the word goes back to its key, black until it lands; there it fades into the key's own white. then() brings the right one
 function wlMiss(vq, key, word, t, then) {
   if (!FX.ok()) return then();
-  const socket = vq.querySelector(".w.q"), cap = document.createElement("span"), ask = socket.querySelector("u"); cap.className = "w wlno"; cap.innerHTML = `<u>${word}</u>`; cap.firstElementChild.style.fontSize = key.querySelector(".vw").style.fontSize;
+  const socket = vq.querySelector(".w.q"), cap = document.createElement("span"), ask = socket.querySelector("u"); cap.className = "w wlno"; cap.innerHTML = `<u>${word}</u>`; cap.firstElementChild.style.cssText = key.querySelector(".vw").style.cssText;
   socket.before(cap); ask.style.visibility = "hidden"; const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }, a = key.getBoundingClientRect(), b = cap.getBoundingClientRect(), from = `translate(${a.left - b.left}px,${mid(key.querySelector(".vw")) - mid(cap.firstElementChild)}px)`; // word on word
   FX.a(cap, [{ transform: from, easing: "cubic-bezier(.3,.9,.5,1)" }, { transform: "none", offset: .34 }, { transform: "none", offset: .62 }, { transform: "translateY(-5px) rotate(3deg)", offset: .7, easing: "cubic-bezier(.5,0,.8,.7)" }, { transform: from }], { duration: 500, fill: "forwards" });
   FX.a(key, [{ opacity: 0 }, { opacity: 0 }], { duration: 490 });

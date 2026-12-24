@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic, odd one out: what the five signs do. wlDeal() hangs them up: each swings once on its hook. wlBlock() plays the answer: the four that belong come
-   together under the top rail and shut into one steel case, which carries what they share; the odd one drops off its hook and lies alone below. A wrong pick starts to leave with it and is
+   together under the top rail and shut into one steel case, which carries what they share; the odd one swings out, jumps off its hook and lies alone below. A wrong pick starts to leave with it and is
    pulled back into the four. Looks: themes/lab/screens/word-block.css. Listed by word-logic.js.
 */
 const wlParts = vo => [[...vo.querySelectorAll("button")], [...vo.querySelectorAll(".wlhook")], [...vo.querySelectorAll(".wlrail")]];
@@ -31,9 +31,13 @@ function wlBlock(vo, oddKey, badKey, tag) {
   });
   // the first two hooks hold the case; the rest of the rails is not needed any more
   hooks.forEach((el, k) => { if (k < 2) { const x = mid + (k ? 1 : -1) * w / 2 - el.offsetLeft - el.offsetWidth / 2; el.style.transform = `translateX(${x}px)`; FX.a(el, [{ transform: "none" }, { transform: el.style.transform }], { duration: 250, delay: 30, fill: "backwards" }); } });
-  [...hooks.slice(2), ...rails.slice(1)].forEach(el => { el.style.opacity = 0; FX.a(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 }); });
-  // the odd one: off its hook, down, one small bounce
-  const x = mid - w / 2 - oddKey.offsetLeft, y = low - Math.round(room * .1) - oddKey.offsetTop, tilt = oddKey.offsetLeft < 20 ? -4 : 4, at = (dy, r) => `translate(${x}px,${y + dy}px) rotate(${r}deg)`;
+  const io = keys.indexOf(oddKey), own = hooks[io], ownRail = rails[io < 2 ? 0 : io < 3 ? 1 : 2];
+  [...hooks.slice(2), ...rails.slice(1)].forEach(el => { const late = el === own || el === ownRail; el.style.opacity = 0; FX.a(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: late ? 330 : 0, fill: "backwards" }); });
+  // the odd one: it swings out on its hook, jumps off it, falls and tips over once. Its hook, empty, swings back
+  const x = mid - w / 2 - oddKey.offsetLeft, y = low - Math.round(room * .1) - oddKey.offsetTop, out = oddKey.offsetLeft + w / 2 < mid ? 1 : -1, tilt = -4 * out, pin = own.offsetTop + 14 - oddKey.offsetTop, at = (dy, r) => `translate(${x}px,${y + dy}px) rotate(${r}deg)`;
+  // a swing about the rail, written as a turn about the card's own middle, so that swing and fall are one motion
+  const sway = r => { const a = r * Math.PI / 180, arm = h / 2 - pin; return `translate(${-Math.sin(a) * arm}px,${(Math.cos(a) - 1) * arm}px) rotate(${r}deg)`; };
   oddKey.classList.add("off"); oddKey.style.transform = at(0, tilt);
-  FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: at(0, -tilt * .5), offset: .7, easing: "ease-out" }, { transform: at(-7, tilt * .6), offset: .85, easing: "ease-in" }, { transform: at(0, tilt) }], { duration: 460, delay: 40, fill: "backwards" });
+  FX.a(oddKey, [{ transform: "translate(0px,0px) rotate(0deg)", easing: "ease-out" }, { transform: sway(9 * out), offset: .2, easing: "ease-in-out" }, { transform: sway(-15 * out), offset: .5, easing: "cubic-bezier(.4,0,.8,.7)" }, { transform: at(0, -9 * out), offset: .78, easing: "ease-out" }, { transform: at(-8, tilt * .5), offset: .89, easing: "ease-in" }, { transform: at(0, tilt) }], { duration: 620, fill: "backwards" });
+  if (io > 1) { own.style.transformOrigin = "50% 14px"; FX.a(own, [0, 9 * out, -15 * out, 12 * out, -6 * out].map((r, k) => ({ transform: `rotate(${r}deg)`, offset: [0, .22, .56, .8, 1][k], easing: "ease-in-out" })), { duration: 560 }); }
 }
