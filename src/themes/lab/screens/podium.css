@@ -46,11 +46,11 @@ html:root .tdhd svg{width:7px;height:12px}
 html:root .tds{list-style:none;margin:0 -8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 html:root .tds li{display:grid;justify-items:center;gap:6px;min-width:0}
 html:root .tds .gart{width:50px;height:46px}
-/* the place taken in that game, large; the score that took it, small. A first place is the brightest */
+/* the place taken in that game, large. A first place is the brightest; beside the game the key below speaks of, the others step back */
 html:root .tds b{margin-top:2px;font:900 24px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;white-space:nowrap;color:#B4B4BF}
 html:root .tds b small{margin-left:1px;font:700 13px/16px var(--f-body,inherit);letter-spacing:0;vertical-align:7px}
 html:root .tds b.win,html:root .tds .catch b{color:var(--ink)}
-html:root .tds em{font:400 13px/16px var(--f-body,inherit);color:var(--pm);white-space:nowrap}
+html:root .tds:has(.catch) li:not(.catch) .gart{opacity:.6}html:root .tds:has(.catch) li:not(.catch) b{color:#9C9CA8}
 html:root .tds .no b{color:var(--pm)}
 html:root .tds .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* everyone after the third */

@@ -8,7 +8,7 @@ html:root .mvt svg{position:absolute;left:0;top:0;width:100%;overflow:visible;fi
 html:root .mvt .ln{stroke:color-mix(in srgb,var(--ink) 62%,var(--panel));stroke-width:2}
 html:root .mvt .l5{stroke:var(--tr5,var(--red));stroke-width:3.5}
 /* your usual range runs under the whole line as the reference */
-html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0))}
+html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0));opacity:.6}
 /* the end of the line: where you are now */
 html:root .mvt .un{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--tr5,var(--red));box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
@@ -18,3 +18,4 @@ html:root .mvt:has(>em){margin-bottom:18px}
 html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 13px/16px var(--f-body,inherit);color:var(--muted)}
 html:root .mvt>em:nth-last-of-type(-n+2):not(:first-of-type):not(.bst){left:auto;right:calc(var(--gut) - 6px)}html:root .mvt>em.bst{left:calc(100% - var(--gut) + 12px);white-space:nowrap}
 html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
+@include themes/lab/screens/round-bars.css

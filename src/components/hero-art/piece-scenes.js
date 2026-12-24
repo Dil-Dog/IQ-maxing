@@ -7,12 +7,12 @@ const hSmooth = (ps, n = 4, loop) => {
   for (let i = 0; i < ps.length - (loop ? 0 : 1); i++) for (let j = 0; j < n; j++) { const t = j / n, [a, b, c, d] = [-1, 0, 1, 2].map(k => at(i + k)); out.push([0, 1].map(m => .5 * (2 * b[m] + (c[m] - a[m]) * t + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * t * t + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * t * t * t))); }
   if (!loop) out.push(ps[ps.length - 1]); return out;
 };
-const hFloor = (k, s) => { // the corner of a chessboard, the piece's own square in the accent
-  k.shade(hBox(s * 3, s * 3, 4), { x: -s, y: s, z: -24 }, { lay: 0, soft: 8, dark: .4 });
-  for (let r = 2; r >= 0; r--) for (let c = -2; c <= 0; c++) k.block(hBox(s, s, 1), 20, !r && !c ? "a" : (r + c) & 1 ? "w" : "g", { x: c * s, y: r * s, z: -20 }, { lay: 1, bevel: 1.2 });
+const hFloor = (k, s) => { // a small chessboard, four squares and whole; the piece stands on the front one, in the accent
+  k.shade(hBox(s * 2, s * 2, 4), { x: -s / 2, y: s / 2, z: -24 }, { lay: 0, soft: 8, dark: .4 });
+  for (let r = 1; r >= 0; r--) for (let c = -1; c <= 0; c++) k.block(hBox(s, s, 1), 20, !r && !c ? "a" : (r + c) & 1 ? "w" : "g", { x: c * s, y: r * s, z: -20 }, { lay: 1, bevel: 1.2 });
 };
 HERO_SCENES.mate = () => {
-  const k = heroKit({ yaw: 40, pitch: 19, cx: 146, cy: 162, zoom: .92 });
+  const k = heroKit({ yaw: 40, pitch: 19, cx: 134, cy: 162, zoom: .92 });
   hFloor(k, 84);
   k.shade(hDisc(38), { x: 6, y: -4, z: .1 }, { soft: 5, dark: .6 });
   k.turned(hSmooth([[31, 0], [33, 3], [33, 9], [30, 12], [27, 14], [28.5, 18], [27, 23], [21, 28], [15.5, 36], [12.5, 48], [11, 62], [11, 74], [12.5, 84], [15, 88], [20, 90], [20.5, 93.5], [18, 96.5], [14, 98], [17, 100.5], [17, 104], [13, 106], [14, 112], [18.5, 126], [22, 137], [22, 140], [19, 143], [11, 147], [5, 150], [6.5, 153], [5, 156], [0, 157]], 5), "g");
@@ -20,7 +20,7 @@ HERO_SCENES.mate = () => {
   return k;
 };
 HERO_SCENES.coach = () => {
-  const k = heroKit({ yaw: 36, pitch: 19, cx: 146, cy: 160, zoom: 1.02 });
+  const k = heroKit({ yaw: 36, pitch: 19, cx: 126, cy: 164, zoom: .94 });
   hFloor(k, 88);
   k.shade(hDisc(42), { x: 6, y: -4, z: .1 }, { soft: 5, dark: .6 });
   k.turned(hSmooth([[35, 0], [37, 3], [37, 10], [33, 13], [30, 15], [31, 19], [29, 24], [25, 27], [0, 28]], 3), "g");

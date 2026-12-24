@@ -36,7 +36,7 @@ function gameRow(g) {
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 // further down the list it comes after the page has opened (row-art.js)
-const featArt = (id, later) => { if (later && HERO_SCENES[id]) return `<span class="fart" data-art="${id}"></span>`; const a = heroSpot(id); return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
+const featArt = (id, later) => { if (later && HERO_SCENES[id]) return `<span class="fart" data-art="${id}"></span>`; const a = heroSpot(id).replace(/viewBox="[^"]+" preserveAspectRatio="\w+/, `viewBox="${(ROW_CUT[id] || [0, 0, 240, 200]).join(" ")}" preserveAspectRatio="xMidYMid`); return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
 function featTile(g, most, later) {
   const f = rowFacts(g);
   return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id, later)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
