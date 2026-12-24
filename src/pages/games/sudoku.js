@@ -65,14 +65,14 @@ G({
       // a finished 3×3 plate settles into the frame; only one finished by this very move is seen to move
       const flat = new Set([...Array(9).keys()].filter(b => val.every((v, i) => boxOf(i) !== b || v === sol[i]))), sinks = b => boxPrev && !boxPrev.has(b);
       $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - val.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
-      const isPeer = sel >= 0 ? peers(sel) : () => false, sv = sel >= 0 ? val[sel] : 0;
+      const at = flat.size > 8 ? -1 : sel, isPeer = at >= 0 ? peers(at) : () => false, sv = at >= 0 ? val[at] : 0; // solved: no cell is picked any more
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === sel ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
-        return `<div class="${cls}" data-i="${i}"${flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
+        return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat;
+      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); nb.lastChild.textContent = noteMode ? "Notes on" : "Notes"; sg.classList.toggle("noting", noteMode);
       const left = val.filter(v => !v).length;
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b> · ${mistakes} mistake${mistakes === 1 ? "" : "s"}`;
@@ -91,12 +91,12 @@ G({
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
       if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); const p = peers(i); [...sg.children].forEach((el, j) => { if (j !== i && p(j) && val[j] === d) { FX.a(el, FX.tint(FX.RED, 0.55), { duration: 900, delay: 120 }); FX.ring(el, "var(--bad)", 1.5, 560); } }); return; }
-      FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
+      if (boxPrev.size < 9) FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
       SFX.p(fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
-      if (FX.ok()) fin.forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[8]], k));
+      if (FX.ok()) (val.every((v, j) => v === sol[j]) ? [[0, 80]] : fin.map(u => [u[0], u[8]])).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[1]], k));
     }
     // a finished row, column or box: a band of light runs over it once, from its first cell to its last
     function sweep(a, b, k) {
@@ -106,7 +106,7 @@ G({
       ctx.t(() => el.remove(), 300 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(secs(), (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.32), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(secs(), (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {

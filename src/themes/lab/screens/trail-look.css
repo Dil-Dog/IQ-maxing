@@ -9,9 +9,9 @@ html[data-theme="dark"]{--plate:linear-gradient(#34343C,#2A2A31);--floor:#141418
 html :is(.trail,.lgline:has(~.trail)){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] :is(.trail,.lgline:has(~.trail)){--tube:var(--red)}
 .trbed,.trline{will-change:transform}/* layers of their own: a step redraws the rope, never the plates */
 html .trail .trbed,html .trail .trline{overflow:visible}
-/* ---- the cells: one level floor, a thin joint between two plates, a dimple in every plate that the rope has yet to cover ---- */
+/* ---- the cells: one level floor, a thin joint between two plates, a hole in every plate that the rope has yet to be pressed into ---- */
 html .trail .trbed .tcell{stroke:none}html .trail .cside{fill:var(--tc-lo);transform:translateY(3.5px)}html .trail .clit{fill:var(--tc-hi)}html .trail .cface{fill:var(--tc);transform:translateY(2px)}
-html .stage>.trail .cell:not(.on,:has(.num))::after{content:"";width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--tc) 34%,#000);box-shadow:0 1px 0 var(--tc-hi)}
+html .stage>.trail .cell:not(.on,:has(.num))::after{content:"";width:27%;height:auto;aspect-ratio:1;border-radius:50%;background:linear-gradient(color-mix(in srgb,var(--tc) 18%,#000),color-mix(in srgb,var(--tc) 62%,#000));box-shadow:inset 0 3px 3px rgba(0,0,0,.6),0 1.5px 0 var(--tc-hi),0 0 0 1px color-mix(in srgb,var(--tc) 72%,#000)}
 /* ---- bars: bright steel standing in the joint, with a dark seat round them ---- */
 html .trail .gate.seat{stroke:color-mix(in srgb,var(--tc-lo) 92%,transparent);stroke-width:21}html .trail .gate.side{stroke:var(--bar-lo);stroke-width:11;transform:translateY(2.5px)}html .trail .gate.face{stroke:var(--bar);stroke-width:11;transform:translateY(-1.5px)}
 /* ---- the rope: two shades for the body, dark grooves between the strands, a light on every strand ---- */
@@ -20,7 +20,8 @@ html .trail .cord.fall{stroke:rgba(0,0,0,.5);stroke-width:46;transform:translate
 html .trail .cord.twist{stroke:color-mix(in srgb,var(--tube) 40%,#0A0004);stroke-width:3.4}html .trail .cord.glint{stroke:color-mix(in srgb,var(--tube) 66%,#FFF);stroke-width:5.5}
 html .trail .cord.sheen{stroke:#FFF;stroke-opacity:.13;stroke-width:15;transform:translate(-3px,-8px)}
 html .trail .cord.run{stroke:#FFF;stroke-width:34;stroke-dasharray:14 200;stroke-dashoffset:14;opacity:.6}
-/* ---- the steel tip ---- */
+/* ---- the steel tip; on the coil round the 1 it bends with the rope ---- */
+html .trail .trcoil .tband{stroke-width:43!important}html .trail .trcoil .tfall{stroke:none!important}html .trail .trcoil .tshine{stroke-width:7!important;transform:translate(1px,11px)!important}
 html .trail .trtip path{stroke-width:34}html .trail .trtip .tfall{stroke:rgba(0,0,0,.45);stroke-width:42;transform:translateY(9px)}html .trail .trtip .tside{stroke:#3B3B45;stroke-width:46}html .trail .trtip .tbody{stroke:#C9C9D3;stroke-width:40;transform:translateY(-1px)}html .trail .trtip .tshine{stroke:#FFF;stroke-width:14;transform:translate(-3px,-9px)}html .trail .trtip .tband{stroke:#17171B;stroke-width:49;stroke-linecap:butt}
 html:not(#m):not(#n) .trail.trail{background:var(--plate)!important}html[data-skin="greek"]:not(#m):not(#n):not(#o) .trail.trail{background:var(--board)!important}
 html[data-skin][data-scr="game"] .stage>.trail.trail .cell,html .stage>.trail .cell{border:0!important;border-radius:50%;background:none!important}

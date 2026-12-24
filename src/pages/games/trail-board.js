@@ -35,19 +35,25 @@ function trailLine(P, R = 40) {
   return { L, at, d };
 }
 // a length of rope from s0 to s1 along the line: shadow, body, the grooves between its strands, a light on every strand, and the light from above
-function trailRope(ln, w = 21) {
+function trailRope(ln, PITCH = 18.5, LEAD = 28, fine = 1) {
   if (ln.L < 1) return "";
-  const PITCH = 18.5, LEAD = 28; let cut = "", hi = "";
-  const pt = (s, o) => { const [x, y, u, v] = ln.at(Math.max(0, Math.min(ln.L, s))); return `${(x - v * o).toFixed(1)} ${(y + u * o).toFixed(1)}`; };
+  const w = 21; let cut = "", hi = "";
+  const pt = (s, o) => { const [x, y, u, v] = ln.at(ln.loop ? s : Math.max(0, Math.min(ln.L, s))); return `${(x - v * o).toFixed(1)} ${(y + u * o).toFixed(1)}`; };
   // a strand runs over the rope from one side to the other, slowest at the sides, as on a round thing
   const strand = (s, a, b, N) => { let d = ""; for (let k = 0; k <= N; k++) { const t = a + (b - a) * k / N; d += (k ? "L" : "M") + pt(s + LEAD * t, -w * Math.cos(Math.PI * t)); } return d; };
-  for (let s = 0; s < ln.L; s += PITCH) { cut += strand(s, 0.04, 0.96, 6); hi += strand(s + PITCH / 2, 0.3, 0.66, 3); }
+  for (let s = 0; s < ln.L; s += PITCH) { cut += strand(s, 0.04, 0.96, 6 * fine); hi += strand(s + PITCH / 2, 0.3, 0.66, 3 * fine); }
   return ["fall", "side", "body"].map(c => `<path class="cord ${c}" d="${ln.d}"/>`).join("") + `<path class="cord twist" d="${cut}"/><path class="cord glint" d="${hi}"/><path class="cord sheen" d="${ln.d}"/>`;
 }
 // the steel tip the finger pulls: it lies the way the rope runs
 function trailTip([x, y, u, v]) {
   const d = `M${(x - u * 8).toFixed(1)} ${(y - v * 8).toFixed(1)}L${(x + u * 14).toFixed(1)} ${(y + v * 14).toFixed(1)}`, band = `M${(x - u * 21).toFixed(1)} ${(y - v * 21).toFixed(1)}l${(u * 9).toFixed(1)} ${(v * 9).toFixed(1)}`;
   return `<g class="trtip">` + ["tfall", "tside", "tbody", "tshine"].map(c => `<path class="${c}" d="${d}"/>`).join("") + `<path class="tband" d="${band}"/></g>`;
+}
+// the turn of rope that lies round the 1, in the middle of its cell; before the first step its steel tip lies on it, ready to be taken.
+// Its strands are closer and finer than on the straight rope, as they are where a rope is bent this tight
+function trailCoil([x, y], tip) {
+  const L = 148, r = L / 2 / Math.PI, at = s => { const c = Math.cos(s / r), n = Math.sin(s / r); return [x + r * c, y + r * n, -n, c]; }, arc = (a, b) => `M${[a, b].map(t => `${(x + r * Math.cos(t)).toFixed(1)} ${(y + r * Math.sin(t)).toFixed(1)}`).join(`A${r} ${r} 0 0 1 `)}`;
+  return `<g class="trcoil">${trailRope({ L, at, loop: true, d: `M${x + r} ${y}A${r} ${r} 0 0 1 ${x - r} ${y}A${r} ${r} 0 0 1 ${x + r} ${y}Z` }, 148 / 12, 17, 2)}${tip ? `<g class="trtip">${["tfall", "tside", "tbody", "tshine"].map(c => `<path class="${c}" d="${arc(1.25, 1.75)}"/>`).join("")}<path class="tband" d="${arc(0.36, 0.7)}"/></g>` : ""}</g>`;
 }
 // path = the cells so far; tip = false where the rope ends under a number
 function trailCord(n, path, tip = false, H = 100) {
