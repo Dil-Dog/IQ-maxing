@@ -1,0 +1,25 @@
+/* ABOUT THIS FILE
+   Crowns and Trail on a tall phone: the case begins right under the progress line. Its upper part is a dark room behind the board, as in Mate Finder: what to do now
+   in large letters, and the thing you play with: the crowns on their steps (crowns-stand.css), the rope on its spool (trail-spool.css). The board stays square and as
+   wide as the phone; the room takes the height that is left, and says less when there is little (the queries on its height).
+   Lower phones have no room behind the board (trail-room.css, crowns-room.css). Both looks. Listed by trail-room.css.
+*/
+.lgline .cin>small{white-space:nowrap}.lgline b em{font-style:normal}
+@media (max-width:699px){html .stage>.lgline .trspool{display:none}}
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline{--room:linear-gradient(#3C3C46,#1D1D23 78%);position:relative;flex:1 1 0;min-height:112px;max-height:none!important;height:auto;margin:0 -8px calc(-1*var(--sg))!important;padding:6px 6px 0;box-sizing:border-box;border-radius:var(--r) var(--r) 0 0;background:var(--slab);box-shadow:inset 0 1px 0 var(--slab-hi)!important;container-type:size}
+html[data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage:has(>:is(.trail,.crowns))>.lgline.lgline{--room:linear-gradient(#2E2E36,#101014 78%)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin{position:relative;box-sizing:border-box;width:100%;height:100%;border-radius:8px 8px 0 0;background:var(--room);box-shadow:inset 0 2px 3px rgba(0,0,0,.55);overflow:hidden}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){display:block;justify-self:start;margin:0;padding:0;letter-spacing:-.02em;white-space:nowrap;color:#FFF}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>small{display:block;justify-self:start;text-align:left;font:500 16px/22px var(--f-body);color:#C6C6D0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.bad .cin.cin.cin>b:not(#u){color:#FF9497}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.good .cin.cin.cin>b:not(#u){color:#4AD494}
+/* the boards: square */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{max-height:calc(var(--bw) - 4px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:var(--bw)}
+/* Greek: a room of black glaze; the band of keys is the top of the case */
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline{--slab:var(--glaze);--room:linear-gradient(#2A2B32,#141519);margin-top:17px!important;padding-top:0;border-radius:0;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important;overflow:visible}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin{border-radius:0;box-shadow:none}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline::before{content:"";display:block;position:absolute;inset:auto -2px 100%;height:17px;border-radius:var(--r) var(--r) 0 0;background:var(--band),var(--glaze)}
+}
+@include themes/lab/screens/crowns-stand.css
+@include themes/lab/screens/trail-spool.css

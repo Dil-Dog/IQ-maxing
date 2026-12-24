@@ -29,7 +29,7 @@ HERO_SCENES.coach = () => {
   k.mark(`<circle cx="-15" cy="-109" r="3.6"/>`, { y: -13.2, rx: 90 }, "l", { bias: 260 });
   return k;
 };
-// one crown of radius R (also the piece in Crowns itself, pages/games/crown-piece.js)
+// one crown of radius R
 const hCrown = (k, x, y, z, R, m, u) => {
   k.shade(hDisc(R * 1.1), { x: x + 3, y: y - 4, z: z + .1 }, { soft: 4, dark: .6 });
   const n = 60, H = i => { const t = (i % 12) / 6; return (24 + 34 * Math.pow(Math.abs(t - 1), 1.25)) * u; }, P = (i, h, r) => { const a = (i + 2) * 2 * Math.PI / n, q = r * (1 + .28 * h / (58 * u)); return [q * Math.cos(a), q * Math.sin(a), h]; }, quads = [];

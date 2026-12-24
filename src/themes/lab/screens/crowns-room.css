@@ -6,7 +6,7 @@
 html:root:root[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#DB6129;--rg1:#F2B624;--rg2:#80B93A;--rg3:#138060;--rg4:#66C6E2;--rg5:#2E62CC;--rg6:#9C73DD;--rg7:#D3437C}
 html:root:root[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#BC5120;--rg1:#D29C1C;--rg2:#6A9C2E;--rg3:#106A50;--rg4:#4FA5BF;--rg5:#2854B0;--rg6:#805BBE;--rg7:#B33767}
 @media (max-width:699px) and (min-height:780px){
-/* the words over the case, the strip of rules and the tray: tray-title.css */
+/* the words over the case, the strip of rules and the tray: board-scene.css */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.09)}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns>.slabs{height:100%}
 }

@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
    Crowns: the regions are raised slabs of enamel in a dark tray, with grooves between them (drawn by pages/games/region-slabs.js), and polished
-   silver crowns (a picture made in pages/games/crown-piece.js) that stand on the enamel with a shadow at their foot. Over the board one slim row of rules; in the
-   lower lip of the frame (logic-stage.css) stand the crowns you still have to place.
-   Layout and slabs are shared; Greek has its own gold crown (themes/greek/). Listed by play.css.
+   silver crowns (pictures: pages/games/crown-piece.js) that stand on the enamel with a shadow at their foot. On a low phone the rules are over the board and the
+   crowns still to place in the lower lip; on a tall one: crowns-stand.css.
+   Layout and slabs are shared; Greek has a crown of marble and gold. Listed by play.css.
 */
 .cast{display:none}
 /* eight region colors: one family of soft enamel, near in lightness. Small steps in it keep them apart for color-blind players too; sky and cobalt are far apart */
@@ -11,9 +11,12 @@ html[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A46744
 /* ---- the slabs, in a tray that is dark in every look ---- */
 html .crowns.crowns{background:var(--slab)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .crowns{border-color:var(--slab)!important}
 .crowns{position:relative}.crowns>.slabs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}html .crowns .cell{border:0;background:none;min-width:0;min-height:0}html .crowns{grid-auto-rows:minmax(0,1fr)}
-.slabs .slip{fill:color-mix(in srgb,var(--rc) 58%,#15151B);transform:translateY(6px)}.slabs .sedge{fill:color-mix(in srgb,var(--rc) 45%,#FFF);transform:translateY(-4px)}.slabs .sface{fill:var(--rc);transform:translateY(-.5px)}.slabs .ssheen{fill:url(#slabsheen);transform:translateY(-.5px)}
+/* a slab is thick: its shadow in the groove, its dark side, the edge that catches the lamp, the face, and one light from above over all slabs together */
+.slabs .sfall{fill:rgba(0,0,0,.6);transform:translateY(14px)}.slabs .slip{fill:color-mix(in srgb,var(--rc) 52%,#101016);transform:translateY(8px)}.slabs .sedge{fill:color-mix(in srgb,var(--rc) 42%,#FFF);transform:translateY(-6px)}.slabs .sface{fill:var(--rc);transform:translateY(-2.5px)}.slabs .ssheen{fill:url(#slabsheen);transform:translateY(-2.5px)}
 .slabs .cut{fill:none;stroke:rgba(12,12,28,.44);stroke-width:3;stroke-linecap:round}.slabs .cut.hi{stroke:rgba(255,255,255,.46);transform:translate(2.5px,2.5px)}
 html[data-theme="dark"] .slabs .sedge{fill:color-mix(in srgb,var(--rc) 74%,#FFF)}html[data-theme="dark"] .slabs .cut{stroke:rgba(0,0,0,.5)}html[data-theme="dark"] .slabs .cut.hi{stroke:rgba(255,255,255,.2)}
+/* a computer shows the same silver crown */
+@media (min-width:700px){html:not([data-skin="greek"]) .stage>.crowns .cast{display:block;width:80%;height:80%;background:var(--crown-s) center/contain no-repeat;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}html:not([data-skin="greek"]) .stage>.crowns .cast+svg{display:none}}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns.crowns{border:5px solid var(--slab)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell{font-size:0}
@@ -21,16 +24,16 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crown
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{content:"";width:28%;height:28%;opacity:.82;background:linear-gradient(45deg,transparent 41%,#17171B 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#17171B 41% 59%,transparent 59%)}
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell.x::after{background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.crowns .cell.x::after{content:"";width:26%;height:26%;opacity:.8;background:linear-gradient(45deg,transparent 42%,#1F2A36 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#1F2A36 42% 58%,transparent 58%)}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.crowns .cell.x::after{background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
-/* a crown sits in its cell: a socket is pressed into the enamel, and the crown throws its shadow on the floor of it */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::before{content:"";position:absolute;inset:10% 9%;border-radius:8px;background:radial-gradient(46% 17% at 50% 80%,rgba(8,8,20,.7),rgba(8,8,20,.34) 60%,transparent),rgba(12,12,28,.26);box-shadow:inset 0 3px 4px rgba(8,8,20,.5),inset 0 0 0 1px rgba(8,8,20,.16),0 1.5px 0 rgba(255,255,255,.42);pointer-events:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::after{content:none}
+/* a crown stands on the enamel: its shadow falls on the slab, close and dark under the band, wider and softer in front */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::before{content:"";position:absolute;inset:auto 5% 7%;height:34%;background:radial-gradient(36% 30% at 50% 58%,rgba(8,8,20,.8),transparent),radial-gradient(50% 50% at 50% 50%,rgba(8,8,20,.5),rgba(8,8,20,.24) 55%,transparent);pointer-events:none}html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell.seated::after{content:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .cell :is(.cast,svg){position:relative;z-index:2}
 /* two crowns that clash: the colors stay as they are; a red strip runs round the row, column or region they share (region-slabs.js), and each crown gets an X */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns .crclash{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none}.crclash .halo{stroke:#FFF;stroke-width:17}.crclash .strip{stroke:var(--bad);stroke-width:11}html[data-theme="dark"] .crclash .halo{stroke:#101014}
 html.lay-d[data-scr="game"]:not(#m) .stage>.crowns .cell.bad{box-shadow:none!important;background:none!important}
 html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.crowns .cell.bad::after{content:"";position:absolute;z-index:3;inset:7% 7% auto auto;width:18px;height:18px;border-radius:50%;opacity:1;animation:none;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,var(--bad);box-shadow:0 0 0 1.5px #FFF}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast{display:block;background:var(--crown-s) center/contain no-repeat}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .cast+svg{display:none}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell .cast{width:76%;height:76%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:78%;height:78%}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:78%;height:78%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.crowns .cell .cast{width:84%;height:80%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:84%;height:80%}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:84%;height:80%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
 /* ---- the top lip of the tray, with the rules (crowns-rules.css) ---- */
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline{--rest:318px;--bw:min(100vw - 16px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) + var(--fold,0px));position:relative;align-self:center;box-sizing:border-box;width:var(--bw);margin:0 -8px -12px;padding:8px 8px 3px;border-radius:var(--r) var(--r) 0 0;background:var(--slab)}
 html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage:has(>.crowns)>.lgline{box-shadow:inset 0 1px 0 var(--slab-hi)}html[data-skin="greek"] .stage:has(>.crowns)>.lgline{--slab:#1B1C21}

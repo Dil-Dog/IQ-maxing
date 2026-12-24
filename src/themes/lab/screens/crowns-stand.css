@@ -1,0 +1,38 @@
+/* ABOUT THIS FILE
+   Crowns on a tall phone, the room behind the board (board-scene.css): two steps covered in velvet, a dark shade of the accent, and on them the crowns still to
+   place, large. A placed one flies to its cell (crownFlies(), pages/games/crown-piece.js) and leaves its dent in the velvet. Where the room is low the crowns stand
+   side by side on one step. Clear lies beside the quiet line; the four rules are engraved under the board (crowns-rules.css). Both looks. Listed by board-scene.css.
+*/
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305)}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:40px 44px minmax(0,1fr)/minmax(0,1fr) auto;gap:0;padding:10px 0 0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:1/1/2/3;align-self:center;padding-left:12px;font-size:min(33px,8.3vw);line-height:40px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{grid-area:2/1;align-self:center;padding:0 0 4px 13px;font-size:clamp(14px,3.9vw,16px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgline.lgline .crwipe.crwipe{grid-area:2/2;display:flex;align-self:start;margin:0 10px 0 0;--kh:38px;height:38px}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage>.lgline .crwipe{--tool-bg:linear-gradient(#52525D,#3C3C46);--t-hi:rgba(255,255,255,.26);--t-lip:#34343C;--t-side:#24242A}
+/* ---- the steps ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{grid-area:3/1/4/3;position:relative;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(var(--sn,6),minmax(0,1fr));width:100%;height:100%;box-sizing:border-box;margin:0;padding:0 12px;gap:0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand:is([data-n="7"],[data-n="8"]){--sn:8}
+.crstand::before,.crstand::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+/* one step: a rounded front edge that catches the light, the top you look along, the front below */
+.crstand::before{top:calc(50% - 26px);bottom:0;background:linear-gradient(var(--vv-lo),var(--vv) 27px,var(--vv-hi) 29px,var(--vv-hi) 30px,var(--vv-fr) 34px,var(--vv-lo) 74px)}
+.crstand::after{top:calc(100% - 28px);bottom:0;background:linear-gradient(var(--vv-lo),var(--vv) 18px,var(--vv-hi) 20px,var(--vv-hi) 21px,var(--vv-fr) 25px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i{position:relative;z-index:1;grid-column:span 2;display:block;min-width:0;min-height:0;margin:0;background:none;box-shadow:none;opacity:1}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i:nth-child(-n+3),html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand:not([data-n="6"])>i:nth-child(4){grid-row:2}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand[data-n="7"]>i:nth-child(5){grid-column:2/span 2}
+/* the dent a crown leaves, and its shadow while it stands there */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i::before{content:"";position:absolute;left:50%;bottom:7px;width:66px;height:15px;margin-left:-33px;border-radius:50%;background:radial-gradient(closest-side,var(--dent) 55%,color-mix(in srgb,var(--dent) 70%,transparent) 78%,transparent)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i .cast.cast{position:absolute;left:50%;bottom:9px;width:auto;height:min(100% - 15px,80px);aspect-ratio:240/190;transform:translateX(-50%);animation:none;transition:transform .2s,opacity .12s}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i.out .cast.cast{opacity:0;transform:translate(-50%,-14px);transition:none}
+/* ---- the base: the rules under the board ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;min-height:0;max-height:none;padding:7px 5px 11px;align-items:center}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row{display:none}
+}
+/* one step */
+@container (max-height:214px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand.crstand{grid-template:minmax(0,1fr)/repeat(var(--cn,6),minmax(0,1fr));padding:0 4px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand[data-n="7"]{--cn:7}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand[data-n="8"]{--cn:8}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand.crstand.crstand>i:nth-child(n){grid-area:auto}.crstand::before{content:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i::before{width:44px;height:11px;margin-left:-22px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand.crstand>i .cast.cast{width:min(100%,(100cqh - 100px)*1.26);height:auto}
+}
+@media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i .cast.cast.cast{transition:none}}

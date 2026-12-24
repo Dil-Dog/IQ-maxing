@@ -89,9 +89,10 @@ G({
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Move one of them" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
-      // the four rules on the top lip of the tray: a broken one lights up. In the lower lip stand the crowns you still have to place
-      cue.foot("rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]);
-      cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]);
+      // the four rules, a broken one lights up, and the crowns you still have to place. On a tall phone the crowns stand behind the board and the
+      // rules are engraved under it; on a lower one the rules are over the board and the crowns in the tray
+      const tall = crownStand.matches, rules = ["rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]], stock = [tall ? "crstand" : "crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]];
+      cue.foot(...tall ? stock : rules); cue.rack(...tall ? rules : stock);
       if (crowns.length === n && !bad.size && !done) {
         done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
@@ -101,13 +102,14 @@ G({
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
       if (done) { FX.wave(els, el, 22, FX.tint(FX.GOOD, 0.4), { duration: 260 }); FX.wave($$(".cell .cast,.cell svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); return; }
       if (st[i] !== 2) return;
+      crownFlies(el, $$(".crstand i", stage)[n - st.filter(v => v === 2).length]);
       if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });
     };
     cb.onclick = e => { if (done) return; const el = e.target.closest("[data-i]"); if (!el) return; if (!start) start = performance.now(); const i = +el.dataset.i; st[i] = (st[i] + 1) % 3; draw(); crFx(i, el); };
     $$(".crwipe", stage).forEach(b => b.onclick = () => { if (!done) { st.fill(0); draw(); } });
     window.IQ_test = { q, n, reg };
-    draw();
+    draw(); const turn = () => cb.isConnected ? draw() : crownStand.removeEventListener("change", turn); crownStand.addEventListener("change", turn);
   }
 });
 
