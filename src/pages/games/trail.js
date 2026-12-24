@@ -52,7 +52,7 @@ G({
       if (!done) { ts.innerHTML = (path.length ? `<span class="cq"><b>${path.length} of ${n * n}</b> cells${hints ? "" : `<span class="cqn">. Next number: ${Math.min(nextNum(), K)}</span>`}</span>` : `<span class="cq"><b>0 of ${n * n}</b> cells<span class="cqn">. Start on 1.</span></span>`) + (hints ? `<span class="cq"> · </span>hints +${hints * 10}s` : ""); }
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
-      const got = nextNum() - 1; cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
+      const got = nextNum() - 1; if (!done) cue("", !path.length ? "Start on 1" : got === K - 1 ? `Finish on ${K}` : `Go to ${Math.min(got + 1, K)}`); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
@@ -138,7 +138,7 @@ G({
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good";
+        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good"; cue("", "Complete", "good");
         draw(); // the line runs through once more, from 1 to the last number: a light runs along it and the numbers hop as it passes
         path.forEach((c, k) => { const delay = k * 220 / (n * n); FX.a(cellEls[c], FX.tint("255,255,255", 0.55), { duration: 260, delay }); if (num[c]) FX.a(cellEls[c].querySelector(".num"), [{ transform: "none" }, { transform: "translateY(-7px) scale(1.08)", offset: 0.45 }, { transform: "none" }], { duration: 240, delay }); });
         ctx.t(() => ctx.done(secs(), hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);

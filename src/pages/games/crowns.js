@@ -69,8 +69,8 @@ G({
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
     const st = new Array(n * n).fill(0); let start = 0, done = false;
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
-    const wipe = `<div class="row"><button class="btn" id="cc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button></div>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", wipe); // Clear is a small key in the lower lip, beside the crowns still to place
+    const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); $(".lgline .cin", stage).insertAdjacentHTML("beforeend", key); // Clear is a small key: on a tall phone beside the words over the board, on a low one beside the crowns still to place (board-fill.css shows one of the two)
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
     const els = $$(".cell", cb), ring = $(".crclash", cb);
@@ -105,7 +105,7 @@ G({
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });
     };
     cb.onclick = e => { if (done) return; const el = e.target.closest("[data-i]"); if (!el) return; if (!start) start = performance.now(); const i = +el.dataset.i; st[i] = (st[i] + 1) % 3; draw(); crFx(i, el); };
-    $("#cc", stage).onclick = () => { if (!done) { st.fill(0); draw(); } };
+    $$(".crwipe", stage).forEach(b => b.onclick = () => { if (!done) { st.fill(0); draw(); } });
     window.IQ_test = { q, n, reg };
     draw();
   }

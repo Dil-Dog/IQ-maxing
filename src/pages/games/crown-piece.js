@@ -1,7 +1,8 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a cast piece of polished silver, drawn once with heroKit (components/hero-art/solids.js) and used as a
    picture (--crown-s). Behind it lies the same crown in one dark color, a rim that keeps it clear on every region, the pale ones too.
-   Greek has a marble crown made the same way (themes/greek/hero-stone.js). CROWN_RULES: the four rules in words, one slim row over the board.
+   Greek has a marble crown made the same way (themes/greek/hero-stone.js). CROWN_RULES: the four rules in words, each with a small drawing
+   of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
 */
 const CROWN = `<span class="cast"></span>${crownSVG}`;
@@ -16,4 +17,5 @@ function crownArt() { // the drawing itself; the how-to card shows it too (compo
   const rim = art.replace(/<path[^>]*fill-opacity[^>]*>/g, "").replace(/ style="[^"]*"/g, "").replace(/ (fill|stroke|stroke-width|opacity|filter)="[^"]*"/g, "");
   return `${head}</defs><g fill="#1D1E27" stroke="#1D1E27" stroke-width="7" stroke-linejoin="round">${rim}</g>${art}</svg>`;
 }
-const CROWN_RULES = ["row", "column", "region", "No touching"].map(t => `<small>${t}</small>`);
+const CROWN_RULES = [["row", "One per ", "000111000"], ["column", "One per ", "010010010"], ["region", "One per ", "110010011"], ["touching", "No ", "222212222"]].map(([t, lead, map]) =>
+  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small${lead === "No " ? ' class="no"' : ""}><u>${lead}</u>${t}</small>`);
