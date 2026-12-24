@@ -3,10 +3,10 @@
    the next letter and there is dark on both sides of each. In Lab the I has serifs (a letter of its own, assets/fonts/make/make-sign-i.py). SIGN_W holds how wide each letter is, in hundredths of the type size.
    Listed by unscramble.js. Looks: themes/lab/screens/sign.css.
 */
-// Archivo Black at its narrowest and its widest cut; Cinzel (Greek) has one cut
+// Archivo Black at its narrowest and its widest cut; Cinzel (Greek) has one cut (its Q counts the long tail)
 const SIGN_W = {
   lab: { A: [53, 94], B: [45, 82], C: [46, 85], D: [44, 81], E: [40, 74], F: [36, 70], G: [48, 90], H: [43, 86], I: [37, 56], J: [42, 68], K: [48, 89], L: [38, 69], M: [62, 103], N: [44, 86], O: [49, 92], P: [44, 78], Q: [50, 92], R: [47, 84], S: [43, 80], T: [44, 83], U: [43, 84], V: [49, 92], W: [72, 122], X: [52, 96], Y: [51, 93], Z: [44, 82] },
-  greek: { A: 80, B: 68, C: 72, D: 78, E: 62, F: 56, G: 81, H: 83, I: 36, J: 40, K: 82, L: 62, M: 102, N: 84, O: 83, P: 66, Q: 90, R: 82, S: 56, T: 68, U: 80, V: 80, W: 105, X: 84, Y: 82, Z: 61 }
+  greek: { A: 80, B: 68, C: 72, D: 78, E: 62, F: 56, G: 81, H: 83, I: 36, J: 40, K: 82, L: 62, M: 102, N: 84, O: 83, P: 66, Q: 114, R: 82, S: 56, T: 68, U: 80, V: 80, W: 105, X: 84, Y: 82, Z: 61 }
 };
 // the letter as html: --w is the cut of the face, --x squeezes what is still too wide. size and room in px
 function signLetter(ch, size, room) {

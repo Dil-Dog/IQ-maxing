@@ -66,7 +66,7 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
   const box = { width: svg.clientWidth, height: svg.clientHeight }, k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.74;
   let x0 = -0.707, x1 = 0.707, y0 = -0.816, y1 = 0.816;
   if (apart) for (const m of marks) { const n = R(model[m].n), sx = (n[0] - n[2]) * 0.707, sy = (n[0] + n[2]) * 0.408 - n[1] * 0.816, g = 0.5 + GAP, w = n[1] ? 0.707 : 0.354, h = n[1] ? 0.408 : 0.612; x0 = Math.min(x0, sx * g - w); x1 = Math.max(x1, sx * g + w); y0 = Math.min(y0, sy * g - h); y1 = Math.max(y1, sy * g + h); }
-  const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.96 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
+  const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.9 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
   const still = !FX.ok(), T0 = performance.now();
   let crease = 0, last = T0, done = 200 * pace / .17 * .35; // done: ms of the fold drawn so far; it starts a little way in, for the first ms show nothing. A slow phone skips no part of it: one picture is never more than 45 ms on
   function frame(now) {
