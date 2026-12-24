@@ -1,15 +1,11 @@
 /* ABOUT THIS FILE
-   Pairs: how a card moves, both looks. Under your finger it comes up off the tray and its shade falls further away; then it turns over in depth and lies down.
-   Off with reduced motion. Listed by pairs-look.css.
+   Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found its lamp
+   goes down softly. Off with reduced motion. Listed by pairs-look.css.
 */
-@media (max-width:699px) and (prefers-reduced-motion:no-preference){
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button{perspective:520px;transition:transform .14s cubic-bezier(.2,.8,.3,1)}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button .in{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button:active:not(.up,.got){z-index:2;transform:translateY(-5px) scale(1.04)}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button::before{content:"";position:absolute;inset:8px 4px -12px;border-radius:var(--r-in);background:rgba(8,8,16,.5);opacity:0;transition:opacity .14s;pointer-events:none}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button:active:not(.up,.got)::before{opacity:1}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button.up:not(.got){z-index:2;animation:prlift .29s cubic-bezier(.3,.6,.4,1)}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs button.up:not(.got)::before{animation:prshade .29s ease-in-out}
+@media (prefers-reduced-motion:no-preference){
+#stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
+#stage#stage#stage .pairs .bk::after{transition:opacity .2s}
+#stage#stage#stage .pairs button:active:not(.up,.got) .bk{transform:rotateY(-16deg)}
+#stage#stage#stage .pairs .fr::before{transition:opacity .28s}
+#stage#stage#stage .pairs button::before{transition:opacity .2s}
 }
-@keyframes prlift{0%{transform:translateY(-5px) scale(1.04)}45%{transform:translateY(-9px) scale(1.09)}100%{transform:none}}
-@keyframes prshade{0%,60%{opacity:1}100%{opacity:0}}

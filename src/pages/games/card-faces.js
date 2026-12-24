@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   The faces of the Pairs cards: six solid objects (ball, cube, pyramid, gem, hexagon, star) in three colors, standing on the card and drawn with the
+   What stands behind the doors of Pairs: six solid objects (ball, cube, pyramid, gem, hexagon, star) in three colors, drawn with the
    same light as Today's big pictures (heroKit in components/hero-art/solids.js). Color is never the only difference: graphite ones are plain, blue ones
-   carry white inlays, amber ones have dark windows. Listed by pairs.js. Looks: themes/lab/screens/pairs-look.css.
+   carry white inlays, amber ones have dark windows. Listed by pairs.js. Looks: themes/lab/screens/pairs-door.css.
 */
 // a flat-sided solid: faces = lists of [x, y, z], each seen counterclockwise from outside
 const CARD_SOLIDS = {
@@ -16,7 +16,7 @@ const CARD_PLATES = {
 };
 const CARD_FACES = {};
 function cardFace(kind, c) {
-  const key = kind + c + heroFlat; if (CARD_FACES[key]) return CARD_FACES[key]; // both cards of a pair, and the caught one, are the same picture
+  const key = kind + c + heroFlat; if (CARD_FACES[key]) return CARD_FACES[key]; // both doors of a pair show the same picture
   const k = heroKit({ yaw: 0, pitch: 24, cx: 80, cy: 138 }), mat = c ? "a" : "g", dark = heroFlat ? "#2A1B06" : "#241704", path = ps => "M" + ps.map(p => k.to(p).join(" ")).join("L") + "Z";
   k.shade(hDisc(kind === "diamond" ? 30 : 58), { x: 3, y: -2 }, { lay: 0, soft: 5, dark: .32 });
   // blue: a raised white inlay. Amber: a dark window whose lower edge catches the light
