@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Digit Span after a wrong answer (pages/games/digit-span.js): two rows of cards, digit under digit. Above, what it was: a flap that was wrong has turned to the right
-   digit. Below, half as tall, what you typed: it has dropped down from the place where you typed it, on gray cards, and only a digit in the wrong place is red, with a red foot to its card, so one slip is found at once. Every length stays on one line, so the pairs can be
+   digit. Below, half as tall, what you typed: it has dropped down from the place where you typed it, on gray cards, and only a digit in the wrong place is red, with a red foot to its card, so one slip is found at once; one in its place has a thin green foot. Every length stays on one line, so the pairs can be
    compared by looking straight down. Under them the stairs of lengths (digit-stairs.css). Both looks (Greek's clay: themes/greek/play-props.css).
    --lb: the line a row's name takes over it, --drop: from the foot of the upper card to the head of the lower. Listed by digit-flap.css.
 */
@@ -12,7 +12,7 @@
 .dig:has(.sptold)::before{display:none}.dcells.sptold::before{content:"";position:absolute;z-index:-1;left:-40px;right:-40px;top:calc(50% - var(--rod-h)/2);height:var(--rod-h);background:var(--rod)}html[data-skin="greek"] .dcells.sptold.sptold::before{left:-12px;right:-12px}
 .dcells.sptold.sptold i::before{display:none}
 /* the card you typed: behind the upper one until it has dropped */
-.sptag{position:absolute;z-index:-1;left:0;right:0;top:calc(100% + var(--drop));box-sizing:border-box;height:calc(var(--fh)*.5);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);font-weight:inherit;line-height:1;color:#4A4A55;background:linear-gradient(#E2E2E7,#D8D8DE 49.5%,#C6C6CE 50%,#D6D6DC 80%);box-shadow:inset 0 1px 0 #F4F4F6,0 4px 0 #77777F,0 5px 0 #000}
+.sptag{position:absolute;z-index:-1;left:0;right:0;top:calc(100% + var(--drop));box-sizing:border-box;height:calc(var(--fh)*.5);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);font-weight:inherit;line-height:1;color:#4A4A55;background:linear-gradient(#E2E2E7,#D8D8DE 49.5%,#C6C6CE 50%,#D6D6DC 80%);box-shadow:inset 0 1px 0 #F4F4F6,0 4px 0 #1FAA69,0 5px 0 #000}
 /* a digit in the wrong place: red, and so is the foot of its card. No line through it: a struck 0 is another sign */
 .sptag.sptag.n{color:#B3131C;box-shadow:inset 0 1px 0 #F4F4F6,0 4px 0 #C2272E,0 5px 0 #000}
 .sptag::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:1.5px;background:#9A9AA4}
@@ -25,4 +25,4 @@
 .stage:has(.sptold)>.kform[hidden]{display:none!important}.stage:has(.sptold)>.qbox{height:560px;flex:none}
 .dcells{--dsw:calc(min(100vw,520px) - 100cqw + 16px)}
 }
-html[data-skin="greek"] .sptag.sptag.sptag{background:linear-gradient(#DDD5C5 49.5%,#D0C7B5 50%);box-shadow:inset 0 2px 0 #EFE9DC,0 4px 0 #8F8570}html[data-skin="greek"] .sptag.sptag.sptag.n{color:#A3201C;box-shadow:inset 0 2px 0 #EFE9DC,0 4px 0 #B4362E}
+html[data-skin="greek"] .sptag.sptag.sptag{background:linear-gradient(#DDD5C5 49.5%,#D0C7B5 50%);box-shadow:inset 0 2px 0 #EFE9DC,0 4px 0 #3F9A2E}html[data-skin="greek"] .sptag.sptag.sptag.n{color:#A3201C;box-shadow:inset 0 2px 0 #EFE9DC,0 4px 0 #B4362E}
