@@ -89,14 +89,21 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   green hills on Greek Trials, the coach's old helmet, a Mirror with no face, the chess advantage bar beside the board in both looks, the home key red on Today
 - v183, second round (ten review loops): every skill has its own stage in `themes/lab/screens/` (`dark-room.css` memory, `studio.css` Rotation and Cube Fold,
   `type-tray.css` words, `machine-body.css` speed, `logic-stage.css` boards; Greek: `play-vase.css`, `play-stages.css`, `play-wax.css`, `play-pads.css`).
-  Shared: `materials.css` and `key-depth.css` (keys and light), `say-strip.css` and `quiet-verdict.css` (what the game says after an answer),
+  Shared: `materials.css` and `key-depth.css` (keys and light), `say-strip.css` and `why-line.css` (what the game says after an answer),
   `answer-shown.css` and `shape-shown.css` (solid green only when earned, a shown answer is outlined), `round-lamps.js` (one lamp a question).
   Screens: `skill-lanes.js` (Progress rows), `round-trace.js` (skill page lines), `row-art.js` (a row's drawing, filled in after opening), `results-dial.js` and
   `results-strip.js` (results), `stair-art.js` (Trials), `podium-art.js` and `next-step.js` (Leaderboard), `trail-board.js`, `region-slabs.js` (Crowns),
   `turned-pieces.js` (solid chess pieces, render tool in `src/assets/chess/make/`).
   Round three (v183): Series is a padlock (`series-lock.js`, `series-lock.css`, Greek `play-lock.css`), Unscramble a lit sign (`sign.css`, `sign-letters.css`, `sign-letters.js`,
   Greek `play-architrave.css`), `live-line.js` (the big time and score above every game), `board-case.css` (a board and its tools in one case), Greek `play-crafts.css` and `play-tray.css`,
-  `pawn-art.js` (Leaderboard), the rock stairs of Trials (render script in `src/assets/trials/make/`).
+  `pawn-art.js` (Leaderboard), the wall and rock stairs of Trials (render scripts in `src/assets/trials/make/`).
+  The things games are made of: Pairs is a cabinet of lockers (`pairs-door.css`, `pairs-motion.css`), Crowns stand on velvet (`crowns-stand.css`, pictures and script in
+  `src/assets/crown/`), Trail has a rope spool (`trail-spool.js`), N-Back smoked glass with one plate per step back (`nback-lamps.css`, Greek `play-shields.css`), Quick Math drums
+  (`math-machine.css`), Echo Grid and Digit Span cases (`echo-case.css`, `digit-case.css`), Symbol Code's belt (`code-press.css`), Ink's drips (`ink-drip.js`), Mate Finder's banner
+  and move strip (`mate-scene.css`, `mate-moves.js`). `mode-key.js`: the small key above a game that opens its modes; `race-bar.js`: the bar that races your best.
+  `why-line.css` (the reason after an answer; the mistake is marked on the key you pressed), `answer-won.css`, `answer-plate.css`.
+  One chart line for results and skill pages: `traceLine` in `round-trace.js` (up is always better, no dot per round). `hero-art/pictures.js` (`heroPicture`): objects for lists and pages.
+  Greek games stand before a horizon (`play-landscape.css`). `fast_css.py` (called by `build.py`) writes out `:is(...)` lists in the built page only.
   **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
