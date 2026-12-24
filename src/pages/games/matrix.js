@@ -58,10 +58,10 @@ G({
       for (const x of xs3) for (const y of ys2) opts.push(x === ans[A] && y === ans[B] ? ans : { ...ans, [A]: x, [B]: y });
       return { grid, ans, opts: shuffle(opts), rule };
     }
-    // the chosen tile flies over the empty place, hangs there for a blink and drops in
+    // the chosen tile comes up to the empty place from below, so it covers no other tile of the grid, and clicks in
     function mxDrop(t, key) {
       if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
-      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
+      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: `translateY(${b.height * .8}px) scale(1.04)`, offset: 0.55, easing: "cubic-bezier(.3,0,.5,1)" }, { transform: "translateY(-3px)", offset: .88 }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
     // right: the tile clicks home and the case takes the knock; the bed under the last row turns green (matrix-told.css)
     function mxSeat() {
