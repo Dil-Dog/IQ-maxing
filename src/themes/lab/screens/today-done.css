@@ -31,10 +31,12 @@ html:not([data-skin="greek"]) .h2x.six .pk.dbest .burst{position:absolute;right:
 html:not([data-skin="greek"]) .h2x .beat{order:5;display:flex;gap:3px;margin-top:12px;height:14px}
 html:not([data-skin="greek"]) .h2x .beat i{flex:1;border-radius:1px;background:rgba(255,255,255,.3)}
 html:not([data-skin="greek"]) .h2x .beat i.on{background:#fff}
-/* the ones above your usual range carry a green arrow; nothing else needs a mark now that all are done */
+/* how each round went against your usual range, in the corner the tick left: a green arrow up, a gray dash, a pale arrow down */
 html:not([data-skin="greek"]) .h2x.six .pk .ok{display:none}
 .upm{display:none}
 html:not([data-skin="greek"]) .upm{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#11804B;flex:none}
+html:not([data-skin="greek"]) .upm.eq{background:#5E5E6B}html:not([data-skin="greek"]) .upm.dn{background:#E4E4EA}
+.upm.dn svg{transform:scaleY(-1);stroke:#17171B}
 .upm svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html:not([data-skin="greek"]) .h2x.six .pk .upm{position:absolute;top:8px;left:8px;width:18px;height:18px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .upm{top:13px;right:auto;left:158px;width:22px;height:22px;z-index:1}
