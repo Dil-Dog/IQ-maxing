@@ -62,7 +62,10 @@ html.lay-d[data-scr="game"]:not(.help) .cc-play{flex:1 1 0;min-height:0}
 html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel{flex:1 1 0;min-height:0}
 html.lay-d[data-scr="game"]:not(.help) .cc-play .ccoach{flex:1 1 0;overflow:hidden}
 }
-@media (min-width:700px){.cc-play .ccpanel{min-height:150px}}
+@media (min-width:700px){.cc-play .ccpanel{min-height:150px}
+/* on a computer too the lobby and a game fit the window; while he asks "take it back?", the four keys that don't work then are gone, as on a phone */
+html[data-scr="game"] #app#app:has(.cc){padding-bottom:0}html[data-scr="game"] #app .stage.stage:has(.cc){padding-bottom:6px}
+.cc-play:has(.ccoach.alert) .ccbtns.ccbtns{display:none}}
 @include pages/games/chess-coach/score-sheet.css
 /* short phones: smaller words. While the coach asks "take it back?", only the two answers are keys, so the words have the room */
 @media (max-height:760px){
