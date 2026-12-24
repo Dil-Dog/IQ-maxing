@@ -2,7 +2,7 @@
    Greek theme: the marks a game needs you to see: the lit square, and right (green) and wrong (red) answers.
    The stone backgrounds use !important, so these states need it too.
 */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) :is(.opts,.vopts,.ropts,.fopts)>button.no{background:color-mix(in srgb,var(--bad) 16%,var(--c-panel))!important;box-shadow:inset 0 0 0 3px var(--bad),0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) :is(.opts,.vopts,.ropts,.fopts)>button.no{background:var(--key-bg)!important;box-shadow:inset 0 0 0 3px var(--bad),0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) :is(.opts,.vopts,.ropts,.fopts)>button.ok{background:color-mix(in srgb,var(--good) 18%,var(--c-panel))!important;box-shadow:inset 0 0 0 3px var(--good),0 4px 0 color-mix(in srgb,var(--good) 65%,#000)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .cpad button.flash-bad{background:var(--bad)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important;color:#fff!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sch button.bad{background:var(--bad)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)!important;color:#fff!important}
@@ -13,3 +13,9 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has
 html[data-skin="greek"][data-theme="dark"]:not(#x) .rtag.bad{color:#0E1826}
 /* Rotation: an answer the game shows you keeps its own dark cubes; only one you found turns white on green */
 html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .ropts:has(>.no)>button.ok .rpb{fill:var(--key-ink)}
+/* the key whose tile or shape went up to the board: a pale sunk place in the marble, not a hole in the glaze */
+html[data-skin="greek"]:not([data-theme="dark"]) :is(.opts,.ropts){--ak-seat:#B9AF9B;--ak-seat-sh:inset 0 5px 0 #8C816C,inset 0 0 0 1.5px #9C917C}
+/* Matrix: the tile you placed keeps a green edge in its glazed row */
+html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mx:not(.rvl) .tile.won{box-shadow:0 0 0 3px #8FE46B!important}
+/* no green frame round the whole board: the thing that was answered turns green itself */
+html[data-skin="greek"] .fxedge{display:none}
