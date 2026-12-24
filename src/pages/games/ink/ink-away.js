@@ -49,11 +49,11 @@ function inkAway(box, right, flash) {
     last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 210, 65, "ease-out"));
     return 230;
   }
-  const HOLD = 330, t = ms => ms / HOLD;
+  const HOLD = 240, t = ms => ms / HOLD;
   if (!FX.ok()) { setTimeout(() => w.remove(), flash); return 0; }
   // the word stands for a blink, is pressed down to the floor and pushed off to the right, over its own pool; the smear grows behind it, then dries from both sides
   go($(".iwipe", w), [{ transform: "none" }, { transform: "none", offset: .2 }, { transform: `translate(6px,${low}px) skewX(-8deg) scale(1,.6)`, offset: .36 }, { transform: `translate(60px,${drop * .7}px) skewX(-24deg) scale(1,.4)`, offset: .6 }, { transform: `translate(340px,${drop * .72}px) skewX(-40deg) scale(1.1,.14)` }], 160, 0, "linear");
   go(pool, [pose(1, 1), pose(.3, 0)], 60, 40, "linear");
-  last(go($(".ismear", w), [{ transform: "scale(.15,.7)", opacity: 0 }, { transform: "scale(.15,.7)", opacity: 0, offset: t(50) }, { transform: "scale(.2,.7)", opacity: 1, offset: t(58) }, { transform: "none", opacity: 1, offset: t(140) }, { transform: "none", opacity: 1, offset: t(250) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
+  last(go($(".ismear", w), [{ transform: "scale(.15,.7)", opacity: 0 }, { transform: "scale(.15,.7)", opacity: 0, offset: t(50) }, { transform: "scale(.2,.7)", opacity: 1, offset: t(58) }, { transform: "none", opacity: 1, offset: t(125) }, { transform: "none", opacity: 1, offset: t(170) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
   return HOLD;
 }
