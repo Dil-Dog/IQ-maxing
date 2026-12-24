@@ -32,3 +32,6 @@ html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{--st:#F4EEE1 0 3p
 html[data-skin="greek"][data-theme="dark"] #stage#stage#stage>.pairs.pairs::after{--st:#978D7A 0 3px,#6B6355 3px 15px,#2B2721 15px 16px}
 }
 @media (max-height:620px){html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{display:none!important}}
+/* 36 doors: two clays, row by row, so the eye keeps its row */
+html[data-skin="greek"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--card:#BE6C44;--card-hi:#E59A70;--card-lo:#6E3218}
+html[data-skin="greek"][data-theme="dark"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--card:#A65A36;--card-hi:#CB8259;--card-lo:#54230F}
