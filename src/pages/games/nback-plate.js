@@ -4,8 +4,8 @@
    for 0.7 s: then the squares go out and the bare plate goes back, so nobody gets a longer look at a square than the test gives. The looks: themes/lab/screens/nback-plate.css. Used by n-back.js.
 */
 const NbPlate = {
-  // cells: the nine squares, now and old: which of them, n: steps back, left: how long this turn still lasts (ms)
-  show(grid, cells, now, old, n, left, ctx) {
+  // cells: the nine squares, now and old: which of them, n: steps back, left: how long this turn still lasts (ms), done: called when the squares go out
+  show(grid, cells, now, old, n, left, ctx, done) {
     this.clear(grid); const hit = now === old, back = $(".nbback", grid), seen = back && back.offsetWidth, W = grid.offsetWidth + 24, lip = parseFloat(getComputedStyle(grid).getPropertyValue("--over")) || 12;
     const box = c => `left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px;--s:${Math.min(c.offsetWidth, c.offsetHeight)}px`;
     const el = document.createElement("div"); el.className = `nbshow ${hit ? "same" : "other"}`; el.setAttribute("aria-hidden", "true");
@@ -27,7 +27,7 @@ const NbPlate = {
     }
     // the squares go out, the bare plate goes back into the stack
     ctx.t(() => {
-      if (!el.isConnected) return; el.classList.add("leave"); if (!FX.ok() || home < 60) { this.clear(grid); return; }
+      if (!el.isConnected) return; el.classList.add("leave"); done(); if (!FX.ok() || home < 60) { this.clear(grid); return; }
       FX.a(plate, [{ transform: rest }, { transform: far }], { duration: home, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" }); ctx.t(() => { if (el.isConnected) this.clear(grid); }, home);
     }, end);
   },
