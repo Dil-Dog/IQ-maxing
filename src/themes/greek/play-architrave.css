@@ -19,6 +19,9 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x) .sign{--ink-
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="win"]{--on1:#2F8A22;--on2:#E9BF57;--on3:#B98A2C;--on4:#7A5514;--halo:rgba(47,122,34,.4);--glow-c:var(--win-c)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="bad"]{--on1:#B0362C;--on2:#7E241C;--on3:#5E1811;--on4:#44100B;--halo:rgba(120,30,20,.35);--glow-c:214,72,54;--spill:200,54,40}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--on1:#1F5E14}
+/* a word you skipped: pale letters in dark seats, so it reads at once and has nothing of the green and gold of a word you made */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--slot:linear-gradient(#17140F,#2B261F 14px);--told:#17140F}
+html[data-skin="greek"][data-scr="game"]:not(#x) .sign[data-is="skip"] .sign-frame b{color:#FFF6E0;-webkit-text-stroke-width:3px}
 /* a wrong letter on its way down to the sand is the same red clay as on the wall */
 html[data-skin="greek"] .sign-loose b.hot::before{color:#B0362C;text-shadow:1px 1px 0 #7E241C,2px 2px 0 #5E1811,3px 3px 0 #44100B,4px 4px 0 #44100B}
 /* told, not earned: a thick dark green outline round pale stone */
