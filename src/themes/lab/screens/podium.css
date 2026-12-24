@@ -45,7 +45,6 @@ html:root .tdhd button:focus-visible{outline:2px solid var(--red);outline-offset
 html:root .tdhd svg{width:7px;height:12px}
 html:root .tds{list-style:none;margin:0 -8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 /* the accent belongs to you and the key: only the game of the next step keeps it */
-html:not([data-skin="greek"]) .podbox .tds li:not(.catch) .gart{--hero-acc:#8C8C99}
 html:root .tds li{display:grid;justify-items:center;gap:6px;min-width:0}
 html:root .tds .gart{width:50px;height:46px}
 /* the place taken in that game, large. A first place is the brightest; beside the game the key below speaks of, the others step back */
