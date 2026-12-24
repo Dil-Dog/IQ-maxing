@@ -15,7 +15,8 @@ html:root .tpath li.part .coin::after{content:"";position:absolute;inset:0;borde
 html:root .tpath{container-type:inline-size;position:relative;display:block;aspect-ratio:380/232;--fr2:var(--tile);--hero-acc:var(--acc)}
 html:root .tpath.summit{aspect-ratio:520/346;margin:0 -20px}
 html:root .tpath li{--u:calc(100cqw/380);--c:44;position:absolute;left:calc((22 + var(--i)*56 + 21 - var(--c)/2)*var(--u));bottom:calc((40 + var(--i)*26 + 9)*var(--u));display:block;z-index:1}
-html:root .tpath.summit li{--u:calc(100cqw/520);--c:48}html:not([data-skin="greek"]) .tpath.summit li{--c:45;bottom:calc((40 + var(--i)*26 + 13.7)*var(--u))}
+html:root .tpath.summit li{--u:calc(100cqw/520);--c:48}/* Lab: the picture stands smaller against the right edge, the first step begins 20 further in (INSET in stair-art.js) */
+html:not([data-skin="greek"]) .tpath.summit li{--c:45;--u:calc(100cqw/540.8);left:calc((42.8 + var(--i)*56 + 21 - var(--c)/2)*var(--u));bottom:calc((40 + var(--i)*26 + 13.7)*var(--u))}
 html:root .tpath .coin{width:calc(var(--c)*var(--u));height:calc(var(--c)*var(--u))}
 html:root .tpath .coin svg{width:60%;height:60%}
 /* a coin throws a small shadow on its tread */
