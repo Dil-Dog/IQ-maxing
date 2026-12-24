@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    N-Back after Match (pages/games/nback-plate.js): the glass plate from N steps ago laid over the lamps. It is clear glass with a bright cut edge and one lit
    square: where the square was. Its other eight are not drawn: two grids crossing are a tangle. A match: that square and the one from now meet and are one solid green square, and the edge turns green.
-   No match: the plate sits a little high, its square is pale glass ("2 ago"), the one from now keeps the accent color ("Now"). Greek: the squares are round shields.
+   No match: the plate sits a little high, its square is pale glass ("2 ago"), the one from now keeps the accent color ("Now"). Its place in the stack stays drawn as a thin outline until it is back. Greek: the squares are round shields.
    Both looks, all sizes. Listed by nback-lamps.css.
 */
 .nbshow{--pr:11px;position:absolute;inset:0;z-index:5;pointer-events:none}
@@ -26,6 +26,8 @@ html[data-skin="greek"] .nbsq.now{background:radial-gradient(#D6FFC0,#A4F07F 45%
 .nbshow.met .nbsq svg{opacity:1}
 /* going back into the stack, the squares go out */
 .nbshow.leave .nbsq{opacity:0}
-.nbback.out{visibility:hidden}
+/* where it stood: only its outline is left, so the stack keeps its height */
+.nbback.nbback.nbback.out{background:rgba(226,231,246,.045);box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.34)}.nbback.nbback.out::after,.nbback.nbback.out>*{visibility:hidden}
+html[data-skin="greek"] .nbback.nbback.nbback.out{background:rgba(243,228,211,.05);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--terra) 62%,transparent)}
 /* wide screens: the page behind is pale, so the glass is clear */
 @media (min-width:700px){.nbplate::before{background:rgba(20,20,26,.1);box-shadow:inset 0 0 0 2px rgba(120,124,138,.8)}}
