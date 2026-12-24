@@ -46,8 +46,10 @@ function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", 
   const seen = vals.concat(band || [], peak ?? []), tight = small && !!band, mx = Math.max(...seen), mn = Math.min(...seen), whole = !tight && !s.rating && (band || [vals[n - 1]]).every(Number.isInteger) && g.id !== "schulte" && mx - mn <= 6; // whole: a score stands in the middle of its own height, so a line never lies on the band's edge
   const half = whole ? .5 : 0, thin = whole ? 0 : Math.max(0, Math.max(Math.abs(mx) * .04, .1) - (mx - mn)) / 2, air = (band ? Math.abs(band[1] - band[0]) + 2 * half : 0) * (tight ? 0 : .4);
   const low = Math.min(mn - half - thin, band ? Math.min(band[0], band[1]) - half - air : Infinity), top = Math.max(mx + half + thin, band ? Math.max(band[0], band[1]) + half + air : -Infinity);
-  const Y = v => 4 + (lo ? v - low : top - v) / (top - low) * 92, f = v => v.toFixed(1), end = Y(vals[n - 1]);
-  const by = band && band.slice(0, 2).map(Y).sort((x, y) => x - y); if (by && whole) { const h = 46 / (top - low); by[0] -= h; by[1] += h; } if (by && by[1] - by[0] < 14) { const c = (by[0] + by[1]) / 2, t = tight ? 9 : 7; by[0] = c - t; by[1] = c + t; } // a range of one score still shows
+  // a thin bar (small) is HB to each side of your usual score, so the scale leaves it that much room above and below
+  const HB = 17, part = v => (lo ? v - low : top - v) / (top - low), at = tight ? part(band[2]) : 0, up = tight ? Math.max(4, HB - 92 * at) : 4, tall = tight && at ? Math.min(96 - up, (100 - HB - up) / at) : 96 - up;
+  const Y = v => up + part(v) * tall, f = v => v.toFixed(1), end = Y(vals[n - 1]);
+  const by = band && band.slice(0, 2).map(Y).sort((x, y) => x - y); if (by && whole) { const h = 46 / (top - low); by[0] -= h; by[1] += h; } if (by && (tight || by[1] - by[0] < 14)) { const c = tight ? Y(band[2]) : (by[0] + by[1]) / 2, t = tight ? HB : 7; by[0] = c - t; by[1] = c + t; } // a range of one score still shows
   let uy = by && Math.min(by[1], Math.max(by[0], Y(band[2]))); // the name stands at the height of its number
   if (by && now && Math.abs(uy - end) < 24) uy = uy < end || end > 74 ? end - 24 : end + 24; // the two names never touch: "usual" gives way
   // a skill's page: two names never touch either, each gives way by half; a best that is also your usual is said once
