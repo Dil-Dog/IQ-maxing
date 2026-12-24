@@ -22,11 +22,6 @@ function rtBand(g, band) {
 }
 // the same beside a small line, where the row already says the level: "15–53%"
 const rtTen = (g, band) => { const t = rtBand(g, band); return t.length > 9 ? t.replace(/^\S+-back /, "") : t; };
-// a line through every point that rounds its corners and never goes past a score: each stretch bends only between its two ends
-function softPath(p) {
-  const s = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0])), m = p.map((_, i) => { const a = s[i - 1], b = s[i]; return a == null || b == null || a * b <= 0 ? 0 : 2 * a * b / (a + b); }), f = v => v.toFixed(1);
-  return "M" + p[0].map(f).join(" ") + p.slice(1).map((q, i) => { const o = p[i], d = (q[0] - o[0]) / 3; return `C${f(o[0] + d)} ${f(o[1] + m[i] * d)} ${f(q[0] - d)} ${f(q[1] - m[i + 1] * d)} ${f(q[0])} ${f(q[1])}`; }).join("");
-}
 function moveTrace(g, s, { now, usual = "", dates }) {
   const lo = PROG_DIR(g) === "lo", band = vdBand(g, s), vd = band && vdOf(g, s), kept = band ? vdRounds(s).slice(-RT_MAX) : s.hist.filter(e => s.rating || !e[2]).slice(-RT_MAX), day = e => PROG_DAY.format(e[0]);
   const vals = kept.map(e => e[1]), n = vals.length; if (!n) return `<span class="mvt none"></span>`;
@@ -35,7 +30,7 @@ function moveTrace(g, s, { now, usual = "", dates }) {
   const by = band && band.slice(0, 2).map(Y).sort((x, y) => x - y); if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
   // the mark of the last five; when it is named too, "usual" gives way to it
   const cut = band && f((n - VD_RECENT - .5) / (n - 1) * 100); let uy = by && (by[0] + by[1]) / 2; if (by && now && Math.abs(uy - end) < 24) uy = uy < end || end > 74 ? end - 24 : end + 24;
-  return `<span class="mvt"><span class="mtp">${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i><i class="un" style="top:${f(end)}%;left:${cut}%"></i>` : ""}${n > 1 ? `<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none" aria-hidden="true"><path d="${softPath(pts)}" vector-effect="non-scaling-stroke"/></svg>` : ""}${!s.rating ? "" : `<i class="mte" style="top:${f(end)}%"></i>`}</span>
+  return `<span class="mvt"><span class="mtp">${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i><i class="un" style="top:${f(end)}%;left:${cut}%"></i>` : ""}${n > 1 ? `<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(q => q.map(f).join(" ")).join("L")}" vector-effect="non-scaling-stroke"/></svg>` : ""}${!s.rating ? "" : `<i class="mte" style="top:${f(end)}%"></i>`}</span>
     ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : ""}${dates && n > 1 ? `<em>${day(kept[0])}</em><em>${day(kept[n - 1])}</em>` : ""}</span>`;
 }
 // the same chart small, for a game that has not clearly moved: the big number of its row is the accent level
