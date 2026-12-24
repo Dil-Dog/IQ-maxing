@@ -29,5 +29,5 @@ const NbPlate = {
     return `<div class="nbline" style="left:${x(o)}px;top:${y(o)}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><s></s></div>`;
   },
   on: grid => !!$(".nbshow", grid),
-  clear(grid) { $$(".nbshow", grid).forEach(e => e.remove()); grid.classList.remove("nbmet"); }
+  clear(grid) { $$(".nbshow", grid).forEach(e => e.remove()); grid.classList.remove("nbmet"); const s = $(".nbslip", grid); if (s && s.getAnimations) s.getAnimations().forEach(a => a.cancel()); }
 };

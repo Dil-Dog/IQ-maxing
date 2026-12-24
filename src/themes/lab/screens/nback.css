@@ -46,7 +46,7 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage #nm{position:relative}html.lay
 @media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:104px}}
 /* lower phones: name and words are a size smaller */
 @media (max-width:699px) and (max-height:779px){
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:22px;--wh:26px;--pb:6px;--sp:14px;--lp:max(var(--sp)*var(--nbn,1),min(12px + 18px*var(--nbn,1),48px));--over:22px;--rest:calc(318px + var(--lp))}
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:22px;--wh:26px;--pb:6px;--sp:15px;--lp:max(var(--sp)*var(--nbn,1),min(12px + 18px*var(--nbn,1),48px));--over:22px;--rest:calc(318px + var(--lp))}
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{font-size:20px}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:18px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:25px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:80px}html.lay-d:not([data-x]) #stage#stage#stage #nm{font-size:32px}
 }
