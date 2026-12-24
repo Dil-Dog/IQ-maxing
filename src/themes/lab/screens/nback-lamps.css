@@ -17,11 +17,11 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{backg
 /* the boards behind: the same machine again, dark, each a little narrower, higher and further away. --u: the room above the deck, --k: how many steps back.
    n-back.js moves them one place back at the end of every turn. The lowest phones have no room */
 @media (max-width:699px) and (min-height:621px){
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:62px;--stp:min(24px,var(--u)/var(--nbn))}
-.nbback{position:absolute;z-index:-2;inset:calc(-12px - var(--stp)*var(--k)) calc(-12px + 13px*var(--k)) 40%;box-sizing:border-box;padding:9px 12px;display:grid;grid-template:60px/repeat(3,1fr);gap:12px;border-radius:var(--r);background:linear-gradient(#46464F,#212127 30px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4)}
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:62px;--stp:min(26px,var(--u)/var(--nbn))}
+.nbback{position:absolute;z-index:-2;inset:calc(-12px - var(--stp)*var(--k)) calc(-12px + 15px*var(--k)) 40%;box-sizing:border-box;padding:10px 12px;display:grid;grid-template:60px/repeat(3,1fr);gap:12px;border-radius:var(--r);background:linear-gradient(#5E5E6A,#34343D 8px,#1C1C22 26px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 1.5px 0 0 rgba(255,255,255,.14),inset -1.5px 0 0 rgba(255,255,255,.14),0 -1px 6px 1px rgba(0,0,0,.6)}
 .nbback b{border-radius:9px;background:#0C0C0F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.nbback::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0C0C0F;opacity:calc((var(--k) - 1)*.17)}
-html[data-theme="dark"] .nbback{background:linear-gradient(#383841,#18181C 30px)}
+.nbback::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0C0C0F;opacity:calc((var(--k) - 1)*.14)}
+html[data-theme="dark"] .nbback{background:linear-gradient(#4E4E59,#2A2A32 8px,#151519 26px)}
 html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}html[data-skin="greek"] .nbback b{background:var(--pad-lo);box-shadow:none}html[data-skin="greek"] .nbback::after{background:#0E1734}
 }
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:28px;margin:auto auto 22px!important}}

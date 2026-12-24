@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   Echo Grid: nine thick square pads in the dark room (dark-room.css). Above them what to do now and one small round lamp for each step.
-   The pads are clear gray rubber with a lamp under each. While you watch they are dark; on your turn they rise and the lamps burn low; the accent is only for a lit pad,
-   hot in the middle. The light it throws on the others: lamp-light.css. Listed by play.css. Greek has its own stone.
+   Echo Grid, both looks: what to do now, one small round lamp for each step, the size of the nine squares, and what a square shows when it is
+   lit, wrong or replayed. The machine they are built into and its glass caps: echo-case.css. The light a lit one throws on the others: lamp-light.css.
+   Greek has its own clay tiles (themes/greek/play-pads.css). Listed by play.css.
 */
 @media (max-width:699px){
 /* ---- what to do now, and the track ---- */
@@ -18,9 +18,6 @@ html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.miss{border-radiu
 html.lay-d:not([data-x]) #stage#stage#stage{--ew:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 372px - var(--room-lip))}
 html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:var(--ew);flex:none;width:var(--bw)!important;height:auto;aspect-ratio:var(--eas,1);box-sizing:border-box;margin:auto;padding:0!important;gap:12px;background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
 html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button{border-radius:var(--r)!important;animation:none}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button{background:radial-gradient(circle at 50% 54%,rgba(255,255,255,.1),transparent 62%),linear-gradient(#4A4A54,#34343C)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -8px 10px -6px rgba(0,0,0,.4),0 4px 0 #17171C,0 5px 0 #000!important;transform:none!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.4),rgba(255,255,255,.26) 40%,rgba(255,255,255,0) 82%),linear-gradient(#8C8C99,#70707C)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -10px 10px -7px rgba(16,16,28,.45),0 6px 0 #45454F,0 7px 0 #000,0 12px 10px rgba(0,0,0,.5)!important;transform:translateY(-2px)!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button:active{transform:translateY(2px)!important;transition-duration:.03s}
 /* lit: the lamp under the pad is white hot, the rubber is full of its color to the edge */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit{background:radial-gradient(circle at 50% 50%,#FFF 22%,color-mix(in srgb,var(--red) 22%,#FFF) 34%,color-mix(in srgb,var(--red) 72%,#FFF) 52%,var(--red) 72%)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 70%,#FFF),0 5px 0 color-mix(in srgb,var(--red) 60%,#000),0 6px 0 #000!important;animation:none}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button::after{content:"";position:absolute;pointer-events:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit{animation:none}

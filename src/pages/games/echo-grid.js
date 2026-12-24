@@ -11,8 +11,9 @@ G({
   how: "Works like the Corsi block test. Starts at 2 squares, one flash a second. Each length gives you two tries with new patterns: get either one right to move up, miss both and the game ends. Your score is the longest pattern you repeated.",
   fmt: s => s + " squares", statLabel: "Longest",
   mount(stage, ctx) {
+    // .egbed and .egfloor: the bed the squares lie in and the floor under the machine (themes/lab/screens/echo-case.css)
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
-    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}</div>`;
+    stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}<i class="egbed" aria-hidden="true"></i><i class="egfloor" aria-hidden="true"></i></div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
     // the stage, with nine places for lamps (the longest pattern) and one lamp in use for each square of this one: on = how many have shown or been tapped. It never says which squares
     const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : j < on ? "on" : ""); };
@@ -32,7 +33,7 @@ G({
     qg.onclick = e => {
       const b = e.target.closest("[data-k]"); if (!b || !input) return; const k = +b.dataset.k;
       if (pos && k === seq[pos - 1]) return; // the second half of a double tap (no square is used twice)
-      b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => b.classList.remove("lit"), 180);
+      b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => { b.classList.remove("lit"); if (input) { b.classList.add("ember"); ctx.t(() => b.classList.remove("ember"), 300); } }, 180);
       if (k !== seq[pos]) { turn(false); tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
         const last = tries >= 2; qs.textContent = last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"; qs.className = "status bad"; say("Here is the pattern", "Not quite", pos, "bad");
         const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 500);
