@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    One skill's page: its games as big rows. The whole row is one key that starts the game: its drawing, its name, a plain verdict, and one measure in every row, the middle of
-   your last five rounds, the same number Progress shows. (Before there is a usual range the big number is the best.)
+   your last five rounds, the same number Progress shows; over the steps of five rounds it is called typical, because the last step may be another score. (Before there is a usual range the big number is the best.)
    Every row shows the rounds behind that number as one line, the last five thick, between your best and your usual: "best 7" and "usual 6" at the line's height (round-trace.js). A game that counts a few whole squares or digits, or gave the same score five times running, shows its last five rounds as steps instead. A game says something in words only when it clearly moved or stood still like that, so the rows stay low and four fit on the screen. The first game, the one that clearly moved,
    else the one played most, has a larger drawing of them with more words beside it.
    Listed by games-list.js.
@@ -19,7 +19,7 @@ function skillRow(g, lead) {
   const marks = known ? { usual: "usual " + rtNum(g, v.before, lv), top: top ? vdShown(g, s.best) : null, best: top, plain: 1 } : { plain: 1 };
   const more = full ? `<span class="sktr">${asFive(g, s) ? lastFive(g, s, marks) : moveTrace(g, s, { ...marks, dates: true })}</span>`
     : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${asFive(g, s) ? lastFive(g, s, marks) : moveTrace(g, s, { ...marks, low: 1 })}</span>` : "";
-  return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${say ? `<small>${say}</small>` : ""}</span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${sec ? "seconds" : cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
+  return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${say ? `<small>${say}</small>` : ""}</span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${sec ? "seconds" : cap}${known && asFive(g, s) ? ", typical" : ""}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 // the game told in full: the one Progress speaks of when it clearly moved, else the one with the most rounds
 function skillLeadGame(gs) {

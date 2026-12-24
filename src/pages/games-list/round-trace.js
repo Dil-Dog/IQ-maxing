@@ -50,7 +50,7 @@ const asFive = (g, s) => !s.rating && fiveOf(s).length === VD_RECENT && (g.id ==
 function lastFive(g, s, { usual, top, best }) {
   const lo = PROG_DIR(g) === "lo", v = fiveOf(s), band = usual && vdBand(g, s), all = v.concat(band ? band[2] : [], top ?? []), a = Math.min(...all), b = Math.max(...all);
   const Y = x => 3 + (lo ? x - a : b - x) / (b - a || 1) * 60, f = x => x.toFixed(1), same = band && top != null && rtNum(g, top) === rtNum(g, band[2]); // the lowest step still has room for its number
-  let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 30) { by = Math.max(4, by - 8); uy = by + 35; }
+  let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 58) { by = Math.max(4, by - 8); uy = by + 60; } // as far apart as on the cards with a line
   const lab = Math.max(70, 10 + Math.round(6.5 * Math.max(usual ? usual.length : 0, (best || "").length)));
   return `<span class="mvt mvb mv5" style="--lab:${lab}px"><span class="mtp">${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map(x => `<i class="st" style="top:${f(Y(x))}%">${rtNum(g, x)}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${usual}</small>` : ""}</span>`;
 }
