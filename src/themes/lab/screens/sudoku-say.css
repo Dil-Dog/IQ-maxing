@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Sudoku's display between the board and the keys (pages/games/sudoku-say.js): a dark window cut into the case. The picked cell's number lies in it as
-   the tile it is on the board, then the words, then the cell's place. Only where there is height for it. Both looks. Listed by sudoku-pad.css.
+   the tile it is on the board, then the words, and for an empty cell how many are open near it. Only where there is height for it. Both looks. Listed by sudoku-pad.css.
 */
 .sdsay{display:none}
 @media (max-width:699px) and (min-height:800px){
