@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   The key tray: keys and display as one object. Give the pad the class "keytray" and it becomes the lower half of the machine: a shallow
+   gray tray with a lit rim and a thick lower edge, a little wider than the column, with the white caps seated in it. Give the display above it
+   the class "ontray" and the two touch (the display has square lower corners). Lab look on phones; Greek keeps its own stone.
+   Colors: --tray-bg (the floor), --tray-sh (rim and edge). --tp: the floor you see round the keys. Listed by key-depth.css.
+*/
+html:not([data-skin="greek"]){--tray-bg:linear-gradient(#C9C9D2,#D3D3DB 30px);--tray-sh:inset 0 0 0 1px #B4B4BF,inset 0 5px 5px -3px rgba(23,23,40,.30),0 1px 0 #F6F6F9,0 5px 0 #9A9AA6,0 6px 0 #7C7C88,0 14px 14px -6px rgba(23,23,40,.30)}
+html[data-theme="dark"]:not([data-skin="greek"]){--tray-bg:linear-gradient(#0E0E12,#17171C 30px);--tray-sh:inset 0 0 0 1px #3A3A44,inset 0 6px 6px -3px #000,0 1px 0 #55555F,0 5px 0 #26262C,0 6px 0 #0A0A0C,0 14px 14px -6px #000}
+/* the commit key's hollow place is cut into the tray */
+html:not([data-skin="greek"]) .keytray{--rest-bg:linear-gradient(#BCBCC7,#C6C6D0);--rest-sh:inset 0 2px 4px rgba(23,23,40,.28),inset 0 0 0 1px #A9A9B5,0 1px 0 rgba(255,255,255,.7);--rest-ink:#45454F;--off-sh:inset 0 0 0 1px #A2A2AE;--muted:#45454F}
+html[data-theme="dark"]:not([data-skin="greek"]) .keytray{--rest-bg:linear-gradient(#050507,#0B0B0E);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #34343D,0 1px 0 rgba(255,255,255,.1);--rest-ink:#B4B4BF;--off-sh:inset 0 0 0 1px #45454F;--muted:#B4B4BF}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.keytray{--tp:8px;box-sizing:border-box;width:auto!important;max-width:none;align-self:stretch;margin:0 calc(-1*var(--tp)) -10px;padding:calc(var(--tp) + 1px) var(--tp) calc(var(--tp) + 5px);border-radius:var(--r);background:var(--tray-bg);box-shadow:var(--tray-sh)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage:has(>.ontray)>.keytray{margin-top:-12px;border-radius:0 0 var(--r) var(--r)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ontray{width:auto!important;margin:0 -8px!important;border-radius:var(--r) var(--r) 0 0!important}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.keytray{--tp:6px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ontray{margin:0 -6px!important}}
