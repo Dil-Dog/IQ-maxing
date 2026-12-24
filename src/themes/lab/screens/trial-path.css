@@ -9,7 +9,7 @@ html:root .tpath li.ok .coin{--coin:linear-gradient(#FFF,#C9C9D1);--rim:#FFF;--l
 html:root .tpath li.no .coin{color:#FF8A8D;--rim:#FF7478}
 html:root .tpath li.now .coin{--rim:var(--acc);color:#fff;--lit:rgba(0,0,0,.6);box-shadow:inset 0 0 0 3px var(--acc),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
 /* on the way to a stop's first ten rounds: the rim fills */
-html:root .tpath li[style*="--f"] .coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#F4F4F6 calc(var(--f)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px))}
+html:root .tpath li.part .coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#F4F4F6 calc(var(--f)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px))}
 /* the stair is one drawing (stairSvg() in pages/trials/path.js) that fills the list; the medallions stand on it. All in --u, one unit of that drawing:
    the first step begins at 22, a step is 56 wide and rises 26, its tread runs 13 to the left and 24 up. */
 html:root .tpath{container-type:inline-size;position:relative;display:block;aspect-ratio:380/232;--fr2:var(--tile);--hero-acc:var(--acc)}
