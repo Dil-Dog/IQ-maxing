@@ -20,6 +20,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .explain .mchips{gap:4px;font-size:13px}}
 /* tool and commit keys say their word at one size */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn,.pad .tools button){font-family:var(--f-body)!important;font-size:17px!important;font-weight:700!important;letter-spacing:0!important}
+@include themes/greek/play-ask.css
 @include themes/greek/play-materials.css
 @include themes/greek/play-vase.css
 @include themes/greek/play-boards.css
