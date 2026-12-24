@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Digit Span on a phone, Lab: the body the digits live in, a board like the ones in a station. One graphite case fills the stage: in its top edge what to do and a lamp for each
-   digit that has shown, in the middle a dark window with the flap on its axle, It is always the same size, so nothing jumps from one digit to the next; under it
-   the keys and the stairs of lengths (digit-stairs.css) take turns. Greek has its painted scene for a body. Listed by digit-flap.css.
+   digit that has shown, in the middle a dark window with the flap on its axle. The window takes whatever room there is: all of the stage while you watch, less when the keys lie under it,
+   and after an answer it grows again, down to the stairs of lengths (digit-stairs.css). Greek has its painted scene for a body. Listed by digit-flap.css.
 */
 @media (max-width:699px){
 /* ---- the case ---- */

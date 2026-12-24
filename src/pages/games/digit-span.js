@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   Digit Span: remember the digits. The case with the digits never changes its size. Under it lie the keys on your turn; the rest of the time a flight of stairs stands in their place, one step for each length
-   (.spdeal: while the digits show). After a right answer the cards turn green one by one and the white tread hops one step up (.dsup, themes/lab/screens/digit-stairs.css).
-   After a wrong one the wrong flaps turn to the right digit, and what you typed drops out of the case under them (.dstold, themes/lab/screens/digit-told.css).
+   Digit Span: remember the digits. While they show the keys are away (.spdeal) and the digit has the whole room; on your turn the keys come up.
+   After an answer the window grows into the room the keys leave, over a flight of stairs, one step for each length. After a right one the cards turn green one by one and the white tread hops one step up (.dsup, themes/lab/screens/digit-stairs.css).
+   After a wrong one the wrong flaps turn to the right digit, and what you typed drops into a second row under them (.dstold, themes/lab/screens/digit-told.css).
 */
 /* ---------- Digit Span ---------- */
 G({
@@ -50,16 +50,17 @@ G({
       const near = [...want].filter((d, k) => d === da.value.replace(/\D/g, "")[k]).length; // how many stand in their place, in the order asked for
       SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : `Not quite: ${near} of ${want.length} in place`, ok ? `Next: ${len + 1} digits` : "");
       if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2;
-        stage.classList.add("dsup"); ladder("Length", best); // the keys leave, the stairs come up in their place
+        stage.classList.add("dsup"); ladder("Length", best); // the keys leave, the window grows and the stairs come up in their place; the row swells with it
+        FX.a($(".dcells", dd), [{ transform: "scale(.96)" }, { transform: "scale(1.025)", offset: 0.6 }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.3,1)" });
         FX.a(dl, [{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "cubic-bezier(.2,.8,.2,1)" }); climb(); } else lives--;
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
         const miss = k => you[k] !== want[k];
         const top = () => $(".dcells i", dd).getBoundingClientRect().top, was = top(); stage.classList.add("dstold"); ladder(lives > 0 ? `One more try at ${len}` : best ? `Longest: ${best} digits` : `${len} digits, both tries missed`);
-        dd.innerHTML = cells(want.padEnd(n), k => miss(k) ? "y" : "f", k => `<b class="sptag${miss(k) ? " n" : ""}">${you[k] || "–"}</b>`); $(".dcells", dd).classList.add("sptold");
-        const f = $$(".dcells i", dd); FX.a($(".dcells", dd), [{ translate: `0 ${was - top()}px` }, { translate: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); // six digits or more stood in two rows: they glide into one
+        dd.innerHTML = cells(want.padEnd(n), k => miss(k) ? "y" : "f", k => `<b class="sptag${miss(k) ? " n" : ""}" style="--at:${k * st + 230}ms">${you[k] || "–"}</b>`); $(".dcells", dd).classList.add("sptold");
+        const f = $$(".dcells i", dd); FX.a($(".dcells", dd), [{ translate: `0 ${was - top()}px` }, { translate: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); // the row glides to its place in the larger window
         f[0].insertAdjacentHTML("beforeend", "<small>It was</small>"); f[0].insertAdjacentHTML("beforeend", '<small class="u">You typed</small>'); FX.a($("small.u", dd), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 200, fill: "backwards" });
-        // one after the other: the card you typed drops from behind the flap out of the case and, where it was wrong, the flap turns to the right digit
+        // one after the other: the card you typed drops out from behind the flap and, where it was wrong, the flap turns to the right digit
         f.forEach((el, k) => { if (miss(k)) turn(el, "w", k * st); FX.a($(".sptag", el), [{ transform: "translateY(calc(-100% - var(--drop)))" }, { transform: "none" }], { duration: 240, delay: k * st, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" }); });
         extra = n * st + 1500; }
       if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }
