@@ -10,9 +10,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .grv{stroke:u
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-color:var(--g1)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop+stop{stop-color:var(--g2)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
 @keyframes rarc{from{stroke-dasharray:0 400px}}
-/* your usual range: that piece of the groove is a pale tint of the accent, as wide as the groove, so it frames the accent where that runs over it */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .usl{fill:none;stroke:color-mix(in srgb,var(--red) 24%,#E2E2E8);stroke-width:7}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .rpage .sring .usl{stroke:color-mix(in srgb,var(--red) 34%,#3A3A44)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}
 /* the stopwatch marks inside the groove. */
 .sring .dial{display:none}
