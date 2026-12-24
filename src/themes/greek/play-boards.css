@@ -9,7 +9,10 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* while you read the digits, the keys are only outlines */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden]{opacity:1!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden] :is(.kpad button,.btn){background:none!important;box-shadow:var(--off-sh)!important;color:color-mix(in srgb,var(--muted) 55%,transparent)!important}
 /* Word Logic: "as" between the two pairs (its tablets: play-props.css) */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:15px;color:var(--tile-muted)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:20px;color:var(--tile-muted)!important}
+@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:15px}}
+/* Word Logic: the hole is at the edge of the key, so no line is cut round its face */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les,.result))>.vopts>button::before{content:none}
 /* Cube Fold: the net is cut from the same marble as the cubes */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .cf.n{fill:#F6F2E9;stroke:#B3A78F;stroke-width:1.6;stroke-dasharray:7 5}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .cf.bk{fill:#CFC6B2;stroke:#9C9079}

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: two games of painted stone. Matrix: a temple wall, its blocks of marble on black glaze, in the clay frame every stage has; every shape is
    cut into its block and filled with dark paint, so it has a shaded upper edge and a lit lower one (pages/games/matrix-inlay.js draws both).
-   Symbol Code: white-ground pottery, black line on pale stone, and a stone tray under the clay keys (the keys themselves: play-crafts.css). Listed by play.css.
+   Symbol Code: white-ground pottery, black line on pale stone, and a stone tray under the marble keys (the clay key plate: play-crafts.css). Listed by play.css.
 */
 /* ---- Matrix ---- */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.mxbox){--gr:var(--glaze);--gr-lo:#08090B;--gr-deep:#0A0B0E;--mb:var(--terra);--mb-lo:var(--terra-lo);--ty-bg:var(--gr);--ty-rim:var(--mb);--ty-lo:var(--mb-lo);--mxb:var(--band);--mx-in:#1B2430;--mx-wall:var(--gr-deep)}
@@ -25,7 +25,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--wg:var(--field);--wg-lo:#D3C9B6;--wg-ink:#1F1A14;--ty-bg:var(--stone);--ty-rim:var(--terra);--fzb:var(--band)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--wg:#4B4135;--wg-lo:#2D261D;--wg-ink:#F2E8D3;--ty-bg:var(--stone);--fzb:var(--band)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard.plate{--q:var(--wg-ink);--say-ink:var(--wg-ink);background:var(--fzb),var(--wg)!important;color:var(--wg-ink)!important;box-shadow:inset 0 0 0 2px var(--terra),0 4px 0 var(--terra-lo)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard>.cstrip::before{background:linear-gradient(var(--wg-ink),var(--wg-ink)) 0 5px/100% 2px no-repeat,linear-gradient(var(--wg-ink),var(--wg-ink)) 0 calc(100% - 5px)/100% 2px no-repeat,var(--wg-lo);box-shadow:inset 0 4px 0 rgba(60,40,10,.28),0 1.500px 0 rgba(255,255,255,.4)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ctray{background:var(--wg);box-shadow:inset 0 3px 0 rgba(60,40,10,.35),0 0 0 2px var(--wg-ink)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .cs.nx{box-shadow:0 3px 0 var(--cb-side),0 6px 0 rgba(60,40,10,.25)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard>.cstrip::before{background:var(--wg-lo);border-radius:0;box-shadow:none;inset:0 -6px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .cs.nx{box-shadow:0 3px 0 var(--cb-side)!important}
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard.plate{background:var(--wg)!important}}
