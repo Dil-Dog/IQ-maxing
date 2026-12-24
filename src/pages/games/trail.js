@@ -163,7 +163,7 @@ G({
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; const time = end(.5); SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", "Complete", "good");
+        done = true; const time = end(.5); SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", `Complete <em${time >= 600 ? ' class="long"' : ""}>${fmtTime(time)}</em>`, "good");
         draw(); cancelAnimationFrame(pull); trailPull(tb, svg, stage, trailLine(path.map(i => trailCtr(n, i, H))), path, num);
         ctx.t(() => ctx.done(time, hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
       }

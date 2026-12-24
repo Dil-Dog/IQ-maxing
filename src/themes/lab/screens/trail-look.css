@@ -23,7 +23,9 @@ html .trail .cord.fall{stroke:rgba(0,0,0,.5);stroke-width:46;transform:translate
 html .trail .cord.twist{stroke:color-mix(in srgb,var(--tube) 40%,#0A0004);stroke-width:3.4}html .trail .cord.glint{stroke:color-mix(in srgb,var(--tube) 66%,#FFF);stroke-width:5.5}
 html .trail .cord.sheen{stroke:#FFF;stroke-opacity:.13;stroke-width:15;transform:translate(-3px,-8px)}
 /* solved: pulled tight (pages/games/trail-finish.js) */
-html .trail .trslack :is(.fall,.side,.body){stroke-linecap:butt}html .trail .trtight .fall{stroke-width:34;transform:translateY(5px)}html .trail .trtight .side{stroke-width:37}html .trail .trtight .body{stroke:var(--tube);stroke-width:32}html .trail .trtight .twist{stroke-width:2.6}html .trail .trtight .glint{stroke:color-mix(in srgb,var(--tube) 52%,#FFF);stroke-width:5}html .trail .trtight .sheen{stroke-opacity:.2;stroke-width:9;transform:translate(-2px,-7px)}
+html .trail .trslack :is(.fall,.side,.body){stroke-linecap:butt}html .trail .trtight .fall{transform:translateY(5px)}html .trail .trtight .body{stroke:var(--tube)}html .trail .trtight .twist{stroke-width:3}html .trail .trtight .glint{stroke:color-mix(in srgb,var(--tube) 54%,#FFF);stroke-width:6}html .trail .trtight .sheen{stroke-opacity:.22;stroke-width:12;transform:translate(-2px,-8px)}
+/* the light at the front of the pull */
+html .trail .trshine{stroke:#FFF;stroke-opacity:.5;stroke-width:24}
 /* and the last number is a brass pin, driven through the end of the rope (both looks) */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .tip .num.trpin.trpin,html:not(#m):not(#n) .stage>.trail .on .num.trpin{padding:0 0 3px;color:#2E1B00!important;text-shadow:0 1px 0 rgba(255,244,204,.7);background:radial-gradient(circle at 38% 24%,#FFF6D8 0,#F6D487 26%,#DDA544 62%,#B57B22)!important;box-shadow:inset 0 0 0 2px #8A5A12,inset 0 3.5px 0 #FFEDB8,inset 0 -5px 0 #8A5A12,0 0 0 2.5px #1B0F02,0 6px 5px rgba(0,0,0,.5)!important}
 /* and the keys go quiet: there is nothing left to undo (Crowns' Clear too) */

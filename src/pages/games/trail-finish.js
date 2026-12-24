@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Trail solved: the rope pulls tight, from the last number back to the 1. A tight rope is thinner, its strands are stretched and it lies closer to the board; every number
+   Trail solved: the rope pulls tight, from the last number back to the 1. A tight rope stays as thick, but its strands are stretched, it is brighter and lies closer to the board. A light runs along with the pull; every number
    gives a little as the pull goes through it. First a brass pin is driven through the end of the rope: the last number (.trpin). The spool stays
    empty, all its rope is on the board; free of the load it spins round once; it turns to gold as that pin lands, 0.3 seconds before the board goes to the results. trailPull(tb, svg, stage, ln, path, num) does it, in about 0.7 seconds, before the
    results come. With reduced motion everything simply stands at its end. Listed by trail.js. Looks: themes/lab/screens/trail-look.css (.trtight).
@@ -12,12 +12,12 @@ function trailPart(ln, s0, s1) {
 }
 function trailPull(tb, svg, stage, ln, path, num) {
   const pin = $(`.cell[data-i="${path[path.length - 1]}"] .num`, tb); pin.classList.add("trpin");
-  const PITCH = 23, tight = s0 => `<g class="trtight">${trailRope(trailPart(ln, s0, ln.L), PITCH, 52, 17)}</g>`;
+  const PITCH = 23, tight = s0 => `<g class="trtight">${trailRope(trailPart(ln, s0, ln.L), PITCH, 58, 21)}</g>`;
   if (!FX.ok()) { svg.innerHTML = tight(0); return; }
   const T0 = 150, T = 460, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
   const frame = () => {
     if (!svg.isConnected) return; const t = Math.max(0, Math.min(1, (performance.now() - t0 - T0) / T)), s = Math.floor(ln.L * (1 - ease(t)) / PITCH) * PITCH;
-    svg.innerHTML = (s < ln.L - 1 ? tight(s) : "") + (s > 1 ? `<g class="trslack">${trailRope(trailPart(ln, 0, s))}</g>` : ""); if (t < 1) requestAnimationFrame(frame);
+    svg.innerHTML = (s < ln.L - 1 ? tight(s) : "") + (s > 1 ? `<g class="trslack">${trailRope(trailPart(ln, 0, s))}</g>` : "") + (t > 0 && t < 1 ? `<path class="trshine" d="${trailPart(ln, s, Math.min(ln.L, s + 105)).d}"/>` : ""); if (t < 1) requestAnimationFrame(frame);
   };
   frame();
   FX.solo(pin, [{ transform: "translateY(-26px) scale(1.5)", opacity: .5 }, { transform: "translateY(-20px) scale(1.42)", opacity: 1, offset: .3, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "scale(.9)", opacity: 1, offset: .62 }, { transform: "none", opacity: 1 }], { duration: 230, easing: "ease-out" });
