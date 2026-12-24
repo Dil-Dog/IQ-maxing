@@ -7,6 +7,9 @@
 .ccbtns .ccib,.ccbtns .ccib.arm{flex-direction:column;gap:4px;height:56px;min-width:0;padding:0;border-radius:12px;font-size:13px;line-height:1;font-weight:500}
 .ccbtns .ccib svg{width:22px;height:22px}
 .ccbtns .ccib.arm{font-weight:700}
+/* "Resign?" takes the place of Draw too, so the question has room */
+.cc-play:not(.rk) .ccbtns:has([data-a="resign"].arm) [data-a="draw"]{display:none}
+.cc-play:not(.rk) .ccib[data-a="resign"].arm{grid-column:3/5}
 /* while the coach waits for an answer the four keys can't be used */
 .ccbtns{transition:opacity .2s}
 .ccbtns[inert]{opacity:.42}

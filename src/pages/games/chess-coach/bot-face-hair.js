@@ -1,11 +1,11 @@
 /* ABOUT THIS FILE
-   Bot faces: the hair, cut as one solid shape in two flat tones with a sliver of light on the crown and a few combed lines.
+   Bot faces: the hair, cut as one solid shape in two tones that turn softly into each other, with a sliver of light on the crown and a few combed lines.
    Returns what lies behind the head, what lies on it, and the edge that throws the shadow on the brow. Listed by bot-face.js.
 */
 function ccFaceHair(L, G, id) {
   const { cx, w, T, B, ey, hy, j } = G, n = x => +x.toFixed(2), s = L.partSide;
-  const shine = (...p) => `<path fill="var(--h0)" d="${ccFaceLens(...p)}"/>`; // a sliver of light: from, by, to, how thick
-  const deep = (d, o = .5) => `<path fill="none" stroke="var(--h2)" stroke-width=".8" stroke-linecap="round" opacity="${o}" d="${d}"/>`;
+  const shine = (...p) => `<path fill="var(--h0)" ${ccFaceSoft(id, 1)} d="${ccFaceLens(...p)}"/>`; // a sliver of light: from, by, to, how thick
+  const deep = (d, o = .5) => `<path fill="none" stroke="var(--h2)" stroke-width="1" ${ccFaceSoft(id, 1)} stroke-linecap="round" opacity="${o}" d="${d}"/>`;
   // the outside of a cap of hair, from one ear over the crown to the other; up: how high it stands, out: how wide
   const over = (up, out = .9, low = 1) => `M${n(cx - w - out)} ${n(ey + low)} C${n(cx - w - out - 1.4)} ${n(T + 4)} ${n(cx - w * .7)} ${n(T - up)} ${cx} ${n(T - up)} C${n(cx + w * .7)} ${n(T - up)} ${n(cx + w + out + 1.4)} ${n(T + 4)} ${n(cx + w + out)} ${n(ey + low)}`;
   // the hairline: sideburns, temples, brow
@@ -24,14 +24,14 @@ function ccFaceHair(L, G, id) {
     front = ccFaceCut(id, "q", edge, "h", -4.2, -1.1, 25, +(hy + 2.4).toFixed(2)) + shine(cx - 10.4, T + 1, cx - 7, T - 6, cx + 5, T - 5.4, 1.2) + deep(`M${cx - 6} ${n(hy - 1.6)} Q${cx - 6.6} ${n(T + 2)} ${cx - 4.4} ${n(T - 1)} M${cx} ${n(hy - 2)} Q${cx - .2} ${n(T + 1)} ${cx + 1.6} ${n(T - 2)} M${cx + 6} ${n(hy - 1.6)} Q${cx + 6.6} ${n(T + 2)} ${cx + 7} ${n(T - 1)}`, .6)
       + `<path fill="var(--h2)" opacity=".45" d="M${n(cx - w - .5)} ${n(ey)} C${n(cx - w - 1)} ${n(T + 9)} ${n(cx - x - 1)} ${n(T + 5)} ${n(cx - x)} ${n(T + 2)} L${n(cx - w + 3)} ${n(hy + .8)} L${n(cx - w + 1)} ${n(ey)}Z M${n(cx + w + .5)} ${n(ey)} C${n(cx + w + 1)} ${n(T + 9)} ${n(cx + x + 1)} ${n(T + 5)} ${n(cx + x)} ${n(T + 2)} L${n(cx + w - 3)} ${n(hy + .8)} L${n(cx + w - 1)} ${n(ey)}Z"/>`;
   }
-  if (L.hair === "curl") { // a crown of round curls, each lit on top
-    const c = (x, y, r) => `<circle fill="var(--h2)" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/><circle fill="var(--h1)" cx="${n(x - r * .14)}" cy="${n(y - r * .16)}" r="${n(r * .8)}"/>${shine(x - r * .72, y - r * .1, x - r * .5, y - r * .95, x + r * .35, y - r * .7, r * .16)}`;
+  if (L.hair === "curl") { // a crown of round curls, each a small lit ball
+    const c = (x, y, r) => `<circle fill="url(#${id}o)" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`;
     L.curls.forEach((r, i) => { const a = Math.PI * (.93 + i * .114); back += c(cx + Math.cos(a) * (w + 1), T + 12 + Math.sin(a) * 12.4, r * .98); });
     edge = over(.4, .2, -3) + line(hy + .6); front = `<path fill="var(--h1)" d="${edge}"/>` + [[-7.4, 3.6], [-2.6, 2.6], [2.6, 2.6], [7.4, 3.6], [-5, -.6], [0, -1.2], [5, -.6]].map(([x, y], i) => c(cx + x, T + y + .6, 2.9 + (L.curls[i] - 4) * .5)).join("");
   }
   if (L.hair === "bun") { // pulled back tight, a knot on top with its band
     cap(1.5, hy - .8, 0); const bx = cx + L.bunX * .6;
-    back = `<circle fill="var(--h2)" cx="${n(bx)}" cy="${n(T - 3.9)}" r="5.1"/><circle fill="var(--h1)" cx="${n(bx - .9)}" cy="${n(T - 4.4)}" r="4.1"/>` + shine(bx - 3.9, T - 4.4, bx - 3, T - 8.6, bx + 1.6, T - 7.8, .8) + deep(`M${n(bx - 3.6)} ${n(T - 3.4)} Q${n(bx)} ${n(T - 6)} ${n(bx + 3.8)} ${n(T - 3)}`);
+    back = `<circle fill="url(#${id}o)" cx="${n(bx)}" cy="${n(T - 3.9)}" r="5.1"/>` + shine(bx - 3.9, T - 4.4, bx - 3, T - 8.6, bx + 1.6, T - 7.8, .8) + deep(`M${n(bx - 3.6)} ${n(T - 3.4)} Q${n(bx)} ${n(T - 6)} ${n(bx + 3.8)} ${n(T - 3)}`);
     front += shine(cx - 11, T + 7, cx - 8, T + 1, cx - 1.6, T + .4, 1) + deep(`M${cx - 4.6} ${n(hy - 2)} Q${cx - 3} ${n(T + 1.6)} ${n(bx - 1)} ${n(T)} M${cx + 4.6} ${n(hy - 2)} Q${cx + 3} ${n(T + 1.6)} ${n(bx + 1)} ${n(T)}`)
       + (L.red === "band" ? `<path fill="currentColor" d="M${n(bx - 4.4)} ${n(T - 1.6)} Q${n(bx)} ${n(T - 3.4)} ${n(bx + 4.4)} ${n(T - 1.6)} L${n(bx + 3.8)} ${n(T + .6)} Q${n(bx)} ${n(T - 1)} ${n(bx - 3.8)} ${n(T + .6)}Z"/>` : "");
   }

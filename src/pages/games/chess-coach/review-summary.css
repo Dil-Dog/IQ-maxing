@@ -45,14 +45,14 @@
 .cc-sum .rvev b{font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 122;letter-spacing:-.01em;text-transform:uppercase}
 .ccgraph .plot{position:relative}
 /* whose side is whose */
-.ccgraph .side{position:absolute;left:8px;top:5px;font:600 11px/12px var(--f-body);color:var(--muted);pointer-events:none}.ccgraph .side.them{top:auto;bottom:5px}
+.ccgraph .side{position:absolute;left:8px;top:5px;font:600 13px/14px var(--f-body);color:var(--muted);pointer-events:none}.ccgraph .side.them{top:auto;bottom:5px}
 .ccgraph svg{display:block;width:100%;height:88px;border-radius:var(--r-in);background:var(--heat0);cursor:pointer}
 .ccgraph .up{fill:var(--ink)}.ccgraph .dn{fill:color-mix(in srgb,var(--muted) 62%,var(--heat0))}
 .ccgraph .mid{stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke}
 .ccgraph .at{stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
 .ccgraph .plot>i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--panel);pointer-events:none}
 .ccgraph .plot>i.now{background:var(--red);width:12px;height:12px;margin:-6px 0 0 -6px}
-.ccgraph .ax{position:relative;height:16px;margin-top:4px;font:500 11px/16px var(--f-body);color:var(--muted)}
+.ccgraph .ax{position:relative;height:16px;margin-top:4px;font:500 13px/16px var(--f-body);color:var(--muted)}
 .ccgraph .ax span{position:absolute;top:0;transform:translateX(-50%)}
 .ccgraph .ax span:first-child{transform:none}.ccgraph .ax span.end{transform:translateX(-100%)}
 /* lists you can tap: one white card, a thin line between rows */

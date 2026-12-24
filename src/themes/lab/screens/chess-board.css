@@ -14,7 +14,7 @@ html[data-theme="dark"]:not([data-skin="greek"]):not(#m):not(#n) .cc .ccbwrap>.b
 html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc:not(.cc-play) .ccbwrap>.board{--ce:4px}
 @media (max-height:799px){html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc .ccbwrap>.board{--ce:4px}}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-color:#33333B;background:#33333B}
-html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 10px/14px var(--f-body);color:#C9C9D1;opacity:1}
+html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 11px/14px var(--f-body);color:#C9C9D1;opacity:1}
 /* the squares: the same two grays on every board */
 html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#ECECF0}
 html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#9C9CA8}

@@ -14,3 +14,5 @@ html[data-skin]:not(#x):not(#y) .stage .les .lesnav .btn.pri{font:800 19px/1.2 "
 html[data-skin]:not(#x):not(#y) .stage :is(.les .btn.pri,.rvk.go){border:0!important;border-radius:12px!important;background:var(--go-bg)!important;color:#fff!important;box-shadow:var(--go-sh)!important}
 html[data-skin]:not(#x):not(#y) .stage :is(.les .btn:not(.pri),.cc-rev .rvk:not(.go,.nx)){border:0!important;border-radius:12px!important;background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:var(--tool-sh)!important}
 html[data-skin]:not(#x):not(#y) .stage :is(.les .btn,.rvk):active:not(:disabled){transform:translateY(3px);box-shadow:var(--key-dn-sh)!important}
+/* the small board's stone frame is drawn around it: keep it inside the column and clear of the key below */
+html[data-skin]:not(#x) .lesnext .ccmini{margin:5px 5px 9px 0}

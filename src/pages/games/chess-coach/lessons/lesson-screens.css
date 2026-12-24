@@ -5,7 +5,7 @@
 */
 /* the lesson's name, on its own line */
 .les .lesttl{display:flex;flex-direction:column;gap:2px;min-width:0}
-html .les .lesttl .eyebrow{font:500 13px/18px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--muted)}
+html .les .lesttl .eyebrow{font:500 13px/18px var(--f-body)!important;letter-spacing:0!important;text-transform:none;color:var(--muted)}
 .les .lesttl b{font:800 22px/1.15 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .les:has(.lesseg) .lesttl .eyebrow{display:none}
 html .cc.les:has(.lesseg){gap:8px}
@@ -37,7 +37,7 @@ html .cc.les .coachcard.t2 p:not(.status){font-size:15px}
 html .cc.les .coachcard .vtgl{width:44px;height:44px;top:4px;right:-1px}
 html[data-skin] .cc.les .coachcard .vtgl{top:0;right:-10px}
 .les .coachcard .eyebrow,.les .coachcard .status{display:block;margin:0 0 2px;padding:0 36px 0 0;min-height:18px;text-align:left}
-html .les .coachcard .eyebrow{font:500 13px/18px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .les .coachcard .eyebrow{font:500 13px/18px var(--f-body)!important;letter-spacing:0!important;text-transform:none;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html .stage .les .coachcard .status{font:600 13px/18px var(--f-body)!important;letter-spacing:0!important;text-transform:none;white-space:nowrap}
 .lesln:has(.status:not(:empty)) .eyebrow,.lesln .status:empty{display:none!important}
 .lesp .lesln{display:flex;gap:4px}.les.lesp .lesln:has(.status) .eyebrow{display:block!important;padding:0}.lesp .lesln .status::before{content:"· ";color:var(--muted);font-weight:500}

@@ -5,7 +5,7 @@
    Colors come from the theme's tokens, so Lab, Greek and dark mode all follow.
 */
 .ccs{display:flex;flex-direction:column;gap:16px}
-.ccs .cslbl{font-family:var(--f-mono);font-size:12px;line-height:1.4;color:var(--muted);letter-spacing:0;text-transform:none}
+.ccs .cslbl{font-family:var(--f-mono);font-size:13px;line-height:1.4;color:var(--muted);letter-spacing:0;text-transform:none}
 .ccs .cslbl i{font-style:normal;color:var(--red)}
 .ccs .csname{display:block;font-family:var(--f-display);font-weight:900;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 .ccs .csbig{display:block;font-family:var(--f-mono);font-weight:600;font-size:36px;line-height:1.1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -13,7 +13,7 @@
 
 /* Practice / Ranked / Lessons: plain tabs on a rule, the open one underlined in the accent */
 .cstabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:0 -4px;padding:0 4px}
-.cstabs button{all:unset;cursor:pointer;padding:8px 0 10px;font-size:15px;font-weight:600;color:var(--muted)}
+.cstabs button{all:unset;cursor:pointer;padding:10px 0 12px;font-size:15px;font-weight:600;color:var(--muted)}
 .cstabs button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
 .cstabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
@@ -28,6 +28,7 @@
 .ccs .ccav>svg:not(.bface){display:none}
 .ccs .ccav .bface{top:0;left:0;width:100%;height:100%}
 
+@include pages/games/chess-coach/first-visit.css
 @include pages/games/chess-coach/opponent-grid.css
 @media (max-height:620px){.ccs{gap:6px}.cshero{grid-template-columns:80px minmax(0,1fr)}.ccav.xl{width:80px;height:80px}.ccs.pin{min-height:calc(100svh - 68px)}}
 
@@ -35,7 +36,7 @@
 .csstrip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cscell{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 0;font-family:var(--f-mono);font-size:14px;color:var(--ink);min-height:44px;box-sizing:border-box}
 .cscell+.cscell{border-left:1px solid var(--line);padding-left:12px}
-.cscell em{font-style:normal;font-size:11px;color:var(--muted)}
+.cscell em{font-style:normal;font-size:13px;color:var(--muted)}
 .cscell>span{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-right:8px}
 .csswap{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .cscell:active{background:var(--panel2)}
@@ -44,7 +45,7 @@
 /* the one Play key */
 .cskey{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px 8px 20px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;transition:transform .12s}
 .cskey span{display:flex;flex-direction:column;min-width:0}
-.cskey small{font-family:var(--f-mono);font-weight:500;font-size:12px;opacity:.7}
+.cskey small{font-family:var(--f-mono);font-weight:500;font-size:13px;opacity:.7}
 .cskey i{width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
 .cskey i svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .cskey:active{transform:scale(.985)}
@@ -70,7 +71,7 @@ button.csrow{cursor:pointer}
 .ccs .cssec{margin-top:8px}
 .ccs .ccgames{gap:0;border-top:1px solid var(--line)}
 .ccs .ccgame{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0}
-.ccs .rknote{text-align:left;font-size:12px}
+.ccs .rknote{text-align:left;font-size:13px}
 
 /* Ranked */
 .ccs .rkhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -82,7 +83,7 @@ button.csrow{cursor:pointer}
 .ccs .rkpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin-top:-8px}
 .ccs .rkopp{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 10px;text-align:center;min-width:0;border-radius:0}
 .ccs .rkopp b{font-size:14px;line-height:1.2;color:var(--ink)}
-.ccs .rkopp em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.ccs .rkopp em{font-style:normal;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .ccs .rkopp[aria-pressed="true"]{background:none;box-shadow:none}
 .ccs .rkopp .ccav{margin-bottom:6px}
 .ccs .rkopp[aria-pressed="true"] .ccav{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
@@ -103,12 +104,12 @@ button.csrow{cursor:pointer}
 .lesnext p{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}
 .ccs .lescats,.ccs .lesrows,.ccs .lesparts{padding:0;background:none;border:0;border-radius:0;border-top:1px solid var(--line)}
 .ccs .lescat,.ccs .lesrow,.ccs .lespart{padding:12px 0;border-top:0;border-bottom:1px solid var(--line)}
-.ccs .lescat .no{font-family:var(--f-mono);font-size:12px;color:var(--muted);width:24px;flex:none;align-self:flex-start;padding-top:2px}
+.ccs .lescat .no{font-family:var(--f-mono);font-size:13px;color:var(--muted);width:24px;flex:none;align-self:flex-start;padding-top:2px}
 .ccs .lescat .nm b{font-family:var(--f-body);font-variation-settings:normal;text-transform:none;font-size:16px;font-weight:700}
 .ccs .lescat .cnt{font-family:var(--f-mono);font-size:13px;color:var(--ink);flex:none}
 .ccs .lescat.next .no,.ccs .lescat.next .cnt{color:var(--red)}
 .ccs .lespart .nm b{font-family:var(--f-body);font-variation-settings:normal;text-transform:none;font-size:16px;font-weight:700}
-.ccs .lespart .st{font-family:var(--f-mono);font-size:12px;letter-spacing:0;text-transform:none}
+.ccs .lespart .st{font-family:var(--f-mono);font-size:13px;letter-spacing:0;text-transform:none}
 
 /* Greek theme: the key and accents take the theme's own color and type */
 html[data-skin]:not(#x) .cskey{background:var(--c-acc);color:#fff}
