@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Greek theme: keys and display are one object. Under the display and all round the keys lies one body: black glaze with a terracotta rim, the
-   wood of Quick Math's tablet, the marble of Cube Fold and Number Hunt. The display stands on its upper half, the keys are let
+   Greek theme: keys and display are one object. Under the display and all round the keys lies one body: black glaze with a terracotta rim, or the
+   marble of Cube Fold and Number Hunt. The display stands on its upper half, the keys are let
    into the lower half. It is drawn once, behind the stage, and needs nothing from a game but its key block. Phones. Listed by play.css.
 */
 @media (max-width:699px){
@@ -15,11 +15,9 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage.stage:not(:has(.
 /* rows stand as far apart as columns: the wall of a key is not part of the gap */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les,.result))>:is(.fopts,.opts,.vopts:not(.odd)),html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .rot>.ropts{row-gap:14px!important}
 /* the stone of three games is their own (Number Hunt, Symbol Code, Ink: play-crafts.css) */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage.stage:has(>.fopts){--ty-bg:#A39884;--ty-rim:#8C806A;--ty-lo:#776C57}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage.stage:has(>.mbox){--ty-gr:#7A4B2A 0 3px,#96623A 3px 4px,#7A4B2A 4px 9px,#5B351B 9px 9.600px,#7A4B2A 9.600px 15px,#8A5833 15px 15.800px,#7A4B2A 15.800px 23px;--ty-bg:repeating-linear-gradient(90deg,var(--ty-gr));--ty-rim:#5B351B;--ty-lo:#4A2A14}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage.stage:has(>.fopts){--ty-bg:#A89C86;--ty-rim:#8F836D;--ty-lo:#776C57}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage.stage:has(>.fopts){--ty-bg:#2B2723;--ty-rim:#171411;--ty-lo:#080605}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage.stage:has(>.mbox){--ty-gr:#4C2D18 0 3px,#643F24 3px 4px,#4C2D18 4px 9px,#341D0E 9px 9.600px,#4C2D18 9.600px 15px,#5A3820 15px 15.800px,#4C2D18 15.800px 23px;--ty-rim:#341D0E;--ty-lo:#1F1007}
-/* by night the keys on black glaze and on wood are warm dark stone, not blue slate */
+/* by night the keys on black glaze are warm dark stone, not blue slate */
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage.stage:not(:has(.cc,.les,.result)){--key-bg:linear-gradient(#45403A,#45403A);--ks:inset 0 2px 0 #6B645A,inset 2px 0 0 #4F4942,inset -2px 0 0 #37322D,inset 0 -2px 0 #37322D;--kc1:#29241F;--kc2:#0A0806;--key-dn:#35302B;--key-dn-sh:inset 0 2px 0 #1F1B17,0 1px 0 #0A0806;--tool-bg:linear-gradient(#2E2A26,#2E2A26);--ts:inset 0 2px 0 #4C463F;--tc1:#1C1815;--tc2:#050403;--off-sh:inset 0 0 0 1.500px #403A33;--kl:#2D2823;--klo:#5E574D;--key-sh:var(--ks),0 var(--kd) 0 var(--kc1),0 calc(var(--kd) + 1px) 0 var(--kc2);--tool-sh:var(--ts),0 var(--kd) 0 var(--tc1),0 calc(var(--kd) + 1px) 0 var(--tc2)}
 /* in the glaze an empty seat and a key that waits are hollows, not pale slabs */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage.stage:not(:has(>.fopts,>.mbox,>.sch,.cc,.les,.result)){--rest-bg:linear-gradient(#111216,#111216);--rest-sh:inset 0 3px 0 #07080A,inset 0 0 0 1.500px #4A2A1D;--rest-ink:#A79E8E;--dug-bg:linear-gradient(#111216,#111216);--dug-sh:inset 0 4px 0 #07080A,inset 0 0 0 1.500px #4A2A1D}

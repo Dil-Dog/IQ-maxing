@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the Trials card is one place outdoors. The olive wreath hangs in the sky over the title, under it the marble stair climbs to the temple
-   (assets/trials/stair-marble.webp) with green hills behind, and the keys stand on the black pottery at its foot. The sky follows the clock (data-gktod);
+   (pages/trials/stair-flat.js, flat planes like the hill on Progress) with green hills behind, and the keys stand on the black pottery at its foot. The sky follows the clock (data-gktod);
    behind the words it is always dark enough for white, only the strip over the hills is bright. Layout: themes/lab/screens/trials.css and trial-path.css. Listed by list-screens.css.
 */
 html[data-skin]:not(#x){--sky:#1F5C9F,#2C6CB2 45%,#3A7CC2;--dawn:rgba(207,233,250,0),#CFE9FA;--cloud:#8FBCE4;--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40C30 22 66 14 104 22S160 30 196 14 300 0 361 0V130H0Z' fill='%23A9D08F'/%3E%3Cpath d='M0 58C28 46 60 40 96 46S200 40 361 34V130H0Z' fill='%2378B45A'/%3E%3Cpath d='M0 80C40 66 90 66 140 72L361 66V130H0Z' fill='%23579A3E'/%3E%3C/svg%3E")}
@@ -22,11 +22,17 @@ html[data-skin]:not(#x):not(#y) .tpath{--fr2:#6E6A78}
 html[data-skin]:not(#x):not(#y) .trc .tpath.summit::before{content:"";position:absolute;inset:34% 0 0;background:var(--hills) 0 100%/100% 76% no-repeat,linear-gradient(var(--dawn) 50%)}
 html[data-skin]:not(#x):not(#y) .trc .tpath.summit::after{content:"";position:absolute;inset:100% 0 auto;height:400px;background:var(--vz-band) 0 0/16px 17px round no-repeat,var(--vz)}
 html[data-skin][data-theme="dark"]:not(#x):not(#y) .tpath.summit .hart{filter:brightness(.88)}
-html[data-skin][data-gktod="night"]:not(#x):not(#y) .tpath.summit .hart{filter:brightness(.74) saturate(.6)}
+/* the card after a round of a trial shows the same stair under the same sky */
+html[data-skin]:not(#x):not(#y) .tsheet .tpath{background:linear-gradient(var(--sky))}
 /* daylight falls everywhere: no beam over the temple; the first step of an open trial is painted green, its veins still there */
 html[data-skin]:not(#x):not(#y) .tprize::before{display:none}
 html[data-skin]:not(#x):not(#y) .stfirst path{mix-blend-mode:multiply;fill:#4FB338;opacity:1}html[data-skin]:not(#x):not(#y) .stfirst .lip{mix-blend-mode:normal;fill:none;stroke:#D9F6CD;stroke-opacity:.8}
-html[data-skin]:not(#x):not(#y) .stair .g1{stop-opacity:.42}
+/* the five tones of the marble, and the room behind the columns; at dusk and at night the light on it is the sky's */
+html[data-skin]:not(#x){--sf1:#FFFDF6;--sf2:#EAE2D2;--sf3:#D6CBB5;--sf4:#B5A88E;--sf5:#857A66;--sfr:#A3A6AE}
+html[data-skin]:not(#x)[data-gktod="dawn"]{--sf1:#FFF5EA;--sf2:#EFDCCF;--sf3:#DBC1B4;--sf4:#B79A94;--sf5:#806A70;--sfr:#A38E9A}
+html[data-skin]:not(#x)[data-gktod="dusk"]{--sf1:#FFF0E4;--sf2:#EFD8CB;--sf3:#DABDB2;--sf4:#B3938F;--sf5:#7A636C;--sfr:#977F92}
+html[data-skin]:not(#x)[data-gktod="night"]{--sf1:#D3D8E2;--sf2:#AEB6C6;--sf3:#939DB1;--sf4:#6C7790;--sf5:#434E68;--sfr:#4A5570}
+html:root .sf1{fill:var(--sf1)}html:root .sf2{fill:var(--sf2)}html:root .sf3{fill:var(--sf3)}html:root .sf4{fill:var(--sf4)}html:root .sf5{fill:var(--sf5)}html:root .sfr{fill:var(--sfr)}
 /* the keys, on the pottery */
 html[data-skin]:not(#x):not(#y) .trc .tpath.summit~*{position:relative;z-index:2}html[data-skin]:not(#x):not(#y) .trc .tpath.summit+*{margin-top:25px}
 html[data-skin]:not(#x):not(#y) .trc .start{border-radius:12px}html[data-skin]:not(#x):not(#y) .trc .start:not(.again){background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
