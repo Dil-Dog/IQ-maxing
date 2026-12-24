@@ -20,6 +20,17 @@ G({
       while (mr.children.length > 5) mr.lastChild.remove();
       const w = c.offsetWidth + 6; [...mr.children].forEach(el => FX.a(el, el === c ? [{ transform: "translateY(-52px) scale(1.5)", opacity: 0 }, { transform: "translateY(-30px) scale(1.35)", opacity: 1, offset: .25 }, { transform: "translateY(3px)", offset: .75 }, { transform: "none" }] : [{ transform: `translateX(${w}px)` }, { transform: "none" }], { duration: 220 })); FX.a(mr, [{ transform: "none" }, { transform: "none", offset: .7 }, { transform: "translateY(2px)", offset: .8 }, { transform: "none" }], { duration: 260 }); mv.classList.remove("hit"); void mv.offsetWidth; mv.classList.add("hit"); clearTimeout(mv.off); mv.off = setTimeout(() => mv.classList.remove("hit"), 260); return true;
     };
+    // the sum stands on one drum of three rings. It turns to the next sum: the old one goes over the top, the new one comes up from below, ring after ring.
+    // You can type at once: the turn never holds anything up
+    const roll = (...v) => {
+      const old = [...mp.children].filter(el => !el.classList.contains("mpast"));
+      mp.innerHTML = v.map((x, k) => k === 1 ? `<em>${x}</em>` : `<span>${x}</span>`).join(""); if (!FX.ok() || !old.length) return;
+      const t = k => ({ duration: 150, delay: k * 15, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
+      [...mp.children].forEach((el, k) => {
+        FX.a(el, [{ transform: "translateY(104%)" }, { transform: "none" }], t(k)); if (!old[k]) return;
+        const o = old[k]; o.classList.add("mpast"); o.setAttribute("aria-hidden", "true"); o.getAnimations().forEach(x => x.cancel()); mp.append(o); const off = () => o.remove(), a = FX.a(o, [{ transform: "none" }, { transform: "translateY(-104%)" }], t(k)); a && a.finished ? a.finished.then(off, off) : off();
+      });
+    };
     function make() {
       const L = Math.floor(solved / 4), op = pick(L < 1 ? ["+", "−"] : L < 3 ? ["+", "−", "×"] : ["+", "−", "×", "÷"]);
       const big = 10 + L * 12; let a, b, ans;
@@ -27,7 +38,7 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--n", Math.max(`${a}`.length, `${b}`.length)); mp.innerHTML = `<span>${a}</span><em>${op}</em><span>${b}</span>`; $$("span,em", mp).forEach((el, k) => FX.a(el, [{ transform: "translateX(60px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 190, delay: k * 20, fill: "backwards" })); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }

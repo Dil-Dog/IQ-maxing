@@ -41,7 +41,7 @@ G({
       if (ok) { dd.innerHTML = cells(want, () => "y"); best = len; len++; lives = 2; } else lives--;
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
-        dd.innerHTML = `<div class="twice"><small class="ok">It was</small>${cells(want.padEnd(n), () => "y")}${cells(you.padEnd(n, "·"), k => you[k] === want[k] ? "f" : "n")}<small class="no">${QMARK.no}You typed</small></div>`;
+        dd.innerHTML = `<div class="twice${n > 5 ? " two" : ""}" style="--c:${n > 5 ? Math.ceil(n / 2) : n}"><small class="ok">It was</small>${cells(want.padEnd(n), () => "y")}<small class="no">You typed</small>${cells(you.padEnd(n, "·"), k => you[k] === want[k] ? "f" : "n")}</div>`;
         const rows = $$(".dcells", dd); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
         extra = n * st + 1500; }
       if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }

@@ -1,0 +1,19 @@
+/* ABOUT THIS FILE
+   Quick Math: the sum stands on one drum that lies across the panel, three rings on one axle: number, sign, number. A right answer turns it to the next sum
+   (roll() in pages/games/quick-math.js). Light falls on it from above, so it is darker where it turns away. The rings (.mpast: the sum that is leaving) are clipped by the drum.
+   Lab's material; in Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
+*/
+/* --m: digits in the longer number; three must fit their ring */
+.qbox.mbox>.sum{overflow:hidden;font-size:min(var(--s),(min(100vw,520px) - 134px)/2/(var(--m,2)*.76))}
+.qbox.mbox>.sum>:is(span,em){grid-row:1}.qbox.mbox>.sum>span:nth-of-type(odd){grid-column:1}.qbox.mbox>.sum>em{grid-column:2}.qbox.mbox>.sum>span:nth-of-type(even){grid-column:3}
+html:not([data-skin="greek"]) .qbox.mbox>.sum{--kn:14px;grid-template:minmax(0,1fr)/minmax(0,1fr) 58px minmax(0,1fr);gap:0 3px;margin:0 -5px;padding:0 calc(var(--kn) + 3px);border-radius:10px;background:repeating-linear-gradient(90deg,#1B1B20 0 2px,#5A5A66 2px 4px);box-shadow:0 0 0 1px #17171B,0 0 0 4px rgba(23,23,40,.16),0 5px 0 1px rgba(255,255,255,.6)}
+html[data-theme="dark"]:not([data-skin="greek"]) .qbox.mbox>.sum{box-shadow:0 0 0 1px #000,0 0 0 4px rgba(0,0,0,.4),0 5px 0 1px rgba(255,255,255,.12)}
+/* the rings: white, graphite, white */
+html:not([data-skin="greek"]) .qbox.mbox>.sum::before{left:calc(var(--kn) + 3px);right:calc(var(--kn) + 3px);top:0;bottom:0;height:auto;border-radius:0;box-shadow:0 0 0 3px #08080A;background:linear-gradient(rgba(255,255,255,0) 14%,rgba(255,255,255,.16) 36%,rgba(255,255,255,0) 66%),linear-gradient(90deg,#F7F7F9 calc(50% - 32px),#08080A 0 calc(50% - 29px),#34343D 0 calc(50% + 29px),#08080A 0 calc(50% + 32px),#F7F7F9 0)}
+/* the turn of the drum: bright a little above its middle, dark at both edges. Over the numbers, so they turn away too */
+.qbox.mbox>.sum::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none}
+html:not([data-skin="greek"]) .qbox.mbox>.sum::after{background:linear-gradient(rgba(10,10,20,.72),rgba(10,10,20,.26) 10%,rgba(10,10,20,.05) 24%,rgba(10,10,20,0) 36% 60%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.78))}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox.mbox>.sum>:is(span,em){height:100%;margin:0;border-radius:0;background:none;box-shadow:none;align-self:stretch;display:flex;align-items:center;justify-content:center;color:#17171B}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox.mbox>.sum>em{color:#FFF}
+/* no empty band over it: the words stand right on the drum */
+@media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:54px}html:not([data-skin="greek"]) .qbox.mbox>.say{margin-bottom:-10px}}

@@ -1,9 +1,9 @@
 /* ABOUT THIS FILE
-   Pairs: a deep case in the dark room (dark-room.css) that fills the screen. In it lie big satin graphite cards, all alike and quiet: the dotted
-   planet on each (pages/games/pairs.js). A turned card is white and a solid object stands on it (pages/games/card-faces.js). In the lower part of the case
-   is a shelf; a pair you find flies onto it and stays there. Sizes are shared; the material here is Lab's
-   (Greek: themes/greek/play-pairs.css). Listed by play.css.
-   --n cards in a row, --cg the gap, --cp the case's margin, --tray the height of the tray, --prest the height of everything but the case.
+   Pairs: a memory set. A tray of pale brushed metal, lit from the top left, fills the dark room (dark-room.css). In it lie satin black cards, all exactly alike:
+   one disc cut in two halves, white and the accent color (pages/games/pairs.js). A turned card is white and a solid object stands on it
+   (pages/games/card-faces.js). At the foot of the tray is a seat for every pair: a pair you find flies into the next one and stays there.
+   Sizes are shared; the material here is Lab's (Greek: themes/greek/play-pairs.css). Listed by play.css.
+   --n cards in a row, --cg the gap, --cp the case's margin, --tray the height of the seats' strip, --prest the height of everything but the case.
 */
 html:not([data-skin="greek"]) #stage#stage#stage :is(.pairs,.caught){--c1:#42424D;--c2:#2F6FE8;--c3:#EC9A12}
 .cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
@@ -15,35 +15,35 @@ html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cw:calc((var(--
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs button{height:100%;aspect-ratio:auto}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--cg:6px;--tray:88px}html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
-/* the case: a metal rim round a dark floor. It goes on under the cards: there is the tray */
+/* the tray goes on under the cards: there are the seats */
 html.lay-d:not([data-x]) #stage#stage#stage#stage>.pairs.pairs::before{inset:0 0 calc(-1*var(--tray))}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;border-radius:var(--r);background:linear-gradient(#24242B,#17171C) content-box,var(--deck);padding:4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 var(--edge) 0 #16161B,0 calc(var(--edge) + 1px) 0 #000}
-/* a back: satin graphite, light on its upper edge, a thick side; the planet stands on it, tone on tone, one dot in the accent color */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;border:0;background:linear-gradient(172deg,#5A5A67,#41414C 46%,#34343D)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.07),0 4px 0 #1B1B21,0 5px 0 #000!important}
+html:not([data-skin="greek"]){--prtray:linear-gradient(152deg,#DEDEE5,#B4B4BF 44%,#8E8E9A);--prrim:linear-gradient(#FFF,#A4A4B0);--prseat:rgba(34,34,48,.3);--prseat-sh:inset 0 2px 3px rgba(12,12,24,.5),0 1px 0 rgba(255,255,255,.55);--prgot:rgba(255,255,255,.34)}
+html[data-theme="dark"]:not([data-skin="greek"]){--prtray:linear-gradient(152deg,#8C8C99,#5F5F6B 44%,#42424C);--prrim:linear-gradient(#C2C2CC,#55555F);--prseat:rgba(0,0,0,.36);--prseat-sh:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.22);--prgot:rgba(255,255,255,.44)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;border-radius:var(--r);background:var(--prtray) padding-box,var(--prrim) border-box;border:2px solid transparent;box-shadow:0 var(--edge) 0 #5C5C67,0 calc(var(--edge) + 1px) 0 #000}
+/* a back: satin black, light on its upper and left edge, a thick side, a short shade on the metal */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;border:0;background:linear-gradient(152deg,#3E3E48,#202026 52%,#151519)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.14),0 4px 0 #000,0 8px 6px -1px rgba(14,14,26,.55)!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::after{display:none!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::before{content:"";display:block!important;position:absolute;inset:5px;width:auto;height:auto;border:0;border-radius:4px;background:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transform:none;opacity:1}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::before{display:none!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark *{display:inline!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark{display:block!important;width:74%;height:auto;margin:0;filter:none;overflow:visible;stroke:none}
-.prmark{background:url("data:image/svg+xml,{{svg-url assets/pairs/planet.svg}}") 50%/100% no-repeat}.prmark circle{fill:var(--red)}
-html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{background:linear-gradient(172deg,#4A4A55,#34343D 46%,#292930)!important}html[data-theme="dark"] .prmark{background:url("data:image/svg+xml,{{svg-url assets/pairs/planet.svg}}") 50%/100% no-repeat}.prmark circle{fill:var(--red)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#F4F4F7 58%,#D9D9E1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A,0 5px 0 #000!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark{display:block!important;width:72%;height:74%;margin:0;filter:none;overflow:visible;stroke:none;fill:#F4F4F6}
+.prmark .cut{fill:#000;opacity:.6}.prmark .half{fill:var(--red)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#F4F4F7 58%,#D9D9E1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A,0 5px 0 #5C5C67,0 9px 7px -1px rgba(14,14,26,.55)!important}
 /* Greek: slate cards, a step above the black glaze of the room */
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs .bk{--tile:#33414E;--glaze:#33414E}
-/* a found pair stays in color, flat in the case: a grayer, lower card without a side */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got{opacity:1;box-shadow:none;background:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got .fr{opacity:1;background:#B4B4BF!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
+/* a found pair stays in color, let into the metal: no card any more, only its outline */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got{opacity:1;box-shadow:none;background:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got .fr{opacity:1;background:var(--prgot)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs button.got{opacity:1;filter:none;box-shadow:none;background:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr{opacity:1;background:#26272D!important;box-shadow:inset 0 0 0 1.5px #3C3D45!important}html[data-skin="greek"] .pairs button.got .fr svg{opacity:1}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr{display:flex;align-items:center;justify-content:center;padding:0}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr svg{flex:none;width:94%;height:96%;filter:none;overflow:visible}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.status .cq{display:inline}
 }
-/* ---- the tray: one shallow shelf with room for every pair, in one row (6x6: two rows of nine). The lowest phones have no room for it ---- */
+/* ---- the tray: a seat for every pair, in one row (6x6: two rows of nine). The lowest phones have no room for it ---- */
 @media (max-width:699px) and (min-height:621px){
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:block!important;order:2;position:relative;z-index:2;flex:none;align-self:center;width:calc(var(--casew) - 2*var(--cp));height:calc(var(--tray) - var(--cp) - 4px);min-height:0;max-height:none;margin:calc(-1*var(--sgp,12px) + 4px) 0 0!important;padding:0;container-type:normal;overflow:visible;border-radius:0!important;background:none!important;box-shadow:none!important}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin.cin.cin{display:block;height:100%;padding:0!important}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin>:is(b,small){display:none!important}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch!important;gap:5px;box-sizing:border-box;width:100%;height:100%;padding:4px 6px 8px;margin:0;border-radius:4px;background:linear-gradient(var(--shelf,#5A5A66),var(--shelf-lo,#33333B)) 0 100%/100% 6px no-repeat,linear-gradient(transparent 30%,rgba(0,0,0,.38)) 0 0/100% calc(100% - 6px) no-repeat;box-shadow:0 2px 0 #000}
-html[data-skin="greek"]{--shelf:#CB6C3E;--shelf-lo:#7E3D1F}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch!important;gap:6px;box-sizing:border-box;width:100%;height:100%;padding:5px 0 5px;margin:0;background:none;box-shadow:none}
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"]{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i{display:block!important;position:relative;flex:none;width:auto;height:100%;min-width:0;max-width:none;min-height:0;border-radius:6px;background:none;box-shadow:none}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i{display:block!important;position:relative;flex:none;width:auto;height:100%;min-width:0;max-width:none;min-height:0;border-radius:6px;background:var(--prseat);box-shadow:var(--prseat-sh)}
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i>span{position:absolute;inset:0;width:auto;height:auto;padding:2px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;transform:none;background:linear-gradient(#FFF,#E2E2E9);box-shadow:0 2px 0 #8E8E9A}
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught svg{flex:none;width:100%;height:100%}
 }
