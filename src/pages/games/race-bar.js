@@ -1,19 +1,20 @@
 /* ABOUT THIS FILE
    Your best as a mark on the bar under the live line (phones). A round you play for points: the bar fills with your points towards the mark, and
    turns green once you are past it. A round you play for time: the bar fills as you get done, and the mark walks along it as your best time runs
-   out; ahead of it you are on the way to a new best, and it reaches the end when that time is up. No best yet, no mark: the bar is the time left or
+   out; ahead of it you are on the way to a new best, and it reaches the end when that time is up. The board games (Trail, Crowns, Sudoku) say on their board how far you
+   are, so there the bar is one thing only: your best time, running out like the time bar of every other game. No best yet, no mark: the bar is the time left or
    how far you are. raceBar() returns what live-line.js calls when the line changes. Listed by readouts.js. Looks: themes/lab/screens/race-bar.css.
 */
 function raceBar(stage, g, st) {
-  const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo";
+  const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo", drain = time && g.cat === "logic";
   if (!(best > 0) || !line || g.id === "mate" || (time ? !line.dataset.clock : !$(":scope>.timerbar", stage))) return null;
-  const el = document.createElement("div"); el.className = "racebar" + (time ? " bytime" : ""); el.setAttribute("aria-hidden", "true"); el.innerHTML = "<div><i></i></div><s><u></u></s>"; line.after(el);
-  const fill = el.firstChild.firstChild, mark = el.lastChild.firstChild;
+  const el = document.createElement("div"); el.className = "racebar" + (drain ? " drain" : time ? " bytime" : ""); el.setAttribute("aria-hidden", "true"); el.innerHTML = "<div><i></i></div>" + (drain ? "" : "<s><u></u></s>"); line.after(el);
+  const fill = el.firstChild.firstChild, mark = drain ? fill : el.lastChild.firstChild;
   if (time) {
     const step = () => {
       const [a, b] = line.dataset.clock.split(":"), at = b ? a * 60 + +b : +a; if (el._at === at) return;
       if (at < el._at || !b) mark.style.transitionDuration = "0s"; el._at = at;
-      mark.style.transform = `translateX(${Math.min(1, at / best) * 100}%)`; el.classList.toggle("over", at > best);
+      mark.style.transform = `translateX(${(drain ? -1 : 1) * Math.min(1, at / best) * 100}%)`; el.classList.toggle("over", at > best);
     };
     step(); new MutationObserver(step).observe(line, { attributes: true, attributeFilter: ["data-clock"] }); return null;
   }
