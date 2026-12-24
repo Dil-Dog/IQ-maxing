@@ -13,12 +13,9 @@ html.lay-d:not([data-x]) #stage#stage#stage .pgrid::before{content:"";position:a
 /* ---- Echo Grid ---- */
 @media (max-width:699px) and (min-height:621px){
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue{margin-top:auto}
-/* the floor in front of the board: its front edge and its three lowest squares, faint, upside down and gone after a hand's breadth. It pushes the group a little below the middle */
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";flex:0 1 74px;width:calc(var(--ew) + 28px);align-self:center;margin-top:-11px;pointer-events:none;background:url("data:image/svg+xml,{{svg-url assets/echo/floor.svg}}") 0 0/100% 74px no-repeat}
-html[data-skin="greek"] #stage#stage#stage#stage:has(>.pgrid)::after{background:none!important}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{display:grid;grid-template:auto auto/auto minmax(0,1fr);gap:8px 12px;align-items:center;justify-items:start}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{grid-area:1/1/2/3}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{grid-area:2/1}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin .lamps{grid-area:2/2}
-html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{margin:16px auto 22px}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{margin:20px auto auto}
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{margin:0;justify-self:end;justify-content:flex-end;align-items:center;gap:var(--lg,8px)}
 }
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.off{display:none}

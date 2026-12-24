@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Pairs: a memory set. A tray of pale brushed metal, lit from the top left, fills the dark room (dark-room.css). In it lie satin black cards, all exactly alike:
-   one disc cut in two halves, white and the accent color (pages/games/pairs.js). A turned card is white and a solid object stands on it
+   one disc cut in two halves, pressed black on black, with one small part in the accent color (pages/games/pairs.js). A turned card is white and a solid object stands on it
    (pages/games/card-faces.js). At the foot of the tray is a seat for every pair: a pair you find flies into the next one and stays there.
    Sizes are shared; the material here is Lab's (Greek: themes/greek/play-pairs.css). Listed by play.css.
    --n cards in a row, --cg the gap, --cp the case's margin, --tray the height of the seats' strip, --prest the height of everything but the case.
@@ -25,8 +25,8 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::after{display:none!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::before{display:none!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark *{display:inline!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark{display:block!important;width:72%;height:74%;margin:0;filter:none;overflow:visible;stroke:none;fill:#F4F4F6}
-.prmark .cut{fill:#000;opacity:.6}.prmark .half{fill:var(--red)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark{display:block!important;width:72%;height:74%;margin:0;filter:none;overflow:visible;stroke:none}
+.prlow{fill:#000;opacity:.75}.prtop{fill:#74747F}.prface{fill:#3E3E48}.prseat{fill:#121216}.prdot{fill:var(--red)}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#F4F4F7 58%,#D9D9E1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A,0 5px 0 #5C5C67,0 9px 7px -1px rgba(14,14,26,.55)!important}
 /* Greek: slate cards, a step above the black glaze of the room */
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs .bk{--tile:#33414E;--glaze:#33414E}

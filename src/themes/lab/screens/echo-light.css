@@ -15,4 +15,4 @@ html.lay-d:not([data-x]) #stage.spdeal .flap{--h:min(100cqh - 34px,114vw);width:
 }
 html:not([data-skin="greek"]) #stage#stage#stage>.qbox:has(>.dig)>.say.say{background:none!important;box-shadow:none!important}
 @media (max-width:699px) and (min-height:621px){html.lay-d:not([data-x]) .gwrap:has(.modes):not(.going) #stage#stage#stage>.qbox:has(>.dig){margin-top:calc(-8px + var(--room-lip))}}
-@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage{--eas:.81}html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage{--eas:.73}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";flex:none;height:16px}html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
