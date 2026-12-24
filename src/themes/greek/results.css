@@ -45,7 +45,7 @@ html[data-skin]:not(#x) .rnext{all:unset;--slab:#338527;--slabe:#225C19;--mark:#
 html[data-skin]:not(#x) .rpage:is(.isbest) .rnext,html[data-skin]:not(#x) .rnext.rsix{--slab:var(--c-tile);--slabe:var(--c-edge);--mark:var(--c-tacc);--soft:var(--c-tile-mute)}
 html[data-skin]:not(#x) .rnext:active{filter:brightness(.93)}
 html[data-skin]:not(#x) .rnext>*{--red:var(--mark);--red-hi:var(--mark);--panel:var(--slab)}
-html[data-skin]:not(#x) .rnext{--hero-acc:#1F5FB8}html[data-skin]:not(#x) .rpage.isbest .rnext{--hero-acc:#5DB845}
+
 html[data-skin]:not(#x) .rnext:has(.hart){padding-left:120px}
 html[data-skin]:not(#x) .rnext .hart{position:absolute;left:-10px;top:2px;width:114px;height:calc(100% - 7px);overflow:visible;clip-path:inset(-2px -20px 0 10px);pointer-events:none}
 html[data-skin]:not(#x) .rnext .gico{width:56px;height:56px;flex:none;color:#fff}

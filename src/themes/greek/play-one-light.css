@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: the one rule for every game. The scenery behind is painted flat. Whatever you tap or move is a solid thing in one light from the upper left, with one thin line of
-   ink round it (--ol). Black pottery (play-vase.css) is only for words: a question, a rule, a count. Things lie on stone: the walls of Rotation and Matrix are the
-   marble of Cube Fold (--field), and the bed under the keys and boards is one pale stone (--stone) in the terracotta rim. By night the stone is dark (play-materials.css). Listed by play.css, last.
+   ink round it (--ol). The question of Rotation, Cube Fold, Matrix and Ink stands on black vase glaze (play-vase.css), so its shapes pop; the bed under the answers and the boards
+   is one pale stone (--stone) in the terracotta rim. By night the stone is dark (play-materials.css). Listed by play.css, last.
 */
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #1F2A36;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #1F2A36}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #0A0806;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #0A0806}
@@ -12,22 +12,6 @@ html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.opts,.inkbtns,.vopts:not(.odd),.mbox,.sd)){--ty-bg:var(--stone);--rest-bg:linear-gradient(#ADA18A,#ADA18A);--rest-sh:inset 0 3px 0 #857A63;--rest-ink:#3F3828;--dug-bg:linear-gradient(#ADA18A,#ADA18A);--dug-sh:inset 0 4px 0 #857A63;--off-sh:inset 0 0 0 1.5px #8F846D}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.opts,.inkbtns,.vopts:not(.odd),.mbox,.sd)){--rest-bg:linear-gradient(#1A1713,#1A1713);--rest-sh:inset 0 3px 0 #0C0A08;--rest-ink:#A79E8E;--dug-bg:linear-gradient(#1A1713,#1A1713);--dug-sh:inset 0 4px 0 #0C0A08;--off-sh:inset 0 0 0 1.5px #5A5145}
 }
-/* ---- Rotation: the clay disc hangs on the marble wall of Cube Fold ---- */
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rot.rot{--ni:var(--ms-vein),var(--field);--say-ink:#1F2A36}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rot.rot{--say-ink:#F6F1E6}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rot>.rtgt::after{content:none!important}
-/* ---- Matrix: the blocks lie in the same marble, the missing one is a deep seat ---- */
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage.stage:has(>.mxbox){--gr:var(--field);--gr-lo:#A2967E;--gr-deep:#9C917B}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage.stage:has(>.mxbox){--gr-lo:#211D18;--gr-deep:#1A1713}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.qbox.mxbox.mxbox{--q:#1F2A36;--say-ink:#1F2A36;--q-soft:#3C3A33;--q-ok:#1F6614;--lime:#1F6614}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.qbox.mxbox.mxbox{--q:#F6F1E6;--say-ink:#F6F1E6;--q-soft:#D3CCBE;--q-ok:#8BE06C;--lime:#8BE06C}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 2px 0 #FFFEFA,inset -2px -2px 0 #E2D9C7,0 5px 0 var(--kc1),var(--ol),0 5.5px 0 1.25px #1F2A36!important}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 2px 0 #6B645A,0 5px 0 var(--kc1),var(--ol),0 5.5px 0 1.25px #0A0806!important}
-/* the proof under a row: a track cut into the marble, its tags tied by a dark line */
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .mxtrack:not(:nth-child(12)){--ws:#8C8069}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .mxtrack:not(.lit)>i{background:rgba(110,100,79,.26)}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .mxtrack:not(:nth-child(12)){--ws:#D9CFBA}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .mxbox .mxtrack:not(.lit)>i{background:rgba(255,255,255,.12)}
 /* Word Logic: the seat of a word that went up is the same pale hollow as in the other games */
 html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.vopts:not(.odd){--ak-seat:#ADA18A;--ak-seat-sh:inset 0 4px 0 #857A63}
 /* ---- the board games: board and keys lie in one bed of stone; the black lip above them holds the words ---- */
@@ -55,11 +39,6 @@ html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{--floor:#8E836B;--deep:#6E644F;--lip:rgba(255,255,255,.5);--seat:rgba(40,20,8,.5)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{--floor:#15120E;--deep:#000;--lip:rgba(255,255,255,.12)}
 }
-/* Rotation's run: five studs in the wall under the disc, green when lit */
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rotrun{--lr:14px}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rotrun i::after{background:#CFC5B0;box-shadow:0 0 0 1.25px #6E644F}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rotrun i::after{background:#7A7264;box-shadow:0 0 0 1.25px #0A0806}
-html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .rotrun i.on::after{background:#58B841;box-shadow:0 0 0 1.25px #1D4E14}
 /* by night the keys are a step lighter than their bed, so none looks switched off */
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n){--key-bg:linear-gradient(#5C554B,#5C554B);--ks:inset 0 2px 0 #8C8272,inset -2px 0 0 #4A443C,inset 0 -2px 0 #4A443C;--tool-bg:linear-gradient(#3F3931,#3F3931);--ts:inset 0 2px 0 #655C50}
 /* short phones: a smaller question mark and a thinner shade, so the seat holds it whole */

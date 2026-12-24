@@ -1,23 +1,27 @@
 /* ABOUT THIS FILE
-   Greek theme: Today's five small tiles. One still to play is a raised green slab with the game's object standing on it (heroArt() in clay, marble,
-   blue and gold); a finished one is the same green lying flat on a pale stone foot (its name), its object and today's score in a large gold wreath.
+   Greek theme: Today's five small tiles. One still to play is a raised bright green slab with the game's object standing on it (heroArt() in clay, marble,
+   blue and gold), your best cut into its dark front; a finished one is a deeper green lying flat on a pale stone foot (its name), its object and today's score in a large gold wreath.
    With all six done they are green again. Placing of the slab itself: frieze.css, which lists this file.
 */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk>.gart{--hero-acc:#1F5FB8}
 /* to play: a high slab with a bright top edge, a thick front and a shadow on the page */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){--c-tile:#58B841;--c-hi:#C6F2B2;box-shadow:inset 0 3px 0 var(--c-hi),inset 0 -8px 0 var(--c-edge),0 3px 0 #2A6419,0 7px 0 -1px rgba(24,40,20,.24),0 10px 8px -3px rgba(24,40,20,.45)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){--c-tile:#5EC445;--c-hi:#D3F8C2;--c-edge:#2C6E1D;--front:27px;box-shadow:inset 0 3px 0 var(--c-hi),inset 0 calc(-1*var(--front)) 0 var(--c-edge),0 3px 0 #2A6419,0 7px 0 -1px rgba(24,40,20,.24),0 10px 8px -3px rgba(24,40,20,.45)!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x.six .pk:nth-child(n){box-shadow:inset 0 -5px 0 var(--c-edge),0 3px 3px -1px rgba(24,40,20,.34)!important}
+/* the front of the slab is tall enough to carry your best score, cream on dark green, where it is easy to read */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){padding-bottom:0!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x:not(.six) .pk:not(.done):nth-child(n) .pst{flex:none;height:var(--front);margin:7px 0 0!important;font:600 16px/26px var(--f-body)!important;color:#fff!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x:not(.six) .pk.nx:nth-child(n){--front:34px}
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x:not(.six) .pk.nx:nth-child(n) .pst{margin-top:10px!important;font:600 17px/33px var(--f-body)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x:not(.six) .pk.nx:nth-child(n) .pcat{font-weight:700!important;color:#fff!important;text-shadow:0 1px 0 #2A6419}
 /* the object takes all the room above the words, in front of the key band, and is cut off by the slab's edges */
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart{flex:1 1 0;position:relative;box-sizing:border-box;width:calc(100% + 24px);min-height:0;height:auto;margin:-12px -12px 3px;overflow:hidden;pointer-events:none}
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px 12px 0 8px!important;transform:none!important;width:calc(100% - 20px)!important;height:calc(100% - 5px)!important;overflow:visible;-webkit-mask:none;mask:none}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:not(.nx):is([data-g="nback"],[data-g="sequence"])>.gart{--hero-acc:#E9B843}
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
 /* finished: the same bright green (Dylan's choice), lying flat on a pale stone foot that carries the name. A gold wreath fills the green; in it stands the game's
    object, with today's score under it. The wreath and the foot tell it from an open one, never a pale field */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#1F2A36;padding:0!important;align-items:center;text-align:center;color:#fff!important;overflow:hidden!important;background:var(--gk-laurel) 50% 3px/auto calc(100% - 30px) no-repeat,#58B841!important;box-shadow:none!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#1F2A36;padding:0!important;align-items:center;text-align:center;color:#fff!important;overflow:hidden!important;background:var(--gk-laurel) 50% 3px/auto calc(100% - 30px) no-repeat,#48A535!important;box-shadow:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.ok,.pcat){display:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile.svg}}")}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:1 1 0!important;width:58px!important;min-height:0;height:auto!important;margin:13px 0 0!important;overflow:visible!important}

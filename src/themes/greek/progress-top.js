@@ -9,9 +9,12 @@
   const before = renderProgress;
   // under a column: the middle of the last five rounds of the game its skill is judged by, and the verdict, all worked out as in
   // Lab's lanes (pages/progress/skill-lanes.js). The game and the middle of the rounds before come on a tap (plaque)
-  const told = {}, high = {}; // high = how tall a column is, 0 to 1; .5 is your usual score; null = no usual score yet
-  // while a score is your usual one its column ends near the line; leaning up or down it stands a little off it; clearly moved, it stands far above or below (r.at and vdLean() in pages/progress/verdicts.js)
-  const tall = r => { const s = Math.sign(r.at), far = Math.abs(r.at); return .5 + s * (far >= 1 ? .3 + .2 * Math.min(1, (far - 1) / .7) : vdLean(r) ? .16 : .14 * far); };
+  const told = {}, high = {}; // high = how tall a column is, 0 to 1; USUAL is your usual score; null = no usual score yet
+  const USUAL = .42;
+  // The rule for a height, from r.at (how far the last five rounds stand from your usual, 1 = the edge of your normal range; pages/progress/verdicts.js):
+  // inside the range a column ends close to the line, at most .12 off it, so ordinary ups and downs look ordinary; past the edge it stands at least .4 off, and up to .56 at
+  // 1.7 times the range. Below the line there is less room, so the same steps are .72 as long. The order of two scores is never changed
+  const tall = r => { const s = Math.sign(r.at), far = Math.abs(r.at), off = far >= 1 ? .4 + .16 * Math.min(1, (far - 1) / .7) : vdLean(r) ? .12 : .1 * far; return USUAL + s * off * (s < 0 ? .72 : 1); };
   function underColumn(a, rs) {
     const k = a.getAttribute("href").replace("#prog-", ""), r = skillLead(rs.filter(r => r.g.cat === k)), em = a.querySelector("em"), skill = CATS.find(c => c.k === k).name; if (!em) return;
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; high[k] = null; told[k] = `<b>${skill}</b><span>Not played yet</span>`; return; }
