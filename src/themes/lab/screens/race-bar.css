@@ -16,9 +16,9 @@ html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
 .racebar u::after{content:"";position:absolute;left:0;top:0;width:3px;height:12px;border-radius:1.5px;background:var(--ink)}
 .racebar.over u::after{opacity:.4}
-/* its words stand under the bar, to the right of the mark, and to the left of it once it is far along */
-.racebar.bytime s{bottom:-20px}.racebar em{position:absolute;left:9px;top:10px;font:600 13px/14px var(--f-body);font-style:normal;color:var(--ink);white-space:nowrap}.racebar.late em{left:auto;right:calc(100% + 5px)}
-.racebar.bytime u::after{height:20px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar.bytime{margin-bottom:10px}
+/* its name, with the same mark in front of it, stands at the right end of the line above, where your best stood until you began (live-line.css) */
+.racebar em{position:absolute;right:0;bottom:12px;display:flex;align-items:center;gap:6px;font:500 15px/24px var(--f-body);font-style:normal;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .16s}.gwrap.rdgo .racebar em{opacity:1}
+.racebar em::before{content:"";width:3px;height:12px;border-radius:1.5px;background:var(--ink)}
 /* points: this bar stands in for the time bar, the clock above says the time */
 html.lay-d[data-scr="game"]:not([data-x]) #stage#stage:has(>.racebar)>.timerbar{display:none}
 }
