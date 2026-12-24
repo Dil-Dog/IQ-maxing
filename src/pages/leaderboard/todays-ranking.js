@@ -55,7 +55,7 @@
       box.innerHTML = lead(dayLead(list), "Average finish over the six games" + (dayGap(list) && ", " + dayGap(list)))
         + `<div class="podbox"></div>${nextStep(list, picks)}${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
       RowArt.scan();
-      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "" })), on.name) + tdBase(on, picks); RowArt.scan(); toCatch(); };
+      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "", avg: true })), on.name) + tdBase(on, picks); RowArt.scan(); toCatch(); };
       // in your own six the game of the key below (next-step.js) is lit
       const toCatch = () => { const key = box.querySelector(".lbstep"); if (key && on.me) pb.querySelector(`[data-of="${key.dataset.play}"]`)?.classList.add("catch"); };
       draw();

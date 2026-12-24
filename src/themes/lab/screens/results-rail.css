@@ -15,11 +15,10 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .rsay{ma
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--sh:40px}}
 /* this round, smaller than after a new best */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsnow{width:16px;height:16px;margin:-8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord :is(.rsw,.rsw b){font-size:13px;line-height:16px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsw b{display:inline}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rslv{display:none}
-/* the line of rounds is the second thing on the page: dark and thick enough to read at arm's length. Where the dial has the words (.rpdial) it takes the whole width, the red mark at the screen's edge */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#4A4A54}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#C9C9D2}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsp path{stroke-width:2.75}
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rsord .rsw{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rsord.urng{--gut:0px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rsord .rsl{margin-right:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rsord :is(.rsu,.rsbl){right:-10px}}
-/* on a short phone the dial has no words, so the line keeps them; the scores stand in the sentence above */
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rswn{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpdial .rsord.urng{--gut:60px}}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rslv{display:none}}
+/* the line of rounds is quiet; its end, this round, is the strong mark. The best and the usual range have their numbers at the right edge, as after a new best */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#6E6E7A}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#A6A6AF}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsp path{stroke-width:1.75}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--gut:74px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.rswide{--gut:106px}
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsw{font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsw b{display:block;font-size:13px;line-height:16px}}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--gut:88px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.rswide{--gut:150px}}

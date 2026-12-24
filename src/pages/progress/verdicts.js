@@ -60,13 +60,13 @@ function lanePlace(g, v, band, more) {
 }
 // where score v is: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
 const laneSide = (g, v, band) => { const n = laneNums(g, v, band); return n.x > n.hi ? 1 : n.x < n.lo ? -1 : 0; };
-// a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; past the range without it is "so far", because five rounds can do that by luck
-const laneWord = (r, side) => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["Down so far", "Usual", "Up so far"][side + 1];
+// a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; past the range without it is "a bit", because five rounds can do that by luck
+const laneWord = (r, side) => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["A bit below usual", "Usual", "A bit above usual"][side + 1];
 // what that means, in one sentence: said when a lane is opened. r = vdOf()
 function vdMeans(r, side) {
   if (r.v === "up") return `Clearly up: your last five rounds beat the ${r.n} before them by more than luck would explain.`;
   if (r.v === "down") return `Clearly down: your last five rounds fell below the ${r.n} before them by more than bad luck would explain.`;
-  return side ? `${side > 0 ? "Up" : "Down"} so far: ${side > 0 ? "better" : "worse"} than usual, but five rounds can still do that by luck. More rounds will tell.` : "Usual: your last five rounds are inside your normal ups and downs.";
+  return side ? `A bit ${side > 0 ? "above" : "below"} usual. Five rounds can still do that by luck, so more rounds will tell.` : "Usual: your last five rounds are inside your normal ups and downs.";
 }
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game
