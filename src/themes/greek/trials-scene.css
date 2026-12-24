@@ -11,12 +11,19 @@ html[data-skin]:not(#x)[data-gktod="night"]{--sky:#0B1532,#152449 50%,#1C3160;--
 html[data-skin]:not(#x):not(#y) .trc{--red:var(--c-tacc);--tile-muted:#E6E4EA;border:0!important;background:linear-gradient(var(--sky))!important;box-shadow:0 4px 0 var(--vz-low)!important}
 html[data-skin]:not(#x):not(#y) .trc::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--vz-rim);pointer-events:none}
 /* the wreath and two clouds */
-html[data-skin]:not(#x):not(#y) .trc .gap{width:100%!important;margin-left:0!important;aspect-ratio:361/126;background:none}
+html[data-skin]:not(#x):not(#y) .trc .gap{width:100%!important;margin-left:0!important;aspect-ratio:361/120;background:none}
 html[data-skin]:not(#x):not(#y) .trc .gap::before{content:"";position:absolute;inset:0;background:var(--cloud);-webkit-mask:var(--clouds) 50% 0/100% auto no-repeat;mask:var(--clouds) 50% 0/100% auto no-repeat;--clouds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 196'%3E%3Cg%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3Cg transform='translate(347 28) scale(-.8 .8)'%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3C/svg%3E")}
-html[data-skin]:not(#x):not(#y) .trc .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}");width:auto;height:112%;top:-13%;left:50%;transform:translateX(-50%)}
+html[data-skin]:not(#x):not(#y) .trc .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}");width:auto;height:120%;top:-14%;left:50%;transform:translateX(-50%)}
 html[data-skin][data-gktod="night"]:not(#x):not(#y) .trc .gap img{filter:brightness(.86) saturate(.9)}
 html[data-skin]:not(#x):not(#y) .trc .tin{position:relative;gap:16px;padding:10px 20px 16px}
 html[data-skin]:not(#x):not(#y) .trc .tsay{text-shadow:0 1px 0 rgba(16,24,58,.35)}
+/* what the wreath is for: it holds the trial's number in gold, and the title and its line stand centered under it. The stair starts lower, so the line clears the temple */
+html[data-skin]:not(#x):not(#y) .trc .gap .gm{display:grid;justify-items:center;align-content:center;gap:1px;inset:0 0 15%;width:auto;height:auto;background:none}
+html[data-skin]:not(#x):not(#y) .trc .gap .gm::before{content:"Trial" / "";position:static;width:auto;height:auto;background:none;font:600 15px/18px var(--f-body);color:#fff}
+html[data-skin]:not(#x):not(#y) .trc .gap .gm::after{content:"I" / "";position:static;width:auto;height:auto;background:none;font:900 40px/36px "Cinzel",Georgia,serif;color:#F6CB57;text-shadow:0 3px 0 #8A5C10}
+html[data-skin]:not(#x):not(#y) .trc h3{text-align:center}
+html[data-skin]:not(#x):not(#y) .trc.done .tsay:has(+.tpath){max-width:none;min-height:88px;margin:-8px -8px 0;text-align:center;text-wrap:balance}
+html[data-skin]:not(#x):not(#y) .trc.done .tsay+.tpath.summit{margin-top:calc(min(100vw - 32px,640px)*-.166)}
 /* the hills and the light over them, behind the stair */
 html[data-skin]:not(#x):not(#y) .tpath{--fr2:#6E6A78}
 html[data-skin]:not(#x):not(#y) .trc .tpath.summit::before{content:"";position:absolute;inset:34% 0 0;background:var(--hills) 0 100%/100% 76% no-repeat,linear-gradient(var(--dawn) 50%)}
@@ -34,7 +41,7 @@ html[data-skin]:not(#x)[data-gktod="dusk"]{--sf1:#FFF0E4;--sf2:#EFD8CB;--sf3:#DA
 html[data-skin]:not(#x)[data-gktod="night"]{--sf1:#D3D8E2;--sf2:#AEB6C6;--sf3:#939DB1;--sf4:#6C7790;--sf5:#434E68;--sfr:#4A5570}
 html:root .sf1{fill:var(--sf1)}html:root .sf2{fill:var(--sf2)}html:root .sf3{fill:var(--sf3)}html:root .sf4{fill:var(--sf4)}html:root .sf5{fill:var(--sf5)}html:root .sfr{fill:var(--sfr)}
 /* the keys, on the pottery */
-html[data-skin]:not(#x):not(#y) .trc .tpath.summit~*{position:relative;z-index:2}html[data-skin]:not(#x):not(#y) .trc .tpath.summit+*{margin-top:25px}
+html[data-skin]:not(#x):not(#y) .trc .tpath.summit~*{position:relative;z-index:2}html[data-skin]:not(#x):not(#y) .trc .tpath.summit+*{margin-top:22px}
 html[data-skin]:not(#x):not(#y) .trc .start{border-radius:12px}html[data-skin]:not(#x):not(#y) .trc .start:not(.again){background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
 html[data-skin]:not(#x):not(#y) .trc .pv{z-index:2;margin-bottom:5px;border-top:1px solid color-mix(in srgb,var(--vz-rim) 55%,transparent);background:var(--vz)}
 html[data-skin]:not(#x):not(#y) .trc .pv .tp{box-shadow:0 0 0 2px #F4F4F6,0 0 0 4px var(--vz-rim)}
@@ -49,3 +56,5 @@ html[data-skin]:not(#x):not(#y):not(#z) .trghost{background:var(--vz-lo);box-sha
 /* the medals are flat, like the scenery they stand in: two tones of gold with a slanted edge between them, a hard rim and a hard shade on the step */
 html[data-skin="greek"]:not(#x):not(#y) .tpath.summit li.ok .coin{background:linear-gradient(110deg,#F0CB6C 54%,#DDAE43 54%);box-shadow:inset 0 0 0 1.500px #F9E3A1,inset 0 0 0 3px #B98529,0 3px 0 #8A6220}
 html[data-skin="greek"]:not(#x):not(#y) .tpath.summit .coin::before{display:none}
+/* a short phone: the wreath is small, so it holds the numeral alone */
+@media (max-height:740px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .trc .gap .gm::before{content:none}html[data-skin]:not(#x):not(#y) .trc .gap .gm::after{font-size:28px;line-height:26px;text-shadow:0 2px 0 #8A5C10}html[data-skin]:not(#x):not(#y) .trc.done .tsay:has(+.tpath){margin-top:0}}
