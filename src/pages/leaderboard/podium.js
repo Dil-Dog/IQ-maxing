@@ -17,7 +17,7 @@
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
   // what the numbers under the names are, in the same words as for a single game
-  const DAY_MEAN = "The numbers are average places over the six.";
+  const DAY_MEAN = "Average place, lower is better.";
   // your place in today's six, from the numbers on the page. Below the podium also how far the next player is
   function dayLead(list) {
     const one = x => x.toFixed(1), i = list.findIndex(p => p.me && p.done), up = list.filter(p => p.done);
