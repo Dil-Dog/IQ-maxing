@@ -14,7 +14,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say>.ans-why{min-width
 /* while you read it the rest steps back: the keys that had no part in the answer grow pale (a reason is there when .ans-why has its hidden verdict) */
 .stage :is(.opts,.ropts,.fopts)>button,.stage .kform .kpad{transition:opacity .2s}
 html .stage:has(.ans-why>u) :is(.opts,.ropts,.fopts)>button:not(.ok,.no,.rvl){opacity:.58}
-html .stage:has(.ans-why>u) .kform .kpad{opacity:.58}
+html .stage:has(.ans-why>u) .kform .kpad{opacity:var(--pad-off)}
 /* the verdict in words is for a screen reader: the mark says it to the eye */
 .ans-why>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a second, quiet line: what you typed */

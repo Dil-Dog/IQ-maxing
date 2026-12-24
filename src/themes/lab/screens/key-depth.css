@@ -10,6 +10,10 @@ html[data-theme="dark"]:not([data-skin="greek"]){--k-hi:rgba(255,255,255,.3);--k
 html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:6px;--ksink:5px;--key-edge:#CFCFD8;--key-tile:linear-gradient(#FFF 30%,#F3F3F6);--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.95)),linear-gradient(#E9E9EF,#F9F9FB)}
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--key-edge:#1B1B20;--key-tile:linear-gradient(#464651,#34343D);--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.055)),linear-gradient(#36363F,#42424C)}
 html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--ksink:3px}
+/* the number pads by night (Quick Math, Series, Digit Span): clearly lighter than the machine they sit in, with a bright upper edge, so a key you can press never looks switched off;
+   while an answer is shown they go far down (--pad-off) */
+html{--pad-off:.58}html[data-theme="dark"]:not([data-skin="greek"]){--pad-off:.36}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage.stage:not(:has(.cc,.les,.result)) .kform.kform{--k-hi:rgba(255,255,255,.75);--k-lip:#4A4A55;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#868692,#757581);--tool-bg:linear-gradient(#565661,#494953);--t-hi:rgba(255,255,255,.42);--t-lip:#34343C;--t-side:#1B1B20;--t-foot:#000}
 @media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--ksink:3px}}
 /* Sudoku's number keys by night: two steps lighter than the case, with a crisp upper edge */
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) .pad:not(.cpad){--k-hi:rgba(255,255,255,.5);--k-lip:#3A3A44;--key-edge:#2A2A32;--k-side:#2B2B33;--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.06)),linear-gradient(#50505C,#5C5C69)}
