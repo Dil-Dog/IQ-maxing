@@ -20,7 +20,7 @@ html[data-skin="greek"] .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-rev
 .mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:linear-gradient(#46464F,#383841);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #1F1F24;color:#E4E4EA;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
 .mtrail i svg{width:11px;height:11px;color:#4AD494}.mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230;color:#FFF}.mtrail i:first-child svg{color:#FFF}
 html[data-skin="greek"] .mtrail i{background:#4A5C6E;box-shadow:0 4px 0 #2E1910;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mbox)>.kform .kpad button{height:clamp(44px,calc((100dvh - 500px)/5.4),66px)!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mbox)>.kform .kpad button{height:clamp(44px,calc((100dvh - 456px)/5.4),76px)!important}
 }
 /* the run counter clear of the housing's edge */
 @media (max-width:699px) and (max-height:740px){html:not([data-skin="greek"]) .mbox>.combo{margin-top:3px}}

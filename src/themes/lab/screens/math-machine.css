@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Quick Math in the Lab look: the machine's body. One piece of graphite from the words down to Skip, in the metal of the padlock of Series
+   Quick Math in the Lab look: the machine's body. One piece of graphite from the words and Skip down to the last key, in the metal of the padlock of Series
    (--lb-*, series-lock.css); the white keys are let into it and the two drums (math-drum.css) lie across it. Listed by math-drum.css.
 */
 html:not([data-skin="greek"]) .stage>.mbox{--mc-ink:#F4F4F6;--say-ink:#F4F4F6;--mc-soft:#C9C9D2;--q-ok:#5AD79C;--q-no:#FF8E92;--qm-top:#41414B;--qm-mid:#2A2A32;--qm-low:#1B1B20;--qm-hi:#8E8E9A;--qm-side:#0A0A0C;--qm-foot:#000}
@@ -16,17 +16,28 @@ html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform.keytray.keytray{--tray-b
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:10px;margin-inline:-8px;padding-top:4px;padding-bottom:14px;border-radius:0 0 26px 26px}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--kg:8px}
 }
-/* Skip: a small, low key in the machine's own metal, not as heavy as the numbers. The numbers take the room it leaves */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip.qmskip{display:flex;justify-content:center}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{position:relative;flex:none;width:104px;height:34px;min-height:34px!important;margin:3px 0 0;padding:0;border:0;border-radius:8px!important;background:var(--sk-bg,rgba(0,0,0,.16))!important;box-shadow:var(--sk-sh,inset 0 0 0 1px rgba(255,255,255,.2))!important;font-size:15px;font-weight:600}
-html:not([data-skin="greek"]) .qmskip{--sk-bg:linear-gradient(#3A3A44,#31313A);--sk-sh:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #0A0A0C}
+/* Skip: a key of the machine's own metal at the right end of the strip, beside the question it skips; the number keys have all the room below */
+.mbox>.qmskip{position:absolute;display:flex;z-index:4;top:calc(var(--sy) + (var(--voice) - var(--skh,40px))/2);right:calc(var(--sx) + 10px)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn{position:relative;width:74px;height:var(--skh,40px);min-height:0!important;margin:0;padding:0;border:0;border-radius:9px!important;background:var(--sk-bg)!important;box-shadow:var(--sk-sh)!important;color:var(--sk-ink,#FFF)!important;text-shadow:none!important;font:700 16px/1 var(--f-body);letter-spacing:0}
+html{--sk-bg:linear-gradient(#62626D,#4F4F5A);--sk-sh:inset 0 1.5px 0 rgba(255,255,255,.36),0 3px 0 #17171B}html[data-skin="greek"]{--sk-bg:linear-gradient(#5E3A1C,#5E3A1C);--sk-sh:inset 0 2px 0 #8A6038,0 3px 0 #2B1A0C;--sk-ink:#FBF1DE}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn:active{transform:translateY(2px)!important}
 /* the keys are pale from the wrong answer to the next sum */
 html .stage:has(>.mbox>.say.told) .kform .kpad{opacity:var(--pad-off)}
 /* what a finger can hit is larger than the key */
-.qmskip>.btn::after{content:"";position:absolute;inset:-5px -16px}
-html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#C9C9D2!important}
-@media (min-width:700px){html:not([data-skin="greek"]) .qmskip.qmskip{--sk-bg:var(--key-bg);--sk-sh:var(--key-sh)}html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:var(--ink)!important}}
-html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#E4DCCB!important;text-shadow:none!important}
-html[data-scr="game"]:not(#m) .stage .kform>.qmskip>.btn:active{transform:translateY(2px)}
+.qmskip>.btn::after{content:"";position:absolute;inset:-6px -8px}
+.stage .qmskip{transition:opacity .2s}html .stage:has(>.mbox>.say.told) .qmskip{opacity:var(--pad-off)}
+/* the run, left of Skip: a round steel stamp with what a right answer counts now (as Greek's coin), and beside it five steps that fill from below */
+html .mbox.qbox>.say{padding-right:92px}html .mbox.qbox:has(>.combo.on)>.say:not(.told){padding-right:164px}
+html:not([data-skin="greek"]) .mbox>.combo.combo{--cd:46px;--cbu:0;margin:0;top:calc((var(--voice) - var(--cd))/2);right:96px;width:auto;grid-template-columns:var(--cd) 11px;gap:0 6px;align-items:center}
+html:not([data-skin="greek"]) .mbox>.combo>span{display:flex;flex-direction:column-reverse;gap:3px;height:calc(var(--cd) - 6px)}
+html:not([data-skin="greek"]) .mbox>.combo.combo i{flex:1;height:auto}
+html:not([data-skin="greek"]) .mbox>.combo.combo b{width:var(--cd);height:var(--cd);border-radius:50%;background:linear-gradient(#F6F6F8,#B4B4C0);box-shadow:inset 0 0 0 1.5px #FFF,inset 0 0 0 4px #A2A2AE,inset 0 0 0 5px #6E6E7A,0 3px 0 #5E5E69,0 4px 0 #0A0A0C}
+html:not([data-skin="greek"]) .mbox>.combo b::after{content:none}
+html:not([data-skin="greek"]) .mbox>.combo u{display:grid;place-content:center;justify-items:center;background:none;font-size:21px;line-height:18px;text-shadow:0 1px 0 #FFF}
+html:not([data-skin="greek"]) .mbox>.combo u small{margin:0;font:700 12px/11px var(--f-body)}
+/* wrong: no run, so its room belongs to the sum */
+.mbox:has(>.say.told)>.combo{visibility:hidden}
+@media (max-height:740px){html{--skh:38px}}
+@media (max-width:699px) and (max-height:620px){html{--skh:30px}.qmskip>.btn::after{inset:-7px -8px}html:not([data-skin="greek"]) .mbox>.combo.combo{--cd:36px}html:not([data-skin="greek"]) .mbox>.combo.combo u{font-size:17px!important;line-height:14px!important}html:not([data-skin="greek"]) .mbox>.combo.combo u small{font-size:11px;line-height:10px}}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:8px;--kg:5px;padding-bottom:9px;margin-inline:-6px;border-radius:0 0 20px 20px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.mbox{border-radius:20px 20px 0 0!important}}
 @media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les))>.mbox{box-shadow:var(--lb-sh)!important}html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform{--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26)}}

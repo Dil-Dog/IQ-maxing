@@ -32,9 +32,8 @@ html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
 /* after a miss (both looks): what you typed, small and struck through, beside the right answer */
-.mbox>.say.told>span{opacity:.5}.mbox>.combo>b{z-index:1}.aslot.shown{overflow:hidden}
-/* while it stands there the drums are a tone darker, like the keys: only the two numbers are bright */
-html:not([data-skin="greek"]) .mbox:has(>.say.told){--ring:#DBDBE1}html[data-theme="dark"]:not([data-skin="greek"]) .mbox:has(>.say.told){--ring:#C9C9D0}
+/* the strip says the whole sum, large */
+html[data-scr="game"] .stage .mbox>.say.told>span{font:800 23px/26px var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.mbox>.combo>b{z-index:1}.aslot.shown{overflow:hidden}
 html[data-skin="greek"] .ansl>.aslot.shown{padding-left:64px}
 .aslot.shown{gap:.26em;--qm-no:#C4161E}.qmine{flex:none;position:relative;font-size:.5em;text-decoration:none;color:var(--qm-no)}.aslot:has(.qmine) .mans{font-size:.92em}
 .qmine::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--qm-no);transform:rotate(-14deg);box-shadow:0 0 0 .035em var(--ring,var(--wx-lo))}html[data-skin="greek"] .aslot.shown{--qm-no:#8E1B12}html[data-skin="greek"][data-theme="dark"] .aslot.shown{--qm-no:#6E0F08}
