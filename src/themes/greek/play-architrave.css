@@ -18,7 +18,10 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x) .sign{--ink-
 --l1:#F0CD92;--l2:#CB9A58;--l3:#A87638;--ls:#5C3A14;--ls2:#2B1805;--lt:#FFE9BF;--cast:rgba(0,0,0,.55);--print:#483C27;--print-lo:#2A2214;--print-hi:#7A6846;--on1:#E2B877;--on2:#A87638;--on3:#6A4319;--on4:#2B1805;--halo:rgba(0,0,0,.5)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="win"]{--on1:#2F8A22;--on2:#E9BF57;--on3:#B98A2C;--on4:#7A5514;--halo:rgba(47,122,34,.4)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="bad"]{--on1:#B0362C;--on2:#7E241C;--on3:#5E1811;--on4:#44100B;--halo:rgba(120,30,20,.35)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--on1:#2F7A22}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--on1:#1F5E14}
+/* told, not earned: a thick dark green outline round pale stone */
+html[data-skin="greek"][data-scr="game"]:not(#x) .sign{--told:#1F5E14}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x) .sign{--told:#8FE46B}
+html[data-skin="greek"] .sign .sign-frame .told b,html[data-skin="greek"] .sign[data-is="skip"] .sign-frame b{color:var(--ma-hi);-webkit-text-stroke:8px var(--told)}html[data-skin="greek"][data-theme="dark"] .sign .sign-frame .told b,html[data-skin="greek"][data-theme="dark"] .sign[data-is="skip"] .sign-frame b{color:var(--rec)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .sign[data-is="win"]{--on1:#7ED957}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .sign[data-is="bad"]{--on1:#F0776A}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .sign[data-is="skip"]{--on1:#7ED957}

@@ -13,8 +13,8 @@
   sky(); setInterval(sky, 300000); document.addEventListener("visibilitychange", () => { if (!document.hidden) sky(); });
 
   /* small art */
-  const CROWN = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="${c[0]}">${[0, 1, 2, 3, 4].map(i => { const a = 222 - i * 24, r = 13, x = 16 + r * Math.cos(a * Math.PI / 180), y = 16.5 - r * Math.sin(a * Math.PI / 180);
-      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.9" ry="3.7" transform="rotate(${(90 - a + 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(32 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="1.9" ry="3.7" transform="rotate(${(-(90 - a + 20)).toFixed(0)} ${(32 - x).toFixed(1)} ${y.toFixed(1)})" fill="${c[1]}"/>`; }).join("")}</g>
+  const CROWN = c => `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="${c[0]}">${[0, 1, 2, 3, 4].map(i => { const a = 222 - i * 24, r = 13.2, x = 16 + 1.1 * r * Math.cos(a * Math.PI / 180), y = 16.5 - r * Math.sin(a * Math.PI / 180);
+      return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.8" ry="3.500" transform="rotate(${(90 - a + 20).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(32 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="1.8" ry="3.500" transform="rotate(${(-(90 - a + 20)).toFixed(0)} ${(32 - x).toFixed(1)} ${y.toFixed(1)})" fill="${c[1]}"/>`; }).join("")}</g>
       <path d="M11 28.6c2.600 1.200 7.400 1.200 10 0" stroke="${c[1]}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
   const MET = { 1: ["#E2B24A", "#B8862B"], 2: ["#C9CCD2", "#9EA3AC"], 3: ["#C98A55", "#9C6436"] };
   // a column lit from above and from the left: six flutes round a drum, a capital with a lit top, a round foot
