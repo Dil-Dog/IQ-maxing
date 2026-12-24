@@ -24,12 +24,16 @@ function polyEdge(cs) {
   }
   return loops;
 }
+// the outline as one path with softly rounded corners. gap: how far it lies inside the squares; P writes a place
+function polyBody(cs, P, gap = .012, r = .11) {
+  return polyEdge(cs).map(l => l.map((c, i) => { const x = c.x - (c.py + c.dy) * gap, y = c.y + (c.px + c.dx) * gap; return `${i ? "L" : "M"}${P(x - c.px * r, y - c.py * r)}Q${P(x, y)} ${P(x + c.dx * r, y + c.dy * r)}`; }).join("") + "Z").join("");
+}
 function polySVG(cs, s, a = 0, id = "t") {
   const [cx, cy] = polyMid(cs, a), t = a * Math.PI / 180, S = Math.sin(t), C = Math.cos(t), f = v => v.toFixed(2), P = (x, y) => f((x - cx) * s) + " " + f((y - cy) * s);
-  const cut = .13, r = .11, gap = .012, loops = polyEdge(cs);
+  const cut = .13, loops = polyEdge(cs);
   // a corner moved in by d; px,py = the way of the edge before it, dx,dy = of the edge after it (the outside is on their left)
   const inn = (c, d) => [c.x - (c.py + c.dy) * d, c.y + (c.px + c.dx) * d];
-  const body = loops.map(l => l.map((c, i) => { const [x, y] = inn(c, gap); return `${i ? "L" : "M"}${P(x - c.px * r, y - c.py * r)}Q${P(x, y)} ${P(x + c.dx * r, y + c.dy * r)}`; }).join("") + "Z").join("");
+  const body = polyBody(cs, P);
   const facets = loops.map(l => l.map((c, i) => {
     const n = l[(i + 1) % l.length], up = -(c.dy * S - c.dx * C); // 1 = the edge faces the light, -1 = it faces down
     return `<path class="${up > .02 ? "rpu" : "rpd"}" fill-opacity="${(up > .02 ? .1 + .34 * up : .16 - .34 * up).toFixed(2)}" d="M${P(c.x, c.y)}L${P(n.x, n.y)}L${P(...inn(n, cut))}L${P(...inn(c, cut))}Z"/>`;
