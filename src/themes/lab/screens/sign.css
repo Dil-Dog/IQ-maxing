@@ -26,10 +26,10 @@ html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:ab
 .sign-frame>i.now{--pin:var(--now-c)}
 .sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--now-c);background:color-mix(in srgb,var(--now-c) 26%,transparent)}
 /* what the game says, and the run */
-html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:500 18px/26px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
+html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:600 21px/28px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
 /* a skipped word: "It was" stands right over it in the middle (the words on the wall move up a little for it) */
-html .sign[data-is="skip"] .sign-wall>.say{position:absolute;left:0;right:0;bottom:calc(var(--bm) + var(--lg) + var(--gap) + var(--fh) + var(--was,4px));height:24px;padding:0 20px;font-size:20px;line-height:24px;font-weight:600;align-items:center;text-align:center}
+html .sign[data-is="skip"] .sign-wall>.say{position:absolute;left:0;right:0;bottom:calc(var(--bm) + var(--lg) + var(--gap) + var(--fh) + var(--was,4px));height:26px;padding:0 20px;font-size:21px;line-height:26px;font-weight:600;align-items:center;text-align:center}
 html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-wall>.say>span{padding:0 11px;border-radius:6px;background:#0C0C0F}
 .sign-done{transition:transform .2s}.sign[data-is="skip"] .sign-done{margin-top:calc(clamp(4px,1.6cqh,12px) + 28px);transform:translateY(-20px)}
 .sign-wall>.combo{top:clamp(4px,1.3cqh,10px);right:16px;width:54px;gap:4px;--cbu:-16px}

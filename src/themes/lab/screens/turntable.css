@@ -10,9 +10,6 @@
 html[data-skin="greek"] .rtab::before{background:#5B6F82;box-shadow:inset 0 2px 0 #8399AD,0 4px 0 #1C252E}html[data-skin="greek"] .rtab::after{background:#3E4E5D;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
 html[data-skin="greek"][data-theme="dark"] .rtab::before{background:#33475B;box-shadow:inset 0 2px 0 #54708C,0 4px 0 #050A10}html[data-skin="greek"][data-theme="dark"] .rtab::after{background:#223344}
 .rturn,.rtab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rturn{z-index:1;will-change:transform}
-/* wrong: where the shape lay before the turn, only a thin dashed outline on the disc, so there are never three shapes */
-.rghost{position:absolute;inset:0;z-index:1;--rgh:#6E6E7A}html[data-theme="dark"] .rghost{--rgh:#A9A9B5}html[data-skin="greek"] .rghost{--rgh:#D9CDB4}.rghost g{display:none}
-html[data-scr="game"]:not(#m):not(#n) .rot .rghost.rghost .rpb{fill:none!important;stroke:var(--rgh)!important;stroke-width:.9;stroke-dasharray:3.4 2.6;stroke-linecap:round}
 .rtab .tk{fill:none;stroke:#8E8E9A;stroke-width:.7}.rtab .tk.b{stroke:#C9C9D2;stroke-width:.9}.rtab .tk.a{stroke:#FFF;stroke-width:1.7}
 html[data-skin="greek"] .rtab .tk{stroke:#B8C5D0}html[data-skin="greek"] .rtab .tk.a{stroke:#FFFDF8}
 .rtab .rptr{z-index:2}.rtab .ptr{fill:var(--q-now)}
@@ -25,22 +22,23 @@ html:not(#m):not(#x):not(#y) .rtgt .rturn.won~.rptr .ptr{fill:#1FAA69;d:path("M-
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .rot :is(.rfly,.rturn.won) svg .rpb{fill:var(--blk)}
 html[data-scr="game"]:not([data-skin="greek"]) .rot .rturn.won{--b1:#3CC687;--b2:#1B9A5D;--b3:#0F6E41}
 html[data-skin="greek"] .rot :is(.rfly,.rturn.won) stop{stop-color:#4FA83A}
-/* wrong: the mirror image tries the answer's place (a dashed outline over it), pale red as every wrong pick */
-.ropts .rmis,.ropts .rmis>svg,.ropts .rghost>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}html[data-scr="game"] .stage .ropts>button.no>.spin:has(>.rmis){position:relative;opacity:1}.rmis{opacity:.6}
-html[data-scr="game"]:not(#m):not(#n) .rot .ropts .rghost.rghost{--rgh:#17171B}html[data-scr="game"]:not(#m):not(#n) .rot .ropts .rghost.rghost .rpb{stroke-width:2.2;stroke-dasharray:5 4}html[data-scr="game"][data-theme="dark"]:not(#m):not(#n) .rot .ropts .rghost.rghost{--rgh:#F4F4F6}
+/* wrong: the shape you picked keeps its own color, only the squares that do not match are marked: red = one too many, dashed = missing here */
+html[data-scr="game"]:not(#m) .stage .ropts>button.no>.spin.spin{opacity:1}
+.rot .spin>.rodd.rodd{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:visible;filter:none}.ropts>button.no>.spin.spin{position:relative}
+html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .ropts>button.no .rpb{fill:var(--key-ink)!important}
+.rot .rodd .rextra{fill:#E5242B;stroke:#FF9DA0;stroke-width:1.2}.rot .rodd .rgone{fill:none;stroke:#C4232A;stroke-width:2.4;stroke-dasharray:4.4 3.6;stroke-linecap:round}html[data-theme="dark"] .rot .rodd .rgone{stroke:#FF8E92}
 /* the piece (pages/games/rotation/shape-piece.js): its cut edge, lit above and dark below, and the grooves between its squares */
 .rpu{fill:#FFF}.rpd{fill:#000}.rps,.rpl{fill:none;stroke:#000;stroke-width:1.1;stroke-opacity:.55}.rpl{stroke:#FFF;stroke-opacity:.2}
 html[data-theme="dark"] .rot,html[data-skin="greek"] .rtgt{--rpk:.5}html[data-skin="greek"][data-theme="dark"] .ropts{--rpk:.5}.rot :is(.rpd,.rps){opacity:var(--rpk,1)}.rot :is(.no,.won) .rpd{opacity:.6}
 /* the blocks: light from straight above. White on the table and on a right answer, graphite on the keys */
 html:not([data-skin="greek"]) .ropts{--b1:#666672;--b2:#33333B;--b3:#212127;--bs:rgba(23,23,40,.35)}
 html:not([data-skin="greek"]) .rtgt,html[data-theme="dark"]:not([data-skin="greek"]) .ropts,html:not([data-skin="greek"]) .ropts button.ok{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.5)}
-html:not([data-skin="greek"]) .ropts button.no{--b1:#FF7A7E;--b2:#E5242B;--b3:#B3141A}
 html:not([data-skin="greek"]) .rot stop{stop-color:var(--b2)}html:not([data-skin="greek"]) .rot stop:first-child{stop-color:var(--b1)}html:not([data-skin="greek"]) .rot stop:last-child{stop-color:var(--b3)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .rot :is(button,.rtgt) .rpb{fill:var(--blk)}
 html[data-scr="game"]:not(#m) .rot .rpb{stroke:none}
 html:not([data-skin="greek"]) .rot :is(.spin,.rturn)>svg{filter:drop-shadow(calc(var(--sx)*var(--bk,1)) calc(var(--sy)*var(--bk,1)) 0 var(--bd)) drop-shadow(var(--sx) var(--sy) 2px var(--bs))}
 /* a block is as thick as this: its side, straight below */
-html{--bd:#050507}html .rtgt{--bk:1.5}html[data-theme="dark"]:not([data-skin="greek"]) .rot{--bd:#85858F}html:not([data-skin="greek"]) .rot .ropts button.no{--bd:#7D1217}html:not([data-skin="greek"]) .rot .rturn.won{--bd:#0A5230}html[data-theme="dark"]:not([data-skin="greek"]) .ropts button.ok:not(:has(.rtag)),html:not([data-skin="greek"]) .ropts:not(:has(>.no))>button.ok{--bd:#8AA698}html:not([data-skin="greek"]) .rturn>.rring{filter:none}
+html{--bd:#050507}html .rtgt{--bk:1.5}html[data-theme="dark"]:not([data-skin="greek"]) .rot{--bd:#85858F}html:not([data-skin="greek"]) .rot .rturn.won{--bd:#0A5230}html[data-theme="dark"]:not([data-skin="greek"]) .ropts button.ok:not(:has(.rtag)),html:not([data-skin="greek"]) .ropts:not(:has(>.no))>button.ok{--bd:#8AA698}html:not([data-skin="greek"]) .rturn>.rring{filter:none}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .ropts button.ok .rpb{fill:#FFF}html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .ropts button:is(.ok,.no) .rpb{fill:var(--blk)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--sy) + var(--voice) + 12px) 0 18px;box-sizing:border-box}

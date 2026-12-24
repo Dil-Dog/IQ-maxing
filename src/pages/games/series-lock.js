@@ -48,11 +48,11 @@ function seriesLock(stage) {
   function lead(text, ok) {
     const n = $(".slk-row", row).lastElementChild; let svg = $(".slk-lead", n), el = $(".hop.last", n);
     if (!svg) { n.insertAdjacentHTML("beforeend", '<svg class="slk-arc slk-lead" aria-hidden="true"><path/><path class="tip"/></svg><em class="hop last"></em>'); svg = $(".slk-lead", n); el = $(".hop.last", n); }
-    el.textContent = text; [el, svg].forEach(e => e.classList.toggle("ok", ok));
+    el.textContent = text; el.classList.toggle("tight", text.length > 3); [el, svg].forEach(e => e.classList.toggle("ok", ok));
     const u = $("u", n).getBoundingClientRect(), W = win.getBoundingClientRect(), B = $(".slk-body", lock).getBoundingClientRect(), h = parseFloat(getComputedStyle(el).fontSize) * 1.05, foot = W.top - u.top + 1;
     // what was done stands over the number's right half; a long row moves a little to the left, never past the edge of the lock
     const g = el.offsetWidth / 2, a = u.width / 2 + 1, need = Math.max(u.width + 12, a + 2 * g + 13), over = Math.max(0, Math.min(u.left + need + 9 - B.right, $(".slk-row", row).getBoundingClientRect().left - B.left - 10));
-    const side = Math.min(need, B.right - 9 + over - u.left), end = Math.min(side - 14, W.right - 13 - u.left + over), mid = a + g, gap = foot - u.height;
+    const side = Math.min(need, B.right - 9 + over - u.left), end = Math.min(side - 14, W.right - 13 - u.left + over), mid = Math.min(a + g, side - g - 9), gap = foot - u.height;
     if (over) { const r = $(".slk-row", row); r.style.transform = `translateX(${-over}px)`; FX.a(r, [{ transform: "none" }, { transform: r.style.transform }], { duration: 160, easing: "ease-out" }); }
     el.style.left = mid + "px"; const [path, tip] = svg.children;
     path.setAttribute("d", `M${mid + g + 3} ${-h}C${side} ${-h} ${side} ${-h * .3} ${side} ${u.height * .35}V${u.height * .72}C${side} ${u.height + gap * .7} ${end} ${u.height} ${end} ${foot - 2}`);

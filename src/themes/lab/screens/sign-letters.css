@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Unscramble's letters. On the bench: solid black letters with a side you can see (pale ones by night); a letter that went up leaves its
    print. On the sign: the same letter lit white; the whole word green when it is right, red when it is not. A letter that Hint gave, and a word you
-   skipped, is an outline, the skipped word filled with a dim green: shown, not earned. pages/games/unscramble.js sets data-is on .sign (win, bad, skip); --w and --x (the cut) come from
+   skipped, is an outline; a skipped word is white with a thin green edge: shown, not earned. pages/games/unscramble.js sets data-is on .sign (win, bad, skip); --w and --x (the cut) come from
    sign-letters.js. Both looks. A part of sign.css, which lists it.
 */
 @font-face{font-family:"SignI";font-weight:900;font-display:block;src:url(data:font/woff2;base64,{{base64 assets/fonts/sign-i.woff2}}) format("woff2")}
@@ -25,7 +25,7 @@ text-shadow:0 -1px 0 var(--lt),calc(var(--s)*1px) 1px 0 var(--ls),calc(var(--s)*
 .sign-frame b{position:relative;z-index:2;flex:none;margin-bottom:calc(-1*var(--bl));scale:var(--x,1) 1;color:var(--on1);text-shadow:1px 1px 0 var(--on2),2px 2px 0 var(--on3),3px 3px 0 var(--on4),4px 4px 0 var(--on4),0 0 20px var(--halo)}
 /* told, not earned: an unlit letter with a lit edge */
 .sign-frame .told b,.sign[data-is="skip"] .sign-frame b{color:var(--un,#1A1A20);-webkit-text-stroke:5px var(--on1);paint-order:stroke fill;text-shadow:none}
-html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-frame b{color:#2A8C5C;-webkit-text-stroke-width:3px}
+html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-frame b{color:#FFF;-webkit-text-stroke-width:4px}
 .sign[data-is="win"]{--on1:#58EBA5;--on2:#2BAE70;--on3:#17784A;--on4:#0B4A2D;--halo:rgba(47,235,145,.55)}
 .sign[data-is="bad"]{--on1:#FF5B60;--on2:#A51A20;--on3:#7A1015;--on4:#4A090C;--halo:rgba(255,74,79,.75)}
 .sign[data-is="skip"]{--on1:#2FBF7A}

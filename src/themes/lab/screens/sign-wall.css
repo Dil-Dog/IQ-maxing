@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Unscramble: the wall behind the sign, the light on it, and the words you solved.
    The wall is flat and dark; only behind the sign hangs a band of rolled-down steel shutter, slat over slat. What shows it is light: a soft one round the sign, white as far as the word has come (--on, --lit), green over the whole
-   sign and down on the bench when it is right, red when it is not. Every solved word is a small green sign on the wall in a place of its own, and until then there is nothing (four, two on a small
+   sign and down on the bench when it is right, red when it is not. Every solved word is a small green sign on the wall in a place of its own, and until then an empty frame waits there, a shelf to fill (four, two on a small
    phone and on a computer; then the newest takes the place of the oldest), and --hung, 0 to 1, lets the room grow brighter with each. Set by pages/games/unscramble.js.
    Light changes by opacity and transform only. Both looks; Greek repaints it in themes/greek/play-architrave.css. A part of sign.css, which lists it.
 */
@@ -28,8 +28,8 @@ html:not([data-skin="greek"]) .sign-wall::before{top:auto;height:calc(var(--gap)
 .sign-done{--dh:50px;position:relative;flex:none;margin:clamp(4px,1.6cqh,12px) 12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,var(--dh));gap:9px 10px}
 .sign .sign-done b:nth-child(1){grid-area:2/1}.sign .sign-done b:nth-child(2){grid-area:2/2}.sign .sign-done b:nth-child(3){grid-area:1/1}.sign .sign-done b:nth-child(4){grid-area:1/2}
 .sign .sign-done b{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-width:0;border-radius:8px;font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 84;letter-spacing:.01em;text-transform:uppercase;color:var(--dn1,#0B4A2D);background:var(--dn-bg,linear-gradient(#B9F5D5,#6FDDA6));box-shadow:var(--dn-sh,inset 0 0 0 3px #17784A,0 4px 0 #0A3220,0 12px 10px -2px rgba(0,0,0,.6))}
-/* a place that waits for a word: nothing to see yet, only its room is kept */
-.sign .sign-done .sign-free{visibility:hidden}
+/* a place that waits for a word: a faint empty frame let into the wall, a screw at each end */
+.sign .sign-done .sign-free{background:radial-gradient(circle at 11px 50%,var(--fr-pin,#6E6E7A) 0 2px,transparent 2.6px),radial-gradient(circle at calc(100% - 11px) 50%,var(--fr-pin,#6E6E7A) 0 2px,transparent 2.6px),var(--fr-bg,linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.22)));box-shadow:var(--fr-sh,inset 0 0 0 2px #41414B,inset 0 6px 5px -2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.1))}
 /* the room, brighter with every word */
 .sign-done::before{content:"";position:absolute;z-index:-3;inset:-60px -40px -70px;opacity:var(--hung,0);background:radial-gradient(closest-side,rgba(var(--room-c,70,225,150),.42),rgba(var(--room-c,70,225,150),.18) 60%,transparent)}
 @media (max-height:760px),(min-width:700px){.sign-done{grid-template-rows:var(--dh)}.sign .sign-done b:nth-child(1){grid-area:1/1}.sign .sign-done b:nth-child(2){grid-area:1/2}.sign .sign-done b:nth-child(n+3){display:none}}
