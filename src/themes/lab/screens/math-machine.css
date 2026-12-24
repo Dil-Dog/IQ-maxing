@@ -16,5 +16,12 @@ html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform.keytray.keytray{--tray-b
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:10px;margin-inline:-8px;padding-top:4px;padding-bottom:14px;border-radius:0 0 26px 26px}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--kg:8px}
 }
+/* Skip: a quiet word on the machine's foot, not a key as heavy as the numbers. The numbers take the room it leaves */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip.qmskip{display:flex;justify-content:center}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{flex:none;width:132px;height:44px;min-height:44px!important;margin:-2px 0 -8px;padding:0;border:0;background:none!important;box-shadow:none!important;font-size:15px;font-weight:600}
+html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#C9C9D2!important}
+@media (min-width:700px){html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:var(--muted)!important}}
+html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#E4DCCB!important;text-shadow:none!important}
+html[data-scr="game"]:not(#m) .stage .kform>.qmskip>.btn:active{opacity:.6}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:8px;--kg:5px;padding-bottom:9px;margin-inline:-6px;border-radius:0 0 20px 20px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.mbox{border-radius:20px 20px 0 0!important}}
 @media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les))>.mbox{box-shadow:var(--lb-sh)!important}html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform{--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26)}}
