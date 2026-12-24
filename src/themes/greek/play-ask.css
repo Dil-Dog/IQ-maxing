@@ -13,4 +13,4 @@ html[data-skin="greek"][data-scr="game"] #stage#stage .say:not(.ok,.no)>span:has
 /* Series: inside the shackle, where the lowest phones have one short line */
 @media (max-height:660px){html[data-skin="greek"][data-scr="game"] #stage#stage .slk-bow>.say:not(.ok,.no),html[data-skin="greek"][data-scr="game"] #stage#stage .slk-bow>.say:not(.ok,.no)>span:not(:has(>i)){font-size:16px;line-height:17px}}
 /* the second line of the memory games, Trail, Crowns and Mate Finder, under a large word */
-@media (max-width:699px) and (min-height:741px){html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage :is(.cin small,.gsay){font-size:18px!important;line-height:22px!important;font-weight:600}}
+@media (max-width:699px) and (min-height:741px){html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage :is(.cin small,.gsay:not(.good,.bad)){font-size:18px!important;line-height:22px!important;font-weight:600}}

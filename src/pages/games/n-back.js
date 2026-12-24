@@ -15,16 +15,18 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, t0 = 0; // t0: when this turn began
-    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr);--nbn:${N}">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b></i>`).join("")}<i class="nbfront" aria-hidden="true"><b>Now</b></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr);--nbn:${N}">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b><s></s><s></s><s></s></i>`).join("")}<i class="nbfront" aria-hidden="true"><b>Now</b></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const ng = $("#ng", stage), cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
-    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), the nine lamps in the front plate of glass (.nbfront: its name and its reflection), and behind it one plain plate for each step back (.nbback). How far the round is stands in the readouts. Under it the Match key
+    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), the nine lamps in the front plate of glass (.nbfront: its name and its reflection), and behind it one plain plate for each step back (.nbback; <s>: the tops of its lamps, always dark). How far the round is stands in the readouts. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); ask();
+    // the answer goes all at once, with the plate: the words, the color of the key; until the next square there is nothing to press
+    const told = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words("Next square coming"); };
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
+      SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx, told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
     }
     // a square goes dark: one more turn lies behind you, so every deck behind the lamps moves one place back (all alike, they show nothing about where it was)
     function nbStep() { if (FX.ok()) $$(".nbback", stage).forEach(b => b.offsetWidth && FX.solo(b, [{ translate: "0 var(--stp)", scale: "1.05 1" }, { translate: "0 0", scale: "1 1" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" })); }
