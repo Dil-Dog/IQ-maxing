@@ -7,6 +7,9 @@
 html:not(#m) .cc .board .sq.chk::before{background:linear-gradient(#E8343B,#C4161F)!important;opacity:1!important;box-shadow:inset 0 0 0 2px #FFF,inset 0 0 0 3px rgba(80,0,6,.5)}
 html:not(#m) .cc .board .sq.chk .pc.b svg{filter:drop-shadow(0 0 .7px #FFF) drop-shadow(0 0 .7px #FFF)}
 html:not(#m):not(#n):not(#o) .cc-play .ccbar.me .turn.chk{color:var(--bad);font-weight:700}
+/* ---- mate: only the line it runs over is lit, from the piece that gives it to the king ---- */
+html:not(#m):not(#n) .cc .board .sq.mline::before{content:"";position:absolute;inset:0;opacity:1!important;box-shadow:none;animation:ccline .16s ease-out}html:not(#m):not(#n) .cc .board .sq.mline.won::before{background:linear-gradient(#35B277,#1C945B)!important}html:not(#m):not(#n) .cc .board .sq.mline.lost::before{background:rgba(217,31,39,.42)!important}
+@keyframes ccline{from{opacity:0}}@media (prefers-reduced-motion:reduce){.cc .board .sq.mline::before{animation:none}}
 /* ---- the squares he names: white with a dark rim, so it shows on every square and stays apart from red (the last move) and green (a hint) ---- */
 .ccring{position:absolute;z-index:0;inset:1.5px;border-radius:50%;pointer-events:none;border:3px solid #FFF;box-shadow:0 0 0 1.5px #17171B,inset 0 0 0 1.5px #17171B}
 .ccsq{font-weight:700;white-space:nowrap;border-radius:99px;padding:0 .36em;box-shadow:inset 0 0 0 1.5px currentColor}
