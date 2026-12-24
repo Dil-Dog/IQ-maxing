@@ -58,7 +58,8 @@ G({
   mount(stage, ctx) {
     const LV = LVL(); let lvl = 1, peak = lvl, run = 0, miss = 0, got = 0, solved = 0, left = 60, cur, locked = false, paused = false;
     stage.innerHTML = `<div class="timerbar"><i id="rt2" style="width:100%"></i></div><div class="status" id="rs2"></div><div class="rot" id="rw"><div class="rtgt" id="rg" data-ask="Which is the same shape, turned?"></div><div class="ropts" id="ro"></div></div>`;
-    const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2);
+    const rs2 = $("#rs2", stage), rg = $("#rg", stage), ro = $("#ro", stage), combo = makeCombo(rs2), runLamps = $(".combo>span", stage); // the run's five lamps sit in the table's front edge (turntable.css)
+    runLamps.className = "rotrun";
     const stat = () => rs2.innerHTML = `<b>${got} ${ptsWord(got)}</b>`;
     function make() {
       const k = [5, 6, 7, 7, 8, 9][lvl - 1], step = lvl <= 2 ? 90 : lvl === 3 ? 45 : 15;
@@ -73,7 +74,7 @@ G({
       const seen = new Set(), turn = it => { const n = 360 / polyTurns(it.cs), id = polyNorm(it.cs); let a; do a = ang(); while (seen.has(id + a % n)); seen.add(id + a % n); return a; };
       cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
-      rg.innerHTML = turntable(polySVG(cs, sc * TURN_FIT));
+      rg.innerHTML = turntable(polySVG(cs, sc * TURN_FIT)); rg.firstElementChild.append(runLamps);
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
@@ -97,6 +98,11 @@ G({
         answerTab(good);
       }
     }
+    // a mirror image is turned over like a card, so you see it become the right shape: quick over its edge, a rest at full size, and back
+    function mirrorTurn(sp, a) {
+      const at = (y, s = 1) => `perspective(420px) scale(${s}) rotateY(${y}deg) rotate(${a}deg)`, E = "cubic-bezier(.45,0,.3,1)";
+      FX.a(sp, [{ transform: at(0), easing: E }, { transform: at(180, 1.06), offset: .2 }, { transform: at(180, 1.06), offset: .78, easing: E }, { transform: at(360) }], { duration: 1000, delay: 140 });
+    }
     // a right answer goes to its place: the blocks leave the key and land on the same blocks on the table, which turn green
     function fly(i, dur, land) {
       if (!FX.ok()) return land();
@@ -115,7 +121,7 @@ G({
         stat(); ctx.t(make, 1050);
       } else {
         combo.miss(); run = 0; miss++; SFX.p("rotate.no"); b.classList.add("no"); keyDrop(b);
-        if (!cur.opts[i].near) FX.a(sp, [{ transform: `rotate(${a}deg) scaleX(1)` }, { transform: `rotate(${a}deg) scaleX(-1)`, offset: 0.5 }, { transform: `rotate(${a}deg) scaleX(1)` }], { duration: 700, delay: 200 });
+        if (!cur.opts[i].near) mirrorTurn(sp, a);
         reveal(i, false); paused = true;
         if (miss >= 2 && lvl > 1) { lvl--; miss = 0; }
         stat(); ctx.t(() => { paused = false; make(); }, 2500);
