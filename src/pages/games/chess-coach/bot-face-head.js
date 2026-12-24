@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Bot faces: the head itself. Its shape, and on it two flat tones with a hard edge between them: the light comes from above
-   and a little from the left, so the right side, the sockets and everything under an edge is one connected shade (--s2), with a few lit facets (--s0). Eyes stay simple and dark on purpose. Listed by bot-face.js.
+   Bot faces: the head itself. Its shape, and on it light that turns softly into shade: it comes from above
+   and a little from the left, so the right side, the sockets and everything under an edge is one connected shade (--s2), with a few lit places (--s0) and a thin rim of light on the right edge. Eyes stay simple and dark on purpose. Listed by bot-face.js.
 */
 // w: half the width at the temples, j: at the jaw, q: of the chin; T and B: top and bottom; ey: the eye line
 function ccFaceShape(L) {
@@ -22,13 +22,13 @@ function ccFaceHead(L, G, id, hair) {
   const shade = `<path fill="var(--s2)" d="M${cx + w + 4} ${n(T - 4)} H${n(cx + w * .5 + v)} C${n(cx + e)} ${n(T + 4)} ${n(cx + e + .8)} ${n(ey - 6)} ${n(cx + e - .6)} ${n(ey - 1.5)} L${n(cx + w * .84 + v)} ${n(ey + 3.6)} C${n(cx + w * .74 + v)} ${n(ey + 6.4)} ${n(cx + j * .62 + v)} ${n(ey + 7.6)} ${n(cx + j * .54 + v)} ${n(my + 1)} C${n(cx + j * .5 + v)} ${n(jy + 5)} ${n(cx + 3.4)} ${n(B - 2.2)} ${n(cx - 1)} ${n(B - 1.9)} C${n(cx - j * .5)} ${n(B - 1.9)} ${n(cx - j * .8)} ${n(jy + 3.4)} ${n(cx - j - 2)} ${n(jy - 1)} V${B + 3} H${cx + w + 4}Z"/>`;
   const under = hair.edge ? `<path fill="var(--s2)" transform="translate(.5 1.9)" d="${hair.edge}"/>` : `<path fill="var(--s0)" d="${ccFaceLens(cx - w * .72, T + 8, cx - w * .42, T + 1.4, cx + w * .3, T + 3, 1.7)}"/>`;
   const brow = hair.edge ? `<path fill="var(--s0)" d="M${n(cx - w * .62)} ${n(ey - 5)} C${n(cx - w * .6)} ${n(G.hy + 4.4)} ${n(cx - w * .34)} ${n(G.hy + 2)} ${n(cx + 1)} ${n(G.hy + 2.3)} C${n(cx - w * .2)} ${n(G.hy + 4)} ${n(cx - w * .44)} ${n(G.hy + 5)} ${n(cx - w * .62)} ${n(ey - 5)}Z"/>` : "";
-  const planes = `<g clip-path="url(#${id}k)">${brow}${shade}${under}</g>`;
-  return ear(1) + ear(-1) + `<path fill="var(--s1)" d="${G.head}"/>${planes}${ccFaceFeatures(L, G, id)}${hair.front}` + (L.glasses ? ccFaceGlasses(L, G) : "");
+  const S = k => ccFaceSoft(id, k), planes = `<g clip-path="url(#${id}k)"><g transform="translate(-.8 .35)"><path fill="var(--s1)" d="${G.head}"/><g ${S(2)}>${brow}${shade}</g><g ${S(hair.edge ? 1 : 2)}>${under}</g></g></g>`;
+  return ear(1) + ear(-1) + `<path fill="var(--s0)" d="${G.head}"/><path fill="#fff" fill-opacity=".22" d="${G.head}"/>${planes}${ccFaceFeatures(L, G, id)}${hair.front}` + (L.glasses ? ccFaceGlasses(L, G) : "");
 }
-function ccFaceEye(L, G, s) {
+function ccFaceEye(L, G, s, id) {
   const n = x => +x.toFixed(2), far = s * G.t > 0 ? .86 : 1, x = n(G.fx + s * (L.eyeGap + .55) * far), y = G.ey, r = (G.y ? 1.95 : 1.75) * far, lash = G.f ? .5 : 0;
   // the socket: shade between brow and lid
-  let o = `<path fill="var(--s2)" d="M${n(x - 3.3 * far)} ${n(y - .2)} C${n(x - 2.8 * far)} ${n(y - 4)} ${n(x + 2.8 * far)} ${n(y - 4)} ${n(x + 3.3 * far)} ${n(y - .2)} C${n(x + 1.6)} ${n(y + 1.6)} ${n(x - 1.6)} ${n(y + 1.6)} ${n(x - 3.3 * far)} ${n(y - .2)}Z"/>`;
+  let o = `<path fill="var(--s2)" ${ccFaceSoft(id, 1)} d="M${n(x - 3.3 * far)} ${n(y - .2)} C${n(x - 2.8 * far)} ${n(y - 4)} ${n(x + 2.8 * far)} ${n(y - 4)} ${n(x + 3.3 * far)} ${n(y - .2)} C${n(x + 1.6)} ${n(y + 1.6)} ${n(x - 1.6)} ${n(y + 1.6)} ${n(x - 3.3 * far)} ${n(y - .2)}Z"/>`;
   const lid = L.eyes === "calm" ? -.1 : L.eyes === "lid" ? -.85 : -1.7; // how low the lid hangs
   o += `<path fill="var(--eye,#1C1719)" d="M${n(x - r)} ${n(y + lid)} H${n(x + r)} C${n(x + r)} ${n(y + 2.6)} ${n(x - r)} ${n(y + 2.6)} ${n(x - r)} ${n(y + lid)}Z"/><circle fill="#fff" fill-opacity=".9" cx="${n(x - .65)}" cy="${n(y + Math.max(lid + .75, -.5))}" r=".5"/>`;
   o += `<path fill="none" stroke="var(--s3)" stroke-width="1" stroke-linecap="round" d="M${n(x - 2.6 * far - (s < 0 ? lash : 0))} ${n(y + .1 + lid * .55)} Q${n(x)} ${n(y + lid * 1.1 - .55)} ${n(x + 2.6 * far + (s > 0 ? lash : 0))} ${n(y + .1 + lid * .55)}"/>`;
@@ -38,12 +38,12 @@ function ccFaceEye(L, G, s) {
 }
 function ccFaceFeatures(L, G, id) {
   const { cx, w, j, q, B, ey, jy, fx, t } = G, n = x => +x.toFixed(2), ny = ey + 7.2, my = ey + 11.2, nx = n(fx + t * .9);
-  let s = ccFaceEye(L, G, -1) + ccFaceEye(L, G, 1);
-  // the lit cheekbone, one flat facet
-  s += `<path fill="var(--s0)" d="M${n(fx - 9.8)} ${n(ey + 4.1)} Q${n(fx - 6.4)} ${n(ey + 5.4)} ${n(fx - 3.6)} ${n(ey + 4.7)} Q${n(fx - 4.6)} ${n(ey + 8)} ${n(fx - 7.4)} ${n(ey + 8.2)} Q${n(fx - 9.2)} ${n(ey + 6.8)} ${n(fx - 9.8)} ${n(ey + 4.1)}Z"/>`;
+  let s = ccFaceEye(L, G, -1, id) + ccFaceEye(L, G, 1, id);
+  // the lit cheekbone
+  s += `<path fill="var(--s0)" opacity=".8" clip-path="url(#${id}k)" ${ccFaceSoft(id, 2)} d="M${n(fx - 9.8)} ${n(ey + 4.1)} Q${n(fx - 6.4)} ${n(ey + 5.4)} ${n(fx - 3.6)} ${n(ey + 4.7)} Q${n(fx - 4.6)} ${n(ey + 8)} ${n(fx - 7.4)} ${n(ey + 8.2)} Q${n(fx - 9.2)} ${n(ey + 6.8)} ${n(fx - 9.8)} ${n(ey + 4.1)}Z"/>`;
   // the nose: its right side and underside are one shade that starts at the brow, its ridge is lit
-  s += `<path fill="var(--s2)" d="M${n(fx + 1)} ${n(ey - 3.4)} L${n(fx + 3.2)} ${n(ey - 2)} C${n(fx + 1.4)} ${n(ey + .6)} ${n(nx + 1.8)} ${n(ey + 3.4)} ${n(nx + 3.5)} ${n(ny - .7)} C${n(nx + 3.3)} ${n(ny + 1.4)} ${n(nx + 1.2)} ${n(ny + 1.2)} ${nx} ${n(ny + 2)} C${n(nx - 1.2)} ${n(ny + 1.2)} ${n(nx - 2.8)} ${n(ny + 1.2)} ${n(nx - 3)} ${n(ny - .5)} C${n(nx - 1.4)} ${n(ny + .4)} ${n(nx + .4)} ${n(ny + .2)} ${n(nx + 1.1)} ${n(ny - .8)}Z"/>`
-    + `<path fill="var(--s0)" d="M${n(fx - .5)} ${n(ey - 2.2)} L${n(fx + .9)} ${n(ey - 2.4)} L${n(nx + 1.2)} ${n(ny - 1)} Q${n(nx + .2)} ${n(ny)} ${n(nx - 1)} ${n(ny - .8)}Z"/>`
+  s += `<g ${ccFaceSoft(id, 1)}><path fill="var(--s2)" d="M${n(fx + 1)} ${n(ey - 3.4)} L${n(fx + 3.2)} ${n(ey - 2)} C${n(fx + 1.4)} ${n(ey + .6)} ${n(nx + 1.8)} ${n(ey + 3.4)} ${n(nx + 3.5)} ${n(ny - .7)} C${n(nx + 3.3)} ${n(ny + 1.4)} ${n(nx + 1.2)} ${n(ny + 1.2)} ${nx} ${n(ny + 2)} C${n(nx - 1.2)} ${n(ny + 1.2)} ${n(nx - 2.8)} ${n(ny + 1.2)} ${n(nx - 3)} ${n(ny - .5)} C${n(nx - 1.4)} ${n(ny + .4)} ${n(nx + .4)} ${n(ny + .2)} ${n(nx + 1.1)} ${n(ny - .8)}Z"/>`
+    + `<path fill="var(--s0)" d="M${n(fx - .5)} ${n(ey - 2.2)} L${n(fx + .9)} ${n(ey - 2.4)} L${n(nx + 1.2)} ${n(ny - 1)} Q${n(nx + .2)} ${n(ny)} ${n(nx - 1)} ${n(ny - .8)}Z"/></g>`
     + `<path fill="var(--s3)" d="M${n(nx - 1.9)} ${n(ny + .5)} Q${nx} ${n(ny + 1.1)} ${n(nx + 1.9)} ${n(ny + .5)} Q${n(nx + 1)} ${n(ny + 1.5)} ${nx} ${n(ny + 1.9)} Q${n(nx - 1)} ${n(ny + 1.5)} ${n(nx - 1.9)} ${n(ny + .5)}Z"/>`;
   if (L.age === 2) s += [-1, 1].map(k => `<path fill="none" stroke="var(--s3)" stroke-width=".7" stroke-linecap="round" opacity=".5" d="M${n(nx + k * 3.6)} ${n(ny)} Q${n(nx + k * 5)} ${n(ny + 1.8)} ${n(nx + k * 5)} ${n(my - .4)}"/>`).join("");
   if (L.beard) {

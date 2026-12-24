@@ -18,8 +18,8 @@
 .rvk.out{gap:4px;background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .rvk.go{background:var(--hero);color:var(--hero-ink);font:900 17px/1.2 var(--f-wide);font-variation-settings:"wdth" 118}
 /* checking the game: the coach, what it is doing and how far it is */
-.cc .ccload{display:grid;justify-items:center;gap:8px;padding:48px 0 0;margin:0;text-align:center}
-.cc .ccload .ccoach-av{width:88px;height:88px;margin-bottom:12px;background:var(--panel)}
+.cc .ccload{display:grid;justify-items:center;align-content:center;gap:8px;min-height:calc(82svh - 104px);padding:0;margin:0;text-align:center}
+.cc .ccload .ccoach-av{width:120px;height:120px;margin-bottom:12px;background:var(--panel)}
 .cc .ccload h3{margin:0;font:900 22px/1.15 var(--f-wide);font-variation-settings:"wdth" 122;letter-spacing:-.02em;text-transform:uppercase}
 .cc .ccload p{margin:0;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .cc .ccload .timerbar{width:100%;margin:16px 0 8px}
@@ -36,7 +36,7 @@
 .lbchip[aria-pressed="true"] em{color:var(--ink);font-weight:700}
 .lbchip .dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .lbchip:focus-visible{outline:2px solid var(--red)}
-.lbrow .ccseg button{padding:6px 4px;font-size:12.5px}
+.lbrow .ccseg button{padding:6px 4px;font-size:13px}
 /* v47: checkmate looks like Mate Finder */
 .cc .pc.mated{transform:rotate(90deg) translateY(12%) scale(.9);opacity:.7;transition:none}
 .cc .pc.mated.anim{animation:cctopple .7s cubic-bezier(.5,0,.3,1) backwards}

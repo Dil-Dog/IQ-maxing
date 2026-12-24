@@ -13,6 +13,7 @@ html .les .lespv span{font:500 13px/18px var(--f-body);font-variant-numeric:tabu
 html .les .lespv::after{content:"";position:absolute;left:12px;right:12px;bottom:12px;height:4px;border-radius:2px;background:var(--line)}
 html .les .lespv i{left:12px;bottom:12px;max-width:calc(100% - 24px);height:4px;border-radius:2px;z-index:1}
 html .les .lespv.me em{color:var(--ink)}html .les .lespv.me i{min-width:8px}
+@media (max-width:389px){html .les .lespv{padding-inline:10px 6px}html .les .lespv b{letter-spacing:-.03em}html .les .lespv::after,html .les .lespv i{left:10px}}
 @media (max-width:359px){html .les .lespath{gap:6px}html .les .lespv{padding-inline:8px 4px}html .les .lespv b{font-size:13px;letter-spacing:-.03em}html .ccs.les .lesnext{gap:12px}html .ccs.les .lesnext .csname{font-size:22px}html .ccs.les .lesnext .ccmini{width:88px}}
 /* rows */
 html .ccs.les :is(.lescat,.lesrow,.lespart){min-height:56px}
@@ -28,6 +29,8 @@ html .ccs.les .lescat.next .cnt{color:var(--ink);font-weight:700}
 /* a lesson's own page */
 html .ccs.les.lesh .ccmini{width:112px}
 .lesh .lesparts+.cskey{margin-top:4px}
+/* a short phone: the key for what comes next stands above the four parts */
+@media (max-height:620px){.lesh .lesparts{order:2}.lesh .lesparts+.cskey{order:1;margin:4px 0 0}.lesh .rknote{order:3}}
 /* the test's result: the ring and the verdict on the page itself, what to do next at the bottom */
 html .stage .cc.les .lesres{order:6;background:none!important;border:0!important;box-shadow:none!important;padding:24px 0 0;gap:12px}
 html .les .lesring{width:200px;height:200px;margin-top:auto}

@@ -10,7 +10,7 @@
       const pts = h.slice(0, 40).reverse().map(x => x.after); if (pts.length < 2) return "";
       const lo = Math.min(...pts), hi = Math.max(...pts), sp = Math.max(20, hi - lo), W = 120, H = 32;
       const d = pts.map((v, i) => `${i ? "L" : "M"}${(i * W / (pts.length - 1)).toFixed(1)} ${(H - 3 - (v - lo) / sp * (H - 6)).toFixed(1)}`).join(" ");
-      return `<svg class="rkspark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`;
+      return `<svg class="rkspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${d}"/></svg>`;
     }
     function rkPts(R, b) { const rd = ccGlRd(R); return [1, .5, 0].map(s => Math.round(Math.max(100, ccGlUpd(R.elo, rd, b.r, s).r) - R.elo)); }
     function rkRow(R, b, on) { return `<button class="rkopp" data-rk="${b.id}" aria-pressed="${on}">${avatar(b, "lg")}<b>${esc(b.name)}</b><em>${b.r}</em></button>`; }

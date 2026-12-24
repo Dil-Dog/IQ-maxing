@@ -11,8 +11,8 @@
     function lobbyP() {
       meta();
       if (!C.rating) {
-        stage.innerHTML = `<div class="cc cc-lobby"><div class="ccard coachcard">${coachAv}<div><span class="eyebrow">Coach</span><p>Welcome. To pick the right opponents, how much chess have you played?</p></div></div>
-          <div class="cclevels">${[[600, "New to chess", "I know how the pieces move."], [900, "Casual", "I play now and then."], [1200, "Regular", "I know some openings and tactics."], [1500, "Club player", "I play rated games often."]].map(([r, a, b]) => `<button class="cclvl" data-lvl="${r}"><b>${a}</b><span>${b}</span><em>Start at ${r}</em></button>`).join("")}</div></div>`;
+        stage.innerHTML = `<div class="cc cc-lobby cc-first"><div class="ccard coachcard">${coachAv}<div><span class="eyebrow">Coach</span><p>Welcome. To pick the right opponents, how much chess have you played?</p></div></div>
+          <div class="cclevels">${[[600, "New to chess", "I know how the pieces move."], [900, "Casual", "I play now and then."], [1200, "Regular", "I know some openings and tactics."], [1500, "Club player", "I play rated games often."]].map(([r, a, b]) => `<button class="cclvl" data-lvl="${r}"><b>${a}</b><span>${b}</span><em>Start at <strong>${r}</strong></em></button>`).join("")}</div></div>`;
         stage.onclick = e => { const b = e.target.closest("[data-lvl]"); if (!b) return; C.rating = +b.dataset.lvl; C.rated = 0; Store.commit(); lobby(); };
         return;
       }

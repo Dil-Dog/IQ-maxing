@@ -18,6 +18,8 @@ html:not([data-skin="greek"]) .cshero .ccav.xl:has(.mirror)::before{display:none
 html:not([data-skin="greek"]) .cshero .bface{border-radius:0;overflow:hidden}
 html:not([data-skin="greek"]) .cshero .bface>g{clip-path:none}
 html:not([data-skin="greek"]) .cshero .bface .fbg{display:none}
+/* a tall stage: the bust stands a little to the right, so the shoulders keep clear of the words */
+@media (min-height:761px){html:not([data-skin="greek"]) .cstabs+.cshero .ccav.xl:not(:has(.mirror))::before,html:not([data-skin="greek"]) .cstabs+.cshero .ccav.xl:not(:has(.mirror)) .bface{transform:translateX(22px)}}
 /* the red on the stage is as deep as a key's */
 html:not([data-skin="greek"]) .cshero .bface{color:color-mix(in srgb,var(--red) 86%,#000)}
 /* ranked: three opponents on one stage, the picked one in the accent ring */
