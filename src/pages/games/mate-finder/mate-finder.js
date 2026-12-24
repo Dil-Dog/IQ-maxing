@@ -100,7 +100,7 @@ G({
         const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
         html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }[p.type] : ""}">${glyph}${cf}${cr}</div>`;
       }
-      bd.innerHTML = html; if (answered && answered.from) mateArrow(bd, answered.from, answered.to, answered.color);
+      bd.innerHTML = html; if (answered && answered.from) { mateArrow(bd, answered.from, answered.to, answered.color); if (answered.took) mateGhost(bd, answered); }
       if (last && last !== animLast) { animLast = last; mvFx(last); }
     }
     const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
@@ -184,7 +184,7 @@ G({
         const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
         ctx.t(() => {
           if (game !== g0) return;
-          answered = r ? { from: r.from, to: r.to, color: opp, plies: 2 } : { plies: 1 }; if (r) { last = game.move(r); if (r.to === tried) tried = null; }
+          answered = r ? { from: r.from, to: r.to, color: opp, plies: 2, took: r.captured && !(r.flags || "").includes("e") ? m.color + r.captured : "" } : { plies: 1 }; if (r) { last = game.move(r); if (r.to === tried) tried = null; }
           draw(); locked = false; buttons(["retry", "sol", "next"]);
         }, 320);
       }, 380);

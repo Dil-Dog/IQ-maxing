@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The two players above and below the board in a Chess Coach game, both looks: the face, the name with whose move it is beside it, the
-   rating, and at the right end the pieces that player has taken (the big ones above, the pawns under them) with how much they are ahead.
+   rating, and at the right end the pieces that player has taken (in one row while they are few, then the big ones above and the pawns under them) with how much they are ahead.
    Nothing taken yet: the side they play (with a clock, the clock stands there). Listed by play-screen.css. How tall the rows are on a tall phone: score-sheet.css.
 */
 .cc-play .ccbar .nm{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:12px;row-gap:2px;white-space:nowrap}

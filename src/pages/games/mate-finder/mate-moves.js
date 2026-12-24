@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Mate Finder, what lies in the case under the board. mateMoves(): a row of squares, light for your moves and dark for the answers; the piece that was played
-   stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there, so it never tells more than "mate in 2" does.
+   stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there (in a mate in three a small pale pawn of that color), so it never tells more than "mate in 2" does.
    mateRun(): the row of Puzzle Rush, three large places: the last two puzzles of this run and the next one. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
 */
 // puts the line at the top of the rail. show(played, n, now, bad): played = the moves so far as chess.js gives them, n = mate in how many,
@@ -12,15 +12,15 @@ function mateMoves(rail) {
     [...row.children].forEach((i, k) => {
       const m = played[k], word = m && m.san.replace(/^[KQRBN]/, "");
       const cls = [k % 2 ? "re" : "you", m ? "in" : "", m && m.color === "b" ? "bk" : "", k === now ? "now" : "", k === bad ? "bad" : "", m && /#/.test(m.san) ? "won" : "", m && word.length > 4 ? "long" : ""].filter(Boolean).join(" ");
-      const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : "";
+      const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : N === 5 && k % 2 ? `<svg class="who" viewBox="0 0 45 45" role="img" aria-label="${side === "w" ? "Black" : "White"} answers">${PSVG[(side === "w" ? "b" : "w") + "p"]}</svg>` : "";
       i.dataset.k = k / 2 + 1; i.dataset.w = k % 2 ? (side === "w" ? "Black" : "White") : `Move ${k / 2 + 1}`; if (i.className !== cls) i.className = cls; if (i._h !== html) i.innerHTML = i._h = html;
     });
   };
 }
 // the row: show([true, false, ...]) = every puzzle of the run, solved or missed. A solved one is the mated king lying on green, a missed one a red place with an X. When all three are full the oldest leaves
 function mateRun(rail) {
-  const el = document.createElement("div"), king = `<svg viewBox="7 3 31 39" aria-hidden="true">${PSVG.wk}</svg>`, place = `<u>${king}</u>`; el.className = "mtrun"; el.setAttribute("role", "img"); rail.prepend(el); let was = 0;
-  el.innerHTML = place.repeat(3); // the empty places: a pale king lies where the next one will
+  const el = document.createElement("div"), king = `<svg viewBox="7 3 31 39" aria-hidden="true">${PSVG.wk}</svg>`, place = `<u></u>`; el.className = "mtrun"; el.setAttribute("role", "img"); rail.prepend(el); let was = 0;
+  el.innerHTML = place.repeat(3); // the empty places: only the round mark a king stands on
   return log => {
     el.setAttribute("aria-label", `${log.filter(Boolean).length} solved, ${log.filter(x => !x).length} missed`);
     $$(".new", el).forEach(x => x.classList.remove("new"));

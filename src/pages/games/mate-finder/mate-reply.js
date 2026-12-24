@@ -41,6 +41,12 @@ function mateThreat(fen) {
   const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-";
   try { return mateNow(p.join(" ")); } catch (e) { return false; }
 }
+// the piece he took: a pale ghost a third of a square aside, behind the one that stands there now. It leans to the free side, away from where he came from
+function mateGhost(bd, a) {
+  const sq = q => $(`[data-sq="${q}"]`, bd), one = sq(a.from), two = sq(a.to); if (!two) return; const row = [...bd.querySelectorAll(".sq")], at = row.indexOf(two), col = at % 8;
+  const from = Math.sign(one.offsetLeft - two.offsetLeft), empty = d => col + d >= 0 && col + d < 8 && !$(".pc", row[at + d]), side = [-from || 1, from || -1].find(empty) || (col ? -1 : 1);
+  two.insertAdjacentHTML("afterbegin", `<span class="mtghost" aria-hidden="true" style="transform:translateX(${side * 36}%)"><svg viewBox="0 0 45 45">${PSVG[a.took]}</svg></span>`);
+}
 // a thin arrow in the color of the pieces that answer. It stops at the edge of the square it points to, so it never covers a piece there
 function mateArrow(bd, from, to, color) {
   $$(".mtarrow", bd).forEach(x => x.remove()); const one = $(`[data-sq="${from}"]`, bd), two = $(`[data-sq="${to}"]`, bd); if (!one || !two) return;

@@ -29,7 +29,8 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg{display:blo
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow b{font:800 17px/20px var(--f-body);color:var(--word);letter-spacing:-.01em}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .in>*{animation:mtply .22s cubic-bezier(.3,.9,.4,1)}@keyframes mtply{from{transform:translateY(-10px);opacity:0}}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad) b{color:#FFF}
-/* a mate in three has five places */
+/* a mate in three has five places: an answer that is still to come shows a small pale pawn of the side that gives it */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage .mtplies[data-n="3"] .mtrow .re:not(.in)::before{content:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg.who{width:calc(var(--ps)*.8);height:calc(var(--ps)*.8);margin:0;opacity:.62;animation:none}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="3"] b{font-size:16px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies .mtrow .long b{font-size:15px;letter-spacing:-.03em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="3"] .mtrow .long b{font-size:13px;letter-spacing:-.05em}
 }
 /* a puzzle that went wrong: its three keys take the whole row */

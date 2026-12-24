@@ -45,6 +45,7 @@ html:root .cc-step .rv p.dim{color:var(--muted)}
 /* a few words, said large */
 html:root .cc-step .rv.f0 p:not(.hd,.ln){font-size:20px;line-height:1.3;letter-spacing:-.01em}
 @media (min-height:800px) and (max-width:699px){html:root .cc-step{row-gap:clamp(8px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 800px,12px)}}
+html:root .cc-step .rv.f00 p:not(.hd,.ln,.dim){font-size:26px;line-height:32px;font-weight:600;text-wrap:balance;margin-top:10px}
 /* a long comment in a small card */
 html:root .cc-step .rv.f1 p:not(.hd,.ln){font-size:15px;line-height:1.35}html:root .cc-step .rv.f1 p.hd{margin-bottom:4px}.cc-step .rv.f1 .rvles{margin-top:4px}
 html:root .cc-step .rv.f2 p.ln{display:none}

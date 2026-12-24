@@ -45,7 +45,7 @@ html .cc-play.rk .ccbar.me .nm em::after{content:" · Ranked";font:inherit;lette
 html[data-skin] .cc-play .ccoach.alert{padding-left:4px}
 .ccbar .turn{color:var(--muted);white-space:nowrap}
 @include pages/games/chess-coach/player-rows.css
-.ccmoves i{font-style:normal}
+.ccmoves i{font-style:normal}.cc-play .ccmoves .cut{visibility:hidden}
 /* ---- one board size per screen: as wide as the page, or what the height leaves once everything else has its room (--rest) ---- */
 .cc-play,.les{--rest:480px;--side:47px;--bw:min(100vw - var(--side),520px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest))}
 .les,.cc-play.rk{--side:32px}

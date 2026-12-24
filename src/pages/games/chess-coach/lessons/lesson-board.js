@@ -13,7 +13,7 @@
     // play one move (uci) on the board with the slide, capture and check effects
     function lesPlay(B, u) {
       const m = B.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (!m) return null;
-      B.last = m; B.sel = null; B.arrows = []; B.hl = []; lesDraw(B); ccMoveFx(B.bd, m, ctx, B.game); return m;
+      B.last = m; B.sel = null; B.arrows = []; B.hl = []; lesDraw(B); ccMoveFx(B.bd, m, ctx, B.game, !B.you || m.color === B.you); return m;
     }
     // play a list of moves one after another; resolves when done (or the screen changed)
     function lesRun(B, moves, gap = 850, first = 450) {
