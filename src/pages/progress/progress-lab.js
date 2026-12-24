@@ -13,7 +13,7 @@
     const total = Object.values(S().stats).reduce((a, s) => a + s.plays, 0), rs = GAMES.map(gameReport), next = dayInfo().next;
     const told = CATS.map(c => skillLead(rs.filter(r => r.g.cat === c.k))), moved = rs.filter(r => r.v === "up" || r.v === "down"), all = total && moved.length && moved.every(r => told.includes(r));
     // when the lanes under it tell every game that moved, the answer only says what "clearly" means
-    const [head, text] = all ? [answerText(rs)[0], "By more than luck would explain."] : total ? answerText(rs) : ["No rounds yet", "Play one and the stone starts to fill. Each day you play this week turns another seventh of it red."];
+    const [head, text] = all ? [answerText(rs)[0], "More than a few lucky rounds."] : total ? answerText(rs) : ["No rounds yet", "Play one and the stone starts to fill. Each day you play this week turns another seventh of it red."];
     $("#app").innerHTML = App.header() + `<div class="gbar tabhead"><h2>Progress</h2>${gearKey()}</div>
       <section class="prog lab${total ? "" : " fresh"}">${statueTop()}<div class="slab${/<br>/.test(head) ? "" : " short"}"><div class="answer"><h3>${head}</h3><p>${text}</p>${total ? "" : `<button class="firstplay" data-play="${next.id}">Play ${next.name}</button>`}</div>
       ${skillTiles(rs)}</div>${total ? bigChartHtml(rs) + percentilesHtml() + activityHtml(total) : ""}</section>`;

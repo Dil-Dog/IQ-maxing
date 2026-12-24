@@ -29,8 +29,6 @@ G({
     function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
-    // the last moment of a turn: the board in front goes into the stack behind and every board there steps back one place. They are all dark and all alike: they show that
-    // time passes, never where a square was
     function score() {
       missedLast = false;
       if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) fa++; else cr++; }
