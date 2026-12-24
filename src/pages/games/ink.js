@@ -1,8 +1,10 @@
 /* ABOUT THIS FILE
    Ink: the Stroop color test. The word is wet: ink runs out of its letters and gathers at the foot of the display.
+   Answer it and it leaves (ink/ink-away.js): right, it falls into the pool; wrong, it is wiped away.
 */
 @include pages/games/ink/ink-words.js
 @include pages/games/ink/ink-drip.js
+@include pages/games/ink/ink-away.js
 /* ---------- Ink (Stroop) ---------- */
 G({
   id: "stroop", name: "Ink", cat: "speed", dir: "hi",
@@ -27,17 +29,15 @@ G({
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
     // a thread of ink still joins the longest drip to the pool, however far below it lies on this phone
     const thread = () => { const r = $(".irun", iw), a = $(".iword", iw).getBoundingClientRect(), b = $(".ipool", iw).getBoundingClientRect(); if (!a.width) { ctx.t(thread, 60); return r; } const y = (b.top + b.height / 2 - a.top) * 300 / a.width; const ring = $(".iring", iw), at = ((a.left + r.dataset.x * a.width / 300) - b.left - b.width / 2) * 300 / b.width; if (ring) ring.setAttribute("transform", `translate(${at.toFixed(1)} -1)`); if (y > r.dataset.y) r.setAttribute("d", `M${r.dataset.x} ${r.dataset.y - 3}V${y.toFixed(1)}`); return r; };
-    function next() { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.innerHTML = wet(w[0]); iw.style.setProperty("color", ink[2], "important"); const run = thread(); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); $$(".idrip", iw).forEach((el, k) => FX.a(el, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 260, delay: 40 + k * 40, fill: "backwards" })); FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: 330, fill: "backwards" }); FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: 250, fill: "backwards" }); shownAt = performance.now(); }
-    // right: the next drop lands harder, its pool jumps. The word itself is left alone, for it is already the next question
-    const splash = () => { const at = document.documentElement.dataset.skin === "greek" ? y => `translateX(-50%) translateY(${(y - 1) * 7}px)` : y => `translateX(-50%) scale(${1 + (y - 1) * .25},${y})`; // the Greek bowl takes the drop with a dip
-      FX.a($(".ipool", iw), [{ transform: at(.4) }, { transform: at(1.7), offset: .45 }, { transform: at(.85), offset: .75 }, { transform: at(1) }], { duration: 320, easing: "ease-out" }); };
-    // the key is a stamp: it leaves a ring of black ink on the page, always black, which dries away
-    const print = b => { const m = document.createElement("i"), off = () => m.remove(); m.className = "inkmark"; m.style.cssText = `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`; b.parentNode.append(m);
-      m.animate(FX.ok() ? [{ transform: "scale(.96)", opacity: 1 }, { transform: "none", opacity: 1, offset: .2 }, { transform: "none", opacity: .9, offset: .5 }, { transform: "none", opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 620 }).finished.then(off, off); };
+    function next(wait = 0) { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.innerHTML = wet(w[0]); iw.style.setProperty("color", ink[2], "important"); const run = thread(); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); $$(".idrip", iw).forEach((el, k) => FX.a(el, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 260, delay: 40 + k * 40, fill: "backwards" })); FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: 330, fill: "backwards" }); FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: Math.max(250, wait - 40), fill: "backwards" }); if (wait) FX.a($(".ipool", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: wait, fill: "backwards" }); shownAt = performance.now(); }
+    // a miss marks two keys: the one you pressed (red, a cross) and the right one (green outline). Both are gone again while you read the next word
+    const clean = () => $$(".inkno,.inkans", stage).forEach(x => x.classList.remove("inkno", "inkans")); let dry = 0;
     $("#ib", stage).onclick = e => {
-      const was = cur, b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; print(b); // a double tap must not answer the next word
-      if (b.dataset.c === cur) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(b.dataset.c), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b); rts.push(performance.now() - shownAt); } else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); iw.classList.remove("flash-bad"); void iw.offsetWidth; iw.classList.add("flash-bad"); const rb = $(`[data-c="${cur}"]`, $("#ib", stage)), col = getComputedStyle(iw).color; if (rb) { rb.style.setProperty("--ic", col); rb.classList.remove("inkans"); void rb.offsetWidth; rb.classList.add("inkans"); clearTimeout(rb.off); rb.off = setTimeout(() => rb.classList.remove("inkans"), 700); FX.ring(rb, col, 1.2, 420); } }
-      is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(); if (b.dataset.c === was) splash();
+      const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
+      const right = b.dataset.c === cur; clean(); clearTimeout(dry);
+      if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b); rts.push(performance.now() - shownAt); }
+      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, b.parentNode).classList.add("inkans"); dry = setTimeout(clean, 320); }
+      is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right));
     };
     ctx.iv(() => { left--; roundClock(stage, left, 45); if (left <= 0) { const avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0; ctx.done(pts, `${ok} right, ${bad} wrong · best streak ${combo.best} · ${avg} ms average`); } }, 1000);
     roundClock(stage, left, 45); next();
