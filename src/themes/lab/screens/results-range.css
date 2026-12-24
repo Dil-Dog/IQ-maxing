@@ -8,7 +8,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;flex
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp{position:absolute;inset:0 calc(var(--gut) + 10px) 0 0}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp>*{position:absolute}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp svg{inset:0;width:100%;height:100%;overflow:visible}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp path{fill:none;stroke:var(--rspale);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp path{fill:none;stroke:var(--rspale);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{left:0;right:-10px;border-radius:4px;background:var(--rsband)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbl{left:0;right:-10px;height:2px;margin-top:-1px;border-radius:1px;background:var(--ink)}
 /* this round */

@@ -1,9 +1,8 @@
 /* ABOUT THIS FILE
    Progress, the six skills on the dark hill under the statue: one lane for each. The best stands first, the worst last.
    A skill that is clearly up or down is told in full: its game, "34% to 54%" (your usual, then the middle of your last five rounds) and a wide rail under it.
-   The others are one quiet line: the name, a short rail, the score. The rails (rails.js) show your usual range as a band and your last five rounds as marks,
-   so a clear gain (five marks close together past the band) looks different from a lucky one (spread out, some back in the band). The first lane says in words what is what.
-   Between the two kinds stands "No clear change yet": five good rounds can be luck, also when they stand far to the right.
+   The others are one quiet line: the name with one plain word under it ("Usual", "Up so far"), a short rail, the score. On the rails (rails.js) your usual range is a band; a skill that
+   moved shows its last five rounds, a quiet one only the bold mark of their middle. The first lane says in words what is what.
    A tap opens a lane: its game, what its verdict means, its line of rounds. A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
 */
 // how far the middle moved: "+20 points of accuracy", "3.5s faster"; "" when the middles tie or point the other way, though the rounds around them clearly moved
@@ -32,14 +31,14 @@ function skillLane({ c, r }, i) {
   const said = band ? `${word}, last five rounds ${s.fmt(now)}, usually ${s.fmt(r.before)}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`, first = i || !band ? null : lanePlace(g, now, band);
   // the first lane carries the words: "your usual" under the band, "last five" under the marks
   const key = band && !i ? `<span class="lnkey" aria-hidden="true"><span style="left:${first.l}%">your usual</span><b>last five rounds</b></span>` : "";
-  return `<div class="lane${moved ? " tall " + r.v : ""}${key ? " keyed" : ""}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(moved ? what : "")}
-    <span class="lnt" aria-hidden="true">${band ? railMarks(g, s, now, band, moved ? 1.6 : 3.2) : `<em>${r.need ? word : ""}</em>`}</span><b class="lnv">${from && moved && from !== to[0] ? `<i>${from} to </i>` : ""}${laneNum(moved ? [to[0], ""] : to)}</b>${key}</button>
+  return `<div class="lane${moved ? " tall " + r.v : ""}${key ? " keyed" : ""}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(moved ? what : word)}
+    <span class="lnt" aria-hidden="true">${band ? railMarks(g, s, now, band, moved && 1.6) : ""}</span><b class="lnv">${from && moved && from !== to[0] ? `<i>${from} to </i>` : ""}${laneNum(moved ? [to[0], ""] : to)}</b>${key}</button>
     <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r, side) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${to[0]}`, usual: `usual ${from}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
 }
 function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 3 : v(x) === "down" ? -3 : v(x) !== "level" ? -9 : laneAt(x.r);
-  const up = all.filter(x => v(x) === "up").length, n = up + all.filter(x => v(x) === "down").length;
-  return `<div class="lanes${n > 3 ? " many" : ""}">${all.sort((a, b) => rank(b) - rank(a)).map((x, i) => (n && n < 6 && i === up ? `<p class="lnq">No clear change yet</p>` : "") + skillLane(x, i)).join("")}</div>`;
+  const n = all.filter(x => /up|down/.test(v(x))).length;
+  return `<div class="lanes${n > 3 ? " many" : ""}">${all.sort((a, b) => rank(b) - rank(a)).map((x, i) => skillLane(x, i)).join("")}</div>`;
 }
 // one lane is open at a time
 function laneTap(b) {

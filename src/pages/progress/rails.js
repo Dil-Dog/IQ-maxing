@@ -1,11 +1,11 @@
 /* ABOUT THIS FILE
    The rail that says where a game stands against its own usual: Progress lays one under each skill (skill-lanes.js).
-   Your usual range lies on it as a band; your last five rounds are five upright marks, the middle one tall. Close together and past the band is a clear gain; spread out, with
-   some back in the band, can still be luck. Better is to the right. A part of verdicts.js, which works out the places (lanePlace()).
+   Your usual range lies on it as a band. A skill that clearly moved shows its last five rounds as five upright marks, the middle one tall; the others show that middle alone,
+   one bold mark. Better is to the right. A part of verdicts.js, which works out the places (lanePlace()).
      skillLead(rs)              the one game a skill is judged by
      lastFive(g, s)             the last five scores, worst first; the third is the middle one, the score that is printed
      fiveMarks(xs, gap, lo, hi) their marks at the places xs (%), equal scores side by side (gap apart), kept between lo and hi
-     railMarks(g, s, now, band) what lies on the rail
+     railMarks(g, s, now, band, gap) what lies on the rail; without a gap only the one bold mark
 */
 // the game a lane is about: one that clearly moved, else the one with the most rounds this month
 function skillLead(mine) {
@@ -26,7 +26,8 @@ function fiveMarks(xs, gap, lo = 0, hi = 100) {
   const t = xs[m] >= hi ? x.length - 1 : xs[m] <= lo ? 0 : m; // equal scores can change places: the tall one stands at the end itself
   return x.map((p, i) => `<i class="${i === t ? "ndl" : "tk5"}" style="left:${p.toFixed(2)}%"></i>`).join("");
 }
-function railMarks(g, s, now, band, gap = 2) {
+function railMarks(g, s, now, band, gap) {
+  if (!gap) { const p = lanePlace(g, now, band); return `<i class="us" style="left:${p.l}%;width:${p.r - p.l}%"></i><i class="ndl" style="left:${p.x.toFixed(2)}%"></i>`; }
   const five = lastFive(g, s), { x, l, r } = lanePlace(g, now, band, five), side = laneSide(g, now, band), bar = (a, b, c) => `<i class="${c}" style="left:${a.toFixed(2)}%;width:${(b - a).toFixed(2)}%"></i>`;
   return bar(l, r, "us") + (side > 0 ? bar(r, x, "far") : side < 0 ? bar(x, l, "far") : "") + fiveMarks(five.map(v => lanePlace(g, v, band, five).x), gap);
 }

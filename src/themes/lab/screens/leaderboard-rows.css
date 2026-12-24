@@ -42,3 +42,9 @@ html[data-skin="greek"] .lbdc{background:linear-gradient(#5F6F80,#3C4957);color:
 html:root[data-skin="greek"]:not(#x) .lbstep{margin-top:12px;border-radius:10px;background:var(--panel);box-shadow:inset 0 -4px 0 var(--c-line)}
 html:root[data-skin="greek"]:not(#x) .lbstep b{font-family:"Cinzel",Georgia,serif;font-weight:800;letter-spacing:0}
 html:root:not([data-skin="greek"]) .lbnote .lbbtn{border-radius:var(--r)!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important}
+/* Lab, today's six: a smaller podium and tighter panel, so the first screen ends under a whole row, the fourth player */
+html:root:not([data-skin="greek"]) .podbox>.pod{--side:6%;padding-inline:var(--side)}html:root:not([data-skin="greek"]) .podbox>.pod ol{inset-inline:var(--side)}
+html:root:not([data-skin="greek"]) .podbox .tds li{gap:4px}html:root:not([data-skin="greek"]) .podbox .tds .gart{height:40px}
+html:not([data-skin="greek"]) .podbox:has(+.lbstep) .tdplate.tdplate{padding-bottom:96px}
+html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep{height:76px;min-height:76px;margin:-84px 8px 20px}
+@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox>.pod{--side:0%}}
