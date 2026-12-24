@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Series: the lower screen is one graphite padlock. A steel shackle with the question in it, the series in white on the body, the roller that
    shows what you type, and the keys set into the body. Right: the shackle stands open (.open) and the roller is green. Wrong: it stays shut (.shut), and the roller
-   shows what you typed struck through, then turns to the right answer in a green outline, with what you typed small beside it (.was). After a hint or an answer .hop tells over each gap what was done to the number; .ga and .gb are two groups taking turns.
+   shows what you typed struck through, then turns to the right answer in a green outline, with what you typed small beside it (.was). After a hint or an answer an arc (.slk-arc) leads from each number to the next, and .hop on it tells what was done; .ga and .gb are two groups taking turns.
    Drawn and moved by pages/games/series-lock.js, which sets --slx, --slw (place and thickness of the legs), --sup (how far it opens) and --k (the numbers' size when a row is too long). --wd: the cut of the letters, one for every question.
    Colors: --bow the steel from its outer to its inner edge, --lb* the body, --rf* the roller. Greek: themes/greek/play-lock.css. Listed by question-box.css.
 */
@@ -11,7 +11,7 @@ html{--bow:#3A3A44 0,#9A9AA6 .07,#FFFFFF .2,#FFFFFF .34,#D3D3DB .45,#A9A9B5 .52,
 --rf:#F4F4F7;--rf-ink:#111114;--rf-ok:#1FA465;--rf-shade:linear-gradient(rgba(17,17,30,.66),rgba(17,17,30,.16) 17%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 56%,rgba(17,17,30,.16) 80%,rgba(17,17,30,.62));--rf-shade-ok:linear-gradient(rgba(5,30,18,.62),rgba(5,30,18,.18) 18%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 56%,rgba(5,30,18,.16) 80%,rgba(5,30,18,.6));--grip:repeating-linear-gradient(#5E5E69 0 1.5px,#33333C 1.5px 3px,#0A0A0C 3px 5px)}
 html[data-theme="dark"]:not([data-skin="greek"]){--bow:#26262D 0,#8E8E9A .07,#FFFFFF .2,#F4F4F7 .32,#B9B9C4 .45,#8E8E9A .52,#121216 .57,#33333C .64,#777783 .74,#C9C9D2 .86,#9A9AA6 .93,#33333C 1;
 --lb-bg:linear-gradient(#3E3E47,#2E2E36 90px,#212127);--lb-sh:inset 0 1.5px 0 #8E8E9A,inset 0 0 0 1px rgba(255,255,255,.08),0 5px 0 #0E0E11,0 6px 0 #000;--lb-dim:#C3C3CD;--lb-ok:#74E6AE;--seat-bg:linear-gradient(#B4B4BF 0 1.5px,#4B4B56 2px,#2A2A31);--rf:#E3E3E8}
-.slock{display:flex;flex-direction:column;box-sizing:border-box;width:min(420px,100%);--fs:52px;--hop:18px;--rh:104px}
+.slock{display:flex;flex-direction:column;box-sizing:border-box;width:min(420px,100%);--fs:52px;--hop:20px;--rh:104px}
 /* the shackle and the words in it */
 .slk-bow{position:relative;flex:none;height:140px}
 .slk-bow>svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
@@ -27,13 +27,14 @@ html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16px;line-
 .slock.open .slk-seat.r::after{content:"";position:absolute;left:7px;right:7px;top:0;height:4px;border-radius:0 0 2px 2px;background:var(--rf-ok)}
 /* the series */
 .slk-nums{display:flex;justify-content:center;align-items:flex-end;height:calc(var(--fs)*.72 + var(--hop) + 26px);padding:0 8px;overflow:visible}
-.slk-row{--wd:88;--k:1;display:flex;gap:.42em;line-height:.72;flex:none;width:max-content;font-size:calc(var(--fs)*var(--k))}
-.slk-row.long{--wd:80;gap:.66em}.slk-row.long .hop{left:-.33em}
+.slk-row{--wd:84;--k:1;display:flex;gap:.6em;line-height:.72;flex:none;width:max-content;font-size:calc(var(--fs)*var(--k))}
+.slk-row.long{--wd:78;gap:.72em}
 .slk-row .n{position:relative;display:block}
 .slk-row u,.slk-face u{display:block;text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" var(--wd);font-weight:900;line-height:.72;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .slk-row .n{animation:slkin .22s calc(var(--i)*28ms) backwards}@keyframes slkin{from{opacity:0;transform:translateY(8px)}}
-.slk-row .hop{--hx:-50%;position:absolute;left:-.21em;bottom:calc(var(--fs)*.72*var(--k) + 7px);transform:translate(-50%,0);font:700 var(--hop)/var(--hop) var(--f-body);letter-spacing:-.02em;white-space:nowrap;color:var(--lb-ink);font-variant-numeric:tabular-nums}
-.slk-row .hop.ok{color:var(--lb-ok)}
+.slk-row .hop{--hx:-50%;position:absolute;left:-.3em;bottom:calc(100% + var(--hop)*.55);transform:translate(-50%,0);font:700 var(--hop)/var(--hop) var(--f-body);letter-spacing:-.02em;white-space:nowrap;color:var(--lb-ink);font-variant-numeric:tabular-nums}
+.slk-arc{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;color:var(--lb-ink);transform-origin:-1em 0}.slk-arc path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-opacity:.85}
+.slk-row .hop.ok,.slk-arc.ok{color:var(--lb-ok)}
 /* two groups taking turns: one white, one gray, each with a line of its own under it */
 .slk-row .n:is(.ga,.gb)::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;border-radius:2px;background:currentColor}.slk-row .n.gb{color:var(--lb-dim)}.slk-row .n.gb::after{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)}
 /* the roller in its slot, a ribbed grip at each end */
@@ -53,11 +54,8 @@ html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16px;line-
 .stage .slk-form .kpad.kpad.kpad{width:100%;gap:11px 8px}
 .stage .slk-form .row{display:grid;grid-template-columns:1.9fr 1fr;gap:8px;width:100%}.stage .slk-form .row .btn{width:100%}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .slk-form:not(:has(input:placeholder-shown)) .btn.pri{--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
-/* after a wrong answer there is nothing to check */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .slock.shut .slk-form .btn.pri{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;transform:translateY(2px)!important}
-/* and the key you pressed says so: a cross, or a tick when it was right */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .slock.shut .slk-form .btn.pri.slkno{background:var(--ak-no)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.17)!important;color:#FFF!important;display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
-.slk-form .btn>svg{flex:none;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+/* once it is answered there is nothing to check: the key rests, and the lock alone says how it went */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .slock:is(.shut,.open) .slk-form .btn.pri{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;transform:translateY(2px)!important}
 html:not([data-skin="greek"]) .stage .slk-form{--k-side:#9A9AA6;--k-foot:#5E5E69;--k-cast:rgba(0,0,0,.55);--tool-bg:linear-gradient(#62626D,#4B4B56);--t-hi:rgba(255,255,255,.32);--t-lip:#41414B;--t-side:#2C2C34;--t-foot:#000}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .slk-form :is(.kpad .fn,.btn:not(.pri)):not(:disabled):not(#y):not(#z){color:#FFF!important}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .slk-form.slk-form{--muted:#D3D3DB;--off-sh:inset 0 0 0 1px #777783}
