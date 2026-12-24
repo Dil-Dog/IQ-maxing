@@ -29,3 +29,4 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.cpad.keytr
 html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(#m) .cue.drum:has(~.sch.keytray) .cin>:is(small,.ticks){flex:1 1 0}
 html:not([data-skin="greek"]) .cue.drum:has(~.sch.keytray) .cin .ticks.ticks{visibility:hidden}
 }
+@include themes/lab/screens/number-tiles.css

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Unscramble: a sign on a brick wall at night. The sign is a steel case with a deep socket for every letter; the socket that is next is lit in the accent color.
+   Unscramble: a sign on a shop's steel shutter at night. The sign is a steel case with a deep socket for every letter; the socket that is next is lit in the accent color.
    The letters you tap hang lit in it and light the wall behind; the words you solved hang above as small signs (sign-wall.css). Under the wall is the
    bench where the loose letters lie.
    This file is the scene and its layout, for both looks (Greek repaints it in themes/greek/play-architrave.css by setting the same names);
@@ -10,14 +10,14 @@
 --case:linear-gradient(#4B4B56,#33333C 40%,#26262D);--case-sh:inset 0 1.5px 0 #85858F,0 5px 0 #101013,0 6px 0 rgba(255,255,255,.08),0 20px 16px -4px rgba(0,0,0,.6);--pin:#8A8A96;--beam:linear-gradient(#A9A9B6 0 1.5px,#5C5C68 1.5px,#33333C 60%,#0A0A0C);
 --wall:none;--now-c:var(--red-hi);
 --bench:linear-gradient(#D3D3DA,#E9E9ED 34px,#F1F1F3 90px);--lip:inset 0 1.5px 0 #FFF;--ok-c:88,235,165;--glow-c:226,228,242;
---F:min(42cqw,24cqh);--pad:9px;--cell:calc((100cqw - 24px - 2*var(--pad))/var(--n,6));--bm:12px;--gap:clamp(12px,5cqh,40px);--lg:0px;--fall:0 10px 14px -2px rgba(23,23,40,.42)}
+--F:min(42cqw,24cqh);--pad:9px;--cell:calc((100cqw - 16px - 2*var(--pad))/var(--n,6));--bm:12px;--gap:clamp(12px,5cqh,40px);--lg:0px;--fall:0 10px 14px -2px rgba(23,23,40,.42)}
 html[data-theme="dark"] .sign{--fall:0 10px 16px rgba(0,0,0,.7);--bench:linear-gradient(#17171B,#232329 34px,#29292F 90px);--lip:inset 0 1.5px 0 #55555F}
 .sign{position:relative;container-type:size;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:560px;height:clamp(480px,calc(100vh - 326px),640px);margin:0 auto;border-radius:12px;overflow:hidden;background:#0C0C0F}
 .sign-wall{position:relative;z-index:1;flex:0 0 auto;height:var(--wh,48%);box-shadow:var(--fall);box-sizing:border-box;display:flex;flex-direction:column;padding:clamp(8px,2.2cqh,18px) 0 calc(var(--bm) + var(--lg) + var(--gap));background:var(--wall)}
 /* the foot of the wall: the back edge of the bench */
 .sign-wall::after{content:"";position:absolute;inset:auto 0 0;height:var(--bm);background:var(--beam)}
 /* the sign: a steel case with a deep socket for every letter, as tall as the letters */
-.sign-frame{position:relative;flex:none;box-sizing:border-box;height:calc(min(var(--F),var(--cell)*var(--mx,2.5))*.69 + 14px + 2*var(--pad));margin:auto 12px 0;padding:var(--pad);display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));grid-template-rows:100%;font:900 min(var(--F),calc(var(--cell)*var(--mx,2.5)))/1 var(--f-wide);cursor:pointer;border-radius:12px;background:var(--case);box-shadow:var(--case-sh)}
+.sign-frame{position:relative;flex:none;box-sizing:border-box;height:calc(min(var(--F),var(--cell)*var(--mx,1.86))*.69 + 14px + 2*var(--pad));margin:auto 8px 0;padding:var(--pad);display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));grid-template-rows:100%;font:900 min(var(--F),calc(var(--cell)*var(--mx,1.86)))/1 var(--f-wide);cursor:pointer;border-radius:12px;background:var(--case);box-shadow:var(--case-sh)}
 .sign-frame>i{position:relative;box-sizing:border-box;display:flex;justify-content:center;align-items:flex-end;font-style:normal;margin:0 2px;padding-bottom:7px;border-radius:7px;background:var(--slot);box-shadow:var(--slot-sh)}
 .sign-frame>i.up{background:var(--slot-on)}
 /* an empty socket shows the two clips that will hold the letter */
