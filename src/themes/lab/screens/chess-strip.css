@@ -5,8 +5,8 @@
    question may cover the keys. The board never moves. --free: the height that is left to share, --barh: a player's row, --mvl: the line of moves. Shorter phones: play-screen.css. Listed by chess.css.
 */
 @media (max-width:699px) and (min-height:800px){
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play{--rest:382px;--hh:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--free:calc(var(--hh) - var(--bw) - 288px);--barh:clamp(44px,var(--free)*.29,72px);--mvl:clamp(28px,var(--free)*.3,64px);--av:clamp(38px,var(--barh) - 6px,58px);--pg-ink:var(--ink);--pg-mut:var(--muted);gap:clamp(6px,(var(--hh) - 740px)*.1,10px)}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.ccbar{flex:0 0 var(--barh);min-height:0;padding:0}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.me.me{flex-basis:clamp(44px,var(--free)*.35,92px)}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play{--rest:382px;--hh:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--free:calc(var(--hh) - var(--bw) - 288px);--barh:clamp(44px,var(--free)*.26,64px);--mvl:clamp(28px,var(--free)*.3,64px);--av:44px;--pg-ink:var(--ink);--pg-mut:var(--muted);gap:clamp(6px,(var(--hh) - 740px)*.1,10px)}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.ccbar{flex:0 0 var(--barh);min-height:0;padding:0}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.me.me{flex-basis:clamp(44px,var(--free)*.31,80px)}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel{position:relative;transform-origin:50% 100%;flex:1 1 0;min-height:0;max-height:260px;margin:var(--mvl) 0 0;transition:none}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel:is(.nomv,:has(.ccmoves.none)){margin-top:0}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel.ovk{margin-bottom:-74px;z-index:1}
@@ -14,9 +14,9 @@ html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):
 /* the words: a short line is large, a longer one smaller */
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert){padding:8px 0;gap:12px;align-items:center;border:0!important}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert) .ctxt{align-self:center;padding-right:26px}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t2) .ccoach:not(.alert) .ccoach-av{width:76px;height:80px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t2 .ccoach:not(.alert) .ccoach-av{width:44px;height:50px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.lead:not(.alert) .ccoach-av{width:104px;height:108px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short:not(.alert) p{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short.lead:not(.alert) p{font-size:26px;line-height:32px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.lead:not(.alert) .ccoach-av{width:84px;height:88px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short:not(.alert) p{font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.005em;text-wrap:balance}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short.lead:not(.alert) p{font-size:22px;line-height:29px}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short) p{font-size:18px;line-height:24px;letter-spacing:0}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t1:not(.t2) .ccoach:not(.short) p{font-size:16px;line-height:21px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t2 .ccoach p{font-size:15px;line-height:20px}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv,.ovk) .ccoach:not(.alert)~.vtgl,html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv,.ovk) .ccoach:not(.alert) .vtgl{top:calc(50% - 22px)}
@@ -28,6 +28,4 @@ html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbwrap.ccbwrap{margin-bottom:5px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar .capt{--cp:clamp(20px,var(--barh)*.44,28px)}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.me .capt{--cp:clamp(20px,var(--free)*.155,32px)}
 /* the result closes up on a phone that loses height to its bars, so the last row of the board stays in view */
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play:not(.rk) .ccover .panel{gap:clamp(3px,(var(--hh) - 740px)*.08,8px);padding-block:clamp(10px,(var(--hh) - 740px)*.15,16px)}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccover .row .pri{min-height:clamp(48px,var(--hh) - 720px,56px)}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .cckings{height:clamp(84px,var(--hh)*.22 - 83px,104px)}
-/* "Hold on" closes up a little, so four lines and the two answers fit without covering the keys */
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ovk) .ccoach.alert{padding:10px 0 8px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ovk,.t1,.t2) .ccoach.alert p{line-height:22px}
 }

@@ -9,6 +9,7 @@ G({
   mount(stage, ctx) {
 @include pages/games/chess-coach/setup.js
 @include pages/games/chess-coach/coach-words.js
+@include pages/games/chess-coach/last-move-line.js
 @include pages/games/chess-coach/lobby.js
 @include pages/games/chess-coach/ranked.js
 @include pages/games/chess-coach/play.js

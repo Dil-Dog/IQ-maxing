@@ -24,12 +24,15 @@
         <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><span class="turn" id="trT"></span><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
         <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
         <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><span class="turn" id="trM"></span><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
-        <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
+        <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div><div class="cclast" id="cclst"></div></div>
           <div class="ccmoves" id="ccmv"></div></div>
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = ccNamedWords(h); act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); $$(".ccring", bd).forEach(x => x.remove()); ccNamedRings(bd, named = ccNamedIn(txt.textContent), true); }; // the squares he names are ringed on the board while his words stand
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = ccNamedWords(h); act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); hush(!h && !txt.dataset.quiet); co.classList.toggle("short", txt.textContent.length <= 90); $$(".ccring", bd).forEach(x => x.remove()); ccNamedRings(bd, named = ccNamedIn(txt.textContent), true); }; // the squares he names are ringed on the board while his words stand
+      // nothing to say: his dark box steps away and the last move stands there in plain words (last-move-line.js)
+      const hush = on => { const box = $(".ccpanel", stage), was = box.classList.contains("hush"); box.classList.toggle("hush", on); if (was && !on) FX.a(box, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); lastLine(); };
+      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check()), el = $("#cclst", stage); if (el._s !== s) el.innerHTML = el._s = s; };
       const hist = () => fens.slice(0, -1);
       // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
       const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
@@ -48,14 +51,14 @@
         for (let ri = 0; ri < 8; ri++) for (let fi = 0; fi < 8; fi++) {
           const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi, sq = "abcdefgh"[f] + (8 - r), p = b[r][f];
           const t = targets.find(m => m.to === sq);
-          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : "", premove && (premove.from === sq || premove.to === sq) ? "pre" : ""].join(" ");
+          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : "", holding && arrows[0] && arrows[0].t === sq ? "dngr" : "", premove && (premove.from === sq || premove.to === sq) ? "pre" : ""].join(" ");
           const glyph = p ? `<span class="pc ${p.color}${mated === sq && p.type === "k" ? (mDelay != null ? ` mated anim" style="animation-delay:${mDelay}ms` : " mated") : ""}"><svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[p.color + p.type]}</svg></span>` : "";
           const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
         }
         bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game), flip); ccNamedRings(bd, named); caps();
         if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game, last.color === you); }
-        moveList(); clocks(); turnTag();
+        moveList(); lastLine(); clocks(); turnTag();
       }
       function caps() {
         const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, have = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
