@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
-   A found key turns green, drops into its well with a click and stays there, pale. After the 25th all keys
-   spring up again in one wave, 1 to 25, while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
+   A found key turns green and drops through its slot, so the board empties and you see the floor. After the 25th the floor closes: green slabs come up in one
+   wave that runs out from the last key (--w: how far a slot is from it), while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -12,12 +12,12 @@ G({
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
     // the counter: the number you want on a roller as wide as its window, two pins pointing at it. Under it the board: every number is a
-    // key (drawn by CSS from data-n) that stands over a well; the button's own text is what you read in the well once the key has sunk
+    // key (drawn by CSS from data-n) that stands over a slot; the button's own text is for screen readers
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><div class="hwin"><div class="hroll"><i></i><b></b><i></i></div><small>Find</small><u class="hpin"></u><u class="hpin r"></u></div></div>
-<div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" style="--k:${x}"><span>${x}</span></button>`).join("")}</div>`;
+<div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
     const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), roller = $(".hroll", stage), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
-    const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
+    const say = () => { hs.dataset.clock = secs() + "\u2009s"; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
     // a class that plays an animation once: taken off, and put on again even when it was still there
     const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
     const roll = () => {
@@ -44,7 +44,8 @@ G({
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); next++; roll();
       if (next > 25) { // the time is taken now; the wave and the roller only play it out
-        const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1); SFX.p("schulte.done");
+        const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + "\u2009s"; SFX.p("schulte.done");
+        const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));
         spin(t); hg.classList.add("full"); ctx.t(() => ctx.done(t), FX.ok() ? 690 : 0);
       } else say();
     };
