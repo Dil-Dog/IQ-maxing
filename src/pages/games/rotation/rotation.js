@@ -54,7 +54,7 @@ const polyScale = cs => { const [cx, cy] = polyMid(cs, 0); let r = 0; for (const
 @include pages/games/rotation/odd-squares.js
 // how much of its circle the shape on the table fills: its farthest corner just clears the ticks
 const TURN_FIT = .92;
-const TURN_WAIT = 80, TURN_MS = 640; // ms after a miss: the one slow turn, table and wrong key together
+const TURN_WAIT = 80, TURN_MS = 520; // ms after a miss: the one slow turn; meanwhile the shape you picked goes to the table
 // the turntable's ring: a tick every 5 degrees, longer at 15 and 90. It turns with the shape; the white pointer on top stays
 const TURN_RING = [[90, 5.4, "a"], [15, 4, "b"], [5, 2.4, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
 const turntable = shape => `<div class="rtab"><div class="rturn"><svg class="rring" viewBox="-60 -60 120 120" aria-hidden="true">${TURN_RING}</svg>${shape}</div><svg class="rptr" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="arc" r="55.500" pathLength="360" stroke-dasharray="0 360" transform="rotate(-90)"/><path class="ptr" d="M-4.500-60.500H4.500L0-51.500Z"/></svg></div>`;
@@ -105,13 +105,13 @@ G({
       else {
         good.classList.add("ok");
         answerTab(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
-        answerTab(good); grow(good, cur.cs, a); oddTurn(ro.children[i], cur.opts[i], a);
+        answerTab(good); grow(good, cur.cs, a); grow(ro.children[i], cur.opts[i].cs, cur.opts[i].a); lay(i, d, table);
       }
     }
-    // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end; room: every square that must fit
-    function grow(b, cs, a, room = cs) {
-      const sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * polyScale(cs) * .92, [w, h] = polyHalf(room, a);
-      b.style.setProperty("--rk", Math.max(room === cs ? 1 : .7, Math.min(1.36, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
+    // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end
+    function grow(b, cs, a) {
+      const sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * polyScale(cs) * .92, [w, h] = polyHalf(cs, a);
+      b.style.setProperty("--rk", Math.max(1, Math.min(1.36, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
     }
     // the run's lamps count out loud: when the shape has landed they light one by one, the new one last. The fifth stays lit until the next question, then the row starts again
     function runTick() {
@@ -119,20 +119,32 @@ G({
       all.forEach((l, k) => ctx.t(() => { if (combo.n === n) l.className = "on tick"; }, (st ? 280 : 0) + k * st));
       if (st) ctx.t(() => SFX.p("rotate.tick", on), 280 + (on - 1) * st);
     }
-    // a wrong shape turns once, together with the table, to the angle of the answer. Then one dashed outline is laid over it, the right shape, and you see where it does not fit
-    function oddTurn(b, o, a) {
-      const m = oddFit(o.cs, cur.cs), end = a + 90 * m.turns, by = ((o.a - end) % 360 + 540) % 360 - 180, sp = $(".spin", b), u = polyScale(o.cs), all = o.cs.concat(m.at), [x, y] = polyMid(o.cs, end), [X, Y] = polyMid(all, end), view = `viewBox="${((X - x) * u - 60).toFixed(2)} ${((Y - y) * u - 60).toFixed(2)} 120 120"`; // in the middle: both shapes together
-      sp.style.transform = `rotate(${end}deg)`; sp.innerHTML = polySVG(o.cs, u, end, "m").replace(/viewBox="[^"]*"/, view) + `<svg class="rodd" ${view} aria-hidden="true">${polyOver(o.cs, u, end, m.at)}</svg>`; grow(b, o.cs, end, all);
-      FX.a(sp, [{ transform: `rotate(${end + by}deg)` }, { transform: `rotate(${end}deg)` }], { duration: TURN_MS, delay: TURN_WAIT, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
-      FX.a($(".rodd", sp), [{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: TURN_WAIT + TURN_MS, fill: "backwards" });
+    // a wrong shape goes to the table too, as large as the right one, and lies over it: then its squares that do not match turn red, the places where they
+    // belong are dashed, and a mirror image shows the line of the mirror. d: how far the table turns
+    function lay(i, d, table) {
+      const o = cur.opts[i], m = oddFit(o.cs, cur.cs, !o.near), all = cur.cs.concat(m.at), s0 = cur.sc * TURN_FIT, mid = polyMid(all, d), [px, py] = polyMid(m.at, d), [rx, ry] = polyMid(cur.cs, d), [w, h] = polyHalf(all, d);
+      const s = Math.min(s0, 49 / Math.hypot(w, h)), end = d + 90 * m.turns, own = table.lastElementChild, x = (px - mid[0]) * s, y = (py - mid[1]) * s, put = (x, y, k = 1) => `translate(${x / 1.2}%,${y / 1.2}%) scale(${k})`;
+      own.insertAdjacentHTML("afterend", polySVG(m.at, s, d, "m").replace("<svg", '<svg class="rmine"') + `<svg class="rodd" viewBox="-60 -60 120 120" aria-hidden="true">${oddMarks(m, cur.cs, mid, s)}</svg>`);
+      const [mine, marks] = [own.nextElementSibling, table.lastElementChild], move = { duration: TURN_MS, delay: TURN_WAIT, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" }, then = TURN_WAIT + TURN_MS;
+      own.classList.add("under"); own.style.transform = put((rx - mid[0]) * s, (ry - mid[1]) * s, s / s0); mine.style.transform = put(x, y);
+      FX.a(own, [{ transform: "none", opacity: 1 }, { transform: own.style.transform, opacity: 1 }], move);
+      FX.a(mine, [{ visibility: "hidden" }, { visibility: "hidden" }], { duration: then }); FX.a(marks, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, delay: then + 40, fill: "backwards" });
+      const t = d * Math.PI / 180, C = Math.cos(t), S = Math.sin(t);
+      FX.a($(".spin", ro.children[i]), [{ opacity: .22 }, { opacity: .22, offset: .8 }, { opacity: 1 }], { duration: then + 60 }); // its key stays pale while the shape is away
+      if (FX.ok()) flyer(i, end, s, [x * C - y * S, x * S + y * C], move, "miss").finished.then(e => e.effect.target.remove(), () => 0);
+    }
+    // a copy of shape i goes from its key to the table: there it stands at angle end, with squares of size s, and (x, y) from the middle
+    function flyer(i, end, s, [x, y], move, cls = "") {
+      const o = cur.opts[i], k = polyScale(o.cs), key = $(".spin", ro.children[i]), t = $(".rtab", rg).getBoundingClientRect(), b = ro.children[i].getBoundingClientRect(), c = document.createElement("div"), by = ((o.a - end) % 360 + 540) % 360 - 180;
+      c.className = "rfly " + cls; c.innerHTML = polySVG(o.cs, k, end, "fly"); c.style.cssText = `left:${t.left + t.width / 2}px;top:${t.top + t.height / 2}px;width:${t.width}px`; rg.parentNode.appendChild(c);
+      const at = (x, y, s, a) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${a}deg)`;
+      return c.animate([{ transform: at(b.left + b.width / 2 - t.left - t.width / 2, b.top + b.height / 2 - t.top - t.height / 2, key.offsetWidth * (parseFloat(ro.style.getPropertyValue("--rk0")) || 1) / t.width, end + by) }, { transform: at(x * t.width / 120, y * t.width / 120, s / k, end) }], { ...move, fill: "both" });
     }
     // a right answer goes to its place: the blocks leave the key and land on the same blocks on the table, which turn green
     function fly(i, dur, land) {
       if (!FX.ok()) return land();
-      const o = cur.opts[i], k = polyScale(o.cs), key = $(".spin", ro.children[i]), t = $(".rtab", rg).getBoundingClientRect(), b = ro.children[i].getBoundingClientRect(), c = document.createElement("div");
-      c.className = "rfly"; c.innerHTML = polySVG(o.cs, k, o.a, "fly"); c.style.cssText = `left:${t.left + t.width / 2}px;top:${t.top + t.height / 2}px;width:${t.width}px`; rg.parentNode.appendChild(c);
-      const x = b.left + b.width / 2 - t.left - t.width / 2, y = b.top + b.height / 2 - t.top - t.height / 2, at = (x, y, s) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${o.a}deg)`, off = () => { c.remove(); land(); };
-      c.animate([{ transform: at(x, y, key.offsetWidth * (parseFloat(ro.style.getPropertyValue("--rk0")) || 1) / t.width) }, { transform: at(0, 0, cur.sc * TURN_FIT / k) }], { duration: dur, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }).finished.then(off, off);
+      const fl = flyer(i, cur.opts[i].a, cur.sc * TURN_FIT, [0, 0], { duration: dur, easing: "cubic-bezier(.45,0,.2,1)" }), off = () => { fl.effect.target.remove(); land(); };
+      fl.finished.then(off, off);
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;

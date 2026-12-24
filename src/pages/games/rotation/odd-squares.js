@@ -1,22 +1,25 @@
 /* ABOUT THIS FILE
-   Rotation, after a wrong answer: the shape you picked under the outline of the right one. oddFit() lays the two over each other as well
-   as a turn allows; polyOver() draws the outline of the right shape in that place. Looks: themes/lab/screens/turntable.css. Listed by rotation.js.
+   Rotation, after a wrong answer: the shape you picked is laid over the right one on the table. oddFit() finds how: a mirror image lies as a mirror
+   shows it, with the line of the mirror (axis); another shape as well as a turn allows. oddMarks() draws what does not match: red = a square too
+   many, dashed = the place where one belongs, and the mirror line. Looks: themes/lab/screens/turntable.css. Listed by rotation.js.
 */
-// mine and right: lists of squares. turns: the quarter turns of mine that fit best; at: the right shape as it then lies on mine, in mine's own places
-function oddFit(mine, right) {
-  let best = null, c = mine;
+// mine and right: lists of squares. turns: quarter turns of mine; at: mine as it then lies among the squares of right; axis: the mirror line ["x" or "y", where]
+function oddFit(mine, right, mirror) {
+  const on = new Set(right.map(s => s.join(","))); let best = null, c = mine;
   for (let turns = 0; turns < 4; turns++) {
     for (const [x, y] of c) for (const [p, q] of right) {
-      const dx = p - x, dy = q - y, on = new Set(c.map(([x, y]) => (x + dx) + "," + (y + dy))), hits = right.filter(s => on.has(s.join(","))).length;
-      if (!best || hits > best.hits) best = { hits, turns, dx, dy };
+      const dx = p - x, dy = q - y; if (mirror && (turns % 2 || (turns ? dx : dy))) continue; // straight across the mirror, not along it
+      const at = c.map(([x, y]) => [x + dx, y + dy]), hits = at.filter(s => on.has(s.join(","))).length;
+      if (!best || hits > best.hits) best = { hits, turns, at, axis: mirror ? (turns ? ["y", (dy + 1) / 2] : ["x", (dx + 1) / 2]) : null };
     }
     c = polyRot(c);
   }
-  const back = ([x, y]) => { let s = [[x - best.dx, y - best.dy]]; for (let k = best.turns; k < 4 && best.turns; k++) s = polyRot(s); return s[0].map(v => v || 0); };
-  return { turns: best.turns, at: right.map(back) };
+  return best;
 }
-// cs, s and a as in polySVG: the piece the outline lies on
-function polyOver(cs, s, a, at) {
-  const [cx, cy] = polyMid(cs, a);
-  return `<path d="${polyBody(at, (x, y) => ((x - cx) * s).toFixed(2) + " " + ((y - cy) * s).toFixed(2), 0)}"/>`;
+// [X, Y]: the point of the squares that lies in the middle of the table; s: the size of a square
+function oddMarks(m, right, [X, Y], s) {
+  const has = (l, [x, y]) => l.some(q => q[0] === x && q[1] === y), f = v => v.toFixed(2);
+  const box = ([x, y], cls, d) => `<rect class="${cls}" x="${f((x + d - X) * s)}" y="${f((y + d - Y) * s)}" width="${f((1 - 2 * d) * s)}" height="${f((1 - 2 * d) * s)}" rx="${f(.1 * s)}"/>`;
+  const line = m.axis && (m.axis[0] === "x" ? `M${f((m.axis[1] - X) * s)}-51V51` : `M-51 ${f((m.axis[1] - Y) * s)}H51`);
+  return right.filter(c => !has(m.at, c)).map(c => box(c, "rgone", .07)).join("") + m.at.filter(c => !has(right, c)).map(c => box(c, "rextra", .02)).join("") + (line ? `<path class="rmirh" d="${line}"/><path class="rmir" d="${line}"/>` : "");
 }
