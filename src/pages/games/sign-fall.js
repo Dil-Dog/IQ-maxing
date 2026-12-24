@@ -2,8 +2,9 @@
    Unscramble: how the letters of a wrong word come down from the sign to the bench without ever crossing each other. signFall() gives every letter its way
    down and the moment it lets go. It draws nothing; unscramble.js plays it. Listed by unscramble.js.
 */
-const SIGN_RED = 150; // ms the wrong word stands bright red before its letters come off
+const SIGN_RED = 190; // ms the wrong word stands bright red before its letters come off
 const SIGN_DIM = 520; // ms the green light takes to go out after a right word
+const SIGN_COOL = 350; // ms the red light takes to go out while they fall
 const SIGN_FALL = 280; // ms from the sign to the bench, for one letter
 // a job: a = its box on the sign, b = its box on the bench, x and y = from b to a, sx and s = how large it is on the sign against the bench
 const signPose = (j, u) => { // u from 0 (on the sign) to 1 (landed): straight down out of its socket, then over to its place
@@ -27,7 +28,7 @@ function signFall(jobs) {
     }
     best = won || best.concat(row.map((j, k) => ({ ...j, wait: from + 38 * (k + 1) })));
   }
-  const tip = [0, 9, 20, 24, 18, 8, -3, 0]; // degrees: it tips forward as it falls and lands flat
+  const tip = [0, 8, 16, 18, 13, 6, -2, 0]; // degrees: it tips forward as it falls and lands flat
   const at = [0, .15, .3, .45, .6, .75, .9, 1];
   return best.map((j, k) => ({ key: j.key, l: j.l, wait: j.wait, frames: at.map((u, n) => { const p = signPose(j, u); return { translate: `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`, scale: `${p.sx.toFixed(3)} ${p.sy.toFixed(3)}`, rotate: (k % 2 ? 1 : -1) * tip[n] + "deg", offset: u }; }) }));
 }

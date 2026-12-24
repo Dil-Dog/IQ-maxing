@@ -27,6 +27,8 @@ html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:ab
 .sign-frame>i.now::before,.sign-frame>i.now::after{animation:signcur 1.3s ease-in-out infinite}
 .sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #FFF;background:rgba(255,255,255,.3)}
 @keyframes signcur{0%,40%,100%{opacity:1}72%{opacity:.5}}/* it waits until the letters of a wrong word have come down */.sign:has(.sign-loose b.hot) .sign-frame>i.now::after{animation:none;opacity:0}@media (prefers-reduced-motion:reduce){.sign-frame>i.now::before,.sign-frame>i.now::after{animation:none}}
+/* until the first word is made there is nothing over the sign, so it hangs in the middle of the wall (Greek: it is a stone of the temple and stays) */
+html:not([data-skin="greek"]) .sign.first{--up:clamp(12px,5.6cqh,44px)}
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:600 21px/28px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
