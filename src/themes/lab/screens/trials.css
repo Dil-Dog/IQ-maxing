@@ -35,6 +35,7 @@ html:not([data-skin="greek"]) .trc .gap{isolation:isolate}html[data-theme="dark"
 html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;inset:0;background:linear-gradient(#FFF 40%,#8A7C70 62%,#352C27 80%,#0B0A0B 95%);mix-blend-mode:multiply;pointer-events:none}
 html:not([data-skin="greek"]) .trc .gap::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent var(--sink,82%),var(--tile) 98%);pointer-events:none}
 html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
+@include themes/lab/screens/trial-wall.css
 /* the next trial: a second plate behind the first, showing its lower edge */
 html:root .trc{position:relative;z-index:1}
 html:root .trghost{display:flex;align-items:center;gap:10px;box-sizing:border-box;height:72px;margin:-32px 12px 0;padding:16px 16px 0;border:0;border-radius:var(--r);background:#35353D;color:#C4C4CD}

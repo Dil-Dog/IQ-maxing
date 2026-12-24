@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The Games list: a row of six skill keys, then one block per skill: the game you play most as a dark tile with its picture and best score
-   (featTile), the skill's other games as rows under it, each with a small drawing (row-art.js). A tap anywhere on either starts the game; the small arrow after the name says so. A small accent mark says a game is in Today's Six and not played yet.
+   (featTile), the skill's other games as rows under it, each with a small drawing (row-art.js). A tap anywhere on either starts the game. A small accent mark says a game is in Today's Six and not played yet.
    A skill's own page is in skill-page.js.
 */
 function applyLay() {
@@ -32,13 +32,13 @@ const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
 const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
 function gameRow(g) {
   const f = rowFacts(g);
-  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}${PLAY_ARW}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
 function featTile(g, most) {
   const f = rowFacts(g);
-  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}${PLAY_ARW}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
 function skillBlock(gs) {

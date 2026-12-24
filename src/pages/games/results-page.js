@@ -4,7 +4,7 @@
      earlyLine()   the headline of a round played before there is a usual range: a plain fact about this round
      usualRange()  the band picture: the middle half of your last 20 rounds, a small column for every score you got (taller = more often), and this round as the dot that lands on top of them; a game with only a few possible scores gets one solid
                    bar for each score instead (usualBars)
-                   Lab draws the rounds as a line only after a best (results-strip.js); else the range stands on the dial, or on one rail where less is better (results-rail.js)
+                   Lab draws the rounds as a line instead (results-strip.js), and marks the range on the dial too
      placeLine()   the headline of an ordinary round: how many of your last rounds it beat
      resultPage()  the whole screen as HTML; wireResult() makes its keys work
 */
@@ -66,7 +66,7 @@ function usualBars(g, prev, now, cols, a, b, old) {
 // counted = the line above already says how many rounds, so the picture's own words leave the number out
 function usualRange(g, past, now, old, counted, best) {
   const prev = past.filter(e => !e[2]).map(e => e[1]).slice(-UR_WIN), lo = g.dir === "lo";
-  if (prev.length < UR_NEED) return { n: prev.length, html: "" }; // no picture before there is a range to show
+  if (prev.length < UR_NEED) return { n: prev.length, html: S().skin !== "greek" && prev.length > 2 ? usualStrip(g, prev, now, { old, gain: old != null && bestGain(g, old, now), best }) : "" }; // before there is a range Lab shows the rounds alone, Greek nothing
   let mn = Math.min(...prev, now, old ?? now), mx = Math.max(...prev, now, old ?? now); if (mn === mx) { mn -= 1; mx += 1; }
   const X = v => { const t = (v - mn) / (mx - mn); return +((lo ? 1 - t : t) * 100).toFixed(2); };
   const cols = urColumns(g, prev, now), rd = v => cols ? Math.round(v) : g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2, cut = p => rd(urCut(prev, p)), a = cut(.25), b = cut(.75) /* drawn where its words say */;
@@ -79,7 +79,7 @@ function usualRange(g, past, now, old, counted, best) {
   const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = e1 !== same && end(e1) + 3 < at - half, fit2 = e2 !== same && 100 - end(e2) - 3 > at + half;
   const x = X(now), verdict = x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   const short = verdict < 0 ? shortOf(g, lo ? b : a, now) : "", gain = old != null && bestGain(g, old, now);
-  if (S().skin !== "greek") return { n: prev.length, ready: true, a, b, verdict, short, na, nb, html: old != null || now === best ? usualStrip(g, prev, now, { a, b, old, gain, best, na, nb }) : usualRail(g, prev, now, { a, b, best, na, nb }) };
+  if (S().skin !== "greek") return { n: prev.length, ready: true, a, b, verdict, short, na, nb, html: usualStrip(g, prev, now, { a, b, old, gain, best, na, nb }) };
   const piles = urPiles(prev.map(X)), under = Math.max(0, ...piles.filter(p => Math.abs(p[0] - x) < 5.6).map(p => p[1])) /* the big dot is wider than a pile: it stands clear of the ones beside it */, most = Math.max(...piles.map(p => p[1]), under);
   const atOld = old != null ? X(old) : null;
   return { n: prev.length, ready: true, a, b, verdict, short, html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
@@ -94,7 +94,6 @@ function normLine(g, m, score, extra) {
   return `<div class="rnorm">${bellSvg(N, x)}<div><b>${ordinal(normPct(N, x))} percentile</b><span>of adults, ${N.test.replace(/ \(.*/, "")}</span></div><a href="#progress" data-norms="1">Sources</a></div>`;
 }
 @include pages/games/results-strip.js
-@include pages/games/results-rail.js
 const NEXT_ARW = `<i class="rgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></i>`;
 // Today's Six are done: this card takes Up Next's place and goes to Today. Nothing is left to do, so it is graphite. On the round that
 // finished them (fresh) it is the high point of the day: the ticks land one by one, then the headline fills the card's width.
@@ -112,8 +111,9 @@ function bestDots() {
   }
   return `<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`;
 }
-// how much of the ring is filled: this score's share of your best (the tick at the top), where more is better and the score is one number; else all of it
-const ringShare = (g, score, best) => g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
+// how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back's score is two numbers: all of it
+const lessIsBetter = g => g.dir === "lo" && S().skin !== "greek";
+const ringShare = (g, score, best) => lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
 @include pages/games/results-dial.js
 @include pages/games/results-day.js
 function resultPage(g, m, score, note, extra, past, r, sig) {
@@ -126,8 +126,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score);
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
-  // the dial carries the usual range where it shows a share of your best; then no picture stands under it
-  const lab = S().skin !== "greek", dial = lab && ur.ready && share < 1 && { from: ur.a / r.best, to: ur.b / r.best, words: ur.na === ur.nb ? ur.na : `${ur.na}–${ur.nb}` };
+  // the dial carries the usual range where it shows a share of your best
+  const lab = S().skin !== "greek", dial = lab && ur.ready && share < 1 && { from: ringShare(g, g.dir === "lo" ? ur.b : ur.a, r.best), to: ringShare(g, g.dir === "lo" ? ur.a : ur.b, r.best) };
   const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : early.endsWith("off your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
@@ -139,8 +139,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap">${ringSvg(share, share < 1, dial)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!(place && lab) && say.length > 17 ? " long" : ""}${place ? " two" : ""}" style="--n:${say.length}">${place ? place.join(" <br>") : say}</h3>
-    <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}${dial ? `<span class="rusu">Usually ${dial.words.replace("–", " to ")}</span>` : ""}</p>
-    ${dial ? "" : ur.html}${normLine(g, m, score, extra)}
+    <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
+    ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>
     ${nx ? `<button type="button" class="rnext" id="rnext" data-next="${nx.id}" aria-label="Up next: ${nx.name}, ${catOf(nx.cat).name}">${heroArt(nx.id)}${gameIco(nx.id, "gico")}<span class="rnt"><span>Up next</span><b style="--n:${Math.max(...nx.name.split(" ").map(w => w.length))}">${nx.name}</b><span>${di.doneN} of ${di.picks.length} done today</span></span>${NEXT_ARW}</button>` : sixCard(di.picks, last)}
     <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;

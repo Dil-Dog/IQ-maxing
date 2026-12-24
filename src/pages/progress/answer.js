@@ -11,7 +11,7 @@ function statueTop() {
 function answerText(rs) {
   const k = skillReport(rs), names = l => { const a = l.map(r => `<b>${r.g.name}</b>`); return a.length < 2 ? a.join("") : a.length > 4 ? a.slice(0, 3).join(", ") + ` and ${a.length - 3} more` : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; };
   // one or two that moved: by how much. The same gain a skill page tells
-  const gains = k.up.map(r => [r, laneGain(r.g, r)]), tell = k.up.length < 3 && !k.down.length && gains.every(x => x[1]);
+  const gains = k.up.map(r => [r, laneGain(r.g, r)]), tell = k.up.length && k.up.length < 3 && !k.down.length && gains.every(x => x[1]);
   if (tell) return [`${plural(k.up.length, "game")} <br>clearly up`, `${gains.map(([r, n]) => `<b>${r.g.name}</b> <span class="ansg">${n}</span>`).join(" and ")}.`];
   if (k.up.length) return [`${plural(k.up.length, "game")} <br>clearly up`, `${names(k.up)} beat your earlier rounds.${k.down.length ? ` ${names(k.down)} ${k.down.length === 1 ? "is" : "are"} down.` : ""}`];
   if (k.down.length) return [`${plural(k.down.length, "game")} <br>clearly down`, `${names(k.down)} fell below your earlier rounds.`];
