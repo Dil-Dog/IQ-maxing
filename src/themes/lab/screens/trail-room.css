@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Trail on a phone: one slim header (where to go now, the numbers in order under it), the board with the height that is saved, so its cells are nearly
-   square, and three helper keys. On a tall phone those words stand over the case (tray-title.css). Then the numbers: how they lie, wait and are passed. Both looks. Listed by trail-look.css.
+   square, and three helper keys. On a tall phone those words stand over the case (board-scene.css). Then the numbers: how they lie, wait and are passed. Both looks. Listed by trail-look.css.
 */
 @media (max-width:699px){
 /* ---- the board fills the case; its cells are nearly square ---- */
@@ -35,7 +35,7 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage .chain i.now b{color:#17
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.status{margin-bottom:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.status .cq{display:inline}
 }
 @media (max-width:699px) and (min-height:780px){
-/* a tall phone: its words and its strip: tray-title.css */
+/* a tall phone: its words and its strip: board-scene.css */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage .chain b{width:38px;height:38px;font-size:17px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage .chain i+i::before{inset:14px 19px 14px -19px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .chain:has(i:nth-child(9)) b{width:32px;height:32px;font-size:15px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:60px;height:60px;max-height:60px;font-size:17px!important}
@@ -47,4 +47,4 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{pad
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail{padding:8px 6px 12px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:48px;height:48px}
 }
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:44px;height:44px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail{padding-top:0}}
-@include themes/lab/screens/tray-title.css
+@include themes/lab/screens/board-scene.css

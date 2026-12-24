@@ -15,6 +15,7 @@ function hamPath(n) {
   return p;
 }
 @include pages/games/trail-board.js
+@include pages/games/trail-spool.js
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
@@ -37,7 +38,7 @@ G({
     const wall = (a, b) => walls.has(Math.min(a, b) + "-" + Math.max(a, b));
     let path = [], start = 0, done = false, drawing = false, trPrev = 0, hints = 0;
     stage.innerHTML = `<div class="status" id="ts">Start on 1.</div><div class="trail" id="tb" style="--tn:${n}"><div class="cells" style="grid-template-columns:repeat(${n},1fr)"></div><svg class="trline" aria-hidden="true"></svg></div><div class="row"><button class="btn" id="tu"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L4 9l5 5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button><button class="btn" id="tc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button><button class="btn" id="th"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button></div>`;
-    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb); cue.rail.append($(".row", stage)); // the tools lie in the lower lip of the board
+    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb); cue.rail.append($(".row", stage)); const spool = trailSpool($(".lgline .cin", stage), n * n); // the tools lie in the lower lip of the board
     cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num${num[i] === 1 ? " one" : ""}">${num[i]}</span>` : ""}</div>`).join("");
     const secs = () => (start ? (performance.now() - start) / 1000 : 0) + hints * 10;
     runClock(stage, ctx, secs); // each hint adds 10 seconds
@@ -75,7 +76,7 @@ G({
       if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · +${hints * 10}s` : `<span class="cqn">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`}`;
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
-      const got = nextNum() - 1; if (!done) cue(`Fill every cell, finish on ${K}`, !path.length ? "Start on 1" : got === K - 1 ? `Finish on ${K}` : `Go to ${Math.min(got + 1, K)}`); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
+      const got = nextNum() - 1; if (!done) cue(`Fill every cell, finish on ${K}`, !path.length ? "Start on <em>1</em>" : got === K - 1 ? `Finish on <em>${K}</em>` : `Go to <em>${Math.min(got + 1, K)}</em>`); spool(n * n - path.length); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {

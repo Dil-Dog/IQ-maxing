@@ -28,7 +28,7 @@ html[data-skin="greek"] .mex .hframe{fill:#8F8571}html[data-skin="greek"] .mex .
 /* chess, crowns, trail */
 .mex .hsql{fill:#DADAE1}.mex .hsqd{fill:#93939F}html[data-skin="greek"] .mex .hsql{fill:#EFEADF}html[data-skin="greek"] .mex .hsqd{fill:#A7B28A}
 
-.mex .hflat{display:none;fill:#ECBD50;stroke:#5A3F0C;stroke-width:1.2;stroke-linejoin:round}html[data-skin="greek"] .mex .hflat{display:inline}html[data-skin="greek"] .mex .hcrown{display:none}
+
 .mex .trail{--tube:color-mix(in srgb,var(--red) 84%,#000)}html[data-skin="greek"] .mex .trail{--floor:#101115;--deep:#000;--lip:rgba(255,255,255,.16);--post:#9A4B2A;--post-hi:#CF8058;--post-lo:#4E2210;--tube:#4DB336}
 /* Rotation's table */
 .mex .hdisc{fill:#DCDCE3}html[data-skin="greek"] .mex .hdisc{fill:#E3DBC9}

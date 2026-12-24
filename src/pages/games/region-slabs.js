@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The board of Crowns: every color region is one raised slab of enamel in a dark tray. regionSlabs() walks round each region, pulls
-   its outline in a little (so a groove is left between two slabs), rounds the corners and draws it four times: the lower lip, the edge
+   its outline in a little (so a groove is left between two slabs), rounds the corners and draws it five times: its shadow, the lower lip, the edge
    that catches the light, the face and a soft sheen. Cells inside a slab are only engraved. clashRing() draws the
    same kind of outline, in red, round the cells two clashing crowns share. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
 */
@@ -37,7 +37,7 @@ function regionSlabs(n, reg, color) {
     if (at(r, c - 1) === g) cut += `M${c * 100} ${r * 100 + a}V${r * 100 + 100 - (whole(r + 1, c, g) ? 0 : 14)}`;
     if (at(r - 1, c) === g) cut += `M${c * 100 + a} ${r * 100}H${c * 100 + 100 - (whole(r, c + 1, g) ? 0 : 14)}`;
   }
-  return `<svg class="slabs" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slabsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".2"/><stop offset=".55" stop-color="#FFF" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient></defs>`
-    + [...new Set(reg)].map(g => { const d = cellOutline(n, reg, g, 5, 7, 15); return `<g style="--rc:${color(g)}"><path class="slip" d="${d}"/><path class="sedge" d="${d}"/><path class="sface" d="${d}"/><path class="ssheen" d="${d}"/></g>`; }).join("")
+  return `<svg class="slabs" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slabsheen" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".26"/><stop offset=".5" stop-color="#FFF" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>`
+    + [...new Set(reg)].map(g => { const d = cellOutline(n, reg, g, 5, 9, 17); return `<g style="--rc:${color(g)}"><path class="sfall" d="${d}"/><path class="slip" d="${d}"/><path class="sedge" d="${d}"/><path class="sface" d="${d}"/><path class="ssheen" d="${d}"/></g>`; }).join("")
     + `<path class="cut hi" d="${cut}"/><path class="cut" d="${cut}"/></svg>`;
 }

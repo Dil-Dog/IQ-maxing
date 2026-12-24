@@ -2,7 +2,7 @@
    Crowns: the four rules, one compact strip engraved in the top of the case, right on the board. You read them, so they have no wells and no caps: four equal places
    with a cut line between them, in each a small drawing of nine cells (the row, the column, the region that takes one crown, the cells round a crown that stay free)
    and its words beside it (pages/games/crown-piece.js). A broken rule turns red and gets a cross; all four turn green when the board is solved. Both looks. Listed by crowns-room.css.
-   --rm: the size of a drawing. How tall the strip is on a tall phone: tray-title.css.
+   --rm: the size of a drawing. How tall the strip is on a tall phone: board-scene.css.
 */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:23px;grid-area:2/1/3/3;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.03fr) minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:0;box-sizing:border-box;width:100%;height:46px;max-height:none;margin:0;padding:0}

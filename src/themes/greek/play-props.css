@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: the things you handle in a game, made of real stuff. Crowns: a marble crown with a dark edge (drawn in hero-stone.js). Word Logic: words
+   Greek theme: the things you handle in a game, made of real stuff. Crowns: a marble crown with a dark edge (drawn by assets/crown/make). Word Logic: words
    carved in marble tablets that are let into the slab. Digit Span: a bronze axle. N-Back: one slab round words, squares and instruction.
    Listed by play.css.
 */
@@ -7,8 +7,8 @@
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue:has(.rules){background:var(--tile)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{display:block;position:relative;background:var(--crown-gold) center/contain no-repeat}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast+svg{display:none}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:80%;height:80%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:80%;height:80%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell .cast{width:84%;height:80%;animation:crownin .3s cubic-bezier(.3,1.3,.5,1)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns .cell.bad .cast{width:84%;height:80%;border-radius:0;background-color:transparent;background-size:contain;box-shadow:none}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .crowns .cell.seated:not(.bad)::after{content:"";position:absolute;inset:auto 16% 9%;height:16%;border-radius:50%;background:rgba(15,15,30,.34);box-shadow:none;animation:none}
 @media (prefers-reduced-motion:reduce){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cast{animation:none!important;transition:none!important}}
 /* Word Logic: marble let into the slate, so it lies lower than the keys you tap; the letters are cut */

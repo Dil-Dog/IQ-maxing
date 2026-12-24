@@ -23,7 +23,7 @@ Object.assign(HOW_ART, {
   crowns: () => {
     const R = "AABBBADBBCADDCCDDEECDEEEC", C = [0, 7, 14, 16, 23], S = 58, crown = hxCrown(), O = { A: 5, B: 7, C: 1, D: 3, E: 6 };
     return hxR(10, 5, 300, 300, "hframe", 10) + regionSlabs(5, [...R], g => `var(--rg${O[g]})`).replace("<svg", `<svg x="15" y="10" width="${5 * S}" height="${5 * S}"`)
-      + C.map(i => { const x = 15 + (i % 5) * S, y = 10 + Math.floor(i / 5) * S; return `<g class="hcrown">${hxPic(crown, x + 5, y + 4, S - 10, S - 10)}</g><path d="M-9 6-12-7l6.500 4.500L0-10l5.500 7.500L12-7 9 6z" transform="translate(${x + S / 2} ${y + S / 2 + 2}) scale(1.6)" class="hflat"/>`; }).join("");
+      + C.map(i => { const x = 15 + (i % 5) * S, y = 10 + Math.floor(i / 5) * S; return `<g class="hcrown">${hxPic(crown, x + 5, y + 4, S - 10, S - 10)}</g>`; }).join("");
   },
   // three turns side by side: the third lights the same square as the first
   nback: () => [[1], [5], [1]].map(([on], k) => hxR(6 + k * 105, 72, 98, 98, "hslab", 8) + hxGrid(3, 11 + k * 105, 77, 28, 2, (i, x, y) => hxLamp(x, y, 27, i === on)) + hxNote(55 + k * 105, 190, ["1st", "2nd", "3rd"][k])).join("")
