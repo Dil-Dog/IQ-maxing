@@ -51,10 +51,10 @@ G({
     };
     // the last letter is down: the verdict goes with it, unless a new try has its own to say
     const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); if (!$(".hot", ul) && sg.dataset.is === "" && ue.classList.contains("no")) ask(); };
-    // before they come off, the sign flickers like a tube that fails: two short dips, 120 ms
+    // first the whole sign stands bright red; then it flickers like a tube that fails, two short dips, and the letters come off
     const drop = () => { const w = ua.value, still = () => sg.dataset.is === "bad" && ua.value === w, dips = [{ opacity: 1 }, { opacity: .25, offset: .2 }, { opacity: 1, offset: .42 }, { opacity: .12, offset: .7 }, { opacity: .8, offset: .85 }, { opacity: .5 }];
-      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach(el => FX.a(el, dips, { duration: 120, easing: "linear" })); }, 90);
-      ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? 210 : 700); };
+      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach(el => FX.a(el, dips, { duration: 120, easing: "linear" })); }, SIGN_RED);
+      ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? SIGN_RED + 120 : 700); };
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
     // a tap on a letter on the sign takes it down again
@@ -78,13 +78,15 @@ G({
       if (!r) return; const q = b.getBoundingClientRect();
       FX.a(b, [{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${Math.min(3.2, r.width / q.width)})`, opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
+    // the green light goes out slowly, while the word lands on the wall as a small sign
+    const afterglow = () => { const g = $(".sign-glow", sg), l = g.cloneNode(); l.classList.add("won"); g.after(l); FX.a(l, [{ opacity: 1 }, { opacity: 0 }], { duration: SIGN_DIM, easing: "ease-in-out" }); ctx.t(() => l.remove(), SIGN_DIM); };
     function uWin(w) {
       SFX.p("anagram.ok", cur.length); is("win");
       if (!FX.ok()) { next(); stack(w); return; }
       uSkip = $("#un", stage).disabled = true;
       // the light comes on in two beats, like a tube starting
       FX.a(sl, [{ opacity: 1 }, { opacity: 0.45, offset: 0.3 }, { opacity: 1, offset: 0.45 }, { opacity: 0.75, offset: 0.7 }, { opacity: 1 }], { duration: 170, easing: "linear" });
-      ctx.t(() => { uSkip = false; const r = sl.getBoundingClientRect(); next(); stack(w, r); }, 460);
+      ctx.t(() => { uSkip = false; const r = sl.getBoundingClientRect(); next(); stack(w, r); afterglow(); }, 460);
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
