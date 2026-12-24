@@ -31,3 +31,8 @@ html[data-skin]:not(#x) body{font-family:var(--f-body)!important;font-variant-nu
 html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *,html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *::before,html[data-skin]:not(#x):not(#y):not(#z):not(#w):not(#v) body *::after{font-variant-numeric:lining-nums tabular-nums!important}
 /* the plaques stay pale in dark mode, so their words stay dark (v178) */
 html[data-skin][data-theme="dark"]:not(#x) :is(.browse,.dkey) :is(b,span,.arw){color:#3B3428!important}
+/* small letters: Alegreya is thin, so on slate, black glaze and green nothing is under 14px or lighter than semibold; on the page itself captions are 14px too */
+html[data-skin="greek"]:not(#x):not(#y):not(#z) .gmeta .chip,html[data-skin="greek"]:not(#x):not(#y):not(#z) .gmeta .chip :is(b,u){font-weight:600}
+html[data-skin="greek"]:not(#x):not(#y):not(#z) :is(.gfeat small,.fv small,.mc>span,.skt b){font-size:14px;font-weight:600}
+html[data-skin="greek"]:not(#x):not(#y):not(#z) :is(.h2sub span,.gv small,.cathead .more,.sksub span,.hdate,.dlab){font-size:14px}
+@media (max-width:385px){html[data-skin="greek"]:not(#x):not(#y):not(#z) :is(.skt b,.mc>span,.gfeat small,.fv small){font-size:13px}}
