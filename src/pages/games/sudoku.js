@@ -70,15 +70,16 @@ G({
       const lined = i => { const own = ["r" + Math.floor(i / 9), "c" + i % 9].filter(l => lines.has(l)); return !own.length ? "" : linePrev && !own.some(l => linePrev.has(l)) ? "sdin sdnow" : "sdin"; };
       $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - val.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
       const at = flat.size > 8 ? -1 : sel, isPeer = at >= 0 ? peers(at) : () => false, sv = at >= 0 ? val[at] : 0; // solved: no cell is picked any more
+      const clash = sv && sv !== sol[at] ? val.map((v, i) => i).filter(i => i !== at && val[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && !puzzle[i] ? lined(i) : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : sv && v === sv ? "same" : isPeer(i) ? "peer" : ""].join(" ");
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && !puzzle[i] ? lined(i) : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat; linePrev = lines; say(at, at >= 0 ? val[at] : 0, at >= 0 && val[at] === sol[at], noteMode); sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
+      boxPrev = flat; linePrev = lines; say(at, at >= 0 ? val[at] : 0, at >= 0 && val[at] === sol[at], noteMode, clashWhere(at, clash)); sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); nb.lastChild.textContent = noteMode ? "Notes on" : "Notes"; sg.classList.toggle("noting", noteMode);
-      const left = val.filter(v => !v).length;
+      const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
@@ -94,15 +95,23 @@ G({
     }
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
-      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); const p = peers(i); [...sg.children].forEach((el, j) => { if (j !== i && p(j) && val[j] === d) { FX.a(el, FX.tint(FX.RED, 0.55), { duration: 900, delay: 120 }); FX.ring(el, "var(--bad)", 1.5, 560); } }); return; }
-      if (boxPrev.size < 9) FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
+      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); $$(".clash", sg).forEach(el => FX.ring(el, "var(--bad)", 1.5, 560)); return; }
+      if (boxPrev.size < 9) FX.pop(cell.classList.contains("flat") ? cell.firstChild : cell, 1.22, 280); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
       SFX.p(fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
-      if (FX.ok()) (val.every((v, j) => v === sol[j]) ? [[0, 80]] : fin.map(u => [u[0], u[8]])).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[1]], k));
+      if (!FX.ok()) return; const all = val.every((v, j) => v === sol[j]); if (!all && fin.includes(units[2])) edge(sg.children[b0], sg.children[b0 + 20]);
+      (all ? [[0, 80]] : fin.filter(u => u !== units[2]).map(u => [u[0], u[8]])).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[1]], k));
     }
-    // a finished row, column or box: a band of light runs over it once, from its first cell to its last
+    // a finished box: while its plate clicks down into the case, a green light runs once round its edge
+    function edge(a, b) {
+      const el = document.createElement("div"), x = a.offsetLeft - 3, y = a.offsetTop - 1; el.className = "sdedge"; el.innerHTML = "<i></i>";
+      el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 3 - x}px;height:${b.offsetTop + b.offsetHeight + 5 - y}px`; sg.append(el);
+      FX.a(el.firstChild, [{ transform: "rotate(0deg)", opacity: 1 }, { opacity: 1, offset: 0.8 }, { transform: "rotate(360deg)", opacity: 0 }], { duration: 640, delay: 120, fill: "both", easing: "cubic-bezier(.4,.1,.4,1)" });
+      ctx.t(() => el.remove(), 800);
+    }
+    // a finished row or column (at the end the whole board): a band of light runs over it once, from its first cell to its last
     function sweep(a, b, k) {
       const x = a.offsetLeft, y = a.offsetTop, w = b.offsetLeft + b.offsetWidth - x, h = b.offsetTop + b.offsetHeight - y, down = h > w * 2;
       const el = document.createElement("div"); el.className = "sdsweep" + (down ? " down" : ""); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; el.innerHTML = "<i></i>"; sg.append(el);
