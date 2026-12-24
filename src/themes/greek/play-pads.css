@@ -23,7 +23,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cin .lamps i.on{background:#EDBB4C!important;box-shadow:inset 0 2px 0 #FBE3A0,0 3px 0 #7A5A17!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue.good .cin .lamps i{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 3px 0 #2F7A22!important}
 /* Match: always a block of stone. Until there is something to compare it is sunk and its word is only cut in */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#ABA392!important;color:#38322A!important;box-shadow:inset 0 3px 0 #857D6D,0 1px 0 #857D6D!important;opacity:1!important}
-html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#1F2C3A!important;color:#A9B7C5!important;box-shadow:inset 0 3px 0 #111B26,0 1px 0 #060C13!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#2B2522!important;color:#B9AE9A!important;box-shadow:inset 0 3px 0 #171210,0 1px 0 rgba(203,108,62,.5)!important;opacity:1!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#2B2522!important;color:#B9AE9A!important;box-shadow:inset 0 3px 0 #171210,0 1px 0 rgba(203,108,62,.5)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}

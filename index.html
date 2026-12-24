@@ -8621,7 +8621,7 @@ function trailBed(n, walls) {
   const E = n * 100, OUT = 45, IN = 30, round = (x, y, w, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${w - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - w}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
   const edge = round(50 - OUT, 50 - OUT, E - 100 + 2 * OUT, 26); let posts = "", dots = "", bars = "";
   for (let r = 1; r < n; r++) for (let c = 1; c < n; c++) posts += round(c * 100 - 50 + IN, r * 100 - 50 + IN, 100 - 2 * IN, 11);
-  for (let i = 0; i < n * n; i++) dots += `M${trailCtr(n, i).join(" ")}h0`;
+  for (let i = 0; i < n * n; i++) dots += round((i % n) * 100 + 7, Math.floor(i / n) * 100 + 7, 86, 16);
   // a gate runs from the middle of one post to the middle of the next (or into the edge of the tray); all gates are one path, so two that meet are one L or T
   const at = v => Math.max(12, Math.min(E - 12, v));
   walls.forEach(w => {
@@ -9172,6 +9172,12 @@ function seriesColumns(row, shown) {
   const w = x => Math.max(1.9, String(x).replace("-", "").length + (x < 0 ? 0.6 : 0)) + 0.55;
   row.style.setProperty("--m", shown.length + 1); row.style.gridTemplateColumns = shown.map(x => `minmax(0,${w(x)}fr)`).join(" ") + " minmax(0,3.7fr)";
 }
+// --s: the height of a step in risers. --d: how many risers lie between it and the step before; .fall: it lies lower than that one
+function seriesHeights(row, nums, done) {
+  const steps = [...row.querySelectorAll(".n")], order = [...new Set(nums)].sort((a, b) => a - b), top = steps.length - 1, unit = top / Math.max(1, order.length - 1);
+  const high = steps.map((el, i) => i < nums.length && (done || i < top) ? order.indexOf(nums[i]) * unit : top);
+  steps.forEach((el, i) => { const d = i ? high[i] - high[i - 1] : 0; el.style.setProperty("--s", high[i].toFixed(2)); el.style.setProperty("--d", Math.abs(d).toFixed(2)); el.classList.toggle("fall", d < 0); });
+}
 function seriesFit(row) {
   if (!row || !row.isConnected || !row.children.length) return;
   const nums = [...row.querySelectorAll("u")]; nums.forEach(n => { n.style.fontSize = ""; });
@@ -9267,7 +9273,7 @@ G({
     stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox sebox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
     const eh = $("#eh", stage), go = $("#ef .btn.pri", stage), lamps = roundLamps(stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
-    // each number is a step of a stair; in the gap before a step stands a piece of the line that climbs it, with what was done to the number
+    // each number is a step of a stair, higher when the number is higher; before a step stands the piece of the line that leads to it, with what was done to the number
     const HOP = `<em class="hop"><i></i></em>`;
     const step = (a, b, ratio) => ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
     const hops = (s, ratio, last, delay) => { eq.classList.add("steps"); $$(".hop i", eq).forEach((el, k) => { if (k >= s.length - 1) return; el.textContent = step(s[k], s[k + 1], ratio); if (last) el.className = k === s.length - 2 ? last : ""; FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * delay, fill: "backwards" }); }); };
@@ -9291,8 +9297,7 @@ G({
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit"); ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      const n = cur.shown.length, down = cur.shown.every((x, i) => !i || x < cur.shown[i - 1]), lift = i => `--i:${i};--s:${down ? n - i : i}`; // numbers that only fall walk down the stair
-      eq.className = down ? "nums down" : "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n" style="${lift(i)}">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q" style="${lift(n)}">${HOP}<u>?</u></span>`; seriesColumns(eq, cur.shown); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
+      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q" style="--i:${cur.shown.length}">${HOP}<u>?</u></span>`; seriesColumns(eq, cur.shown); seriesHeights(eq, cur.shown); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
@@ -9304,7 +9309,7 @@ G({
       const tq = (sq.length - 1) * st, q0 = qi;
       // the line climbs from step to step, up to the empty one
       spans.slice(1).forEach((el, k) => ctx.t(() => el.classList.add(ok ? "lit" : "led"), k * st));
-      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a(q, [{ transform: "translateY(-22px)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.5,0,.8,.6)" }); }, tq); // the number drops onto its step
+      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesHeights(eq, sq, true); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a(q, [{ transform: "translateY(-22px)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.5,0,.8,.6)" }); }, tq); // the number drops onto its step
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };
@@ -9435,7 +9440,7 @@ G({
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, marks = [];
     // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), a tick for every step, the nine lamps. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
-    const ask = () => i < 0 ? words(`<span>Tap Match when the square is the same as <b>${ago}</b></span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
+    const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); const ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));
     ask(); ticks();
     function respond() {
@@ -11200,6 +11205,7 @@ function normLine(g, m, score, extra) {
 }
 function usualStrip(g, prev, now, { a, b, mid, old, gain, counted, na, nb }) {
   const all = [...prev, now], lo = g.dir === "lo"; let mn = Math.min(...all), mx = Math.max(...all); if (mn === mx) { mn -= 1; mx += 1; }
+  if (!lo && mn > 0 && mn < mx * .75) mn = -mx * 4 / 21; // the bars start at zero, unless all scores are close together (16% is the shortest bar)
   const H = v => { const t = (v - mn) / (mx - mn); return 16 + 84 * (lo ? 1 - t : t); }, f = v => v.toFixed(1);
   let from = Math.min(H(a), H(b)), to = Math.max(H(a), H(b)); if (to - from < 10) { const c = Math.min(95, (from + to) / 2); from = c - 5; to = c + 5; } // a range of one score still shows
   const was = old == null ? -1 : prev.lastIndexOf(old), up = lo ? g.id === "pairs" ? ", taller is fewer" : ", taller is faster" : "";
@@ -12331,13 +12337,13 @@ const RowArt = {
     svg.setAttribute("viewBox", (ROW_CUT[id] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     this.made[key] = svg;
   },
-  // one drawing at a time while the page has nothing else to do, from the top down, so scrolling never waits for one
+  // one drawing at a time while the page has nothing else to do, from the top down, so scrolling never waits for one; Today's tiles follow each other at once
   scan() {
     if (this.busy) return;
     const next = document.querySelector(".gart:empty"); if (!next) return;
     this.busy = true;
     const go = () => { this.busy = false; if (next.isConnected && !next.firstChild) this.fill(next); this.scan(); };
-    window.requestIdleCallback ? requestIdleCallback(go, { timeout: 120 }) : setTimeout(go, 24);
+    next.closest(".pk") ? setTimeout(go, 0) : window.requestIdleCallback ? requestIdleCallback(go, { timeout: 120 }) : setTimeout(go, 24);
   }
 };
 new MutationObserver(() => RowArt.scan()).observe(document.getElementById("app"), { childList: true });
@@ -12358,7 +12364,7 @@ function moveTrace(g, s, { now, usual = "", dates }) {
   const by = band && band.slice(0, 2).map(Y).sort((x, y) => x - y); if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
   // the two levels the verdict compares: usual under the rounds before, now under the last five; both named at the end, and "usual" gives way to "now"
   const cut = band && f((n - VD_RECENT - .5) / (n - 1) * 100), my = by && Y(vd.before); let uy = my; if (by && Math.abs(uy - end) < 24) uy = uy < end || end > 74 ? end - 24 : end + 24;
-  return `<span class="mvt"><span class="mtp">${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i><i class="um" style="top:${f(my)}%;right:${f(100 - cut)}%"></i>` : ""}${n > 1 ? `<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none" aria-hidden="true"><path d="${bigPath(pts)}" vector-effect="non-scaling-stroke"/></svg>` : ""}${by ? `<i class="un" style="top:${f(end)}%;left:${cut}%"></i>` : `<i class="mte" style="top:${f(end)}%"></i>`}</span>
+  return `<span class="mvt"><span class="mtp">${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i><i class="um" style="top:${f(my)}%;right:${f(100 - cut)}%"></i><i class="un" style="top:${f(end)}%;left:${cut}%"></i>` : ""}${n > 1 ? `<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none" aria-hidden="true"><path d="${bigPath(pts)}" vector-effect="non-scaling-stroke"/></svg>` : ""}${by ? "" : `<i class="mte" style="top:${f(end)}%"></i>`}</span>
     <b style="top:${f(end)}%">${now}</b>${usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : ""}${dates && n > 1 ? `<em>${day(kept[0])}</em><em>${day(kept[n - 1])}</em>` : ""}</span>`;
 }
 function lastTen(g, s) {
@@ -15371,8 +15377,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cin .lamps i.on{background:#EDBB4C!important;box-shadow:inset 0 2px 0 #FBE3A0,0 3px 0 #7A5A17!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue.good .cin .lamps i{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 3px 0 #2F7A22!important}
 /* Match: always a block of stone. Until there is something to compare it is sunk and its word is only cut in */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#ABA392!important;color:#38322A!important;box-shadow:inset 0 3px 0 #857D6D,0 1px 0 #857D6D!important;opacity:1!important}
-html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#1F2C3A!important;color:#A9B7C5!important;box-shadow:inset 0 3px 0 #111B26,0 1px 0 #060C13!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#2B2522!important;color:#B9AE9A!important;box-shadow:inset 0 3px 0 #171210,0 1px 0 rgba(203,108,62,.5)!important;opacity:1!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#2B2522!important;color:#B9AE9A!important;box-shadow:inset 0 3px 0 #171210,0 1px 0 rgba(203,108,62,.5)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}
 /* the materials of each board: --slab is the body, --slab-lo its edge */
@@ -17171,8 +17177,8 @@ html:root .mvt .ln{stroke:var(--ink);stroke-width:2}
 html:root .mvt .ub{position:absolute;left:0;right:-6px;border-radius:4px;background:var(--band,var(--heat0))}
 /* your usual score, the middle of that band */
 html:root .mvt .um{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:color-mix(in srgb,var(--ink) 50%,transparent)}
-/* the last five rounds, their middle */
-html:root .mvt .un{position:absolute;right:-6px;height:4px;margin-top:-2px;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
+/* the last five rounds, their middle: behind the line, so no round is hidden */
+html:root .mvt .un{position:absolute;right:-6px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red)}
 html:root .mvt .mte{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 11px/14px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 html:root .mvt>small{color:var(--muted)}
@@ -17725,18 +17731,16 @@ html[data-theme="dark"]:not([data-skin="greek"]) .sebox{--q-ok:#4AD494;--q-now:v
 html[data-skin="greek"] .sebox{--sr-front:linear-gradient(#F0EADD,#D6CDBB 78%);--sr-top:linear-gradient(#FFFEFA,#FFFEFA);--sr-ink:#1F2A36;--sr-b:linear-gradient(#A5B1BC,#8D9AA6 78%);--sr-btop:linear-gradient(#D7DEE4,#D7DEE4);--sr-seam:#A99F8A;--sr-line:#CB6C3E;--sr-foot:linear-gradient(var(--terra,#CB6C3E),var(--terra,#CB6C3E));--sr-hole:rgba(0,0,0,.35);--sr-ok:linear-gradient(#3C8F2D,#2F7A22 78%);--sr-oktop:linear-gradient(#8BD07A,#8BD07A)}
 /* one cut of the digits for steps and keypad */
 .stage:has(>.sebox){--cut:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.sebox) .kpad button:not(.fn){font-variation-settings:"wdth" var(--cut)}
-.sebox>.nums{--tr:13px;--gp:4px;--fs:46px;--h0:max(calc(var(--fs)*1.7),30cqh);--up:calc((100cqh - var(--h0))/(var(--m,6) - 1));container-type:size;position:relative;display:grid;align-items:end;column-gap:0;padding:14px 0 10px;min-height:150px}
+.sebox>.nums{--tr:13px;--gp:4px;--fs:46px;--h0:max(calc(var(--fs)*1.7),30cqh);--up:calc((100cqh - var(--h0))/(var(--m,6) - 1));container-type:size;position:relative;display:grid;align-items:end;column-gap:0;padding:24px 0 10px;min-height:150px}
 /* the ground they stand on */
 .sebox>.nums::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;border-radius:2px 2px 4px 4px;background:var(--sr-foot);box-shadow:0 5px 6px -2px rgba(23,23,40,.3)}
 .nums .n{position:relative;box-sizing:border-box;min-width:0;height:calc(var(--h0) + var(--s,var(--i))*var(--up));padding-top:calc(var(--tr) + var(--fs)*.24);display:flex;align-items:flex-start;justify-content:center;background:var(--sr-front);box-shadow:inset 1.5px 0 0 var(--sr-seam);animation:rise .28s calc(var(--i)*28ms) backwards}
 /* the tread: the top of the step, where the light falls */
 .nums .n::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--tr);background:var(--sr-top);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 1.5px 0 rgba(0,0,0,.4)}
 .nums .n u{text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" var(--cut);font-weight:900;font-size:var(--fs);line-height:1;letter-spacing:-.02em;color:var(--sr-ink);font-variant-numeric:tabular-nums}
-.nums .hop{position:absolute;z-index:1;left:0;top:0;width:var(--gp);height:calc(var(--up) + var(--tr));font-style:normal}
-.nums .hop i{position:absolute;right:calc(100% + 4px);bottom:calc(var(--tr) + 3px);font:700 16px/18px var(--f-body);letter-spacing:-.02em;color:var(--q);white-space:nowrap;font-variant-numeric:tabular-nums}
-/* going down: the riser stands before the step, the last step is the lowest, its tick sits on the corner */
-.sebox>.nums.down .n.q>svg{left:auto;right:2px;bottom:auto;top:-9px;margin:0;width:20px;height:20px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.nums.down .hop{left:calc(-1*var(--gp));top:calc(-1*var(--up))}.nums.down .hop i{right:auto;left:calc(100% + 4px)}
+.nums .hop{position:absolute;z-index:1;left:0;top:0;width:var(--gp);height:calc(var(--d,1)*var(--up) + var(--tr));font-style:normal}
+.nums .fall .hop{left:calc(-1*var(--gp));top:calc(-1*var(--d)*var(--up))}
+.nums .hop i{position:absolute;left:50%;bottom:calc(100% + 3px);translate:-50% 0;font:700 16px/18px var(--f-body);letter-spacing:-.02em;color:var(--q);white-space:nowrap;font-variant-numeric:tabular-nums}
 /* the line climbs: over a tread, up the riser, over the next tread */
 .nums .n:is(.led,:has(+.led))::before,.nums .led .hop{background:var(--sr-line)}
 .nums .n:is(.lit,:has(+.lit))::before,.nums .lit .hop{background:#1FAA69}html[data-skin="greek"] .nums .n:is(.lit,:has(+.lit))::before,html[data-skin="greek"] .nums .lit .hop{background:#58B846}.nums .lit .hop i{color:var(--q-ok)}
@@ -17747,14 +17751,14 @@ html[data-skin="greek"] .sebox{--sr-front:linear-gradient(#F0EADD,#D6CDBB 78%);-
 .nums .n.q u{color:var(--q-now)}.nums .n.q.has u{color:var(--q)}
 .nums .n.q.ok{background:var(--sr-ok);box-shadow:none}.nums .n.q.ok u{color:#FFF}.nums .n.q.ok::before{background:var(--sr-oktop)!important}
 .nums .n.q.rvl{background:var(--sr-front);box-shadow:none}.nums .n.q.rvl u{color:var(--sr-ink)}.nums .n.q.rvl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--shown)}
-.nums .n.q>svg{position:absolute;left:50%;bottom:14px;margin-left:-14px;box-sizing:border-box;width:28px;height:28px;padding:6px;border-radius:50%;background:#FFF;fill:none;stroke:#11804B;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.nums .n.q>svg{position:absolute;right:2px;top:-9px;box-sizing:border-box;width:20px;height:20px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.35);border-radius:50%;background:#FFF;fill:none;stroke:#11804B;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699px) and (min-height:741px){
 /* the keys give the steps a little of their height */
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.sebox) .kpad button{height:clamp(44px,calc((100dvh - 540px)/5.4),64px)!important}
 }
-@media (max-width:699px) and (max-height:740px){.stage:has(>.sebox){--cut:84}.sebox>.nums{--fs:36px;min-height:0;padding-top:12px}}
+@media (max-width:699px) and (max-height:740px){.stage:has(>.sebox){--cut:84}.sebox>.nums{--fs:36px;min-height:0;padding-top:22px}}
 @media (max-width:699px) and (max-height:620px){
-.sebox>.nums{--tr:7px;--fs:30px;--h0:calc(var(--fs)*1.55);padding:10px 0 8px}.nums .hop i{font-size:13px;line-height:14px;bottom:calc(var(--tr) + 1px)}.nums .n.q>svg{width:20px;height:20px;margin-left:-10px;padding:4px;bottom:8px}
+.sebox>.nums{--tr:7px;--fs:30px;--h0:calc(var(--fs)*1.55);padding:17px 0 8px}.nums .hop i{font-size:13px;line-height:14px;bottom:calc(100% + 1px)}
 }
 @media (min-width:700px){.sebox>.nums{min-height:260px}}
 @media (prefers-reduced-motion:reduce){.nums .n{animation:none!important}}
@@ -18840,11 +18844,11 @@ html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.row .btn{min-height:64
 html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--post:#42424C;--post-hi:#6A6A77;--post-lo:#0A0A0D;--bar:#C3C3CE;--bar-hi:#FFF;--bar-lo:#5C5C69;--seat:rgba(0,0,0,.55)}
 html[data-theme="dark"]{--plate:linear-gradient(#3F3F49,#33333B);--floor:#141418;--post:#474752;--post-hi:#7A7A88}
 html :is(.trail,.trail+.lgrail){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] .trail{--tube:var(--red);--post:var(--slab);--post-hi:var(--lip);--post-lo:var(--deep)}
-/* ---- channels, posts, and a dimple in every cell the line has not reached (the tube covers it) ---- */
+/* ---- channels, posts, and a paler plate in every cell ---- */
 .trail>.trbed{overflow:visible}.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plate */
 .trail .trbed :is(.cut,.post){stroke:none}.trbed .rim{fill:var(--lip);transform:translateY(3px)}.trail .trbed .cut.deep{fill:var(--deep)}.trail .trbed .cut.floor{fill:var(--floor);transform:translateY(7px)}
 .trail .trbed .pfall{fill:rgba(0,0,0,.42);transform:translateY(11px)}.trail .trbed .pside{fill:var(--post-lo,var(--deep));transform:translateY(5px)}.trail .trbed .plit{fill:var(--post-hi,var(--lip))}.trail .trbed .pface{fill:var(--post,var(--slab));transform:translateY(2.5px)}
-.trbed .dimple{stroke:color-mix(in srgb,var(--lip) 45%,var(--floor));stroke-width:9}
+.trail .trbed .dimple{stroke:none;fill:color-mix(in srgb,var(--post) 46%,var(--floor))}
 /* ---- gates: a slim bar of steel across the channel, its two ends let into the posts ---- */
 .trbed .gate.seat{stroke:rgba(0,0,0,.5);stroke-width:18;transform:translateY(5px)}.trbed .gate.side{stroke:var(--bar-lo);stroke-width:13;transform:translateY(3.5px)}.trbed .gate.face{stroke:var(--bar);stroke-width:13}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:4;transform:translate(-2px,-2.500px)}
 /* ---- the tube ---- */

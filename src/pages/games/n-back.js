@@ -19,7 +19,7 @@ G({
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, marks = [];
     // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), a tick for every step, the nine lamps. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
-    const ask = () => i < 0 ? words(`<span>Tap Match when the square is the same as <b>${ago}</b></span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
+    const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); const ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));
     ask(); ticks();
     function respond() {

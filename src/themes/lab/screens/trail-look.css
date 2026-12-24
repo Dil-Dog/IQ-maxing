@@ -7,11 +7,11 @@
 html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--post:#42424C;--post-hi:#6A6A77;--post-lo:#0A0A0D;--bar:#C3C3CE;--bar-hi:#FFF;--bar-lo:#5C5C69;--seat:rgba(0,0,0,.55)}
 html[data-theme="dark"]{--plate:linear-gradient(#3F3F49,#33333B);--floor:#141418;--post:#474752;--post-hi:#7A7A88}
 html :is(.trail,.trail+.lgrail){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] .trail{--tube:var(--red);--post:var(--slab);--post-hi:var(--lip);--post-lo:var(--deep)}
-/* ---- channels, posts, and a dimple in every cell the line has not reached (the tube covers it) ---- */
+/* ---- channels, posts, and a paler plate in every cell ---- */
 .trail>.trbed{overflow:visible}.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plate */
 .trail .trbed :is(.cut,.post){stroke:none}.trbed .rim{fill:var(--lip);transform:translateY(3px)}.trail .trbed .cut.deep{fill:var(--deep)}.trail .trbed .cut.floor{fill:var(--floor);transform:translateY(7px)}
 .trail .trbed .pfall{fill:rgba(0,0,0,.42);transform:translateY(11px)}.trail .trbed .pside{fill:var(--post-lo,var(--deep));transform:translateY(5px)}.trail .trbed .plit{fill:var(--post-hi,var(--lip))}.trail .trbed .pface{fill:var(--post,var(--slab));transform:translateY(2.5px)}
-.trbed .dimple{stroke:color-mix(in srgb,var(--lip) 45%,var(--floor));stroke-width:9}
+.trail .trbed .dimple{stroke:none;fill:color-mix(in srgb,var(--post) 46%,var(--floor))}
 /* ---- gates: a slim bar of steel across the channel, its two ends let into the posts ---- */
 .trbed .gate.seat{stroke:rgba(0,0,0,.5);stroke-width:18;transform:translateY(5px)}.trbed .gate.side{stroke:var(--bar-lo);stroke-width:13;transform:translateY(3.5px)}.trbed .gate.face{stroke:var(--bar);stroke-width:13}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:4;transform:translate(-2px,-2.500px)}
 /* ---- the tube ---- */

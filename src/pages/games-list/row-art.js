@@ -18,13 +18,13 @@ const RowArt = {
     svg.setAttribute("viewBox", (ROW_CUT[id] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     this.made[key] = svg;
   },
-  // one drawing at a time while the page has nothing else to do, from the top down, so scrolling never waits for one
+  // one drawing at a time while the page has nothing else to do, from the top down, so scrolling never waits for one; Today's tiles follow each other at once
   scan() {
     if (this.busy) return;
     const next = document.querySelector(".gart:empty"); if (!next) return;
     this.busy = true;
     const go = () => { this.busy = false; if (next.isConnected && !next.firstChild) this.fill(next); this.scan(); };
-    window.requestIdleCallback ? requestIdleCallback(go, { timeout: 120 }) : setTimeout(go, 24);
+    next.closest(".pk") ? setTimeout(go, 0) : window.requestIdleCallback ? requestIdleCallback(go, { timeout: 120 }) : setTimeout(go, 24);
   }
 };
 new MutationObserver(() => RowArt.scan()).observe(document.getElementById("app"), { childList: true });

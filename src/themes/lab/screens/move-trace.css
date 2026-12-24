@@ -10,8 +10,8 @@ html:root .mvt .ln{stroke:var(--ink);stroke-width:2}
 html:root .mvt .ub{position:absolute;left:0;right:-6px;border-radius:4px;background:var(--band,var(--heat0))}
 /* your usual score, the middle of that band */
 html:root .mvt .um{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:color-mix(in srgb,var(--ink) 50%,transparent)}
-/* the last five rounds, their middle */
-html:root .mvt .un{position:absolute;right:-6px;height:4px;margin-top:-2px;border-radius:2px;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
+/* the last five rounds, their middle: behind the line, so no round is hidden */
+html:root .mvt .un{position:absolute;right:-6px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red)}
 html:root .mvt .mte{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 11px/14px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 html:root .mvt>small{color:var(--muted)}
