@@ -9,6 +9,12 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .qbox:not(:has(>.fnet)) .sa
 .say>.ans-mark{flex:none;align-self:center;display:grid;place-items:center;width:var(--wym);height:var(--wym);border-radius:50%;background:var(--wy-ok);color:#FFF}.say.no>.ans-mark{background:var(--wy-no)}
 html .say>.ans-mark>svg{width:60%;height:60%;stroke:#FFF;stroke-width:3.8}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say>.ans-why{min-width:0;font:700 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em;text-wrap:balance}
+/* a short reason is one large line */
+@media (max-width:699px) and (min-height:741px){html .say.wy1{--wy:25px;--wyl:28px;--wym:30px}}@media (max-width:699px) and (min-height:621px) and (max-height:740px){html .say.wy1{--wy:22px;--wyl:25px}}
+/* while you read it the rest steps back: the keys that had no part in the answer grow pale (a reason is there when .ans-why has its hidden verdict) */
+.stage :is(.opts,.ropts,.fopts)>button,.stage .kform .kpad{transition:opacity .2s}
+html .stage:has(.ans-why>u) :is(.opts,.ropts,.fopts)>button:not(.ok,.no,.rvl){opacity:.42}
+html .stage:has(.ans-why>u) .kform .kpad{opacity:.5}
 /* the verdict in words is for a screen reader: the mark says it to the eye */
 .ans-why>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a second, quiet line: what you typed */

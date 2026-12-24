@@ -33,7 +33,7 @@ G({
     const roll = (...v) => {
       const old = [...mp.children].filter(el => !el.matches(".mpast,.qmgrip")), grips = $$(".qmgrip", mp);
       mp.innerHTML = v.map((x, k) => k === 1 ? `<em>${x}</em>` : `<span>${x}</span>`).join(""); mp.append(...grips); if (!FX.ok() || !old.length) return;
-      const t = k => ({ duration: 150, delay: k * 15, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
+      const t = k => ({ duration: 230, delay: k * 25, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
       grips.forEach(g => FX.a(g.firstChild, [{ transform: "none" }, { transform: "translateY(-30px)" }], t(0)));
       [...mp.children].slice(0, 3).forEach((el, k) => {
         FX.a(el, [{ transform: "translateY(104%)" }, { transform: "none" }], t(k)); if (!old[k]) return;

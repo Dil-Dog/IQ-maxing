@@ -83,6 +83,7 @@ G({
     function reveal(i, ok) {
       const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, table = $(".rturn", rg), arc = $(".arc", rg), good = ro.children[cur.ans];
       const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `Turned ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
+      if (!ok) table.insertAdjacentHTML("beforebegin", `<div class="rghost">${polySVG(cur.cs, cur.sc * TURN_FIT, 0, "g")}</div>`); // where it started stays as a pale print, so you see the turn
       const dur = ok ? 280 : 700, wait = ok ? 0 : 280;
       $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");

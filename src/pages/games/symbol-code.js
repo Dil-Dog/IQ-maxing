@@ -24,8 +24,8 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g], "5.5 5.5 29 29")}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = `<div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
-      if (slide) { // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
+      cq.innerHTML = `<i class="cbelt" aria-hidden="true"><u></u></i><div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      if (slide) { FX.a($(".cbelt>u", cq), [{ transform: "translateX(56px)" }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" }); // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
         const cur = $(".cs", cq).getBoundingClientRect(), Q = $$(".cs", cq), T = $$(".cpv", cq), box = e => e.getBoundingClientRect(), mid = r => r.left + r.width / 2, opt = { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" };
         const R = Q.map(box), P = T.map(box);
         T.forEach((el, k) => { const to = P[k], from = P[k + 1] || cur, s = P[k + 1] ? 1 : cur.width / to.width * .8; FX.a(el, [{ transform: `translateX(${mid(from) - mid(to)}px) scale(${s})` }, { transform: "none" }], opt); });
@@ -43,7 +43,7 @@ G({
       const now = performance.now(); if (d === lastD && now - lastAt < 150) return; lastD = d; lastAt = now;
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
-        ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq.children[0], lvl); SFX.p("coding.ok", { d, n: combo.n });
+        ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
         const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 180);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {

@@ -47,4 +47,5 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-s
 html .cboard>.cstrip{--cb-h:106px;--cb-w:112px}html .cboard{--cvh:74px;--cvp:5px}
 }
 @media (max-width:699px) and (max-height:620px){html .cboard>.cstrip{--cb-h:104px;--cb-w:110px}html .cboard{--cb-ar:1.28;--cvh:58px;--cv:46px;--cvp:3px}.cboard>.cstrip::after{height:calc(var(--cvh) + 12px);background-position:50% calc(100% - 5px),0 0}.ctrail{margin-top:2px}.ctrail:empty::before{font-size:13px;line-height:20px}.cpv{grid-template-rows:minmax(0,1fr) 20px}html .cpv>b{font-size:15px;line-height:20px}}
+@include themes/lab/screens/code-press.css
 @media (min-width:700px){html .cboard>.cstrip.cstrip{--cb-w:100px;--cb-h:76px;grid-template-columns:calc(var(--cv) + 8px) var(--cb-w) auto;justify-content:center}}
