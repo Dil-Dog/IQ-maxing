@@ -6,7 +6,7 @@
 */
 .crstand{display:none}
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:140px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:162px}
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding:0 0 0 12px;font-size:min(33px,8.3cqw);line-height:36px}
