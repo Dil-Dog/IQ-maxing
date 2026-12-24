@@ -3,9 +3,9 @@
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
-// the back of a card: the app's dotted planet raised a little from the graphite, one of its dots in the accent color.
+// the back of a card: one disc cut in two, its halves slipped past each other, white and the accent color: two that belong together.
 // Every back is the same picture: themes/lab/screens/pairs-look.css
-const cardBack = `<svg class="prmark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="68.3" cy="33.1" r="5.2"/></svg>`;
+const cardBack = `<svg class="prmark" viewBox="0 0 74 110" aria-hidden="true"><path class="cut" d="M37 0A36 36 0 0 1 37 72ZM37 36A36 36 0 0 0 37 108Z"/><path d="M37 1.5A36 36 0 0 1 37 73.5Z"/><path class="half" d="M37 37.5A36 36 0 0 0 37 109.5Z"/></svg>`;
 G({
   id: "pairs", name: "Pairs", cat: "memory", dir: "lo",
   blurb: "Flip two cards at a time and find every matching pair in as few moves as you can.",

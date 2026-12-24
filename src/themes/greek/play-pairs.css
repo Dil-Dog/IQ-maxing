@@ -10,6 +10,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk>.prmark{display:none!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .fr{background:var(--key-bg)!important;border:0!important;border-radius:var(--r-in)!important;box-shadow:inset 0 2px 0 #FFFEFA,0 4px 0 #A99D86!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr.fr{background:#D9D2C2!important;box-shadow:inset 0 2px 0 #B5AB95!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr svg{opacity:1}
+/* by night: a turned card is still the brightest thing, a found one is let down into the stone */
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .pairs .fr{background:#EFE9DC!important}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .pairs button.got .fr.fr{background:#8F8676!important}
 /* small cards: no second line, a larger laurel */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) .bk{background-size:78%,auto!important;box-shadow:inset 0 1.5px 0 var(--card-hi),inset 0 0 0 1.5px var(--card-hi),0 3px 0 var(--card-lo)!important}

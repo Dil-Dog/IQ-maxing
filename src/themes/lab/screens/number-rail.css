@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Quick Math and Number Hunt. Quick Math: the sum's two blocks stand on one slim rail; under them one window as wide as the sum, let into
+   Quick Math and Number Hunt. Quick Math: the sum stands on a slim rail (Greek; Lab has a drum, math-drum.css); under it one window as wide as the sum, let into
    the panel, holds "=" and what you type. Number Hunt: the number to find, on a counter drum.
    The blocks' materials (--up-*, --ok-*, --hole-*) are in props.css. A part of play.css, which lists it.
 */
