@@ -16,7 +16,7 @@ const MX_TRACKS = [1, 2, 3].map(r => `<div class="mxtrack" style="grid-area:${r}
 // after an answer the light runs along the tracks, row by row, and reaches the last one as the missing tile lands
 function drawRule(xm, { grid, rule }) {
   const on = ["shape", "count", "color", "fill"].filter(a => ["latin", "prog", "alt"].includes(rule[a])), E = "cubic-bezier(.2,.8,.2,1)";
-  xm.classList.add("told"); grid.flat().forEach((t, k) => xm.children[k].classList.toggle("mxn3", t.count === 3)); // three shapes fill their tile: they make room
+  xm.classList.add("told");
   $$(".mxtrack", xm).forEach((way, r) => {
     const at = 60 + r * 130, line = way.firstElementChild;
     way.classList.add("lit"); if (on.length > 3) way.classList.add("four");
@@ -36,7 +36,10 @@ function mxMiss(xm, key, t, then) {
   t(() => { no.remove(); keyDrop(key); then(); }, 490);
 }
 // what the tile you chose got wrong, for its key: one thing or two (the wrong tiles never miss more, make() in matrix.js)
-function missName(mine, ans) { const off = Object.keys(ans).filter(a => mine[a] !== ans[a]); const w = off.join(" and "); return off.length > 1 ? w[0].toUpperCase() + w.slice(1) : "Wrong " + w; }
+function missName(mine, ans) {
+  const off = Object.keys(ans).filter(a => mine[a] !== ans[a]), w = off.join(" and "); if (off.length < 2) return "Wrong " + w;
+  return `<u>${w[0].toUpperCase() + w.slice(1)}</u><em>Wrong ${off[0]}<br>and ${off[1]}</em>`; // a low phone has room for one line only
+}
 function ruleWords(rule) {
   const of = kind => Object.keys(rule).filter(a => rule[a] === kind), say = [];
   const and = a => a.length > 2 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(" and ");

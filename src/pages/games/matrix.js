@@ -86,7 +86,7 @@ G({
         if (ok) mxSeat(); mxDrop(t, from); drawRule(xm, cur);
       };
       SFX.p(ok ? "matrix.ok" : "matrix.no");
-      if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.toggle("mxtwo", !miss.startsWith("Wrong")); mxMiss(xm, b, ctx.t, seat); }
+      if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.toggle("mxtwo", miss.startsWith("<u>")); mxMiss(xm, b, ctx.t, seat); }
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);
