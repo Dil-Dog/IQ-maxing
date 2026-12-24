@@ -36,6 +36,7 @@ G({
         if (deck[a] === deck[c]) {
           state[a] = state[c] = 1; found++; open = []; ps.innerHTML = count(); ctx.t(tell, 300);
           ctx.t(() => { SFX.p("pairs.match"); [a, c].forEach(k => { els[k].classList.add("got"); FX.solo(things[k], lift, { duration: 460 }); cardTurn(things[k], kinds[deck[k]].s, kinds[deck[k]].c); }); }, 300);
+          ctx.t(() => [a, c].forEach(k => els[k].classList.add("calm")), 1500); // done: its light goes down, so the closed doors lead
           // the last pair: every lamp in the cabinet comes on, and the objects hop, from the last door outward
           if (found === N / 2) { ctx.t(() => { SFX.p("pairs.win"); pg.classList.add("prall"); }, 380); ctx.t(() => FX.wave(things, things[c], 30, hop, { duration: 260 }), 480); ctx.t(() => ctx.done(moves), 1000); }
         }

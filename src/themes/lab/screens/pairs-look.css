@@ -21,14 +21,14 @@ var(--bl) 0 0/14px 14px no-repeat,var(--bl) 100% 0/14px 14px no-repeat,var(--bl)
 var(--tb) 2.5px 50%/9px calc(100% - 14px) no-repeat,var(--tb) calc(100% - 2.5px) 50%/9px calc(100% - 14px) no-repeat,
 var(--th) 50% 2.5px/calc(100% - 14px) 9px no-repeat,var(--th) 50% calc(100% - 2.5px)/calc(100% - 14px) 9px no-repeat,
 linear-gradient(#050507,#050507) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat}
-/* ---- two short legs of the same tube, and the light on the floor ---- */
+/* ---- two short legs of the same tube, and warm light on the floor ---- */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{--lx:6px;content:"";position:absolute;z-index:-2;top:calc(100% - 6px);left:-8px;right:-8px;height:calc(var(--leg) + 26px);pointer-events:none;background:
 linear-gradient(90deg,var(--prt0),var(--prt1) 25%,var(--prt2) 40%,var(--prt3) 70%,var(--prt0)) var(--lx) 0/10px calc(100% - 28px) no-repeat,
 linear-gradient(90deg,var(--prt0),var(--prt1) 25%,var(--prt2) 40%,var(--prt3) 70%,var(--prt0)) calc(100% - var(--lx)) 0/10px calc(100% - 28px) no-repeat,
 linear-gradient(var(--prt1),#26262C) calc(var(--lx) - 5px) calc(100% - 24px)/20px 5px no-repeat,
 linear-gradient(var(--prt1),#26262C) calc(100% - var(--lx) + 5px) calc(100% - 24px)/20px 5px no-repeat,
 radial-gradient(closest-side,rgba(0,0,0,.75),transparent) 50% calc(100% - 10px)/96% 28px no-repeat,
-radial-gradient(closest-side,rgba(150,150,170,.5),rgba(150,150,170,.16) 62%,transparent) 50% 100%/116% 72px no-repeat}
+radial-gradient(closest-side,rgba(232,178,116,.5),rgba(214,150,90,.17) 62%,transparent) 50% 100%/116% 72px no-repeat}
 }
 @media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--leg:30px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--leg:24px;--prl:9px}}
 @media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:5px;--cp:12px;--prl:9px;--leg:0px;--prest:144px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{display:none}}
