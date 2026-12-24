@@ -4,9 +4,10 @@
    is the score printed beside it: the middle of your last five here, this round on the results screen. Better is always up, also where less is better.
    Its older part fades, its newest part is in the accent and ends in the one dot. It goes through every point and never swings past one, so no peak is invented.
      traceLine(pts, from)       the line through pts = [[x, y], ...] in %, in the accent from point number `from` on
-     moveTrace(g, s, { now, usual, dates, best, low })  s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
-                                                   dates = the days of the line's first and last point stand under it, best = words in the right column on that line,
-                                                   low = a low picture: the line takes the whole height, and your usual is a thin bar at its middle score
+     moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
+                                                   dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
+     moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
+                                                   column on the left, each at the height of what it names, and the rounds run beside them, as on the results screen
    A rating is its own line, with no band. The results screen lays its own words round the line (pages/games/results-strip.js). A part of skill-page.js. The look: themes/lab/screens/move-trace.css.
 */
 const RT_MAX = VD_RECENT + VD_USUAL; // rounds looked at: the ones the verdict is made of
@@ -39,17 +40,22 @@ function traceLine(pts, from) {
   const id = "trf" + traceN++, whole = traceWay(pts), cut = whole.split("C"), [x, y] = pts[from];
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${Math.max(x, 1).toFixed(1)}" y1="0" y2="0"><stop stop-opacity=".12"/><stop offset=".6" stop-opacity="1"/></linearGradient></defs>${from ? `<path class="ln" stroke="url(#${id})" d="${cut.slice(0, from + 1).join("C")}" vector-effect="non-scaling-stroke"/>` : ""}<path class="l5" d="M${x.toFixed(1)} ${y.toFixed(1)}C${cut.slice(from + 1).join("C")}" vector-effect="non-scaling-stroke"/></svg>`;
 }
-function moveTrace(g, s, { now, usual = "", dates, best = "", low: small }) {
+function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", low: small }) {
   const lo = PROG_DIR(g) === "lo", full = vdBand(g, s), band = small && full ? full.map(() => full[2]) : full, all = band ? vdRounds(s) : s.hist.filter(e => s.rating || !e[2]), skip = s.rating || all.length < VD_RECENT + 3 ? 0 : VD_RECENT - 1;
   const from = Math.max(skip, all.length - RT_MAX), kept = all.slice(from), vals = s.rating || all.some(e => e[2]) ? all.slice(from).map(e => e[1]) : [...traceVals(all).slice(from, -1), vdShown(g, vdMiddle(g, all.slice(-VD_RECENT)))], n = vals.length, day = e => PROG_DAY.format(e[0]); if (!n) return `<span class="mvt none"></span>`;
-  const seen = vals.concat(band || []), tight = small && !!band, mx = Math.max(...seen), mn = Math.min(...seen), whole = !tight && !s.rating && (band || [vals[n - 1]]).every(Number.isInteger) && g.id !== "schulte" && mx - mn <= 6; // whole: a score stands in the middle of its own height, so a line never lies on the band's edge
+  const seen = vals.concat(band || [], peak ?? []), tight = small && !!band, mx = Math.max(...seen), mn = Math.min(...seen), whole = !tight && !s.rating && (band || [vals[n - 1]]).every(Number.isInteger) && g.id !== "schulte" && mx - mn <= 6; // whole: a score stands in the middle of its own height, so a line never lies on the band's edge
   const half = whole ? .5 : 0, thin = whole ? 0 : Math.max(0, Math.max(Math.abs(mx) * .04, .1) - (mx - mn)) / 2, air = (band ? Math.abs(band[1] - band[0]) + 2 * half : 0) * (tight ? 0 : .4);
   const low = Math.min(mn - half - thin, band ? Math.min(band[0], band[1]) - half - air : Infinity), top = Math.max(mx + half + thin, band ? Math.max(band[0], band[1]) + half + air : -Infinity);
   const Y = v => 4 + (lo ? v - low : top - v) / (top - low) * 92, f = v => v.toFixed(1), end = Y(vals[n - 1]);
   const by = band && band.slice(0, 2).map(Y).sort((x, y) => x - y); if (by && whole) { const h = 46 / (top - low); by[0] -= h; by[1] += h; } if (by && by[1] - by[0] < 14) { const c = (by[0] + by[1]) / 2, t = tight ? 9 : 7; by[0] = c - t; by[1] = c + t; } // a range of one score still shows
   let uy = by && Math.min(by[1], Math.max(by[0], Y(band[2]))); // the name stands at the height of its number
   if (by && now && Math.abs(uy - end) < 24) uy = uy < end || end > 74 ? end - 24 : end + 24; // the two names never touch: "usual" gives way
+  // a skill's page: two names never touch either, each gives way by half; a best that is also your usual is said once
+  const ty = plain && peak != null ? Y(peak) : null, same = ty != null && by && rtNum(g, peak) === rtNum(g, band[2]); let by2 = ty;
+  if (plain && by) { uy = (by[0] + by[1]) / 2; const miss = (small ? 38 : 21) - (uy - ty); if (ty != null && miss > 0) { uy += miss / 2; by2 -= miss / 2; } }
+  const said = !plain ? "" : same ? `<small class="us" style="top:${f(ty)}%">best, ${usual}</small>` : (ty == null ? "" : `<small style="top:${f(by2)}%">${best}</small>`) + (usual && by ? `<small class="us" style="top:${f(uy)}%">${usual}</small>` : "");
+  const lab = said ? Math.round(10 + 6.5 * Math.max(usual.length + (same ? 6 : 0), best.length)) : 0;
   const pts = vals.map((v, i) => [n === 1 ? 100 : i / (n - 1) * 100, Y(v)]);
-  return `<span class="mvt"><span class="mtp">${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1))}<i class="un" style="top:${f(end)}%"></i></span>
-    ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : ""}${dates && n > 1 ? `<em>${upIs(g) || day(kept[0])}</em><em>${day(kept[n - 1])}</em>` : ""}${best ? `<em class="bst">${best}</em>` : ""}</span>`;
+  return `<span class="mvt${plain ? ` mvb" style="--lab:${lab}px` : ""}"><span class="mtp">${ty == null ? "" : `<i class="bl" style="top:${f(ty)}%"></i>`}${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1))}<i class="un" style="top:${f(end)}%"></i></span>
+    ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${said || (usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : "")}${dates && n > 1 ? `<em>${upIs(g) || day(kept[0])}</em><em>${plain && !s.rating ? "last five rounds" : day(kept[n - 1])}</em>` : ""}</span>`;
 }

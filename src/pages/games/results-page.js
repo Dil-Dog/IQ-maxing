@@ -35,7 +35,7 @@ function earlyLine(g, prev, score, best) {
   const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
 }
 // an ordinary round, said by the best true thing about it, on two lines: it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
-// how far your best is then goes under it, small (resultPage)
+// how far your best is then stands in the picture under it (results-strip.js)
 function placeLine(g, prev, score, verdict) {
   const last = prev.slice(-UR_WIN), n = last.length, won = v => betterScore(g.id, score, v, g.dir), beat = last.filter(won).length, back = last.slice().reverse(), run = back.findIndex(v => !won(v));
   if (beat > n / 2) return [`Better than ${beat}`, `of your last ${n}`];
@@ -44,14 +44,14 @@ function placeLine(g, prev, score, verdict) {
   return verdict ? null : ["In your", "usual range"];
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
-function usualRange(g, past, now, old, best) {
-  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now);
-  if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, best }) : "" }; // before there is a range: the rounds alone
+function usualRange(g, past, now, old, best) { // gap = "−8": this round against your best, for the picture
+  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now), off = old == null && gapOf(g, best, now), gap = off && (lo ? "+" : "−") + off;
+  if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, gap: earlyLine(g, prev, now, best).endsWith("from your best") ? "" : gap, best }) : "" }; // before there is a range: the rounds alone
   // a range of whole scores where a game has only a few (Digit Span's 5, 6, 7), else to the half
   const fine = g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
   const cut = p => { const v = urCut(prev, p); return fine ? v : few ? Math.round(v) : Math.round(v * 2) / 2; }, a = cut(.25), b = cut(.75), better = (x, y) => lo ? x < y : x > y;
   const verdict = better(now, lo ? a : b) ? 1 : better(lo ? b : a, now) ? -1 : 0, na = urNum(g, a), nb = urNum(g, b);
-  return { n, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: usualStrip(g, own, now, { a, b, old, gain, best, na, nb }) };
+  return { n, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: usualStrip(g, own, now, { a, b, old, gain, gap, best, na, nb }) };
 }
 // games with a published test: one line, a small curve and where this round sits on it
 function normLine(g, m, score, extra) {
@@ -93,7 +93,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
   const lab = S().skin !== "greek";
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.ready ? place && place[0] === "In your" && toBest ? `${toBest} from your best` : "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
@@ -102,7 +102,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <div class="scorewrap">${ringSvg(share, share < 1, ur.ready && !best && !g.rank ? [ur.a, ur.b].map(v => ringShare(g, v, r.best)) : null)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? " two" : ""}" style="--n:${say.length}">${place ? place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}

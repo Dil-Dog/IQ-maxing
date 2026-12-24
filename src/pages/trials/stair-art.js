@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   A trial's path under its medallions. The Trials page shows one picture: the stair and the small temple on its landing, in Lab one block of the dark rock Sisyphus climbs on Progress
+   A trial's path under its medallions. The Trials page shows one picture: the stair and the small temple on its landing, in Lab blocks of the fresco's own pale plaster
    in the painting's warm light (assets/trials/stair.webp, made once by assets/trials/make/stair.py); in Greek it is drawn flat in marble (stair-flat.js). The rest is drawn with the camera and lamp of the big game pictures
-   (components/hero-art/solids.js), which that picture shares: Lab's plain stair on the card after a round (the same rock, assets/trials/rock.webp). A part of path.js.
+   (components/hero-art/solids.js), which that picture shares: Lab's plain stair on the card after a round (dark rock, assets/trials/rock.webp). A part of path.js.
      stairSvg(land, first)  six steps, and a wide landing after them when land is true; first = the first step is where an open trial starts, in the accent.
      templeSvg()            the reward, the Greek look, a small temple on that landing: only its place, because the picture has it
 */

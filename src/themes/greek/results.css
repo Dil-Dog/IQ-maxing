@@ -22,7 +22,6 @@ html[data-skin]:not(#x) .rsub{margin:8px 0 0;font-size:16px;line-height:1.4;colo
 /* your rounds over your usual range, laid out by themes/lab/screens/results-range.css: here a band of pale stone, and the letters */
 html[data-skin]:not(#x) .urng{--rsword:#4D4636;--rsflat:#E3DCCB;--rswell:#E6DFD0;--rswellsh:inset 0 3px 0 #C4B9A2;--rslip:transparent;--rscut:inset 0 2px 0 #B8AC93;--rsband:#D2C8B2;--rspale:#6F6650;--rsgain:#11804B}
 html[data-skin][data-theme="dark"]:not(#x) .urng{--rsword:#C6D2DE;--rsflat:#1A2838;--rswell:#1A2838;--rswellsh:inset 0 3px 0 #0D1722;--rslip:transparent;--rscut:inset 0 2px 0 #131F2C;--rsband:#2B3E53;--rspale:#9FB0C2;--rsgain:#4CCB8B}
-html[data-skin]:not(#x) .urng.rstrip{--gut:114px}html[data-skin]:not(#x) .urng.rswide{--gut:138px}
 html[data-skin]:not(#x) .urng :is(.rsw,.rsl){font-size:15px;line-height:18px}
 html[data-skin]:not(#x) .urng .urg{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0}
 /* percentile, for games with a published test */
