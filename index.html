@@ -13390,12 +13390,6 @@ function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", 
   return `<span class="mvt${plain ? ` mvb" style="--lab:${lab}px` : ""}"><span class="mtp">${ty == null ? "" : `<i class="bl" style="top:${f(ty)}%"></i>`}${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1))}<i class="un" style="top:${f(end)}%"></i></span>
     ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${said || (usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : "")}${dates && n > 1 ? `<em>${upIs(g) || day(kept[0])}</em><em>${plain && !s.rating ? "last five rounds" : day(kept[n - 1])}</em>` : ""}</span>`;
 }
-// how far the middle of your last five rounds is from your best: "1 from your best". The line shows where you are against your usual, so the words add the one thing it doesn't count
-function bestAway(g, s, now) {
-  if (s.best == null || g.id === "nback") return "";
-  const [a, b] = [now, s.best].map(v => vdShown(g, v)), d = Math.round(Math.abs(a - b) * 10) / 10; if (d && betterScore(s.key || g.id, a, b, PROG_DIR(g))) return "";
-  return !d ? "Level with your best" : `${PROG_DIR(g) === "lo" && g.id !== "pairs" ? d < 60 ? d + "s" : g.fmt(d) : d} from your best`;
-}
 function skillRow(g, lead) {
   const f = rowFacts(g), r = gameReport(g), s = r.rating || !f.st ? r.s : r.all.find(x => x.hist === f.st.hist) || r.s; // a game with a rating shows the rating, not one mode's rounds
   const v = !s || r.rating ? null : vdOf(g, s), known = v && v.v !== "wait", moved = known && v.v !== "level";
@@ -13404,12 +13398,12 @@ function skillRow(g, lead) {
   const bs = known && s.best != null && s.fmt(s.best), top = bs ? `best ${one && bs.startsWith(level) ? bs.split(" · ")[1] : bs.replace(/ [a-z]+$/, "").replace(/\/\d+$/, "").replace(" · ", ", ")}` : "";
   const full = lead && s && s.hist.length > 2, [num, cap] = known ? [one ? rtNum(g, v.now) : level || bigScore(s, v.now)[0], one ? level : bigScore(s, v.now)[1]] : [f.val, f.cap];
   const sec = (full || known) && /^\d+\.\ds$/.test(num), val = sec ? num.slice(0, -1) : num; // "25.0" over "seconds", so a long name keeps its room
-  const band = known && vdBand(g, s), side = band ? laneSide(g, v.now, band) : 0, word = known && laneWord(v, side);
-  const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? `<span class="skw">${side && word !== "Usual" ? word : bestAway(g, s, v.now) || "Usual"}</span>` : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
+  const band = known && vdBand(g, s), word = moved && laneWord(v, laneSide(g, v.now, band));
+  const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? "" : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
   const marks = known ? { usual: "usual " + rtNum(g, v.before, lv), top: top ? vdShown(g, s.best) : null, best: top, plain: 1 } : { plain: 1 };
   const more = full ? `<span class="sktr">${moveTrace(g, s, { ...marks, dates: true })}</span>`
-    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { ...marks, low: 1, usual: known ? rtNum(g, v.before, lv) : "", best: top.replace(/^best /, "") })}</span>` : "";
-  return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b><small>${say}</small></span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${sec ? "seconds" : cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
+    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { ...marks, low: 1 })}</span>` : "";
+  return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${say ? `<small>${say}</small>` : ""}</span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${sec ? "seconds" : cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 // the game told in full: the one Progress speaks of when it clearly moved, else the one with the most rounds
 function skillLeadGame(gs) {
@@ -17983,7 +17977,7 @@ html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;pad
 /* every tile: icon at the top, words on the bottom edge */
 html.lay-d:not([data-skin="greek"]) .h2x .pk{background:var(--tile)!important;color:var(--tile-ink);padding:12px!important;min-height:0;gap:0;box-shadow:inset 0 0 0 1px var(--tile-line)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:40px!important;height:40px!important;margin:-2px 0 auto -2px!important}
-html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 104;line-height:1.12;letter-spacing:0;white-space:nowrap;order:2}
+html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 104;line-height:15px;letter-spacing:0;white-space:nowrap;order:2}
 html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-family:var(--f-body,inherit)!important;font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pcat,html:not([data-skin="greek"]) .h2x .pk .pcat i,html:not([data-skin="greek"]) .h2x .pk .pst i{display:none}
 /* never played: its skill, not the word New */
@@ -18448,15 +18442,13 @@ html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relativ
 html:root .rows.sk.n2 .skrow.moved .grow.big{height:112px}html:root .rows.sk.n2 .skrow.moved .gart{width:126px;height:110px}
 @media (min-height:760px){html:root .rows.sk.n2 .skrow.moved .grow.big{height:128px}html:root .rows.sk.n2 .skrow.moved .gart{width:130px;height:126px}html:root .rows.sk.n2 .sktr{height:108px;padding-top:12px}}
 html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long) b{font-size:15px;gap:3px}
-/* a game told short: its rail under its name, the drawing as tall as both lines */
-html:root .rows.sk .skrow.traced .grow.big{height:56px;align-items:flex-start;padding-top:6px}
-html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.sk:not(.n2) .skrow .gart{width:118px;height:104px;margin-left:-2px}html:root .rows.sk .skrow.traced .gart{margin-top:-2px}
+/* a game told short: its line right under its name, the drawing as tall as both */
+html:root .rows.sk .skrow.traced .grow.big{height:48px;align-items:flex-start;padding-top:3px}
+html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.sk:not(.n2) .skrow .gart{width:118px;height:104px;margin-left:-2px}html:root .rows.sk .skrow.traced .gart{margin-top:1px}
 html:not([data-skin="greek"]) .skrow{--band:#D9D9E0}html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4F4F5B;--tr5:var(--red-hi)}
 /* the tall card has room for a fact on two lines */
 html:root .skrow.moved .grow.big .gn small{white-space:normal;line-height:18px;text-wrap:balance}
 @media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}html:root .rows.sk .sktr.small{margin-left:131px}}
-/* the verdict in a word, then the best */
-html:root .grow.big .gn .skw.skw{font:400 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}html:root .grow.big .skb{margin-left:8px}
 html:root .skrow.moved{padding-bottom:10px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:112px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
@@ -18472,10 +18464,10 @@ html:root .grow.big em svg{width:9px;height:9px}
 html:root .grow.big .gv b{font-size:30px;font-variation-settings:"wdth" 118}
 html:root .grow.big .gv.new b{font-size:17px}
 /* the line of a game told short: the same drawing, low, with only the name and value of the band */
-html:root .sktr.small{height:58px;margin:8px 16px 8px 140px;padding:0}
+html:root .sktr.small{height:52px;margin:12px 16px 9px 140px;padding:0}
 html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt.mvb .ln{stroke-width:2}html:root .sktr.small .mvt.mvb .l5{stroke-width:4.5}html:root .sktr.small .mvt .un{width:12px;height:12px;margin-top:-6px;right:-6px}html:root .small .mvt.mvb .bl{height:1.5px}html:root .small .mvt.mvb>small{font-weight:600}html:root .small .mvt.mvb>small.us{font-weight:400}
 /* the first game's line */
-html:root .sktr{display:block;height:92px;padding:6px 16px 18px;box-sizing:content-box}
+html:root .sktr{display:block;height:84px;padding:6px 16px 18px;box-sizing:content-box}
 html:root .sktr .mvt{--gut:92px}
 html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}

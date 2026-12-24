@@ -7,7 +7,7 @@
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
      moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
-                                                   column on the left (in a small row, `low`, the bare numbers), each at the height of what it names, and the rounds run beside them, as on the results screen
+                                                   column on the left, each at the height of what it names, and the rounds run beside them, as on the results screen
    A rating is its own line, with no band. The results screen lays its own words round the line (pages/games/results-strip.js). A part of skill-page.js. The look: themes/lab/screens/move-trace.css.
 */
 const RT_MAX = VD_RECENT + VD_USUAL; // rounds looked at: the ones the verdict is made of
