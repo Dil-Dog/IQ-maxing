@@ -1,10 +1,7 @@
 /* ABOUT THIS FILE
-   The light of a lit pad (Echo Grid) or lamp (N-Back) is one round layer around it (--throw, boards-lamps.css) that falls on pads, deck, front edge and floor
-   alike and is gone before it ends: never cut it into parts, their edges show. --reach: how far it goes. Lab only. Listed by memory-deck.css.
-   Below: Digit Span while the digits show.
+   Echo Grid's words above the light (lamp-light.css), its board on tall phones, and Digit Span while the digits show. Listed by memory-deck.css.
 */
 @media (max-width:699px){
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid{--reach:-112%}
 /* the words above the board stay white */
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{position:relative;z-index:2}
 /* Greek's painted band lies under the switch */
@@ -15,4 +12,4 @@ html.lay-d:not([data-x]) #stage.spdeal .flap{--h:min(100cqh - 34px,114vw);width:
 }
 html:not([data-skin="greek"]) #stage#stage#stage>.qbox:has(>.dig)>.say.say{background:none!important;box-shadow:none!important}
 @media (max-width:699px) and (min-height:621px){html.lay-d:not([data-x]) .gwrap:has(.modes):not(.going) #stage#stage#stage>.qbox:has(>.dig){margin-top:calc(-8px + var(--room-lip))}}
-@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage{--eas:.73}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";flex:none;height:16px}html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
