@@ -2,9 +2,10 @@
 import sys,numpy as np
 from PIL import Image,ImageFilter
 d,N,S=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);tot=0
-EDGE={'w':((40,40,54),.42,.9),'b':((4,4,7),.34,1)} # colour, width in units, strength
-TONE={'w':lambda v:255*(v/255)**1.12,'b':lambda v:255*(v/255)**1.35*.95} # white keeps its shaded sides, so a thin rim is enough on pale squares; black a little deeper
+EDGE={'w':((14,14,22),.62,1),'b':((4,4,7),.34,1)} # colour, width in units, strength
+TONE={'w':lambda v:255*(.5*(v/255)**1.25+.5*(v/255)**.62)*1.02,'b':lambda v:255*(v/255)**1.35*.95} # white is lifted in its middle tones and keeps its shaded sides; a firm dark rim holds it on pale squares; black a little deeper
 for c in 'wb':
+  if not __import__('os').path.exists(f'{d}/{c}{(sys.argv[4] if len(sys.argv)>4 else "p")[0]}.rgba'): continue # only one colour was drawn
   for t in (sys.argv[4] if len(sys.argv)>4 else 'pnbrqk'):
     a=np.frombuffer(open(f'{d}/{c}{t}.rgba','rb').read(),np.uint8).reshape(N,N,4).astype(float)
     col,w,k=EDGE[c];r=int(round(w*N/45));m=Image.fromarray(a[...,3].astype(np.uint8))

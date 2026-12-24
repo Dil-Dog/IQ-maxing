@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Sudoku's display between the board and the keys (pages/games/sudoku-say.js): a dark window cut into the case. The picked cell's number lies in it as
+   the tile it is on the board, then the words, then the cell's place. Only where there is height for it. Both looks. Listed by sudoku-pad.css.
+*/
+.sdsay{display:none}
+@media (max-width:699px) and (min-height:800px){
+.stage>.pad>.sdsay{grid-column:1/-1;grid-row:1;margin:0 4px;padding:0 12px 0 5px;box-sizing:border-box;display:flex;align-items:center;gap:12px;border-radius:9px;background:linear-gradient(#0B0B0E,#17171B);box-shadow:inset 0 3px 4px -1px #000,0 1px 0 rgba(255,255,255,.18);color:#FFF;white-space:nowrap}
+.sdsay i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:linear-gradient(#6F6F79,#5E5E67);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1.5px 0 #000;font:800 23px/1 var(--f-body);color:#FFF}
+.sdsay b{font:700 18px/24px var(--f-body);color:#FFF}
+.sdsay span{margin-left:auto;font:500 15px/24px var(--f-body);color:#B9B9C3}
+/* an empty cell: an empty seat in the accent color, as on the board */
+.sdsay.open i{background:none;box-shadow:inset 0 0 0 2px var(--red-hi,var(--red))}
+.sdsay.no i{background:linear-gradient(#C8252E,#A9121B)}.sdsay.no b{color:#FF9A9E}
+.sdsay.all :is(i,span){display:none}.sdsay.all b{margin:auto;color:#4AD494}
+html[data-theme="dark"]:not([data-skin="greek"]) .sdsay{background:linear-gradient(#000,#101014)}
+html[data-theme="dark"]:not([data-skin="greek"]) .sdsay:not(.open,.no) i{background:linear-gradient(#DCDCE4,#C0C0CC);box-shadow:inset 0 1px 0 #FFF,0 1.5px 0 #000;color:#17171B}
+html[data-skin="greek"] .sdsay{background:#0B0C0F;box-shadow:inset 0 3px 0 #000,0 1px 0 #4A2A1D}
+html[data-skin="greek"] .sdsay i{background:#2B2C33;color:#F6BE97;box-shadow:inset 0 1.5px 0 #5B5C66,0 0 0 1px #A9552F;font-weight:700;font-variant-numeric:lining-nums}
+html[data-skin="greek"] .sdsay.open i{background:none;box-shadow:inset 0 0 0 2px #6CCB4C}html[data-skin="greek"] .sdsay.no i{background:#B3131C;color:#FFF;box-shadow:none}html[data-skin="greek"][data-theme="dark"] .sdsay:not(.open,.no) i{background:#A9532B;color:#FFF;box-shadow:inset 0 1.5px 0 #D98A62}
+html[data-skin="greek"] .sdsay span{color:#CFC5B1}
+}
