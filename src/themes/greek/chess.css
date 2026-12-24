@@ -6,14 +6,14 @@
 html[data-skin]:not(#x) .pc{text-shadow:none!important}
 html[data-skin]:not(#x) .pc.w{color:#F4EFE5!important}
 html[data-skin]:not(#x) .pc.b{color:#5A6E86!important}
-html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:has([fill="#fff"],[data-f="fff"])) :is(g[fill="#fff"],[fill="#fff"],[data-f="fff"]){fill:url(#gkW)!important}
-html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:has([fill="#fff"],[data-f="fff"])) :is([stroke="#000"],[data-s="000"]){stroke:#7D7466!important}
-html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:has([fill="#fff"],[data-f="fff"])) [data-f="000"]{fill:#7D7466!important}
-html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([fill="#000"],[data-f="000"]){fill:url(#gkB)!important}
-html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([stroke="#000"],[data-s="000"]){stroke:#33404F!important}
-html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([stroke="#fff"],[data-f="ece"]){stroke:#D3DEEA!important}
-html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg:not(:has([fill="#fff"],[data-f="fff"]))) [data-f="ece"]{fill:#D3DEEA!important}
-html[data-skin]:not(#x) :is(.pc,.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun) svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:has([fill="#fff"],[data-f="fff"])) :is(g[fill="#fff"],[fill="#fff"],[data-f="fff"]){fill:url(#gkW)!important}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:has([fill="#fff"],[data-f="fff"])) :is([stroke="#000"],[data-s="000"]){stroke:#7D7466!important}
+html[data-skin]:not(#x) :is(.pc.w svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:has([fill="#fff"],[data-f="fff"])) [data-f="000"]{fill:#7D7466!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([fill="#000"],[data-f="000"]){fill:url(#gkB)!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([stroke="#000"],[data-s="000"]){stroke:#33404F!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:not(:has([fill="#fff"],[data-f="fff"]))) :is([stroke="#fff"],[data-f="ece"]){stroke:#D3DEEA!important}
+html[data-skin]:not(#x) :is(.pc.b svg,:is(.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg:not(:has([fill="#fff"],[data-f="fff"]))) [data-f="ece"]{fill:#D3DEEA!important}
+html[data-skin]:not(#x) :is(.pc,.capt,.ccav.me,.ccpromo,.mtking,.mtplies,.mtrun,.mtscore) svg{filter:drop-shadow(0 2px 0 rgba(40,50,62,.35))}
 html[data-skin]:not(#x) :is(.board .sq,.ccmini i).l{background:#EFEADF!important}
 html[data-skin]:not(#x) :is(.board .sq,.ccmini i).d{background:#A7B28A!important}
 html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).l{background:#CFC8BA!important}

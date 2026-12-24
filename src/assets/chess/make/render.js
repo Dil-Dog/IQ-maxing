@@ -60,8 +60,8 @@ for(const t of only){const f0=sdf(t),z0={k:.945,q:.98}[t]||1,f=(x,y,z)=>f0(x/z0,
   const amb=(sky+floor*(+process.env.FL||.8))/wt,nl=Math.max(0,dot(n,lamp)),key=nl*(nl>0&&march(q,lamp,30,.01)>=0?.25:1),fr=Math.pow(1-Math.max(0,dot(n,v)),4),ndv=Math.max(0,dot(n,v));
   const R=nz(n.map((a,k)=>2*dot(n,v)*a-v[k]));
   for(const c of vars){let sp=0;const jit=c==='b'?.2:.3;for(const J of[[0,0,0],[jit,0,0],[-jit,0,0],[0,jit,0],[0,-jit,0],[0,0,jit],[0,0,-jit]])sp+=room[c](nz([R[0]+J[0],R[1]+J[1],R[2]+J[2]]));sp/=7;const occ=ss(0,.5,amb);
-   let L,col;if(c==='b'){L=.004+.01*amb+.02*key+sp*occ*(.17+.5*fr)+(.075*az(n,-.52,.85,.8,1)+.03*az(n,.97,.24,.8,1))*(.4+.6*occ);L=L*.5+1.5*Math.max(0,L-.075);col=[1,1,1.1]}
-   else{L=.13+.5*amb+.52*key+sp*occ*(.13+.12*fr);L*=mix(.42,1,ss(0,.45,ndv))*(1-.16*ss(.1,1,n[0]));col=[.985,.985,1.03]}
+   let L,col;if(c==='b'){L=.004+.01*amb+.02*key+sp*occ*(.17+.5*fr)+(.075*az(n,-.52,.85,.8,1)+.03*az(n,.97,.24,.8,1))*(.4+.6*occ);L=L*.5+1.5*Math.max(0,L-.075);const rim=(1-ss(.08,.42,ndv))*(1-ss(.75,.95,n[1]))*(1-ss(.7,.95,-n[1]))*ss(.25,.9,occ);L+=.007+.24*rim;col=[1-.12*rim,1-.02*rim,1.1+.16*rim]}
+   else{L=.13+.5*amb+.52*key+sp*occ*(.13+.12*fr);L*=mix(.3,1,ss(0,.62,ndv))*(1-.32*ss(.05,1,n[0]))*(1-.25*(1-ss(-.9,.1,n[1])));col=[.975,.98,1.04]}
    const g=x=>{x=c==='w'?x/(1+Math.pow(Math.max(0,x-.55),2)*.55):x/(1+x*.12);return Math.round(255*Math.max(0,Math.min(1,Math.pow(x,1/2.2))))};
    const k=(j*N+i)*4,B=W[c];B[k]=g(L*col[0]);B[k+1]=g(L*col[1]);B[k+2]=g(L*col[2]);B[k+3]=255}}
  for(const c of vars)fs.writeFileSync(`${out}/${c}${t}.rgba`,W[c]);console.log(t)}

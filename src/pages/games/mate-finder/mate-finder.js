@@ -18,12 +18,12 @@ G({
     let notes = [], tried = null; // the moves behind the stage's pips, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
-    stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs"><b>0</b> solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); const plies = rush ? () => {} : mateMoves(cue.rail), shelf = rush && mateRun(cue.rail); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
-    // Puzzle Rush: on a phone the clock, the count and the lives are the readout line under the name, on a computer they stand above the board
-    $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), clockAt = () => { const phone = innerWidth < 700, to = phone ? $(".gbar") : stage; if (bar && bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); }; clockAt();
+    stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs"></span><span class="mtscore"><span class="mtsol"><b>0</b> solved</span><span class="lives" id="rl"></span></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); const plies = rush ? () => {} : mateMoves(cue.rail), shelf = rush && mateRun(cue.rail);  // log: this rush so far, true for every puzzle solved
+    // Puzzle Rush: on a phone the clock is the readout line under the name, and the count and the lives lie in the case under the board (on a low phone beside the clock); on a computer they stand above the board
+    $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), score = $(".mtscore", stage), clockAt = () => { if (!bar) return; const phone = innerWidth < 700, to = phone ? $(".gbar") : stage, home = phone && innerHeight >= 740 ? cue.rail : bar; if (bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); if (score.parentNode !== home) home.append(score); }; clockAt();
     const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span>`);
-    const lives = () => { if (rush) $(".lives", bar).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
+    const lives = () => { if (rush) { $(".lives", score).innerHTML = [0, 1, 2].map(k => mateLife(k > 2 - rMiss)).join(""); $(".lives", score).setAttribute("aria-label", `${3 - rMiss} of 3 lives left`); }; };
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -55,12 +55,13 @@ G({
     // one pip for each of your moves; a mate in one needs none
     const slots = () => {
       cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
-      ms.nextElementSibling.querySelector(".cfoot").dataset.say = `Move ${Math.min(P.n, Math.max(step + 1, notes.length))} of ${P.n}`;
+      ms.nextElementSibling.querySelector(".cfoot").dataset.say = moveOf(); const o = $(".mtof", mb); if (o) o.textContent = moveOf();
       const at = notes.findIndex(n => n && n.bad); const h = game.history({ verbose: true }), now = at < 0 && !game.game_over() ? h.length : -1;
       if (at >= 0) h[at * 2] = notes[at].m; plies(h, P.n, now, at * 2); // a move that did not work stays written down until you try again
     };
+    const moveOf = () => `Move ${Math.min(P.n, Math.max(step + 1, notes.length))} of ${P.n}`;
     function buttons(list) {
-      const B = { hint: `<button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
+      const B = { hint: `<span class="mtof">${moveOf()}</span><button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
     }
     mb.onclick = e => {
@@ -150,7 +151,7 @@ G({
       notes[step] = { t: m.san };
       if (game.in_checkmate()) {
         mateFx();
-        if (rush) { rSolved++; log.push(true); shelf(log); $("b", bar).textContent = rSolved; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
+        if (rush) { rSolved++; log.push(true); shelf(log); $("b", score).textContent = rSolved; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
         if (!failed) decide(true);
         status(failed ? "Checkmate. Now try a fresh one." : hinted ? "Checkmate, with a hint." : "Checkmate! Solved.", "good", failed ? "Now try a fresh one" : hinted ? "Solved with a hint" : "Solved", "Checkmate");
         buttons(["next"]); locked = true; return;
