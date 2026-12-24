@@ -25,4 +25,4 @@ html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch{--ink:
 html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch::after{background:#FFF}
 html:root:not([data-skin="greek"]) .podbox .tds .catch .gart::before{content:none}html:root:not([data-skin="greek"]) .podbox .tds .catch .gart .hart{filter:none}
 /* a short phone: a smaller podium, so the key under it is not pushed behind the tab bar */
-@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox .pod.pdavg{width:72%;margin-top:4px}html:root .pod li.pdgap{display:none}}
+@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox .pod.pdavg{width:72%;margin-top:4px}html:root .pod li.pdgap{display:none}html:root:not(#x) .pdavg .pds.pds{left:0}}
