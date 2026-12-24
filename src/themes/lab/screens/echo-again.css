@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Echo Grid: looking and playing in two lights, and the replay after a miss. "Watch" is spoken softly (gray), "Your turn" is white. The replay ("Watch again", white) uses one
+   language for every step: the square lights in the accent color with its number in white, then the light sinks to a dark glow and the number stays, so at the end the whole order
+   can be read. No step is marked apart: what you tapped wrong had its cross before. Greek's glowing tiles: themes/greek/play-pads.css. Phones. Listed by echo-steps.css.
+*/
+@media (max-width:699px){
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow:not(.again) .cin b{color:#8F8F9C}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow:not(.again) .cin b{color:#A99E98}
+/* "Watch again" is the longest of the words */
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin b{font-size:min(40px,9.8vw)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit:has(.eno){background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--red) 82%,#FFF),var(--red) 60%)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno):not(.lit){background:linear-gradient(color-mix(in srgb,var(--red) 46%,#17171B),color-mix(in srgb,var(--red) 36%,#17171B))!important;box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--red) 50%,#FFF),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 75%,transparent),0 5px 0 color-mix(in srgb,var(--red) 26%,#000),0 6px 0 #000!important}
+/* the light sinks, it is not switched off */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno):not(.lit)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--red);opacity:0;animation:egember .4s ease-out}
+}
+/* the lowest phones: beside the panes */
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin b{font-size:20px!important}}
+@media (prefers-reduced-motion:reduce){html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno)::before{animation:none!important}}

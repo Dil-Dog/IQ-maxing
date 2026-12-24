@@ -47,7 +47,8 @@ G({
     df.onsubmit = e => {
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
-      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : "Not quite", ok ? `Next: ${len + 1} digits` : "");
+      const near = [...want].filter((d, k) => d === da.value.replace(/\D/g, "")[k]).length; // how many stand in their place, in the order asked for
+      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : near ? `Not quite: ${near} of ${want.length} in place` : "Not quite", ok ? `Next: ${len + 1} digits` : "");
       if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2;
         const h = dd.offsetHeight; stage.classList.add("dsup"); if (innerWidth < 700) dd.style.flex = `0 0 ${h}px`; ladder("Length", best); FX.a(dl, [{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "cubic-bezier(.2,.8,.2,1)" }); climb(); } else lives--;
       let extra = 0;

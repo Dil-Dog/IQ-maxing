@@ -2,7 +2,7 @@
    Echo Grid: the steps of the pattern, flat numbered panes of glass let into the lid, one for each square (2 to 9). A pane is a third of the lid at most, so two are not slabs; they stand in the middle,
    in one row up to five and in two from six. They lie lower than the lid and have no raised edge, so nobody takes them for the square keys: the number is cut into the glass, and the whole pane
    fills with light. While you watch, one lights for each square shown; on your turn they are dark again and light up white with every right tap, green when the pattern is whole. A wrong tap
-   leaves a dark red pane with a cross at the step where the order broke, until the replay starts: then all go dark and light 1, 2, 3 with the squares. It is only a count: which squares, it never
+   leaves a dark red pane with a cross at the step where the order broke, until the replay starts: then all go dark and light 1, 2, 3 with the squares (echo-again.css). It is only a count: which squares, it never
    says. --pc: panes in a row, --p-*: their colors (Greek: panes of dark glaze in a terracotta line). In Lab they fill the foot of the lid (echo-case.css), in Greek they stand between the
    words and the slab. Phones. Listed by memory-deck.css.
 */
@@ -45,3 +45,4 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps.lamps{margin-left:14px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{animation:none!important}}
+@include themes/lab/screens/echo-again.css
