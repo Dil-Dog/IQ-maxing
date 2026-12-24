@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket; a wrong pick is told what it really is. Odd one out: the five words hang from hooks and are the keys themselves; the four that belong snap together into one block, the odd one is left out.
+   until your answer drops into its socket; a wrong pick is told what it really is. Odd one out: the five words hang from hooks and are the keys themselves; the sign above them asks what four share; the four go up under it, the odd one falls.
    Looks: themes/lab/screens/word-plates.css and word-rail.css. The link: word-joins.js; the block: word-block.js.
 */
 @include pages/games/word-logic/word-joins.js
@@ -53,13 +53,13 @@ G({
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
-      if (odd) wlBlock(vo, good, ok ? null : b, cur.tag);
+      if (odd) wlBlock(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
         const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
-      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", (cur.why + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
+      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
     }
