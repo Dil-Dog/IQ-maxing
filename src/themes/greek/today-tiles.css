@@ -19,15 +19,15 @@ html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
-/* finished: the same bright green (Dylan's choice), lying flat on a pale stone foot that carries the name. A gold wreath fills the green; in it stands the game's
+/* finished: object and score stand clear of the leaves on every side. The same bright green (Dylan's choice), lying flat on a pale stone foot that carries the name. A gold wreath fills the green; in it stands the game's
    object, with today's score under it. The wreath and the foot tell it from an open one, never a pale field */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#1F2A36;padding:0!important;align-items:center;text-align:center;color:#fff!important;overflow:hidden!important;background:var(--gk-laurel) 50% 3px/auto calc(100% - 30px) no-repeat,#48A535!important;box-shadow:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.ok,.pcat){display:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile.svg}}")}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:1 1 0!important;width:58px!important;min-height:0;height:auto!important;margin:13px 0 0!important;overflow:visible!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:1 1 0!important;width:50px!important;min-height:0;height:auto!important;margin:12px 0 2px!important;overflow:visible!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart .hart{inset:0!important;width:100%!important;height:100%!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:none;display:block!important;margin:0 0 14px!important;padding:0;color:#fff!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:#fff!important;font:800 28px/30px "Cinzel",Georgia,serif!important;letter-spacing:-.03em;text-shadow:0 2px 0 #2A6419}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:none;display:block!important;margin:0 0 19px!important;padding:0;color:#fff!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:#fff!important;font:800 27px/27px "Cinzel",Georgia,serif!important;letter-spacing:-.03em;text-shadow:0 2px 0 #2A6419}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{box-sizing:border-box;align-self:stretch;flex:none;color:var(--c-tile-ink)!important;margin:0!important;padding:5px 2px 6px;background:#EFE9DC;box-shadow:inset 0 2px 0 #FFFEFA,inset 0 -3px 0 #B9AD95,0 -1.5px 0 #2F7A1B}
 html[data-skin="greek"][data-theme="dark"][data-scr="home"] .h2x:not(.six) .pk.done:nth-child(n) b{filter:brightness(.86)}
 /* a wreath already says "done today", so the word is kept for screen readers only */

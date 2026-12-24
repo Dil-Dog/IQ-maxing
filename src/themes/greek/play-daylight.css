@@ -21,9 +21,9 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 /* what the grid was about: a panel sunk in the glaze */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .mxtold.mxtold{background:var(--gr-deep)!important}
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.qbox.mxbox{background:var(--gr)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 2px 0 #FFFEFA,0 3px 0 var(--kc1),0 4px 0 var(--kc2)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .tile.q{font-size:28px}}
-/* ---- Symbol Code ---- */
+/* ---- Symbol Code. The cards that wait are white, like the one you answer; their blank foot is pale stone ---- */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--wg:var(--field);--wg-lo:#D3C9B6;--wg-ink:#1F1A14;--ty-bg:var(--stone);--ty-rim:var(--terra);--fzb:var(--band)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--wg:#4B4135;--wg-lo:#2D261D;--wg-ink:#F2E8D3;--ty-bg:var(--stone);--fzb:var(--band)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard.plate{--q:var(--wg-ink);--say-ink:var(--wg-ink);background:var(--fzb),var(--wg)!important;color:var(--wg-ink)!important;box-shadow:inset 0 0 0 2px var(--terra),0 4px 0 var(--terra-lo)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .cs.nx{box-shadow:0 3px 0 var(--cb-side)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .cs.nx{background:#FFFEFA;color:#17171B!important;box-shadow:inset 0 0 0 1.5px #FFFEFA,0 3px 0 var(--cb-side)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .cs.nx::after{background:#EFE8DA;box-shadow:inset 0 1.5px 0 #D6CCB8}
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard.plate{background:var(--wg)!important}}

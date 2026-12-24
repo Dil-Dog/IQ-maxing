@@ -14,7 +14,7 @@ html[data-skin]:not(#x) .lbrows li:nth-child(n){grid-template-columns:38px minma
 html[data-skin]:not(#x) :is(.tdline,.lbrows li):not(.gkpod) .rk{width:38px;font-size:20px!important}
 html[data-skin]:not(#x) .lbboard .lbmsg{margin-inline:4px}
 /* the Colosseum runs from edge to edge like the hill on Progress, flags and all, but only as tall as it needs to be, so the fourth player stands whole above the tab bar */
-@media (max-width:899px){html[data-skin]:not(#x) .gkban{aspect-ratio:400/75;background-position:50% 54%}html[data-skin]:not(#x) .lbtop{margin-bottom:10px}html[data-skin]:not(#x) .lblead{margin-top:2px}html[data-skin]:not(#x) .pod{margin-top:2px}html[data-skin]:not(#x):not(#y) .podbox .tdplate{padding-bottom:12px}html[data-skin]:not(#x) .podbox .tdhd{height:40px}}
+@media (max-width:899px){html[data-skin]:not(#x) .gkban{aspect-ratio:400/75;background-position:50% 54%}html[data-skin]:not(#x) .lbtop{margin-bottom:10px}html[data-skin]:not(#x) .lblead{margin-top:2px}html[data-skin]:not(#x) .pod{margin-top:2px}html[data-skin]:not(#x):not(#y) .podbox .tdplate{padding-bottom:12px}html[data-skin]:not(#x) .podbox .tdhd{height:35px}}
 @media (min-width:900px){html[data-skin]:not(#x) .gkban{margin:0;border-radius:16px}}
 /* the podium; its steps are cut in marble by pages/leaderboard/podium-art.js */
 html[data-skin]:not(#x) .mine h3{margin-bottom:5px}
@@ -24,9 +24,9 @@ html[data-skin]:not(#x) .podart .pdt1{fill:#D9A21E}html[data-skin]:not(#x) .poda
 html[data-skin]:not(#x) .podart .pdnum:not(.bare){display:none}
 html[data-skin]:not(#x) .pod .me{--pn:#fff}
 /* the pawns: a little smaller than Lab's, as the Colosseum takes room above */
-html:root[data-skin="greek"] .pdc.pwn{width:52px;height:66px;margin-bottom:-5px}html[data-skin][data-theme="dark"]:not(#x) .pwn .pawn{filter:none}html[data-skin]:not(#x) .pod:not(.bare){--room:98px}html[data-skin]:not(#x) .pod.units{--room:104px}
+html:root[data-skin="greek"] .pdc.pwn{width:52px;height:66px;margin-bottom:-5px}html[data-skin][data-theme="dark"]:not(#x) .pwn .pawn{filter:none}html[data-skin]:not(#x) .pod:not(.bare){--room:91px}html[data-skin]:not(#x) .pod.units{--room:104px}
 /* bare numbers need less room over the pawns */
-html[data-skin="greek"]:not(#x):not(#y):not(#z) .pod.pdavg:not(:has(.pdv small)){--room:98px}
+html[data-skin="greek"]:not(#x):not(#y):not(#z) .pod.pdavg:not(:has(.pdv small)){--room:91px}
 html[data-skin]:not(#x) .pdb{display:block;position:absolute;left:50%;bottom:5px;width:0;height:0;transform:translate(calc(var(--fx)*1cqw),calc(var(--fy)*1cqw)) var(--m)}
 html[data-skin]:not(#x):not(#y) .pdb .rk{position:absolute!important;left:0;top:0;transform:translate(-50%,-50%)}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:52px;height:52px}
@@ -47,10 +47,10 @@ html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-botto
 }
 /* what to play next is part of Your six, as in Lab: the game's column is marble and runs down into the marble key, which is the panel's own lower half from edge to edge, so the game is there once */
 @media (max-width:699px) and (min-height:741px){
-html[data-skin]:not(#x):not(#y) .podbox:has(+.lbstep) .tdplate{padding-bottom:84px}
-html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep{--ink:#1F2A36;--muted:#4D4636;position:relative;z-index:1;width:100%;min-height:0;height:72px;margin:-72px 0 10px;padding:2px 16px 4px 18px;border-radius:0 0 12px 12px;background:#EFE9DC;box-shadow:0 4px 0 #B3A78F}
+html[data-skin]:not(#x):not(#y) .podbox:has(+.lbstep) .tdplate{padding-bottom:78px}
+html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep{--ink:#1F2A36;--muted:#4D4636;position:relative;z-index:1;width:100%;min-height:0;height:66px;margin:-66px 0 8px;padding:0 16px 2px 18px;border-radius:0 0 12px 12px;background:#EFE9DC;box-shadow:0 4px 0 #B3A78F}
 html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep:active{transform:translateY(3px);box-shadow:0 1px 0 #B3A78F}
-html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep .gart{display:none}html:root[data-skin="greek"]:not(#x) .podbox+.lbstep small{line-height:16px}html:root[data-skin="greek"]:not(#x) .podbox+.lbgap b{font-size:21px;line-height:25px}
+html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep .gart{display:none}html:root[data-skin="greek"]:not(#x) .podbox+.lbstep small{font-size:14px;line-height:17px;font-weight:600}html:root[data-skin="greek"]:not(#x) .podbox+.lbgap b{font-size:21px;line-height:25px}
 html[data-skin]:not(#x) .podbox:has(+.lbgap) .tds .catch{--ink:#1F2A36;--pm:#1F2A36;position:relative;border-radius:8px 8px 0 0;background:#EFE9DC;color:#1F2A36;box-shadow:none}
 html[data-skin]:not(#x) .podbox:has(+.lbgap) .tds .catch::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:#EFE9DC}
 }
