@@ -30,9 +30,9 @@ html[data-skin]:not(#x):not(#y) .pdb .rk{position:absolute!important;left:0;top:
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:52px;height:52px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:84px;height:84px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:42px;height:42px}
-html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:20px;color:var(--pn)}
+html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:32px;line-height:1;color:var(--pn)}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:33px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:16px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:26px}
 
 html[data-skin]:not(#x) :is(.pdc,.tds b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}
 /* a short phone: what to play next comes straight under the podium, whole above the tab bar; the six scores follow it */

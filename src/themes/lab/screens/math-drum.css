@@ -8,7 +8,7 @@
 .qbox.mbox>.sum{overflow:hidden;font-size:min(var(--s),(min(100vw,520px) - 134px)/2/(var(--m,2)*.76))}
 .qbox.mbox>.sum>:is(span,em){grid-row:1}.qbox.mbox>.sum>span:nth-of-type(odd){grid-column:1}.qbox.mbox>.sum>em{grid-column:2}.qbox.mbox>.sum>span:nth-of-type(even){grid-column:3}
 html:not([data-skin="greek"]) .mbox{--kn:19px;--sign:58px;--ring:#F4F4F7;--rsh:linear-gradient(rgba(10,10,20,.74),rgba(10,10,20,.26) 11%,rgba(10,10,20,.05) 25%,rgba(10,10,20,0) 38% 58%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.8))}
-html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#E6E6EB}
+html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#CACACF}html[data-theme="dark"]:not([data-skin="greek"]) .mbox .qmface{--bad:#C4161E}
 html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){overflow:hidden;gap:0 3px;margin:0 calc(-6px - var(--px));padding:0 calc(var(--kn) + 3px);border-radius:7px;background:#08080A}
 /* the two drums run on one axle, one right under the other: one opening in the body, not two */
 html:not([data-skin="greek"]) .qbox.mbox>.sum{border-radius:7px 7px 0 0}html:not([data-skin="greek"]) .qbox.mbox>.ansl{border-radius:0 0 7px 7px;box-shadow:0 -3px 0 #08080A,0 7px 7px -3px rgba(0,0,0,.6)}
