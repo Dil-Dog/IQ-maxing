@@ -57,7 +57,7 @@ G({
     const say = sdSay(sp);
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
-    const secs = () => (performance.now() - start) / 1000 + hints * 30; runClock(stage, ctx, secs); // each hint adds 30 seconds
+    const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
     let fullPrev = new Set(), justDone = new Set(), boxPrev = null; const boxOf = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), toFill = val.filter(v => !v).length;
     const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
     function draw() {
@@ -117,7 +117,7 @@ G({
       ctx.t(() => el.remove(), 300 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.32), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(secs(), (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.32), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {

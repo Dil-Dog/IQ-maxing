@@ -10,5 +10,8 @@ html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation
 html[data-scr="game"][data-scr="game"] .stage .handed.rpage .sring .dial{animation:none}
 html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed .rscore,html[data-skin="greek"] .stage .handed .rscore>*{animation:hosay .2s .4s ease-out backwards!important}
 html[data-skin="greek"]:not(#x):not(#y) .stage .handed .scorewrap::before{animation:none}/* the laurel is there to receive the board */
+/* the dial comes up while the board is on its way; in Lab its ring is drawn only when the board stands in it */
+html:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:hodial .16s .14s ease-out backwards}@keyframes hodial{from{opacity:0}}
+html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed.isbest .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards,rbest .4s .95s ease-out backwards}
 @keyframes hosay{from{opacity:0;transform:scale(.8)}}
 html .stage .handed.handed.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.18s!important}html .stage .handed.handed.rpage>:is(.rnext,.rkeys){animation-delay:.26s!important}

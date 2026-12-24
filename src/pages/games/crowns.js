@@ -71,31 +71,30 @@ G({
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
     const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb), step = crownStep($(".lgline .cin", stage), n); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
-    runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
+    const end = runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
     const els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
-      const bad = new Set(), broken = new Set(); let why = "", clash = () => false, named = -1;
+      const bad = new Set(), broken = new Set(); let ring1 = "";
       for (const a of crowns) for (const b of crowns) if (a < b) {
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
-          bad.add(a); bad.add(b); [ra === rb, ca === cb2, reg[a] === reg[b], Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1].forEach((x, k) => x && broken.add(k)); if (why) continue;
-          // the first clash is explained: a red strip goes round the row, column or region the two crowns share
-          const [w, same] = ra === rb ? ["Two in one row", i => Math.floor(i / n) === ra] : ca === cb2 ? ["Two in one column", i => i % n === ca] : reg[a] === reg[b] ? ["Two in one region", i => reg[i] === reg[a]] : ["Two crowns touch", i => i === a || i === b];
-          why = w; clash = same; named = [...broken][0];
+          bad.add(a); bad.add(b); [ra === rb, ca === cb2, reg[a] === reg[b], Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1].forEach((x, k) => x && broken.add(k)); if (ring1) continue;
+          // a red strip goes round the row, column or region the first two crowns share
+          ring1 = clashRing(n, ra === rb ? i => Math.floor(i / n) === ra : ca === cb2 ? i => i % n === ca : reg[a] === reg[b] ? i => reg[i] === reg[a] : i => i === a || i === b);
         }
       }
+      const why = crownWhy([...broken].sort());
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Move one of them" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
-      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
-      // the four rules stand under the words: a broken one lights up red, and once every crown is placed the ones you kept light up green. The crowns still to place
-      // stand on the velvet under them (tall phones), where the foot of the case has room for the tap to use, or in the foot
-      cue.foot("rules", 4, k => [broken.has(k) ? k === named ? "bad" : "bad also" : crowns.length === n ? "on" : "", CROWN_RULES[k]]); step(n - crowns.length);
-      if (crownStand.matches) cue.rack("crtip", 1, () => ["", bad.size ? "Tap a crown<br>to take it away" : "Tap once for ×,<br>twice for a crown"]); else cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]);
-      if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("", "Solved", "good"); cs.className = "status good";
-        ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
+      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = ring1;
+      // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
+      const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);
+      if (crownStand.matches) { cue.foot("", 0); cue.rack("rules", 4, rule); } else { cue.foot("rules", 4, rule); cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]); }
+      if (solved && !done) {
+        done = true; const time = end(.5); cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
+        ctx.t(() => ctx.done(time), 500);
       }
     }
     const crFx = (i, el) => {

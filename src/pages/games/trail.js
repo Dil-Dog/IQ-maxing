@@ -42,7 +42,7 @@ G({
     const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb); cue.rail.append($(".row", stage)); const spool = trailSpool($(".lgline .cin", stage), n * n); // the tools lie in the lower lip of the board
     cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num${num[i] === 1 ? " one" : ""}">${num[i]}</span>` : ""}</div>`).join("");
     const secs = () => (start ? (performance.now() - start) / 1000 : 0) + hints * 10;
-    runClock(stage, ctx, secs); // each hint adds 10 seconds
+    const end = runClock(stage, ctx, secs); // each hint adds 10 seconds
     const cellEls = $$(".cell", cellsEl);
     const nextNum = () => path.filter(c => num[c]).length + 1;
     // the board is drawn to its real shape: on a tall phone a cell is a little taller than wide (H, when it is 100 wide)
@@ -163,9 +163,9 @@ G({
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", "Complete", "good");
-        draw(); cancelAnimationFrame(pull); trailPull(tb, svg, stage, trailLine(path.map(i => trailCtr(n, i, H))), path, num, spool);
-        ctx.t(() => ctx.done(secs(), hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
+        done = true; const time = end(.5); SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", "Complete", "good");
+        draw(); cancelAnimationFrame(pull); trailPull(tb, svg, stage, trailLine(path.map(i => trailCtr(n, i, H))), path, num);
+        ctx.t(() => ctx.done(time, hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
       }
     }
     window.IQ_test = { sol, n, num, walls, get path() { return path; }, get hints() { return hints; } };
