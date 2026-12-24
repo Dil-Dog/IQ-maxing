@@ -1,66 +1,61 @@
 /* ABOUT THIS FILE
-   Unscramble's display: a printer's composing stick. In Lab a tray of brushed steel with a dark groove, a slot in it for each letter, where the
-   letters you tap land as thick white tiles; the lip under the groove carries the marks of a ruler. (In Greek it stays the painted vase.)
-   At its foot the rack: a second, low groove, a counter at its left. Every solved word stands on it
-   in small green tiles, two words a line. A second rail comes when it is needed (.two; --umax: the most lines, read by unscramble.js).
+   Unscramble's display: one rack. In Lab a tray of brushed steel with a dark groove, a slot in it for each letter, where the letters you tap land as
+   thick white tiles, the same tiles as the keys below. (In Greek it is the painted vase.) The foot of the rack is plain; every solved word is set into it
+   in small green tiles, the last two side by side (.uset). The run counter comes with the first right word.
    A part of play.css, which lists it.
 */
-.lrack{--sl:clamp(88px,13.4dvh,124px);--sp:14px;--rl:38px;--lw:var(--uw,100);--umax:2;--rk-w:62px;display:flex;flex-direction:column;container-type:inline-size;
---rk-rail:linear-gradient(#F0F0F4,#A9A9B5 45%,#5E5E69);--rk-side:#0A5230}
-html[data-skin="greek"] .lrack{--rk-rail:linear-gradient(#E6C48B,#B4884C 45%,#74542A);--rk-side:#1D4E14}
+.lrack{--sq:1.65;--sp:14px;--ft:58px;--lw:var(--uw,100);display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
 html[data-skin="greek"] .ubox{--hole-sh:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 1.5px #75604F}
 /* a long word takes a narrower cut, all its letters alike, on the keys and in the slots */
 .stage:has(>.tiles span:nth-child(6)){--uw:92}.stage:has(>.tiles span:nth-child(7)){--uw:80}html.lay-d[data-scr="game"]:not([data-x]):not([data-y]) .stage>.tiles span{font-variation-settings:"wdth" var(--uw,100)}
-html[data-scr="game"] .stage>.ubox{min-height:0}.ubox>.lrack.lrack{flex:none}
-html:not([data-skin="greek"]) .ubox{--hole-bg:linear-gradient(#050507,#0E0E12);--hole-sh:inset 0 4px 5px #000,inset 0 0 0 1px #4A4A55}
-html:not([data-skin="greek"]) .ubox{--up-sh:inset 0 1px 0 #FFF,0 7px 0 #8E8E9A,0 8px 0 #5C5C67,0 12px 12px rgba(0,0,0,.55);--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #0A5230,0 8px 0 #063A21,0 12px 12px rgba(0,0,0,.5);--no-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #7D1217,0 8px 0 #560B0F,0 12px 12px rgba(0,0,0,.5)}
+html[data-scr="game"] .stage>.ubox{min-height:0}.ubox>.lrack.lrack{flex:1 0 auto}
+html:not([data-skin="greek"]) .ubox{--hole-bg:linear-gradient(#050507,#17171C);--hole-sh:inset 0 5px 6px #000,inset 0 0 0 1px #3F3F49,0 1px 0 #55555F}
+html:not([data-skin="greek"]) .ubox{--up-sh:inset 0 1.5px 0 #FFF,inset 0 -1.5px 0 #DEDEE5,0 6px 0 #A9A9B5,0 7px 0 #5C5C67,0 11px 10px #000;--ok-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 0 #0A5230,0 7px 0 #063A21,0 11px 10px rgba(0,0,0,.6);--no-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 6px 0 #7D1217,0 7px 0 #560B0F,0 11px 10px rgba(0,0,0,.6)}
 /* the steel */
-html:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.10) 0 1px,transparent 1px 3px),linear-gradient(#D6D6DD,#B4B4BF);--disp-sh:inset 0 1.5px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.18),0 5px 0 #7C7C88,0 6px 0 #5C5C67,0 11px 10px -2px rgba(23,23,40,.3);--say-bg:none;--say-sh:none;--say-ink:#17171B;--say-cut:0 1px 0 rgba(255,255,255,.6);--q:#17171B;--q-soft:#34343C;--grv:linear-gradient(#0A0A0C,#1D1D22);--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #08080A,0 1.5px 0 rgba(255,255,255,.7)}
-html[data-theme="dark"]:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(#565662,#3A3A44);--disp-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 5px 0 #1D1D22,0 6px 0 #0A0A0C,0 11px 10px -2px rgba(0,0,0,.6);--say-ink:#F4F4F6;--say-cut:0 -1px 0 rgba(0,0,0,.5);--q:#F4F4F6;--q-soft:#DEDEE4;--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #000,0 1.5px 0 rgba(255,255,255,.22)}
-html:not([data-skin="greek"]) .stage>.ubox{margin-bottom:12px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ubox{--px:14px!important}
-/* the groove, and the ruler on its lip */
-html:not([data-skin="greek"]) .slots{position:relative}
+html:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.10) 0 1px,transparent 1px 3px),linear-gradient(#D9D9E0,#B4B4BF);--disp-sh:inset 0 1.5px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.18),0 5px 0 #7C7C88,0 6px 0 #5C5C67,0 11px 10px -2px rgba(23,23,40,.3);--say-bg:none;--say-sh:none;--say-ink:#17171B;--say-cut:0 1px 0 rgba(255,255,255,.6);--q:#17171B;--q-soft:#34343C;--grv:linear-gradient(#0A0A0C,#26262C);--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #08080A,0 1.5px 0 rgba(255,255,255,.7);--ft-bg:linear-gradient(#8E8E9A,#A2A2AE);--ft-sh:inset 0 2px 3px rgba(23,23,40,.45),0 1.5px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"]:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(#565662,#3A3A44);--disp-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 5px 0 #1D1D22,0 6px 0 #0A0A0C,0 11px 10px -2px rgba(0,0,0,.6);--say-ink:#F4F4F6;--say-cut:0 -1px 0 rgba(0,0,0,.5);--q:#F4F4F6;--q-soft:#DEDEE4;--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #000,0 1.5px 0 rgba(255,255,255,.22);--ft-bg:linear-gradient(#1D1D22,#26262C);--ft-sh:inset 0 2px 3px #000,0 1.5px 0 rgba(255,255,255,.2)}
+html:not([data-skin="greek"]) .stage>.ubox{margin-bottom:16px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ubox{--px:14px!important}
 /* a letter on its way up from its key passes over the keys and the rack */
 .stage>.ubox{z-index:1}.slots i:is(.f,.skp):not(.win){z-index:2}
-html:not([data-skin="greek"]) .slots::before{content:"";position:absolute;z-index:-1;inset:calc(var(--sp) - 7px) -6px calc(var(--sp) - 6px);border-radius:var(--r-in);background:var(--grv);box-shadow:var(--grv-sh)}
-html:not([data-skin="greek"]) .slots::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;opacity:.6;background:repeating-linear-gradient(90deg,var(--q) 0 1px,transparent 1px calc((100% - 1px)/8)) 0 0/100% 7px,repeating-linear-gradient(90deg,var(--q) 0 1px,transparent 1px calc((100% - 1px)/40)) 0 0/100% 4px no-repeat}
-/* a solved word says so itself: no flash round the table */
-.ubox>.fxedge{display:none}
-/* the slots */
-.slots{--sw:min(calc((100cqw - 5px*(var(--n,6) - 1))/var(--n,6)),calc(var(--sl)*.86));flex:none;box-sizing:content-box;height:var(--sl);padding:var(--sp) 0 calc(var(--sp) + 7px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;align-content:center;gap:5px}
-.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*2.1));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" var(--lw);font-weight:900;font-style:normal;font-size:calc(var(--sw)*.81);line-height:1;text-transform:uppercase;cursor:pointer}
+/* the groove */
+html:not([data-skin="greek"]) .slots{position:relative}
+html:not([data-skin="greek"]) .slots::before{content:"";position:absolute;z-index:-1;inset:0 -6px;border-radius:var(--r-in);background:var(--grv);box-shadow:var(--grv-sh)}
+/* a solved word says so itself: no flash round the table. The counter waits for the first right word */
+.ubox>.fxedge{display:none}.ubox>.combo{transition:opacity .2s}.ubox>.combo.m1:not(:has(.on)){opacity:0}
+/* the slots: as high for a word of five letters as for one of seven, so the rack never moves */
+.slots{--sw:min(calc((100cqw - 5px*(var(--n,6) - 1))/var(--n,6)),66px);flex:none;padding:var(--sp) 0 calc(var(--sp) + 6px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;gap:5px}
+.slots i{position:relative;box-sizing:border-box;height:calc((100cqw - 25px)/6*var(--sq));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" var(--lw);font-weight:900;font-style:normal;font-size:calc(var(--sw)*.86);line-height:1;text-transform:uppercase;cursor:pointer}
 /* the whole height is there to tap */
 .slots i::after{content:"";position:absolute;inset:-6px -3px}
 .slots i.cur{box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i:is(.f,.win,.skp){background:var(--up-bg);color:var(--up-ink)!important;box-shadow:var(--up-sh)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i.win{background:var(--ok-bg);color:#FFF!important;box-shadow:var(--ok-sh)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i.bad{background:var(--no-bg);color:#FFF!important;box-shadow:var(--no-sh)}
-/* the rack */
-.urack{flex:none;display:flex;gap:0;box-sizing:border-box;padding:0 0 4px}
-.ucount{flex:none;width:var(--rk-w);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;font:500 13px/14px var(--f-body);color:var(--q-soft)}
-.ucount b{font:900 26px/26px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;color:var(--q);font-variant-numeric:tabular-nums}
-/* --u: a fifteenth of the line, the place of one small tile. One line is --rl high, its last 5px the rail the words stand on */
-.uset{--u:calc((100cqw - var(--rk-w))/15);flex:1 1 0;min-width:0;height:var(--rl);display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 var(--u);overflow:visible;position:relative}
-.urack.two .uset{height:calc(var(--rl)*2)}
-.uset::before,.urack.two .uset::after{content:"";position:absolute;left:0;right:0;top:calc(var(--rl) - 6px);height:5px;border-radius:3px;background:var(--rk-rail);box-shadow:0 1px 0 #000,0 4px 4px rgba(0,0,0,.6)}.urack.two .uset::after{top:calc(var(--rl)*2 - 6px)}
-.uset b{position:relative;z-index:1;flex:none;display:flex;height:var(--rl);align-items:flex-end;padding-bottom:7px;box-sizing:border-box}
-.uset i{width:calc(var(--u) - 1px);margin-right:1px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--rk-side);font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 100;font-style:normal;text-transform:uppercase}
-/* Lab: the words stand in a low groove, on its floor */
-html:not([data-skin="greek"]) .uset{border-radius:4px;background:var(--grv);box-shadow:0 0 0 6px #0A0A0C,0 7.5px 0 rgba(255,255,255,.5)}html:not([data-skin="greek"]) .urack{margin-top:14px;padding:0 0 10px}html[data-theme="dark"]:not([data-skin="greek"]) .uset{box-shadow:0 0 0 6px #0A0A0C,0 7.5px 0 rgba(255,255,255,.2)}
-/* the letter keys: thick white caps with a side you can see, and they go all the way down. They take all the height that is left */
+/* the foot: --u, a fifteenth of the line, is the place of one small tile, so two words of seven always fit */
+.lrack>.uset{--u:calc((100cqw - 20px)/14);flex:none;height:var(--ft);display:flex;align-items:center;justify-content:center;gap:10px}
+.uset b{flex:none;display:flex;gap:1px;border-radius:5px;padding:3px 2px 5px;background:var(--ft-bg,rgba(0,0,0,.3));box-shadow:var(--ft-sh,none)}
+.uset i{width:calc(var(--u) - 1px);height:25px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--us,#0A5230);font:900 15px/1 var(--f-wide);font-variation-settings:"wdth" 100;font-style:normal;text-transform:uppercase}html[data-skin="greek"] .uset{--us:#1D4E14}
+/* the letter keys: thick white caps with a side you can see, and they go all the way down */
 .stage>.tiles{padding-bottom:7px}
 html:not([data-skin="greek"]) .tiles{--dug-bg:linear-gradient(#CDCDD6,#DADAE0);--dug-sh:inset 0 4px 5px rgba(23,23,40,.24),0 1px 0 #FFF}
 html[data-theme="dark"]:not([data-skin="greek"]) .tiles{--dug-bg:#0C0C0F;--dug-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.12)}
+/* a full word: Enter is the one thing to do now */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage .uform>.btn.pri:not(:disabled){--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.ubox{--px:10px;flex:none;height:auto}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{flex:1 1 0;min-height:0;gap:15px 8px;grid-auto-rows:minmax(0,1fr)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.ubox{--px:10px;flex:1 0 auto;height:auto}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{flex:99 1 0;min-height:0;max-height:min(340px,80vw);gap:15px 8px;grid-auto-rows:minmax(0,1fr)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{height:auto;font-size:clamp(34px,15vw,62px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:clamp(32px,12.4vw,52px)}
+/* Enter on a line of its own, the three helpers under it */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.uform.uform{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.uform>.pri{grid-column:1/-1}
 }
-@media (max-width:699px) and (max-height:740px){.lrack{--umax:1;--sp:12px;--sl:clamp(80px,13.4dvh,96px)}.ucount b{font-size:20px;line-height:20px}.ucount{gap:0;line-height:13px}}
+/* less height: all four keys on one line, Enter last and widest */
+@media (max-width:699px) and (max-height:780px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.uform.uform{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}.uform>.pri.pri{grid-column:4;grid-row:1}
+.lrack{--sq:1.45;--sp:10px;--ft:46px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{max-height:min(290px,72vw)}
+}
 @media (max-width:699px) and (max-height:620px){
-.lrack{--sl:78px;--sp:8px;--rk-w:58px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{font-size:36px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:28px}
+.lrack{--sq:1.3;--sp:8px;--ft:42px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles.tiles.tiles{gap:12px 8px;max-height:190px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles.tiles.tiles span{font-size:44px}
 }
-@media (min-width:700px){.stage>.tiles span{margin-bottom:7px}}
+@media (min-width:700px){.stage>.tiles span{margin-bottom:7px}.uform{display:grid!important;grid-template-columns:repeat(3,120px);justify-content:center;gap:12px 8px}.uform>.pri{grid-column:1/-1}}

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Unscramble: anagrams. The letters you tap go up into the slots; every word you solve slides onto the rack at the tray's foot, two words
-   a line. The rack is one rail; a second comes with the third word, only ever between two words, so nothing moves under a finger.
+   Unscramble: anagrams. The letters you tap go up into the slots; every word you solve slides down into the foot of the same rack,
+   where the last two stay. The foot is plain metal until there is a word to show. All four keys stand in the form: Enter lights up when the word is full.
    Looks: themes/lab/screens/letter-rack.css (slots and rack), word-and-code.css (the letter keys).
 */
 /* ---------- Unscramble (anagrams) ---------- */
@@ -15,7 +15,7 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, words = 0, hint = 0;
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="slots" id="usl" aria-hidden="true"></div><div class="urack"><div class="ucount" id="uw"><b>0</b> solved</div><div class="uset" id="ug" aria-hidden="true"></div></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button></form><div class="row"><button class="btn" id="ub" aria-label="Delete last letter">⌫</button><button class="btn" id="uh">Hint</button><button class="btn" id="uk">Skip</button></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="plate qbox ubox"><div class="say" id="ue" aria-live="polite"></div><div class="lrack"><div class="slots" id="usl" aria-hidden="true"></div><div class="uset" id="ug" aria-hidden="true"></div></div></div><div class="tiles" id="ul"></div><form id="uf" class="row uform" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button class="btn pri" id="un">Enter</button><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button></form>`;
     const ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage); let from = []; // from[k] = which key the k-th letter came from
     function mark() {
       const tiles = $$("span", ul), used = new Set(), v = ua.value.toLowerCase(), is = (i, ch) => tiles[i] && !used.has(i) && tiles[i].textContent === ch;
@@ -40,13 +40,10 @@ G({
       let tries = 0; do sc = shuffle(cur.split("")).join(""); while ((sc === cur || WORDS.includes(sc) || ALT_WORDS.includes(sc)) && tries++ < 50);
       hint = 0; ul.innerHTML = sc.split("").map(c => `<span role="button">${c}</span>`).join(""); ua.value = ""; from = []; mark(); uFocus();
     }
-    // a solved word lands on the rack, the newest last. A full rack of two lines moves up one line; a rack of one line drops its oldest word
+    // a solved word lands in the foot of the rack, the newest last; the third one pushes the oldest out
     function stack(w, from) {
-      const g = $("#ug", stage), max = +getComputedStyle(g).getPropertyValue("--umax") || 1, b = document.createElement("b"), old = [...g.children], was = old.map(x => x.getBoundingClientRect());
-      b.innerHTML = [...w].map(c => `<i>${c}</i>`).join(""); g.append(b);
-      const urack = g.parentNode, line = x => Math.round((x.offsetTop - g.firstElementChild.offsetTop) / b.offsetHeight);
-      if (line(b) && max > 1) urack.classList.add("two");
-      if (line(b) >= max) g.replaceChildren(...(max > 1 ? old.filter(x => line(x)) : old.slice(1)), b);
+      const g = $("#ug", stage), b = document.createElement("b"), old = [...g.children], was = old.map(x => x.getBoundingClientRect());
+      b.innerHTML = [...w].map(c => `<i>${c}</i>`).join(""); g.append(b); if (old.length > 1) old[0].remove();
       if (!from) return;
       old.forEach((x, k) => { const r = x.getBoundingClientRect(); if (x.isConnected && (r.left !== was[k].left || r.top !== was[k].top)) FX.a(x, [{ transform: `translate(${was[k].left - r.left}px,${was[k].top - r.top}px)` }, { transform: "none" }], { duration: 200 }); });
       [...b.children].forEach((el, k) => { const r = el.getBoundingClientRect(), f = from[k]; if (f) FX.a(el, [{ transform: `translate(${f.left + f.width / 2 - r.left - r.width / 2}px,${f.top + f.height / 2 - r.top - r.height / 2}px) scale(${f.width / r.width})` }, { transform: "none" }], { duration: 260, delay: k * 15, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" }); });
@@ -54,7 +51,7 @@ G({
     function uWin(w) {
       SFX.p("anagram.ok", cur.length);
       if (!FX.ok()) { next(); stack(w); return; }
-      uSkip = true; [...sl.children].forEach(s => s.classList.add("win"));
+      uSkip = $("#un", stage).disabled = true; [...sl.children].forEach(s => s.classList.add("win"));
       // the letters lock into one block, left to right, then the block leaves for the rack
       const all = [...sl.children], mid = (all.length - 1) / 2, gap = parseFloat(getComputedStyle(sl).columnGap) || 0;
       all.forEach((s, k) => { const x = `translateX(${(mid - k) * gap}px)`; s.style.transform = x; FX.a(s, [{ transform: "none" }, { transform: `${x} translateY(-9px)`, offset: 0.55 }, { transform: x }], { duration: 240, delay: k * 25, fill: "backwards" }); });
@@ -62,7 +59,7 @@ G({
     }
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
-      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.children[sl.children.length >> 1]); words++; rollCount(us, got, ptsWord(got)); ask(); $("#uw b", stage).textContent = words; uWin(w); }
+      if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.children[sl.children.length >> 1]); words++; rollCount(us, got, ptsWord(got)); ask(); uWin(w); }
       else { SFX.p("anagram.no"); combo.miss(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); [...sl.children].forEach(s => s.classList.add("bad")); }
     };
     let uSkip = false, hold = false;

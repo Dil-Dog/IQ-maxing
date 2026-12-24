@@ -7,10 +7,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles{order:0;margin:0;display
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{width:auto;height:clamp(56px,15dvh,132px);font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:clamp(24px,9vw,36px);color:var(--ink);background:var(--key)!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.tiles span.used{opacity:1;transform:none;color:transparent!important;background:var(--dug-bg,var(--well-bg))!important;box-shadow:var(--dug-sh,var(--well-sh))!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf{margin:0}html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:clamp(56px,7.6dvh,64px);font-size:17px}
-}
-@media (max-width:699px) and (min-height:621px){
 /* the letters stand in two rows, whatever the word, so each is a big key and nothing jumps from word to word */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.tiles)>.row .btn{min-height:clamp(48px,6.8dvh,64px)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:not(:has(span:nth-child(6))) span:nth-child(4){grid-column:2/span 2}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(5)){grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(6,minmax(0,1fr))}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(5)) span{grid-column:span 2;height:auto}
