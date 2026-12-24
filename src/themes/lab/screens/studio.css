@@ -59,7 +59,8 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.
 html:not([data-skin="greek"]) .stage>.qbox:has(>.fnet){min-height:300px;overflow:visible}
 html:not([data-skin="greek"]) .rot>.combo{left:209px}
 }
-/* Cube Fold asks as Rotation does: one line in the middle, as large as the answer that takes its place, and the answer stands in the middle too */
-@media (max-width:699px){html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say{align-items:center;justify-content:center;text-align:center;padding:0}html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say.ok{text-align:left}
+/* Cube Fold asks as Rotation does: one line in the middle, as large as the answer that takes its place, and the answer stands in the middle too, its tick in front of the first word */
+@media (max-width:699px){html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say{align-items:center;justify-content:center;text-align:center;padding:0}html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say.ok{display:block;align-content:center}
+.qbox:has(>.fnet)>.say.ok>.ans-mark{display:inline-grid;width:24px;height:24px;margin-right:8px;vertical-align:-4px;translate:0 -3px}#stage#stage .qbox:has(>.fnet)>.say.ok>.ans-why{display:inline}
 html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say:not(.ok,.no)>span{font-size:min(22.5px,5.75vw);line-height:26px;font-weight:600;letter-spacing:-.015em}}
 @media (max-width:699px) and (max-height:620px){html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say:not(.ok,.no)>span{font-size:19px;line-height:22px}}
