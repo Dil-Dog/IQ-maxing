@@ -15,9 +15,9 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
-    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> · level ${N}</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr);--nbn:${N}">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"></i>`).join("")}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> · level ${N}</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr);--nbn:${N}">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b></b><b></b><b></b></i>`).join("")}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
-    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), the nine lamps, and behind their deck one bare plate for each step back (.nbback). How far the round is stands in the readouts. Under it the Match key
+    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), the nine lamps, and behind their deck one dark board for each step back (.nbback). How far the round is stands in the readouts. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); ask();
@@ -29,6 +29,10 @@ G({
     function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
+    // the last moment of a turn: the board in front goes into the stack behind and every board there steps back one place. They are all dark and all alike: they show that
+    // time passes, never where a square was
+    const back = $$(".nbback", stage), slide = () => back.forEach((p, k) => { if (!p.offsetWidth) return; const own = N - k, w = p.offsetWidth, st = (-12 - p.offsetTop) / own;
+      FX.a(p, [{ transform: `translateY(${st}px) scaleX(${((w + 26) / w).toFixed(4)})` }, { transform: `translateY(${own === 1 ? -9 : -4}px)`, offset: 0.62 }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.3,.7,.4,1)" }); });
     function score() {
       missedLast = false;
       if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) fa++; else cr++; }
@@ -43,6 +47,7 @@ G({
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> · level ${N}`;
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
+      if (i < T - 1) ctx.t(slide, 2680);
       ctx.t(trial, 3000);
     }
     // the app went to the background: squares went by unseen, so this round starts over

@@ -24,13 +24,15 @@ G({
     };
     // how many digits have shown, a lamp for each: the same row as Echo Grid's
     const pips = on => { dn.innerHTML = Array.from({ length: len }, (_, k) => `<i${k < on ? ' class="on"' : ""}></i>`).join(""); };
-    const show = typedInto(da, v => { if (!playing && !df.hidden) dd.innerHTML = cells(v.replace(/\D/g, "")); });
+    // a flap you fill turns like the big one: the dark half above falls out of the way, then the white one lies down over the dark half below
+    const turn = el => { if (!el || !FX.ok()) return; [0, 1].forEach(k => { const u = document.createElement("u"); el.appendChild(u); FX.a(u, [{ transform: "none" }, { transform: "scaleY(0)" }], { duration: 80, delay: k * 80, easing: k ? "ease-out" : "ease-in", fill: "both" }); }); ctx.t(() => $$("u", el).forEach(u => u.remove()), 175); };
+    let typed = 0; const show = typedInto(da, v => { if (playing || df.hidden) return; const t = v.replace(/\D/g, ""), more = t.length > typed; typed = t.length; dd.innerHTML = cells(t); if (more) turn($$(".dcells i", dd)[t.length - 1]); });
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; flap(""); sayAsk(de, "Remember the digits"); pips(0); // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
       df.hidden = true; stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b> · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { flap(d); pips(k + 1); SFX.p("span.flap"); }, 600 + k * 1000); at(() => flap(""), 600 + k * 1000 + 750); });
-      at(() => { playing = false; stage.classList.remove("spdeal"); df.hidden = false; FX.a(df, [{ transform: "translateY(72px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); da.value = ""; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
+      at(() => { playing = false; stage.classList.remove("spdeal"); df.hidden = false; FX.a(df, [{ transform: "translateY(72px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); da.value = ""; typed = 0; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
     }
     // the app went to the background while digits were showing: new digits for the same try
     ctx.away(() => { if (playing) unseen = true; }, () => { if (unseen) round(); });
