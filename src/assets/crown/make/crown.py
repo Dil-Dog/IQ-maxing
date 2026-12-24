@@ -1,7 +1,8 @@
 """ABOUT THIS FILE
    Draws the crown of the game Crowns as a solid thing: a cast band with pearls, five points that lean out, a ball on each. Two pictures:
    polished silver (Lab) and marble with a gold band (Greek). Run: python3 crown.py OUT_FOLDER, then copy silver.webp and marble.webp to
-   src/assets/crown/. Needs numpy and Pillow. Every point of the picture follows a ray to the shape (solid()), then asks what light meets it there.
+   src/assets/crown/. gold.webp (the crowns of a solved board) is silver.webp with its grays turned
+   into the brass of Trail's last number. Needs numpy and Pillow. Every point of the picture follows a ray to the shape (solid()), then asks what light meets it there.
 """
 import sys, numpy as np
 from PIL import Image, ImageFilter

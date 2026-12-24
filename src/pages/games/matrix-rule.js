@@ -35,8 +35,8 @@ function mxMiss(xm, key, t, then) {
   FX.a(key.firstElementChild, [{ opacity: 0 }, { opacity: 0 }], { duration: 490 });
   t(() => { no.remove(); keyDrop(key); then(); }, 490);
 }
-// what the tile you chose got wrong, for its key: only when it is one thing
-function missName(mine, ans) { const off = Object.keys(ans).filter(a => mine[a] !== ans[a]); return off.length === 1 ? "Wrong " + off[0] : "Not quite"; }
+// what the tile you chose got wrong, for its key: one thing or two (the wrong tiles never miss more, make() in matrix.js)
+function missName(mine, ans) { const off = Object.keys(ans).filter(a => mine[a] !== ans[a]); return "Wrong " + off.join("<br>and "); }
 function ruleWords(rule) {
   const of = kind => Object.keys(rule).filter(a => rule[a] === kind), say = [];
   const and = a => a.length > 2 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(" and ");

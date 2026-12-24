@@ -3,8 +3,8 @@
    stand once over the three they belong to, on a thin line that ties them together. Beside them Clear. What the rules look like when broken or kept: crowns-rules.css. Both looks. Listed by crowns-stand.css.
 */
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules{--rm:34px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 0;width:auto;height:78px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.i,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i{display:grid;grid-template:18px 40px 20px/100%;gap:0;place-items:center;height:78px;box-shadow:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules{--rm:42px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 0;width:auto;height:88px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.i,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i{display:grid;grid-template:18px 48px 21px/100%;gap:0;place-items:center;height:88px;box-shadow:none}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>u{display:block;position:relative;order:-1;font:500 13px/18px var(--f-body);color:#C6C6D0;text-decoration:none;white-space:nowrap}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(-n+3)>u:empty{width:100%;height:18px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>small{font-size:15px;line-height:20px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(4)>small::first-letter{text-transform:none}
@@ -12,10 +12,10 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .r
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:is(:nth-child(1),:nth-child(3))>u::before{content:"";position:absolute;top:8px;height:8px;width:20px;box-sizing:border-box;border:solid rgba(255,255,255,.34);border-width:1px 0 0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(1)>u::before{left:50%;border-left-width:1px;border-top-left-radius:4px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(3)>u::before{right:50%;border-right-width:1px;border-top-right-radius:4px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i+i:nth-child(4){box-shadow:inset 1px 0 0 rgba(0,0,0,.55),inset 2px 0 0 rgba(255,255,255,.1)}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.bad::after{left:calc(50% + 7px);top:17px;width:18px;height:18px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.bad::after{left:calc(50% + 11px);top:16px;width:18px;height:18px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:12px;min-height:0;max-height:none;padding:6px 10px 10px 6px;align-items:center}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row.row{display:block;flex:none;width:auto;height:auto;margin:0;padding:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:66px;display:flex;align-items:center;justify-content:center;gap:3px;width:76px;height:var(--kh);flex-direction:column;min-height:0;max-height:none;margin:0;padding:0;font-size:15px!important;line-height:20px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:74px;display:flex;align-items:center;justify-content:center;gap:3px;width:72px;height:var(--kh);flex-direction:column;min-height:0;max-height:none;margin:0;padding:0;font-size:15px!important;line-height:20px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe .ki{width:20px;height:20px}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .lgrail .crwipe{--tool-bg:linear-gradient(#585864,#42424D);--t-hi:rgba(255,255,255,.3);--t-lip:#393942;--t-side:#24242A}
 }

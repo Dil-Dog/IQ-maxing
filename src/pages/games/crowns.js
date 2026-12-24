@@ -76,31 +76,31 @@ G({
     const els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
-      const bad = new Set(), broken = new Set(); let ring1 = "";
+      const bad = new Set(), broken = new Set(); const rings = [];
       for (const a of crowns) for (const b of crowns) if (a < b) {
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
-          bad.add(a); bad.add(b); [ra === rb, ca === cb2, reg[a] === reg[b], Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1].forEach((x, k) => x && broken.add(k)); if (ring1) continue;
-          // a red strip goes round the row, column or region the first two crowns share
-          ring1 = clashRing(n, ra === rb ? i => Math.floor(i / n) === ra : ca === cb2 ? i => i % n === ca : reg[a] === reg[b] ? i => reg[i] === reg[a] : i => i === a || i === b);
+          bad.add(a); bad.add(b); const near = Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1;
+          // every broken rule is marked once, on the first two crowns that break it: a red strip goes round the row, the column, the region they share, and a bar ties two that touch
+          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); rings.push([k, x]); } });
         }
       }
       const why = crownWhy([...broken].sort());
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
-      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = ring1;
+      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = clashRing(n, rings);
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);
-      if (crownStand.matches) { cue.foot("", 0); cue.rack("rules", 4, rule); } else { cue.foot("rules", 4, rule); cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]); }
+      if (crownStand.matches) { cue.foot("", 0); cue.rack("rules", 4, rule); } else { cue.foot("rules", 4, rule); cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]); }
       if (solved && !done) {
         done = true; const time = end(.5); cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
-        ctx.t(() => ctx.done(time), 500);
+        ctx.t(() => ctx.done(time), 620);
       }
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
       if (st[i] !== 2) return;
-      crownFlies(el, $$(".crstand i", stage)[n - st.filter(v => v === 2).length]);
+      crownFlies(el, $$(".crstand i", stage)[st.filter(v => v === 2).length - 1]);
       if (done) crownsSink(cb, n, reg);
       else if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });

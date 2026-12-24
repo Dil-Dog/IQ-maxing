@@ -1,31 +1,33 @@
 /* ABOUT THIS FILE
    Crowns on a tall phone. One place to look, right over the board (board-scene.css): what to do or what is wrong, one line of help, and under them a step covered in
-   velvet, a dark shade of the accent, with the crowns still to place side by side. A placed one flies to its cell (crownFlies(), pages/games/crown-piece.js) and
+   velvet, a dark shade of the accent, with the crowns still to place in two ranks, taken from the left. A placed one flies to its cell (crownFlies(), pages/games/crown-piece.js) and
    leaves its dent in the velvet; when the board is solved the step stands there empty, in the light. The foot of the case (the four rules and Clear): crowns-foot.css.
    Lower phones: crowns-shelf.css. Both looks. Listed by board-scene.css.
 */
 .crstand{display:none}
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:162px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:168px}
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding:0 0 0 12px;font-size:min(33px,8.3cqw);line-height:36px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small.small,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;padding:3px 0 0 13px;font-size:16px;line-height:22px;color:#D2D2DB}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:7px 0 0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:1/1;padding:0 0 0 12px;font-size:min(33px,8.3cqw);line-height:36px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small.small,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{grid-area:2/1;padding:1px 0 0 13px;font-size:16px;line-height:22px;color:#D2D2DB}
 /* the words for a mistake are longer. Two broken rules are both named, one under the other */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>:is(b,b:not(#v)){font-size:min(31px,7.8cqw)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>:is(b,b:not(#v)):has(span){font-size:min(26px,6.6cqw);line-height:28px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin>b>span{display:block}
 /* solved: the step stays where it is, empty, and its velvet lights up */
-.crstand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;opacity:0;transition:opacity .35s .1s;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.2) 20px,rgba(255,255,255,.6) 24px,rgba(255,255,255,.12) 27px)}html .lgline.good .crstand::after{opacity:1}
+.crstand::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;pointer-events:none;opacity:0;transition:opacity .35s .1s;background:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.2) 28px,rgba(255,255,255,.6) 32px,rgba(255,255,255,.12) 35px)}html .lgline.good .crstand::after{opacity:1}
 /* ---- the step: the top you look along, its rounded edge that catches the light, the front below ---- */
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{--cw:calc((100cqw - 20px)/6);grid-area:5/1;position:relative;display:grid;grid-template:100%/repeat(var(--cn,6),minmax(0,1fr));width:100%;height:calc(var(--cw)*.91 + 14px);box-sizing:border-box;margin:0;padding:0 4px;gap:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="7"]{--cn:7;--cw:calc((100cqw - 20px)/7)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="8"]{--cn:8;--cw:calc((100cqw - 20px)/8)}
-.crstand::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;pointer-events:none;background:linear-gradient(var(--vv-lo),var(--vv) 22px,var(--vv-hi) 24px,var(--vv-hi) 25px,var(--vv-fr) 29px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{--cw:calc((100cqw - 32px)/6);grid-area:4/1;position:relative;display:grid;grid-template:100%/repeat(var(--cn,6),minmax(0,1fr));width:100%;height:calc(var(--cw)*1.17 + 21px);box-sizing:border-box;margin:0;padding:0 10px;gap:0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="7"]{--cn:7;--cw:calc((100cqw - 32px)/7)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="8"]{--cn:8;--cw:calc((100cqw - 32px)/8)}
+.crstand::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;pointer-events:none;background:linear-gradient(var(--vv-lo),var(--vv) 30px,var(--vv-hi) 32px,var(--vv-hi) 33px,var(--vv-fr) 37px)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i{position:relative;z-index:1;display:block;min-width:0;min-height:0;margin:0;background:none;box-shadow:none;opacity:1}
 /* the dent a crown leaves, and its shadow while it stands there */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i::before{content:"";position:absolute;left:10%;right:10%;bottom:11px;height:13px;border-radius:50%;background:radial-gradient(closest-side,var(--dent) 55%,color-mix(in srgb,var(--dent) 70%,transparent) 78%,transparent)}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i .cast.cast{position:absolute;left:3%;bottom:14px;width:94%;height:auto;aspect-ratio:240/218;animation:none;transition:transform .2s,opacity .12s}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i .cast.cast{position:absolute;left:-11%;bottom:13px;width:122%;height:auto;aspect-ratio:240/218;animation:none;transition:transform .2s,opacity .12s}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i.out .cast.cast{opacity:0;transform:translateY(-14px);transition:none}
+/* they are larger than their places, so they stand in two ranks: every second one a step behind */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i:nth-child(odd){z-index:2}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i:nth-child(even){transform:translateY(-10px)}
 /* ---- the board: a little taller than wide, where the phone has the height ---- */
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:calc(var(--bw)*1.16)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:calc(var(--bw)*1.2)}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i .cast.cast.cast,.crstand::after{transition:none!important}}
 @include themes/lab/screens/crowns-foot.css
