@@ -12,8 +12,8 @@ html .trail .trbed,html .trail .trline{overflow:visible}
 /* ---- the cells: one level floor, a thin joint between two plates, a hole in every plate that the rope has yet to be pressed into ---- */
 html .trail .trbed .tcell{stroke:none}html .trail .cside{fill:var(--tc-lo);transform:translateY(3.5px)}html .trail .clit{fill:var(--tc-hi)}html .trail .cface{fill:var(--tc);transform:translateY(2px)}
 html .stage>.trail .cell:not(.on,:has(.num))::after{content:"";width:27%;height:auto;aspect-ratio:1;border-radius:50%;background:linear-gradient(color-mix(in srgb,var(--tc) 18%,#000),color-mix(in srgb,var(--tc) 62%,#000));box-shadow:inset 0 3px 3px rgba(0,0,0,.6),0 1.5px 0 var(--tc-hi),0 0 0 1px color-mix(in srgb,var(--tc) 72%,#000)}
-/* a cell the rope has been through goes nearly black (Lab: plain graphite, so the rope alone has the color): you see how much of the board is done, and the rope stays the one bright thing on it */
-html .trail{--tdone:#17171C;--tdone-hi:#33333C}html[data-skin="greek"] .trail{--tdone:#1D3A1B;--tdone-hi:#476B3C}
+/* a cell the rope has been through goes to a deep black tinted with the color of the rope (Lab: mixed into pure black, so it stays clean and never turns brown): you see what is covered and what is left, and the rope stays the one bright thing on it */
+html .trail{--tdone:color-mix(in srgb,var(--tube) 15%,#060609);--tdone-hi:color-mix(in srgb,var(--tube) 34%,#1C1C22)}html[data-skin="greek"] .trail{--tdone:#1D3A1B;--tdone-hi:#476B3C}
 html .stage>.trail .cell.on::before{content:"";position:absolute;inset:4.5% 3% 2%;border-radius:13%;background:var(--tdone);box-shadow:inset 0 1.5px 0 var(--tdone-hi)}
 /* ---- bars: bright steel standing in the joint, with a dark seat round them ---- */
 html .trail .gate.seat{stroke:color-mix(in srgb,var(--tc-lo) 92%,transparent);stroke-width:21}html .trail .gate.side{stroke:var(--bar-lo);stroke-width:11;transform:translateY(2.5px)}html .trail .gate.face{stroke:var(--bar);stroke-width:11;transform:translateY(-1.5px)}
