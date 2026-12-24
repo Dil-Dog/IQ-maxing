@@ -11,7 +11,7 @@ const bestWord = g => PROG_DIR(g) !== "lo" ? "Best" : g.id === "pairs" ? "Fewest
 // one true thing about a game that is at its usual: how far that is from your best, with the better way said in words. "" for N-Back, whose score is two numbers
 const SK_NUM = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 function skillFact(g, s, now) {
-  if (g.id === "nback") return "";
+  if (g.id === "nback" || s.best == null) return ""; // an old save can have rounds and no best
   const d = Math.round(Math.abs(vdShown(g, now) - vdShown(g, s.best)) * 10) / 10, unit = bigScore(s, now)[1]; if (!d) return "Level with your best";
   if (PROG_DIR(g) === "lo") return g.id === "pairs" ? `Best is ${plural(d, "move")} fewer` : `Best is ${d < 60 ? d + " sec" : g.fmt(d)} faster`;
   return `${SK_NUM[d] || d}${/^[a-z]{1,6}s$/.test(unit) && unit !== "squares" ? " " + (d === 1 ? unit.slice(0, -1) : unit) : ""} from your best`;
@@ -21,8 +21,8 @@ function skillRow(g, lead) {
   const v = !s || r.rating ? null : vdOf(g, s), known = v && v.v !== "wait", moved = known && v.v !== "level";
   // N-Back: the accuracy counts while both middles are on one level, else the whole score
   const lv = known && g.id === "nback" && Math.floor(v.now) !== Math.floor(v.before), one = known && g.id === "nback" && !lv, level = known && g.id === "nback" ? g.fmt(v.now).split(" · ")[0] : "";
-  const bs = known && s.fmt(s.best), top = known ? `${bestWord(g)} ${one && bs.startsWith(level) ? bs.split(" · ")[1] : bs.replace(/ [a-z]+$/, "").replace(" · ", ", ")}` : "";
-  const full = lead && s && s.hist.length > 2, [num, cap] = known ? [one ? rtNum(g, v.now) : level || bigScore(s, v.now)[0], one ? level : top.toLowerCase()] : [f.val, f.cap];
+  const bs = known && s.best != null && s.fmt(s.best), top = bs ? `${bestWord(g)} ${one && bs.startsWith(level) ? bs.split(" · ")[1] : bs.replace(/ [a-z]+$/, "").replace(" · ", ", ")}` : "";
+  const full = lead && s && s.hist.length > 2, [num, cap] = known ? [one ? rtNum(g, v.now) : level || bigScore(s, v.now)[0], one ? level : top ? top.toLowerCase() : f.cap] : [f.val, f.cap];
   const sec = full && /^\d+\.\ds$/.test(num), val = sec ? num.slice(0, -1) : num; // "25.0" over "seconds", so a long name keeps its room
   const band = known && vdBand(g, s), side = band ? laneSide(g, v.now, band) : 0, word = known && laneWord(v, side);
   const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? `<span class="skw">${!side && skillFact(g, s, v.now) || word}</span>` : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
