@@ -22,7 +22,7 @@ G({
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
-    const lamps = roundLamps(stage), pips = () => `· level ${tier}`;
+    const lamps = roundLamps(stage);
     function next() {
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
@@ -31,7 +31,7 @@ G({
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
-      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
+      vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
       if (odd) vo.classList.remove("shut");
       else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
@@ -56,7 +56,7 @@ G({
         const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); FX.flyFrom(bl, good, 230);
         const pair = vq.lastElementChild, shut = () => { $(".wlk.open", vq).classList.remove("open"); if (ok) pair.classList.add("up"); }; if (FX.ok()) ctx.t(shut, 180); else shut();
       }
-      vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; if (ok) rollCount(vs, pts, ptsWord(pts));
+      vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `The link: “${cur.why}”`);
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);

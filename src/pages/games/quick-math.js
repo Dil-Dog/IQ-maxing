@@ -50,7 +50,7 @@ G({
       cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
-      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans, "ok"); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
+      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans, "ok"); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
         mv.className = "aslot shown"; mv.innerHTML = `<b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */ const said = ma.value.replace(/\D/g, ""); sayVerdict(mq, false, `It is ${cur.ans}, not ${said}`);
         if (!greek) { turn(said, "no"); FX.a($(".mans", mv), [{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.4,0,.3,1)" }); } else FX.a($(".mans", mv), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });

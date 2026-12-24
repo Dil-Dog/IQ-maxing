@@ -36,7 +36,7 @@ const App = {
     const modesH = g.modes ? `<div class="modes" role="group" aria-label="Difficulty">${g.modes.map(m => `<button class="mode" data-m="${m.k}">${m.label}</button>`).join("")}</div>` : "";
     { const di = dayInfo();
       $("#app").innerHTML = this.header() + `<div class="gwrap"><div class="gmain"><div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2${g.name.length > 10 ? ' class="glong"' : ""}>${gameIco(g.id, "gico gh")}${g.name}</h2><span class="chip">${catIco(c.k)}<span class="gcode">${gcode(g)}</span> ${c.name}</span><button class="ghelp" id="ghelp" aria-label="How to play">?</button><div class="gmeta" id="gmeta"></div></div><div class="stage" id="stage"></div></div><aside class="gside" aria-label="How to play and difficulty">${manual(g)}<p class="howto">${g.how}</p>${modesH}<div class="gmini">${ringGlobe(di.frac, 48)}<div><b>Today ${di.doneN} of ${di.picks.length}</b><br>${di.doneN === di.picks.length ? "All done" : "Next: " + di.next.name}</div></div></aside></div>`;
-      $("#ghelp").onclick = () => { document.documentElement.classList.toggle("help"); };
+      $("#ghelp").onclick = () => { manualBest(g); document.documentElement.classList.toggle("help"); };
     }
     applyTheme(); enter();
     $("#app").onclick = e => { navClick(e); };
@@ -76,7 +76,7 @@ const App = {
         if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
       },
     };
-    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage);
+    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]));
   }
 };
 

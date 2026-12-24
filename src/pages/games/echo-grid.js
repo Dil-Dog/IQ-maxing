@@ -35,7 +35,7 @@ G({
       if (pos && k === seq[pos - 1]) return; // the second half of a double tap (no square is used twice)
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => { b.classList.remove("lit"); if (input) { b.classList.add("ember"); ctx.t(() => b.classList.remove("ember"), 300); } }, 180);
       if (k !== seq[pos]) { turn(false); tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
-        const last = tries >= 2; qs.textContent = last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"; qs.className = "status bad"; say("Here is the pattern", "Not quite", pos, "bad");
+        const last = tries >= 2; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · ${last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"}</span>`; qs.className = "status"; say("Here is the pattern", "Not quite", pos, "bad");
         const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 500);
         seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; c.classList.add("lit"); if (j === pos) c.classList.add("miss");
           let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }
@@ -45,7 +45,7 @@ G({
         if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
         else ctx.t(round, after);
         return; }
-      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.textContent = "Correct"; qs.className = "status good"; say("Same order", "Correct", len, "good"); ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
+      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · Correct</span>`; qs.className = "status good"; say("Same order", "Correct", len, "good"); ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
         if (len >= 9) { ctx.t(() => ctx.done(9, "All 9 squares: the longest possible span"), 900); return; }
         len++; ctx.t(round, 700); }
     };

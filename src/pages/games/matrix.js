@@ -67,7 +67,7 @@ G({
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
       cur = make(qi); locked = false; lamps.at(qi); sayAsk(xe, "Which tile completes the grid?"); stage.style.setProperty("--qp", qi / 12);
-      xs.innerHTML = `Question ${qi + 1}/12 · <b>${right} correct</b>`; xs.className = "status";
+      xs.innerHTML = `<b>${right} correct</b><span class="rdk"> · Question ${qi + 1}/12</span>`; xs.className = "status";
       xm.className = "mx"; xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
     }

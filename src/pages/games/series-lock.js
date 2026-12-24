@@ -24,6 +24,8 @@ function slkBow(lock) {
   svg.setAttribute("viewBox", `0 0 ${w} ${h + 40}`); svg.style.height = h + 40 + "px"; svg.style.top = top + "px";
   svg.innerHTML = `<defs><clipPath id="slkc"><path d="M-9 -60H${w + 9}V${e - c}H${b}Q${b} ${e} ${b - c} ${e}H${a + c}Q${a} ${e} ${a} ${e - c}V${e - c - 1}q${n} 0 ${n} -${n}t-${n} -${n}V${y + R}H${a - 9}V${deep}H-9Z"/></clipPath><linearGradient id="slkg" x2="0" y2="1"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".34"/></linearGradient></defs>
     <g class="slk-arm"><g clip-path="url(#slkc)"><g fill="none" stroke-width="1.7">${tube}</g>${[l - s, a].map(v => `<rect x="${v - 1}" y="${h - 11}" width="${sw + 2}" height="${low ? 17 : 22}" fill="url(#slkg)"/>`).join("")}<rect x="${l - s - 1}" y="${h + (low ? 6 : 11)}" width="${sw + 2}" height="50" opacity=".34"/></g></g>`;
+  // open, the free leg also swings up round the other one, as far as there is room over the lock
+  const turnUp = Math.min(30, 4 + top * .8); lock.style.setProperty("--tilt", -Math.asin(turnUp / (r - l)) * 180 / Math.PI + "deg"); lock.style.setProperty("--slo", `${l}px ${h}px`);
   lock.style.setProperty("--stop", top + "px"); lock.style.setProperty("--slx", x + "px"); lock.style.setProperty("--slw", sw + "px"); lock.style.setProperty("--sup", -up + "px");
 }
 // one cut of the letter (--wd) in every question; only a text too long for its room gets smaller (--k)
@@ -53,7 +55,7 @@ function seriesLock(stage) {
     deal(shown) {
       const wasOpen = lock.classList.contains("open"); lock.classList.remove("open", "shut");
       row.innerHTML = `<div class="slk-row">${shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? '<em class="hop"></em>' : ""}<u>${slkNum(x)}</u></span>`).join("")}</div>`;
-      fit(); if (wasOpen) FX.a(arm(), [{ transform: `translateY(${lock.style.getPropertyValue("--sup")})` }, { transform: "translateY(2px)", offset: .75 }, { transform: "none" }], { duration: 200, easing: "ease-in" });
+      fit(); if (wasOpen) FX.a(arm(), [{ transform: "translateY(var(--sup)) rotate(var(--tilt))" }, { transform: "translateY(2px)", offset: .75 }, { transform: "none" }], { duration: 200, easing: "ease-in" });
       turn(face("?", "ask"));
     },
     typed(v) { win.replaceChildren(v ? face(v, "typed") : face("?", "ask")); fitFace(); },
@@ -66,7 +68,8 @@ function seriesLock(stage) {
     pop(k) { const el = $$(".n u", row)[k]; if (el) FX.pop(el, 1.08, 220); },
     open(ans) {
       turn(face(slkNum(ans), "ok")); lock.classList.add("open");
-      const up = lock.style.getPropertyValue("--sup"); FX.a(arm(), [{ transform: "none" }, { transform: `translateY(calc(${up}*1.18))`, offset: .55 }, { transform: `translateY(calc(${up}*.94))`, offset: .8 }, { transform: `translateY(${up})` }], { duration: 280, easing: "ease-out" });
+      const at = (up, turn) => ({ transform: `translateY(calc(var(--sup)*${up})) rotate(calc(var(--tilt)*${turn}))` }); // it jumps out, then swings open
+      FX.a(arm(), [at(0, 0), { ...at(1.1, .1), offset: .35 }, { ...at(1, 1.15), offset: .75 }, at(1, 1)], { duration: 360, easing: "ease-out" });
     },
     rattle() { lock.classList.add("shut"); FX.a(arm(), [[0, 0], [-1.5, -4], [1.5, 0], [-1.5, -3], [1, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px,${y}px)` })), { duration: 280, easing: "linear" }); },
     show(ans) { turn(face(slkNum(ans), "rvl")); },

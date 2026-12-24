@@ -15,7 +15,7 @@ html[data-theme="dark"]:not([data-skin="greek"]){--bow:#26262D 0,#8E8E9A .07,#FF
 /* the shackle and the words in it */
 .slk-bow{position:relative;flex:none;height:140px}
 .slk-bow>svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
-.slk-arm{will-change:transform}.slock.open .slk-arm{transform:translateY(var(--sup))}
+.slk-arm{will-change:transform;transform-origin:var(--slo)}.slock.open .slk-arm{transform:translateY(var(--sup)) rotate(var(--tilt,0deg))}
 html[data-scr="game"] .slk-bow>.say.say{position:absolute;left:calc(var(--slx) + var(--slw) + 14px);right:calc(var(--slx) + var(--slw) + 14px);bottom:0;top:calc(var(--stop,0px) + var(--slw) + 6px - var(--sup,0px));color:var(--ink);gap:3px;text-shadow:none;text-wrap:balance}
 html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16px;line-height:19px;font-weight:500}
 .slk-bow>.say>span>i{display:block;margin:0 0 1px!important}

@@ -5,8 +5,8 @@
 */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gwrap:has(.gbar>.rushbar) .gmeta{display:none}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar{position:absolute;left:0;top:48px;width:auto;height:28px;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-start;gap:14px;font-family:var(--f-body)}html:is(.res,.help) .gbar>.rushbar{display:none!important}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs{display:flex;align-items:baseline;font:600 13px/28px var(--f-body);color:var(--ink)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar{position:absolute;left:0;top:52px;width:auto;height:28px;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-start;gap:14px;font-family:var(--f-body)}html:is(.res,.help) .gbar>.rushbar{display:none!important}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs{display:flex;align-items:baseline;font:600 15px/28px var(--f-body);color:var(--ink)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs[data-clock]::before,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs b{font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:22px;line-height:28px;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs[data-clock]::before{content:attr(data-clock);min-width:58px;margin-right:16px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs b{margin-right:5px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .gbar>.rushbar #rs.last[data-clock]::before{color:var(--now,var(--red))}

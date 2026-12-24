@@ -31,7 +31,7 @@ G({
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; flap(""); sayAsk(de, "Remember the digits"); pips(0); // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
-      df.hidden = true; stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b> · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
+      df.hidden = true; stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b>${lives === 2 ? "" : " · second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { flap(d); pips(k + 1); SFX.p("span.flap"); }, 600 + k * 1000); at(() => flap(""), 600 + k * 1000 + 750); });
       at(() => { playing = false; stage.classList.remove("spdeal"); df.hidden = false; FX.a(df, [{ transform: "translateY(72px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); da.value = ""; typed = 0; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
     }

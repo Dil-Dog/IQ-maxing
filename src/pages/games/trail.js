@@ -72,7 +72,7 @@ G({
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
       const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
-      if (!done) { ts.innerHTML = (path.length ? `<span class="cq"><b>${path.length} of ${n * n}</b> cells${hints ? "" : `<span class="cqn">. Next: ${Math.min(nextNum(), K)}</span>`}</span>` : `<span class="cq"><b>0 of ${n * n}</b> cells<span class="cqn">. Start on 1.</span></span>`) + (hints ? `<span class="cq"> · </span>hints +${hints * 10}s` : ""); }
+      if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · +${hints * 10}s` : `<span class="cqn">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`}`;
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
       const got = nextNum() - 1; if (!done) cue("", !path.length ? "Start on 1" : got === K - 1 ? `Finish on ${K}` : `Go to ${Math.min(got + 1, K)}`); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
