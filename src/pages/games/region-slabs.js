@@ -37,7 +37,7 @@ function regionSlabs(n, reg, color) {
     if (at(r, c - 1) === g) cut += `M${c * 100} ${r * 100 + a}V${r * 100 + 100 - (whole(r + 1, c, g) ? 0 : 14)}`;
     if (at(r - 1, c) === g) cut += `M${c * 100 + a} ${r * 100}H${c * 100 + 100 - (whole(r, c + 1, g) ? 0 : 14)}`;
   }
-  return `<svg class="slabs" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slabsheen" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".26"/><stop offset=".5" stop-color="#FFF" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>`
+  return `<svg class="slabs" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slabsheen" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".15"/><stop offset=".5" stop-color="#FFF" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient></defs>`
     + [...new Set(reg)].map(g => { const d = cellOutline(n, reg, g, 5, 9, 17); return `<g style="--rc:${color(g)}"><path class="sfall" d="${d}"/><path class="slip" d="${d}"/><path class="sedge" d="${d}"/><path class="sface" d="${d}"/><path class="ssheen" d="${d}"/></g>`; }).join("")
     + `<path class="cut hi" d="${cut}"/><path class="cut" d="${cut}"/></svg>`;
 }

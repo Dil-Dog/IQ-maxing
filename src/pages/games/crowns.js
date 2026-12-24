@@ -70,7 +70,7 @@ G({
     const st = new Array(n * n).fill(0); let start = 0, done = false;
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
     const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); $(".lgline .cin", stage).insertAdjacentHTML("beforeend", key); // Clear is a small key: on a tall phone beside the words over the board, on a low one beside the crowns still to place (board-fill.css shows one of the two)
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
     const els = $$(".cell", cb), ring = $(".crclash", cb);
@@ -89,7 +89,7 @@ G({
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Move one of them" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
-      // the four rules, a broken one lights up, and the crowns you still have to place. On a tall phone the crowns stand behind the board and the
+      // the four rules, a broken one lights up, and the crowns you still have to place. On a tall phone the crowns stand on one velvet step behind the board and the
       // rules are engraved under it; on a lower one the rules are over the board and the crowns in the tray
       const tall = crownStand.matches, rules = ["rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]], stock = [tall ? "crstand" : "crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]];
       cue.foot(...tall ? stock : rules); cue.rack(...tall ? rules : stock);
@@ -100,7 +100,7 @@ G({
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
-      if (done) { FX.wave(els, el, 22, FX.tint(FX.GOOD, 0.4), { duration: 260 }); FX.wave($$(".cell .cast,.cell svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); return; }
+      if (done) { FX.wave(els, el, 22, FX.tint("255,255,255", 0.22), { duration: 260 }); FX.wave($$(".cell .cast,.cell svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); crownsGlint($$(".cell.seated", cb), el); return; }
       if (st[i] !== 2) return;
       crownFlies(el, $$(".crstand i", stage)[n - st.filter(v => v === 2).length]);
       if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));

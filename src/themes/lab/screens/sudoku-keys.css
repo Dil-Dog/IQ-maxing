@@ -4,7 +4,7 @@
 */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.pad:not(.cpad){--edge:8px;box-sizing:border-box;align-self:center;width:calc(100vw - 16px);max-width:none;margin:0 -8px var(--edge);padding:12px 8px 14px;border-radius:0 0 var(--r) var(--r);background:var(--slab);box-shadow:0 var(--edge) 0 var(--slab-lo),var(--slab-fall)}
-html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not(#n):not([data-skin="greek"]) .stage>.pad:not(.cpad){--slab:#08080A;box-shadow:0 var(--edge) 0 #000,inset 0 0 0 1px rgba(255,255,255,.07)}
+html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not(#n):not([data-skin="greek"]) .stage>.pad:not(.cpad){--slab:#030304;box-shadow:0 var(--edge) 0 #000,inset 0 0 0 1px rgba(255,255,255,.07)}
 /* the board is always as wide as its frame; where the phone is low the cells are a little lower than wide */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not([data-skin="greek"]) .stage>.sd.sd{width:calc(100vw - 16px)!important;height:var(--bw);aspect-ratio:auto;--u:calc((100vw - 44px)/9);--uh:calc((var(--bw) - 28px)/9);--gh:calc(var(--uh) + 5px);grid-template-rows:var(--uh) var(--uh) var(--gh) var(--uh) var(--uh) var(--gh) repeat(3,var(--uh))!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.sd.sd{margin-bottom:-12px!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
