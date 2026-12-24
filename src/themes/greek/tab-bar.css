@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: rows and tab-bar tap animations.
+   Greek theme: rows, tab-bar tap animations, and the page fading out just above the bar.
 */
 /* the whole row is the button, so rows have no arrow */
 html[data-skin="greek"] .grow :is(.ga,.go):not(#x){display:none}
@@ -21,3 +21,7 @@ html[data-skin="greek"] #tabbar [data-tab="boards"].tap svg,html[data-skin="gree
 html[data-skin="greek"] #tabbar .startk.tap::after{top:40px}
 html[data-skin="greek"] #tabbar .startk.tap b{animation:tbPress .36s cubic-bezier(.3,1.5,.5,1)}
 @media (prefers-reduced-motion:reduce){html[data-skin="greek"] #tabbar .tap::after{display:none}}
+/* Today and Trials nearly fit, so there the fade is short and leaves their last line readable */
+@media (max-width:899px){html[data-skin="greek"][data-scr="home"]:not(#x){--fade:14px}html[data-skin="greek"][data-scr="trials"]:not(#x){--fade:20px}}
+/* what scrolls under the bar and its round key fades into the page first, so nothing is ever cut in half */
+@media (max-width:899px){html[data-skin="greek"]:not(#x) #tabbar::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:var(--fade,40px);background:linear-gradient(color-mix(in srgb,var(--c-bg) 0%,transparent),var(--c-bg) 92%);pointer-events:none}}
