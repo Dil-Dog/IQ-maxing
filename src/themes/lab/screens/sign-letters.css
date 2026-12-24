@@ -16,6 +16,11 @@ text-shadow:0 -1px 0 var(--lt),calc(var(--s)*1px) 1px 0 var(--ls),calc(var(--s)*
 .sign-loose b::after{content:attr(data-c);position:absolute;inset:0;text-shadow:none;color:transparent;background:linear-gradient(var(--l1) 16%,var(--l2) 50%,var(--l3) 84%);-webkit-background-clip:text;background-clip:text}
 .sign-loose>button:active:not(.used) b{transform:translateY(calc(var(--y,0px) + 4px)) rotate(var(--r,0deg)) scaleX(var(--x,1));transition-duration:.03s}
 .sign-loose>.used{cursor:default}.sign-loose>.used b{color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.used b::after{content:none}
+/* on its way down after a wrong word (a copy, .hot; its print waits on the bench, .land): red as on the sign until it has left it, then it cools to its own black */
+.sign-loose>.land>b:not(.hot){color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.land>b:not(.hot)::after{content:none}
+.sign-loose>.land{display:grid;place-items:center}.sign-loose>.land>b{grid-area:1/1}.sign-loose b.hot{z-index:2;transition:none}.sign-loose>.used>b.hot{display:none}
+.sign-loose b.hot::before{content:attr(data-c);position:absolute;z-index:1;inset:0;color:#FF5B60;text-shadow:1px 1px 0 #A51A20,2px 2px 0 #7A1015,3px 3px 0 #4A090C,4px 4px 0 #4A090C;animation:signcool .23s linear var(--hot,0s) both}
+@keyframes signcool{0%,52%{opacity:1}100%{opacity:0}}
 /* ---- on the sign ---- */
 .sign-frame b{position:relative;z-index:2;flex:none;margin-bottom:calc(-1*var(--bl));scale:var(--x,1) 1;color:var(--on1);text-shadow:1px 1px 0 var(--on2),2px 2px 0 var(--on3),3px 3px 0 var(--on4),4px 4px 0 var(--on4),0 0 20px var(--halo)}
 /* told, not earned: an unlit letter with a lit edge */
