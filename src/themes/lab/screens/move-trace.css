@@ -31,4 +31,6 @@ html:root .mv5 .st:nth-last-child(5){--k:0}html:root .mv5 .st:nth-last-child(4){
 /* behind the steps your usual range, paler than they are; a score of four signs ("0:42") is set narrower */
 html:root .mvt.mvb.mv5 .ub{left:0;right:0;border-radius:3px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 html:not([data-skin="greek"]) .mv5 .st:not(:last-child){background:#CBCBD5}html[data-theme="dark"]:not([data-skin="greek"]) .mv5 .st:not(:last-child){background:#5C5C69}
+/* "latest" under the newest step */
+html:root .mvt.mv5:has(>em){margin-bottom:0}html:root .mvt.mv5>em.lt{left:auto;right:0;top:calc(100% + 1px);font-size:12px;line-height:14px;color:var(--ink)}
 html:root .mv5.long .st{left:calc(var(--k)*(20% + .5px));width:calc(20% - 2px);font-size:12px;font-variation-settings:"wdth" 84}

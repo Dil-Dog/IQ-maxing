@@ -6,7 +6,7 @@
    On a skill's page every game shows the same smaller thing instead, its last five rounds as five steps (lastFive); only a rating is a line there.
      Echo Grid and Digit Span count a few whole squares and digits, so their line goes in steps from whole score to whole score: a curve between 6 and 7 would be invented.
      traceLine(pts, from, step) the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on; step = in steps
-     lastFive(g, s, { usual, top, best }) the last five rounds themselves (three at least): five steps, a better score higher, with the score on them; your usual range behind them, your best a level line
+     lastFive(g, s, { usual, top, best, now, lead }) the last five rounds themselves (three at least): five steps, a better score higher, with the score on them; your usual range behind them, your best a level line; under the newest "latest", when lead or when the middle score (now) is another
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
      moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page, a rating: top = your best score, a level line at its own height, `best` on the left at that height
@@ -47,7 +47,7 @@ function traceLine(pts, from, step) {
 const fiveOf = s => s.hist.filter(e => !e[2]).slice(-VD_RECENT).map(e => e[1]);
 const fiveSame = s => { const v = fiveOf(s); return v.length === VD_RECENT && v.every(x => x === v[0]); };
 const asFive = (g, s) => !s.rating && fiveOf(s).length > 2;
-function lastFive(g, s, { usual, top, best }) {
+function lastFive(g, s, { usual, top, best, now, lead }) {
   const lo = PROG_DIR(g) === "lo", v = fiveOf(s), band = usual && vdBand(g, s), mixed = g.id === "nback" && new Set(v.map(Math.floor)).size > 1, R = x => mixed && g.rank ? g.rank(x) : x;
   const all = v.concat(band || [], top ?? []).map(R), a = Math.min(...all), b = Math.max(...all), Y = x => 3 + (lo ? R(x) - a : b - R(x)) / (b - a || 1) * 60, f = x => x.toFixed(1); // the lowest step still has room for its number
   const same = band && top != null && rtNum(g, top) === rtNum(g, band[2]), num = x => mixed ? Math.floor(x) : rtNum(g, x).replace(/[%s]$/, ""), nums = v.map(num), wide = Math.max(...nums.map(n => String(n).length));
@@ -55,7 +55,7 @@ function lastFive(g, s, { usual, top, best }) {
   let [u0, u1] = band ? [Y(band[0]), Y(band[1])].sort((x, y) => x - y) : [0, 0]; if (u1 - u0 < 14) { const c = (u0 + u1) / 2; u0 = c - 7; u1 = c + 7; }
   let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 50) { by = Math.max(4, by - 8); uy = by + 50; } // best and usual never touch
   const lab = Math.max(70, 10 + Math.round(6.5 * Math.max(usual ? usual.length : 0, (best || "").length)));
-  return `<span class="mvt mvb mv5${wide > 3 ? " long" : ""}" style="--lab:${lab}px"><span class="mtp">${band ? `<i class="ub" style="top:${f(u0)}%;height:${f(u1 - u0)}%"></i>` : ""}${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map((x, i) => `<i class="st" style="top:${f(Y(x))}%">${wide > 4 ? "" : nums[i]}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${same ? "best, " : ""}${usual}</small>` : ""}</span>`;
+  return `<span class="mvt mvb mv5${wide > 3 ? " long" : ""}" style="--lab:${lab}px"><span class="mtp">${band ? `<i class="ub" style="top:${f(u0)}%;height:${f(u1 - u0)}%"></i>` : ""}${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map((x, i) => `<i class="st" style="top:${f(Y(x))}%">${wide > 4 ? "" : nums[i]}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${same ? "best, " : ""}${usual}</small>` : ""}${lead || now && rtNum(g, now) !== rtNum(g, v[v.length - 1]) ? `<em class="lt">latest</em>` : ""}</span>`;
 }
 function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", low: small }) {
   const lo = PROG_DIR(g) === "lo", full = vdBand(g, s), band = small && full ? full.map(() => full[2]) : full, all = band ? vdRounds(s) : s.hist.filter(e => s.rating || !e[2]), skip = s.rating || all.length < VD_RECENT + 3 ? 0 : VD_RECENT - 1;
