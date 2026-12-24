@@ -109,7 +109,8 @@ G({
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit"); ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q" style="--i:${cur.shown.length}">${HOP}<u>?</u></span>`; seriesColumns(eq, cur.shown); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
+      const n = cur.shown.length, down = cur.shown.every((x, i) => !i || x < cur.shown[i - 1]), lift = i => `--i:${i};--s:${down ? n - i : i}`; // numbers that only fall walk down the stair
+      eq.className = down ? "nums down" : "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n" style="${lift(i)}">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q" style="${lift(n)}">${HOP}<u>?</u></span>`; seriesColumns(eq, cur.shown); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;

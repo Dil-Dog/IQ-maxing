@@ -12,7 +12,7 @@ html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .
 html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>.fnet)) .say.ok>b{color:var(--qv-ink)!important}
 :is(.rot,.mbox,.qbox:has(>.fnet)) .say.ok>b svg{color:var(--qv-ok);width:20px;height:20px;stroke-width:4}
 html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>:is(.fnet,.dig))) .say.say.no{gap:4px}
-html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>:is(.fnet,.dig))) .say.no>b{font-size:15px;line-height:20px;gap:6px;padding:1px 10px 2px 8px;font-variation-settings:"wdth" 108}
+html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>:is(.fnet,.dig))) .say.no>b{font-size:13px;line-height:20px;gap:5px;padding:0 8px 1px 6px;border-radius:6px;font-variation-settings:"wdth" 104}
 html[data-scr="game"]:not(#m):not(#n) .stage :is(.rot,.mbox,.qbox:has(>:is(.fnet,.dig))) .say.say:is(.ok,.no)>span{font-size:16.5px;line-height:21px;font-weight:600}
 :is(.rot,.mbox,.qbox:has(>:is(.fnet,.dig)))>.say.say.no>b>svg,.rdeg.say.no>b>svg{width:14px;height:14px}
 /* Rotation: on the same edge as the question it takes the place of */
