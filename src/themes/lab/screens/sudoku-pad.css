@@ -4,9 +4,9 @@
    lower, darker keys. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. The display over them: sudoku-say.css. Listed by board-fill.css.
 */
 @media (max-width:699px){
-.stage>.pad{--lay:3px;--st-a:#D3D3DC;--st-b:#7B7B88;--st-bed:rgba(0,0,0,.34)}
-html[data-theme="dark"] .stage>.pad{--st-a:#666671;--st-b:#1B1B20;--st-bed:#000}
-html[data-skin="greek"] .stage>.pad{--st-a:#D3C9B4;--st-b:#85785F;--st-bed:#0B0C0F}
+.stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
+html[data-theme="dark"] .stage>.pad{--st-a:#7C7C88;--st-b:#121216;--st-bed:#000}
+html[data-skin="greek"] .stage>.pad{--st-a:#E0D7C3;--st-b:#5E5240;--st-bed:#0B0C0F}
 html[data-skin="greek"][data-theme="dark"] .stage>.pad{--st-a:#6E655A;--st-b:#1C1815}
 /* the seat of a stack; what is left of it shows under the last tiles */
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 calc(9*var(--lay));background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
