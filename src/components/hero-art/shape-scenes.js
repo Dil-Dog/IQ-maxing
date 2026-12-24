@@ -61,15 +61,28 @@ HERO_SCENES.sequence = () => {
     if (e >= 0 && !on) k.mark(`<rect x="-25" y="-25" width="50" height="50" rx="9" fill-opacity="${[.28, .6][e]}"/>`, { x, y, z: h + .1 }, "a", { bias: 40 }); }
   return k;
 };
-// two cards: one still face down
+// two lockers of the cabinet: one still shut, one open with a star in it
 HERO_SCENES.pairs = () => {
-  const k = heroKit({ yaw: 0, pitch: 62, cx: 146, cy: 110, zoom: 1.1 }), star = Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, r = i % 2 ? 11 : 25; return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; }).join("L");
-  [[76, 22, 2, "g", 14, 0, 0], [-60, -6, 6, "w", -16, 0, 0], [16, -14, 30, "w", 5, 9, 7]].forEach(([x, y, z, m, rz, rx, ry], i) => {
-    k.shade(hBox(100, 138, 14), { x: x + 2, y: y - 5 - z * .4, z: i ? 6 : -2, rz }, { lay: i ? 3 : 0, soft: 4 + z / 6, dark: .42 });
-    k.block(hBox(96, 134, 13, 6), 5, m, { x, y, z, rz, rx, ry }, { bevel: 1.5, bias: i * 60 });
-    const q = heroTurn({ rx, ry, rz })([0, 0, 5.2]), at = { x: x + q[0], y: y + q[1], z: z + q[2], rx, ry, rz };
-    if (m === "g") k.mark(`<rect x="-39" y="-58" width="78" height="116" rx="7" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/><circle r="9" fill="var(--hero-acc)"/>`, at, "l", { bias: i * 60 + 40 });
-    else k.mark(`<path d="M${star}Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>`, at, i === 2 ? "a" : "a", { bias: i * 60 + 40 });
-  });
+  const k = heroKit({ yaw: -24, pitch: 16, cx: 134, cy: 180, zoom: .9 }), w = 82, h = 142, d = 62, up = (o, x, y, z) => [o, { x, y, z, rx: 90 }];
+  const slab = (W, H, t, mat, x, y, z, o) => k.block(hBox(W, H, 2), t, mat, up(0, x, y, z)[1], { bevel: 1.2, ...o }), X = [-w / 2 - 3, w / 2 + 3], mid = h / 2 + 8;
+  k.shade(hBox(190, 84, 10), { y: 24, z: -2 }, { lay: 0, soft: 8, dark: .5 });
+  k.block(hBox(w * 2 + 14, d + 4, 2), 7, "g", { y: d / 2 }, { lay: 1, bevel: 1.5 });
+  // the open box: back wall, floor, right wall
+  slab(w, h, 2, "w", X[1], d, mid, { lay: 1, top: .3 });
+  k.block(hBox(w, d, 0), 2, "w", { x: X[1], y: d / 2, z: 7 }, { lay: 1, bevel: .5, bias: 20 });
+  k.block(hBox(d, h, 0), 3, "w", { x: X[1] + w / 2, y: d / 2, z: mid, rx: 90, rz: -90 }, { lay: 1, bevel: .5, bias: 10, side: -.1 });
+  // the star stands in it
+  const star = Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 15 : 34; return [r * Math.cos(a), r * Math.sin(a)]; });
+  k.shade(hDisc(22), { x: X[1] + 2, y: 26, z: 9.2 }, { lay: 1, soft: 3, dark: .5 });
+  k.block(star, 15, "a", { x: X[1], y: 32, z: 42, rx: 90, rz: 10 }, { bevel: 3, lay: 2, top: .34 });
+  // the shut box, with its door, slots and knob
+  k.block(hBox(w + 6, d, 2), h + 4, "g", { x: X[0], y: d / 2, z: 6 }, { lay: 2, bevel: 1.5, bias: 60 });
+  slab(w - 6, h - 6, 4, "g", X[0], 0, mid, { lay: 3, top: .2 });
+  k.mark([0, 1, 2].map(i => `<rect x="-20" y="${-52 + i * 10}" width="40" height="4" rx="2" fill="#000" fill-opacity=".7"/>`).join(""), { x: X[0], y: -4.2, z: mid, rx: 90 }, "l", { lay: 4 });
+  k.ball(7.5, "w", { x: X[0] + 26, y: -9, z: mid }, { lay: 5 });
+  // roof, right post, and the open door in the accent color
+  k.block(hBox(w * 2 + 16, d + 6, 2), 6, "g", { y: d / 2, z: h + 8 }, { lay: 4, bevel: 1.5, top: .1 });
+  k.block(hBox(5, 5, 1), h, "g", { x: X[1] + w / 2 + 1, y: 2, z: 7 }, { lay: 4, bevel: 1, top: .1 });
+  k.block(hBox(w - 6, h - 6, 2), 4, "a", { x: X[1] + w / 2 + 14, y: -34, z: mid, rx: 90, rz: -68 }, { lay: 5, bevel: 1.2 });
   return k;
 };

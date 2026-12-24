@@ -1,29 +1,31 @@
 /* ABOUT THIS FILE
-   N-Back: the nine lamps, lenses of dead gray glass with a thin wire inside (assets/nback/lamp.svg), and behind their deck one dark board for each step you think back: 1-back has one,
-   3-back three. The boards are the same always and never show where a square was. Lit, it is the same lamp with its wire white hot and its glass and
-   well full of light (lamp-lit.svg over the accent color; what falls on the others: lamp-light.css). Greek has tiles of clay for lamps (themes/greek/play-pads.css) and glazed plates with a terracotta edge. Listed by nback.css.
+   N-Back: the nine lamps, square lenses of ribbed smoke glass that fill their wells, a soft reflection along the top of each, and behind their deck one more deck for each step you
+   think back: 1-back has one, 3-back three. Those are the same always and never show where a square was; when a square goes dark they all move one place back.
+   Lit, it is the same lens full of light: white hot in the middle, the accent color in every rib (what falls on the others: lamp-light.css).
+   Greek has bronze shields for lamps (themes/greek/play-shields.css) and glazed plates with a terracotta edge. Listed by nback.css.
 */
 .nbback{display:none}
 .nbx>.pgrid{isolation:isolate}
 @media (max-width:699px){
-html:not([data-skin="greek"]){--nblamp:url("data:image/svg+xml,{{svg-url assets/nback/lamp.svg}}");--nblamplit:url("data:image/svg+xml,{{svg-url assets/nback/lamp-lit.svg}}")}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;border-radius:50%;background:var(--nblamp) 50%/100% no-repeat;box-shadow:none}
-/* the same lamp, burning: the wire is white, the accent fills the glass, the rim shines and the well is full of light */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:var(--nblamplit) 50%/100% no-repeat,radial-gradient(circle closest-side,color-mix(in srgb,var(--red) 40%,#FFF) 24%,color-mix(in srgb,var(--red) 86%,#FFF) 62%,var(--red) 80%,color-mix(in srgb,var(--red) 74%,#000))}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit:not(.bad){background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--red) 88%,#FFF) 50%,var(--red) 62%,color-mix(in srgb,var(--red) 58%,#000) 100%)!important;box-shadow:inset 0 3px 4px -1px rgba(0,0,0,.55),inset 0 -1.5px 0 rgba(255,255,255,.4),0 0 0 1.5px color-mix(in srgb,var(--red) 55%,#FFF)!important}
+/* --nbrib: the ribs of the glass, --nbtop: the reflection */
+html:not([data-skin="greek"]){--nbrib:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,rgba(255,255,255,.08) 3px,rgba(0,0,0,.05) 6px,rgba(0,0,0,.36) 9.5px 10.5px);--nbtop:radial-gradient(110% 62% at 50% 0,rgba(255,255,255,.5),rgba(255,255,255,.24) 42%,rgba(255,255,255,0))}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad)::after{inset:4px;margin:0;width:auto;height:auto;aspect-ratio:auto;border-radius:9px;background:var(--nbtop),var(--nbrib) 50% 0,linear-gradient(#5C5C69,#3C3C47 58%,#565663);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.62),inset 0 0 0 1.5px rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.45)}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad,.lit)::after{background:var(--nbtop),var(--nbrib) 50% 0,linear-gradient(#4A4A56,#2E2E37 58%,#444450)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:var(--nbrib) 50% 0,radial-gradient(75% 75% at 50% 50%,#FFF 12%,color-mix(in srgb,var(--red) 34%,#FFF) 34%,color-mix(in srgb,var(--red) 88%,#FFF) 68%,var(--red));box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,#FFF)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit:not(.bad){background:color-mix(in srgb,var(--red) 70%,#000)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 60%,#FFF),0 0 16px 3px rgba(var(--red-rgb),.75)!important}
 /* the light of the room falls on the top of the machine */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:radial-gradient(75% 48% at 50% 0,rgba(255,255,255,.2),transparent),var(--deck);box-shadow:inset 0 2px 0 rgba(255,255,255,.46),inset 1.5px 0 0 rgba(255,255,255,.1),inset -1.5px 0 0 rgba(255,255,255,.1),0 10px 0 #1C1C22,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7)}
 }
-/* the boards behind: the same machine again, dark, each a little narrower, higher and further away. --u: the room above the deck, --k: how many steps back.
-   n-back.js moves them one place back at the end of every turn. The lowest phones have no room */
+/* the decks behind: the same machine again, darker the further it is, each a little narrower and higher. --u: the room above the deck, --k: how many steps back.
+   n-back.js moves them one place back when a square goes dark. The lowest phones have no room */
 @media (max-width:699px) and (min-height:621px){
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:62px;--stp:min(26px,var(--u)/var(--nbn))}
-.nbback{position:absolute;z-index:-2;inset:calc(-12px - var(--stp)*var(--k)) calc(-12px + 15px*var(--k)) 40%;box-sizing:border-box;padding:10px 12px;display:grid;grid-template:60px/repeat(3,1fr);gap:12px;border-radius:var(--r);background:linear-gradient(#5E5E6A,#34343D 8px,#1C1C22 26px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 1.5px 0 0 rgba(255,255,255,.14),inset -1.5px 0 0 rgba(255,255,255,.14),0 -1px 6px 1px rgba(0,0,0,.6)}
-.nbback b{border-radius:9px;background:#0C0C0F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.nbback::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0C0C0F;opacity:calc((var(--k) - 1)*.14)}
-html[data-theme="dark"] .nbback{background:linear-gradient(#4E4E59,#2A2A32 8px,#151519 26px)}
-html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}html[data-skin="greek"] .nbback b{background:var(--pad-lo);box-shadow:none}html[data-skin="greek"] .nbback::after{background:#0E1734}
-/* a match caught: this board comes up green (nbFit() in n-back.js) */
-html .stage .nbback.fits{background:linear-gradient(#3CC98A,#1B9A5D 8px,#0F6E40 26px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}html .stage .nbback.fits b{background:#0A4527}html .stage .nbback.fits::after{opacity:0}
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:84px;--stp:min(48px,var(--u)/var(--nbn));--nar:min(13px,64px/var(--nbn));margin:auto auto 30px!important}
+.nbback{position:absolute;z-index:-2;inset:calc(-12px - var(--stp)*var(--k)) calc(-12px + var(--nar)*var(--k)) 40%;box-sizing:border-box;padding:9px 11px;display:grid;grid-template:60px/repeat(3,1fr);gap:11px;border-radius:var(--r);background:linear-gradient(#7A7A88,#4A4A56 8px,#2A2A32 36px);box-shadow:inset 0 2px 0 rgba(255,255,255,.62),inset 1.5px 0 0 rgba(255,255,255,.16),inset -1.5px 0 0 rgba(255,255,255,.16),0 -1px 6px 1px rgba(0,0,0,.6)}
+.nbback b{border-radius:9px;background:var(--nbrib),linear-gradient(#6E6E7C,#3C3C47 30px);box-shadow:0 0 0 3px #0C0C0F,inset 0 1.5px 0 rgba(255,255,255,.5)}
+.nbback::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0C0C0F;opacity:min(.4,var(--k)*.12)}
+html[data-theme="dark"] .nbback{background:linear-gradient(#666673,#3A3A45 8px,#202027 36px)}
+html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}html[data-skin="greek"] .nbback b{background:var(--nbrim) 50% 0/auto 78px no-repeat;box-shadow:none}html[data-skin="greek"] .nbback::after{background:#0E1734}
+/* a match caught: this deck comes up green (nbFit() in n-back.js) */
+html .stage .nbback.fits{background:linear-gradient(#3CC98A,#1B9A5D 8px,#0F6E40 36px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}html:not([data-skin="greek"]) .stage .nbback.fits b{background:#0A4527}html .stage .nbback.fits::after{opacity:0}
 }
-@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:28px;margin:auto auto 22px!important}}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--u:34px;margin:auto auto 22px!important}.nbback{grid-template-rows:40px}}

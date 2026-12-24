@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: the nine squares of N-Back and Echo Grid. Thick tiles of fired clay, coffers lit from above, a carved rosette in every one
+   Greek theme: the nine squares of Echo Grid (N-Back has shields: play-shields.css). Thick tiles of fired clay, coffers lit from above, a carved rosette in every one
    (all nine alike, so nothing marks a place). Lit, the same rosette burns white in green and its light falls on the tiles beside it. On your turn in
    Echo Grid the tiles stand higher and their clay turns bright. Also the lamps that count a pattern, and the Match key. Listed by play.css.
 */
@@ -22,9 +22,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 /* the lamps that count the pattern: small flames of gold; green once all of it is right */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cin .lamps i.on{background:#EDBB4C!important;box-shadow:inset 0 2px 0 #FBE3A0,0 3px 0 #7A5A17!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue.good .cin .lamps i{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 3px 0 #2F7A22!important}
-/* Match: a raised marble key from the first square on, also while there is nothing yet to compare */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:var(--key-bg)!important;color:var(--key-ink)!important;text-shadow:0 1.500px 0 rgba(255,255,255,.5)!important;box-shadow:var(--key-sh)!important;opacity:1!important}
-/* by night it is still pale marble, a little darker than by day: the one thing to tap under dark tiles */
+/* Match, by night: it is still pale marble, a little darker than by day: the one thing to tap under dark tiles */
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:not(.ok,.no){background:#CFC6B4!important;color:#1F2A36!important;text-shadow:0 1.500px 0 rgba(255,255,255,.4)!important;box-shadow:inset 0 2px 0 #EAE3D4,inset 0 -2px 0 #B5AB96,0 5px 0 #7D735F,0 6px 0 #0A0806!important}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:not(.ok,.no):active:not(:disabled){box-shadow:inset 0 2px 0 #A99D86,0 1px 0 #7D735F!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}

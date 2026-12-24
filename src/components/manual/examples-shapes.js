@@ -25,7 +25,7 @@ Object.assign(HOW_ART, {
   // twelve doors, two of them open (the colors get names of their own: the objects of the hidden game below would take them away)
   pairs: () => Array.from({ length: 12 }, (_, i) => {
     const x = 12 + (i % 4) * 75, y = 8 + Math.floor(i / 4) * 100, up = i === 1 || i === 10;
-    return hxB(x, y, 68, 90, "", 0, { k: up ? "w" : "d", d: 3, r: 5 }) + (up ? `<path class="prhd" d="M${x} ${y}l-7 -4v98l7 -4Z"/>` + hxPic(cardFace("star", 0).replace(/\bha(?=\d)|(?<=url\(#)ha/g, "hm"), x + 5, y + 14, 58, 62) + hxTick(x + 64, y + 4) : hxR(x, y, 68, 90, "prhd", 5) + `<rect x="${x + 8}" y="${y + 8}" width="52" height="74" rx="2" fill="#000" fill-opacity=".1"/><circle cx="${x + 54}" cy="${y + 45}" r="6.5" class="hw"/>`);
+    return hxB(x, y, 68, 90, "", 0, { k: up ? "w" : "d", d: 3, r: 5 }) + (up ? `<path class="prhd now" d="M${x} ${y}l-7 -4v98l7 -4Z"/>` + hxPic(cardFace("star", 0).replace(/\bha(?=\d)|(?<=url\(#)ha/g, "hm"), x + 5, y + 14, 58, 62) + hxTick(x + 64, y + 4) : hxR(x, y, 68, 90, "prhd", 5) + `<path d="M${x + 20} ${y + 16}h28m-28 8h28m-28 8h28" stroke="#000" stroke-opacity=".6" stroke-width="3" class="prhv"/><circle cx="${x + 54}" cy="${y + 45}" r="6.5" class="hw"/>`);
   }).join(""),
   // the key: a symbol and its digit on each card; the belt with the symbol you are on; the pad
   coding: () => [0, 1, 2, 3, 4].map(i => hxB(9 + i * 61, 6, 57, 84, "", 0, { k: i === 2 ? "o" : "w", d: 4 }) + `<g class="hsym${i === 2 ? " hy" : ""}">${hxPic(codeSVG(i), 20 + i * 61, 13, 35, 35)}</g>` + hxT(37.5 + i * 61, 71, i + 1, 25, i === 2 ? "hw" : "hd")).join("")

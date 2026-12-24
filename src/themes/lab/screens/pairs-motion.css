@@ -1,11 +1,13 @@
 /* ABOUT THIS FILE
-   Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found its lamp
-   goes down softly. Off with reduced motion. Listed by pairs-look.css.
+   Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found the
+   color of its lining gives way to white. Off with reduced motion. Listed by pairs-look.css.
 */
 @media (prefers-reduced-motion:no-preference){
 #stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
-#stage#stage#stage .pairs .bk::after{transition:opacity .2s}
+#stage#stage#stage .pairs .bk::after{transition:opacity .08s .04s}
+/* the inside of the door shows only once it has swung past the edge */
+#stage#stage#stage .pairs button:is(.up,.got) .bk::after{transition:opacity .08s .17s}
 #stage#stage#stage .pairs button:active:not(.up,.got) .bk{transform:rotateY(-16deg)}
-#stage#stage#stage .pairs .fr::before{transition:opacity .28s}
+#stage#stage#stage .pairs .fr::before{transition:border-color .28s}
 #stage#stage#stage .pairs button::before{transition:opacity .2s}
 }

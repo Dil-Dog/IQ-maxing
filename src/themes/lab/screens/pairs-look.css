@@ -1,7 +1,6 @@
 /* ABOUT THIS FILE
    Pairs: a cabinet on two legs in the dark room (dark-room.css). Its frame is chrome tube with a ball at every joint; in every field hangs a door, all exactly alike
    (this is a memory test). Here are the sizes, the frame and the legs. The doors and what is behind them: pairs-door.css. How they move: pairs-motion.css.
-   pairs-seats.css (the tray the game had before) is no longer used by anything and can be deleted together with its line below.
    Sizes are shared by both looks; the material here is Lab's (Greek: themes/greek/play-pairs.css). Listed by play.css.
    --n doors in a row, --cg the gap (a tube lies in it), --cp the case's margin, --cw and --ch a door, --leg the room under the case, --prest the height of everything else.
 */
@@ -33,6 +32,5 @@ radial-gradient(closest-side,rgba(150,150,170,.5),rgba(150,150,170,.16) 62%,tran
 }
 @media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--leg:56px}}
 @media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--leg:0px;--prest:144px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{display:none}}
-@include themes/lab/screens/pairs-seats.css
 @include themes/lab/screens/pairs-door.css
 @include themes/lab/screens/pairs-motion.css

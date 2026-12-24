@@ -6,7 +6,7 @@
 */
 // where the thing itself stands in its picture (left, top, width, height), so a row or a big tile shows all of it
 const ROW_CUT = { mate: [18, 4, 224, 200], coach: [-1, 27, 236, 180], trail: [1, 8, 294, 203], crowns: [-1, 30, 274, 186], sudoku: [14, 19, 261, 191], matrix: [3, 24, 275, 194], series: [32, 4, 196, 194],
-  anagram: [17, 10, 244, 177], nback: [43, -11, 181, 198], sequence: [-3, 12, 269, 202], span: [1, 40, 272, 180], pairs: [12, 14, 288, 193], math: [19, 11, 265, 203], stroop: [54, 11, 184, 190],
+  anagram: [17, 10, 244, 177], nback: [43, -11, 181, 198], sequence: [-3, 12, 269, 202], span: [1, 40, 272, 180], pairs: [32, 16, 226, 180], math: [19, 11, 265, 203], stroop: [54, 11, 184, 190],
   schulte: [-1, -18, 299, 225], verbal: [5, 14, 261, 174], rotate: [38, -16, 193, 214], fold: [41, -30, 225, 234], coding: [-6, 22, 299, 178] };
 const rowArt = id => `<span class="gart" data-art="${id}" aria-hidden="true"></span>`;
 const RowArt = {

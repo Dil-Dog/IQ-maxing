@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
    Greek theme: Pairs. A wall of marble with little doors of red fired clay, a laurel painted on each in cream and a bronze ring to pull, all exactly alike. Behind a door
-   is a niche of white marble lit from inside; a pair you find stays open, its lamp turned down. The wall stands on three marble steps.
+   is a niche of white marble lit from inside; painted red while you hold it open; a pair you find stays open and lit, all marble. The wall stands on three marble steps.
    Nothing on a door is green, so green is never a hint. Sizes and how it works: themes/lab/screens/pairs-look.css, pairs-door.css. Its marble: play-rooms.css. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--card:#9A4B2A;--card-hi:#C97A52;--card-lo:#4E2210;--card-line:#DDAA80;--card-gl:#1F1713}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--card:#833D20;--card-hi:#AE6440;--card-lo:#3A180A;--card-line:#A8714E;--card-gl:#120C09}
-html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8 60%,#EDE5D6);--prdim:linear-gradient(#A0957F,#BDB29B 74%,#9A8F79 74%,#CDC3AD)}
-html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#FBF6EA,#EFE8D9 60%,#DDD4C2);--prdim:linear-gradient(#877D6B,#A59A85 74%,#7F7564 74%,#ADA28C)}
+html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8);--prs1:#C4B89F;--prs2:#DDD3BF;--prs3:#A5987E;--prs4:#EDE5D6;--prnow1:#A9441C;--prnow2:#CB6334;--prnow3:#7A3216}
+html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#F6EFE0,#EAE2D2);--prs1:#A89C85;--prs2:#C4B9A3;--prs3:#8A7F6A;--prs4:#DDD4C2}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
 html[data-skin="greek"] #stage#stage#stage#stage .prpan{display:none}
 /* the ring to pull hangs in the middle of the wreath: bronze */
