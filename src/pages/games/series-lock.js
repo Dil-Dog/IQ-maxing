@@ -15,9 +15,9 @@ function slkRamp(text) {
 }
 // the shackle in a space of w by h; the left leg goes deep into the body, the right one ends just under its edge
 function slkBow(lock) {
-  const zone = $(".slk-bow", lock), svg = $("svg", zone), w = zone.clientWidth, all = zone.clientHeight, h = Math.min(all, 180), top = all - h; if (!w || !all) return;
+  const zone = $(".slk-bow", lock), svg = $("svg", zone), w = zone.clientWidth, all = zone.clientHeight, h = Math.min(all, 180), top = all - h, bow = getComputedStyle(lock).getPropertyValue("--bow"); if (!w || !all || !bow.trim()) return; // opened by its address, the look may not be there yet: fit runs again
   const low = h < 84, sw = low ? Math.max(14, h * .26) : Math.min(34, h * .25), up = low ? 9 : Math.min(26, h * .19), s = sw / 2, x = low ? 22 : 26, foot = h + (low ? 5 : 10);
-  const l = x + s, r = w - x - s, y = up + 4 + s, R = Math.min(low ? 30 : 78, h - y - 4), deep = h + 44, color = slkRamp(getComputedStyle(lock).getPropertyValue("--bow"));
+  const l = x + s, r = w - x - s, y = up + 4 + s, R = Math.min(low ? 30 : 78, h - y - 4), deep = h + 44, color = slkRamp(bow);
   let tube = "";
   for (let d = s - .5; d > -s; d -= 1) tube += `<path d="M${l - d} ${deep}V${y + R}A${R + d} ${R + d} 0 0 1 ${l + R} ${y - d}H${r - R}A${R + d} ${R + d} 0 0 1 ${r + d} ${y + R}V${foot}" stroke="${color((s - d) / sw)}"/>`;
   const e = foot, a = r - s - .8, b = r + s + .8, c = low ? 3 : 5, n = low ? 2.5 : 4; // the free end: round, with the notch the bolt holds
