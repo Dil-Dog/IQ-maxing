@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
    gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on a velvet step behind the board (crownStep(), tall phones)
-   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns and their regions sink into place. CROWN_RULES: the four rules in words, each with a small
+   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each with a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
 */
@@ -40,5 +40,7 @@ function crownsSink(cb, n, reg) {
     run(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], t, 240).finished.then(() => g.remove(), () => g.remove());
   });
 }
-const CROWN_RULES = [["row", "One per ", "000111000"], ["column", "One per ", "010010010"], ["region", "One per ", "110010011"], ["touching", "No ", "222212222"]].map(([t, lead, map]) =>
-  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small><u>${lead}</u>${t}</small>`);
+// k = the broken rules, 0 to 3 as in CROWN_RULES: one is told in full, two are both named, each on its own line
+const crownWhy = k => k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : k.length > 2 ? `${k.length} rules broken` : k.map((x, i) => `<span>${[["Same row", "Same column", "Same region"], ["", "same column", "same region", "touching"]][i][x]}${i ? "" : ","}</span>`).join(" ");
+const CROWN_RULES = [["row", "", "000111000"], ["column", "One crown per", "010010010"], ["region", "", "110010011"], ["apart", "Keep", "222212222"]].map(([t, lead, map]) =>
+  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><u>${lead}</u><small>${t}</small>`);

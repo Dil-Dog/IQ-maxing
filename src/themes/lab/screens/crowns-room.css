@@ -4,8 +4,8 @@
 */
 /* --rd0 to 7: the same eight, a shade deeper, for the solved board. Eight enamels of one family: all of middle lightness, so no region is brighter than the board or than a crown; the hues and the small steps in lightness were
    picked so that every two of them differ also for a color-blind player */
-html:root:root[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#C65A18;--rg1:#D99B2E;--rg2:#82A32A;--rg3:#167A67;--rg4:#52AFC5;--rg5:#2470D2;--rg6:#9F7FE4;--rg7:#DB4A88;--rd0:#B03D0D;--rd1:#CB7F1E;--rd2:#628618;--rd3:#0C5A48;--rd4:#3796B1;--rd5:#1551BF;--rd6:#8D6AE0;--rd7:#CC3068}
-html:root:root[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A44A12;--rg1:#C08F34;--rg2:#6A8622;--rg3:#0F6656;--rg4:#51A0B3;--rg5:#1E5EB2;--rg6:#8E72C8;--rg7:#B93C72;--rd0:#87300A;--rd1:#A8701F;--rd2:#4B6613;--rd3:#08473A;--rd4:#358298;--rd5:#114097;--rd6:#6F52B2;--rd7:#A02552}
+html:root:root[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#C65A18;--rg1:#D99B2E;--rg2:#82A32A;--rg3:#167A67;--rg4:#58ABBF;--rg5:#2470D2;--rg6:#A184DF;--rg7:#D45189;--rd0:#B03D0D;--rd1:#CB7F1E;--rd2:#628618;--rd3:#0C5A48;--rd4:#3D93AB;--rd5:#1551BF;--rd6:#8F70DA;--rd7:#C4386A}
+html:root:root[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A44A12;--rg1:#C08F34;--rg2:#6A8622;--rg3:#0F6656;--rg4:#569DAE;--rg5:#1E5EB2;--rg6:#8F76C4;--rg7:#B34273;--rd0:#87300A;--rd1:#A8701F;--rd2:#4B6613;--rd3:#08473A;--rd4:#3A7F93;--rd5:#114097;--rd6:#7157AD;--rd7:#9A2B54}
 @media (max-width:699px) and (min-height:780px){
 /* the words over the case, the strip of rules and the tray: board-scene.css */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.09)}
