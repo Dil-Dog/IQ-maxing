@@ -6,8 +6,8 @@
 */
 .cast{display:none}
 /* eight region colors: one family of soft enamel, near in lightness. Small steps in it keep them apart for color-blind players too; sky and cobalt are far apart */
-html[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#E0875A;--rg1:#F0CE6B;--rg2:#A3CD6E;--rg3:#3F9678;--rg4:#A5E0EA;--rg5:#5D82D2;--rg6:#C0A6E2;--rg7:#DC7E9F}
-html[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A96340;--rg1:#BDA258;--rg2:#7A9C56;--rg3:#336352;--rg4:#67A4AE;--rg5:#3F5E9F;--rg6:#947BB9;--rg7:#94496A}
+html[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#D98E66;--rg1:#EBCC7B;--rg2:#93C07E;--rg3:#4F947B;--rg4:#A9D9E2;--rg5:#6688CB;--rg6:#BDA6DB;--rg7:#CF7C9C}
+html[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A46744;--rg1:#B79F5E;--rg2:#6F9660;--rg3:#3B6455;--rg4:#6DA0AA;--rg5:#456099;--rg6:#917BB2;--rg7:#8B4A67}
 /* ---- the slabs, in a tray that is dark in every look ---- */
 html .crowns.crowns{background:var(--slab)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .crowns{border-color:var(--slab)!important}
 .crowns{position:relative}.crowns>.slabs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}html .crowns .cell{border:0;background:none}
