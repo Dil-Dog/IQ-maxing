@@ -20,7 +20,7 @@ const QT = {
     const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s; return a.map((x, i) => x * wa + b[i] * wb); },
 };
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-// pace: 1 = slowly; .19 = 600 ms, after a wrong answer; .13 = quickly, after a right answer. views: the ways the cube may end up turned; the best one is taken
+// pace: 1 = slowly; .19 = 600 ms, after a wrong answer; .17 = 520 ms, after a right answer. views: the ways the cube may end up turned; the best one is taken
 // marks: the faces to outline; apart: they are opposite sides, and come off the cube. With motion off, only the last picture is drawn
 function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = false } = {}) {
   if (!svg) return;
@@ -68,10 +68,10 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
   if (apart) for (const m of marks) { const n = R(model[m].n), sx = (n[0] - n[2]) * 0.707, sy = (n[0] + n[2]) * 0.408 - n[1] * 0.816, g = 0.5 + GAP, w = n[1] ? 0.707 : 0.354, h = n[1] ? 0.408 : 0.612; x0 = Math.min(x0, sx * g - w); x1 = Math.max(x1, sx * g + w); y0 = Math.min(y0, sy * g - h); y1 = Math.max(y1, sy * g + h); }
   const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.96 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
   const still = !FX.ok(), T0 = performance.now();
-  let crease = 0;
+  let crease = 0, last = T0, done = 200 * pace / .17 * .35; // done: ms of the fold drawn so far; it starts a little way in, for the first ms show nothing. A slow phone skips no part of it: one picture is never more than 45 ms on
   function frame(now) {
     if (!svg.isConnected) return;
-    const el = still ? TOTAL : now - T0, tf = Math.min(1, el / FOLD), tt = turned(el);
+    done += Math.min(45, Math.max(0, now - last)); last = now; const el = still ? TOTAL : done, tf = Math.min(1, el / FOLD), tt = turned(el);
     const P = paper(tf);
     if (!still && tf >= 0.5 && crease === 0) { crease = 1; SFX.p("fold.crease"); }
     if (tf >= 1 && crease === 1) { crease = 2; SFX.p("fold.close"); }
