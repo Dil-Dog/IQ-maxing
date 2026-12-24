@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
-   A found key falls through the board and leaves a pale well with its number. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
+   A found key turns green and sinks straight into its well, where its number stays, pale. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -11,7 +11,7 @@ G({
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
     // the counter: the number you want on a roller as wide as its window, two pins pointing at it. Under it the board: every number is a
-    // key (drawn by CSS from data-n) that stands over a well; the button's own text is what you read in the well once the key is gone
+    // key (drawn by CSS from data-n) that stands over a well; the button's own text is what you read in the well once the key has sunk
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><div class="hwin"><div class="hroll"><i></i><b></b><i></i></div><small>Find</small><u class="hpin"></u><u class="hpin r"></u></div></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" style="--k:${x}"><span>${x}</span></button>`).join("")}</div>`;
