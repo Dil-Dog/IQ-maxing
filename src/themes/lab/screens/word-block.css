@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   Word Logic, odd one out, after the answer: the four that belong stand edge to edge in one dark steel case with what they share written large on its foot (.wlcase),
+   the odd one lies alone below: green when you found it, a green outline when it is shown. Your wrong pick keeps a red edge and its reason inside the case. Moved by pages/games/word-logic/word-block.js,
+   which sets --bar, the height of the case's foot. A part of word-rail.css, which lists it.
+*/
+html .wlodd{--case-bg:linear-gradient(#3A3A43,#1D1D22);--case-sd:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A0A0C,0 14px 12px rgba(23,23,40,.36);--case-ln:rgba(23,23,40,.3)}
+html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--case-bg:linear-gradient(#1D1D22,#0C0C0F);--case-sd:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #55555F,0 5px 0 #000,0 14px 12px rgba(0,0,0,.5)}
+html[data-skin="greek"] .wlodd{--case-bg:#2C3A48;--case-sd:inset 0 0 0 2px #B4884C,0 5px 0 #14202C}
+.wlcase{position:absolute;z-index:0;border-radius:16px;background:var(--case-bg);box-shadow:var(--case-sd);pointer-events:none}
+.wlcase>b{position:absolute;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;justify-content:center;font:800 min(27px,calc(var(--bar)*.62))/1 var(--f-body);letter-spacing:-.01em;color:#FFF}
+/* the four: no gap and no shadow between them, round only at the case's corners */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in{z-index:2!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--case-ln)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in0{border-top-left-radius:12px!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in1{border-top-right-radius:12px!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in:is(.in2,.in3){background:var(--up-bg)!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in.no{z-index:3!important;box-shadow:inset 0 0 0 4px var(--c)!important}
+html .stage .wlodd>.vopts.odd>button.in>.rtag.rtag{border-radius:0}

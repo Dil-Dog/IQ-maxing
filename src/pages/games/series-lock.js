@@ -43,7 +43,7 @@ function seriesLock(stage) {
     el.style.left = (a + b) / 2 + "px"; path.setAttribute("d", `M${a} -5C${a + w * .12} ${-h * 1.12} ${a + w * .3} ${-h - 1} ${(a + b) / 2} ${-h}S${b - w * .12} ${-h * 1.12} ${b} -5`);
     const all = path.getTotalLength(), gap = el.offsetWidth + 8, leg = Math.max(0, (all - gap) / 2); path.setAttribute("stroke-dasharray", `${leg} ${gap} ${leg} 99`); svg.style.display = leg < 7 ? "none" : "";
   }
-  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const side = Math.max(16, ...$$(".hop,.was", f).map(e => e.textContent ? e.offsetWidth + 18 : 0)); slkFit($("span", f), win.clientWidth - 2 * side); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const side = Math.max(16, ...$$(".hop,.was", f).map(e => e.textContent ? e.offsetWidth + 24 : 0)); slkFit($("span", f), win.clientWidth - 2 * side); };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
   const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop"></em>${was ? `<s class="was">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
   // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it

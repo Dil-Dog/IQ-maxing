@@ -28,6 +28,9 @@ html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:ab
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:500 18px/26px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
+/* a skipped word: "It was" stands right over it (the words on the wall move up a little for it) */
+html .sign[data-is="skip"] .sign-wall>.say{position:absolute;left:0;right:0;bottom:calc(var(--bm) + var(--lg) + var(--gap) + var(--fh) + var(--was,4px));height:24px;padding:0 20px;font-size:20px;line-height:24px;font-weight:600}
+.sign-done{transition:transform .2s}.sign[data-is="skip"] .sign-done{margin-top:calc(clamp(4px,1.6cqh,12px) + 28px);transform:translateY(-20px)}
 .sign-wall>.combo{top:clamp(4px,1.3cqh,10px);right:16px;width:54px;gap:4px;--cbu:-16px}
 .sign-wall>.combo.combo b{height:28px;border-radius:0;background:none!important;box-shadow:none!important;font-size:22px!important;line-height:28px!important;text-align:right}
 .sign-wall>.combo.combo b::after{content:none}.sign-wall>.combo.combo.combo u{background:none!important;color:var(--ink-say)}
@@ -49,7 +52,7 @@ html[data-room][data-scr="game"]:not(.help) .stage:has(>.sign){--now:var(--red-h
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"] .stage>.sign{margin:-8px -16px -12px}.sign-keys{padding-bottom:12px}html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{height:46px}
-html .sign-wall>.say{font-size:16px;height:24px;line-height:24px}.sign-wall>.combo{top:1px;gap:1px}
+html .sign-wall>.say{font-size:16px;height:24px;line-height:24px}html .sign[data-is="skip"] .sign-wall>.say{font-size:17px;height:20px;line-height:20px;--was:3px}.sign[data-is="skip"] .sign-done{margin-top:32px}.sign-wall>.combo{top:1px;gap:1px}
 }
 @include themes/lab/screens/sign-wall.css
 @include themes/lab/screens/sign-letters.css

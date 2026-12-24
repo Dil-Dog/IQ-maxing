@@ -38,7 +38,8 @@ html[data-skin="greek"] .wlk>i::after{background:#F6DDB0}
 .stage>.vopts:not(.odd) .vw::before{left:var(--hx,30px)}html .vq .w.q:is(.ok,.rvl)::before{content:none}
 /* a wrong word that tries the socket */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.wlno{grid-area:1/2;z-index:2;box-shadow:inset 0 0 0 4px var(--ak-no,#C4232A),var(--type-sh)!important}
-/* keys that are out of play: a flat hole */
+/* keys that are out of play step far back, so the reason stands alone: a pale word, a flat hole */
+html:not([data-skin="greek"]) .stage>.vopts.lock>button{--muted:#A9A9B5;--off-sh:inset 0 0 0 1px #E4E4E9}html[data-theme="dark"]:not([data-skin="greek"]) .stage>.vopts.lock>button{--muted:#6B6B77;--off-sh:inset 0 0 0 1px #2C2C34}
 html[data-scr] .stage>.vopts.lock>button:not(.ok,.no,.rvl) .vw::before{background:var(--line);box-shadow:none}html[data-skin="greek"][data-scr] .stage>.vopts.lock>button:not(.ok,.no,.rvl) .vw::before{background:#33343C}
 html[data-theme="dark"] .stage>.vopts:not(.odd) .vw::before{--plug:#0A0A0C;box-shadow:inset 0 3px 3px #000,0 1.5px 0 rgba(255,255,255,.22)}
 html[data-skin="greek"] .vq .w.q::before{background:radial-gradient(circle at 50% 36%,#F6DDB0 0 18%,#D2A25F 42%,#93692F 72%);box-shadow:0 0 0 1px #2B1E0C,0 4px 0 #5C411D}

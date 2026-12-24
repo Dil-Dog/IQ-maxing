@@ -2,6 +2,8 @@
    Unscramble: how the letters of a wrong word come down from the sign to the bench without ever crossing each other. signFall() gives every letter its way
    down and the moment it lets go. It draws nothing; unscramble.js plays it. Listed by unscramble.js.
 */
+const SIGN_RED = 160; // ms the wrong word stands bright red before the light fails (sign-wall.css keeps the same time)
+const SIGN_DIM = 520; // ms the green light takes to go out after a right word
 const SIGN_FALL = 210; // ms from the sign to the bench, for one letter
 // a job: a = its box on the sign, b = its box on the bench, x and y = from b to a, sx and s = how large it is on the sign against the bench
 const signPose = (j, u) => { // u from 0 (on the sign) to 1 (landed): straight down out of its socket, then over to its place
