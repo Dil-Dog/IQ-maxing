@@ -129,7 +129,7 @@
     const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.l}" alt=""><img class="r" src="${IMG.r}" alt="The hands from The Creation of Adam${+gap === 0 ? ", touching" : ", apart"}"><span class="gm"></span></div>`;
     const bar = (l, v, m) => `<li><span>${l}</span><b>${Math.min(v, m)}<em> of ${m}</em></b><i style="--f:${Math.min(1, v / m)}"></i></li>`;
     // blank until the trial is cleared; before it opens a skill's rim fills on the way to its first rounds
-    const six = trialPath(P.skills.map(k => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? { cls: k.c === CATS[0] ? "first" : "" } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg());
+    const six = trialPath(P.skills.map(k => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? { cls: k.c === CATS[0] ? "first" : "" } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg(), IMG.l);
     const wins = done && trialRounds(done), step = !open && !done && gapStep(P.skills, P.total, GOAL);
     const body = done ? `<p class="tsay">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}

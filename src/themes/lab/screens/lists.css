@@ -46,8 +46,6 @@ html:root .grow:focus-visible{outline-offset:-3px}
 html:root .grow .gn{gap:1px}
 html:root:not([data-skin="greek"]) .grow:not(.big) .gn b{font-variation-settings:"wdth" 106;letter-spacing:-.015em}html:root .grow:not(.big) .gn b{white-space:normal;overflow:visible;line-height:18px;text-wrap:balance}html:root .grow:not(.big) .tdm{margin-left:0}
 html:root .grow .gn b{font-size:15px;line-height:20px;font-variation-settings:"wdth" 112}
-/* the arrow after a name: this starts the game */
-html:root :is(.grow:not(.big),.gfeat) .go{width:.75em;height:.75em;margin-left:.45em;vertical-align:-.02em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}html:root .grow:not(.big) .go{stroke:var(--muted)}
 html:root .grow small{font-size:13px;line-height:1.2;color:var(--muted)}
 html:root .grow .gv{flex:none;display:grid;gap:3px;justify-items:end;text-align:right}
 html:root .grow .gv b{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}

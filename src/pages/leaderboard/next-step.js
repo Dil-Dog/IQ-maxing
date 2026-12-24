@@ -10,6 +10,7 @@
     if (g.id === "nback" || !out || !Number.isInteger(d)) return `Beat ${tileFmt(g, theirs)}`;
     return `${d} ${g.dir === "lo" ? "fewer" : "more"} ${d === 1 ? out.replace(/s$/, "") : out}`;
   }
+  const PLAY_ARW = `<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
   function nextStep(list, picks) {
     if (!me()) return "";
     const p = list.find(x => x.me), key = (g, small, line, big) => `<button type="button" class="lbstep${big ? " lbgap" : ""}" data-play="${g.id}">${rowArt(g.id)}<span>${small && `<small>${small}</small>`}<b>${big || g.name}</b><small>${line}</small></span>${PLAY_ARW}</button>`;

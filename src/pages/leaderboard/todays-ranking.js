@@ -8,8 +8,8 @@
   // one game in a player's six: its icon with the place it took as a small tag (the percentile once 10 players have a score today), the score, the name
   const tdCell = (g, c) => `<span class="tdc${c ? "" : " no"}"><span class="tdt">${gameIco(g.id, "tdico")}${c ? `<em${c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c.n >= 10 ? c.pct + " pct" : ord(c.place)}</em>` : ""}</span><b>${c ? esc(shortNum(c.game, c.best)) : "–"}</b><span class="tdl">${esc(g.name)}</span></span>`;
   const tdSix = (picks, g) => `<div class="tdg">${picks.map((x, i) => tdCell(x, g[i])).join("")}</div>`;
-  // the same six in one short row, for the panel under the podium: icon, score, place
-  const tdRowSix = (picks, g) => `<ol class="tds">${picks.map((x, i) => { const c = g[i]; return `<li data-of="${x.id}"${c ? "" : ' class="no"'}>${gameIco(x.id, "tdico")}<span class="sr">${esc(x.name)}</span><b style="--n:${c ? shortNum(c.game, c.best).length : 1}">${c ? esc(shortNum(c.game, c.best)) : "–"}</b><em${c && c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c ? c.n >= 10 ? c.pct + " pct" : ord(c.place) : ""}</em></li>`; }).join("")}</ol>`;
+  // the same six in one short row, for the panel under the podium: the game's small drawing, the place taken there, large, and the score that took it
+  const tdRowSix = (picks, g) => `<ol class="tds">${picks.map((x, i) => { const c = g[i]; return `<li data-of="${x.id}"${c ? "" : ' class="no"'}>${rowArt(x.id)}<span class="sr">${esc(x.name)}</span><b${c && c.place === 1 && c.n > 1 ? ' class="win"' : ""}>${c ? c.n >= 10 ? `${c.pct}<small>pct</small>` : ord(c.place).replace(/\D+/, "<small>$&</small>") : "–"}</b><em>${c ? esc(shortNum(c.game, c.best)) : ""}</em></li>`; }).join("")}</ol>`;
   // under a name: how many of the six were played, and what that means for the average
   const tdSub = p => p.done === 6 ? "All six played" : p.done ? `${6 - p.done} not played count${p.done === 5 ? "s" : ""} last` : "Not played yet";
   const TDV = `<svg class="tdv" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -55,12 +55,12 @@
       box.innerHTML = lead(dayLead(list), "Average finish over the six games" + (dayGap(list) && ", " + dayGap(list)))
         + `<div class="podbox"></div>${nextStep(list, picks)}${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
       RowArt.scan();
-      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "" })), on.name) + tdBase(on, picks); toCatch(); };
+      const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "" })), on.name) + tdBase(on, picks); RowArt.scan(); toCatch(); };
       // in your own six the game of the key below (next-step.js) is lit
       const toCatch = () => { const key = box.querySelector(".lbstep"); if (key && on.me) pb.querySelector(`[data-of="${key.dataset.play}"]`)?.classList.add("catch"); };
       draw();
       // tap a step: its player's six go into the panel; the steps themselves stay where they are
       pb.onclick = e => { const s = e.target.closest("[data-step]"); if (!s || s.dataset.step === on.name) return; on = three.find(p => p.name === s.dataset.step);
-        pb.querySelectorAll("[data-step]").forEach(x => x.setAttribute("aria-pressed", x === s)); pb.querySelector(".tdplate").outerHTML = tdBase(on, picks); toCatch(); SFX.p("ui.pick"); };
+        pb.querySelectorAll("[data-step]").forEach(x => x.setAttribute("aria-pressed", x === s)); pb.querySelector(".tdplate").outerHTML = tdBase(on, picks); RowArt.scan(); toCatch(); SFX.p("ui.pick"); };
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }

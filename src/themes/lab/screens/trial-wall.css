@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Trials in the Lab look: the painting and the stair are one place. The bare plaster of the fresco goes on down behind the words and the stair, in one warm light that falls from the hands
+   to the temple; away from it the wall sinks into shadow, dark enough for the words. The picture is the left half of the fresco, moved until only its plaster shows
+   (trialPath() in pages/trials/path.js). Listed by trials.css.
+*/
+html:root .tpath li.trwall{display:none}
+html:not([data-skin="greek"]) .tpath.summit li.trwall{display:block;left:0;right:0;bottom:calc(30*var(--u));height:min(400px,106cqw);z-index:0;overflow:hidden;isolation:isolate;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+html:not([data-skin="greek"]) .trwall img{position:absolute;left:0;top:0;width:auto;height:112%;max-width:none;transform:translateX(-45%);filter:contrast(1.9) brightness(.86)}
+/* before it opens there is more to read, so the wall is taller */
+html:not([data-skin="greek"]) .sealed .tpath.summit li.trwall{height:480px;-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
+html:not([data-skin="greek"]) .trwall::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(74% 62% at 88% 44%,#8E7660,#5A4A3D 38%,rgba(58,48,41,0) 100%),linear-gradient(#352C27,#2A2320 46%,#1E1A19)}
+html:not([data-skin="greek"]) .trc .tin>:not(.tpath){position:relative;z-index:3}
+html:not([data-skin="greek"]) .trc:has(.trwall) .gap::after{background:linear-gradient(#FFF 40%,#8A7C70 64%,#4A3E36 84%,#352C27 97%)}
+html:not([data-skin="greek"]) .trc:has(.trwall) .gap::before{display:none}
+@media (min-width:600px){html:not([data-skin="greek"]) .tpath.summit li.trwall.trwall{height:86cqw}}

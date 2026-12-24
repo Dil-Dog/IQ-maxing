@@ -1,11 +1,10 @@
 /* ABOUT THIS FILE
-   Progress, the six skills on one instrument, set into the hill under the statue: one lane for each skill, all six built the same and one height: the words on one line, the rail under them.
-   The skill and the game it speaks of, the verdict, the score. On the rail lies your usual range as a band, and the marker: the middle of your last five rounds.
-   Inside the band is "Usual"; past it a bar runs from the band's end to the marker, so what you see is how far you left your usual behind. Better is to the right.
-   All are placed from the numbers as printed (lanePlace() in verdicts.js); the numbers of the usual range are said when a lane is opened.
-   Three verdicts: up, usual, down (laneWord()). Clearly up or down is a solid badge with a solid bar: the gain told in the headline. A marker past
-   the usual range without that could still be luck: "Up so far", said in gray with a gray bar. Green is only for a proven gain. The best stands first, the worst last. A tap opens a lane and says what its word means.
-   A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
+   Progress, the six skills on the dark hill under the statue: one lane for each. The best stands first, the worst last.
+   A skill that is clearly up or down is told in full: its game, "34% to 54%" (your usual, then the middle of your last five rounds) and a wide rail under it.
+   The others are one quiet line: the name, a short rail, the score. The rails (rails.js) show your usual range as a band and your last five rounds as marks,
+   so a clear gain (five marks close together past the band) looks different from a lucky one (spread out, some back in the band). The first lane says in words what is what.
+   Between the two kinds stands "No clear change yet": five good rounds can be luck, also when they stand far to the right.
+   A tap opens a lane: its game, what its verdict means, its line of rounds. A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
 */
 // how far the middle moved: "+20 points of accuracy", "3.5s faster"; "" when the middles tie or point the other way, though the rounds around them clearly moved
 function laneGain(g, r) {
@@ -17,22 +16,30 @@ function laneGain(g, r) {
 }
 // which side of its usual range the game's marker is on
 function laneAt(r) { const s = r.test || r.s, b = vdBand(r.g, s); return b ? laneSide(r.g, r.now, b) : 0; }
-function skillLane({ c, r }) {
-  const name = sub => `${catIco(c.k)}<b class="lnn">${c.name}</b><small class="lng">${sub}</small>`;
-  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${name("")}<span class="lnt" aria-hidden="true"></span></a></div>`;
-  const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback", big = nb && band ? unit : val;
-  const mode = nb && band ? val : s.label === "All rounds" ? "" : s.label;
-  const usual = band ? rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now)) : "", side = band ? laneSide(g, now, band) : 0, word = band ? laneWord(r, side) : r.need ? plural(r.need, "more round") : "Rating", cls = r.v === "up" || r.v === "down" ? r.v : side ? side > 0 ? "hi" : "lo" : "";
-  const unitS = nb && band ? val : unit === "points" ? "pts" : unit, what = g.name + (nb && mode ? `, ${mode}` : "");
-  const said = band ? `${word}, now ${s.fmt(now)}, usually ${usual}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`;
-  return `<div class="lane ${cls}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(what)}
-    <span class="lnt" aria-hidden="true">${band ? railMarks(g, now, band) : ""}</span><b class="lnv">${big}${unitS && !(nb && band) ? `<small>${unitS}</small>` : ""}</b>
-    <em class="lnw">${word}</em></button>
-    <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r, side) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${big}`, usual: `usual ${usual}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
+// "60" and "pts", "13" and "solved", "10/12" alone. N-Back is told by its accuracy while the level is the same
+function laneScore(g, s, v, whole) {
+  if (g.id === "nback") return whole ? [bigScore(s, v)[0], ""] : [rtNum(g, v), ""];
+  if (s.rating) return [String(Math.round(v)), "rating"];
+  return [bigScore(s, v)[0], tileUnit(g, v)];
 }
-function skillTiles(rs, total) {
+const laneNum = ([n, u]) => `${n}${u ? `<small>${u}</small>` : ""}`;
+function skillLane({ c, r }, i) {
+  const name = sub => `${catIco(c.k)}<span class="lnn"><b>${c.name}</b>${sub ? `<small>${sub}</small>` : ""}</span>`;
+  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${name("")}<span class="lnt" aria-hidden="true"></span><span class="lnv" aria-hidden="true"></span></a></div>`;
+  const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), moved = band && (r.v === "up" || r.v === "down"), nb = g.id === "nback";
+  const level = nb && s.fmt(now).split(" · ")[0], other = nb && band && Math.floor(r.before) !== Math.floor(now), side = band ? laneSide(g, now, band) : 0, word = band ? laneWord(r, side) : r.need ? plural(r.need, "more round") : "Rating";
+  const to = laneScore(g, s, now, nb && (other || !band)), from = band ? laneScore(g, s, r.before, other)[0] : "", what = g.name + (nb ? `, ${level}` : "");
+  const said = band ? `${word}, last five rounds ${s.fmt(now)}, usually ${s.fmt(r.before)}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`, first = i || !band ? null : lanePlace(g, now, band);
+  // the first lane carries the words: "your usual" under the band, "last five" under the marks
+  const key = band && !i ? `<span class="lnkey" aria-hidden="true"><span style="left:${first.l}%">your usual</span><b>last five rounds</b></span>` : "";
+  return `<div class="lane${moved ? " tall " + r.v : ""}${key ? " keyed" : ""}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(moved ? what : "")}
+    <span class="lnt" aria-hidden="true">${band ? railMarks(g, s, now, band, moved ? 1.6 : 3.2) : `<em>${r.need ? word : ""}</em>`}</span><b class="lnv">${from && moved && from !== to[0] ? `<i>${from} to </i>` : ""}${laneNum(moved ? [to[0], ""] : to)}</b>${key}</button>
+    <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r, side) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${to[0]}`, usual: `usual ${from}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
+}
+function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 3 : v(x) === "down" ? -3 : v(x) !== "level" ? -9 : laneAt(x.r);
-  return `<div class="lanes">${total ? `<p class="lnh">${RAIL_KEY}</p>` : ""}${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
+  const up = all.filter(x => v(x) === "up").length, n = up + all.filter(x => v(x) === "down").length;
+  return `<div class="lanes${n > 3 ? " many" : ""}">${all.sort((a, b) => rank(b) - rank(a)).map((x, i) => (n && n < 6 && i === up ? `<p class="lnq">No clear change yet</p>` : "") + skillLane(x, i)).join("")}</div>`;
 }
 // one lane is open at a time
 function laneTap(b) {

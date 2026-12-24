@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   The rail under a game on a skill's page (pages/games-list/score-rail.js), both themes: a thin line that ends in a tick on both sides, the best the heavier one, their scores written under them;
+   the usual range a band on it, the last five rounds upright marks. Listed by skill-rows.css.
+*/
+html:root .skrail{display:block;margin:0 18px 6px 116px}
+html:root .srl{position:relative;display:block;height:20px}
+html:root .srl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--rail,color-mix(in srgb,var(--ink) 22%,transparent))}
+html:root .srl i{position:absolute}
+html:root .srl .us{top:4px;height:12px;border-radius:3px;background:var(--band,var(--heat0))}
+html:root .srl .srn{top:7px;width:1px;height:6px;margin-left:-.5px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
+html:root .srl .sre{left:0;top:5px;width:2px;height:10px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+html:root .srl .srb{left:auto;right:-3px;top:0;width:3px;height:20px;border-radius:1px;background:var(--ink)}
+html:root .srl .tk5{top:5px;width:3px;height:10px;margin-left:-1.5px;border-radius:1.5px;background:color-mix(in srgb,var(--red) 62%,var(--band,var(--panel)))}
+html:root .srl .ndl{top:0;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--red)}
+html:root .srw{display:flex;justify-content:space-between;margin:2px -3px 0 0}
+html:root .srw.srw em{font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}
+html:root .srw b{font-weight:600;color:var(--ink)}

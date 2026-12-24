@@ -7,9 +7,9 @@ html:root:not([data-skin="greek"]) .gfeat{background:linear-gradient(#24242A,#13
 html:root:not([data-skin="greek"]) .gfeat{height:132px;padding:14px 16px}
 html:root:not([data-skin="greek"]) .gfeat .fart{transform-origin:100% 100%;scale:.84}
 html:root:not([data-skin="greek"]) .gfeat .fv b{font-size:38px}html:root:not([data-skin="greek"]) .gfeat>small{margin-top:1px}
-html:root:not([data-skin="greek"]) .gf-logic{height:148px;background:radial-gradient(150px 150px at 79% 34%,#8A8D9C,#565864 38%,rgba(38,38,45,0) 100%),linear-gradient(#24242A,#121215)}
+html:root:not([data-skin="greek"]) .gf-logic{height:148px;background:radial-gradient(290px 230px at 79% 34%,rgba(152,155,171,.86),rgba(134,137,152,.62) 16%,rgba(120,123,138,.36) 34%,rgba(112,115,130,.17) 54%,rgba(108,111,126,.06) 76%,rgba(106,109,124,0)),linear-gradient(#24242A,#121215)}
 html:root:not([data-skin="greek"]) .gf-logic .fart{right:-30px;bottom:-34px;width:270px;height:236px;scale:.74;filter:drop-shadow(-.8px -.8px 0 rgba(214,222,240,.55))}
-html:root:not([data-skin="greek"]) .gf-logic .fart svg:is(.ha-mate,.ha-coach,.ha-crowns){-webkit-mask:linear-gradient(90deg,transparent 12%,#000 46%);mask:linear-gradient(90deg,transparent 12%,#000 46%)}
+html:root:not([data-skin="greek"]) .gf-logic .fart svg:is(.ha-mate,.ha-coach,.ha-crowns){-webkit-mask:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.25) 32%,#000 60%);mask:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.25) 32%,#000 60%)}
 html:root:not([data-skin="greek"]) .gf-reasoning .fart{right:-22px;bottom:-14px;width:228px;height:204px}
 html:root:not([data-skin="greek"]) .gf-reasoning{background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.75) 52%,transparent 66%),repeating-linear-gradient(0deg,rgba(23,23,40,.028) 0 1px,transparent 1px 3px),linear-gradient(#E9E9EE,#C6C6CF 62%,#B4B4BF);box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.1),0 2px 0 #9C9CA8}
 html:root:not([data-skin="greek"]) .gf-reasoning .fart{filter:drop-shadow(0 6px 5px rgba(23,23,40,.32))}
