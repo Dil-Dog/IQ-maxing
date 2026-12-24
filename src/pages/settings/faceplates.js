@@ -6,7 +6,6 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
   const THEMES = [{ k: "lab", n: "Lab" }, { k: "greek", n: "Greek", req: "Clear Trial 01" }, { k: "t2", n: "Trial 02", req: "Coming later", soon: true }];
   const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-  const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const won = () => { try { const t = S().trials; return !!(t && t.g1 && t.g1.done); } catch (e) { return false; } };
   const skin = () => document.documentElement.dataset.skin === "greek" ? "greek" : "lab";
   const open = t => t.k === "lab" || (t.k === "greek" && won());
@@ -28,8 +27,8 @@
 
   // evening reminder: the switch, with its one-line note under the label
   const remRow = rem => { const r = frow("Reminder", rem.querySelector(".hsw")), n = rem.querySelector(".remn"); if (n) r.firstElementChild.appendChild(n); r.classList.add("remf"); return r; };
-  // beside the dial: you among the others, as on the Leaderboard, in the color the knob points at (hardware.js sets --dcol while it turns). Only a picture; the Lab theme picture below shows Today in the same color. The look: color-tile.css
-  const colorTile = () => window.PawnArt ? `<span class="cpwn" aria-hidden="true">${PawnArt("", false)}${PawnArt("", false)}${PawnArt("", true)}</span>` : "";
+  // beside the dial: two real things of the app in the color the knob points at (hardware.js sets --dcol while it turns): the ring of your results, and Trail's board. Only a picture; the Lab theme picture below turns too. The look: color-tile.css
+  const colorTile = () => `<span class="cset" aria-hidden="true"><svg class="cring" viewBox="0 0 72 72"><circle class="d" cx="36" cy="36" r="35"/><circle class="g" cx="36" cy="36" r="30"/><circle class="a" cx="36" cy="36" r="30" pathLength="100" transform="rotate(-90 36 36)"/><path class="k" d="M36 1.500V10.500"/><text x="36" y="44" text-anchor="middle">32</text></svg>${heroArt("trail")}</span>`;
   function build(sh) {
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
@@ -39,9 +38,9 @@
     const bk = sh.querySelector("#bk"), ver = sh.querySelector("#ver");
     if (!snd || !app || !col || !skn) return;
     shp.classList.add("fp");
-    // header with a round Done key
+    // header with a Done key
     const hd = document.createElement("div"); hd.className = "fph"; hd.appendChild(h3);
-    hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
+    hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close>Done</button>`);
     // Sound
     // the slider lies in the Sound row, between its name and its switch; a tap on it is no tap on the switch
     const vol = snd.querySelector("label.vol"), srow = mark(frow("Sound", snd.querySelector(".hsw")), vol && vol.querySelector(".vi"));

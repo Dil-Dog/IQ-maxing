@@ -5,8 +5,7 @@
 #sheet .shp.fp>.srow,#sheet .shp.fp>.done{display:none!important}
 .fp .fph{display:flex;align-items:center;justify-content:space-between}
 .fp .fph h3{margin:0}
-.fp .donek{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;flex:none}
-.fp .donek svg{width:18px;height:18px}
+.fp .donek{all:unset;cursor:pointer;box-sizing:border-box;height:44px;padding:0 20px;border-radius:var(--r);background:var(--key-bg,var(--panel));box-shadow:var(--key-sh);color:var(--ink);font:600 16px/44px var(--f-body);flex:none;transition:transform .12s}.fp .donek:active{transform:translateY(2px);box-shadow:var(--key-dn-sh)}
 html.kb .fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .fp .ptl{font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);margin:10px 0 0}
 .fp .fplate{background:var(--panel2);border-radius:16px;padding:4px 16px;min-width:0}
