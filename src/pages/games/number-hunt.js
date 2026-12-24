@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
-   A found key turns green and drops through its slot, so the board empties and you see the floor. After the 25th the floor closes: green slabs come up in one
+   A found key turns green, tips over and drops through its slot into the dark, so the board empties and you see the floor. The 25th stays, green, and from it the floor closes: green slabs come up in one
    wave that runs out from the last key (--w: how far a slot is from it), while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
@@ -37,12 +37,12 @@ G({
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
       if (v !== next) { // the key does not go down, and the roller jams
-        wrong++; SFX.p("schulte.no"); play(b, "bad", 420);
+        wrong++; SFX.p("schulte.no"); play(b, "bad", 320);
         FX.solo(roller, [0, -7, 5, -4, 2, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 260, easing: "ease-out" });
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
-      wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); next++; roll();
+      wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll();
       if (next > 25) { // the time is taken now; the wave and the roller only play it out
         const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + "\u2009s"; SFX.p("schulte.done");
         const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));
