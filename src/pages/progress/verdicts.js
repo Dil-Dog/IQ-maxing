@@ -20,11 +20,11 @@ function vdOf(g, s) {
 }
 // where a line of moving middles starts: at its first full five, and past the first 3 rounds ever as long as enough line is left
 const vdStart = n => n >= VD_NEED ? VD_SKIP + VD_RECENT - 1 : Math.min(n - 1, VD_RECENT - 1);
-// "usual before": the middle half of the rounds before the last five, [low, high]; null while there is no verdict
+// "usual before": the middle half of the rounds before the last five and their middle, [low, high, middle]; null while there is no verdict
 function vdBand(g, s) {
   if (s.rating || vdOf(g, s).v === "wait") return null;
-  const old = vdRounds(s).slice(-VD_RECENT - VD_USUAL, -VD_RECENT).map(e => e[1]).sort((a, b) => a - b), q = f => old[Math.round((old.length - 1) * f)];
-  return [q(.25), q(.75)];
+  const h = vdRounds(s).slice(-VD_RECENT - VD_USUAL, -VD_RECENT), old = h.map(e => e[1]).sort((a, b) => a - b), q = f => old[Math.round((old.length - 1) * f)];
+  return [q(.25), q(.75), vdMiddle(g, h)];
 }
 // "now", round by round: the middle of the five rounds up to each one. A rating or an old average stands for itself
 const vdMiddles = (g, h, rating) => h.map((e, i) => { const w = h.slice(Math.max(0, i - VD_RECENT + 1), i + 1); return rating || w.some(x => x[2]) ? e[1] : vdMiddle(g, w); });
@@ -44,19 +44,22 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %: the thick segment (your usual range) is always the same stretch. A score equal to one end of the range stands a little inside that end, because it is
-// one of your usual scores; the first score past the range stands clear outside. Between the ends it is drawn to scale, past them the way gets slowly longer, so nothing runs off.
-// A range of one single score is a short segment with that score in its middle
-const LANE_LO = 20, LANE_HI = 64, LANE_ONE = 9, LANE_IN = 7, LANE_OUT = 6;
-const laneSeg = (g, band) => vdShown(g, band[0]) === vdShown(g, band[1]) ? [42 - LANE_ONE, 42 + LANE_ONE] : [LANE_LO, LANE_HI];
-function lanePlace(g, v, band) {
-  const levels = new Set([v, ...band].map(Math.floor)).size > 1, k = x => g.rank && levels ? g.rank(x) : vdShown(g, x); // N-Back: one level is a scale in %, two levels need the game's own order
-  const [a, b] = band.map(k), x = k(v), w = Math.max(b - a, Math.abs(b) * .06, .1), [l, r] = laneSeg(g, band), far = d => d / (d + .8 * w), hi = PROG_DIR(g) !== "lo";
-  if (x > b || x < a) { const d = x > b ? x - b : a - x; return x > b === hi ? r + LANE_OUT + far(d) * (97 - r - LANE_OUT) : l - LANE_OUT - far(d) * (l - LANE_OUT - 3); }
-  const t = a === b ? .5 : (x - a) / (b - a); return l + LANE_IN + (hi ? t : 1 - t) * (r - l - 2 * LANE_IN);
+// a lane's rail, in %: your usual score is always its middle, so all six ticks stand in one line; better is to the right. The way from it is drawn to scale
+// near the middle and gets slowly longer farther out, so nothing runs off. The segment is where the middle half of the earlier rounds fell. A score equal to one
+// end of it stands a little inside that end, because it is one of your usual scores; the first score past it stands clear outside
+const LANE_WAY = 46, LANE_ONE = 8, LANE_GAP = 5;
+// the numbers a lane compares, bigger = better: scores as printed, or N-Back's own order when more than one level is in play
+function laneNums(g, v, band) {
+  const all = [v, ...band], levels = new Set(all.map(Math.floor)).size > 1, hi = PROG_DIR(g) === "lo" ? -1 : 1;
+  const [x, a, b, m] = all.map(n => hi * (g.rank && levels ? g.rank(n) : vdShown(g, n))); return { x, m, lo: Math.min(a, b), hi: Math.max(a, b) };
 }
-// where the marker is on its rail: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
-const laneSide = (g, x, band) => { const [l, r] = laneSeg(g, band); return x > r ? 1 : x < l ? -1 : 0; };
+// where the segment and the marker of score v stand: { x, l, r }
+function lanePlace(g, v, band) {
+  const n = laneNums(g, v, band), w = Math.max(n.hi - n.lo, Math.abs(n.m) * .06, .1), at = y => 50 + LANE_WAY * (y - n.m) / (Math.abs(y - n.m) + w), l = Math.min(50 - LANE_ONE, at(n.lo)), r = Math.max(50 + LANE_ONE, at(n.hi)), x = at(n.x);
+  return { l, r, x: n.x === n.m ? 50 : n.x > n.hi ? Math.max(r + LANE_GAP, x) : n.x < n.lo ? Math.min(l - LANE_GAP, x) : Math.max(l + LANE_GAP, Math.min(r - LANE_GAP, x)) };
+}
+// where score v is: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
+const laneSide = (g, v, band) => { const n = laneNums(g, v, band); return n.x > n.hi ? 1 : n.x < n.lo ? -1 : 0; };
 // a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; past the range without it is "so far", because five rounds can do that by luck
 const laneWord = (r, side) => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["Down so far", "Usual", "Up so far"][side + 1];
 // what that means, in one sentence: said when a lane is opened. r = vdOf()

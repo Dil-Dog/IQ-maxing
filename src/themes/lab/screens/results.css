@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The bold look (v180): the results screen. Nothing you only read has a box: the ring and count, one verdict line, the usual-range
    picture, then what to do next. Red is the ring's line, or on a new best the whole disc; everything under it, Up next too,
-   is graphite, so the score leads. The range picture: results-range.css.
+   is graphite, so the score leads. The strip: results-range.css.
    A part of play.css, which lists it. The Six of six card: results-six.css. The markup is pages/games/results-page.js.
 */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage.result{all:unset;box-sizing:border-box;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:0 auto;text-align:center;color:var(--ink);animation:none!important}
@@ -55,8 +55,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rscore :is(b,span,
 @keyframes rbestt{from{color:var(--ink)}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rnext{background:var(--tile)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rnext>*{--red:var(--red-hi);--panel:var(--tile)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{position:relative}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urg{position:absolute;right:0;bottom:-4px;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;color:#11804B}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .urg{color:#2FBF7A}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urg{margin:-4px 0 -2px;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.02em;color:#11804B}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]) .urg{color:#2FBF7A}
 /* your best again: a second, thin ring */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--red);animation:rlevel .5s .95s var(--spring) backwards}
 @keyframes rlevel{from{opacity:0;transform:scale(.9)}}
@@ -72,7 +71,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]).kb .rnext:focus-visible{out
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{inset:-6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .rsay{margin-top:18px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin-top:14px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsub{margin-top:6px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{padding-top:8px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{margin-bottom:6px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .url{margin-top:4px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:84px;padding:10px 14px;margin-top:6px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext .gico{width:48px;height:48px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt{gap:4px;font-size:13px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnt b{font-size:20px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:48px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext .rkeys .btn{min-height:44px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage .scorewrap:has(~.rnorm){--rb:150px}
@@ -88,4 +86,4 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:72px}
 @include themes/lab/screens/results-best.css
 @include themes/lab/screens/results-day.css
 @include themes/lab/screens/results-six.css
-@include themes/lab/screens/results-bars.css
+@include themes/lab/screens/results-fit-lab.css

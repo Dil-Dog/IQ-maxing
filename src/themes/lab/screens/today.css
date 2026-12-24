@@ -52,7 +52,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk.done .pst{display:flex;align-items:
 html:not([data-skin="greek"]) .h2x .pk.done .pst em{min-width:0;white-space:nowrap}
 html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 11px/1 var(--f-body,inherit);color:var(--tile-muted)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto} /* the drawing runs off the top right, so its left corner is free */
+html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#17171B;color:#FFF}html[data-theme="dark"]:not([data-skin="greek"]) .h2x .pk .ok{background:#E4E4EA;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
 html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:12px;height:12px}
 html.lay-d:not([data-skin="greek"]) .h2x:has(.swarn) .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x:has(.swarn) .pk .pst em{font-size:22px}

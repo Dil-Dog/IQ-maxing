@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    One skill's page: its games as big rows. The whole row is one key that starts the game: its drawing, its name, how it is going and the best score.
    A game that clearly moved also shows its line of rounds with the usual range and the dates (round-trace.js).
-   Every other one has its last ten rounds small, on its usual range, and the two numbers that say so: "Now 15, usually 17".
+   Every other one has its last ten rounds small, on its usual range (one line under the rows says so), and the two numbers that say so: "Now 15, usually 17".
    Listed by games-list.js.
 */
 @include pages/games-list/round-trace.js
@@ -18,11 +18,11 @@ function skillRow(g) {
   const v = !s || r.rating ? null : vdOf(g, s), moved = v && (v.v === "up" || v.v === "down"), low = lowBetter(g);
   const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${laneWord(v)}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : v && v.v === "level" ? nowUsual(g, v) : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
   const lv = moved && g.id === "nback" && Math.floor(v.now) !== Math.floor(v.before);
-  const more = moved || r.rating ? `<span class="sktr">${moveTrace(g, s, { now: `<i>now</i>${s.rating ? "" : " " + rtNum(g, v.now, lv)}`, usual: moved ? "usually " + rtNum(g, v.before, lv) : "", dates: true })}${low ? `<small class="lowb">${low}</small>` : ""}</span>` : s ? lastTen(g, s) : "";
+  const more = moved || r.rating ? `<span class="sktr">${moveTrace(g, s, { now: s.rating ? "<i>now</i>" : `<i>last five</i> ${rtNum(g, v.now, lv)}`, usual: moved ? "usually " + rtNum(g, v.before, lv) : "", dates: true })}${low ? `<small class="lowb">${low}</small>` : ""}</span>` : s ? lastTen(g, s) : "";
   return `<button class="skrow${s ? "" : " empty"}${moved || r.rating ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}${PLAY_ARW}</b><small>${say}</small></span>${f.val ? `<span class="gv${g.name.length + f.val.length > 14 ? " long" : ""}"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 function skillPage(k) {
-  const c = catOf(k) || CATS[0], gs = GAMES.filter(g => g.cat === c.k), n = skillWeek(c.k);
+  const c = catOf(k) || CATS[0], gs = GAMES.filter(g => g.cat === c.k), n = skillWeek(c.k), rows = gs.map(skillRow).join("");
   return `<div class="gbar lhd"><button type="button" class="back" data-tab="games" aria-label="All games">←</button><h2>${c.name}</h2>${gearKey()}</div>${skillKeys("data-skill", c.k)}
-    <p class="sksub">${c.sub}<span>${n ? roundsTxt(n) : "No rounds"} this week</span></p><div class="rows sk n${gs.length}">${gs.map(skillRow).join("")}</div>`;
+    <p class="sksub">${c.sub}<span>${n ? roundsTxt(n) : "No rounds"} this week</span></p><div class="rows sk n${gs.length}">${rows}</div>${/class="ten"/.test(rows) ? `<p class="skkey"><i aria-hidden="true"></i>Small lines: your last ten rounds. Gray: your usual range</p>` : ""}`;
 }
