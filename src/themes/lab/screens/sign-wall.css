@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   Unscramble: the wall behind the sign, the light on it, and the words you solved.
+   The bricks are only seams; what shows them is light: a soft one round the sign, white as far as the word has come (--on, --lit), green over the whole
+   sign and down on the bench when it is right, red when it is not. Every solved word is a small green sign on the wall in a place of its own (four, two on a small
+   phone and on a computer; then the newest takes the place of the oldest), and --hung, 0 to 1, lets the room grow brighter with each. Set by pages/games/unscramble.js.
+   Light changes by opacity and transform only. Both looks; Greek repaints it in themes/greek/play-architrave.css. A part of sign.css, which lists it.
+*/
+.sign{--brick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 56'%3E%3Cg fill='%23000'%3E%3Cpath d='M58 1.500h52v25H58z' opacity='.16'/%3E%3Cpath d='M30 29.500h52v25H30z' opacity='.1'/%3E%3Cpath d='M0 0h112v3H0zM0 28h112v3H0zM0 3h3v25H0zM56 3h3v25h-3zM28 31h3v25h-3zM84 31h3v25h-3z' opacity='.62'/%3E%3C/g%3E%3Cpath d='M3 3.700h53M59 3.700h53M0 31.700h28M31 31.700h53M87 31.700h25' stroke='%23FFF' stroke-width='1.300' opacity='.13'/%3E%3C/svg%3E")}
+.sign-wall::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--bm);background:var(--brick) 50% 100%/112px 56px;-webkit-mask:linear-gradient(transparent,#000 110px);mask:linear-gradient(transparent,#000 110px)}
+.sign-glow,.sign-frame::before,.sign-done::before,.sign-bench::after{pointer-events:none;transition:opacity .16s}
+/* the light that is always there, round the sign */
+.sign-frame::before{content:"";position:absolute;z-index:-3;inset:calc(-1*min(150px,20cqh)) -70px -90px;background:radial-gradient(closest-side,rgba(214,216,235,.4),rgba(214,216,235,.2) 50%,transparent)}
+/* the light of the letters */
+.sign-glow{position:absolute;z-index:-2;inset:auto -14% calc(var(--gap) + var(--bm) + var(--lg) + var(--F)*.4 + var(--pad) - var(--gh)/2);--gh:calc(var(--F)*1.3 + 190px);height:var(--gh);background:radial-gradient(closest-side,rgba(var(--glow-c),.62),rgba(var(--glow-c),.28) 55%,rgba(var(--glow-c),0));opacity:calc(var(--on,0)*(.4 + .6*var(--lit,0)));transform:scaleX(calc(.35 + .65*var(--lit,0)));transform-origin:12% 50%;transition:opacity .16s,transform .16s}
+.sign:is([data-is="win"],[data-is="bad"]) .sign-glow{opacity:1;transform:none}
+.sign[data-is="win"]{--glow-c:var(--win-c,47,215,130)}.sign[data-is="bad"]{--glow-c:var(--bad-c,190,45,50)}.sign[data-is="skip"] .sign-glow{opacity:0}
+.sign-bench::after{content:"";position:absolute;inset:0 0 auto;height:min(60%,190px);opacity:0;background:linear-gradient(rgba(var(--spill,31,170,105),.5),rgba(var(--spill,31,170,105),.16) 45%,rgba(var(--spill,31,170,105),0))}
+.sign[data-is="win"] .sign-bench::after{opacity:1}
+/* ---- the words you solved ---- */
+.sign-done{--dh:38px;position:relative;flex:none;margin:clamp(6px,2.2cqh,17px) 12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,var(--dh));gap:10px}
+.sign .sign-done b:nth-child(1){grid-area:2/1}.sign .sign-done b:nth-child(2){grid-area:2/2}.sign .sign-done b:nth-child(3){grid-area:1/1}.sign .sign-done b:nth-child(4){grid-area:1/2}
+.sign .sign-done b{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;min-width:0;border-radius:8px;font:900 24px/1 var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:.01em;text-transform:uppercase;color:var(--dn1,#0B4A2D);background:var(--dn-bg,linear-gradient(#B9F5D5,#6FDDA6));box-shadow:var(--dn-sh,inset 0 0 0 3px #17784A,0 4px 0 #0A3220,0 12px 10px -2px rgba(0,0,0,.6))}
+/* the room, brighter with every word */
+.sign-done::before{content:"";position:absolute;z-index:-3;inset:-60px -40px -70px;opacity:var(--hung,0);background:radial-gradient(closest-side,rgba(var(--room-c,70,225,150),.42),rgba(var(--room-c,70,225,150),.18) 60%,transparent)}
+@media (max-height:760px),(min-width:700px){.sign-done{grid-template-rows:var(--dh)}.sign .sign-done b:nth-child(1){grid-area:1/1}.sign .sign-done b:nth-child(2){grid-area:1/2}}
+@media (max-width:699px) and (max-height:620px){.sign{--pad:6px}.sign-done{--dh:26px;margin:8px 12px 10px}.sign .sign-done b{font-size:18px;border-radius:6px}}
+@media (min-width:700px){.sign{--dh:32px;--wh:50%;--gap:16px}}
+@media (prefers-reduced-motion:reduce){.sign-glow,.sign-frame::before,.sign-done::before,.sign-bench::after{transition:none}}

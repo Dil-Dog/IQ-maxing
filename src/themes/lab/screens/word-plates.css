@@ -67,4 +67,5 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:3px;padding:
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:350px}}
 @media (prefers-reduced-motion:reduce){.wlk>i,.wlk>i::after,.vq .vp>:is(.w,.wlk){transition:none}}
+@include themes/lab/screens/answer-plate.css
 @include themes/lab/screens/word-rail.css
