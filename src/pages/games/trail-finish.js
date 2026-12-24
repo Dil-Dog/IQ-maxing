@@ -1,0 +1,27 @@
+/* ABOUT THIS FILE
+   Trail solved: the rope pulls tight, from the last number back to the 1. A tight rope is thinner, its strands are stretched and it lies closer to the board; every number
+   gives a little as the pull goes through it, and the empty spool makes one last turn. trailPull(tb, svg, stage, ln, path, num) does it, in about half a second, before the results come.
+   With reduced motion the rope is simply tight. Listed by trail.js. Looks: themes/lab/screens/trail-look.css (.trtight).
+*/
+// the part of a line from s0 to s1; at() still reads the whole line, so the strands run on over the place where it is cut
+function trailPart(ln, s0, s1) {
+  const p = s => ln.at(s).slice(0, 2).map(v => v.toFixed(1)).join(" "); let d = "M" + p(s0);
+  for (let s = s0 + 9; s < s1; s += 9) d += "L" + p(s);
+  return { L: ln.L, at: ln.at, from: s0 && s0 - 46, to: s1, d: d + "L" + p(s1) };
+}
+function trailPull(tb, svg, stage, ln, path, num) {
+  const PITCH = 23, tight = s0 => `<g class="trtight">${trailRope(trailPart(ln, s0, ln.L), PITCH, 52, 17)}</g>`;
+  if (!FX.ok()) { svg.innerHTML = tight(0); return; }
+  const T0 = 40, T = 500, t0 = performance.now(), ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+  const frame = () => {
+    if (!svg.isConnected) return; const t = Math.max(0, Math.min(1, (performance.now() - t0 - T0) / T)), s = Math.floor(ln.L * (1 - ease(t)) / PITCH) * PITCH;
+    svg.innerHTML = (s < ln.L - 1 ? tight(s) : "") + (s > 1 ? `<g class="trslack">${trailRope(trailPart(ln, 0, s))}</g>` : ""); if (t < 1) requestAnimationFrame(frame);
+  };
+  frame();
+  path.forEach((c, k) => { // the time the pull reaches this number: ease() turned round
+    if (!num[c]) return; const e = 1 - k / (path.length - 1), at = e < .5 ? Math.sqrt(e / 2) : 1 - Math.sqrt((1 - e) / 2), [, , u, v] = ln.at(k / (path.length - 1) * ln.L);
+    FX.a($(`.cell[data-i="${c}"] .num`, tb), [{ transform: "none" }, { transform: `translate(${u * 6}px,${v * 6}px) scale(.95)`, offset: .4 }, { transform: "none" }], { duration: 220, delay: T0 + at * T - 40, easing: "ease-out" });
+  });
+  const w = $(".tspturn", stage), a = w && parseFloat((w.style.transform.match(/-?[\d.]+/) || [0])[0]);
+  if (w) FX.a(w, [{ transform: `rotate(${a}deg)` }, { transform: `rotate(${a - 432}deg)` }], { duration: 640, easing: "cubic-bezier(.3,.3,.3,1)" });
+}
