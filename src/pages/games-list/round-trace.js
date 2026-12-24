@@ -5,6 +5,7 @@
    Its older part is thin and fades, its last five rounds are thick, and it ends in the one dot, in the accent (on the results screen the last step is in the accent too). It goes through every point and never swings past one, so no peak is invented.
      Echo Grid and Digit Span count a few whole squares and digits, so their line goes in steps from whole score to whole score: a curve between 6 and 7 would be invented.
      traceLine(pts, from, step) the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on; step = in steps
+     lastFive(g, s, { usual, top, best }) those few-scores games, and any game whose last five are all the same: no chart but the five rounds themselves, five steps as high as their scores, with the score on them
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
      moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
@@ -42,6 +43,16 @@ function traceLine(pts, from, step) {
   if (pts.length < 2) return "";
   const id = "trf" + traceN++, cut = step ? [] : traceWay(pts).split("C"), [x, y] = pts[from], old = step ? stepWay(pts.slice(0, from + 1)) : cut.slice(0, from + 1).join("C"), new5 = step ? stepWay(pts.slice(from)) : `M${x.toFixed(1)} ${y.toFixed(1)}C${cut.slice(from + 1).join("C")}`;
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${Math.max(x, 1).toFixed(1)}" y1="0" y2="0"><stop stop-opacity=".12"/><stop offset=".6" stop-opacity="1"/></linearGradient></defs>${from ? `<path class="ln" stroke="url(#${id})" d="${old}" vector-effect="non-scaling-stroke"/>` : ""}<path class="l5" d="${new5}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const fiveOf = s => s.hist.filter(e => !e[2]).slice(-VD_RECENT).map(e => e[1]);
+const fiveSame = s => { const v = fiveOf(s); return v.length === VD_RECENT && v.every(x => x === v[0]); };
+const asFive = (g, s) => !s.rating && fiveOf(s).length === VD_RECENT && (g.id === "sequence" || g.id === "span" || fiveSame(s) && rtNum(g, fiveOf(s)[0]).length < 4);
+function lastFive(g, s, { usual, top, best }) {
+  const lo = PROG_DIR(g) === "lo", v = fiveOf(s), band = usual && vdBand(g, s), all = v.concat(band ? band[2] : [], top ?? []), a = Math.min(...all), b = Math.max(...all);
+  const Y = x => 3 + (lo ? x - a : b - x) / (b - a || 1) * 60, f = x => x.toFixed(1), same = band && top != null && rtNum(g, top) === rtNum(g, band[2]); // the lowest step still has room for its number
+  let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 30) { by = Math.max(4, by - 8); uy = by + 35; }
+  const lab = Math.max(70, 10 + Math.round(6.5 * Math.max(usual ? usual.length : 0, (best || "").length)));
+  return `<span class="mvt mvb mv5" style="--lab:${lab}px"><span class="mtp">${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map(x => `<i class="st" style="top:${f(Y(x))}%">${rtNum(g, x)}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${usual}</small>` : ""}</span>`;
 }
 function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", low: small }) {
   const lo = PROG_DIR(g) === "lo", full = vdBand(g, s), band = small && full ? full.map(() => full[2]) : full, all = band ? vdRounds(s) : s.hist.filter(e => s.rating || !e[2]), skip = s.rating || all.length < VD_RECENT + 3 ? 0 : VD_RECENT - 1;
