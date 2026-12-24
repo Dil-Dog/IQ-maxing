@@ -42,6 +42,6 @@ html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n
 html[data-scr="game"]:not([data-skin="greek"]):not([data-x]):not(#m) .stage .inkbox::before{background:none!important;box-shadow:none!important}
 /* the answered word on its way out, behind the next one (pages/games/ink/ink-away.js) */
 .igone{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}.igone>svg:first-child{position:absolute;overflow:visible;fill:currentColor}
-.igone :is(.ilet,.ispl,.iwipe){transform-box:fill-box;transform-origin:50% 100%}.igone .ismear{transform-box:fill-box;transform-origin:0 50%}
+.igone :is(.ilet,.ispl,.iwipe){transform-box:fill-box;transform-origin:50% 100%}.igone .ismear{transform-box:fill-box;transform-origin:0 50%}.igone .idark{fill:color-mix(in srgb,currentColor 62%,#000)}.igone .ishine{fill:none;stroke:#FFF;stroke-opacity:.7;stroke-width:2;stroke-linecap:round}
 /* the thread that still joins the longest drip to the pool */
 .irun{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0}

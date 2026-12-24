@@ -36,7 +36,7 @@ G({
       const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
       const right = b.dataset.c === cur; clean(); clearTimeout(dry);
       if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b); rts.push(performance.now() - shownAt); }
-      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, b.parentNode).classList.add("inkans"); dry = setTimeout(clean, 320); }
+      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, b.parentNode).classList.add("inkans"); dry = setTimeout(clean, 250); }
       is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right));
     };
     ctx.iv(() => { left--; roundClock(stage, left, 45); if (left <= 0) { const avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0; ctx.done(pts, `${ok} right, ${bad} wrong · best streak ${combo.best} · ${avg} ms average`); } }, 1000);

@@ -3,9 +3,9 @@
    answered (.cpv in code-belt.css) is built the same way: symbol above, digit on the foot.
    --kc-n: the height of the foot against the symbol. Greek's colors: themes/greek/play-crafts.css. Listed by code-belt.css.
 */
-html .cboard>.ckey{flex:0 0 var(--kh,49%);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
+html .cboard>.ckey{flex:0 0 var(--kh,45%);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
 html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:80%;max-width:52px;max-height:88%;overflow:visible;stroke-width:4.2;color:var(--up-ink)}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:74%;max-width:52px;max-height:88%;overflow:visible;stroke-width:4.2;color:var(--up-ink)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:30px;line-height:1;color:var(--up-ink)!important;background:none}
 html .ckey .kc.flash{animation:none}
 /* no lines between the columns: every other one is a tone darker, from the symbol down to its digit */
