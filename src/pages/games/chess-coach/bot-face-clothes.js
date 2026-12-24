@@ -16,7 +16,7 @@ function ccFaceDressed(L, G, id) {
   const fold = `<path fill="none" ${soft} stroke="var(--c2)" stroke-width="1" stroke-linecap="round" d="M${cx - 15} 65 q-.4 -5 1.6 -8 M${cx + 15} 65 q.4 -5 -1.6 -8"/>`;
   let s = `<path fill="var(--s1)" d="M${cx - nw + .4} ${B - 12} H${cx + nw - .4} L${cx + nw + 1.6} ${sy + 1} L${cx + 3} ${sy + 9} H${cx - 3} L${cx - nw - 1.6} ${sy + 1}Z"/><path fill="var(--s2)" ${soft} d="M${cx + 1.6} ${B} H${cx + nw} L${cx + nw + 1.6} ${sy + 1} L${cx + 3} ${sy + 9} H${cx}Z"/><path fill="var(--s3)" ${soft} d="M${cx - nw + .2} ${B - 8} H${cx + nw - .2} L${cx + nw + .6} ${B + 3.6} Q${cx} ${B + 6.2} ${cx - nw + .2} ${B + .8}Z"/>`;
   if (W === "hood") {
-    s = `<path fill="var(--c2)" d="M${cx - 16} ${sy + 5} C${cx - 17.5} ${sy - 7} ${cx - 10} ${sy - 11} ${cx} ${sy - 11} C${cx + 10} ${sy - 11} ${cx + 17.5} ${sy - 7} ${cx + 16} ${sy + 5}Z"/>` + s
+    s = (L.hood ? ccFaceHoodUp(G, id, sy) : `<path fill="var(--c2)" d="M${cx - 16} ${sy + 5} C${cx - 17.5} ${sy - 7} ${cx - 10} ${sy - 11} ${cx} ${sy - 11} C${cx + 10} ${sy - 11} ${cx + 17.5} ${sy - 7} ${cx + 16} ${sy + 5}Z"/>`) + s
       + `${ccFaceCut(id, "w", shape, "c")}${lit}${fold}` + [-1, 1].map(k => `<path fill="${red === "lining" ? "currentColor" : "var(--c1)"}" d="M${cx + k * (nw + 1.4)} ${sy - 4} C${cx + k * (nw + 1)} ${sy + 1} ${cx + k * 3} ${sy + 4.6} ${cx} ${sy + 6.6} L${cx} ${sy + 9} C${cx + k * 6} ${sy + 7} ${cx + k * 11.4} ${sy + 4} ${cx + k * 12} ${sy - 3.4}Z"/><path fill="var(--c2)" fill-opacity=".7" ${soft} transform="translate(.2 1.3)" d="M${cx + k * 9.4} ${sy - 5.6} C${cx + k * 9.4} ${sy + 1} ${cx + k * 4} ${sy + 5} ${cx} ${sy + 7.4} L${cx} ${sy + 11.4} C${cx + k * 8} ${sy + 9} ${cx + k * 15.4} ${sy + 4} ${cx + k * 14.6} ${sy - 3}Z"/><path fill="url(#${id}f)" d="M${cx + k * 9.4} ${sy - 5.6} C${cx + k * 9.4} ${sy + 1} ${cx + k * 4} ${sy + 5} ${cx} ${sy + 7.4} L${cx} ${sy + 11.4} C${cx + k * 8} ${sy + 9} ${cx + k * 15.4} ${sy + 4} ${cx + k * 14.6} ${sy - 3}Z"/>`).join("");
     const cord = red === "cords" ? "currentColor" : "#D9D9DF";
     return s + `<path fill="none" stroke="var(--c2)" stroke-width="1.9" stroke-linecap="round" opacity=".55" transform="translate(.3 .7)" d="M${cx - 4.6} ${sy + 8.4} v6.4 M${cx + 4.6} ${sy + 8.4} v5"/><path fill="none" stroke="${cord}" stroke-width="1.7" stroke-linecap="round" d="M${cx - 4.6} ${sy + 8.4} v6.4 M${cx + 4.6} ${sy + 8.4} v5"/>`;
@@ -32,4 +32,16 @@ function ccFaceDressed(L, G, id) {
   else s += `<path fill="none" stroke="var(--c0)" stroke-width="1.5" d="M${cx - nw - .2} ${sy - 1.4} Q${cx - nw * .8} ${sy + neckline - .4} ${cx} ${sy + neckline + .5} Q${cx + nw * .8} ${sy + neckline - .4} ${cx + nw + .2} ${sy - 1.4}"/>`;
   if (red === "pin") s += `<circle fill="#000" opacity=".35" cx="${cx + 10.6}" cy="${sy + 7.4}" r="2.4"/><circle fill="currentColor" cx="${cx + 10.6}" cy="${sy + 6.6}" r="2.4"/><path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".7" stroke-linecap="round" d="M${cx + 9.4} ${sy + 5.5} a1.8 1.8 0 0 1 2.4 0"/>`;
   return s;
+}
+// a hood worn up: cloth round the whole head, dark inside
+function ccFaceHoodUp({ cx, w, T, ey }, id, sy) {
+  const ring = (o, t) => `M${cx - w - o * .7} ${sy + 5} C${cx - w - o * 1.7} ${ey + 4} ${cx - w - o} ${T + 3 - t} ${cx} ${T - t} C${cx + w + o} ${T + 3 - t} ${cx + w + o * 1.7} ${ey + 4} ${cx + w + o * .7} ${sy + 5}Z`;
+  return ccFaceCut(id, "u", ring(6.4, 8), "c") + `<path fill="var(--c2)" d="${ring(3.4, 4.6)}"/><path fill="#000" opacity=".25" d="${ring(2.2, 3.4)}"/>`;
+}
+// a knitted cap over the hair, with its edge folded up
+function ccFaceKnit({ cx, w, T, ey, hy }, id) {
+  const y = hy - .4, a = cx - w - 1.6, z = cx + w + 1.6, dome = `M${a} ${y} C${a - .6} ${T - 1} ${cx - 8} ${T - 6.4} ${cx} ${T - 6.4} C${cx + 8} ${T - 6.4} ${z + .6} ${T - 1} ${z} ${y}Z`;
+  const fold = `M${a - .5} ${y - 2.6} Q${cx} ${y - 6.4} ${z + .5} ${y - 2.6} L${z + .3} ${y + 3.2} Q${cx} ${y - .8} ${a - .3} ${y + 3.2}Z`;
+  const ribs = [-12, -8, -4, 0, 4, 8, 12].map(k => `M${cx + k} ${y - 5 + k * k * .017} l${k * .03} 4.6`).join(" ");
+  return `<path fill="#000" opacity=".28" d="M${a} ${y + 3.2} Q${cx} ${y - .6} ${z} ${y + 3.2} Q${cx} ${y + 1.6} ${a} ${y + 3.2}Z"/>` + ccFaceCut(id, "n", dome, "c") + ccFaceLit(id, dome, "n") + ccFaceCut(id, "v", fold, "c") + `<path fill="none" stroke="var(--c2)" stroke-width=".9" stroke-linecap="round" opacity=".75" d="${ribs}"/>` + ccFaceLit(id, fold, "v");
 }

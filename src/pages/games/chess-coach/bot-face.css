@@ -6,6 +6,10 @@
 .ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%}
 .bface{display:block;color:var(--red);--d0:#B9B9C4;--d1:#5E5E6A}
 html[data-theme="dark"] .bface{--d0:#80808D;--d1:#33333C}
+/* the disc has three tones, so nine faces in a tray are not one picture nine times */
+.bface.d1{--d0:#E4E4EA;--d1:#9A9AA6}.bface.d2{--d0:#74747F;--d1:#2E2E36}
+html[data-theme="dark"] .bface.d1{--d0:#A9A9B5;--d1:#565661}html[data-theme="dark"] .bface.d2{--d0:#5A5A66;--d1:#1F1F25}
+html[data-skin="greek"] .bface.d1{--d0:#C3D0DD;--d1:#7389A0}html[data-skin="greek"] .bface.d2{--d0:#5B7088;--d1:#24303D}
 html[data-skin="greek"] .bface{color:#E0A93E;--eye:#2B3440;--d0:#7C8FA6;--d1:#3C4A5B;--s0:#FFFDF6!important;--s1:#EFE8DA!important;--s2:#C3B69D!important;--s3:#85775F!important;--h0:#C99C62!important;--h1:#96683A!important;--h2:#573A1E!important;--c0:#8295AB!important;--c1:#566980!important;--c2:#2F3B49!important}
 html[data-skin="greek"] .bface.hd{--h0:#66788C!important;--h1:#36424F!important;--h2:#1D252E!important}
 html[data-skin="greek"] .bface.hg{--h0:#F6F0E3!important;--h1:#CFC5B1!important;--h2:#998C74!important}

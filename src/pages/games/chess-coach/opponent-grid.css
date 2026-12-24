@@ -10,6 +10,7 @@
 .cspick b{font-size:15px;line-height:1.1;color:var(--ink);font-weight:600}
 .cspick em{font-style:normal;font-size:13px;line-height:1.1;color:var(--muted);font-variant-numeric:tabular-nums}
 .cspick[aria-pressed="true"]{--ink:#F4F4F6;--muted:#C9C9D1;background:var(--opp-bg,linear-gradient(#34343C,#1D1D22));box-shadow:var(--opp-sh,inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #FFF,0 3px 5px -1px rgba(23,23,40,.35))}
+.cspick[aria-pressed="true"] em{color:#E4E4EA!important;font-weight:600}
 .cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px #1D1D22,0 0 0 5px var(--red-hi,var(--red))}
 html[data-theme="dark"] .cspicks{--opp-bg:linear-gradient(#4A4A55,#383841);--opp-sh:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #050507}
 html[data-skin="greek"] .cspicks{--opp-bg:#34465A;--opp-sh:inset 0 2px 0 #5B6F82,0 2px 0 #1C252E}

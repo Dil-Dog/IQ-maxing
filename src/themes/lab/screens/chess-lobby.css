@@ -6,7 +6,7 @@
 html:not([data-skin="greek"]) .cshero{position:relative;display:flex;align-items:stretch;flex:1 1 184px;min-height:184px;max-height:420px;padding:16px;overflow:hidden}
 html:not([data-skin="greek"]) .cshero-t{position:relative;z-index:1;display:flex;flex-direction:column;width:54%;min-width:0}
 html:not([data-skin="greek"]) .cshero .csname{font-size:34px}
-html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-width:146px;color:var(--ink);font-size:15px;line-height:1.35;text-wrap:balance}
+html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-width:166px;color:var(--ink);font-size:15px;line-height:1.35;text-wrap:balance}
 /* a game waiting above: the stage gives it the room */
 html:not([data-skin="greek"]) .csnote~.cshero{flex:0 0 152px;min-height:152px}
 html:not([data-skin="greek"]) .csnote~.cshero p{font-size:13px;max-width:188px}
