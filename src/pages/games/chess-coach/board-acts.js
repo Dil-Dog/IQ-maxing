@@ -3,8 +3,8 @@
    a check is drawn from the piece that gives it; the squares the coach names are ringed the moment he says them; before a mistake counts, the answer to it is
    played out on the board. A part of board-drawing.js. Looks: themes/lab/screens/chess-acts.css. With reduced motion only the still parts are shown.
 */
-// one move, just drawn on bd. m: the move as chess.js gives it, game: the position after it
-function ccMoveFx(bd, m, ctx, game) {
+// one move, just drawn on bd. m: the move as chess.js gives it, game: the position after it, won: a mate is good news for you (a green wave), or not (a red one)
+function ccMoveFx(bd, m, ctx, game, won = true) {
   const a = bd.querySelector(`[data-sq="${m.from}"]`), b = bd.querySelector(`[data-sq="${m.to}"]`), pc = b && b.querySelector(".pc"); if (!a || !pc) return;
   const from = `translate(${a.offsetLeft - b.offsetLeft}px,${a.offsetTop - b.offsetTop}px)`; SFX.p(m.captured ? "mate.capture" : "mate.move");
   // a piece that takes comes down from above and the board feels it
@@ -12,7 +12,7 @@ function ccMoveFx(bd, m, ctx, game) {
   if (m.captured) { ccKnockOff(bd, m, a, b); FX.a(bd.closest(".ccbwrap") || bd, [{ transform: "none" }, { transform: "translateY(3px)", offset: 0.35 }, { transform: "none" }], { duration: 190, delay: ccNoSlide ? 0 : 190 }); }
   if (game.in_checkmate()) {
     SFX.p("mate.mate");
-    ctx.t(() => { const k = bd.querySelector(".pc.mated"), sq = k && k.parentElement; if (sq) FX.wave($$(".sq", bd), sq, 30, FX.tint(FX.RED, 0.35), { duration: 520 }); }, 240);
+    ctx.t(() => { const k = bd.querySelector(".pc.mated"), sq = k && k.parentElement; if (sq) FX.wave($$(".sq", bd), sq, 30, FX.tint(won ? FX.GOOD : FX.RED, 0.35), { duration: 520 }); }, 240);
   } else if (game.in_check()) {
     SFX.p("mate.check");
     // the arrow shoots out as the piece arrives, then the king starts back from it

@@ -16,7 +16,7 @@
         finish(side === you ? "loss" : "win", side === you ? "You ran out of time" : `${bot.name} ran out of time`);
       }
       function finish(res, why) {
-        if (over) return; over = true; locked = true; if (res !== "draw") fell = res === "win" ? them : you; draw();
+        if (over) return; over = true; locked = true; if (res !== "draw") fell = res === "win" ? them : you; txt.dataset.quiet = why; say(""); draw(); // his box says how it ended until the result covers it (not spoken)
         if (G0.ranked) {
           const rec = finishR(G0, bot, game, res, why, you);
           if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");

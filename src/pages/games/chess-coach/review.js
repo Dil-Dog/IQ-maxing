@@ -141,7 +141,7 @@
         const bestDiff = at >= 0 && R.best[at] && R.best[at] !== uci && k !== "book";
         const arrows = bestDiff && !quick ? [{ f: R.best[at].slice(0, 2), t: R.best[at].slice(2, 4), c: "var(--good)" }] : [];
         ccBoard(bd, gpos, you === "b", uci ? { from: uci.slice(0, 2), to: uci.slice(2, 4) } : null, arrows, uci && !quick ? { sq: uci.slice(2, 4), k } : null);
-        if (anim && uci && !back) { ccMoveFx(bd, new Chess(fens[at]).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }), ctx, gpos); }
+        if (anim && uci && !back) { ccMoveFx(bd, new Chess(fens[at]).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }), ctx, gpos, who[at] === you); }
         $("#rvbar", stage).style.width = ccWin(ccCp(you === "w" ? ev : -ev)) + "%"; $("#rvwords", stage).textContent = rvWords(you === "w" ? ev : -ev, bot.name);
         $("#rvnext", stage).innerHTML = rvNextKey(at < 0, quick, at >= n - 1); $(".cc-step", stage).classList.remove("try");
         const rv = $("#ccrv", stage); rv.className = "ccoach rv" + (quick ? " quick" : "") + (at < 0 ? " st" : "");

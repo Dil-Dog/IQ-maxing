@@ -98,7 +98,7 @@ html[data-skin] :is(.cc,.stage>.board) .sq .coord{color:#2A2419}
 .ccoach{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:56px}
 .ccoach .ctxt{flex:1;min-width:0}
 .ccoach p{margin:0;font-size:14px;line-height:1.45}
-.ccoach p:empty::before{content:"Coach is watching.";color:var(--muted)}
+.ccoach p:empty::before{content:"Coach is watching.";color:var(--muted)}.ccoach p[data-quiet]:empty::before{content:attr(data-quiet);color:inherit!important}
 .ccoach .row{justify-content:flex-start;margin-top:8px}
 .ccoach .row:empty{display:none}
 .ccbtns{gap:12px}

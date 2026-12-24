@@ -54,7 +54,7 @@
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
         }
         bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game), flip); ccNamedRings(bd, named); caps();
-        if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game); }
+        if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game, last.color === you); }
         moveList(); clocks(); turnTag();
       }
       function caps() {
@@ -62,8 +62,8 @@
         for (const row of game.board()) for (const p of row) if (p && p.type !== "k") have[p.color][p.type]++;
         const lostBy = (c, kinds) => [...kinds].flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
         const m = ccMat(game), diff = m.w - m.b;
-        const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns. None yet: which side this is
-          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, rows = ["qrbn", "p"].map(k => lostBy(o, k)).filter(r => r.length);
+        const show = (c, el) => { // the pieces this player took, in one row while they are few, then in two: the big ones, then the pawns. None yet: which side this is
+          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, few = lostBy(o, "qrbnp"), rows = (few.length < 6 ? [few] : ["qrbn", "p"].map(k => lostBy(o, k))).filter(r => r.length);
           $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i data-p="${o + t}"${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
         };
         show(you, "#capM"); show(them, "#capT");
@@ -71,7 +71,7 @@
       function moveList() {
         const h = game.history(); let s = "";
         for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${[h[i], h[i + 1]].map((m, k) => m ? `<i${i + k === h.length - 1 ? ` class="now"` : ""}>${m}</i>` : "").join(" ")}</span>`;
-        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !h.length); el.scrollLeft = el.scrollWidth; el.scrollTop = el.scrollHeight;
+        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !h.length); lastMoves(el);
       }
       // whose move it is, said beside that player (with a clock, the running clock says it)
       function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? game.in_check() ? "You're in check" : "Your move" : ""; $("#trM", stage).classList.toggle("chk", t === you && game.in_check()); $("#trT", stage).textContent = t === them ? "Thinking" : ""; }
@@ -164,7 +164,7 @@
       }
       async function userMove(from, to, pr) {
         const before = game.fen(), m = game.move({ from, to, promotion: pr || "q" }); if (!m) return;
-        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = "";
+        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = ""; say(""); // what he said was about the move before
         if (clockOn && G0.moves.length) G0.clock[you] += G0.clock.inc; save(); draw();
         if (checkEnd()) return;
         locked = true; const my = ++step, moved = () => !live() || over || step !== my; // moved: this move was taken back meanwhile
@@ -280,7 +280,7 @@
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       lastMove(); draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (game.in_check() ? "" : turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();
