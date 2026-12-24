@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The bold look, results: this round against your usual and your best (usualStrip() in pages/games/results-strip.js): one line over your usual range,
-   your best a level line, this round the accent stroke with its dot at the end; after a new best the ground won is green, its gain the biggest thing there. The line runs from edge to edge; the gap to your best has a column of its own on the right (--rg wide). Lays out both looks (:not([data-x]) only keeps the weight of the rule);
+   your best a level line, this round the accent stroke with its dot at the end; after a new best the ground won is green, its gain the biggest thing there. The line runs from edge to edge; on any other round the names "best" and "usual" have a column of their own on the right (--rg wide). Lays out both looks (:not([data-x]) only keeps the weight of the rule);
    Greek adds its own stone and letters in themes/greek/results.css. A part of results.css, which lists it.
    It is made like the dial above it: a strip cut into the page (--rswell), your usual range milled a little deeper into it, your best a scribed line, this round a metal bead.
 */
@@ -25,19 +25,19 @@ html.lay-d[data-scr="game"]:not([data-x]) .rspo.thin{left:-8px}
 @keyframes rspo{from{transform:scaleY(0)}}
 html.lay-d[data-scr="game"]:not([data-x]) .urng .urg{position:absolute;left:14px;margin:0;translate:0 -50%;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:min(38px,calc(120px/(var(--n)*.8)));line-height:.8;letter-spacing:-.03em;color:var(--rsgain)}
 html.lay-d[data-scr="game"]:not([data-x]) .urng .urg small{margin-left:5px;font:600 15px/16px var(--f-body);letter-spacing:0}
-/* a round under your best: the bracket from your best down to the bead, and the gap beside it */
-html.lay-d[data-scr="game"]:not([data-x]) .rsgap.rsgap{--rg:94px}
-html.lay-d[data-scr="game"]:not([data-x]) .rsgap :is(.rsbl,.rsu){right:-20px}
-html.lay-d[data-scr="game"]:not([data-x]) .rsdm{left:calc(100% + 14px);box-sizing:border-box;width:7px;margin-top:-1px;border:2px solid var(--ink);border-left:0;min-height:2px;animation:up .3s 1.1s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-x]) .urng.rsgap .urg{left:auto;right:0;width:calc(var(--rg) - 28px);font-size:20px;text-align:left;color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-x]) .urng.rsgap .urg small{display:block;width:min-content;min-width:60px;margin:5px 0 0;font:400 13px/15px var(--f-body);white-space:normal;color:var(--rsword)}
+/* a round under your best: a column on the right for the two names, inside the picture */
+html.lay-d[data-scr="game"]:not([data-x]) .rsord{--rg:112px}
+html.lay-d[data-scr="game"]:not([data-x]) .rsord :is(.rsw,.rsus){left:auto;right:0;box-sizing:border-box;width:calc(var(--rg) - 19px);text-align:left}
+html.lay-d[data-scr="game"]:not([data-x]) .rsus{position:absolute;top:clamp(var(--un) + 4px,var(--at) - 18px,100% - 34px);white-space:nowrap;font-size:13px;line-height:15px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .rsus strong{display:block;margin-top:2px;font:900 min(20px,calc(84px/(var(--c)*.72)))/18px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em}html.lay-d[data-scr="game"]:not([data-x]) .rsus strong.two{margin:0;font:700 13px/15px var(--f-body);letter-spacing:0}
+html.lay-d[data-scr="game"]:not([data-x]) .rsord .rsl{padding-right:calc(var(--rg) - 14px)}
 /* a new best: the gain is as tall as the green allows */
 html.lay-d[data-scr="game"]:not([data-x]) .rsb{container-type:size}html.lay-d[data-scr="game"]:not([data-x]) .rsup:not(.rsthin) .urg{font-size:clamp(20px,calc(var(--fh)*1.05cqh),38px)}html.lay-d[data-scr="game"]:not([data-x]) .rsup:not(.rsthin) .urg small{display:inline}
 /* a new best so close to the old one that the gain finds no room on the green: it stands before it */
 html.lay-d[data-scr="game"]:not([data-x]) .rsthin.rsthin{--gut:112px}html.lay-d[data-scr="game"]:not([data-x]) .rsthin .rsbl{left:-8px}
 /* the word over your best */
 html.lay-d[data-scr="game"]:not([data-x]) .rsw{position:absolute;left:10px;translate:0 calc(-100% - 2px);white-space:nowrap;font-size:13px;line-height:16px;font-weight:600;color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-x]) :is(.rsw,.rsk) b{font-weight:400;color:var(--rsword,var(--muted))}
+html.lay-d[data-scr="game"]:not([data-x]) :is(.rsw,.rsk,.rsus) b{font-weight:400;color:var(--rsword,var(--muted))}
 /* the row under it: when, your usual range with a piece of the band as its key, now */
 html.lay-d[data-scr="game"]:not([data-x]) .rsl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html.lay-d[data-scr="game"]:not([data-x]) .rsl .rsk{color:var(--ink);font-size:15px;font-weight:600}
@@ -45,6 +45,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .rsk strong{margin-left:2px;font:900 2
 html.lay-d[data-scr="game"]:not([data-x]) .rsk::before{content:"";display:inline-block;width:18px;height:10px;margin-right:7px;border-radius:2px;background:linear-gradient(var(--rsband),var(--rsband)),var(--rsflat);box-shadow:var(--rscut)}
 html.lay-d[data-scr="game"]:not([data-x]) .rsl span:last-child{color:var(--ink);font-weight:600}
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .urng{--sh:64px;max-height:none}html.lay-d[data-scr="game"]:not([data-x]) .rsl{margin-top:9px}}
-@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-x]) .rsl{display:none}html.lay-d[data-scr="game"]:not([data-x]) .urng .urg{font-size:min(26px,calc(120px/(var(--n)*.8)))}html.lay-d[data-scr="game"]:not([data-x]) .urng.rsgap .urg{font-size:18px}}
+@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-x]) .rsl{display:none}html.lay-d[data-scr="game"]:not([data-x]) .urng .urg{font-size:min(26px,calc(120px/(var(--n)*.8)))}html.lay-d[data-scr="game"]:not([data-x]) .rsus{top:clamp(var(--un) + 2px,var(--at) - 9px,100% - 18px)}html.lay-d[data-scr="game"]:not([data-x]) .rsus strong:not(.two){display:inline;margin-left:5px;font-size:14px}}
 /* a round that is no best leaves the accent to the ring: Up next is graphite, its white arrow is the key */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix){background:linear-gradient(#2C2C33,#1B1B20);box-shadow:var(--low-sh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix)>*{--red:var(--red-hi);--panel:var(--tile)}

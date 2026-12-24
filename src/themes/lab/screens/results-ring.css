@@ -20,7 +20,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:va
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial{display:block;animation:up .5s .55s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial path{fill:none;stroke:var(--muted);stroke-width:.5;opacity:.55}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dbd{stroke:var(--ink);stroke-width:.8;opacity:.8}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:500 5.2px var(--f-body);fill:var(--muted)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut tspan{font-weight:700;fill:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:700 5.6px var(--f-body);fill:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .sring .dial{display:none}
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{display:none}}
 /* with more to say below, or dots flying off, the dial is a little smaller */

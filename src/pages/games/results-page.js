@@ -35,7 +35,7 @@ function earlyLine(g, prev, score, best) {
   const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
 }
 // an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
-// how far your best is then stands in the picture under it (results-strip.js)
+// your best then stands on the picture under it (results-strip.js)
 function placeLine(g, prev, score, verdict) {
   const last = prev.slice(-UR_WIN), n = last.length, won = v => betterScore(g.id, score, v, g.dir), beat = last.filter(won).length, back = last.slice().reverse(), run = back.findIndex(v => !won(v));
   if (beat > n / 2) return [`Better than ${beat}`, `of your last ${n}`];
@@ -44,15 +44,14 @@ function placeLine(g, prev, score, verdict) {
   return verdict ? null : ["In your", "usual range"];
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
-function usualRange(g, past, now, old, best) { // gap = "8": how far this round is from your best, for the picture
-  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now), off = old == null && gapOf(g, best, now), gap = off;
-  const told = old == null && bestOnDial(g, now, best);
-  if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { told, old, gain, gap: earlyLine(g, prev, now, best).endsWith("from your best") ? "" : gap, best }) : "" }; // before there is a range: the rounds alone
+function usualRange(g, past, now, old, best) {
+  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now);
+  if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, best }) : "" }; // before there is a range: the rounds alone
   // a range of whole scores where a game has only a few (Digit Span's 5, 6, 7), else to the half
   const fine = g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
   const cut = p => { const v = urCut(prev, p); return fine ? v : few ? Math.round(v) : Math.round(v * 2) / 2; }, a = cut(.25), b = cut(.75), better = (x, y) => lo ? x < y : x > y;
   const verdict = better(now, lo ? a : b) ? 1 : better(lo ? b : a, now) ? -1 : 0, na = urNum(g, a), nb = urNum(g, b);
-  return { n, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: usualStrip(g, own, now, { told, a, b, old, gain, gap, best, na, nb }) };
+  return { n, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: usualStrip(g, own, now, { a, b, old, gain, best, na, nb }) };
 }
 // games with a published test: one line, a small curve and where this round sits on it
 function normLine(g, m, score, extra) {
@@ -81,8 +80,6 @@ function bestDots() {
 // how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back's score is two numbers: all of it
 const lessIsBetter = g => g.dir === "lo" && S().skin !== "greek";
 const ringShare = (g, score, best) => lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
-// is your best printed at the top of the dial? Then the picture under it does not say it again (Greek has no such mark, a low phone no room for it: results-ring.css)
-const bestOnDial = (g, score, best) => S().skin !== "greek" && innerHeight > 740 && ringShare(g, score, best) < 1;
 @include pages/games/results-dial.js
 @include pages/games/results-handover.js
 @include pages/games/results-day.js
