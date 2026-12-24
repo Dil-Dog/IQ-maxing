@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Word Logic: the "Answer" plate on the key you should have picked, "Not quite" on the wrong one you pressed. It lies inside the key along its foot, as on the picture keys (answer-keys.css), and the
+   Word Logic: the "Answer" plate on the key you should have picked, what it fails on the wrong one you pressed. It lies inside the key along its foot, as on the picture keys (answer-keys.css), and the
    word moves up for it. Both looks. A part of word-plates.css, which lists it.
 */
 html[data-scr] .stage .vopts>button>.rtag.rtag{left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r) var(--r);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
