@@ -26,11 +26,15 @@ html .stage:has(>.mbox>.say.told) .kform .kpad{opacity:var(--pad-off)}
 /* what a finger can hit is larger than the key */
 .qmskip>.btn::after{content:"";position:absolute;inset:-6px -8px}
 .stage .qmskip{transition:opacity .2s}html .stage:has(>.mbox>.say.told) .qmskip{opacity:var(--pad-off)}
-/* the run, left of Skip: a round steel stamp with what a right answer counts now (as Greek's coin), and beside it five steps that fill from below */
-html .mbox.qbox>.say{padding-right:92px}html .mbox.qbox:has(>.combo.on)>.say:not(.told){padding-right:164px}
-html:not([data-skin="greek"]) .mbox>.combo.combo{--cd:46px;--cbu:0;margin:0;top:calc((var(--voice) - var(--cd))/2);right:96px;width:auto;grid-template-columns:var(--cd) 11px;gap:0 6px;align-items:center}
-html:not([data-skin="greek"]) .mbox>.combo>span{display:flex;flex-direction:column-reverse;gap:3px;height:calc(var(--cd) - 6px)}
-html:not([data-skin="greek"]) .mbox>.combo.combo i{flex:1;height:auto}
+/* the run. Left of Skip a round steel stamp with what a right answer counts now (as Greek's coin). The five steps to the next one are the ribbed ends of the drums themselves:
+   both wheels light up green from below, a fifth of their height for every right answer in a row */
+html .mbox.qbox>.say{padding-right:92px}html .mbox.qbox:has(>.combo.on)>.say:not(.told){padding-right:92px}html .mbox.qbox:has(>.combo.on:not(.m1))>.say:not(.told){padding-right:152px}
+html:not([data-skin="greek"]) .mbox>.combo.combo{--cd:46px;display:contents}
+html:not([data-skin="greek"]) .mbox>.combo>b{position:absolute;top:calc((var(--voice) - var(--cd))/2 + 3px);right:96px}
+html:not([data-skin="greek"]) .mbox>.combo.combo>span{position:absolute;z-index:4;left:calc(var(--qm-out,-6px));right:calc(var(--qm-out,-6px));top:calc(var(--voice) + 3px);bottom:var(--py);border-radius:7px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:3px;transform:none}
+html:not([data-skin="greek"]):not(#m) .stage .mbox>.combo.combo i.on{background:var(--rib) 0 0/var(--kn) 6px repeat-y,var(--rib) 100% 0/var(--kn) 6px repeat-y;--rib:linear-gradient(#8DF0BD 0 2px,#1FAA69 0 4px,#0B4F31 0)}
+html:not([data-skin="greek"]) .mbox>.combo.combo i{flex:1;height:auto;border-radius:0;box-shadow:none;background:none;opacity:0}html:not([data-skin="greek"]) .mbox>.combo.combo i.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.mbox>.combo i.on{transition:opacity .12s}}
 html:not([data-skin="greek"]) .mbox>.combo.combo b{width:var(--cd);height:var(--cd);border-radius:50%;background:linear-gradient(#F6F6F8,#B4B4C0);box-shadow:inset 0 0 0 1.5px #FFF,inset 0 0 0 4px #A2A2AE,inset 0 0 0 5px #6E6E7A,0 3px 0 #5E5E69,0 4px 0 #0A0A0C}
 html:not([data-skin="greek"]) .mbox>.combo b::after{content:none}
 html:not([data-skin="greek"]) .mbox>.combo u{display:grid;place-content:center;justify-items:center;background:none;font-size:18px;line-height:17px;font-variation-settings:"wdth" 104;letter-spacing:-.05em;text-shadow:0 1px 0 #FFF}
