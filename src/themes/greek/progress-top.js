@@ -19,7 +19,7 @@
     const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? laneWord(r, side).replace(" so far", "") : r.need ? plural(r.need, "more round") : "Rating";
     em.className = r.v === "up" || r.v === "down" ? r.v : side ? side > 0 ? "hi" : "lo" : "nil"; em.innerHTML = word;
     high[k] = band ? tall(lanePlace(g, now, band), side) : null; a.dataset.score = score;
-    told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><small>@LV</small><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
+    told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
   }
   // the plaque under the step: it tells one skill's game and usual score and leads to its games
   const HINT = `<p class="gktap">Tap a skill to compare it with your usual</p>`;
@@ -29,16 +29,15 @@
       const a = e.target.closest(".psk"); if (!a) return; e.preventDefault(); e.stopPropagation();
       const on = !a.classList.contains("sel"), k = a.getAttribute("href").replace("#prog-", "");
       row.querySelectorAll(".psk").forEach(x => { x.classList.toggle("sel", on && x === a); x.setAttribute("aria-expanded", on && x === a); });
-      at.innerHTML = on ? `<a href="#skill-${k}">${told[k].replace("@LV", a.dataset.lv || "")}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>` : HINT;
+      at.innerHTML = on ? `<a href="#skill-${k}">${told[k]}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>` : HINT;
       if (e.detail !== -1) SFX.p(on ? "ui.more" : "ui.less");
     }, true);
   }
   // a column (drawn by time-of-day.js) is as tall as its score is good: your usual one reaches the line behind all six, better stands above it.
-  // Its label becomes the score; the level it had goes to the plaque
+  // Its label becomes the score, not a level nobody can explain
   function measure(row) {
     row.querySelectorAll(".psk").forEach(a => {
       const c = a.querySelector(".gkcol"), k = a.getAttribute("href").replace("#prog-", ""), t = c && c.querySelector("small"); if (!t) return;
-      if (!a.dataset.lv) a.dataset.lv = t.textContent.replace("Lv", "Level");
       t.textContent = a.dataset.score || ""; c.removeAttribute("aria-label"); c.classList.toggle("stump", high[k] == null); c.style.setProperty("--f", high[k] ?? 0);
     });
   }

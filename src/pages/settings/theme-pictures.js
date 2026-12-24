@@ -15,9 +15,9 @@ const themePicture = (() => {
     ${tiles(["ac", "ti", "ti", "ti", "ti", "ti"])}<path class="cu" d="M44 56h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/><path class="wd" d="M11.5 79.500h20M11.5 84h13"/>${words}
     ${bar("hk", `<path class="hi" d="M45.2 115.8 48 113.300l2.8 2.500v3h-5.600z"/>`)}`;
   const column = (x, y, h) => `<path class="mb" d="M${x} ${y}h6v1.500h-6zM${x + .8} ${y + 1.5}h4.400v${h}h-4.400z"/><path class="ms" d="M${x + 3.8} ${y + 1.5}h1.400v${h}h-1.400z"/>`;
-  // Greek's Today as it is: ruins at dusk or day, six bright green tiles with a stone foot and a key band, the cube that unfolds on the big one
-  const green = BOX.map(([x, y, w, h], i) => `<rect class="mf" x="${x}" y="${y}" width="${w}" height="${h}" rx="2.500"/><rect class="${i % 3 === 1 ? "mg" : "mh"}" x="${x}" y="${y}" width="${w}" height="${h - 1.6}" rx="2.500"/><path class="ky" d="M${x + 2.5} ${y + 3}h${w - 5}"/>`).join("");
-  const done = [1, 2, 3].map(i => { const [x, y, w] = BOX[i]; return `<circle class="bk" cx="${x + w - 4.500}" cy="${y + 7}" r="2.300"/>`; }).join("");
+  // Greek's Today as it is: ruins at dusk or day, bright green tiles for what is to play, stone ones with a small laurel for what is done, the cube that unfolds on the big one
+  const green = BOX.map(([x, y, w, h], i) => [1, 2, 3].includes(i) ? `<rect class="dn" x="${x}" y="${y}" width="${w}" height="${h}" rx="2.500"/>` : `<rect class="mf" x="${x}" y="${y}" width="${w}" height="${h}" rx="2.500"/><rect class="${i % 3 === 1 ? "mg" : "mh"}" x="${x}" y="${y}" width="${w}" height="${h - 1.6}" rx="2.500"/>${i ? "" : `<path class="ky" d="M${x + 2.5} ${y + 3}h${w - 5}"/>`}`).join("");
+  const done = [1, 2, 3].map(i => { const [x, y, w] = BOX[i]; return `<path class="lr" d="M${x + w / 2 - 3} ${y + 3.500}a4 4 0 1 0 6 0"/>`; }).join("");
   const greek = () => `<path class="bg" d="M0 0h96v128H0z"/><text class="in t1" x="7" y="13.5">TODAY</text>
     <clipPath id="tpsky"><rect x="7" y="18" width="82" height="25" rx="4"/></clipPath><g clip-path="url(#tpsky)"><path class="sk" d="M7 18h82v26H7z"/><path class="m1" d="M7 38l12-7 8 5 9-8 14 10v6H7z"/><path class="gr" d="M7 38q24-4 44-1t38-4v11H7z"/>
     <path class="mb" d="M46 21h21v3H46zM45 39.500h39v2H45z"/>${[47, 53.5, 60].map(x => column(x, 24, 14)).join("")}${column(76, 27, 11)}<path class="mb" d="M69 31.500l2-1.500 3 1.500v7h-5z"/><text class="t2" x="11" y="33.5">41</text></g>

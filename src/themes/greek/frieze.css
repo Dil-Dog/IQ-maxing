@@ -6,13 +6,11 @@ html[data-skin]:not(#x) .sktiles{position:relative;grid-template-columns:repeat(
 /* the key band is a whole number of keys, and stops short of the corners */
 html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)::before{content:"";position:absolute;inset:6px 12px auto;height:10px;background:var(--c-band) 0 0/16px 10px round no-repeat;pointer-events:none}
 html[data-skin]:not(#x) .sktiles::before{inset-inline:10px}
-html[data-skin]:not(#x):not(#y) .pk.done::before{right:42px}
 /* the ivy hangs over a top corner, a little outside the slab (wear.js draws it) */
 html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk){overflow:visible!important}
 html[data-skin]:not(#x) .gkivy{position:absolute;top:-6px;width:46px;height:46px;pointer-events:none;z-index:1}
-html[data-skin]:not(#x) html[data-skin]:not(#x) .gkivy.tl{left:-6px}
+html[data-skin]:not(#x) .gkivy.tl{left:-6px}
 html[data-skin]:not(#x) .gkivy.tr{right:-6px}
-html[data-skin]:not(#x) .gkivy.vine{width:112px;height:100px;top:-12px}html[data-skin]:not(#x) .gkivy.vine.tl{left:-14px}html[data-skin]:not(#x) .gkivy.vine.tr{right:-14px}
 /* a chipped corner is really cut away (wear.js says where) */
 html[data-skin]:not(#x) :is(.sktiles,.pk):not(:focus-visible){clip-path:var(--cut,none)}
 html[data-skin]:not(#x):not(#y) .skt:nth-child(n){flex-direction:column;justify-content:center;gap:5px;height:54px;padding:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important}
@@ -22,15 +20,14 @@ html[data-skin]:not(#x):not(#y) .skt.on:nth-child(n){background:var(--c-edge)!im
 html[data-skin]:not(#x):not(#y) .skt.on b{color:#fff;font-weight:700!important}
 html[data-skin]:not(#x):not(#y) .skt:active{background:var(--c-lo)!important}
 html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one is bright too, but sunk, with a blue tick */
+/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one is stone (today-tiles.css) */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-edge:#2F6E20}
-html[data-skin]:not(#x) .h2x .pk .ok{background:var(--c-blue)!important;color:#fff!important;box-shadow:0 0 0 2px #FFF6DC}
 /* on a tile the accent of a game's icon is pale gold, as dark blue is lost on green */
 html[data-skin]:not(#x):not(#y) .h2x .pk svg.gico{--red:#FFE28A}
 /* up next: the game's big picture in slate and marble (hero-stone.js), running off the right edge */
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{--hero-acc:#1F5FB8;padding:28px 16px 16px!important}
-html[data-skin]:not(#x) .h2x .pk.nx .hart{position:absolute;top:22px!important;right:12px!important;left:auto!important;transform:none!important;width:100%;height:calc(100% - 136px);overflow:visible;pointer-events:none;clip-path:inset(-22px -12px -40px -40px)}
+html[data-skin]:not(#x) .h2x .pk.nx .hart{position:absolute;top:28px!important;right:12px!important;left:auto!important;transform:none!important;width:100%;height:calc(100% - 144px);overflow:visible;pointer-events:none;clip-path:inset(-22px -12px -40px -40px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pcat{margin-top:auto}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx b{font-size:27px!important;line-height:1!important;max-width:calc(100% - 52px)}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pst{font-size:15px!important}

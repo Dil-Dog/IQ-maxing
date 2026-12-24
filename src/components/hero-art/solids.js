@@ -22,7 +22,7 @@ let heroFlat = false;
 const heroStops = st => heroFlat ? st.flatMap(([o, c], i) => i ? [[o, st[i - 1][1]], [o, c]] : [[o, c]]) : st; // steps, not a blend
 function heroTone(mat, t) {
   t = Math.max(0, Math.min(1, t));
-  if (heroFlat) t = Math.round(t * 7) / 7;
+  if (heroFlat) t = Math.round(t * 5) / 5;
   if (mat === "a") return t < .62 ? `color-mix(in srgb,var(--hero-acc),#000 ${Math.round((.62 - t) * 105)}%)` : `color-mix(in srgb,var(--hero-acc),#fff ${Math.round((t - .62) * 110)}%)`;
   const r = (heroFlat ? HERO_STONE : HERO_RAMP)[mat], i = Math.min(r.length - 2, Math.floor(t * (r.length - 1))), f = t * (r.length - 1) - i;
   return `rgb(${r[i].map((c, k) => Math.round(c + (r[i + 1][k] - c) * f)).join()})`;
@@ -58,6 +58,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 
   const near = p => { const [u, v, z] = spin(p); return z * sP - v * cP + u * slant; };
   // how much light a surface sends to the eye: lamp from above, plus its soft reflection
   const lit = (n, mat) => {
+    if (heroFlat) return (mat === "w" ? .18 : .2) + (mat === "w" ? .8 : .5) * Math.max(0, hv.dot(n, lamp)); // no gloss: a lit side and a shaded side, like the painted scenery
     const e = hv.dot(n, eye), R = n.map((c, i) => 2 * e * c - eye[i]), d = Math.max(0, hv.dot(n, lamp)), g = Math.pow(Math.max(0, hv.dot(R, box)), 9), r = Math.pow(Math.max(0, hv.dot(R, rim)), 8);
     return mat === "g" ? .17 + .36 * d + .6 * g + .4 * r : mat === "w" ? .16 + .74 * d + .2 * g + .1 * r : .24 + .43 * d + .16 * g + .08 * r;
   };
@@ -107,7 +108,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 
       add(html, lay, near(p([0, 0, 0])) + bias); return kit;
     },
     ball(r, mat, at, { lay = 3, bias = 0 } = {}) {
-      const c = [at.x || 0, at.y || 0, at.z || 0], [X, V] = to(c), k = id + "g" + defs.length, h = .55 * sP + .12, t = mat === "g" ? [.92, .62, .36, .16, .07, .26] : mat === "w" ? [1, .97, .84, .52, .3, .44] : [.86, .72, .6, .38, .22, .34];
+      const c = [at.x || 0, at.y || 0, at.z || 0], [X, V] = to(c), k = id + "g" + defs.length, h = .55 * sP + .12, t = heroFlat ? mat === "g" ? [.6, .6, .6, .4, .4, .4] : [.8, .8, .8, .6, .6, .6] : mat === "g" ? [.92, .62, .36, .16, .07, .26] : mat === "w" ? [1, .97, .84, .52, .3, .44] : [.86, .72, .6, .38, .22, .34];
       defs.push(`<radialGradient id="${k}" gradientUnits="userSpaceOnUse" cx="${n2(X)}" cy="${n2(V)}" r="${n2(r * zoom)}" fx="${n2(X - r * zoom * .3)}" fy="${n2(V - r * zoom * (.75 - h * .35))}">${heroStops([0, .16, .42, .74, .93, 1].map((o, i) => [o, heroTone(mat, t[i])])).map(([o, c]) => `<stop offset="${o}" style="stop-color:${c}"/>`).join("")}</radialGradient>`);
       add(`<circle cx="${X}" cy="${V}" r="${n2(r * zoom)}" fill="url(#${k})" stroke="none"/>`, lay, near(c) + bias); return kit;
     },

@@ -62,11 +62,12 @@ html[data-skin]:not(#x) .gklevel i{display:inline-block;vertical-align:4px;width
 html[data-skin]:not(#x) .gktop .psk b{position:relative}
 html[data-skin]:not(#x) .gktop .psk.sel b::after{content:"";position:absolute;inset:auto 0 -2px;height:2px;border-radius:1px;background:var(--red)}
 html[data-skin]:not(#x) .gkplq{display:grid;min-height:56px;margin:4px 0 24px}
+/* on a tall phone the next card starts below the tab bar, not as a sliver above it */
+@media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x) .gkplq{margin-bottom:56px}}
 html[data-skin]:not(#x) .gkplq .gktap{align-self:center;margin:0;text-align:center;font-size:14px;color:var(--muted)}
 html[data-skin]:not(#x) .gkplq a{position:relative;display:grid;gap:1px;align-content:center;padding:8px 36px 10px 14px;border-radius:10px;background:#EFEADF;box-shadow:inset 0 2px 0 #FFFEFA,inset 0 -4px 0 #A39884,0 3px 3px -1px rgba(31,42,54,.25);color:#1F2A36;text-decoration:none}
 html[data-skin]:not(#x) .gkplq a b{font-size:15px;line-height:19px}
 html[data-skin]:not(#x) .gkplq a span{font-size:14px;line-height:18px;color:#4D4636}
-html[data-skin]:not(#x) .gkplq a small{position:absolute;right:36px;top:9px;font:500 14px/19px var(--f-body);color:#4D4636}
 html[data-skin]:not(#x) .gkplq a svg{position:absolute;right:14px;top:calc(50% - 10px);width:10px;height:16px;fill:none;stroke:#5D5644;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* nothing played yet: no row of zeros over the scene and no heading without its columns */
 html[data-skin]:not(#x):not(#y) .gktop.gknew :is(.ptiles,.pskills,.plab:has(+.pskills)){display:none}

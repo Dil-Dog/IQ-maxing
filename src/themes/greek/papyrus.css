@@ -11,6 +11,8 @@ html[data-skin][data-theme="dark"]:not(#x) #sheet .shp::before{background:linear
 html[data-skin]:not(#x) #sheet .grab{visibility:hidden}
 html[data-skin]:not(#x) #sheet .shp{color:#3A2F1E}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{color:#EFE3C2}
+/* by night its keys, switch and signs are cream on brown, not the blue slate of the pages */
+html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{--ink:#F3E9CF;--bg:#2B2316;--panel:#2B2316;--panel2:#4F4430;--line:rgba(255,240,210,.18);--muted:#CDBE9B}
 html[data-skin]:not(#x) #sheet .srow>span{color:#7A6A4C!important}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .srow>span{color:#BFAE8A!important}
 html[data-skin]:not(#x) #sheet .srow small{color:#7A6A4C}
