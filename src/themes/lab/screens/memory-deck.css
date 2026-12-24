@@ -1,7 +1,8 @@
 /* ABOUT THIS FILE
    N-Back and Echo Grid: the nine squares are built into one graphite deck with a thick front edge, standing in the dark room (dark-room.css) as wide
-   as the boards of the logic games. In Echo Grid the deck also carries a strip with nine round places, as many as the longest pattern; the ones this
-   pattern uses are lamps. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
+   as the boards of the logic games. Behind N-Back's deck stand the edges of two more,
+   each a step further back, as in its picture on Today: decoration, they never show where a square was. Echo Grid's deck stands alone, its words
+   and one lamp for each square of the pattern right above it as one group, in the middle of the screen. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
 */
 html{--deck:linear-gradient(#36363F,#26262D);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.24),0 10px 0 #16161B,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7);--trk:rgba(0,0,0,.42);--trk-sh:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.14)}
 html[data-theme="dark"]{--deck:linear-gradient(#2B2B33,#1E1E24);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.22),0 10px 0 #121216,0 11px 0 #000}
@@ -10,19 +11,21 @@ html[data-skin="greek"]{--deck:linear-gradient(#26272E,#26272E);--deck-sh:inset 
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid{position:relative;--over:12px}
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid::before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);background:var(--deck);box-shadow:var(--deck-sh)}
 }
-/* ---- Echo Grid: the words stand right under the readouts, the lamps in a strip cut into the head of the deck ---- */
+/* ---- N-Back: two decks behind the first, their upper wells just showing. A low phone has room for one, the lowest for none ---- */
 @media (max-width:699px) and (min-height:621px){
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid){--trh:22px;--strip:50px;--thead:calc(var(--strip) + 24px)}
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{flex:1.2 1 auto}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";flex:1 1 0}
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{height:100%;padding-top:12px!important;box-sizing:border-box}
-html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--over:var(--thead);margin:0 auto 12px}
-html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{align-self:center;width:var(--ew);height:var(--strip);margin:auto 0 0;padding:0 14px;box-sizing:border-box;align-items:center;justify-content:space-between;gap:0;border-radius:var(--r-in);background:var(--trk);box-shadow:var(--trk-sh)}
-html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i{flex:none;width:var(--trh);height:var(--trh);border-radius:50%;background:rgba(0,0,0,.5);box-shadow:inset 0 2px 3px #000,0 0 0 2px rgba(255,255,255,.36)}
-html.lay-d:not([data-x]) #stage#stage#stage#stage>.cue .cin .lamps.lamps i.off{background:rgba(255,255,255,.2)!important;box-shadow:none!important;transform:scale(.25)}
-html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.on{background:radial-gradient(circle at 38% 30%,#FFF 30%,#D6D6DE);box-shadow:0 2px 0 #0C0C10}
-html.lay-d:not([data-x]) #stage#stage#stage>.cue.good .cin .lamps.lamps i{background:radial-gradient(circle at 38% 30%,#A6F2CD 10%,#4AD494 55%,#2DB476);box-shadow:0 2px 0 #0C0C10}
-html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.miss{box-shadow:inset 0 0 0 2px #FF8E92;background:linear-gradient(45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%) 50%/10px 10px no-repeat,var(--trk)}
+html{--dkb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 377 28' preserveAspectRatio='none'%3E%3Crect x='30' width='317' height='40' rx='10' fill='%234A4A54'/%3E%3Crect x='30' y='1.5' width='317' height='40' rx='10' fill='%231D1D22'/%3E%3Crect x='39.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='142.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='245.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='14' y='14' width='349' height='40' rx='11' fill='%236A6A76'/%3E%3Crect x='14' y='15.500' width='349' height='40' rx='11' fill='%2328282F'/%3E%3Crect x='24.0' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3Crect x='137.5' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3Crect x='251.0' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3C/svg%3E")}
+html[data-skin="greek"]{--dkb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 377 28' preserveAspectRatio='none'%3E%3Crect x='30' width='317' height='40' rx='10' fill='%237E3D1F'/%3E%3Crect x='30' y='1.5' width='317' height='40' rx='10' fill='%2317181D'/%3E%3Crect x='39.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='142.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='245.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='14' y='14' width='349' height='40' rx='11' fill='%23CB6C3E'/%3E%3Crect x='14' y='15.500' width='349' height='40' rx='11' fill='%231F2026'/%3E%3Crect x='24.0' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3Crect x='137.5' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3Crect x='251.0' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3C/svg%3E")}
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:28px;content:"";position:absolute;z-index:-1;inset:calc(-12px - var(--u)) -12px auto;height:var(--u);background:var(--dkb) 0 100%/100% 28px no-repeat}
 }
-@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid){--trh:16px;--strip:32px;--thead:calc(var(--strip) + 20px)}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{padding-top:4px!important}}
-@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:min(62px,15.6vw);line-height:62px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.off{display:none}}
+@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:14px}}
+/* ---- Echo Grid ---- */
+@media (max-width:699px) and (min-height:621px){
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue{margin-top:auto}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";margin-top:auto}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{display:grid;grid-template:auto auto/auto minmax(0,1fr);gap:8px 12px;align-items:center;justify-items:start}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{grid-area:1/1/2/3}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{grid-area:2/1}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin .lamps{grid-area:2/2}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{margin:16px auto 22px}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{margin:0;justify-self:end;justify-content:flex-end;align-items:center;gap:var(--lg,8px)}
+}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.off{display:none}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html{--lg:6px}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:min(62px,15.6vw);line-height:60px}}

@@ -17,7 +17,7 @@ G({
     const lvl = 1, N = 9;
     let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = '';
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
-    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad" id="cp" ></div><div class="explain" id="ce"></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard ontray"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad keytray" id="cp"></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
     cp.innerHTML = [...Array(N).keys()].map(d => `<button data-d="${d + 1}">${d + 1}</button>`).join("");
     // map[digit-1] = glyph slot shown above that digit
