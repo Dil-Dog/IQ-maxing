@@ -1,13 +1,13 @@
 /* ABOUT THIS FILE
    Symbol Code. On top the key (code-key.css): nine plates in a rail. Under it a rounded window in the case, and behind that
    a plain matte belt that runs over a roller at either end.
-   The belt reads done, now, next: on the left the card you just did, its digit set on the foot by the press under it (.cram): green when you were right, else graphite with a
-   red corner, until it passes under the roller. In the gate the tile you are on, large; then the next three.
+   The belt reads done, now, next: on the left the card you just did, its digit set on the foot by the press under it (.cram): green when you were right; else the right digit
+   on green and yours beside it, struck. In the gate the tile you are on, large; then the next three.
    --cb-t: a tile. --dw, --nw: the width of the card on the left and of a waiting one; --gp: the room beside the gate. A part of play.css, which lists it. Lab's metal: code-press.css.
 */
-html .cboard{--cb-t:#FFF;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(44px,11.2vw);--dw:min(64px,16.2vw);--gp:min(15px,3.6vw);--nh:60px;--cvh:88px;--rl:9px;--belt:#303036;--gate:#3D3D45;--spot:rgba(255,255,255,.17);
+html .cboard{--cb-t:#FFF;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(43px,11vw);--dw:min(74px,18.8vw);--gp:min(12px,3vw);--nh:60px;--cvh:88px;--rl:9px;--belt:#303036;--gate:#3D3D45;--spot:rgba(255,255,255,.17);
 --ram:linear-gradient(90deg,#8E8E9A,#EDEDF1 36%,#C6C6CF 66%,#7C7C88);--roll:linear-gradient(90deg,#17171B,#5E5E69 38%,#6E6E7A 50%,#4A4A54 66%,#111114);--win:inset 0 4px 5px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.55);gap:14px;align-items:stretch}
-html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--nw:min(40px,10.2vw);--dw:min(58px,14.8vw);--kc-n:min(40px,42%);--belt:#BFB196;--gate:#D3C7AF;--spot:rgba(70,48,18,.36);--ram:var(--roll);--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
+html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--nw:min(39px,10vw);--dw:min(70px,17.8vw);--kc-n:min(40px,42%);--belt:#BFB196;--gate:#D3C7AF;--spot:rgba(70,48,18,.36);--ram:var(--roll);--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
 html[data-skin="greek"][data-theme="dark"] .cboard{--belt:#2A231A;--gate:#3A3125;--spot:rgba(246,230,200,.2);--win:inset 0 4px 0 rgba(0,0,0,.5),inset 0 0 0 1.5px #14100A}
 @include themes/lab/screens/code-key.css
 /* ---- the belt ---- */
@@ -29,12 +29,13 @@ html .cboard .cs.nx svg{width:90%;stroke-width:3.1}
 .ctrail::after{content:"";grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);border:1.5px solid var(--spot);border-radius:6px}.ctrail>.cpv{z-index:1}
 .cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);display:grid;grid-template-rows:minmax(0,1fr) var(--cvf,38px);border-radius:6px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
 .cpv.out{opacity:0}
-.cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:var(--cb-no);--cb-c2:#6A1015}
-.cpv>svg{place-self:center;width:92%;fill:none;stroke:currentColor;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
+.cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:var(--cb-t);--cb-c2:var(--cb-side)}
+.cpv>svg{place-self:center;width:92%;max-height:92%;fill:none;stroke:currentColor;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
 html .cpv>b{position:relative;z-index:1;border-radius:0 0 6px 6px;box-shadow:0 3px 0 var(--cb-c2);display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:29px;line-height:var(--cvf,38px)}
-/* a miss: the right digit, on a plate as dark as the feet of the key, with a red corner and a cross in it: told, not earned */
-.cpv.n{--cb-c:#2C2C33;--cb-c2:var(--cb-no);box-shadow:0 0 0 3px var(--cb-no)}.cpv.n>b{padding-right:7px}html[data-skin="greek"] .cpv.n{--cb-c:#6A3A20}
-.cpv.n>b::after{content:"";position:absolute;right:0;top:0;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M14.500 4.500l6.500 6.500M21 4.500l-6.500 6.500'/%3E%3C/svg%3E") 0 0/100%,linear-gradient(225deg,var(--cb-no) 50%,transparent 50.500%)}
+/* a miss: the foot is shared. On the left what you pressed, small, red and struck through; on the right, on green, the digit it should have been */
+html .cpv.n>b{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:0;place-items:center}
+.cpv.n i{align-self:stretch;justify-self:stretch;font-style:normal;text-align:center;border-radius:0 0 6px 0;background:var(--cb-ok);box-shadow:0 3px 0 #0A5230}
+.cpv.n s{position:relative;text-decoration:none;font-size:.82em;color:var(--cb-no)}.cpv.n s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:2.5px;margin-top:-1px;border-radius:2px;background:var(--cb-no);transform:rotate(-38deg)}
 /* the press: a block of metal that waits under the card, only its head in sight. The plate with the digit comes up on that head */
 .cram{grid-area:1/1;z-index:0;justify-self:end;margin-right:calc(var(--dw)*.11);align-self:stretch;width:calc(var(--dw)*.78);border-radius:5px 5px 0 0;background:linear-gradient(#17171B,#17171B) 0 0/100% 5px no-repeat,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 1.5px no-repeat,var(--ram);transform:translateY(calc(100% - var(--ram-y,11px)));pointer-events:none}
 /* a wrong key is red at once, for a quarter of a second */
