@@ -22,6 +22,7 @@
 @keyframes ccarc{from{stroke-dasharray:0 264}}
 .ccdial b{font:900 38px/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.03em;font-feature-settings:"tnum"}
 .ccdial em{font:600 15px/20px var(--f-body);font-style:normal}
+.ccgr0{margin:0;font-size:15px;line-height:20px;text-align:center;color:var(--muted)}
 .ccgr>div{display:grid;gap:4px;justify-items:center}
 .ccgr>span{align-self:start;line-height:24px}
 .ccgr b{font:900 22px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}

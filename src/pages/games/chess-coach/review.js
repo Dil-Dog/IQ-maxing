@@ -55,7 +55,8 @@
       // game rating under each dial (from this game's moves and who won, v176); the small line says how far it is from the side's rating
       function grHtml() {
         const wait = R.grm === undefined, me = you, op = you === "w" ? "b" : "w";
-        const mine = rec.res === "win" ? 1 : rec.res === "loss" ? 0 : 0.5, GR = wait ? null : ccGameRatings(R, R.grm || null, you === "w" ? mine : 1 - mine);
+        const mine = rec.res === "win" ? 1 : rec.res === "loss" ? 0 : 0.5, GR = ccGameRatings(R, R.grm || null, you === "w" ? mine : 1 - mine);
+        if (GR.w == null && GR.b == null) return `<p class="ccgr0">Too few moves for a game rating</p>`; // said once, not under each dial
         const cell = (side, r, whose) => {
           const v = wait ? null : GR[side], d = v != null && r ? Math.round((v - r) / 5) * 5 : null;
           return `<div><b data-count="${v || 0}">${v != null ? v : "–"}</b>${wait ? "<small>Measuring…</small>" : d != null ? `<small>${d > 0 ? d + " above" : d < 0 ? -d + " below" : "Same as"} ${whose} ${Math.round(r)}</small>` : v == null ? "<small>Too few moves</small>" : ""}</div>`;
