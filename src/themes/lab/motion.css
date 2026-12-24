@@ -114,10 +114,6 @@ body{overflow-x:clip}
 .lives i.x{background:var(--line);transform:scale(.7);box-shadow:none}
 .board.pop{animation:boardPop .35s ease-out}
 @keyframes boardPop{0%{opacity:.3;transform:scale(.97)}100%{opacity:1;transform:none}}
-/* unscramble tiles */
-.tiles span{cursor:pointer;user-select:none;transition:opacity .15s,transform .15s}
-.tiles span:active{transform:translateY(2px)}
-.tiles span.used{opacity:.25;transform:scale(.92)}
 /* sudoku pad */
 .pad{grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
 .pad button{padding:10px 0;font-size:clamp(15px,4.4vw,20px)}

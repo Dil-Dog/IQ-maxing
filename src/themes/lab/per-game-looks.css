@@ -22,7 +22,6 @@ html .plate::after{content:"";position:absolute;left:14px;top:12px;width:6px;hei
 .kpad button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (max-height:700px){.kpad button{height:46px}.kpad{gap:6px}}
 /* Series: dark strip with gap marks */
-@media (max-width:420px){}
 /* Quick Math and Ink: the problem sits on a plate */
 html .inkword.plate{width:min(92vw,380px);height:130px;justify-content:center;padding:0 14px}
 @media (min-width:1000px){html .inkword.plate{font-size:62px}} /* YELLOW fits its plate on a computer */
@@ -60,14 +59,7 @@ html .stage>.board .pc{filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
 html .opts button{border-radius:14px}
 html .mx .tile{background:linear-gradient(170deg,#FAFAFB,#ECECF0)}
 :root[data-theme="dark"] .mx .tile{background:linear-gradient(170deg,#18181C,#0F0F12)}
-/* Unscramble: keycap letters and answer slots */
-html .tiles{gap:8px}
-html .tiles span{width:50px;height:58px;font-size:26px;border-bottom:0;box-shadow:0 5px 0 var(--key-edge),0 10px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);background:linear-gradient(175deg,var(--key1),var(--key2))}
-html .tiles span:active{transform:translateY(3px);box-shadow:0 2px 0 var(--key-edge),0 4px 8px rgba(0,0,0,.2)}
-html .tiles span.used{opacity:.2;transform:translateY(4px) scale(.94);box-shadow:none}
-html .tiles span.win,html .tiles span.skp{box-shadow:0 5px 0 #0B5E37,0 10px 16px rgba(0,0,0,.2);background:linear-gradient(175deg,#1FAA69,#11804B)}
 @keyframes slotin{from{transform:scale(.6)}}
-@media (max-width:420px){html .tiles span{width:42px;height:52px;font-size:22px}}
 /* Word Logic: the analogy as one equation */
 html .vq.veq{flex-direction:column;gap:10px;padding:16px 18px;border-radius:20px;background:linear-gradient(170deg,var(--plate1),var(--plate2));box-shadow:0 18px 34px rgba(0,0,0,.18);width:min(92vw,440px)}
 html .vq.veq .vp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}

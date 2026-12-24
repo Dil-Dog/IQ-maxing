@@ -8,8 +8,6 @@ html .timerbar{height:3px!important;border-radius:0!important}
 html .kpad button,html .kpad button:active,html .kpad button.down{box-shadow:none!important;background:var(--key2,#1C1C21)!important;border-radius:var(--r-s)!important;transform:none!important}
 html .kpad button:active,html .kpad button.down{background:var(--key1,#2A2A30)!important}
 html .kpad button.go{background:var(--red)!important}
-html .tiles span,html .tiles span:active{box-shadow:none!important;background:var(--key2,#1C1C21)!important;border-radius:var(--r-s)!important}
-html .tiles span.win,html .tiles span.skp{box-shadow:none!important;background:#11804B!important}
 html .pgrid button,:root[data-theme="dark"] .pgrid button{background:#1C1C21!important;box-shadow:none!important;border-radius:var(--r-s)!important}
 :root[data-theme="dark"] .pgrid button{background:#26262C!important}
 html .rtgt{box-shadow:none!important;border-radius:var(--r)!important;background:#1C1C21}

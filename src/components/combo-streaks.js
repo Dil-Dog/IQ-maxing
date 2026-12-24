@@ -7,14 +7,14 @@ function floatPts(from, text) {
   const stage = from && from.closest("#stage"), score = stage && $(".status b", stage);
   if (!score || !FX.ok()) return;
   // on the key's top edge; a low key keeps its middle free, and so do the letters of a word. In Quick Math's window: at its right end, clear of the next sum
-  const b = from.getBoundingClientRect(), r = { left: from.matches(".aslot") ? b.right - b.width / 2 - 52 : b.height < 110 ? b.left - b.width / 2 + 30 : b.left, width: b.width, top: from.matches(".aslot") ? b.top + b.height / 2 : b.top - (from.closest(".slots") ? 24 : 0) }, q = score.getBoundingClientRect(), f = document.createElement("span");
+  const b = from.getBoundingClientRect(), r = { left: from.matches(".aslot") ? b.right - b.width / 2 - 52 : b.height < 110 ? b.left - b.width / 2 + 30 : b.left, width: b.width, top: from.matches(".aslot") ? b.top + b.height / 2 : b.top - (from.closest(".sign-frame") ? 22 : 0) }, q = score.getBoundingClientRect(), f = document.createElement("span");
   f.className = "floatpts"; f.textContent = text; f.setAttribute("aria-hidden", "true");
   f.style.left = (r.left + r.width / 2) + "px"; f.style.top = r.top + "px"; document.body.appendChild(f);
   const off = () => { f.remove(); if (stage.isConnected) FX.pop($(".status b", stage), 1.25, 200); }, x = q.left + 16 - r.left - r.width / 2, y = q.top + 12 - r.top, at = (x, y, s) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
   f.animate([{ transform: at(0, 12, 0.5), opacity: 0 }, { transform: at(0, 0, 1.12), opacity: 1, offset: 0.18 }, { transform: at(0, 0, 1), opacity: 1, offset: 0.45, easing: "cubic-bezier(.5,0,.8,.6)" }, { transform: at(x, y, 0.55), opacity: 0.9 }], { duration: 340 }).finished.then(off, off);
 }
 function makeCombo(after) {
-  const box = $(".plate,.rot", after.parentNode), el = document.createElement("div"); el.className = "combo"; box.appendChild(el);
+  const box = $(".plate,.rot,.sign-wall", after.parentNode), el = document.createElement("div"); el.className = "combo"; box.appendChild(el);
   el.innerHTML = `<b></b><span aria-hidden="true">${"<i></i>".repeat(5)}</span>`;
   const [eb, es] = el.children; let n = 0, best = 0;
   const mult = () => n >= 15 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : 1;

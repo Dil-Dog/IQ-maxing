@@ -75,9 +75,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:non
 @include themes/lab/screens/play-cue.css
 @include themes/lab/screens/play-plates.css
 @include themes/lab/screens/question-box.css
-@include themes/lab/screens/word-and-code.css
 @include themes/lab/screens/props.css
-@include themes/lab/screens/letter-rack.css
+@include themes/lab/screens/sign.css
 @include themes/lab/screens/number-rail.css
 @include themes/lab/screens/ink-word.css
 @include themes/lab/screens/word-plates.css

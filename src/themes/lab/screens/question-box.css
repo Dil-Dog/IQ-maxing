@@ -13,7 +13,7 @@ input.ans.typed{position:absolute!important;opacity:0;pointer-events:none;width:
 .car{display:inline-block;flex:none;width:4px;height:.84em;border-radius:2px;background:var(--q-now);animation:qcar 1.1s steps(1) infinite}
 @keyframes qcar{50%{opacity:0}}
 /* the word and reasoning games have one short line to say: a lower strip, and its height goes to the question */
-@media (min-height:621px){html .qbox.ubox{--voice:58px}html .qbox:is(.ttray,.sebox){--voice:48px}html .qbox.mxbox{--voice:42px}}
+@media (min-height:621px){html .qbox:is(.ttray,.sebox){--voice:48px}html .qbox.mxbox{--voice:42px}}
 /* the Greek tablet has a carved band along its top and bottom: everything stays clear of them */
 @media (min-height:601px){html[data-skin][data-scr="game"]:not(#m) .stage>.qbox{--py:26px;padding-block:26px 30px!important}}
 /* the keys stay in place, switched off, while you watch the digits (their off look: materials.css) */

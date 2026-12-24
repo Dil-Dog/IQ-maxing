@@ -180,8 +180,6 @@ input.ans:focus{border-color:var(--ink)}
 .inkword{font-family:var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;font-weight:900}
 .inkbtns button{background:var(--panel);border:1px solid var(--line);border-radius:999px;font-family:var(--f-wide);font-variation-settings:"wdth" 115;font-size:14px;letter-spacing:.1em;transition:border-color .15s}
 .inkbtns button:hover{border-color:var(--ink)}
-.tiles span{background:linear-gradient(170deg,#1D1D22,#0F0F12);color:#fff;border:0;border-bottom:3px solid var(--red);border-radius:10px;box-shadow:0 8px 14px rgba(0,0,0,.18);font-family:var(--f-wide);font-variation-settings:"wdth" 110;animation:rise .35s backwards}
-.tiles span:nth-child(2){animation-delay:.04s}.tiles span:nth-child(3){animation-delay:.08s}.tiles span:nth-child(4){animation-delay:.12s}.tiles span:nth-child(5){animation-delay:.16s}.tiles span:nth-child(6){animation-delay:.2s}.tiles span:nth-child(7){animation-delay:.24s}
 @media (max-width:860px){
   .top{grid-template-columns:auto 1fr}
   .links{display:none}

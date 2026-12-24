@@ -38,7 +38,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts{order:1;width:100%;gap:8
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button{height:clamp(56px,15.4dvh,136px);padding:0 14px;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button .k{display:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button.no{border-color:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf{margin:0}html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:clamp(60px,8.4dvh,72px);font-size:17px}
 /* Sudoku, Trail, Crowns */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:326px}
 
@@ -55,7 +54,7 @@ html.lay-d[data-scr="game"]:not([data-x]):not(.help) #app:not(:has(.les)):not(:h
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap .modes{margin-bottom:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes) .gmeta:not(:has(.chip+.chip)){top:108px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:not(:has(.les)):not(:has(.cc)){gap:8px!important}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .btn,html.lay-d[data-scr="game"]:not([data-x]) .stage>#uf .btn{min-height:44px!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .btn{min-height:44px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad{gap:6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button{height:44px!important}html.lay-d[data-scr="game"]:not([data-x]) .stage>.kform .kpad button{height:40px!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:104px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{height:44px}
