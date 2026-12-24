@@ -23,6 +23,7 @@ html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.
 html:not([data-skin="greek"]) .skrow{--band:#D9D9E0}html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4F4F5B;--tr5:var(--red-hi)}
 /* the tall card has room for a fact on two lines */
 html:root .skrow.moved .grow.big .gn small:has(.skw){white-space:normal;line-height:18px;text-wrap:balance}
+@media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}}
 /* the verdict in a word, then the best */
 html:root .grow.big .gn .skw.skw{font:400 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}html:root .grow.big .skb{margin-left:8px}
 html:root .skrow.moved{padding-bottom:10px}
