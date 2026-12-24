@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   Chess Coach's game board on a phone, as large as the page allows: a thin bezel in place of the thick frame, the numbers printed in the corner of the first
+   squares, the letters on the lower edge, and the bar that says who stands better close beside it. The same board as Mate Finder's (mate-scene.css).
+   Both looks. The board and its pieces: chess-board.css; the heights (--rest): play-screen.css and score-sheet.css. Listed by chess.css.
+*/
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play{--side:30px;--rest:495px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play.rk{--side:16px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .ccbwrap.ccbwrap{margin:0 -8px;gap:5px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .ccbwrap>.board.board{height:calc(var(--bw) + 15px);aspect-ratio:auto;border-width:4px 4px 19px!important;border-radius:10px}
+/* the squares follow the round corners of the bezel */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq:nth-child(1),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq:nth-child(1)::before{border-top-left-radius:6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq:nth-child(8),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq:nth-child(8)::before{border-top-right-radius:6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .ccbwrap>.board.board::after{border-radius:6px 6px 0 0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq .coord.coord{font-size:11px;line-height:13px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq .coord.f{bottom:-16px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board.board .sq .coord.r{left:3px;top:2px;width:auto;z-index:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .board .sq .pc{position:relative;z-index:1}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .cc-play .board.board .sq.l .coord.r{color:#5F5F6B}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .cc-play .board.board .sq.d .coord.r{color:#FFF}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o)[data-theme="dark"]:not([data-skin="greek"]) .cc-play .board.board .sq.l .coord.r{color:#33333B}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o)[data-skin="greek"] .cc-play .board.board .sq.l .coord.r{color:#4A5C3A!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o)[data-skin="greek"] .cc-play .board.board .sq.d .coord.r{color:#FFF!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play .ccpromo.ccpromo{inset:4px 0 19px;width:calc(var(--bw) - 8px)}
+/* the paper sweep behind the table reaches as high as before */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .cc-play .ccbar.me::before{height:calc(var(--bw) + 163px)}
+}
+@media (max-width:699px) and (min-height:800px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play{--rest:425px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play.rk{--rest:439px}}
+@media (max-width:699px) and (max-height:760px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play{--rest:359px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .cc-play{--rest:319px}}

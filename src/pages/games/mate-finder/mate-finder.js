@@ -2,6 +2,7 @@
    Mate Finder: find the checkmate. Rated puzzles and Puzzle Rush.
 */
 /* ---------- Mate Finder (chess tactics) ---------- */
+@include pages/games/mate-finder/mate-king.js
 G({
   id: "mate", name: "Mate Finder", cat: "logic", dir: "hi",
   blurb: "Spot the forced checkmate. Mate in 1, 2 or 3, rated so puzzles get harder as you improve. Or race the clock in Puzzle Rush.",
@@ -17,11 +18,11 @@ G({
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; cue.rail.append(mb); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
     const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
-    // the rail under the board: ten places in the frame, and every puzzle of this run or visit drops into one (the last ten)
-    const places = v => cue.rack("tenrow", 10, k => v.slice(-10)[k] || ""), chips = () => places(log.map(w => w ? "on" : "no")), tray = () => places(visit.map(v => v.win ? v.hinted ? "on half" : "on" : "no"));
+    // the rail under the board: which puzzle of this run or visit this is, and a stud for every one played before it (the last ten)
+    const places = (v, open) => { const l = v.slice(-10); cue.rack("tenrow", l.length, k => l[k]); cue.rail.dataset.say = `Puzzle ${v.length + (open ? 1 : 0)}`; }, chips = () => places(log.map(w => w ? "on" : "no"), rMiss < 3), tray = () => places(visit.map(v => v.win ? v.hinted ? "on half" : "on" : "no"), !decided);
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -48,8 +49,8 @@ G({
     }
     function reset() { game = new Chess(P.f); notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
-    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); slots(); }
-    const mover = (tail = "to move") => `<i class="cking"><svg viewBox="0 0 45 45">${PSVG[game.turn() + "k"]}</svg></i>${game.turn() === "w" ? "White" : "Black"} ${tail}`;
+    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn(), game.in_checkmate()); slots(); }
+    const mover = (tail = "to move") => `${game.turn() === "w" ? "White" : "Black"} ${tail}`;
     // one pip for each of your moves; a mate in one needs none
     const slots = () => {
       cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
@@ -103,7 +104,7 @@ G({
     function mateFx() {
       const k = kingSq(); if (!k) return; SFX.p("mate.mate");
       // the losing king tips over and stays down (themes/lab/screens/mate-look.css)
-      ctx.t(() => { k.querySelector(".pc").classList.add("mtip"); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
+      king(game.turn(), true); ctx.t(() => { k.querySelector(".pc").classList.add("mtip"); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
     }
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;
@@ -164,7 +165,7 @@ G({
       }, 550);
     }
     function showSolution() {
-      const g0 = game = new Chess(P.f); last = null; step = 0; notes = []; tried = null; draw(); locked = true; buttons(["next"]);
+      const g0 = game = new Chess(P.f); king(game.turn()); last = null; step = 0; notes = []; tried = null; draw(); locked = true; buttons(["next"]);
       status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "), "", "Solution", `Mate in ${P.n}`);
       const gap = FX.ok() ? 1300 : 900;
       P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * gap); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (i % 2 === 0) { notes[i / 2] = { t: last.san }; slots(); } draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * gap + (FX.ok() ? 600 : 0)); });

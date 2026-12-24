@@ -30,5 +30,6 @@ html:not([data-skin="greek"]) .csnote p{font-size:15px}
 @include themes/lab/screens/chess-board.css
 @include themes/lab/screens/chess-keys.css
 @include themes/lab/screens/chess-game.css
+@include themes/lab/screens/chess-room.css
 @include themes/lab/screens/chess-over.css
 @include themes/lab/screens/chess-lobby.css

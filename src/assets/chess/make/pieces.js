@@ -3,6 +3,7 @@
    To make the pictures again (from this folder):
      node render.js /tmp/pieces 540        draws them large, about a minute
      python3 pack.py /tmp/pieces 540 180   makes the small .webp files there; copy those to src/assets/chess/
+   The large kings of Mate Finder (wk-large, bk-large): render.js at 1000, pack.py 1000 500 k with EDGE widths .2 and .15, then cut to the drawing.
    One piece only: add its letter to both (node render.js /tmp/pieces 540 q). The helmet and the mirror: props.py.
 */
 // The shapes, in the 45-unit box of the boards. y = height above the square, r = radius. Knight = a carved flat head on a turned foot.
