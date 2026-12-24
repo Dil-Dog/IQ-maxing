@@ -15,7 +15,7 @@ const HOW_STEPS = {
   nback: ["This is 2-back. You start at 1‑back, the turn just before.", ["A square lights up every 3 seconds. Tap Match when its place repeats.", "There are 6 matches in a round.", "Fewer than 3 mistakes moves you up a level, more than 5 moves you down."]],
   sequence: ["Three squares flash. Tap them back in the same order.", ["It starts at 2 squares and grows by one each time you get it right.", "You get two tries at each length. Miss both and the game ends.", "Your score is the longest pattern you repeated."]],
   span: ["Remember the digits, then type them back.", ["It starts at 3 digits and grows by one each time you get it right.", "You get two tries at each length. Miss both and the game ends.", "Backward: type them in reverse order."]],
-  pairs: ["Two cards that match stay face up.", ["Turn over two cards at a time.", "Find every pair in as few moves as you can."]],
+  pairs: ["Two doors that match stay open.", ["Open two doors at a time.", "Find every pair in as few moves as you can."]],
   math: ["Type the answer. No Enter needed.", ["A correct answer moves on by itself.", "You have 60 seconds, and the problems get harder.", "Right answers in a row multiply your points."]],
   stroop: ["The word says blue, but the letters are red. Tap Red.", ["Tap the color of the letters, not the word.", "You have 45 seconds. Right answers in a row multiply your points.", "A wrong answer costs a point and your streak."]],
   schulte: ["Tap 1, then 2, then 3, all the way to 25.", ["The clock starts on your first tap.", "Look at the middle and find the numbers from the corner of your eye.", "After three wrong taps in a row, the next number is shown."]],

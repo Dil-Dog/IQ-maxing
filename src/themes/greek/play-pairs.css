@@ -1,23 +1,25 @@
 /* ABOUT THIS FILE
-   Greek theme: Pairs. Cards of red fired clay with a laurel painted on in cream and a fine cream line round it, all exactly alike, lying in a tray of
-   black glaze with a terracotta rim (the same as N-Back's and Echo Grid's). Faces are marble; a found pair stays in color, flat in the tray.
-   Nothing on a back is green, so green is never a hint. The size of the cards: themes/lab/screens/pairs-look.css. Listed by play.css.
+   Greek theme: Pairs. A wall of marble with little doors of red fired clay, a laurel painted on each in cream and a bronze ring to pull, all exactly alike. Behind a door
+   is a niche of white marble lit from inside; a pair you find stays open, its lamp turned down. The wall stands on three marble steps.
+   Nothing on a door is green, so green is never a hint. Sizes and how it works: themes/lab/screens/pairs-look.css, pairs-door.css. Its marble: play-rooms.css. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--card:#9A4B2A;--card-hi:#C97A52;--card-lo:#4E2210;--card-line:#DDAA80;--card-gl:#1F1713}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--card:#833D20;--card-hi:#AE6440;--card-lo:#3A180A;--card-line:#A8714E;--card-gl:#120C09}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk{background:url("data:image/svg+xml,{{svg-url assets/greek/wreath-card.svg}}") center/min(72%,96px) no-repeat,var(--card)!important;border:0!important;border-radius:var(--r-in)!important;box-shadow:inset 0 2px 0 var(--card-hi),inset 0 0 0 5px var(--card),inset 0 0 0 6.5px var(--card-line),0 4px 0 var(--card-lo)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk::after{background:#F6DDBB!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .bk>.prmark{display:none!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs .fr{background:var(--key-bg)!important;border:0!important;border-radius:var(--r-in)!important;box-shadow:inset 0 2px 0 #FFFEFA,0 4px 0 #A99D86!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr.fr{background:#D9D2C2!important;box-shadow:inset 0 2px 0 #B5AB95!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr svg{opacity:1}
-/* by night: a turned card is still the brightest thing, a found one is let down into the stone */
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .pairs .fr{background:#EFE9DC!important}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .pairs button.got .fr.fr{background:#8F8676!important}
-/* small cards: no second line, a larger laurel */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs:has(button:nth-child(17)) .bk{background-size:78%,auto!important;box-shadow:inset 0 1.5px 0 var(--card-hi),inset 0 0 0 1.5px var(--card-hi),0 3px 0 var(--card-lo)!important}
+html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8 60%,#EDE5D6);--prdim:linear-gradient(#A0957F,#BDB29B 74%,#9A8F79 74%,#CDC3AD)}
+html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#FBF6EA,#EFE8D9 60%,#DDD4C2);--prdim:linear-gradient(#877D6B,#A59A85 74%,#7F7564 74%,#ADA28C)}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
+html[data-skin="greek"] #stage#stage#stage#stage .prpan{display:none}
+/* the ring to pull hangs in the middle of the wreath: bronze */
+html[data-skin="greek"] #stage#stage#stage#stage .prknob{right:calc(50% - 11px);top:calc(50% - 10px);width:22px;height:22px;box-sizing:border-box;border:3px solid #E0A85A;background:radial-gradient(circle at 50% 0,#F6D59A 0 3px,transparent 3.5px);box-shadow:inset 0 1.5px 1px rgba(40,14,0,.6),0 2.5px 1px rgba(40,14,0,.55)}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prknob{right:calc(50% - 7px);top:calc(50% - 6px);width:14px;height:14px;border-width:2px}
+html[data-skin="greek"][data-theme="dark"] #stage#stage#stage#stage .prknob{border-color:#B98442}
 @media (max-width:699px){
-/* the tray, and the pile of pairs won */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.pairs{position:relative;isolation:isolate}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.pairs::before{content:"";position:absolute;z-index:-1;border-radius:var(--r);background:var(--deck);box-shadow:var(--deck-sh)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .cue .caught i>span{background:#F6F2E9!important;box-shadow:0 2px 0 #A99D86!important}
+/* ---- the wall: one block of marble with a ledge on top; every niche is cut into it ---- */
+html[data-skin="greek"] #stage#stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:3px;background:var(--deck);box-shadow:var(--deck-sh)}
+html[data-skin="greek"] #stage#stage#stage .pairs button .in::before{content:"";position:absolute;inset:-2.5px;border-radius:5px;background:#8F846D;box-shadow:0 1.5px 0 #FFFDF6}
+html[data-skin="greek"][data-theme="dark"] #stage#stage#stage .pairs button .in::before{background:#2B2721;box-shadow:0 1.5px 0 #978D7A}
+/* ---- three steps ---- */
+html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{--st:#F4EEE1 0 3px,#D6CCB8 3px 15px,#8F846D 15px 16px;content:"";position:absolute;z-index:-2;top:100%;left:-8px;right:-8px;height:48px;pointer-events:none;background:linear-gradient(var(--st)) 50% 0/calc(100% - 12px) 16px no-repeat,linear-gradient(var(--st)) 50% 16px/calc(100% - 6px) 16px no-repeat,linear-gradient(var(--st)) 50% 32px/100% 16px no-repeat}
+html[data-skin="greek"][data-theme="dark"] #stage#stage#stage>.pairs.pairs::after{--st:#978D7A 0 3px,#6B6355 3px 15px,#2B2721 15px 16px}
 }
+@media (max-height:620px){html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{display:none!important}}

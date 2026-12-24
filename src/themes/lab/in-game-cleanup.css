@@ -13,14 +13,8 @@ html .pgrid button,:root[data-theme="dark"] .pgrid button{background:#1C1C21!imp
 html .rtgt{box-shadow:none!important;border-radius:var(--r)!important;background:#1C1C21}
 html .fnet svg{filter:none}
 html .crowns .cell svg{filter:none}
-/* 3. no glow; plain card backs */
+/* 3. no glow */
 html .pgrid button.lit,:root[data-theme="dark"] .pgrid button.lit{background:var(--red)!important;box-shadow:none!important;transform:none!important}
-html .pairs .bk,:root[data-theme="dark"] .pairs .bk{background:#1C1C21!important;box-shadow:none!important;border-radius:var(--r-s)!important}
-:root[data-theme="dark"] .pairs .bk{background:#26262C!important}
-html .pairs .bk *{display:none!important}
-html .pairs .bk::before{display:none!important}
-html .pairs .bk::after{content:""!important;display:block!important;width:8px!important;height:8px!important;border-radius:50%!important;border:0!important;background:var(--red)!important}
-html .pairs .fr{box-shadow:none!important;border-radius:var(--r-s)!important}
 /* 4. empty Progress */
 html .prog.empty .heat,html .prog.empty .pskills{display:none}
 html .pempty{display:grid;gap:10px;justify-items:start;padding:20px!important}
