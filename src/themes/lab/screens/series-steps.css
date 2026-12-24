@@ -56,9 +56,9 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.sebox) .kpad button{heigh
 .sebox>.nums{--tr:8px;--dx:6px;--fl:6px;--fs:30px;--h0:calc(var(--fs)*1.6);padding-top:18px}.nums .hop i{font-size:14px;line-height:15px;bottom:2px}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .sebox>.nums::after{left:-6px;right:-6px}
 /* four keys a row, the digits still in their threes: a whole row goes to the blocks */
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.sebox) .kform .kpad.kpad{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.sebox) .kform .kpad.kpad{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense}html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage:has(>.sebox) .kform .kpad button{height:44px!important}
 .stage:has(>.sebox) .kpad>:nth-child(3n){grid-column:3}.stage:has(>.sebox) .kpad>:is(:nth-child(12),:nth-child(10),:nth-child(11)){grid-column:4}
 .stage:has(>.sebox) .kpad>:nth-child(12){grid-row:1}.stage:has(>.sebox) .kpad>:nth-child(10){grid-row:2}.stage:has(>.sebox) .kpad>:nth-child(11){grid-row:3}
 }
-@media (min-width:700px){.sebox>.nums{min-height:260px}html:not([data-skin="greek"]) .sebox>.nums::after{background:linear-gradient(#8E8E9A,#4A4A55)}}
+@media (min-width:700px){.sebox>.nums{min-height:min(260px,28dvh)}html:not([data-skin="greek"]) .sebox>.nums::after{background:linear-gradient(#8E8E9A,#4A4A55)}}
 @media (prefers-reduced-motion:reduce){.nums .n,.nums .n::before{animation:none!important}}
