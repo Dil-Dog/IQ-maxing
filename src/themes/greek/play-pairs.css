@@ -1,12 +1,14 @@
 /* ABOUT THIS FILE
    Greek theme: Pairs. A wall of marble with little doors of red fired clay, a laurel painted on each in cream and a bronze ring to pull, all exactly alike. Behind a door
-   is a niche of white marble lit from inside; painted red while you hold it open; a pair you find stays open and lit, all marble. The wall stands on three marble steps.
+   is a niche of white marble lit from inside; painted red while you hold it open; a pair you find stays open, lit in the color of its object. The wall stands on three marble steps.
    Nothing on a door is green, so green is never a hint. Sizes and how it works: themes/lab/screens/pairs-look.css, pairs-door.css. Its marble: play-rooms.css. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--card:#9A4B2A;--card-hi:#C97A52;--card-lo:#4E2210;--card-line:#DDAA80;--card-gl:#1F1713}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--card:#833D20;--card-hi:#AE6440;--card-lo:#3A180A;--card-line:#A8714E;--card-gl:#120C09}
 html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8);--prs1:#C4B89F;--prs2:#DDD3BF;--prs3:#A5987E;--prs4:#EDE5D6;--prnow1:#A9441C;--prnow2:#CB6334;--prnow3:#7A3216}
 html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#F6EFE0,#EAE2D2);--prs1:#A89C85;--prs2:#C4B9A3;--prs3:#8A7F6A;--prs4:#DDD4C2}
+/* the marble drum an object stands on, and the pale niche of a found dark one */
+html[data-skin="greek"] .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23BDB094'/%3E%3Cstop offset='.3' stop-color='%23FFFDF6'/%3E%3Cstop offset='.62' stop-color='%23E6DDCC'/%3E%3Cstop offset='1' stop-color='%239C907A'/%3E%3C/linearGradient%3E%3Cpath d='M0 10V42C0 55 80 55 80 42V10Z' fill='url(%23g)'/%3E%3Cellipse cx='40' cy='10' rx='40' ry='10' fill='%23FFF'/%3E%3Cellipse cx='40' cy='10.8' rx='37' ry='8.4' fill='%23F3ECDF'/%3E%3C/svg%3E")}html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFFDF6 18%,#F1E8D6 58%,#C9BB9D);--prs1:#A5987E;--prs2:#CFC3AB;--prs3:#8A7D63;--prs4:#F6F0E3}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
 html[data-skin="greek"] #stage#stage#stage#stage .prpan{display:none}
 /* the ring to pull hangs in the middle of the wreath: bronze */

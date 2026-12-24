@@ -1,10 +1,11 @@
 /* ABOUT THIS FILE
    Pairs: one door of the cabinet, and the lit niche behind it with its object (pages/games/card-faces.js). The door is graphite enamel, hinged on the left, with three air slots and a steel knob,
    the same on every door. Behind it is a deep box with a lamp under its ceiling and the object standing on its floor. While you have a door open its box and its edge are
-   lined in the accent color; a pair you found stays open and lit, lined in white, so the cabinet gets brighter as you win. Both looks use the doors; the material is Lab's.
+   lined in the accent color; a pair you found stays open, lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
    How they swing: pairs-motion.css. Greek doors: themes/greek/play-pairs.css. Listed by pairs-look.css.
 */
 html:not([data-skin="greek"]) .pairs{--c1:#2A2A31;--c2:#2F6FE8;--c3:#EC9A12;--prwall:radial-gradient(130% 78% at 50% 0,#FFF 24%,#EFEFF4 62%,#CDCDD7);--prs1:#A4A4B1;--prs2:#C3C3CE;--prs3:#8C8C99;--prs4:#E4E4EA;--prnow1:color-mix(in srgb,var(--red) 74%,#000);--prnow2:var(--red);--prnow3:color-mix(in srgb,var(--red) 52%,#000)}
+.pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23A9A9B6'/%3E%3Cstop offset='.3' stop-color='%23F4F4F8'/%3E%3Cstop offset='.62' stop-color='%23D3D3DC'/%3E%3Cstop offset='1' stop-color='%237F7F8D'/%3E%3C/linearGradient%3E%3Cpath d='M0 10V42C0 55 80 55 80 42V10Z' fill='url(%23g)'/%3E%3Cellipse cx='40' cy='10' rx='40' ry='10' fill='%23FFF'/%3E%3Cellipse cx='40' cy='10.8' rx='37' ry='8.4' fill='%23ECECF1'/%3E%3C/svg%3E")}
 .cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
 html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 /* ---- the hinge: the door turns, the niche stays ---- */
@@ -18,15 +19,25 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 /* a door you have open right now is lined in the accent color */
 #stage#stage#stage .pairs button.up:not(.got) .fr::before{border-color:var(--prnow3) var(--prnow2) var(--prs4) var(--prnow1)}
 /* the lamp under the ceiling, and the walls darker toward the back */
-#stage#stage#stage .pairs .fr::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(#FFF,#FFF) 50% calc(var(--ch,82px)*.055)/52% 2px no-repeat,linear-gradient(90deg,rgba(0,0,20,0),rgba(0,0,20,.2) calc(var(--cw,82px)*.12),transparent calc(var(--cw,82px)*.12 + .5px) calc(var(--cw,82px)*.88 - .5px),rgba(0,0,20,.2) calc(var(--cw,82px)*.88),rgba(0,0,20,0)) 50% 0/100% calc(var(--ch,82px)*.83) no-repeat}
-#stage#stage#stage .pairs .fr svg{position:relative;z-index:1;flex:none;width:88%;height:auto;aspect-ratio:144/158;margin-bottom:calc(var(--ch,82px)*.035);filter:none;overflow:visible}
+#stage#stage#stage .pairs .fr::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--prstand) 50% calc(100% - var(--ch,82px)*.03)/76% calc(var(--prpl) + var(--cw,82px)*.2) no-repeat,linear-gradient(#FFF,#FFF) 50% calc(var(--ch,82px)*.055)/52% 2px no-repeat,linear-gradient(90deg,rgba(0,0,20,0),rgba(0,0,20,.2) calc(var(--cw,82px)*.12),transparent calc(var(--cw,82px)*.12 + .5px) calc(var(--cw,82px)*.88 - .5px),rgba(0,0,20,.2) calc(var(--cw,82px)*.88),rgba(0,0,20,0)) 50% 0/100% calc(var(--ch,82px)*.83) no-repeat}
+#stage#stage#stage .pairs .fr svg{position:relative;z-index:1;flex:none;width:91%;height:auto;aspect-ratio:144/158;margin-bottom:calc(var(--ch,82px)*.03 + var(--prpl) + var(--cw,82px)*.01);filter:none;overflow:visible}
+/* the object stands on a white drum (--prstand), higher where the niche is taller (--prpl), so it is in the middle of the light */
+#stage#stage#stage .pairs .fr{--prpl:max(0px,(var(--ch,82px) - var(--cw,82px)*1.12)*.46)}
+/* found: the niche fills with the color of its object, brightest behind it, and stays lit */
+.pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 18%,#E3E3EC 58%,#A9A9B8);--prs1:#8A8A98;--prs2:#B4B4C0;--prs3:#6E6E7B;--prs4:#F4F4F7}
+.pairs button.got:has(.c1){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#B9D3FF 52%,#5E97F7);--prs1:#2F62C4;--prs2:#5A8DEB;--prs3:#234C9C;--prs4:#CFE0FF}
+.pairs button.got:has(.c2){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#FFE3A6 52%,#FFB938);--prs1:#C47A0A;--prs2:#EFA326;--prs3:#9A5E05;--prs4:#FFEBC2}
 /* its light falls on the doors round it */
 #stage#stage#stage .pairs button.up{z-index:2}
 #stage#stage#stage .pairs button::before{content:"";position:absolute;inset:-32%;background:radial-gradient(closest-side,rgba(255,246,238,.8) 40%,rgba(255,246,238,.34) 62%,rgba(255,246,238,.1) 82%,transparent);opacity:0;pointer-events:none}
 #stage#stage#stage .pairs button.up:not(.got)::before{opacity:1}
-/* ---- the door (Lab): graphite enamel with a clear light edge, a raised panel with air slots, a steel knob ---- */
-html:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{right:2px;border:0;border-radius:4px!important;background:linear-gradient(#9494A2,#6E6E7C 24%,#50505C)!important;box-shadow:inset 0 2px 0 #EAEAF0,inset 1.5px 0 0 rgba(255,255,255,.28),inset -1.5px 0 0 rgba(255,255,255,.16),inset 0 -3px 0 #212128!important}
-html[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{background:linear-gradient(#7C7C8A,#5A5A67 24%,#41414B)!important}
+/* ---- the door (Lab): deep graphite lacquer with a clear light edge, a raised panel with air slots, a steel knob. One lamp at the top left lights the whole cabinet: every door shows
+   its own part of that one light (--prpx, --prpy: which column and row), so only the place of a door changes how bright it is ---- */
+html:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#565664,#383843 30%,#26262E);--prlamp:radial-gradient(142% 118% at 2% -4%,rgba(255,252,246,.66),rgba(255,252,246,.44) 24%,rgba(255,252,246,.22) 50%,rgba(255,252,246,.07) 76%,transparent)}
+html[data-theme="dark"]:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#484854,#2D2D36 30%,#1E1E25);--prlamp:radial-gradient(142% 118% at 2% -4%,rgba(255,252,246,.52),rgba(255,252,246,.34) 24%,rgba(255,252,246,.17) 50%,rgba(255,252,246,.05) 76%,transparent)}
+.pairs{--prn:4;--prpx:0%;--prpy:0%}.pairs button:nth-child(4n+2){--prpx:33.3333%}.pairs button:nth-child(4n+3){--prpx:66.6667%}.pairs button:nth-child(4n){--prpx:100%}.pairs button:nth-child(n+5){--prpy:33.3333%}.pairs button:nth-child(n+9){--prpy:66.6667%}.pairs button:nth-child(n+13){--prpy:100%}
+.pairs:has(button:nth-child(17)){--prn:6}.pairs:has(button:nth-child(17)) button:nth-child(n){--prpx:0%;--prpy:0%}.pairs:has(button:nth-child(17)) button:nth-child(6n+2){--prpx:20%}.pairs:has(button:nth-child(17)) button:nth-child(6n+3){--prpx:40%}.pairs:has(button:nth-child(17)) button:nth-child(6n+4){--prpx:60%}.pairs:has(button:nth-child(17)) button:nth-child(6n+5){--prpx:80%}.pairs:has(button:nth-child(17)) button:nth-child(6n){--prpx:100%}.pairs:has(button:nth-child(17)) button:nth-child(n+7){--prpy:20%}.pairs:has(button:nth-child(17)) button:nth-child(n+13){--prpy:40%}.pairs:has(button:nth-child(17)) button:nth-child(n+19){--prpy:60%}.pairs:has(button:nth-child(17)) button:nth-child(n+25){--prpy:80%}.pairs:has(button:nth-child(17)) button:nth-child(n+31){--prpy:100%}
+html:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{border:0;border-radius:4px!important;background:var(--prlamp),var(--prlac)!important;background-size:calc(var(--prn)*100%) calc(var(--prn)*100%),auto!important;background-position:var(--prpx) var(--prpy),0 0!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.62),inset 1.5px 0 0 rgba(255,255,255,.3),inset -1.5px 0 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.5)!important}
 #stage#stage#stage .pairs .bk::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:4px;background:linear-gradient(90deg,var(--prs1),var(--prs4));opacity:0}
 #stage#stage#stage .pairs button.up:not(.got) .bk::after{background:linear-gradient(90deg,var(--prnow1),var(--prnow2))}
 #stage#stage#stage .pairs button:is(.up,.got) .bk::after{opacity:1}

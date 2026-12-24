@@ -28,4 +28,4 @@ html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}
 /* Echo Grid stands a little lower, its foot on the hill */
-@media (max-width:699px) and (min-height:780px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) #stage:has(>.pgrid)>.cue{padding-top:22px!important}}
+@media (max-width:699px) and (min-height:780px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) #stage:has(>.pgrid)>.cue{padding-top:22px!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) #stage#stage#stage#stage>.cue .cin .lamps i{width:20px;height:20px}}

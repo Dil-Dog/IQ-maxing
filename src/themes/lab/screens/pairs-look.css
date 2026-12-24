@@ -1,28 +1,28 @@
 /* ABOUT THIS FILE
-   Pairs: a cabinet on two legs in the dark room (dark-room.css). Its frame is chrome tube with a ball at every joint; in every field hangs a door, all exactly alike
-   (this is a memory test). Here are the sizes, the frame and the legs. The doors and what is behind them: pairs-door.css. How they move: pairs-motion.css.
+   Pairs: a cabinet on two legs in the dark room (dark-room.css). Round it runs a frame of chrome tube; in it hang the doors, all exactly alike
+   (this is a memory test), with dark gaps between them and one lamp shining on all of them from the top left. Here are the sizes, the frame and the legs. The doors and what is behind them: pairs-door.css. How they move: pairs-motion.css.
    Sizes are shared by both looks; the material here is Lab's (Greek: themes/greek/play-pairs.css). Listed by play.css.
-   --n doors in a row, --cg the gap (a tube lies in it), --cp the case's margin, --cw and --ch a door, --leg the room under the case, --prest the height of everything else.
+   --n doors in a row, --cg the gap , --cp the case's margin, --cw and --ch a door, --leg the room under the case, --prest the height of everything else.
 */
 @media (max-width:699px){
 /* ---- sizes. The light of an open niche may reach the side of the phone, but never makes the page wider ---- */
 html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .pairs){overflow-x:clip}
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:8px;--cp:10px;--leg:72px;--prest:158px;--casew:calc(100vw - 16px)}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--cp:14px;--leg:72px;--prest:158px;--casew:calc(100vw - 16px)}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cw:calc((var(--casew) - 2*var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));--ch:min(var(--cw)/.54,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--prest) - var(--room-lip) - var(--leg) - var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));position:relative;isolation:isolate;box-sizing:border-box;flex:none;align-self:center;max-width:none;max-height:none;width:var(--casew)!important;margin:var(--room-lip) -8px 0;padding:var(--cp);gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:var(--ch);justify-content:center}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs button{height:100%;aspect-ratio:auto}
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--cg:6px}html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--cg:5px}html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pairs)>.cue{display:none!important}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.status .cq{display:inline}
-/* ---- the case: dark inside, a tube in every gap, a ball where two of them meet ---- */
+/* ---- the case: a frame of tube round all of it, a ball at each corner, and nothing but the dark between the doors. The lamp hangs at its top left, so the tube is brightest there ---- */
 html{--prt0:#1B1B20;--prt1:#A9A9B5;--prt2:#FFF;--prt3:#7E7E8B}html[data-theme="dark"]{--prt0:#111114;--prt1:#7C7C88;--prt2:#C9C9D3;--prt3:#4E4E59}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{--px:calc(var(--cw) + var(--cg));--py:calc(var(--ch) + var(--cg));--p0:calc(var(--cp) - var(--cg) + 4px);--pb:calc(var(--p0) - 4px);--pc:calc(var(--cg)/2 + 4px);
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{--tb:linear-gradient(90deg,var(--prt0) 1px,var(--prt1) 2.5px,var(--prt2) 4px,var(--prt3) 7px,var(--prt0) 9px,transparent 9px);--th:linear-gradient(var(--prt0) 1px,var(--prt1) 2.5px,var(--prt2) 4px,var(--prt3) 7px,var(--prt0) 9px,transparent 9px);--bl:radial-gradient(circle at 7px 7px,var(--prt2) 0 1px,var(--prt1) 3.5px,var(--prt3) 6px,transparent 6.8px);
 content:"";position:absolute;z-index:-1;inset:-4px;background:
-radial-gradient(circle at calc(var(--pc) - 1.5px) calc(var(--pc) - 2px),var(--prt2) 0 1px,var(--prt1) 3px,var(--prt3) 6px,transparent 6.5px) var(--pb) var(--pb)/var(--px) var(--py),
-linear-gradient(90deg,var(--prt0) 1px,var(--prt1) calc(var(--cg)*.28),var(--prt2) calc(var(--cg)*.42),var(--prt3) calc(var(--cg)*.72),var(--prt0) calc(var(--cg) - 1px),transparent var(--cg)) var(--p0) 50%/var(--px) calc(100% - 20px) repeat-x,
-linear-gradient(var(--prt0) 1px,var(--prt1) calc(var(--cg)*.24),var(--prt2) calc(var(--cg)*.36),var(--prt3) calc(var(--cg)*.7),var(--prt0) calc(var(--cg) - 1px),transparent var(--cg)) 50% var(--p0)/calc(100% - 20px) var(--py) repeat-y,
-linear-gradient(#0A0A0C,#0A0A0C) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat}
+var(--bl) 0 0/14px 14px no-repeat,var(--bl) 100% 0/14px 14px no-repeat,var(--bl) 0 100%/14px 14px no-repeat,var(--bl) 100% 100%/14px 14px no-repeat,
+var(--tb) 2.5px 50%/9px calc(100% - 14px) no-repeat,var(--tb) calc(100% - 2.5px) 50%/9px calc(100% - 14px) no-repeat,
+var(--th) 50% 2.5px/calc(100% - 14px) 9px no-repeat,var(--th) 50% calc(100% - 2.5px)/calc(100% - 14px) 9px no-repeat,
+linear-gradient(#050507,#050507) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat}
 /* ---- two legs of the same tube, and the light on the floor ---- */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{--lx:calc(var(--cp) - var(--cg)/2 + 3px);content:"";position:absolute;z-index:-2;top:calc(100% - 6px);left:-8px;right:-8px;height:calc(var(--leg) + 26px);pointer-events:none;background:
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{--lx:6px;content:"";position:absolute;z-index:-2;top:calc(100% - 6px);left:-8px;right:-8px;height:calc(var(--leg) + 26px);pointer-events:none;background:
 linear-gradient(90deg,var(--prt0),var(--prt1) 25%,var(--prt2) 40%,var(--prt3) 70%,var(--prt0)) var(--lx) 0/10px calc(100% - 52px) no-repeat,
 linear-gradient(90deg,var(--prt0),var(--prt1) 25%,var(--prt2) 40%,var(--prt3) 70%,var(--prt0)) calc(100% - var(--lx)) 0/10px calc(100% - 52px) no-repeat,
 linear-gradient(var(--prt1),#26262C) calc(var(--lx) - 5px) calc(100% - 48px)/20px 5px no-repeat,
@@ -31,6 +31,6 @@ radial-gradient(closest-side,rgba(0,0,0,.75),transparent) 50% calc(100% - 34px)/
 radial-gradient(closest-side,rgba(150,150,170,.5),rgba(150,150,170,.16) 62%,transparent) 50% 100%/116% 98px no-repeat}
 }
 @media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--leg:56px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--leg:0px;--prest:144px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{display:none}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:5px;--cp:12px;--leg:0px;--prest:144px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{display:none}}
 @include themes/lab/screens/pairs-door.css
 @include themes/lab/screens/pairs-motion.css

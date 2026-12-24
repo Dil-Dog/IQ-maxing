@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found the
-   color of its lining gives way to white. Off with reduced motion. Listed by pairs-look.css.
+   red of its lining gives way to the color of its object. Off with reduced motion. Listed by pairs-look.css.
 */
 @media (prefers-reduced-motion:no-preference){
 #stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
