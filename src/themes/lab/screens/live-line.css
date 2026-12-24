@@ -6,9 +6,9 @@
 .status .rdr{margin-left:12px;white-space:nowrap}.status .rdr:empty{display:none}.status .rdr.rdu{margin-left:4px}
 .status>b~.cq{margin-left:12px}
 @media (max-width:699px){
-/* ---- one place: 50px under the top of the header, in every game ---- */
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n) .gwrap:not(:has(.ccs,.cc)) .gmeta.gmeta{position:absolute;left:auto;right:var(--mkw,0px);top:50px;height:24px;margin:0;z-index:1;pointer-events:none}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .gbar{margin-bottom:4px}
+/* ---- one place: 56px under the top of the header, in every game ---- */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n) .gwrap:not(:has(.ccs,.cc)) .gmeta.gmeta{position:absolute;left:auto;right:var(--mkw,0px);top:56px;height:24px;margin:0;z-index:1;pointer-events:none}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .gbar{margin-bottom:10px}
 /* ---- the line ---- */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):has(b){display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:24px 0;box-sizing:border-box;height:36px;overflow:hidden;padding-right:var(--rdx,0px)!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):not(:has(b)){font-size:15px!important;font-weight:600!important}

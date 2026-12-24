@@ -41,7 +41,7 @@ html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr{display:flex;align-items:
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr svg{flex:none;width:94%;height:96%;filter:none;overflow:visible}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.status .cq{display:inline}
 }
-@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--tray:56px;--prest:152px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:72px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--tray:0px;--edge:6px;--prest:138px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:none}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:0px}}
+@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--tray:56px;--prest:158px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:72px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--tray:0px;--edge:6px;--prest:144px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:none}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:0px}}
 @include themes/lab/screens/pairs-seats.css
 @include themes/lab/screens/pairs-motion.css
