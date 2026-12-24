@@ -4,11 +4,11 @@
 // a shape of blocks, its middle at cx, cy
 const hxPoly = (cs, cx, cy, s, k = "w") => { const X = cs.map(c => c[0]), Y = cs.map(c => c[1]), mx = (Math.min(...X) + Math.max(...X) + 1) / 2, my = (Math.min(...Y) + Math.max(...Y) + 1) / 2; return `<g class="hsh">${cs.map(([x, y]) => hxR((cx + (x - mx) * s + .7).toFixed(1), (cy + (y - my) * s + .7).toFixed(1), s - 1.4, s - 1.4, "hf-" + k, s * .12)).join("")}</g>`; };
 Object.assign(HOW_ART, {
-  // the turntable, a green arc for the quarter turn, and three keys
+  // the metal turntable, a green arc for the quarter turn, and three keys
   rotate: () => {
     const a = [[1, 0], [1, 1], [0, 1], [0, 2], [0, 3]], r = polyRot(a), m = polyMir(a), at = (deg, R) => { const t = (deg - 90) * Math.PI / 180; return (160 + R * Math.cos(t)).toFixed(1) + " " + (93 + R * Math.sin(t)).toFixed(1); };
-    return `<circle cx="160" cy="98" r="88" class="hs-d"/><circle cx="160" cy="93" r="88" class="hf-d"/><circle cx="160" cy="93" r="73" class="hdisc"/><g class="hring" transform="translate(160 93) scale(1.42)">${TURN_RING}</g>`
-      + `<path d="M${at(4, 80)}A80 80 0 0 1 ${at(80, 80)}" class="harc"/><path d="M${at(94, 80)}L${at(79, 69)}L${at(79, 91)}Z" class="hgo2"/>` + hxPoly(a, 160, 93, 29)
+    return `<circle cx="160" cy="100" r="88" class="hs-w"/><circle cx="160" cy="93" r="88" class="hf-w"/><circle cx="160" cy="93" r="71" class="hdisc"/><g class="hring" transform="translate(160 93) scale(1.42)">${TURN_RING}</g>`
+      + `<path d="M${at(4, 80)}A80 80 0 0 1 ${at(80, 80)}" class="harc"/><path d="M${at(94, 80)}L${at(79, 69)}L${at(79, 91)}Z" class="hgo2"/>` + `<g class="hturn">${hxPoly(a, 160, 93, 29, "d")}</g>`
       + [polyMir(r), r, m].map((c, i) => { const x = 12 + i * 102; return hxB(x, 202, 92, 92, "", 0, { k: i === 1 ? "o" : "w", r: 10 }) + hxPoly(c, x + 46, 248, 19, i === 1 ? "w" : "d") + (i === 1 ? hxTick(x + 90, 204) : ""); }).join("");
   },
   // the net, then one cube it can't make and the one it makes
@@ -25,7 +25,7 @@ Object.assign(HOW_ART, {
   // twelve cards, two of them turned over
   pairs: () => Array.from({ length: 12 }, (_, i) => {
     const x = 12 + (i % 4) * 75, y = 8 + Math.floor(i / 4) * 100, up = i === 1 || i === 10;
-    return hxB(x, y, 68, 90, "", 0, { k: up ? "w" : "d", d: 3 }) + (up ? hxPic(cardFace("star", 0), x + 5, y + 14, 58, 62) + hxTick(x + 64, y + 4) : `${hxR(x + 5, y + 5, 58, 80, "hedge", 5)}<g transform="translate(${x + 34} ${y + 45})">${[8, 13, 18].map(r => `<circle r="${r}" class="hdots" style="stroke-dasharray:.1 ${r / 2.6}"/>`).join("")}<circle r="3.4" class="ha"/></g>`);
+    return hxB(x, y, 68, 90, "", 0, { k: up ? "w" : "d", d: 3 }) + (up ? hxPic(cardFace("star", 0), x + 5, y + 14, 58, 62) + hxTick(x + 64, y + 4) : `${hxR(x + 5, y + 5, 58, 80, "hedge", 5)}<g transform="translate(${x + 34} ${y + 45})"><path class="hdots" d="${[-3, -2, -1, 0, 1, 2, 3].map(r => { const n = [6, 7, 6, 5][Math.abs(r)]; return Array.from({ length: n }, (_, c) => `M${((c - (n - 1) / 2) * 7).toFixed(1)} ${r * 7}h.01`).join(""); }).join("")}"/><circle r="3.4" class="ha"/></g>`);
   }).join(""),
   // the key: a symbol and its digit on each card; the belt with the symbol you are on; the pad
   coding: () => [0, 1, 2, 3, 4].map(i => hxB(9 + i * 61, 6, 57, 84, "", 0, { k: i === 2 ? "o" : "w", d: 4 }) + `<g class="hsym${i === 2 ? " hy" : ""}">${hxPic(codeSVG(i), 20 + i * 61, 13, 35, 35)}</g>` + hxT(37.5 + i * 61, 71, i + 1, 25, i === 2 ? "hw" : "hd")).join("")

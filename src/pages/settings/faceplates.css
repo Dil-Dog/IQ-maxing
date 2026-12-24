@@ -55,6 +55,7 @@ html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:
 .fp .pv.soon>.lk{inset:0;margin:auto;background:none;color:var(--muted)}
 .fp .pv.soon>.lk svg{width:20px;height:20px}
 @include pages/settings/theme-pictures.css
+@include pages/settings/console.css
 /* Greek: same layout on papyrus */
 html[data-skin=greek] .fp .fplate{background:rgba(74,58,34,.07)}
 html[data-skin=greek][data-theme=dark] .fp .fplate{background:rgba(255,240,210,.06)}

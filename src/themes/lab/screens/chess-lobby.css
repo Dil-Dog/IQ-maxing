@@ -28,6 +28,8 @@ html:not([data-skin="greek"]) .rk .rkopp[aria-pressed="true"] .ccav{box-shadow:0
 html:not([data-skin="greek"]) .rk .rkopp:not([aria-pressed="true"]) :is(b,em){color:var(--muted)}
 /* lessons: the next one and its board */
 html:not([data-skin="greek"]) .lesnext{padding:16px}
+/* "CHECKMATE" is the longest word a title holds: it has to fit beside the board */
+html:not([data-skin="greek"]) .ccs .lesnext .csname{font-size:clamp(17px,5.3vw,21px);line-height:1.08}
 html:not([data-skin="greek"]) .lesnext .ccmini{box-shadow:0 0 0 3px #3A3A43}
 @media (max-height:760px){html:not([data-skin="greek"]) .cshero{flex-basis:140px;min-height:140px;padding:12px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:30px}html:not([data-skin="greek"]) .cshero p{font-size:13px;max-width:200px;text-wrap:balance}html:not([data-skin="greek"]) .cshero-t{width:200px}html:not([data-skin="greek"]) .cshero .ccav.xl{height:min(94%,172px)}}
 @media (max-height:620px){html:not([data-skin="greek"]) .cshero{flex-basis:104px;min-height:104px;padding:10px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:22px;margin-top:0}html:not([data-skin="greek"]) .ccs .cshero .csbig{font-size:15px;margin-top:2px}html:not([data-skin="greek"]) .cshero p{line-height:1.25}}

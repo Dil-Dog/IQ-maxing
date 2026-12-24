@@ -22,7 +22,7 @@ function ccFaceHead(L, G, id, hair) {
   const shade = `<path fill="var(--s2)" d="M${cx + w + 4} ${n(T - 4)} H${n(cx + w * .5 + v)} C${n(cx + e)} ${n(T + 4)} ${n(cx + e + .8)} ${n(ey - 6)} ${n(cx + e - .6)} ${n(ey - 1.5)} L${n(cx + w * .84 + v)} ${n(ey + 3.6)} C${n(cx + w * .74 + v)} ${n(ey + 6.4)} ${n(cx + j * .62 + v)} ${n(ey + 7.6)} ${n(cx + j * .54 + v)} ${n(my + 1)} C${n(cx + j * .5 + v)} ${n(jy + 5)} ${n(cx + 3.4)} ${n(B - 2.2)} ${n(cx - 1)} ${n(B - 1.9)} C${n(cx - j * .5)} ${n(B - 1.9)} ${n(cx - j * .8)} ${n(jy + 3.4)} ${n(cx - j - 2)} ${n(jy - 1)} V${B + 3} H${cx + w + 4}Z"/>`;
   const under = hair.edge ? `<path fill="var(--s2)" transform="translate(.5 1.9)" d="${hair.edge}"/>` : `<path fill="var(--s0)" d="${ccFaceLens(cx - w * .72, T + 8, cx - w * .42, T + 1.4, cx + w * .3, T + 3, 1.7)}"/>`;
   const brow = hair.edge ? `<path fill="var(--s0)" d="M${n(cx - w * .62)} ${n(ey - 5)} C${n(cx - w * .6)} ${n(G.hy + 4.4)} ${n(cx - w * .34)} ${n(G.hy + 2)} ${n(cx + 1)} ${n(G.hy + 2.3)} C${n(cx - w * .2)} ${n(G.hy + 4)} ${n(cx - w * .44)} ${n(G.hy + 5)} ${n(cx - w * .62)} ${n(ey - 5)}Z"/>` : "";
-  const S = k => ccFaceSoft(id, k), planes = `<g clip-path="url(#${id}k)"><g transform="translate(-.8 .35)"><path fill="var(--s1)" d="${G.head}"/><g ${S(2)}>${brow}${shade}</g><g ${S(hair.edge ? 1 : 2)}>${under}</g></g></g>`;
+  const S = k => ccFaceSoft(id, k), planes = `<g clip-path="url(#${id}k)"><g transform="translate(-.8 .35)"><path fill="var(--s1)" d="${G.head}"/><g ${S(2)}>${brow}${shade}</g><g ${S(1)}>${under}</g></g></g>`;
   return ear(1) + ear(-1) + `<path fill="var(--s0)" d="${G.head}"/><path fill="#fff" fill-opacity=".22" d="${G.head}"/>${planes}${ccFaceFeatures(L, G, id)}${hair.front}` + (L.glasses ? ccFaceGlasses(L, G) : "");
 }
 function ccFaceEye(L, G, s, id) {
@@ -40,7 +40,7 @@ function ccFaceFeatures(L, G, id) {
   const { cx, w, j, q, B, ey, jy, fx, t } = G, n = x => +x.toFixed(2), ny = ey + 7.2, my = ey + 11.2, nx = n(fx + t * .9);
   let s = ccFaceEye(L, G, -1, id) + ccFaceEye(L, G, 1, id);
   // the lit cheekbone
-  s += `<path fill="var(--s0)" opacity=".8" clip-path="url(#${id}k)" ${ccFaceSoft(id, 2)} d="M${n(fx - 9.8)} ${n(ey + 4.1)} Q${n(fx - 6.4)} ${n(ey + 5.4)} ${n(fx - 3.6)} ${n(ey + 4.7)} Q${n(fx - 4.6)} ${n(ey + 8)} ${n(fx - 7.4)} ${n(ey + 8.2)} Q${n(fx - 9.2)} ${n(ey + 6.8)} ${n(fx - 9.8)} ${n(ey + 4.1)}Z"/>`;
+  s += `<g clip-path="url(#${id}k)"><ellipse fill="url(#${id}ck)" cx="${n(fx - 6.7)}" cy="${n(ey + 6)}" rx="4.4" ry="3.2"/></g>`;
   // the nose: its right side and underside are one shade that starts at the brow, its ridge is lit
   s += `<g ${ccFaceSoft(id, 1)}><path fill="var(--s2)" d="M${n(fx + 1)} ${n(ey - 3.4)} L${n(fx + 3.2)} ${n(ey - 2)} C${n(fx + 1.4)} ${n(ey + .6)} ${n(nx + 1.8)} ${n(ey + 3.4)} ${n(nx + 3.5)} ${n(ny - .7)} C${n(nx + 3.3)} ${n(ny + 1.4)} ${n(nx + 1.2)} ${n(ny + 1.2)} ${nx} ${n(ny + 2)} C${n(nx - 1.2)} ${n(ny + 1.2)} ${n(nx - 2.8)} ${n(ny + 1.2)} ${n(nx - 3)} ${n(ny - .5)} C${n(nx - 1.4)} ${n(ny + .4)} ${n(nx + .4)} ${n(ny + .2)} ${n(nx + 1.1)} ${n(ny - .8)}Z"/>`
     + `<path fill="var(--s0)" d="M${n(fx - .5)} ${n(ey - 2.2)} L${n(fx + .9)} ${n(ey - 2.4)} L${n(nx + 1.2)} ${n(ny - 1)} Q${n(nx + .2)} ${n(ny)} ${n(nx - 1)} ${n(ny - .8)}Z"/></g>`
@@ -48,7 +48,7 @@ function ccFaceFeatures(L, G, id) {
   if (L.age === 2) s += [-1, 1].map(k => `<path fill="none" stroke="var(--s3)" stroke-width=".7" stroke-linecap="round" opacity=".5" d="M${n(nx + k * 3.6)} ${n(ny)} Q${n(nx + k * 5)} ${n(ny + 1.8)} ${n(nx + k * 5)} ${n(my - .4)}"/>`).join("");
   if (L.beard) {
     const c = `M${cx - w - .5} ${n(ey - 1)} C${cx - w - .3} ${n(ey + 5)} ${n(cx - j - 1.3)} ${n(jy - 2)} ${n(cx - j - .4)} ${n(jy + 1)} C${n(cx - j + 1)} ${n(jy + 6.4)} ${n(cx - q - 2)} ${B + 3} ${cx} ${B + 3} C${n(cx + q + 2)} ${B + 3} ${n(cx + j - 1)} ${n(jy + 6.4)} ${n(cx + j + .4)} ${n(jy + 1)} C${n(cx + j + 1.3)} ${n(jy - 2)} ${cx + w + .3} ${n(ey + 5)} ${cx + w + .5} ${n(ey - 1)}`;
-    s += ccFaceCut(id, "r", `${c} L${cx + w - 1.4} ${n(ey - 1)} C${cx + w - 1.6} ${n(ey + 6)} ${n(fx + 6.2)} ${n(my - 1.6)} ${n(fx + 3.4)} ${n(my - 3)} Q${n(fx)} ${n(my - 4)} ${n(fx - 3.4)} ${n(my - 3)} C${n(fx - 6.2)} ${n(my - 1.6)} ${cx - w + 1.6} ${n(ey + 6)} ${cx - w + 1.4} ${n(ey - 1)}Z`, "h", -7, 0, 33)
+    s += ccFaceCut(id, "r", `${c} L${cx + w - 1.4} ${n(ey - 1)} C${cx + w - 1.6} ${n(ey + 6)} ${n(fx + 6.2)} ${n(my - 1.6)} ${n(fx + 3.4)} ${n(my - 3)} Q${n(fx)} ${n(my - 4)} ${n(fx - 3.4)} ${n(my - 3)} C${n(fx - 6.2)} ${n(my - 1.6)} ${cx - w + 1.6} ${n(ey + 6)} ${cx - w + 1.4} ${n(ey - 1)}Z`, "h")
       + `<path fill="var(--h0)" d="M${n(fx - 4.4)} ${n(my + 3.6)} Q${n(fx)} ${n(my + 2.4)} ${n(fx + 3)} ${n(my + 3.4)} Q${n(fx - .4)} ${n(my + 4.7)} ${n(fx - 4.4)} ${n(my + 3.6)}Z"/>`;
   }
   const lip = "var(--s2)", wd = L.beard ? 2.3 : L.mouth === "open" ? 2.5 : G.f ? 3 : 3.3;
