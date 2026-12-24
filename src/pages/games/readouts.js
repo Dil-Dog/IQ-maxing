@@ -38,7 +38,7 @@ function makeCue(status, board) {
     });
   };
   cue.foot = row(foot);
-  if (board) { const r = cue.rail = document.createElement("div"); r.className = "lgrail"; r.innerHTML = `<div class="cfoot" aria-hidden="true"></div>`; board.insertAdjacentElement("afterend", r); cue.rack = row(r.firstChild); }
+  if (board) { const r = cue.rail = document.createElement("div"); r.className = "lgrail"; r.innerHTML = `<div class="cfoot" aria-hidden="true"></div>`; board.insertAdjacentElement("afterend", r); cue.rack = row(r.firstChild); if (innerHeight < 621) setTimeout(() => SwitchFold.fold(), 0); } // a low phone starts with the switch folded: the board needs its height
   return cue;
 }
 @include pages/games/question-box.js

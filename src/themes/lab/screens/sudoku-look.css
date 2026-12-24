@@ -34,13 +34,11 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong>b{dis
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:#B3131C!important}.sd .c.wrong.sel::after{box-shadow:0 0 0 1px #FFF}
 @media (prefers-reduced-motion:reduce){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:none}}
 html[data-theme="dark"] .sd .c.wrong::after{background-color:#D8262D;box-shadow:0 0 0 1px #15151A}
-/* ---- the keys: under each number how many are still to place ("×4"). A number that is used up is pressed into the page ---- */
+/* ---- the keys: under each number how many are still to place. The frame they lie in: sudoku-keys.css ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
-html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{display:block!important;position:static;content:"\D7" attr(data-left);font:600 13px/14px var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--ink) 66%,var(--panel))}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{display:block!important;position:static;font:600 13px/14px var(--f-body);letter-spacing:0;color:color-mix(in srgb,var(--ink) 66%,var(--panel))}
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button.full.full{opacity:1!important;text-decoration:none}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button.full.full::after{display:none!important}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.pad:not(.cpad)>button.full{background:rgba(23,23,40,.045)!important;box-shadow:inset 0 2px 3px rgba(23,23,40,.16)!important;color:#7E7E89!important;transform:translateY(2px)}html.lay-d[data-scr="game"][data-theme="dark"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.pad:not(.cpad)>button.full{background:#0C0C0F!important;box-shadow:inset 0 2px 3px #000!important;color:#7A7A86!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.pad:not(.cpad)>button.full{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;transform:translateY(3px)}html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage>.pad:not(.cpad)>button.full{background:#101A24!important;box-shadow:inset 0 3px 0 #070D14!important;color:#93A3B3!important}
 }
 @media (max-width:699px) and (min-height:741px){
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){flex:1 1 0;min-height:0;margin-top:auto;max-height:272px!important;grid-template-rows:minmax(0,10fr) minmax(0,10fr) minmax(52px,7fr)}
@@ -69,3 +67,4 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c.s
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c.same{background:#C6BBA3!important;color:#1F2A36!important;font-weight:800}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z)[data-theme="dark"] .stage .sd .c.same{background:#5F7387!important;color:#FFF!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c>b{font-weight:inherit}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .sd .c.flat:not(.sel,.same,.wrong){background:linear-gradient(118deg,#E4DBC8 12%,#FFFDF8 42%,#EDE5D5 60%,#DDD3BE) calc(var(--bx)*50%) calc(var(--by)*50%)/300% 300%!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z)[data-theme="dark"] .stage .sd .c.flat:not(.sel,.same,.wrong){background-image:linear-gradient(118deg,#1C2935 12%,#33475A 42%,#22303D 60%,#1A2630)!important}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .pad .tools button.on:not(#w){background:#EFE9DC!important;color:#1F2A36!important;box-shadow:0 4px 0 #8F8672!important}
+@include themes/lab/screens/sudoku-keys.css
