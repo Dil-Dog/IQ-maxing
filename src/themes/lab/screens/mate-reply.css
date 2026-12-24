@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Mate Finder on a phone: the banner over the board (the king stands on its frame, whole, the words beside him) and the arrow that
+   Mate Finder on a phone: the banner over the board (the king stands on its frame, whole, the words beside him; after a miss the reason large, the answer under it) and the arrow that
    shows how the opponent answers a move that did not work (pages/games/mate-finder/mate-reply.js). Both looks. Listed by mate-board.css.
    The king grows with the banner.
 */
@@ -21,13 +21,17 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.
 /* a tall phone: the banner stays low, and the row under the board takes the height, where the thumb is */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage .mtplies{--ps:clamp(36px,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 100vw - 350px)*.5,54px)}
 @media (min-height:830px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage .mtplies:not([data-n="3"]) .mtrow b{font-size:20px;line-height:24px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage .mtplies .mtrow i:not(.in)::before{font-size:17px}}
-/* what the opponent does is a sentence: it takes two lines where it needs them */
+/* a miss: why it failed stands large until you try again, in two lines where it needs them */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin>b{white-space:normal;text-wrap:balance;font-size:min(6.1vw,25px);line-height:1.12;letter-spacing:-.02em}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin>small{font-size:15px;line-height:22px;margin-bottom:2px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin>small{font-size:17px;line-height:22px;margin-top:6px}
 }
 @media (max-width:699px) and (max-height:739px){
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin>b{font-size:min(19px,4.9vw);font-variation-settings:"wdth" 100}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin>b{font-size:min(17px,4.5vw)}
+}
+/* what the opponent does about it stands under the reason */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin.cin.cin>b{grid-area:1/1}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin.cin.cin>small{grid-area:2/1}html[data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage:has(>.board)>.lgline.bad .cin.cin.cin>small{color:#F0F0F3}
 }
