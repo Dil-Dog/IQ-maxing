@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   N-Back: one tall slab of glass that stands on a polished floor and is lit from below. Its upper part is the rim, dark, with the words on it (nback.css); in the lighter part under it
-   lie the nine lamps. Behind it stands one more plate for each step you think back: only their cut edges are seen, so the stack counts the steps and promises nothing else.
-   When a square goes dark the plates move one place back and one light runs through the frame, behind the lamps (n-back.js), the same after every square.
+   N-Back: a stack of glass plates that stands on a polished floor and is lit from below. The front one holds the nine lamps, "Now" stands on its rim. Behind it stands one more plate for each
+   step you think back, a step higher and narrower each, with its name on its own rim: "1 ago", "2 ago". With one or two of them the tops of their lamps show too, so you see that it is the same board, earlier.
+   The light is in the cut edges. When a square goes dark the plates move one place back and one light runs through the frame, behind the lamps (n-back.js), the same after every square.
    --over: the rim, --stp: what shows of one plate behind, --k: how many steps back it is. Greek: glazed slabs with a terracotta edge. Phones. Listed by nback-lamps.css.
 */
 .nbfront,.nbfloor{display:none}
@@ -12,16 +12,21 @@ html[data-theme="dark"]:not([data-skin="greek"]){--nbcut:linear-gradient(#D6DBEA
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:var(--nbcut) 0 0/100% 3px no-repeat,radial-gradient(90% 46% at 50% 101%,var(--nbl1),var(--nbl2) 46%,transparent),linear-gradient(var(--nbg1),var(--nbg2) var(--over),var(--nbg3));
 box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.5),inset 0 -2.5px 0 #FFF,0 -5px 14px rgba(0,0,0,.6),0 9px 0 var(--nbfoot),0 10.5px 0 #EEF1FB}
 /* the light that runs through the frame, never over a lamp */
-.nbfront{display:block;position:absolute;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px);z-index:-1;inset:-4px -12px -12px;border-radius:0 0 var(--r) var(--r);overflow:hidden;pointer-events:none}
+.nbfront{display:block;position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);overflow:hidden;pointer-events:none}
 .nbfront s{position:absolute;top:0;bottom:0;left:0;width:60%;transform:translateX(-110%);background:linear-gradient(90deg,transparent,rgba(236,241,255,.34) 50%,transparent)}
-html[data-skin="greek"] .nbfront{display:none}
 /* the polished floor: the foot of the slab again, upside down and fading (its edges, its lowest row of lamps), in the pool of its light; a lit lamp colors the pool */
 .nbfloor{--w:calc((100% - 76px)/3);--li:226,232,250;display:block;position:absolute;z-index:-3;left:-30px;right:-30px;top:calc(100% + 24px);height:84px;pointer-events:none;background:linear-gradient(#0B0B0E,#0B0B0E) 30px 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) 50% 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) calc(100% - 30px) 12px/calc((100% - 76px)/3) 90px no-repeat,
 linear-gradient(90deg,#FFF 0 1.5px,transparent 1.5px calc(100% - 1.5px),#FFF calc(100% - 1.5px)) 50% 0/calc(100% - 36px) 100% no-repeat,radial-gradient(56% 100% at 50% 0,rgb(var(--li)),rgba(var(--li),.62) 60%,rgba(var(--li),.4)) 50% 0/calc(100% - 36px) 100% no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%);mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%)}
 .pgrid:has(>.lit) .nbfloor{--li:var(--red-rgb)}
 html[data-skin="greek"] .nbfloor{display:none}
-/* ---- the plates behind: their edges, each narrower and dimmer ---- */
-.nbback{display:block;position:absolute;z-index:-2;box-sizing:border-box;inset:calc(-1*var(--over) - var(--stp)*var(--k)) calc(-12px + var(--nar)*var(--k)) 60%;border-radius:var(--r);background:var(--nbcut) 0 0/100% 2.5px no-repeat,#454854;box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.4),0 -3px 8px rgba(0,0,0,.7);filter:brightness(calc(1 - var(--k)*.08))}
-html[data-theme="dark"] .nbback{background:var(--nbcut) 0 0/100% 2.5px no-repeat,#30323C}
+/* ---- the names on the rims ---- */
+.nbfront>b,.nbback>b{position:absolute;left:0;right:0;top:0;height:var(--over);text-align:center;font:700 14px/calc(var(--over) + 2px) var(--f-body);color:#F4F4F6}
+.nbback>b{height:min(var(--stp),26px);line-height:calc(min(var(--stp),26px) + 2px);font-size:min(14px,var(--stp) - 2px)}
+html[data-skin="greek"] .nbfront{display:block;background:none}html[data-skin="greek"] .nbfront s{display:none}
+/* ---- the plates behind ---- */
+.nbback{--lw:calc((100% - 40px)/3);--lt:26px;display:block;position:absolute;z-index:-2;box-sizing:border-box;overflow:hidden;inset:calc(-1*var(--over) - var(--stp)*var(--k)) calc(-12px + var(--nar)*var(--k)) 60%;border-radius:var(--r);background:var(--nbcut) 0 0/100% 2.5px no-repeat,var(--nbmini),linear-gradient(#4A4D59,#33353E 60px);box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.46),0 -3px 8px rgba(0,0,0,.7);filter:brightness(calc(1.06 - var(--k)*.06))}
+/* the tops of its lamps */
+.nbback{--nbmini:linear-gradient(#0D0E11,#0D0E11) 12px var(--lt)/var(--lw) 100% no-repeat,linear-gradient(#0D0E11,#0D0E11) 50% var(--lt)/var(--lw) 100% no-repeat,linear-gradient(#0D0E11,#0D0E11) calc(100% - 12px) var(--lt)/var(--lw) 100% no-repeat}
+html[data-theme="dark"] .nbback{background:var(--nbcut) 0 0/100% 2.5px no-repeat,var(--nbmini),linear-gradient(#363842,#24262D 60px)}
 html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}
 }

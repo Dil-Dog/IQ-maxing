@@ -15,11 +15,13 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, t0 = 0; // t0: when this turn began
-    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx" style="--nbn:${N}"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"></i>`).join("")}<i class="nbfront" aria-hidden="true"><s></s></i><i class="nbfloor" aria-hidden="true"></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx" style="--nbn:${N}"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b></i>`).join("")}<i class="nbfront" aria-hidden="true"><s></s><b>Now</b></i><i class="nbfloor" aria-hidden="true"></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const ng = $("#ng", stage), cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
-    // .nbx (themes/lab/screens/nback.css): one slab of glass (nback-glass.css). On its rim "1-BACK" and the line of words, under them the nine lamps; behind it one thin edge for each step back
-    // (.nbback); .nbfront: the light that runs through the glass, .nbfloor: its reflection. How far the round is: a row of small lamps under the name (roundLamps), one for each square, only a count. Below, the Match key
-    const lamps = roundLamps(stage, T);
+    // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them a stack of glass plates (nback-glass.css): in front the one with the nine lamps, "Now", behind it one for each step back
+    // (.nbback), "1 ago", "2 ago"; .nbfront: the light that runs through the front one, .nbfloor: its reflection. Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green,
+    // a mistake red, at the moment the words say so too. At its end your best level. Below, the Match key
+    const lamps = roundLamps(stage, T), had = S().stats[statKey("nback", ctx.mode)];
+    if (had && had.best != null) ctx.meta(`<span class="chip">Best <b>${Math.floor(had.best)}-back</b></span>`);
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); ask();
@@ -28,7 +30,7 @@ G({
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx, told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
+      lamps.set(i, tgt); SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx, told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
     }
     // a square goes dark: one more turn lies behind you, so every plate behind the front one moves one place back (all alike, they show nothing about where it was), and one light runs through the frame, behind the lamps
     function nbStep() { if (!FX.ok()) return; const s = $(".nbfront s", stage); if (s && s.offsetWidth) FX.a(s, [{ transform: "translateX(-110%)" }, { transform: "translateX(260%)" }], { duration: 900, easing: "cubic-bezier(.4,0,.5,1)" }); $$(".nbback", stage).forEach(b => b.offsetWidth && FX.solo(b, [{ translate: "0 var(--stp)", scale: "1.05 1" }, { translate: "0 0", scale: "1 1" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" })); }
@@ -40,12 +42,12 @@ G({
     }
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
-      score(); i++;
+      score(); if (missedLast) lamps.set(i, false); else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${hits} of ${hits + miss} matches, ${fa} false alarm${fa === 1 ? "" : "s"}. ` + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
       NbPlate.clear(ng); t0 = performance.now(); resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
       if (missedLast) { const me = i; words("Missed a match", "bad"); SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
-      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i); lamps.past(i - 1);
+      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i);
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => { cells.forEach(c => c.classList.remove("lit")); if (!NbPlate.on(ng)) nbStep(); }, 500);
       ctx.t(trial, 3000);
