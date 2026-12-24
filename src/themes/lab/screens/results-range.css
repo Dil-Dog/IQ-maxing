@@ -24,6 +24,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw{position:absolute;left
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw b{display:block;font-size:13px;line-height:16px;font-weight:400;color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin:8px calc(var(--gut) - 6px) 0 0;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl span:last-child{color:var(--ink);font-weight:600}
+.rslv{font-style:normal}@media (max-height:740px){.rslv{display:none}} /* no room for the level on a short phone: the score above says it */
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:64px;max-height:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) :is(.rsw,.rsw b){display:block;font-size:13px;line-height:16px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw b{display:inline}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsnow{width:16px;height:16px;margin:-8px}}
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng .urg{font-size:min(30px,calc((var(--gut) - 16px)/(var(--n)*.8)))}}
 /* a round that is no best leaves the accent to the ring: Up next is graphite, its white arrow is the key */

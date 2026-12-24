@@ -93,7 +93,10 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `answer-shown.css` and `shape-shown.css` (solid green only when earned, a shown answer is outlined), `round-lamps.js` (one lamp a question).
   Screens: `skill-lanes.js` (Progress rows), `round-trace.js` (skill page lines), `row-art.js` (a row's drawing, filled in after opening), `results-dial.js` and
   `results-strip.js` (results), `stair-art.js` (Trials), `podium-art.js` and `next-step.js` (Leaderboard), `trail-board.js`, `region-slabs.js` (Crowns),
-  `series-fit.js` (Series: a higher number is a higher step), `turned-pieces.js` (solid chess pieces, render tool in `src/assets/chess/make/`).
+  `turned-pieces.js` (solid chess pieces, render tool in `src/assets/chess/make/`).
+  Round three (v183): Series is a padlock (`series-lock.js`, `series-lock.css`, Greek `play-lock.css`), Unscramble a lit sign (`sign.css`, `sign-letters.css`, `sign-letters.js`,
+  Greek `play-architrave.css`), `live-line.js` (the big time and score above every game), `board-case.css` (a board and its tools in one case), Greek `play-crafts.css` and `play-tray.css`,
+  `pawn-art.js` (Leaderboard), the rock stairs of Trials (render script in `src/assets/trials/make/`).
   **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone

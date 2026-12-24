@@ -16,7 +16,7 @@ function usualStrip(g, prev, now, { a, b, old, gain, best, na, nb }) {
   let t = Math.min(Y(a), Y(b)), u = Math.max(Y(a), Y(b)); if (u - t < 8) { const c = (t + u) / 2; t = c - 4; u = c + 4; } // a range of one score still shows
   const bare = v => String(g.fmt(v)).replace(/ [a-z]+$/, "").replace(" · ", " "), lvl = g.id === "nback" && na.split(" ")[0] === nb.split(" ")[0] && na.split(" ")[0], cut = v => lvl ? v.split(" ")[1] : v, range = na === nb ? cut(na) : `${cut(na).replace("%", "")}–${cut(nb)}`;
   const [, big, unit] = (gain || "").match(/^(\S+)(.*)$/) || ["", "New", ""]; // "−1.8 sec": the number big, its unit small under it
-  const words = [[line, beat ? "" : `<b>best</b> ${bare(top)}`, "rsw1"], [(t + u) / 2, `<b>usual${lvl ? ", " + lvl : ""}</b> ${range}`, "rsw2"]].filter(w => w[1]);
+  const words = [[line, beat ? "" : `<b>best</b> ${bare(top)}`, "rsw1"], [(t + u) / 2, `<b>usual${lvl ? `<i class="rslv">, ${lvl}</i>` : ""}</b> ${range}`, "rsw2"]].filter(w => w[1]);
   const at = stripSpread(beat ? [Math.max(20, (end + line) / 2), words[0][0]] : words.map(w => w[0]), [beat ? 42 : 34]), say = beat ? words.map((w, i) => [at[i + 1], w[1], w[2]]) : words.map((w, i) => [at[i], w[1], w[2]]);
   const pts = prev.map((v, i) => `${f(i / n * 100)} ${f(Y(v))}`);
   return `<div class="urng rstrip${beat ? " rsup" : ""}" role="img" aria-label="Your usual range is ${na} to ${nb}. ${beat ? "Your old best" : "Your best"} is ${g.fmt(top)}. This round: ${g.fmt(now)}.">
