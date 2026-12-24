@@ -1,28 +1,29 @@
 /* ABOUT THIS FILE
    How a game says "right", the same way everywhere, all inside 350ms and never holding up the next question: the key you pressed turns green,
-   what is on it goes to its place, "+4" pops up on the key and flies into the score, and the display's rim flashes green. A run of right
-   answers fills five notches, then rolls the counter on: x2, x3, x4.
+   what is on it goes to its place, "+4" comes up beside the score, which rolls on (nothing flies over the board), and the display's rim flashes green.
+   A run of right answers fills five notches; when they are full the counter comes up over them: x2, x3, x4.
    The one rule for answers: solid green with a tick = you got it right; yours, wrong = red with a cross; an answer the game shows you = answer-shown.css, shape-shown.css.
    Made in components/combo-streaks.js and FX.lit(), FX.yes() (components/effects.js). A part of play.css, which lists it.
 */
 .fxedge{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px #1FAA69}
-.floatpts{position:fixed;z-index:60;pointer-events:none;padding:1px 12px 0;border-radius:12px;background:#11804B;color:#FFF;box-shadow:0 0 0 3px #FFF,0 5px 10px rgba(23,23,40,.35);font:900 26px/36px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}
-html[data-theme="dark"] .floatpts{box-shadow:0 0 0 3px #17171B,0 5px 10px rgba(0,0,0,.5)}
+.floatpts{position:fixed;z-index:60;left:0;top:0;pointer-events:none;padding:0 8px;border-radius:8px;background:#11804B;color:#FFF;font:900 16px/24px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;white-space:nowrap;transform-origin:0 50%}
 .plate,.rot{position:relative}
-/* the run counter, at home in the strip's right corner: a small drum that rolls on to x2, x3, x4 over five notches that fill.
+/* the run counter, at home in the strip's right corner: five notches that fill, in the middle of the strip (--cbu: how far up); from x2 on they go down to make room for a small drum over them.
    White at every step: red is for mistakes and for what to do now */
 .combo{position:absolute;z-index:3;top:calc(var(--sy) + (var(--voice) - 45px)/2);right:calc(var(--sx) + 9px);width:66px;display:grid;gap:5px;pointer-events:none;color:var(--q)}
 /* no run yet, nothing to count: it comes with the first right answer */
-.combo.m1:not(.on){visibility:hidden}
+.combo{--cbu:-20px}.mbox>.combo{--cbu:-23px}.combo.m1:not(.on){visibility:hidden}
+.combo>span{transition:transform .22s cubic-bezier(.3,.7,.3,1)}.combo.m1>span{transform:translateY(var(--cbu))}
+.combo>b{transition:opacity .16s,transform .22s cubic-bezier(.3,1.3,.5,1)}.combo.m1>b{opacity:0;transform:scale(.6)}
+@media (prefers-reduced-motion:reduce){.combo>:is(b,span){transition:none}}
 .combo b{position:relative;display:block;height:34px;overflow:hidden;border-radius:7px;background:#0A0A0C;box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(255,255,255,.18);font:900 21px/34px var(--f-wide)!important;font-variation-settings:"wdth" 112!important;letter-spacing:-.02em;text-align:center}
 .combo b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(23,23,27,.5),rgba(23,23,27,.08) 22%,rgba(23,23,27,0) 40%,rgba(23,23,27,0) 66%,rgba(23,23,27,.12) 80%,rgba(23,23,27,.52))}
 .combo u{position:absolute;inset:0;text-decoration:none;background:linear-gradient(#FFF,#ECECF0);color:#17171B}
-.combo.m1 u{background:#3A3A43;color:#C9C9D2}
 .combo span{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.combo i{height:6px;border-radius:2px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.combo i.on{background:var(--q-ok);box-shadow:none}
 /* on the stage's own ground */
 html:not([data-skin="greek"]) .stage :is(.mbox,.rot)>.combo.combo i.on{background:#1FAA69}
 /* Greek: the same things in marble and the stone green */
-html[data-skin="greek"] .combo b{box-shadow:0 0 0 2px var(--brz-lo,#74542A)}html[data-skin="greek"] .combo b::after{background:linear-gradient(rgba(31,42,54,.3) 3px,transparent 3px calc(100% - 4px),rgba(31,42,54,.3) 0)}html[data-skin="greek"] .combo:not(.m1) u{background:#F6F2E9;color:#1F2A36}html[data-skin="greek"] .combo.m1 u{background:#5B6F82;color:#F6F1E6}html[data-skin="greek"] .floatpts{background:#2F7A22;box-shadow:0 0 0 3px #FFFDF8,0 5px 0 rgba(31,42,54,.25)}html[data-skin="greek"] .fxedge{box-shadow:inset 0 0 0 5px #4FA83A}
+html[data-skin="greek"] .combo b{box-shadow:0 0 0 2px var(--brz-lo,#74542A)}html[data-skin="greek"] .combo b::after{background:linear-gradient(rgba(31,42,54,.3) 3px,transparent 3px calc(100% - 4px),rgba(31,42,54,.3) 0)}html[data-skin="greek"] .combo:not(.m1) u{background:#F6F2E9;color:#1F2A36}html[data-skin="greek"] .floatpts{background:#2F7A22}html[data-skin="greek"] .fxedge{box-shadow:inset 0 0 0 5px #4FA83A}
 /* a pressed key that was right: green, whatever is on it turns white */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.gotit,.sch button.gotit){background:#11804B!important;color:#FFF!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0A5230!important;transform:translateY(var(--ksink,2px))!important;transition:none!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.opts,.ropts,.fopts,.vopts:not(.odd))>button.ok{background:linear-gradient(#1B9A5D,#11804B)!important;color:#FFF!important;border-color:transparent!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 0 #063A21!important;transform:translateY(var(--ksink,2px))!important}
@@ -41,4 +42,4 @@ button.no{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 .mx .tile.won{z-index:4;box-shadow:0 0 0 3px #1FAA69!important}.mxbox:has(.won){z-index:1}
 /* Sudoku: a wrong number has a small cross in its corner too */
 .sd .c.wrong::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;background:linear-gradient(45deg,transparent 40%,currentColor 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,currentColor 40% 60%,transparent 60%)}
-@media (max-width:699px) and (max-height:620px){.combo{top:calc(var(--sy) + (var(--voice) - 34px)/2);width:54px;gap:4px}.combo b{height:25px;font-size:16px!important;line-height:25px!important}.combo i{height:5px}:is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{top:5px;right:5px;width:18px;height:18px;background-size:11px,auto}}
+@media (max-width:699px) and (max-height:620px){.combo{top:calc(var(--sy) + (var(--voice) - 34px)/2);width:54px;gap:4px;--cbu:-15px}.combo b{height:25px;font-size:16px!important;line-height:25px!important}.combo i{height:5px}:is(.opts,.ropts,.fopts,.vopts)>button:is(.ok,.no)::after{top:5px;right:5px;width:18px;height:18px;background-size:11px,auto}}

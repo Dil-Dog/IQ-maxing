@@ -5,7 +5,7 @@
 */
 function rollCount(line, n, unit) {
   const b = $("b", line); b.innerHTML = `<span>${n}</span> ${unit}`; const s = b.firstChild; s.style.display = "inline-block";
-  FX.a(s, [{ transform: "translateY(12px)", opacity: 0 }, { transform: "translateY(-2px)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 220 });
+  FX.a(s, [{ transform: "translateY(12px)", opacity: 0.35 }, { transform: "translateY(-2px)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 220 });
 }
 const ptsWord = n => n === 1 ? "pt" : "pts";
 function roundLamps(stage, n = 12) {
