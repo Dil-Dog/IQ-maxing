@@ -48,7 +48,8 @@ function ccCheckers(game) {
   for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (a || b) for (let k = 1; k < 8; k++) { const sq = at(kf + a * k, kr + b * k); if (!sq) break; if (game.get(sq)) { enemy(sq, a && b ? "bq" : "rq"); break; } }
   return { king: at(kf, kr), from: out };
 }
-const ccCheckArrows = game => { const c = ccCheckers(game); return c ? c.from.map(f => ({ f, t: c.king, c: "#D91F27" })) : []; };
+// red, but green for the mate you gave (won)
+const ccCheckArrows = (game, won) => { const c = ccCheckers(game), color = won && game.in_checkmate() ? "#11804B" : "#D91F27"; return c ? c.from.map(f => ({ f, t: c.king, c: color })) : []; };
 // ---------- the squares the coach names ----------
 // a square alone (e4) or a move (Nxe5+): group 1 is what stands before it, 2 the word, 3 the square
 const CC_NAMED = /(^|[^A-Za-z0-9])((?:[KQRBN]?[a-h]?[1-8]?x?)([a-h][1-8])[+#]?)(?![A-Za-z0-9])/g;

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   A tall phone in a Chess Coach game and lesson, both themes. The coach's card is 140 high: his words, and under them one line with
-   the last moves. The two players share the height that is left, so a longer phone gives them more.
+   A tall phone in a Chess Coach game and lesson, both themes. The coach's card is 140 high: one line with the last moves, and under it
+   his words (on a phone themes/lab/screens/chess-strip.css sets the heights). The two players share the height that is left, so a longer phone gives them more.
    When he has more to say he steps back to a smaller size, so the board never moves.
    Swipe the moves for older ones. Listed by play-screen.css.
 */
