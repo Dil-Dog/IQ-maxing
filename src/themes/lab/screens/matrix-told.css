@@ -1,18 +1,27 @@
 /* ABOUT THIS FILE
-   Matrix after an answer (pages/games/matrix-rule.js): a thin green line along the last row and a tag on each of its tiles with the signs of that tile. The nine
-   tiles stand exactly where they were; only the drawings of the last row lift a little, to make room for their tags. The missing tile's tag is solid
-   green when you found it, a green outline when the game shows it. Both looks. Listed by matrix-look.css.
+   Matrix, the three tracks under the rows (pages/games/matrix-rule.js). At rest each is a thin groove in the gutter. After an answer the light runs along them, with a tag
+   under each tile. The first two rows are the proof: steel. The last row is the answer: when you found it, its bed and its tags are solid green; when the
+   game shows it, they are outlined. Both looks. Listed by matrix-look.css.
+   --tg: the gutter. --wh: how high a tag is. --wi: one sign in it. --wx: the gap between two tiles.
 */
-.mxway{--wh:22px;--wb:6px;--wi:16px;--wc:#24242B;--wg:#1FAA69;--wk:#11804B;grid-area:3/1/4/4;position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:9px;align-items:end;justify-items:center;padding-bottom:var(--wb);pointer-events:none}
-html[data-skin="greek"] .mxway{--wc:#1F2A36;--wg:#58B846;--wk:#2F7A22}
-html[data-theme="dark"]:not([data-skin="greek"]) .mxway{--wc:#0C0C0F}
-.mxway>i{position:absolute;left:16.6%;right:16.6%;bottom:calc(var(--wb) + var(--wh)/2 - 1.5px);height:3px;background:var(--wg);transform-origin:0 50%}
-.mxway>b{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;min-width:calc(var(--wi) + 16px);height:var(--wh);box-sizing:border-box;padding:0 5px;border-radius:8px;background:var(--wc);color:#FFF;box-shadow:0 0 0 2px var(--wg)}
-.mxway>b:last-child{background:var(--wk)}.rvl .mxway>b:last-child{background:var(--wc)}
-.mxway svg{display:block;width:var(--wi);height:var(--wi);overflow:visible}
-.mxway text{font:900 21px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
-html[data-scr="game"] .stage .mx.told .tile:nth-child(n+7) svg{translate:0 -9px;scale:.88}html[data-scr="game"]:not(#m) .stage .mx.told .tile.mxn3 svg{translate:0 -14px;scale:.84}
-@media (max-height:740px),(min-width:700px){.mxway{--wh:20px;--wb:3px}html[data-scr="game"] .stage .mx.told .tile:nth-child(n+7) svg{translate:0 -11px;scale:.78}html[data-scr="game"]:not(#m) .stage .mx.told .tile.mxn3 svg{translate:0 -11px;scale:.7}}
-.mx.told{position:relative}
-@media (max-height:620px){.mxway{column-gap:5px;--wh:18px;--wb:2px;--wi:15px}}
+html{--tg:22px}
+.mxtrack{--wh:28px;--wi:23px;--wx:9px;--wc:#24242B;--ws:#C3C3CC;--wg:#1FAA69;--wk:#11804B;position:absolute;left:0;right:0;bottom:calc(-1*var(--tg));height:var(--tg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--wx);align-items:center;justify-items:center;pointer-events:none}
+.mxtrack>i{position:absolute;left:0;right:0;top:calc(50% - 3.5px);height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+.mxtrack.lit{z-index:5}
+.mxtrack.lit>i{left:16.6%;right:16.6%;background:var(--ws);transform-origin:0 50%}
+.mxtrack>b{position:relative;top:-2px;display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:var(--wh);box-sizing:border-box;padding:0 6px;border-radius:9px;background:var(--wc);color:#FFF;box-shadow:0 0 0 2px var(--ws)}
+.mxtrack.four{--wi:19px}.mxtrack.four>b{gap:2px;padding:0 4px}
+.mxtrack svg{display:block;width:var(--wi);height:var(--wi);overflow:visible}
+.mxtrack text{font:900 23px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
+html[data-skin="greek"] .mxtrack{--wc:#1F2A36;--ws:#D9CFBA;--wg:#58B846;--wk:#1D4E14}html[data-theme="dark"]:not([data-skin="greek"]) .mxtrack{--wc:#0C0C0F}
+/* the last row */
+.mx.told>.mxtrack:nth-child(12){--ws:var(--wg)}.mx.told:not(.rvl)>.mxtrack:nth-child(12){--wc:var(--wk);--ws:#B4EBC4}
+.mxbed{position:absolute;z-index:-1;grid-area:3/1/4/4;inset:-5px -9px calc(-1*var(--tg) - 4px);border-radius:12px;background:linear-gradient(var(--awon2),var(--awon) 14%);opacity:0}.mx.told:not(.rvl)>.mxbed{opacity:1}
+html .stage .mxbox>.mx.told .tile:nth-child(n) svg{scale:.95}html .stage .mxbox>.mx.told .tile.mxn3:nth-child(n) svg{scale:.88}
+html .stage .mxbox>.mx{position:relative;isolation:isolate}
+.stage>.mxbox.qbox:has(.mxno){z-index:2}
+/* the wrong tile, on its way to a place it does not fit */
+html[data-scr="game"] .stage .mxbox>.mx .tile.mxno{position:absolute;inset:0;grid-area:3/3/4/4;z-index:6;animation:none!important;box-shadow:0 0 0 4px var(--ak-no),0 9px 10px rgba(0,0,0,.45)!important}
+@media (max-height:740px),(min-width:700px){html{--tg:15px}.mxtrack{--wh:25px;--wi:20px}.mxtrack.four{--wi:18px}}
+@media (max-height:620px){html{--tg:12px}.mxtrack{--wx:5px;--wh:21px;--wi:17px}.mxtrack>b{border-radius:7px;min-width:36px}}
 @include themes/lab/screens/matrix-case.css
