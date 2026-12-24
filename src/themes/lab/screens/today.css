@@ -17,6 +17,7 @@ html:not([data-skin="greek"]) .h2inst .bigst b{font-size:80px!important;line-hei
 html:not([data-skin="greek"]) .h2inst .bigst span{font:500 15px/1.2 var(--f-body,inherit);text-transform:none;letter-spacing:0;padding:0}
 html:not([data-skin="greek"]) .h2inst .bigst span::first-letter{text-transform:uppercase}
 html:not([data-skin="greek"]) .h2inst .bigst br{display:none}
+html:not([data-skin="greek"]) .h2inst .bigst.day1 span{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .h2inst .instr{display:block}
 html.lay-d:not([data-skin="greek"]) .h2x .h2inst .rg{--sz:208px!important;width:208px;height:208px;margin:0;position:absolute;right:-6px;top:50%;transform:translateY(-50%);pointer-events:none}
 html:not([data-skin="greek"]) .h2inst .bigst[data-d="3"] b{font-size:66px!important}

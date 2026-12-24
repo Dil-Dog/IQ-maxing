@@ -56,8 +56,8 @@ function hero2() {
   const jd = window.__jd; window.__jd = null; window.__glNew = !!(jd && picks.some(p => p.id === jd) && playedToday(jd));
   if (window.__glNew) setTimeout(() => Sound.play("tap"), 650);
   const sk = daysPlayed(), all = doneN === picks.length, lab = S().skin !== "greek", top = all && lab ? bestToday(picks) : null, up = all && lab ? beatUsual(picks) : 0, more = all && lab ? oneMore() : null;
-  // a day counts once a round is played: 0 on the very first morning, as on Progress and Trials
-  const inst = `<div class="bigst"><b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br> played</span></div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
+  // a day counts once a round is played; until then the very first morning says Day 1
+  const inst = `<div class="bigst${sk ? "" : " day1"}">${sk ? `<b>${sk}</b><span>day${sk === 1 ? "" : "s"}<br> played</span>` : `<span>Day</span><b>1</b>`}</div><div class="instr">${ringGlobe(frac, 128)}<div class="stat"><b>${doneN}/${picks.length}</b><span>games today</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div></div>`;
   window.__glNew = false
   return `<section class="h2x${all ? " six" : ""}${saveWarn() ? " warns" : ""}"><div class="h2head"><a class="brand" href="#" aria-label="IQ Maxing home"><span class="mk">IQ</span><span class="bn">Today</span></a><span class="hright"><span class="hdate mono">${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>${gearKey()}</span></div>
     <div class="h2inst" id="h2inst">${inst}</div>
