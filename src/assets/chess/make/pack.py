@@ -2,7 +2,7 @@
 import sys,numpy as np
 from PIL import Image,ImageFilter
 d,N,S=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);tot=0
-EDGE={'w':((30,30,42),.55,.9),'b':((4,4,7),.3,1)} # colour, width in units, strength
+EDGE={'w':((22,22,32),.95,1),'b':((4,4,7),.3,1)} # colour, width in units, strength
 TONE={'w':lambda v:255*(v/255)**1.28,'b':lambda v:255*(v/255)**1.35*.95} # white keeps its shaded sides, so a thin rim is enough on pale squares; black a little deeper
 for c in 'wb':
   for t in (sys.argv[4] if len(sys.argv)>4 else 'pnbrqk'):

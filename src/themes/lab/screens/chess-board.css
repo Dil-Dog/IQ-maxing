@@ -16,13 +16,13 @@ html:not([data-skin="greek"]):not(#m):not(#n):not(#o) .cc:not(.cc-play) .ccbwrap
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.cc .ccbwrap,.stage)>.board{border-color:#33333B;background:#33333B}
 html:not([data-skin="greek"]) .board .sq:nth-child(n) .coord{font:600 11px/14px var(--f-body);color:#C9C9D1;opacity:1}
 /* the squares: the same two grays on every board */
-html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#D9D9E0}
-html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#94949F}
+html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#CDCDD6}
+html:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#858592}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).l{background:#B5B5C0}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.board .sq,.ccmini i).d{background:#6C6C78}
 /* satin: every square is a flat tile a hair lighter at its upper edge, with a thin cut round it */
-html:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#E0E0E6,#D3D3DB)}
-html:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#9B9BA7,#898996)}
+html:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#D5D5DD,#C7C7D1)}
+html:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#8F8F9C,#7C7C8A)}
 html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.l{background:linear-gradient(#BFBFC9,#AEAEB9)}
 html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .board .sq.d{background:linear-gradient(#757582,#62626E)}
 /* one lamp over the whole board: light spreads from the middle of the upper edge and falls off to the lower corners.

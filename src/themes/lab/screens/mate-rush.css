@@ -1,34 +1,18 @@
 /* ABOUT THIS FILE
-   Mate Finder's Puzzle Rush on a phone: the board stands exactly where it does in Rated, and in the room of the Hint key the frame goes on as a
-   chess clock: the time left in large figures, how many you have solved, and three lamps, one for each mistake you may still make. Both looks.
-   Listed by mate-look.css.
+   Mate Finder's Puzzle Rush on a phone: the time left in large figures at the right end of the banner over the board, and under it how many are solved and three
+   lamps, one for each mistake you may still make (mate-finder.js puts them there). Everything else stands where it does in Rated. Both looks. Listed by mate-look.css.
 */
 @media (max-width:699px){
-/* the readout line keeps its height, only the best score is on it (at the left, where the rating stands in Rated) */
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.status{display:block}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .gwrap:not(.going):has(.rushbar) .gmeta:not(:has(.chip+.chip)){left:0;right:auto}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar{--bw:min(100vw - 16px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) + var(--fold,0px));--rest:320px;--ink:#F4F4F6;--muted:#C9C9D1;--edge:8px;order:1;align-self:center;box-sizing:border-box;width:var(--bw);height:auto;flex:0 1000 72px;min-height:54px;margin:0 -8px var(--edge);padding:4px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:0 0 var(--r) var(--r);background:var(--slab);box-shadow:0 var(--edge) 0 var(--slab-lo),var(--slab-fall)}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar #rs{display:flex;align-items:center;gap:16px;font:600 17px/24px var(--f-body);color:var(--ink)}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar #rs[data-clock]::before{min-width:0;margin:0;font-size:36px!important;line-height:40px;letter-spacing:-.02em;color:var(--ink)}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar #rs.last[data-clock]::before{color:#FF8E92}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar .lives{gap:8px;flex:none}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar .lives i{width:18px;height:18px;background:radial-gradient(circle at 38% 28%,color-mix(in srgb,var(--red-hi) 45%,#FFF) 6%,var(--red) 58%,color-mix(in srgb,var(--red) 72%,#000));box-shadow:0 2px 2px rgba(0,0,0,.5)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar{position:absolute;z-index:2;right:16px;top:4px;bottom:2px;width:auto;margin:0;padding:0;display:grid;grid-template:auto 18px/auto auto;align-content:center;justify-content:end;align-items:center;gap:0 10px;font-family:var(--f-body)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar #rs{display:contents;font:600 14px/18px var(--f-body);color:var(--muted)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar #rs[data-clock]::before{grid-area:1/1/2/3;justify-self:end;display:block;min-width:0!important;margin:0!important;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:800;font-size:34px!important;line-height:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar #rs.last[data-clock]::before{color:var(--bad)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar .lives{grid-area:2/2;display:flex;gap:4px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar .lives i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 /* a mistake: the lamp is out and carries an X */
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar .lives i.x{transform:none;background:linear-gradient(45deg,transparent 43%,#B9B9C3 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#B9B9C3 43% 57%,transparent 57%) 50%/10px 10px no-repeat,rgba(0,0,0,.5);box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16)}
-/* board, groove and clock are one frame: only the clock shows the edge */
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.board.board{margin-bottom:-12px!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not([data-skin="greek"]) .stage:has(>.rushbar)>.lgline~.board.board{box-shadow:none!important}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.row{display:none}
-html[data-skin="greek"] .stage>.rushbar{--slab:var(--glaze);--slab-lo:var(--terra-lo);--muted:var(--tile-muted)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.rushbar)>.board.board{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage>.rushbar{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 2px 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 var(--edge) 0 2px var(--slab-lo)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage>.rushbar #rs{font-size:17px!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage>.rushbar #rs[data-clock]::before{font-family:var(--f-wide)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar .lives i.x{transform:none;background:linear-gradient(45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%);box-shadow:none;border-radius:0;opacity:.75}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cin{padding-right:136px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cin>b.b,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cin>b{font-size:23px;line-height:28px;letter-spacing:-.02em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline.lgline .cin>small{white-space:nowrap}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cfoot.moves.moves.moves[data-say]{display:none!important}
 }
-@media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar{--rest:400px;--edge:14px;flex:1 1 72px;max-height:116px;padding:0 20px 12px}html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.lgline{flex-grow:1000}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar #rs[data-clock]::before{font-size:46px!important;line-height:52px}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar .lives i{width:22px;height:22px}
-html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.board+.lgrail{margin-bottom:-12px;border-radius:0;box-shadow:none}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.rushbar)>.lgrail{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
-}
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.board.board{margin-bottom:-8px!important}html.lay-d[data-scr="game"]:not(#m):not(#n) .stage:has(>.rushbar)>.lgline{margin-top:4px}html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar{--rest:282px;flex-basis:48px;min-height:44px;padding:0 14px 4px}html.lay-d[data-scr="game"]:not(#m):not(#n) .stage>.rushbar #rs[data-clock]::before{font-size:28px!important;line-height:32px}}
+@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cin>b{font-size:20px;line-height:24px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar #rs[data-clock]::before{font-size:24px!important;line-height:26px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .lgline>.rushbar{grid-template-rows:auto 16px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.lgline>.rushbar)>.lgline .cin>b{font-size:17px;line-height:20px}}

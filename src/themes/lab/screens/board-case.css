@@ -38,7 +38,6 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail:has(.b
 }
 @media (max-width:699px) and (max-height:779px){
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] b{width:32px;height:32px;font-size:14px;padding-bottom:3px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.on b{padding:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.now b{outline-width:2.5px;outline-offset:1px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail{display:none}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage{--sg:8px}
@@ -69,8 +68,6 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail{positi
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::before{left:14px;top:calc(50% - 31px)}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .cfoot{height:26px;margin-top:18px}
 }
-/* Puzzle Rush: the groove stands between board and clock, the clock is the end of the case (mate-rush.css) */
-@media (max-width:699px) and (min-height:780px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail{flex:none;height:52px;min-height:0;margin-bottom:calc(-1*var(--sg));padding:0 14px;border-radius:0;box-shadow:none!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail::before{position:static}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail .cfoot{height:18px;margin:0}}
 /* a middle-sized phone, switch folded: its height goes to the keys */
 @media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail{padding:12px 8px 14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail .btn{--kh:58px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage:has(>.trail)>.lgline{height:54px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{margin-top:0!important}}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .row{gap:6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn+.btn~.btn:not(:has(.ki)),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:not(:has(.ki)):has(~.btn){font-size:14px!important;padding:0 2px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:nth-child(2):not(:has(.ki)){font-size:14px!important}}

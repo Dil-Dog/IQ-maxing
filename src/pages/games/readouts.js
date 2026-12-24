@@ -5,7 +5,7 @@
    Its parts: the live line under the name (live-line.js), the question's display (question-box.js) and the difficulty switch that folds away (fold-switch.js).
 */
 function roundClock(stage, left, total) {
-  const line = $(".rushbar span,.status", stage), bar = $(".timerbar i", stage);
+  const line = $(".rushbar span", stage) || $(".status", stage), bar = $(".timerbar i", stage);
   if (line) line.dataset.clock = fmtTime(Math.max(0, left));
   if (bar) { bar.style.width = (left / total * 100) + "%"; bar.parentNode.classList.toggle("last", left <= 10); }
   if (line) line.classList.toggle("last", left <= 10); // the last ten seconds turn red

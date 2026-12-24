@@ -9,10 +9,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage [data-clock]::before{content:at
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.status .cq{display:none}
 /* ---- Mate Finder: rating line under the switch like every other game, the move wanted as the cue ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){position:absolute;left:0;right:0;top:112px;height:24px;margin:0;z-index:1}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar{order:-3;width:100%;height:24px;margin:0;padding-bottom:12px;box-sizing:content-box;justify-content:flex-start;gap:16px;font:500 13px/24px var(--f-body);flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn{white-space:nowrap;padding-inline:4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rushbar .lives i{width:10px;height:10px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.rushbar)>.status{display:none}
 }
 /* ---- Sudoku: two rows of big number keys where there is room; one row of nine on a short phone ---- */
 @media (max-width:699px) and (min-height:741px){
