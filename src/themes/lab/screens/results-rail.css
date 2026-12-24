@@ -1,9 +1,10 @@
 /* ABOUT THIS FILE
-   The bold look, results of a round that is no best: the headline on two lines, and your last rounds as one line right under the words (pages/games/results-strip.js). A new best has more of everything: results-best.css. A part of results.css, which lists it.
+   The bold look, results of a round that is no best: the headline on one line, and your last rounds as one line right under the words (pages/games/results-strip.js). A new best has more of everything: results-best.css. A part of results.css, which lists it.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.two{line-height:1.08}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.one{font-size:min(20px,5.1vw);line-height:24px;letter-spacing:-.01em}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.tight{font-variation-settings:"wdth" 104;font-size:min(20px,calc((min(100vw,472px) - 32px)*1.54/var(--n)))}
 /* room for the line: the dial stands high, everything under it moves up */
 @media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .scorewrap.scorewrap{--rb:min(292px,34dvh);margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .scorewrap.scorewrap:has(~.rnorm){--rb:min(252px,29.600dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font-size:5.4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .scorewrap:has(~.rnorm) .dut{font-size:6.3px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .rsay{margin-top:22px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{max-height:170px;--sh:72px;margin-top:0;padding-top:18px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord):not(:has(.rnorm)) .rnext{margin-top:auto}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .rsay{margin-top:22px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{max-height:192px;--sh:72px;margin-top:0;padding-top:18px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord):not(:has(.rnorm)) .rnext{margin-top:auto}}
 @media (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage:has(.rsord) .scorewrap.scorewrap{--rb:min(196px,30dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage:has(.rsord) .scorewrap.scorewrap:has(~.rnorm){--rb:140px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--sh:44px;padding-top:12px}}
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--sh:40px;padding-top:12px}}
