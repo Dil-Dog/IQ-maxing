@@ -5,8 +5,9 @@
 */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk>.gart{--hero-acc:#1F5FB8}
-/* the slabs stand on the page: a lit top edge, a thick front, a shadow right under it */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:nth-child(n){box-shadow:inset 0 -5px 0 var(--c-edge),0 3px 3px -1px rgba(24,40,20,.34)!important}
+/* to play: a high slab with a bright top edge, a thick front and a shadow on the page */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){--c-tile:#55B13F;--c-hi:#A6E28E;box-shadow:inset 0 -7px 0 var(--c-edge),0 5px 5px -2px rgba(24,40,20,.42)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x.six .pk:nth-child(n){box-shadow:inset 0 -5px 0 var(--c-edge),0 3px 3px -1px rgba(24,40,20,.34)!important}
 /* the object takes all the room above the words, in front of the key band, and is cut off by the slab's edges */
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart{flex:1 1 0;position:relative;box-sizing:border-box;width:calc(100% + 24px);min-height:0;height:auto;margin:-12px -12px 3px;overflow:hidden;pointer-events:none}
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px 12px 0 8px!important;transform:none!important;width:calc(100% - 20px)!important;height:calc(100% - 5px)!important;overflow:visible;-webkit-mask:none;mask:none}
@@ -19,8 +20,10 @@ html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
 /* finished: sunk, and the object stands there in cream marble, one stone for the whole of it: what is done has turned to a statue */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){box-shadow:inset 0 4px 0 var(--c-edge),inset 0 0 0 1px rgba(20,60,10,.35),0 1px 0 rgba(255,255,255,.7)!important}
-html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){box-shadow:inset 0 4px 0 var(--c-edge),0 1px 0 rgba(255,255,255,.16)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-hi:var(--c-tile);box-shadow:inset 0 7px 0 var(--c-edge),inset 4px 0 0 #3F8F2C,inset -4px 0 0 #3F8F2C,0 1.500px 0 #FFFDF6!important}
+/* no key band on it: the band belongs to what is still to do */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done::before{display:none}
+html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){box-shadow:inset 0 7px 0 var(--c-edge),inset 4px 0 0 #3F8F2C,inset -4px 0 0 #3F8F2C,0 1.500px 0 rgba(255,255,255,.2)!important}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.done .pst{line-height:20px;margin-top:2px}
 html[data-skin]:not(#x):not(#y) .h2x .pk.done .pst em{font:800 21px/20px "Cinzel",Georgia,serif;color:#fff}
 html[data-skin]:not(#x) .h2x:not(.six) .pk.done>.gart{filter:grayscale(1) contrast(.36) brightness(1.58) sepia(.42)}

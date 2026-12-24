@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Greek theme: light wear, on one of Today's tiles (a sprig of ivy) and on the skill slab (ivy and a broken corner).
+   Greek theme: light wear, on two of Today's tiles (a vine on the big one, a sprig on the last) and on the skill slab (ivy and a broken corner).
    Wear sits only in outer corners and is measured to stay clear of icons, ticks and words.
 */
 /* Greek theme wear (Dylan 2026-11-29): every tile gets its own cracks, chips and moss.
@@ -35,9 +35,12 @@
   // moss: a sprig of ivy hung over a top corner. Whole leaves, lit on the left, darker on the right; the sprig stands 6px outside the tile
   const IVY = "M0-1C-2.500-4.500-6.500-3.500-6-.2C-9.300.6-8.600 4-5.200 4.700C-4.400 7.800-1.800 9.200 0 12C1.800 9.200 4.400 7.800 5.200 4.700C8.600 4 9.300.6 6-.2C6.500-3.500 2.500-4.500 0-1Z";
   const IVYR = "M0-1C2.500-4.500 6.500-3.500 6-.2C9.300.6 8.600 4 5.200 4.700C4.400 7.800 1.800 9.200 0 12Z";
-  function ivy(r, corner, green) {
+  function ivy(r, corner, green, vine) {
     const G = green ? [["#9AD66E", "#74B84C"], ["#84C65A", "#5FA33D"]] : [["#6CC04F", "#4C9A37"], ["#5DB845", "#3E8A2D"]], tilt = () => (r() - .5) * 16;
     const leaf = (x, y, k, a, i) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${n(a)}) scale(${k})"><path d="${IVY}" fill="${G[i % 2][0]}"/><path d="${IVYR}" fill="${G[i % 2][1]}"/></g>`;
+    // the big tile has a whole vine: along the top edge and down the side, its leaves smaller toward both ends
+    if (vine) return at(corner, 112, 100, `<g transform="translate(8 6)"><path d="M9 88C3 70 10 54 6 40C4 28 5 16 10 9C24 3 38 10 52 7S82 9 98 5" fill="none" stroke="#5B8F35" stroke-width="1.8" stroke-linecap="round"/>`
+      + [[96, 5, .5, -50], [84, 8, .62, 20], [73, 5, .74, -30], [61, 8.500, .84, 14], [48, 6, .9, -22], [9, 86, .5, 30], [6, 75, .64, -18], [10, 63, .76, 24], [6, 51, .86, -10], [8, 38, .94, 16], [35, 9, 1, 10], [5, 25, 1.04, -6], [23, 6, 1.1, -16], [12, 12, 1.24, 6]].map(([x, y, k, a], i) => leaf(x, y, k, a + tilt(), i)).join("") + "</g>");
     return at(corner, 46, 46, `<path d="M7 40C4 30 5 16 9 9C20 5 30 8 42 6" fill="none" stroke="${green ? "#5B8F35" : "#4A7D33"}" stroke-width="1.6" stroke-linecap="round"/>`
       + leaf(39, 6, .62, -34 + tilt(), 1) + leaf(7, 32, .62, 12 + tilt(), 1) + leaf(26.500, 6.500, .82, -14 + tilt(), 0) + leaf(6.500, 19, .82, 8 + tilt(), 0) + leaf(13, 7.500, 1.02, 4 + tilt(), 1));
   }
@@ -56,13 +59,13 @@
     const r = rng(hash(key)), W = el.offsetWidth, h = el.offsetHeight, taken = busy(el), out = { cut: "none", wear: "none" }, art = [];
     const clear = (x, y, w, t) => !taken.some(b => x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + t > b.y);
     const free = (c, w, t) => clear(c[1] === "r" ? W - w : 0, c[0] === "b" ? h - t : 0, w, t);
-    if (kind === "ivy" || kind === "slab") { const top = ["tl", "tr"].find(c => free(c, 26, 16)); if (top) { out.ivy = ivy(r, top, el.matches(".pk")); out.side = top; } }
+    if (kind === "ivy" || kind === "slab") { const top = (el.matches(".pk:last-child") ? ["tr", "tl"] : ["tl", "tr"]).find(c => free(c, 26, 16)); if (top) { out.ivy = ivy(r, top, el.matches(".pk"), el.matches(".nx")); out.side = top + (el.matches(".nx") ? " vine" : ""); } }
     if (kind === "corner" || kind === "slab") { const low = ["br", "bl"].find(c => free(c, 14, 14)); if (low) { const c = chip(r, low), all = low === "br" && kind === "corner" && free(low, 30, 28); out.cut = c.cut; art.push(at(low, 34, 34, all ? c.art : c.art.slice(0, c.art.indexOf("<g")))); } }
     if (art.length) out.wear = art.join(",");
     return out;
   }
-  // on Today one tile wears: the big one has its ivy. With all six done the first one has the ivy
-  const kindOf = (el, i, all) => el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") || (!i && !all.some(e => e.matches(".pk.nx"))) ? "ivy" : "";
+  // on Today two tiles wear: a vine on the big one, a sprig on the last. With all six done the first has the sprig instead of the big one
+  const kindOf = (el, i, all) => el.matches(".sktiles") ? "slab" : el.matches(".pk.nx") || i === (all.some(e => e.matches(".pk.nx")) ? all.length - 1 : 0) ? "ivy" : "";
   const done = new WeakMap();
   function wear() {
     if (H.dataset.skin !== "greek") return;

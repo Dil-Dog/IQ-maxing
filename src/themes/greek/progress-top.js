@@ -18,7 +18,7 @@
     em.insertAdjacentHTML("beforebegin", `<strong>${score}</strong>`);
     told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
   }
-  // the plaque under the step: empty it says what a tap does, tapped it tells one skill's game and usual score and leads to its games
+  // the plaque under the step: it tells one skill's game and usual score and leads to its games
   const HINT = `<p class="gktap">Tap a skill to compare it with your usual</p>`;
   function plaque(row) {
     const at = document.createElement("div"); at.className = "gkplq"; at.setAttribute("aria-live", "polite"); at.innerHTML = HINT; row.after(at);
@@ -27,7 +27,7 @@
       const on = !a.classList.contains("sel"), k = a.getAttribute("href").replace("#prog-", "");
       row.querySelectorAll(".psk").forEach(x => { x.classList.toggle("sel", on && x === a); x.setAttribute("aria-expanded", on && x === a); });
       at.innerHTML = on ? `<a href="#skill-${k}">${told[k]}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a>` : HINT;
-      SFX.p(on ? "ui.more" : "ui.less");
+      if (e.detail !== -1) SFX.p(on ? "ui.more" : "ui.less");
     }, true);
   }
   // a column is as tall as its level: the tallest one fills the height, level 10 at least (time-of-day.js draws them)
@@ -42,13 +42,17 @@
     prog.classList.add("gktop");
     fig.querySelector(".lab")?.remove(); fig.querySelector(".wrecap")?.remove();
     fig.insertAdjacentHTML("beforeend", `<figcaption class="gkdays"><p><b>${n}</b><i>/</i><span>7</span></p><small>days this week</small></figcaption>`);
-    if (!played) return;
+    if (!played) { prog.classList.add("gknew"); return; }
     const [head, text] = answerText(rs);
     fig.insertAdjacentHTML("afterend", `<div class="gktablet"><h3>${head}</h3><p>${text}</p></div>`);
     const row = prog.querySelector(".pskills"), cols = [...prog.querySelectorAll(".psk")], title = row.previousElementSibling;
     cols.forEach(a => { a.setAttribute("role", "button"); a.setAttribute("aria-expanded", false); underColumn(a, rs); });
     plaque(row); setTimeout(() => measure(row));
-    if (title && title.matches(".plab")) title.insertAdjacentHTML("beforeend", `<span class="gklevel">1 level = 10 rounds</span>`);
+    // the step says what a column's height is; the heading says what the scores under it are
+    if (title && title.matches(".plab")) title.insertAdjacentHTML("beforeend", `<span class="gklevel">Scores: last five rounds</span>`);
+    row.insertAdjacentHTML("beforeend", `<p class="gkstep">Column height: rounds played, 10 a level</p>`);
+    // one skill is open from the start: the one that moved, else the first you have played
+    (row.querySelector(".psk:has(em.up)") || row.querySelector(".psk:has(strong)"))?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: -1 }));
     // totals beside the calendar they add up
     const tiles = prog.querySelector(".ptiles"), grid = prog.querySelector(".heat .ph");
     if (tiles && grid) { tiles.children[2]?.remove(); grid.after(tiles); }
