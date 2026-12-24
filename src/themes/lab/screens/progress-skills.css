@@ -46,6 +46,8 @@ html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px
 /* the legend over the list: the band and the mark as they lie on the rails */
 html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;justify-content:space-between;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .lnkey span{display:flex;align-items:center;gap:7px}
+/* each stands over what it names: "your usual" over the band of the first row, "last five" over the scores */
+html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey{display:grid;grid-template-columns:22px 82px minmax(0,1fr) 77px;column-gap:9px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey span:first-child{grid-column:3;justify-self:center}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey span:last-child{justify-self:end}
 html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border-radius:4px;background:#474753}
 html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}
 /* a skill never played: its name and a rail with an empty place for its band */
