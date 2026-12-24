@@ -49,11 +49,11 @@ G({
   mount(stage, ctx) {
     const { puzzle, sol } = SD_CACHE[ctx.mode] || genSudoku(SD_CLUES[ctx.mode]); SD_CACHE[ctx.mode] = null; ctx.t(() => sdPrep(ctx.mode), 1500);
     const val = puzzle.slice(), notes = Array.from({ length: 81 }, () => new Set());
-    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, done = false;
+    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, helped = -1, done = false;
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
-    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div>`;
+    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
@@ -76,7 +76,9 @@ G({
       boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
-      ss.style.setProperty("--qp", 1 - left / toFill); ss.classList.toggle("sdno", !!sv && sv !== sol[at]); if (!done) ss.innerHTML = sv && sv !== sol[at] ? `<b>${sdWhy(sv, at, clash)}</b>` : `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
+      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
+      const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip against the board speaks only when it has something to say
+      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); if (told) say.textContent = told;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
@@ -99,8 +101,9 @@ G({
       const boxed = fin.includes(units[2]) && boxPrev.size < 9; SFX.p(boxed ? "sudoku.box" : fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
       if (!FX.ok()) return; const all = val.every((v, j) => v === sol[j]); if (boxed) closed(sg.children[b0], sg.children[b0 + 20], i);
       (all ? [[0, 80]] : fin.filter(u => u !== units[2]).map(u => [u[0], u[8]])).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[1]], k));
+      if (!all) fin.filter(u => u !== units[2]).forEach((u, k) => u.forEach((j, m) => { if (j !== i && !(boxed && units[2].includes(j))) FX.a(sg.children[j], [{ transform: "none" }, { transform: "translateY(-5px)", offset: .4 }, { transform: "none" }], { duration: 260, delay: k * 90 + 30 + m * 36, easing: "ease-out" }); }));
     }
-    // a finished box: green runs cell by cell outward from the number you placed last, each cell dips as it is reached (sdsink, --sd: when), then the box settles and the green fades
+    // a finished box: green runs cell by cell outward from the number you placed last, each cell dips as it is reached (sdsink, --sd: when), then the box settles, the green fades and a green edge stays round it (sudoku-lock.css)
     function closed(a, b, last) {
       const el = document.createElement("div"), x = a.offsetLeft - 4, y = a.offsetTop - 2; el.className = "sdshut"; el.innerHTML = "<i></i>".repeat(9) + "<s></s>";
       el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 4 - x}px;height:${b.offsetTop + b.offsetHeight + 6 - y}px`;
@@ -130,7 +133,7 @@ G({
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.u) { if (hist.length && !done) SFX.p("sudoku.undo"); undo(); return; }
       if (b.dataset.n) { noteMode = !noteMode; draw(); return; }
-      if (b.dataset.h) { if (done) return; const empt = val.map((v, i) => v !== sol[i] ? i : -1).filter(i => i >= 0); if (!empt.length) return; if (sel < 0 || val[sel] === sol[sel]) sel = pick(empt); snap(); val[sel] = sol[sel]; notes[sel].clear(); clearNotes(sel, sol[sel]); hints++; draw(); sdFx(sel, sol[sel], true); complete(); return; }
+      if (b.dataset.h) { if (done) return; const empt = val.map((v, i) => v !== sol[i] ? i : -1).filter(i => i >= 0); if (!empt.length) return; if (sel < 0 || val[sel] === sol[sel]) sel = pick(empt); snap(); val[sel] = sol[sel]; notes[sel].clear(); clearNotes(sel, sol[sel]); hints++; helped = sel; draw(); helped = -1; sdFx(sel, sol[sel], true); complete(); return; }
       input(+b.dataset.d);
     };
     ctx.key(e => {
