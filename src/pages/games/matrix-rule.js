@@ -9,7 +9,7 @@ const RULE_SIGN = {
   shape: (v, x) => shape(v, x, 12, 10.4, "currentColor", false).replace(/stroke-width="[^"]*"/g, 'stroke-width="2.4"'),
   count: (v, x) => `<text x="${x}" y="12" dy=".36em" text-anchor="middle">${v}</text>`,
   color: (v, x) => `<rect x="${x - 9.5}" y="2.5" width="19" height="19" rx="5" stroke="#FFF" stroke-width="2.2" fill="${COLORS[v]}"/>`,
-  fill: (v, x) => `<circle cx="${x}" cy="12" r="7" stroke="currentColor" stroke-width="2.6" fill="${v ? "currentColor" : "none"}"/>`,
+  fill: (v, x) => `<circle cx="${x}" cy="12" r="8.6" stroke="currentColor" stroke-width="2.8" fill="${v ? "currentColor" : "none"}"/>`,
 };
 // at rest: an empty track in the gutter under each of the three rows
 const MX_TRACKS = [1, 2, 3].map(r => `<div class="mxtrack" style="grid-area:${r}/1/${r + 1}/4" aria-hidden="true"><i></i></div>`).join("");
@@ -19,7 +19,7 @@ function drawRule(xm, { grid, rule }) {
   xm.classList.add("told");
   $$(".mxtrack", xm).forEach((way, r) => {
     const at = 60 + r * 130, line = way.firstElementChild;
-    way.classList.add("lit"); if (on.length > 3) way.classList.add("four");
+    way.classList.add("lit"); if (on.length > 2) way.classList.add(on.length > 3 ? "four" : "three");
     way.insertAdjacentHTML("beforeend", grid[r].map(t => `<b>${on.map(a => `<svg viewBox="0 0 24 24">${RULE_SIGN[a](t[a], 12)}</svg>`).join("")}</b>`).join(""));
     FX.a(line, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 150, delay: at, easing: "ease-out", fill: "backwards" });
     $$("b", way).forEach((el, k) => FX.a(el, [{ transform: "scale(.5)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 120, delay: at + k * 40, easing: E, fill: "backwards" }));

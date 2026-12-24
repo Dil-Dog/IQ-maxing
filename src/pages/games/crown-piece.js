@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
    gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on two velvet steps under the words (crownStep(), tall phones)
-   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns turn to gold and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each one word and a small
+   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: the gold runs from crown to crown, row by row, their regions sink into place, and the large gold crown on the stand comes last. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each one word and a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
 */
@@ -34,9 +34,9 @@ function crownFlies(cell, step) {
 // (class crwon has the end state, so it also stands there with reduced motion). It is over 800 ms after the last crown, before the results come
 function crownsSink(cb, n, reg) {
   cb.classList.add("crwon"); $$(".cell.seated .cast", cb).forEach(c => c.innerHTML = '<i class="crgold"></i>'); if (!FX.ok()) return;
-  const step = Math.min(90, 450 / (n - 1)), run = (el, frames, delay, duration) => FX.a(el, frames, { delay, duration, fill: "backwards", easing: "ease-out" });
+  const step = Math.min(56, 280 / (n - 1)), run = (el, frames, delay, duration) => FX.a(el, frames, { delay, duration, fill: "backwards", easing: "ease-out" });
   $$(".cell.seated", cb).forEach((c, row) => {
-    const t = 100 + row * step, slab = $(`.stop[data-r="${reg[+c.dataset.i]}"]`, cb);
+    const t = 40 + row * step, slab = $(`.stop[data-r="${reg[+c.dataset.i]}"]`, cb);
     run(c, [{ transform: "none" }, { transform: "translateY(-20%) scale(1.22)", offset: .4 }, { transform: "translateY(9%) scale(.98)", offset: .78 }, { transform: "translateY(5.5%)" }], t, 240);
     run(slab, [{ transform: "none" }, { transform: "none", offset: .4 }, { transform: "translateY(9px)", offset: .78 }, { transform: "translateY(6px)" }], t, 240);
     run($(".sdeep", slab), [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], t, 240);
@@ -46,8 +46,8 @@ function crownsSink(cb, n, reg) {
     run(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], t, 240).finished.then(() => g.remove(), () => g.remove());
   });
 }
-// k = the broken rules, 0 to 3 as in CROWN_RULES, all named in one short line
-const crownWhy = k => { const w = k.map(x => ["row", "column", "region", k.length > 2 ? "apart" : "touching"][x]), t = k.length > 3 ? "all four rules" : k.length > 2 || k.includes(3) ? w.join(", ") : w.join(" and ");
-  return k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : t[0].toUpperCase() + t.slice(1); };
+// k = the broken rules, 0 to 3 as in CROWN_RULES, all named in one short sentence; brief: only their names, for the line over the board on a low phone
+const crownWhy = (k, brief) => { const t = k.map(x => (brief || x > 2 ? "" : "same ") + ["row", "column", "region", brief && k.length > 2 ? "apart" : "touching"][x]).join(", ");
+  return k.length > 3 ? "All four rules broken" : k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : t[0].toUpperCase() + t.slice(1); };
 const CROWN_RULES = [["Row", "000111000"], ["Column", "010010010"], ["Region", "110010011"], ["Apart", "222212222"]].map(([t, map]) =>
   `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small>${t}</small>`);
