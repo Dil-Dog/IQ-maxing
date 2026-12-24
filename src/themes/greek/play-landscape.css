@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   Greek theme: where the framed games stand. The case is a small temple front in the open air: sky behind the header and the readouts, hills at its sides, a marble step under it.
+   The sky follows the clock (data-gktod), always pale enough for dark words; by the dark look it is night. data-play (the game on screen, or "results") is set by components/router.js.
+   On the results the wreath hangs in the same air, over far hills and a marble ledge; the words and the chart stand below it on the plain page.
+   The memory games have places of their own: play-rooms.css. Phones. Listed by play.css.
+*/
+@media (max-width:699px){
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y){--gl-sky:#8CC4E8,#BFE0F0 22%,#E3F1EC 62%;--gl-foot:calc(24px + env(safe-area-inset-bottom,0px));--gl-step:#FFFEFA 0 3px,#EFE8DA 3px 11px,#BDB29B 11px;--gl-cloud:#FFFFFF}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-gktod="dawn"]{--gl-sky:#C3C6E4,#EBD3DA 22%,#FBE3C4 62%}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-gktod="dusk"]{--gl-sky:#B7BFE6,#E3C9DC 22%,#FBD7B4 62%}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-gktod="night"]{--gl-sky:#A4B6DC,#C2CDE6 22%,#DCDDEA 62%}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-theme="dark"]{--gl-sky:#101B3C,#1B2C56 26%,#34508A 66%;--gl-step:#B5AC9C 0 3px,#857C6D 3px 11px,#4A4439 11px}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]) body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,url("data:image/svg+xml,{{svg-url assets/greek/play-hills.svg}}") 50% 100%/100% min(330px,46%) no-repeat,linear-gradient(var(--gl-sky)),#BFE0F0!important}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,linear-gradient(rgba(6,14,34,.62),rgba(6,14,34,.62)) 50% 100%/100% min(292px,40%) no-repeat,url("data:image/svg+xml,{{svg-url assets/greek/play-hills.svg}}") 50% 100%/100% min(330px,46%) no-repeat,linear-gradient(var(--gl-sky)),#101B3C!important}
+/* the results */
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .gwrap{isolation:isolate}html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) body{background:linear-gradient(var(--gl-top),var(--gl-top)) 0 0/100% 90px no-repeat,var(--c-bg)!important}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .rpage .rscore::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;bottom:calc(50% - var(--ring)/2 + 10px);height:calc(var(--ring) + 200px);background:linear-gradient(var(--gl-step)) 0 100%/100% 14px no-repeat,linear-gradient(var(--gl-shade,transparent),var(--gl-shade,transparent)),url("data:image/svg+xml,{{svg-url assets/greek/results-hills.svg}}") 50% calc(100% - 13px)/100% calc(var(--ring)*.34) no-repeat,linear-gradient(var(--gl-sky2)) 0 100%/100% calc(var(--ring) + 116px) no-repeat,var(--gl-top)}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y){--gl-sky2:#8CC4E8,#C4E2F0 46%,#EAF4F0 80%;--gl-top:#8CC4E8}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-gktod="dawn"]{--gl-sky2:#C3C6E4,#EBD3DA 46%,#FBE7CF 80%;--gl-top:#C3C6E4}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-gktod="dusk"]{--gl-sky2:#B7BFE6,#E3C9DC 46%,#FBDDC0 80%;--gl-top:#B7BFE6}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-gktod="night"]{--gl-sky2:#A4B6DC,#C8D1E8 46%,#E2E3EE 80%;--gl-top:#A4B6DC}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-theme="dark"]{--gl-sky2:#1C2F63,#2A427C 46%,#5C7DBE 80%;--gl-top:#0F1938;--gl-shade:rgba(6,10,20,.55)}
+html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .rscore :is(span,em){color:#2F3B48}html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-theme="dark"] .rscore :is(span,em){color:#D5DEE9}
+/* words and rails on the sky */
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]):not([data-theme="dark"]) .gwrap :is(.gmeta,.stage>.status:not(.gsay),.rlamps,.racebar){--muted:#3A4654;--line:rgba(31,42,54,.2)}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] .gwrap :is(.gmeta,.stage>.status:not(.gsay),.rlamps,.racebar){--muted:#C3CFDF;--line:rgba(232,240,248,.22)}
+}
+@media (max-width:699px) and (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y){--gl-foot:calc(12px + env(safe-area-inset-bottom,0px))}}
