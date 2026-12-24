@@ -85,5 +85,4 @@ html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:13px;line-
 @media (prefers-reduced-motion:reduce){.slk-row .n{animation:none}}
 @media (min-width:700px){.slock{--rh:clamp(54px,calc((100vh - 560px)*.29),110px)}.slk-bow{height:clamp(94px,calc((100vh - 560px)*.49),160px)}}
 @media (min-width:700px) and (max-height:830px){.slock{--fs:44px}.slk-nums{height:calc(var(--fs)*.72 + var(--hop) + 16px)}.slk-roll{margin-top:13px}.stage .slk-form.slk-form,.stage .slk-form .kpad.kpad.kpad{gap:9px 8px}}
-/* by night the keys are clearly lighter than the lock, with one crisp upper edge */
-html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) .slk-form.slk-form{--k-hi:rgba(255,255,255,.55);--k-lip:#3A3A44;--key-edge:transparent;--k-side:#111115;--k-foot:#000;--key-bg:linear-gradient(#64646F,#565662);--tool-bg:linear-gradient(#44444E,#3A3A43);--t-hi:rgba(255,255,255,.3);--t-lip:#2A2A32;--t-side:#111115}
+/* the keys by night: key-depth.css */

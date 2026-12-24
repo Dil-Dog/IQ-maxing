@@ -32,7 +32,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .inkbox .inkword{padding-bottom:64px}.
 @media (min-width:700px){html .inkbox{min-height:280px}html .inkbox .inkword{padding-top:66px}html:not([data-skin="greek"]) .inkbox .ipool{width:44%}}
 /* the four answers: thick keys, with a side you can see and more travel. Below that, their lettering: heavy, tight caps, as on Word Logic's keys */
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.inkbtns{row-gap:14px;margin-bottom:6px}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button:not(.gotit){box-shadow:var(--key-sh)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button:not(.gotit,.inkno){box-shadow:var(--key-sh)!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button{font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:min(28px,7.2vw);letter-spacing:-.01em;padding:0}
 @media (max-width:699px) and (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.inkbtns>button{font-size:24px}}
 @include themes/lab/screens/ink-stamps.css

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Symbol Code (the SDMT, 90 seconds). The next symbol stands in the gate the moment you answer. The one you answered is a card on the left, and a press
-   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit is on it in green, your own beside it, small, red and struck, and the symbol's own column in the key lights
+   Symbol Code (the SDMT, 90 seconds). The next symbol moves under the lens the moment you answer. The one you answered is a card on the left, and a press
+   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit is on it in green, your own beside it, as large, red and struck, and the symbol's own column in the key lights
    up for a moment. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
 /* ---------- Symbol Code (coding) ---------- */
@@ -13,7 +13,7 @@ const codeSVG = (k, box = "4 4 32 32") => `<svg viewBox="${box}" aria-hidden="tr
 G({
   id: "coding", name: "Symbol Code", cat: "speed", dir: "hi",
   blurb: "Translate symbols into digits with the key as fast as you can. Works like the Symbol Digit Modalities Test: 9 symbols, 90 seconds.",
-  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol in the box. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
+  how: "Each symbol in the key has a digit. Tap or type the digit for the symbol under the lens. A wrong answer moves on to the next symbol, as on the paper test. 90 seconds; your score is how many you get right. (Before version 133 a wrong answer let you try again, so older bests can be a few points higher.)",
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
@@ -26,11 +26,11 @@ G({
     const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g], "5.5 5.5 29 29")}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
-      cq.innerHTML = `<i class="cram"></i><div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
+      cq.innerHTML = `<i class="cram"></i><i class="carm"></i><div class="ctrail">${gone.join("")}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");
       if (slide) stamp();
       shownAt = performance.now();
     };
-    // the card you answered comes out from behind the gate in 70 ms, the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
+    // the card you answered comes out from behind the lens in 70 ms, the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
     // the next symbol before any of this is over
     const stamp = () => {
       const card = $(".cpv:not(.out)", cq), out = $(".cpv.out", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
@@ -39,7 +39,8 @@ G({
       FX.a(ram, [{ transform: rest }, { transform: rest, offset: .17, easing: "ease-in" }, { transform: `translateY(${up}px)`, offset: .57 }, { transform: `translateY(${up}px)`, offset: .66, easing: "ease-in" }, { transform: rest }], opt(210));
       if (out) FX.a(out, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: "translateX(-130%)", opacity: 0 }], opt(90, { easing: "ease-in" }));
       $$(".cs.nx", cq).forEach(q => FX.a(q, [{ transform: `translateX(${q.offsetWidth + 6}px)` }, { transform: "none" }], opt(110, { easing: FX.E })));
-      FX.a($(".cs svg", cq), [{ transform: "scale(.9)" }, { transform: "none" }], opt(90, { easing: "ease-out" }));
+      // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim
+      FX.a($(".cs svg", cq), [{ transform: "translateX(58%) scale(.62)" }, { transform: "none" }], opt(100, { easing: FX.E }));
     };
     // the symbol you just answered stands on the left with its digit; the one before it goes under the roller
     const done = (ok, d, said) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${said}</s><i>${d}</i>`}</b></div>`];
