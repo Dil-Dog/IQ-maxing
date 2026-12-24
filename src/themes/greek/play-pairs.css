@@ -7,8 +7,12 @@ html[data-skin="greek"][data-scr="game"]:not(#x){--card:#9A4B2A;--card-hi:#C97A5
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--card:#833D20;--card-hi:#AE6440;--card-lo:#3A180A;--card-line:#A8714E;--card-gl:#120C09}
 html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8);--prs1:#C4B89F;--prs2:#DDD3BF;--prs3:#A5987E;--prs4:#EDE5D6;--prnow1:#D6CBB5;--prnow2:#EFE8DA;--prnow3:#B9AD95}
 html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#F6EFE0,#EAE2D2);--prs1:#A89C85;--prs2:#C4B9A3;--prs3:#8A7F6A;--prs4:#DDD4C2}
-/* the marble drum an object stands on, and the pale niche of a found dark one */
-html[data-skin="greek"] .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23BDB094'/%3E%3Cstop offset='.3' stop-color='%23FFFDF6'/%3E%3Cstop offset='.62' stop-color='%23E6DDCC'/%3E%3Cstop offset='1' stop-color='%239C907A'/%3E%3C/linearGradient%3E%3Cpath d='M0 10V42C0 55 80 55 80 42V10Z' fill='url(%23g)'/%3E%3Cellipse cx='40' cy='10' rx='40' ry='10' fill='%23FFF'/%3E%3Cellipse cx='40' cy='10.8' rx='37' ry='8.4' fill='%23F3ECDF'/%3E%3C/svg%3E")}html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFFDF6 18%,#F1E8D6 58%,#C9BB9D);--prs1:#A5987E;--prs2:#CFC3AB;--prs3:#8A7D63;--prs4:#F6F0E3}
+/* the short fluted column an object stands on */
+html[data-skin="greek"] .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3Cpath d='M6 14V46H74V14Z' fill='%23E6DDCC'/%3E%3Cpath d='M50 14H74V46H50Z' fill='%23C9BDA6'/%3E%3Cpath d='M14 16V46M24 16V46M34 16V46M44 16V46M55 16V46M65 16V46' stroke='%23B3A78F' stroke-width='2.500'/%3E%3Cpath d='M0 4H80V14H0Z' fill='%23FFFDF6'/%3E%3Cpath d='M0 12H80V16H0Z' fill='%23B3A78F'/%3E%3Cpath d='M0 44H80V52H0Z' fill='%23F3ECDF'/%3E%3Cpath d='M0 50H80V52H0Z' fill='%23B3A78F'/%3E%3C/svg%3E")}
+/* found: the wall behind the object takes one flat pale tone of its color, no glow */
+html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:linear-gradient(#EFE7D6,#EFE7D6);--prs1:#A5987E;--prs2:#CFC3AB;--prs3:#8A7D63;--prs4:#F6F0E3}
+html[data-skin="greek"] .pairs button.got:has(.c1){--prwall:linear-gradient(#BFD6F5,#BFD6F5);--prs1:#2F5FA6;--prs2:#4B80CC;--prs3:#234A85;--prs4:#CFE0FF}
+html[data-skin="greek"] .pairs button.got:has(.c2){--prwall:linear-gradient(#FFDF94,#FFDF94);--prs1:#B97A14;--prs2:#DE9F2C;--prs3:#8F5B0A;--prs4:#FFEBC2}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
 html[data-skin="greek"] #stage#stage#stage#stage .prpan{display:none}
 /* the ring to pull hangs in the middle of the wreath: bronze */
