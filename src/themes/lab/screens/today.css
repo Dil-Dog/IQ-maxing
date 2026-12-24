@@ -37,7 +37,7 @@ html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;pad
 /* every tile: icon at the top, words on the bottom edge */
 html.lay-d:not([data-skin="greek"]) .h2x .pk{background:var(--tile)!important;color:var(--tile-ink);padding:12px!important;min-height:0;gap:0;box-shadow:inset 0 0 0 1px var(--tile-line)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:40px!important;height:40px!important;margin:-2px 0 auto -2px!important}
-html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 118;line-height:1.12;letter-spacing:0;order:2}
+html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 104;line-height:15px;letter-spacing:0;white-space:nowrap;order:2}
 html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-family:var(--f-body,inherit)!important;font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pcat,html:not([data-skin="greek"]) .h2x .pk .pcat i,html:not([data-skin="greek"]) .h2x .pk .pst i{display:none}
 /* never played: its skill, not the word New */

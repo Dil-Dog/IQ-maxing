@@ -40,9 +40,8 @@ function usualSide(g) {
 const beatsUsual = g => usualSide(g) === 1;
 /* how many of the six were above */
 const beatUsual = picks => picks.filter(beatsUsual).length;
-/* the marks for it (Lab, all six done): a green arrow up on the tile and beside the count, a gray dash for usual, a pale arrow down for below */
-const sideMark = v => v == null ? "" : `<span class="upm${v ? v < 0 ? " dn" : "" : " eq"}" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="${v ? "M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1" : "M3 6h6"}"/></svg></span>`;
-const UP_MARK = sideMark(1);
+/* the mark for it (Lab, all six done): a green arrow on a tile whose round was above usual, and beside the count. Usual and below get none: a mark there read as a delete button */
+const UP_MARK = `<span class="upm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1"/></svg></span>`;
 const SIDE_SAY = { 1: ", above your usual", 0: ", in your usual range", "-1": ", below your usual" };
 /* one tick for each earlier round, lit for the ones today's round beat */
 const beatTicks = top => `<span class="beat" aria-hidden="true">${Array.from({ length: top.n }, (_, i) => `<i${i < top.beat ? ' class="on"' : ""}></i>`).join("")}</span>`;

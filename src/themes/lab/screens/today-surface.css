@@ -32,7 +32,7 @@ html:not([data-skin="greek"]) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart:is(.ha-schulte,.ha-nback,.ha-coding){translate:9% 7%}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-schulte{translate:12% 9%}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-anagram{translate:3% 5%}
-@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.68px}}
-@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.56px}}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.82px}}
+@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.7px}}
 /* the die: one solid thing in the light of the game pictures (HERO_SCENES.die); while it tumbles its six faces take over (pages/today/browse-row.css) */
 html:not([data-skin="greek"]) .h2x .dkey .hart.ha-die{width:40px;height:33px;margin-top:-2px}html:not([data-skin="greek"]) .h2x .dkey.dkey{gap:3px}html:not([data-skin="greek"]) .h2x .dkey .die{top:4px}

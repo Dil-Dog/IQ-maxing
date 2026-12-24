@@ -11,6 +11,6 @@ const artSpot = (id, side, wide, on) => {
   const cut = TILE_CUT[id] || [0, 0, 240, 200], [, , w, h] = cut, z = Math.min(side / Math.sqrt(w * h), wide / w);
   return `<span class="gart" data-art="${id}" data-cut="${cut.join(" ")}"${on ? ` data-on="${on}" style="--tw:${(w * z).toFixed(1)};--th:${(h * z).toFixed(1)}"` : ""} aria-hidden="true"></span>`;
 };
-const tileArt = id => artSpot(id, 75, 88, S().skin === "greek" ? "" : "xMidYMax");
+const tileArt = id => artSpot(id, S().skin === "greek" ? 75 : 90, S().skin === "greek" ? 88 : 95, S().skin === "greek" ? "" : "xMidYMax");
 // three things from games that are not in Today's Six, standing on one line: the row invites, like the tiles
 const threeArt = six => `<span class="brthree" aria-hidden="true">${["rotate", "crowns", "stroop", "series", "nback", "pairs"].filter(id => !six.some(g => g.id === id)).slice(0, 3).map(id => artSpot(id, 34, 42, "xMidYMax")).join("")}</span>`;
