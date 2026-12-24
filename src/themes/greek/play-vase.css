@@ -26,7 +26,7 @@ html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#x):not(#y
 /* a short phone keeps the rim and gives the room of the band to the game */
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y){--band:linear-gradient(transparent,transparent)}}
 /* the multiplier and the rows of an explained Matrix are glaze and clay, not slate */
-html[data-skin="greek"]:not(#x):not(#y) .combo.m1 u{background:#33302F}html[data-skin="greek"]:not(#x):not(#y) .combo b{box-shadow:0 0 0 2px var(--terra-lo,#7E3D1F)}html[data-skin="greek"]:not(#x):not(#y) .mrule:not(.here)>i{background:#4A2A1D}
+html[data-skin="greek"]:not(#x):not(#y) .combo.m1 u{background:#33302F}html[data-skin="greek"]:not(#x):not(#y) .combo b{box-shadow:0 0 0 2px var(--terra-lo,#7E3D1F)}
 /* the small dark things of other games are warm glaze too: the keys over a dark room, sums already done, flaps still empty */
 html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z):not(#w) .gwrap .gbar :is(.back,.ghelp){background:#3A3632!important}
 html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z):not(#w) .gwrap .modes{--c-tile:#4A4640}

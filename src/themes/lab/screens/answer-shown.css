@@ -8,4 +8,3 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vop
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .vq .w.q.rvl{background:var(--type-bg)!important;color:var(--type-ink)!important;box-shadow:inset 0 0 0 4px var(--shown),var(--type-sh)!important;border:0!important;margin-bottom:0}
 /* Matrix: the same ring lies round the socket in the grid */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .mx.rvl .tile.won{box-shadow:0 0 0 3px var(--shown)!important}
-html .stage .mx.rvl .mrule.here{color:var(--q);--c1:#F4F4F6;--c2:#7DA7FF}html .stage .mx.rvl .mrule.here>i{background:#4B4B57}html[data-skin="greek"]:not(#x) .stage .mx.rvl .mrule.here>i{background:#4A2A1D}

@@ -45,7 +45,7 @@ G({
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); if (!ok) good.classList.add("rvl"); if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (!ok) { good.classList.add("rvl"); answerTab(good); } if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -57,7 +57,7 @@ G({
         const pair = vq.lastElementChild, shut = () => { $(".wlk.open", vq).classList.remove("open"); if (ok) pair.classList.add("up"); }; if (FX.ok()) ctx.t(shut, 180); else shut();
       }
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; if (ok) rollCount(vs, pts, ptsWord(pts));
-      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0]} → ${cur.q[1]}: ${cur.why}.`);
+      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `${cur.q[0][0].toUpperCase() + cur.q[0].slice(1)} → ${cur.q[1]}: ${cur.why}`);
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
     }

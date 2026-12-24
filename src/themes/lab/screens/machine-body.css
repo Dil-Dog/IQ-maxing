@@ -12,7 +12,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .cboard{background:var(--mc-gra)!important;box-shadow:var(--mc-gra-sh)!important}
 /* ---- Quick Math: words engraved in the metal ---- */
 html:not([data-skin="greek"]) .mbox{--sx:0px;--sy:0px;margin-bottom:6px!important}
-html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}html:not([data-skin="greek"]) .mbox>.say:not(.ok,.no){background:none;box-shadow:none;color:var(--mc-ink)!important}
+html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}html:not([data-skin="greek"]) .mbox>.say{background:none;box-shadow:none;color:var(--mc-ink)!important}
 html:not([data-skin="greek"]) .mbox>.sum>em{color:var(--mc-ink)}
 /* where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
    its room belongs to the numbers. The newest lands on the right, in green; older ones move left, and one that does not fit whole is not shown */

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Spatial games (Rotation, Cube Fold) in the Lab look: a photo studio. No box: the page itself becomes a paper sweep from edge to edge of the
    phone, and one thick object stands on it and casts a real shadow. Rotation: an aluminium turntable. Cube Fold: a plinth with the card on it.
-   In the dark the studio is dark and the light falls on the object only. The message lies on the sweep (after an answer: quiet-verdict.css).
+   In the dark the studio is dark and the light falls on the object only. The message lies on the sweep (after an answer: why-line.css).
    Greek has its own stages (themes/greek/play-vase.css). Listed by turntable.css.
 */
 html:not([data-skin="greek"]) .rot,html:not([data-skin="greek"]) .qbox:has(>.fnet){
@@ -16,7 +16,7 @@ html:not([data-skin="greek"]) .rot{--sx:0px}html:not([data-skin="greek"]) .rot>.
 /* the message: ink on the sweep */
 html[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage .rot>.rtgt::before{background:none!important;box-shadow:none!important;color:var(--st-ink)!important;padding-left:0!important}
 html:not([data-skin="greek"]) :is(.qbox:has(>.fnet),.rtgt) .say.say{border-radius:var(--r)}
-html:not([data-skin="greek"]) .qbox:has(>.fnet)>.say:not(.ok,.no){color:var(--st-ink)!important}
+html:not([data-skin="greek"]) .qbox:has(>.fnet)>.say{color:var(--st-ink)!important}
 /* no box, so no edge to flash: the green message says it */
 html:not([data-skin="greek"]) :is(.rtgt,.qbox:has(>.fnet))>.fxedge{display:none}
 html:not([data-skin="greek"]) .rot>.combo b{box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(23,23,40,.22)}
@@ -30,7 +30,7 @@ html:not([data-skin="greek"]) .rot .rturn>.rring{filter:none}
 html:not([data-skin="greek"]) .rot .tk{stroke:#7E7E89}html:not([data-skin="greek"]) .rot .tk.b{stroke:#44444D}html:not([data-skin="greek"]) .rot .tk.a{stroke:#17171B}
 html:not([data-skin="greek"]) .rot .rtgt:has(.arc.on) .ptr{fill:#17171B}
 html:not([data-skin="greek"]) .rot .ptr{stroke:#FFF;stroke-width:2;paint-order:stroke}
-html:not([data-skin="greek"]) .rot>.rtgt{--b1:#5A5A66;--b2:#2C2C33;--b3:#131316;--bs:rgba(23,23,40,.45)}
+html:not([data-skin="greek"]) .rot>.rtgt{--b1:#666672;--b2:#33333B;--b3:#212127;--bs:rgba(23,23,40,.45)}
 html[data-theme="dark"]:not([data-skin="greek"]) .rot>.rtgt{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.6)}
 html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk{stroke:#A9A9B5}html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk.b{stroke:#D3D3DB}html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk.a{stroke:#FFF}
 html[data-theme="dark"]:not([data-skin="greek"]) .rot .ptr{stroke:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .rot .rtgt:has(.arc.on) .ptr{fill:#FFF}

@@ -86,7 +86,6 @@ G({
     // show the answer: the target turns into the right option's angle, with the angle named; a wrong pick is labelled
     function reveal(i, ok) {
       const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, table = $(".rturn", rg), arc = $(".arc", rg), good = ro.children[cur.ans];
-      const tag = (btn, txt, cls) => { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = txt; btn.appendChild(t); };
       const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `Turned ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
       const dur = ok ? 280 : 700, wait = ok ? 0 : 280;
       $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
@@ -97,8 +96,8 @@ G({
       if (ok) fly(i, dur, () => { table.classList.add("won"); FX.a($(".ptr", rg), [{ transform: "translateY(-5px)" }, { transform: "translateY(2px)", offset: .6 }, { transform: "none" }], { duration: 160 }); FX.a(table, [{ transform: `rotate(${d + 2.5}deg)` }, { transform: `rotate(${d}deg)` }], { duration: 160 }); });
       else {
         good.classList.add("ok", "pulse");
-        tag(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
-        tag(good, "Answer", "okt");
+        answerTab(ro.children[i], cur.opts[i].near ? "Different shape" : "Mirror image", "bad");
+        answerTab(good);
       }
     }
     // a right answer goes to its place: the blocks leave the key and land on the same blocks on the table, which turn green

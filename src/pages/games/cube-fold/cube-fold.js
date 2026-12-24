@@ -135,7 +135,7 @@ G({
         right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
         FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, { pace: .22, marks: shown(cur.model, cur.opts[i].R) });
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
-      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
+      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); answerTab(good); FX.shake(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
       fs.innerHTML = `Puzzle ${qi + 1}/10 · <b>${pts} pts</b> ${pips()}`; sayVerdict(fe, ok, ok ? "Correct" : "Not that one", ok ? "" : cur.opts[i].why || "");
       qi++; ctx.t(next, ok ? 1100 : FX.ok() ? 5600 : 2600);
     }

@@ -75,7 +75,7 @@ G({
       const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
       const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
       b.classList.add(ok ? "ok" : "no");
-      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); xm.classList.add("rvl"); }
+      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); answerTab(from); xm.classList.add("rvl"); }
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
       SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
       mxDrop(t, from); if (ok) floatPts(b, "+1"); else FX.shake(b);

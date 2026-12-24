@@ -1,0 +1,16 @@
+/* ABOUT THIS FILE
+   Matrix after an answer: the column at the right of the grid that reads the last row (pages/games/matrix-rule.js). Every property has a name and three
+   signs in the order of the row; the framed one is the missing tile's. Solid green when you found it, a green outline when the game shows it. Both looks. Listed by matrix-look.css.
+*/
+html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minmax(0,1fr)) clamp(80px,25vw,102px)}
+.mxbox .told .tile{z-index:1}.told .tile:nth-child(3n+1){grid-column:1}.told .tile:nth-child(3n+2){grid-column:2}.told .tile:nth-child(3n){grid-column:3}
+.mxtold{grid-column:4;display:flex;flex-direction:column;min-height:0;margin-bottom:-4px;border-radius:8px;background:#3A3A44;--mt:#11804B}
+html[data-theme="dark"]:not([data-skin="greek"]) .mxtold{background:#2A2A31}html[data-skin="greek"] .mxtold{background:#4A2A1D;--mt:#2F7A22}
+.mxtold>div{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 5px}
+.mxtold>div+div{border-top:1.5px solid rgba(0,0,0,.42)}
+.mxtold b{font:600 13px/15px var(--f-body);letter-spacing:-.01em;text-align:center;white-space:nowrap;color:#D3D3DB}
+.mxtold svg{display:block;width:100%;height:auto;max-height:34px;overflow:visible;color:#F4F4F6}
+.mxtold text{font:900 18px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
+.mxtold .it{color:#FFF}.mxtold .fr{fill:var(--mt)}
+.rvl .mxtold .fr{fill:none;stroke:var(--shown);stroke-width:2.5}
+@media (max-height:620px){.mxtold>div{gap:2px;padding:0 4px}.mxtold b{line-height:14px}.mxtold svg{max-height:23px}}

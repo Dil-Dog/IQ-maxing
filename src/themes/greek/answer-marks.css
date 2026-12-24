@@ -11,7 +11,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sd .c.wrong{color:var(--bad)!important;background:var(--bad-soft)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .sd .c.wrong.sel{color:#fff!important;background:var(--bad)!important;box-shadow:none!important}
 /* in the dark the two marks are bright, so their words are dark */
-html[data-skin="greek"][data-theme="dark"]:not(#x) .rtag:is(.okt,.bad){color:#0E1826}
+html[data-skin="greek"][data-theme="dark"]:not(#x) .rtag.bad{color:#0E1826}
 /* Rotation: an answer the game shows you keeps its own dark cubes; only one you found turns white on green */
 html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .ropts:has(>.no)>button.ok rect{fill:var(--key-ink)}
-html[data-skin="greek"]:not(#x) .stage .ropts:has(>.no)>button.ok .rtag{background:#2F7A22;color:#FFF}

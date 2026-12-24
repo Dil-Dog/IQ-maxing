@@ -1,17 +1,28 @@
 /* ABOUT THIS FILE
-   After a wrong answer: a small red plate, and under it the reason in 17px, on the left edge of the strip above the board. The same in every question game, and on the same edge as the
-   question it takes the place of. On a phone with little height the reason stands beside the plate. Both looks. Listed by play.css.
+   After an answer: a round red cross or green tick, and beside it the reason, large, in the place where the question stood. The same line in every
+   question game: same place, size and form (written by sayVerdict() in pages/games/question-box.js). A long reason takes two lines and nothing under it moves.
+   A game whose thing is no strip gives the line its own place: Series in the shackle (centered), Unscramble over the letters. Colors: the strip's own ink. Both looks. Listed by play.css.
 */
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say{align-items:flex-start;justify-content:center;text-align:left}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.ttray,.mxbox,.sebox)>.say.one{align-items:center;justify-content:flex-start}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage .qbox:has(>.fnet)>.say.say{padding-left:0}
-@media (max-width:699px) and (min-height:621px){
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no{flex-direction:column;gap:3px}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:17px;line-height:20px;font-weight:600}
-}
-@media (max-width:699px) and (min-height:621px) and (max-height:740px){html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:16px;line-height:18px}}
-@media (max-height:620px){
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no>b{flex:none}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:15px;line-height:17px;font-weight:600}
-}
+html{--wy-ok:#11804B;--wy-no:#C4232A;--wy:21px;--wyl:24px;--wym:26px}html[data-theme="dark"]{--wy-ok:#1B9A5D;--wy-no:#D93238}html[data-skin="greek"]{--wy-ok:#2F7A22;--wy-no:#B8322D}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say:is(.ok,.no){flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;text-shadow:none}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .qbox:not(:has(>.fnet)) .say.say.no{padding-right:12px}
+.say>.ans-mark{flex:none;align-self:center;display:grid;place-items:center;width:var(--wym);height:var(--wym);border-radius:50%;background:var(--wy-ok);color:#FFF}.say.no>.ans-mark{background:var(--wy-no)}
+html .say>.ans-mark>svg{width:60%;height:60%;stroke:#FFF;stroke-width:3.8}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say>.ans-why{min-width:0;font:700 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em;text-wrap:balance}
+/* the verdict in words is for a screen reader: the mark says it to the eye */
+.ans-why>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a second, quiet line: what you typed */
+.ans-why>small{display:block;font:500 14px/18px var(--f-body);letter-spacing:0;opacity:.8}
+/* the question itself keeps the left edge, so the reason takes its place exactly */
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say{align-items:flex-start;text-align:left}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no){align-items:center}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage :is(.qbox:has(>.fnet)>.say.say,.rtgt .rdeg.say.say){padding-left:0}
+/* Series: in the shackle, in the middle */
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:is(.ok,.no){justify-content:center;gap:8px;left:calc(var(--slx) + var(--slw) + 8px);right:calc(var(--slx) + var(--slw) + 6px)}
+html .slk-bow{--wy:20px;--wyl:22px;--wym:24px}
+@media (max-height:740px){html{--wy:19px;--wyl:21px;--wym:24px}}
+@media (max-height:620px){html{--wy:17px;--wyl:19px;--wym:22px}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say:is(.ok,.no){gap:8px}}
+/* a low shackle has room for two lines: the rule, and not what you typed */
+@media (max-height:740px){.slk-bow .ans-why>small{display:none}html .slk-bow{--wy:17px;--wyl:19px;--wym:22px}}
+@media (max-height:660px){html .slk-bow{--wy:15.5px;--wyl:15.5px;--wym:20px}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:is(.ok,.no){gap:6px;bottom:4px}}
+@media (max-width:359px){html{--wy:16px;--wyl:18px}}

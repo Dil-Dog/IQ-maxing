@@ -113,7 +113,7 @@ G({
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; if (ok) go.classList.add("gotit");
-      if (ok) rollCount(es, right, "correct"); sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, ruleLine(cur.e));
+      if (ok) rollCount(es, right, "correct"); sayVerdict(ee, ok, ok ? "Correct" : "Not quite", ruleLine(cur.e), ok ? (hint ? "Half a point, with a hint" : "") : `You typed ${ea.value.trim().replace("-", "−")}`);
       const H = SHINT[cur.k] || SHINT[0], split = H.show === "split", ratio = H.show === "ratio", sq = cur.shown.concat(cur.ans), last = sq.length - 2, st = FX.ok() ? 200 : 0, tq = (sq.length - 1) * st;
       // the lock answers at once; then the steps are told one by one, up to the answer
       SFX.p(ok ? "series.ok" : "series.no"); lamps.set(qi, ok);
