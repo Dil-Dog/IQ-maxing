@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   The Games list under a skill's dark tile: the skill's other games, each a white key. The first two of three or more stand side by side (.gl-half: the drawing large on top, name and best score under it);
+   the rest, or an only one, are wide keys (.gl-wide) whose drawing is taller than the key and breaks its upper edge. Built by gameRow() in pages/games-list/games-list.js. Both themes. Listed by games-feature.css.
+*/
+html:root .rows:has(.gfeat){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;background:none;box-shadow:none;padding:0}
+html[data-skin]:not(#x) .rows:has(.gfeat){background:none;box-shadow:none;padding:0}
+html:root .rows .gfeat{grid-column:1/-1}
+html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-sh:var(--key-sh);--gl-bg:var(--key-bg);background:var(--gl-bg)!important;box-shadow:var(--gl-sh)!important;border-radius:var(--r)!important;transition:transform .12s}
+html[data-skin="greek"]:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-bg:var(--panel);--gl-sh:0 3px 0 var(--c-line)}
+html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{transform:translateY(2px)}html:root:not([data-skin="greek"]):not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{--gl-sh:var(--key-dn-sh)}
+html:root .rows .grow:is(.gl-half,.gl-wide)::before{content:none}
+/* wide: 76px, the drawing 90 */
+html:root .rows .grow.gl-wide{grid-column:1/-1;height:76px;padding:0 16px 0 10px;gap:12px}
+html:root .rows .grow.gl-wide .gart{width:124px;height:90px;margin:-16px 0 -4px}html:root .rows .grow.gl-wide .gart .hart{transform:none}
+html:root .rows .grow.gl-wide .gn b{font-size:17px}html:root .rows .grow.gl-wide .gv b{font-size:26px}
+/* half: the drawing stands on top, large, a little over the upper edge; under it the name, then the score and what it is on one line */
+html:root .rows .grow.gl-half{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;height:156px;padding:0 14px 11px}
+html:root .rows .grow.gl-half .gart{position:absolute;left:0;right:0;top:-4px;width:auto;height:97px;margin:0 auto}html:root .rows .grow.gl-half:has(.tdm) .gart{left:50px;right:0}html:root .rows .grow.gl-half .gart .hart{transform:none}
+html:root .rows .grow.gl-half .gn{flex:none;display:block}html:root .rows .grow.gl-half .gn b{display:block;white-space:nowrap}
+html:root .rows .grow.gl-half .gn small{position:absolute;left:12px;top:10px}
+html:root .rows .grow.gl-half .gv{white-space:nowrap;display:flex;align-items:baseline;justify-content:flex-start;gap:7px;text-align:left}html:root .rows .grow.gl-half .gv small{white-space:nowrap}
+@media (max-width:345px){html:root:not(#x) .rows .grow:is(.gl-half,.gl-wide) .gart{height:76px}html:root:not(#x) .rows .grow.gl-wide .gart{width:88px}html:root:not(#x) .rows .grow.gl-half .gart{width:auto;top:4px}html:root .rows .grow.gl-half{height:136px;padding-inline:10px}html:root .rows .grow.gl-half .gn b{font-size:13px}}
