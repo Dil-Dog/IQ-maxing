@@ -1,0 +1,93 @@
+/* ABOUT THIS FILE
+   Crowns, Trail and Mate Finder on a phone: one case from top to bottom. The upper lip (.lgline) says what is asked, the board lies in the middle as
+   wide as the case, and in the lower lip (.lgrail) lie the keys: Clear beside the crowns still to place, Undo, Clear and Hint, or Hint beside
+   this session's puzzles. The case, its slab and the words: logic-stage.css. What is in the lips: crowns-look.css, trail-look.css, mate-look.css.
+   Both looks. Listed by play.css, after those three.
+*/
+/* a computer has no case: only the keys, in the middle */
+@media (min-width:700px){.stage>.lgrail{display:flex;justify-content:center}.stage>.lgrail>.cfoot{display:none}}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>:is(.lgline,.lgrail){--bw:min(100vw - 16px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) + var(--fold,0px));box-sizing:border-box;align-self:center;width:var(--bw)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board)~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{--rest:296px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage{--sg:12px}
+/* the three parts touch; only the last one shows the edge of the slab */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board){margin-top:0!important;margin-bottom:calc(-1*var(--sg))!important;border-radius:0!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage:has(>.lgrail)>:is(.crowns,.trail,.board){box-shadow:none!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail{--edge:8px;display:flex;align-items:center;gap:12px;flex:none;height:auto;min-height:56px;max-height:none;margin:0 -8px var(--edge);padding:8px 8px 10px;border-radius:0 0 var(--r) var(--r);background:var(--slab)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage>.lgrail{box-shadow:0 -1px 0 var(--slab),0 var(--edge) 0 var(--slab-lo),var(--slab-fall)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .cfoot{flex:1 1 0;width:auto;min-width:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .cfoot:empty{display:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;flex:1 1 0;margin:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .row:empty{display:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn{--kh:44px;height:var(--kh);min-height:0;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px!important;line-height:18px;white-space:nowrap}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .ki{width:20px;height:20px}
+/* ---- Crowns: Clear is a small key at the end of the row of crowns ---- */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.crowns~.lgrail .row{flex:0 0 88px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.crowns~.lgrail .crstock i{flex:1 1 0;width:auto;max-width:46px;height:auto;aspect-ratio:1}
+/* ---- Trail: the numbers in the upper lip ---- */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline{display:flex;align-items:center;margin:0 -8px calc(-1*var(--sg))!important;padding:6px 10px 0;height:44px;border-radius:var(--r) var(--r) 0 0;background:var(--lipbg,var(--slab))}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage:has(>.trail)>.lgline{--lipbg:#34343C;box-shadow:inset 0 1px 0 var(--slab-hi)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .cin.cin{display:block;width:100%;height:100%}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .cin>:is(small,b){display:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .chain{display:flex;height:100%;width:100%;align-items:stretch;margin:0}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage>.trail~.lgrail{--slab:#2A2A31}
+/* ---- Mate Finder: the squares reach the sides of the case, their letters stand in the corners ---- */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board.board{border-width:0 4px!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .sq:nth-child(n) .coord{z-index:0;font:700 10px/12px var(--f-body);color:#4A4A56}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .sq.d:nth-child(n) .coord{color:#1D1D24}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .coord.f{inset:auto 3px 1px auto;width:auto;text-align:right}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .coord.r{inset:1px auto auto 3px;width:auto;text-align:left}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .row:has(.btn:only-child){flex:0 0 auto}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .btn:only-child{padding-inline:22px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .pc{position:relative;z-index:1}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.board .sq:nth-child(n) .coord{color:#33431F}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{padding-bottom:8px;margin-bottom:calc(-1*var(--sg))}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{--rest:326px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail{position:relative}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::before{position:absolute;left:12px;top:calc(50% - 21px);visibility:visible!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .cfoot{visibility:visible!important;height:18px;margin-top:20px}
+/* three keys take the whole lip */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail:has(.btn+.btn)::before,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail:has(.btn+.btn) .cfoot{display:none}
+}
+@media (max-width:699px) and (max-height:779px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] b{width:32px;height:32px;font-size:14px;padding-bottom:3px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.on b{padding:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.now b{outline-width:2.5px;outline-offset:1px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail{display:none}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage{--sg:8px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{padding:6px 10px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board)~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{--rest:236px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{--rest:284px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail{--edge:6px;min-height:50px;padding:4px 8px 6px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline{display:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail){border-radius:var(--r) var(--r) 0 0!important}
+}
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>:is(.crowns,.trail,.board)~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{--rest:392px}
+/* the lips share the height that the board leaves */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail{--edge:12px;flex:1 1 0;min-height:88px;max-height:124px;padding:4px 10px 10px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{flex:1 1 0;height:auto;min-height:84px;max-height:124px;margin-top:0!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{--rest:392px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.board)>.lgline{max-height:100px;padding-bottom:0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn{--kh:56px;gap:8px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.crowns~.lgrail .row{flex-basis:92px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.trail~.lgrail .btn{--kh:72px;flex-direction:column;gap:4px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.trail~.lgrail .ki{width:24px;height:24px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline{padding:6px 12px 0;max-height:112px}
+/* Crowns: what is asked in large letters, the four rules under it */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline{display:flex;align-items:center;margin:0 -8px calc(-1*var(--sg))!important;padding:4px 10px 0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline .cin.cin{display:grid;gap:10px;width:100%;padding-left:12px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline .cin.cin>b{display:block;text-align:left;justify-self:start;font-size:28px;line-height:34px;color:#F4F4F6}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.bad .cin.cin>b{color:#FF8E92}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.good .cin.cin>b{color:#4AD494}
+/* Mate Finder: a thick groove with a word over it, the key beside it */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail{position:relative;gap:14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .btn{--kh:64px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::before{left:14px;top:calc(50% - 31px)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .cfoot{height:26px;margin-top:18px}
+}
+/* Puzzle Rush: the groove stands between board and clock, the clock is the end of the case (mate-rush.css) */
+@media (max-width:699px) and (min-height:780px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail{flex:none;height:52px;min-height:0;margin-bottom:calc(-1*var(--sg));padding:0 14px;border-radius:0;box-shadow:none!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail::before{position:static}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.rushbar)>.lgrail.lgrail .cfoot{height:18px;margin:0}}
+/* a middle-sized phone, switch folded: its height goes to the keys */
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail{padding:12px 8px 14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail .btn{--kh:58px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage:has(>.trail)>.lgline{height:54px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{margin-top:0!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .row{gap:6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn+.btn~.btn:not(:has(.ki)),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:not(:has(.ki)):has(~.btn){font-size:14px!important;padding:0 2px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:nth-child(2):not(:has(.ki)){font-size:14px!important}}
+/* ---- Greek: one terracotta rim round the case, the key band on top of the upper lip ---- */
+@media (max-width:699px){
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.lgrail)>:is(.lgline,.board,.crowns,.trail){box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.lgrail)>:first-child~.lgline{border-radius:var(--r) var(--r) 0 0;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:not(:has(>.rushbar))>.lgrail{border:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 2px 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 var(--edge) 0 2px var(--terra-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.lgrail)>:is(.trail,.crowns,.board)::before{display:none}
+html[data-skin="greek"] .stage:has(>.trail)>:is(.lgline,.lgrail){--slab:var(--tplate);--lipbg:var(--tplate)}
+}
+@media (max-width:699px) and (min-height:780px){
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.lgrail)>:first-child~.lgline{position:relative;margin-top:17px!important;border-radius:0;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
+html[data-skin="greek"] .stage:has(>.trail)>.lgline::before{content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:17px;border-radius:var(--r) var(--r) 0 0;background:var(--band),var(--glaze)}
+}
+@media (max-width:699px) and (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u) .stage:has(>.lgrail)>:is(.crowns,.trail){box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)!important}}

@@ -1,46 +1,49 @@
 /* ABOUT THIS FILE
-   Pairs: thick satin cards lying in a tray in the dark room (dark-room.css). Backs: a pale metal rim round a field of dark enamel with one foil planet, all
-   exactly alike; faces: one big solid shape (pages/games/card-faces.js). A found pair stays face up in full color, pressed flat into the tray. Under the tray
-   the pairs you have won lie in one growing row of small cards; before the first there is only the table. Layout is shared; the material is Lab's. Listed by play.css.
+   Pairs: a deep case in the dark room (dark-room.css) that fills the screen. In it lie big satin graphite cards, all alike: one mark each, a disc cut
+   in two halves (pages/games/pairs.js). A turned card is white and a solid object stands on it (pages/games/card-faces.js). In the lower part of the case
+   is a tray with a seat for every pair; a pair you find flies into the next one and stays there. Sizes are shared; the material here is Lab's
+   (Greek: themes/greek/play-pairs.css). Listed by play.css.
+   --n cards in a row, --cg the gap, --cp the case's margin, --tray the height of the tray, --prest the height of everything but the case.
 */
+html:not([data-skin="greek"]) #stage#stage#stage :is(.pairs,.caught){--c1:#42424D;--c2:#2F6FE8;--c3:#EC9A12}
 .cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
 html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 @media (max-width:699px){
-/* ---- the cards: --rest is everything on the screen but them ---- */
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cg:8px;--ca:.64;--rest:296px;--cw:min((100vw - 44px - (var(--n) - 1)*var(--cg))/var(--n),((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip))/var(--n) - var(--cg))*var(--ca));flex:none;max-height:none;width:auto!important;margin:auto;gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:calc(var(--cw)/var(--ca));justify-content:center}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6;--cg:6px;--ca:.64}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage :is(.pairs,.caught){--c1:#42424D;--c2:#2F6FE8;--c3:#EC9A12}
+/* ---- the cards ---- */
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:8px;--cp:10px;--tray:72px;--prest:204px;--edge:8px;--casew:calc(100vw - 16px)}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cw:calc((var(--casew) - 2*var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));position:relative;isolation:isolate;box-sizing:border-box;flex:none;align-self:center;max-width:none;max-height:none;width:var(--casew)!important;margin:var(--room-lip) -8px 0;padding:var(--cp);gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:min(var(--cw)/.6,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--prest) - var(--room-lip) - var(--tray) - var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));justify-content:center}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs button{height:100%;aspect-ratio:auto}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--cg:6px;--tray:88px}html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
-/* the tray: a metal rim round a dark floor, the same deck as N-Back's and Echo Grid's (memory-deck.css) */
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{position:relative;isolation:isolate}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;inset:-11px;border-radius:var(--r);background:linear-gradient(#0A0A0D,#131317) content-box,var(--deck);padding:4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 7px 0 #16161B,0 8px 0 #000,0 20px 20px -6px rgba(0,0,0,.7)}
-/* a back: a pale metal rim round a field of dark enamel, and the planet in foil (--planet is its stencil, made in pairs.js; .core is the dot at its middle) */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;background:linear-gradient(168deg,#F1F1F5,#C3C3CE 52%,#A9A9B6)!important;box-shadow:inset 0 1.5px 0 #FFF,0 3px 0 #6E6E7B,0 4px 0 #2C2C34,0 9px 10px rgba(0,0,0,.45)!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::before{display:block!important;content:"";position:absolute;inset:var(--rim,5px);width:auto;height:auto;border-radius:5px;background:radial-gradient(90% 62% at 50% 0,#4A4A57,rgba(74,74,87,0)),linear-gradient(#2E2E37,#202027);border:0;box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6);opacity:1;transform:none}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::after{display:none!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .foil{position:relative;display:block!important;grid-area:1/1;width:78%;aspect-ratio:1;-webkit-mask:var(--planet) center/contain no-repeat;mask:var(--planet) center/contain no-repeat;background:linear-gradient(#FFF,#C9C9D4)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .core{position:relative;display:block!important;grid-area:1/1;width:14%;aspect-ratio:1;border-radius:50%;background:var(--red-hi)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)){--rim:3px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) .bk::before{border-radius:4px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) .core.core{width:17%}
-html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{background:linear-gradient(168deg,#C9C9D3,#9696A3 52%,#7F7F8C)!important;box-shadow:inset 0 1.5px 0 #E8E8EE,0 3px 0 #4B4B56,0 4px 0 #1C1C22!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#EDEDF1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 4px 0 #5C5C67,0 10px 14px rgba(0,0,0,.5)!important}
+/* the case: a metal rim round a dark floor. It goes on under the cards: there is the tray */
+html.lay-d:not([data-x]) #stage#stage#stage#stage>.pairs.pairs::before{inset:0 0 calc(-1*var(--tray))}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;border-radius:var(--r);background:linear-gradient(#0A0A0D,#131317) content-box,var(--deck);padding:4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 var(--edge) 0 #16161B,0 calc(var(--edge) + 1px) 0 #000}
+/* a back: satin graphite, light on its upper edge, a thick side; on it the two halves, one of pale metal, one in the accent color */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;border:0;background:linear-gradient(172deg,#5A5A67,#41414C 46%,#34343D)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.07),0 4px 0 #1B1B21,0 5px 0 #000!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::before,html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk::after{display:none!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark *{display:inline!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .prmark{display:block!important;width:66%;height:auto;margin:0;filter:none;overflow:visible;stroke:none}
+.prmark .h1{fill:#E9E9EF}.prmark .h2{fill:var(--red-hi)}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .bk{background:linear-gradient(172deg,#4A4A55,#34343D 46%,#292930)!important}html[data-theme="dark"] .prmark .h1{fill:#CFCFD8}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs .fr{background:linear-gradient(#FFF,#F4F4F7 58%,#D9D9E1)!important;border:0;box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A,0 5px 0 #000!important}
 /* Greek: slate cards, a step above the black glaze of the room */
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs .bk{--tile:#33414E;--glaze:#33414E}
-/* a found pair stays in color, flat in the tray: a paler, lower card without a side */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got{opacity:1;box-shadow:none;background:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got .fr{opacity:1;background:#CDCDD6!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+/* a found pair stays in color, flat in the case: a grayer, lower card without a side */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got{opacity:1;box-shadow:none;background:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pairs button.got .fr{opacity:1;background:#B4B4BF!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage>.pairs button.got{opacity:1;filter:none;box-shadow:none;background:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pairs button.got .fr{opacity:1;background:#26272D!important;box-shadow:inset 0 0 0 1.5px #3C3D45!important}html[data-skin="greek"] .pairs button.got .fr svg{opacity:1}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr{display:flex;align-items:center;justify-content:center;padding:0}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr svg{flex:none;width:92%;height:auto;filter:none;overflow:visible}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs .fr svg{flex:none;width:94%;height:96%;filter:none;overflow:visible}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.status .cq{display:inline}
 }
-/* ---- the pile (tall phones): a small card for every pair won, side by side under the tray; at 6x6 they overlap ---- */
-@media (max-width:699px) and (min-height:741px){
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{order:2;flex:none;height:60px;min-height:0;margin:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+/* ---- the tray: one seat for every pair, in one row (6x6: two rows of nine). The lowest phones have no room for it ---- */
+@media (max-width:699px) and (min-height:621px){
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:block!important;order:2;position:relative;z-index:2;flex:none;align-self:center;width:calc(var(--casew) - 2*var(--cp));height:calc(var(--tray) - var(--cp) - 4px);min-height:0;max-height:none;margin:calc(-1*var(--sgp,12px) + 4px) 0 0!important;padding:0;container-type:normal;overflow:visible;border-radius:0!important;background:none!important;box-shadow:none!important}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin.cin.cin{display:block;height:100%;padding:0!important}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue .cin>:is(b,small){display:none!important}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{display:flex;justify-content:flex-start;align-items:center;width:100%;height:100%;padding:0;gap:calc((100% - 8*37px)/7)}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i{position:relative;flex:none;width:37px;height:50px;background:none;box-shadow:none}html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i:not(.on){display:none}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i>span{inset:0;width:auto;height:auto;padding:0;overflow:hidden;border-radius:6px;transform:none;background:linear-gradient(#FFF,#E9E9EE);box-shadow:0 2px 0 #8E8E9A,0 3px 4px #000}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught svg{flex:none;width:94%}
-html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"]{gap:0}html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"] i{width:27px;height:38px}html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"] i+i{margin-left:calc((100% - 27px)/17 - 27px)}html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"] i>span{box-shadow:0 2px 0 #8E8E9A,-3px 0 5px rgba(0,0,0,.55)}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:stretch!important;gap:5px;width:100%;height:100%;padding:0;margin:0}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught[data-n="18"]{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i{display:block!important;position:relative;flex:none;width:auto;height:100%;min-width:0;max-width:none;min-height:0;border-radius:6px;background:#1C1C22;box-shadow:inset 0 2px 3px #000,0 1px 0 rgba(255,255,255,.14)}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i>span{position:absolute;inset:0;width:auto;height:auto;padding:2px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;transform:none;background:linear-gradient(#FFF,#E2E2E9);box-shadow:0 2px 0 #8E8E9A}
+html.lay-d:not([data-x]) #stage#stage#stage .cue .caught svg{flex:none;width:100%;height:100%}
 }
-@media (max-width:699px) and (max-height:740px){html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--ca:.74;--rest:218px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--ca:.92;--cg:6px;--rest:186px}}
+@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--tray:56px;--prest:198px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:72px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--tray:0px;--edge:6px;--prest:184px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:none}}

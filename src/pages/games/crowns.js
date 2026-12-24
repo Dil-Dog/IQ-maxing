@@ -68,8 +68,9 @@ G({
     const n = +ctx.mode; const { reg, q } = genCrowns(n);
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
     const st = new Array(n * n).fill(0); let start = 0, done = false;
-    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button></div>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts();
+    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
+    const wipe = `<div class="row"><button class="btn" id="cc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button></div>`;
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", wipe); // Clear is a small key in the lower lip, beside the crowns still to place
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
     const els = $$(".cell", cb), ring = $(".crclash", cb);
@@ -86,7 +87,7 @@ G({
         }
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? "" : " crowns"}${bad.size ? `. ${why}` : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? "" : " crowns"}${bad.size ? `. ${why}` : " placed."}</span>`; cue("One per", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
       // the four rules on the top lip of the tray: a broken one lights up. In the lower lip stand the crowns you still have to place
       cue.foot("rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]);

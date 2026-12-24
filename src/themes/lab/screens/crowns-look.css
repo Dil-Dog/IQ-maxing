@@ -48,12 +48,9 @@ html.lay-d[data-scr="game"]:not(#m) .stage .crstock i.out{opacity:0;transform:tr
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not(#m) .stage :is(.cast,.crstock i){animation:none!important;transition:none!important}}
 }
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:not(#m) .stage>.crowns+.lgrail{flex:none;height:62px;min-height:0;padding:4px 8.5px 10px}
-html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline{--rest:380px;padding:8px 8px 6px}
 /* Greek: the key band stands on the lip, not between the rules and the board */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.crowns)>.lgline{margin-top:17px!important;border-radius:0;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)}html[data-skin="greek"] .stage:has(>.crowns)>.lgline::before{content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:17px;border-radius:var(--r) var(--r) 0 0;background:var(--band),var(--glaze)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.crowns{margin-top:0!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.crowns::before{display:none}
-html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.row .btn{min-height:64px}
 }
 /* Greek, lower phones: one thin rim round lip and board together */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.crowns)>.lgline{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.crowns{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}}
