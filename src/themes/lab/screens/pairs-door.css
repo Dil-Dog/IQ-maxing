@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Pairs: one door of the cabinet, and the lit niche behind it with its object (pages/games/card-faces.js). The door is graphite enamel, hinged on the left, with three air slots and a steel knob,
    the same on every door. Behind it is a deep box with a lamp under its ceiling and the object standing on its floor. While you have a door open its box is
-   plain white; a pair you found stays open, lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
+   plain white; a pair you found loses its door and stays lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
    How they swing: pairs-motion.css. Greek doors: themes/greek/play-pairs.css. Listed by pairs-look.css.
 */
 html:not([data-skin="greek"]) .pairs{--c1:#2A2A31;--c2:#2F6FE8;--c3:#EC9A12;--prwall:radial-gradient(130% 78% at 50% 0,#FFF 24%,#EFEFF4 62%,#CDCDD7);--prs1:#A4A4B1;--prs2:#C3C3CE;--prs3:#8C8C99;--prs4:#E4E4EA;--prnow1:#C4C4CE;--prnow2:#E9E9EE;--prnow3:#A4A4B0}
@@ -23,14 +23,18 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 #stage#stage#stage .pairs .fr svg{position:relative;z-index:1;flex:none;width:91%;height:auto;aspect-ratio:144/158;margin-bottom:calc(var(--ch,82px)*.03 + var(--prpl) + var(--cw,82px)*.01);filter:none;overflow:visible}
 /* the object stands on a white drum (--prstand), higher where the niche is taller (--prpl), so it is in the middle of the light */
 #stage#stage#stage .pairs .fr{--prpl:max(0px,(var(--ch,82px) - var(--cw,82px)*1.12)*.46)}
-/* found: the niche fills with the color of its object, brightest behind it, and stays lit */
-.pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 18%,#D3D3DC 56%,#81818E);--prs1:#4E4E5A;--prs2:#73737F;--prs3:#3A3A43;--prs4:#D9D9E0}
-.pairs button.got:has(.c1){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#B9D3FF 52%,#5E97F7);--prs1:#2F62C4;--prs2:#5A8DEB;--prs3:#234C9C;--prs4:#CFE0FF}
-.pairs button.got:has(.c2){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#FFE3A6 52%,#FFB938);--prs1:#C47A0A;--prs2:#EFA326;--prs3:#9A5E05;--prs4:#FFEBC2}
-/* its light falls on the doors round it */
+/* found: the door is gone, and the whole niche is flooded with the color of its object, white only behind the object itself; the edge round it lights too (--prglow). Graphite things
+   have no color of their own, so theirs is warm lamplight, as strong as the blue and the gold. It holds to the end of the round */
+.pairs button.got:has(.c0){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 26%,#FFF6E1 58%,#FFE8BF);--prs1:#E3CDA0;--prs2:#FBEBCB;--prs3:#CDB282;--prs4:#FFF8E9;--prglow:#FFF6E2}
+.pairs button.got:has(.c1){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 24%,#B2CFFF 56%,#3D7DF3);--prs1:#1F55BD;--prs2:#3F7AE8;--prs3:#183F92;--prs4:#A9C8FF;--prglow:#4D8BFF}
+.pairs button.got:has(.c2){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 20%,#FFDF94 54%,#FFA50F);--prs1:#C06F00;--prs2:#F29A0C;--prs3:#955400;--prs4:#FFDC93;--prglow:#FFB21F}
+#stage#stage#stage .pairs button.got .bk{visibility:hidden}
+#stage#stage#stage .pairs button.got .in{border-radius:5px;box-shadow:0 0 0 2px var(--prglow)}
+/* its light falls on the doors round it; at a match one burst of the color itself does (pairs-motion.css) */
 #stage#stage#stage .pairs button.up{z-index:2}
 #stage#stage#stage .pairs button::before{content:"";position:absolute;inset:-32%;background:radial-gradient(closest-side,rgba(255,246,238,.8) 40%,rgba(255,246,238,.34) 62%,rgba(255,246,238,.1) 82%,transparent);opacity:0;pointer-events:none}
 #stage#stage#stage .pairs button.up:not(.got)::before{opacity:1}
+#stage#stage#stage .pairs button.got::before{background:radial-gradient(closest-side,var(--prglow) 68%,transparent)}
 /* ---- the door (Lab): deep graphite lacquer with a clear light edge, a raised panel with air slots, a steel knob. One lamp at the top left lights the whole cabinet: every door shows
    its own part of that one light (--prpx, --prpy: which column and row), and it falls off by no more than a tenth, so all closed doors look alike ---- */
 html:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#565664,#383843 30%,#26262E);--prlamp:radial-gradient(142% 142% at 0 0,rgba(250,250,255,.3),rgba(250,250,255,.25))}
@@ -48,5 +52,8 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)
 /* lower phones, and wide screens, have lower doors: two slots, and the knob clear of them */
 @media (max-height:700px),(min-width:700px){html:not([data-skin="greek"]) #stage#stage#stage .pairs .prpan.prpan{background-size:58% 15.5px,auto;background-position:50% 11px,0 0}html:not([data-skin="greek"]) .pairs.pairs .prknob{top:58%}
 @media (max-height:620px){html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan.prpan{background-position:50% 6px,0 0}}}
+/* 36 doors: every row a little deeper in the shade of the cabinet than the one over it (by place only, so it says nothing about what is inside), both looks */
+#stage#stage#stage .pairs .bk::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--prow,0)}
+.pairs:has(button:nth-child(17)) button:nth-child(n+7){--prow:.07}.pairs:has(button:nth-child(17)) button:nth-child(n+13){--prow:.15}.pairs:has(button:nth-child(17)) button:nth-child(n+19){--prow:.22}.pairs:has(button:nth-child(17)) button:nth-child(n+25){--prow:.30}.pairs:has(button:nth-child(17)) button:nth-child(n+31){--prow:.38}
 /* the doors on the how-to card (components/manual/examples-shapes.js) */
 .prhd{fill:#565662}.prhd.now{fill:#E9E9EE}html[data-skin="greek"] .prhd{fill:#9A4B2A}html[data-skin="greek"] .prhd.now{fill:#DDD3BF}html[data-skin="greek"] .prhv{display:none}

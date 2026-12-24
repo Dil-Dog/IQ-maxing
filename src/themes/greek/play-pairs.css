@@ -9,12 +9,13 @@ html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8);--prs1:
 html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#F6EFE0,#EAE2D2);--prs1:#A89C85;--prs2:#C4B9A3;--prs3:#8A7F6A;--prs4:#DDD4C2}
 /* the short fluted column an object stands on */
 html[data-skin="greek"] .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3Cpath d='M6 14V46H74V14Z' fill='%23E6DDCC'/%3E%3Cpath d='M50 14H74V46H50Z' fill='%23C9BDA6'/%3E%3Cpath d='M14 16V46M24 16V46M34 16V46M44 16V46M55 16V46M65 16V46' stroke='%23B3A78F' stroke-width='2.500'/%3E%3Cpath d='M0 4H80V14H0Z' fill='%23FFFDF6'/%3E%3Cpath d='M0 12H80V16H0Z' fill='%23B3A78F'/%3E%3Cpath d='M0 44H80V52H0Z' fill='%23F3ECDF'/%3E%3Cpath d='M0 50H80V52H0Z' fill='%23B3A78F'/%3E%3C/svg%3E")}
-/* found: the wall behind the object takes one flat pale tone of its color, no glow */
-html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:linear-gradient(#EFE7D6,#EFE7D6);--prs1:#A5987E;--prs2:#CFC3AB;--prs3:#8A7D63;--prs4:#F6F0E3}
-html[data-skin="greek"] .pairs button.got:has(.c1){--prwall:linear-gradient(#BFD6F5,#BFD6F5);--prs1:#2F5FA6;--prs2:#4B80CC;--prs3:#234A85;--prs4:#CFE0FF}
-html[data-skin="greek"] .pairs button.got:has(.c2){--prwall:linear-gradient(#FFDF94,#FFDF94);--prs1:#B97A14;--prs2:#DE9F2C;--prs3:#8F5B0A;--prs4:#FFEBC2}
+/* found: the whole niche takes one flat tone of its color, no glow; dark things stand in warm lamplight */
+html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:linear-gradient(#FFF0C9,#FFF0C9);--prs1:#CFA85F;--prs2:#EBCB8C;--prs3:#B08B45;--prs4:#FFF8E4;--prglow:#FFE9B4}
+html[data-skin="greek"] .pairs button.got:has(.c1){--prwall:linear-gradient(#A3C6F5,#A3C6F5);--prs1:#2A5AA3;--prs2:#4479C8;--prs3:#1F4583;--prs4:#C4DAFB;--prglow:#2F6FB3}
+html[data-skin="greek"] .pairs button.got:has(.c2){--prwall:linear-gradient(#FFCB57,#FFCB57);--prs1:#B06C00;--prs2:#DE930E;--prs3:#875300;--prs4:#FFE3A6;--prglow:#D9860B}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
 html[data-skin="greek"] #stage#stage#stage#stage .prpan{display:none}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk::before{opacity:calc(var(--prow,0)*.65)}
 /* the ring to pull hangs in the middle of the wreath: bronze */
 html[data-skin="greek"] #stage#stage#stage#stage .prknob{right:calc(50% - 11px);top:calc(50% - 10px);width:22px;height:22px;box-sizing:border-box;border:3px solid #E0A85A;background:radial-gradient(circle at 50% 0,#F6D59A 0 3px,transparent 3.5px);box-shadow:inset 0 1.5px 1px rgba(40,14,0,.6),0 2.5px 1px rgba(40,14,0,.55)}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prknob{right:calc(50% - 9px);top:calc(50% - 8px);width:18px;height:18px;border-width:2.5px}

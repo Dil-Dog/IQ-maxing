@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found the
-   box takes the color of its object, which turns once on its drum (cardTurn in card-faces.js). When it is not a pair both doors jerk, then slam. Off with reduced motion. Listed by pairs-look.css.
+   box is at once full of the color of its object, a burst of it runs over the doors round it, and the object turns once on its drum (cardTurn in card-faces.js). When it is not a pair both doors jerk, then slam. Off with reduced motion. Listed by pairs-look.css.
 */
 @media (prefers-reduced-motion:no-preference){
 #stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
@@ -8,10 +8,11 @@
 /* the inside of the door shows only once it has swung past the edge */
 #stage#stage#stage .pairs button:is(.up,.got) .bk::after{transition:opacity .08s .17s}
 #stage#stage#stage .pairs button:active:not(.up,.got) .bk{transform:rotateY(-16deg)}
-#stage#stage#stage .pairs .fr::before{transition:border-color .28s}
+#stage#stage#stage .pairs button.got::before{transition:none;animation:prburst .6s ease-out}
 #stage#stage#stage .pairs button::before{transition:opacity .2s}
 #stage#stage#stage .pairs button.prno:not(.slam) .bk{animation:prjerk .3s ease-out}
 #stage#stage#stage .pairs button.slam .bk{transition:transform .13s cubic-bezier(.55,0,1,.7)}
 #stage#stage#stage .pairs button.slam .bk::after{transition:opacity .03s .02s}
 }
+@keyframes prburst{0%{opacity:0;transform:scale(.7)}22%{opacity:.95;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12)}}
 @keyframes prjerk{0%,100%{transform:rotateY(-93deg)}28%{transform:rotateY(-58deg)}55%{transform:rotateY(-93deg)}76%{transform:rotateY(-74deg)}}
