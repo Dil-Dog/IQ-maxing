@@ -125,7 +125,6 @@ G({
     });
     window.IQ_test = { sol, input, setSel: i => sel = i };
     draw();
-    if (innerHeight < 621) ctx.t(() => SwitchFold.fold(), 0); // a low phone starts with the switch folded: the keys need its height
   }
 });
 

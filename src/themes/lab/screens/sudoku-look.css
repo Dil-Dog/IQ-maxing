@@ -46,13 +46,13 @@ html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap
 }
 /* low phones: every key in two rows of seven (1 to 5, Undo, Hint; 6 to 9, Erase, Notes), so the board can be as wide as the screen */
 @media (max-width:699px) and (max-height:740px){
-html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px;--k:clamp(44px,(100dvh - 100vw - 180px)/2,72px)}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button{height:var(--k)!important}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools{display:contents}
+html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px;--k:clamp(44px,(100dvh - 100vw - 180px + var(--fold,0px))/2,72px)}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button,html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button{height:var(--k)!important}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools{display:contents}
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{gap:2px;font-size:21px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]::after{line-height:13px}
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button.tl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:13px!important;line-height:14px}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button.tl .ki{display:block;width:19px;height:19px}
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools [data-u]{grid-area:1/6}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools [data-h]{grid-area:1/7}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools [data-d]{grid-area:2/5}html.lay-d[data-scr="game"]:not(#m) .stage>.pad .tools button.tl[data-n]{grid-area:2/6/3/8;flex-direction:row;gap:7px;font-size:15px!important}
-html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd,html.lay-d[data-scr="game"]:not(#m) .gwrap.going .stage>.sd.sd{--k:clamp(44px,(100dvh - 100vw - 180px)/2,72px);--rest:calc(222px + 2*var(--k))}
+html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd,html.lay-d[data-scr="game"]:not(#m) .gwrap .stage>.sd.sd{--k:clamp(44px,(100dvh - 100vw - 180px + var(--fold,0px))/2,72px);--rest:calc(222px + 2*var(--k))}
 }
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){gap:12px 6px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd,html.lay-d[data-scr="game"]:not(#m) .gwrap.going .stage>.sd.sd{--edge:6px;--rest:304px;padding:6px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad){gap:12px 6px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd.sd,html.lay-d[data-scr="game"]:not(#m) .gwrap .stage>.sd.sd{--edge:6px;--rest:304px;padding:6px}}
 @media (max-width:699px) and (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.pad .tools button.tl:not([data-n]){font-size:12px!important}}
 /* the tools: a small picture and a word */
 .pad .tools .ki{display:none}

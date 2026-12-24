@@ -1,12 +1,10 @@
 /* ABOUT THIS FILE
-   Small shared things of the board games on a phone: the pictures on tool keys (.ki), the size switch that goes quiet once you have begun, and the
+   Small shared things of the board games on a phone: the pictures on tool keys (.ki) and the
    board sizes of Echo Grid and N-Back on a tall phone. The logic games' slab, line and rail: logic-stage.css. Listed by play.css.
 */
 .ki{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn:has(.ki){display:flex;align-items:center;justify-content:center;gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.row .btn .ki{width:20px;height:20px}
-/* ---- the switch keeps its place, quietly, once you have begun ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .modes{background:none;box-shadow:inset 0 0 0 1px var(--line)}html.lay-d[data-scr="game"]:not([data-x]) .gwrap.still .mode[aria-pressed="true"]{background:var(--heat0)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.row:empty{display:none}
 }
 @media (max-width:699px) and (min-height:780px){

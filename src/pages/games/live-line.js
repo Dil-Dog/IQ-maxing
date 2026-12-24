@@ -28,7 +28,7 @@ const LiveLine = {
     const qw = $(":scope>.qw", line); if (qw && put[0]) { put[0].prepend(qw); } // "Question " stays with its number
     line.prepend(b); put.forEach(s => line.append(s));
   },
-  // keep clear of the best score, and of the folded switch's word beside it
+  // keep clear of the best score, and of the mode key beside it
   room(line) {
     const m = $("#gmeta"), w = $(".mlab"), key = (m ? m.textContent : "") + (w ? w.textContent : "") + innerWidth; if (line._room === key) return; line._room = key;
     const c = m && !$(".chip+.chip", m) && $(".chip", m); line.style.setProperty("--rdx", (c ? c.offsetWidth + 10 : 0) + (w ? w.offsetWidth + 12 : 0) + "px");

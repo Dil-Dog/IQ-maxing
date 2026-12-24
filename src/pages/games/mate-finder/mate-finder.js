@@ -14,18 +14,16 @@ G({
     if (typeof Chess === "undefined") { stage.innerHTML = `<div class="panel"><p>The chess engine didn't load. Check your connection and reopen the page.</p></div>`; return; }
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
-    const r0 = ch.rating; let tries = 0, wins = 0; const visit = []; // this visit: how many puzzles, how many solved, and what each one did to your rating
+    const r0 = ch.rating; let tries = 0; // how many puzzles this visit
     let notes = [], tried = null; // the moves behind the stage's pips, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
-    stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); const plies = mateMoves(cue.rail); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
-    // Puzzle Rush: on a phone the clock and the lives stand in the line over the board, on a computer above everything
-    const clockAt = () => { const c = $(".rushbar", stage), to = matchMedia("(max-width:699px)").matches ? $(".lgline", stage) : null; if (c && to && c.parentNode !== to) to.append(c); if (c && !to && c.parentNode !== stage) ms.before(c); }; clockAt();
-    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b><span class="mtnow"> this time</span>` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
-    const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
-    // the rail under the board: which puzzle of this run or visit this is, and a stud for every one played before it (the last ten)
-    const places = (v, open) => { const l = v.slice(-10); cue.rack("tenrow", l.length, k => l[k]); cue.rail.dataset.say = `Puzzle ${v.length + (open ? 1 : 0)} this ${rush ? "run" : "session"}`; }, chips = () => places(log.map(w => w ? "on" : "no"), rMiss < 3), tray = () => places(visit.map(v => v.win ? v.hinted ? "on half" : "on" : "no"), !decided);
+    stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs"><b>0</b> solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; const king = mateKing($(".lgline", stage)); cue.rail.append(mb); const plies = rush ? () => {} : mateMoves(cue.rail), shelf = rush && mateRun(cue.rail); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
+    // Puzzle Rush: on a phone the clock, the count and the lives are the readout line under the name, on a computer they stand above the board
+    $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), clockAt = () => { const phone = innerWidth < 700, to = phone ? $(".gbar") : stage; if (bar && bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); }; clockAt();
+    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span>`);
+    const lives = () => { if (rush) $(".lives", bar).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
     function choose() {
       if (rush) {
         const target = 800 + rSolved * 70;
@@ -47,7 +45,7 @@ G({
       P = PUZZLES[idx]; P.idx = idx; game = new Chess(P.f); flip = game.turn() === "b";
       sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true; notes = []; tried = null;
       status(sideTxt());
-      buttons(rush ? [] : ["hint"]); draw(); meta(); lives(); if (!rush) tray();
+      buttons(rush ? [] : ["hint"]); draw(); meta(); lives();
       if (rush) { bd.classList.remove("pop"); void bd.offsetWidth; bd.classList.add("pop"); }
     }
     function reset() { game = new Chess(P.f); notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
@@ -73,14 +71,13 @@ G({
       if (a === "sol") showSolution();
     };
     function decide(win) {
-      if (decided || rush) return; decided = true; tries++; if (win) wins++;
+      if (decided || rush) return; decided = true; tries++;
       const score = win ? (hinted ? 0.5 : 1) : 0;
       const exp = 1 / (1 + Math.pow(10, (P.r - ch.rating) / 400));
-      const was = Math.round(ch.rating); ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
-      visit.push({ win, hinted, d: Math.round(ch.rating) - was });
+      ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
       if (win) ch.solved = (ch.solved || 0) + 1;
       if (!ch.seen.includes(P.idx)) ch.seen.push(P.idx);
-      record("mate", Math.round(ch.rating), "hi"); meta(); tray();
+      record("mate", Math.round(ch.rating), "hi"); meta();
     }
     function draw() {
       const b = game.board(); let html = "";
@@ -144,7 +141,7 @@ G({
       else ok = false;
       if (!ok) {
         locked = true; SFX.p("mate.wrong"); tried = to; sqEl(to).classList.add("tried"); notes[step] = { m, bad: true }; bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
-        if (rush) { rMiss++; log.push(false); chips(); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
+        if (rush) { rMiss++; log.push(false); shelf(log); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
         status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san);
         ctx.t(() => { game.undo(); last = null; draw(); slots(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
@@ -153,7 +150,7 @@ G({
       notes[step] = { t: m.san };
       if (game.in_checkmate()) {
         mateFx();
-        if (rush) { rSolved++; log.push(true); chips(); $("#rs", stage).textContent = `${rSolved} solved`; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
+        if (rush) { rSolved++; log.push(true); shelf(log); $("b", bar).textContent = rSolved; status("Checkmate!", "good", "Solved", "Checkmate"); locked = true; ctx.t(() => load(choose()), 450); return; }
         if (!failed) decide(true);
         status(failed ? "Checkmate. Now try a fresh one." : hinted ? "Checkmate, with a hint." : "Checkmate! Solved.", "good", failed ? "Now try a fresh one" : hinted ? "Solved with a hint" : "Solved", "Checkmate");
         buttons(["next"]); locked = true; return;
@@ -184,11 +181,13 @@ G({
       const ln = $(".mvarrow line", bd); FX.a(ln, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, fill: "forwards", easing: "cubic-bezier(.3,0,.2,1)" });
       FX.a(a, FX.tint(mine ? FX.RED : "120,120,130", 0.35), { duration: 600 });
     }
-    function endRush(why) { if (over) return; over = true; locked = true; ctx.done(rSolved, `${why} · ${rSolved} solved, ${rMiss} mistake${rMiss === 1 ? "" : "s"}`); }
-    if (rush) ctx.iv(() => { if (over) return; clockAt(); rLeft--; roundClock(stage, rLeft, 180); if (rLeft <= 0) endRush("Time's up"); }, 1000);
+    // the clock may stand outside the stage: the bar takes the time from there, the clock is written here
+    function tick() { roundClock(stage, rLeft, 180); const c = $("#rs", bar); c.dataset.clock = fmtTime(Math.max(0, rLeft)); c.classList.toggle("last", rLeft <= 10); }
+    function endRush(why) { if (over) return; over = true; locked = true; bar.remove(); ctx.done(rSolved, `${why} · ${rSolved} solved, ${rMiss} mistake${rMiss === 1 ? "" : "s"}`); }
+    if (rush) ctx.iv(() => { if (over) return; clockAt(); rLeft--; tick(); if (rLeft <= 0) endRush("Time's up"); }, 1000);
     window.IQ_test = { get P() { return P; }, mate: () => mateMove(), get step() { return step; } };
-    if (rush) roundClock(stage, rLeft, 180);
-    if (rush) chips();
+    if (rush) tick();
+    if (rush) shelf(log);
     load(choose());
   }
 });

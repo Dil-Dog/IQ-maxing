@@ -1,7 +1,6 @@
 /* ABOUT THIS FILE
    Crowns, Trail and Mate Finder on a phone: one case from top to bottom. The upper lip (.lgline) says what is asked, the board lies in the middle as
-   wide as the case, and in the lower lip (.lgrail) lie the keys: Clear beside the crowns still to place, Undo, Clear and Hint, or Hint beside
-   this session's puzzles. The case, its slab and the words: logic-stage.css. What is in the lips: crowns-look.css, trail-look.css, mate-look.css.
+   wide as the case, and in the lower lip (.lgrail) lie the keys: Clear beside the crowns still to place, Undo, Clear and Hint, or Mate Finder's sockets and keys (mate-moves.css). The case, its slab and the words: logic-stage.css. What is in the lips: crowns-look.css, trail-look.css, mate-look.css.
    Both looks. Listed by play.css, after those three.
 */
 /* a computer has no case: only the keys, in the middle */
@@ -69,7 +68,7 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::befor
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .cfoot{height:26px;margin-top:18px}
 }
 /* a middle-sized phone, switch folded: its height goes to the keys */
-@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail{padding:12px 8px 14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage>.lgrail .btn{--kh:58px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .going .stage:has(>.trail)>.lgline{height:54px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{margin-top:0!important}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .stage>.lgrail{padding:12px 8px 14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .stage>.lgrail .btn{--kh:58px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .stage:has(>.trail)>.lgline{height:54px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.lgrail)>.lgline{margin-top:0!important}}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .row{gap:6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn+.btn~.btn:not(:has(.ki)),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:not(:has(.ki)):has(~.btn){font-size:14px!important;padding:0 2px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn:nth-child(2):not(:has(.ki)){font-size:14px!important}}
 /* ---- Greek: one terracotta rim round the case, the key band on top of the upper lip ---- */
 @media (max-width:699px){

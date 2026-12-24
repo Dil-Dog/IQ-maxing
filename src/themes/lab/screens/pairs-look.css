@@ -11,8 +11,8 @@ html:not([data-skin="greek"]) #stage#stage#stage :is(.pairs,.caught){--c1:#42424
 html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 @media (max-width:699px){
 /* ---- the cards ---- */
-html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:8px;--cp:10px;--tray:72px;--prest:204px;--edge:8px;--casew:calc(100vw - 16px)}
-html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cw:calc((var(--casew) - 2*var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));position:relative;isolation:isolate;box-sizing:border-box;flex:none;align-self:center;max-width:none;max-height:none;width:var(--casew)!important;margin:var(--room-lip) -8px 0;padding:var(--cp);gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:min(var(--cw)/.6,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--prest) - var(--room-lip) - var(--tray) - var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));justify-content:center}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:8px;--cp:10px;--tray:72px;--prest:158px;--edge:8px;--casew:calc(100vw - 16px)}
+html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs{--n:4;--cw:calc((var(--casew) - 2*var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));position:relative;isolation:isolate;box-sizing:border-box;flex:none;align-self:center;max-width:none;max-height:none;width:var(--casew)!important;margin:var(--room-lip) -8px 0;padding:var(--cp);gap:var(--cg);grid-template-columns:repeat(var(--n),var(--cw))!important;grid-auto-rows:min(var(--cw)/.54,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--prest) - var(--room-lip) - var(--tray) - var(--cp) - (var(--n) - 1)*var(--cg))/var(--n));justify-content:center}
 html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs button{height:100%;aspect-ratio:auto}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--cg:6px;--tray:88px}html.lay-d:not([data-x]) #stage#stage#stage>.pairs.pairs:has(button:nth-child(17)){--n:6}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs :is(.bk,.fr){border-radius:var(--r-in)!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs:has(button:nth-child(17)) :is(.bk,.fr){border-radius:6px!important}
@@ -50,8 +50,8 @@ html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i{display:block!importa
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught i>span{position:absolute;inset:0;width:auto;height:auto;padding:2px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;transform:none;background:linear-gradient(#FFF,#E2E2E9);box-shadow:0 2px 0 #8E8E9A}
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught svg{flex:none;width:100%;height:100%}
 }
-@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--tray:56px;--prest:198px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:72px}}
-@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--tray:0px;--edge:6px;--prest:184px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:none}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:0px}}
+@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--tray:56px;--prest:152px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:72px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:6px;--tray:0px;--edge:6px;--prest:138px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs)>.cue{display:none}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--tray:0px}}
 /* The seats are one rack cut into the tray; thin ribs part them */
 @media (max-width:699px) and (min-height:621px){
 html.lay-d:not([data-x]) #stage#stage#stage .cue .caught.caught{position:relative;isolation:isolate;gap:0 4px;padding:9px 5px 7px}

@@ -2,7 +2,7 @@
    What a round shows while you play: roundClock() writes the seconds left at the front of the status line and
    shrinks the time bar; runClock() counts up instead, in games scored by time; makeCue() is the stage above a board, which says what to do now ("Find 7", "Your turn").
    Looks: themes/lab/screens/stage.css.
-   Its parts: the live line under the name (live-line.js), the question's display (question-box.js) and the difficulty switch that folds away (fold-switch.js).
+   Its parts: the live line under the name (live-line.js), the question's display (question-box.js) and the key that changes the size or difficulty (mode-key.js).
 */
 function roundClock(stage, left, total) {
   const line = $(".rushbar span", stage) || $(".status", stage), bar = $(".timerbar i", stage);
@@ -38,9 +38,9 @@ function makeCue(status, board) {
     });
   };
   cue.foot = row(foot);
-  if (board) { const r = cue.rail = document.createElement("div"); r.className = "lgrail"; r.innerHTML = `<div class="cfoot" aria-hidden="true"></div>`; board.insertAdjacentElement("afterend", r); cue.rack = row(r.firstChild); if (innerHeight < 621) setTimeout(() => SwitchFold.fold(), 0); } // a low phone starts with the switch folded: the board needs its height
+  if (board) { const r = cue.rail = document.createElement("div"); r.className = "lgrail"; r.innerHTML = `<div class="cfoot" aria-hidden="true"></div>`; board.insertAdjacentElement("afterend", r); cue.rack = row(r.firstChild); }
   return cue;
 }
 @include pages/games/question-box.js
-@include pages/games/fold-switch.js
+@include pages/games/mode-key.js
 @include pages/games/live-line.js
