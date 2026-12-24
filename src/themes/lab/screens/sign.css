@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Unscramble: a sign on a shop's steel shutter at night. The sign is a steel case with a deep socket for every letter; the socket that is next is lit in the accent color.
+   Unscramble: a sign on a shop's steel shutter at night. The sign is a steel case with a deep socket for every letter; the socket that is next has a white, softly blinking edge.
    The letters you tap hang lit in it and light the wall behind; the words you solved hang above as small signs (sign-wall.css). Under the wall is the
    bench where the loose letters lie.
    This file is the scene and its layout, for both looks (Greek repaints it in themes/greek/play-architrave.css by setting the same names);
@@ -8,7 +8,7 @@
 */
 .sign{--ink-say:#F4F4F6;--slot:linear-gradient(#08080A,#131317 60%,#1D1D23);--slot-on:linear-gradient(#17171B,#2C2C34);--slot-sh:inset 0 4px 5px #000,inset 0 0 0 1px rgba(255,255,255,.09),0 1px 0 rgba(255,255,255,.2);
 --case:linear-gradient(#4B4B56,#33333C 40%,#26262D);--case-sh:inset 0 1.5px 0 #85858F,0 5px 0 #101013,0 6px 0 rgba(255,255,255,.08),0 20px 16px -4px rgba(0,0,0,.6);--pin:#8A8A96;--beam:linear-gradient(#A9A9B6 0 1.5px,#5C5C68 1.5px,#33333C 60%,#0A0A0C);
---wall:none;--now-c:var(--red-hi);
+--wall:none;
 --bench:linear-gradient(#D3D3DA,#E9E9ED 34px,#F1F1F3 90px);--lip:inset 0 1.5px 0 #FFF;--ok-c:88,235,165;--glow-c:226,228,242;
 --F:min(42cqw,24cqh);--pad:9px;--cell:calc((100cqw - 16px - 2*var(--pad))/var(--n,6));--bm:12px;--gap:clamp(12px,5cqh,40px);--lg:0px;--fh:calc(min(var(--F),var(--cell)*var(--mx,1.86))*.69 + 14px + 2*var(--pad));--fall:0 10px 14px -2px rgba(23,23,40,.42)}
 html[data-theme="dark"] .sign{--fall:0 10px 16px rgba(0,0,0,.7);--bench:linear-gradient(#17171B,#232329 34px,#29292F 90px);--lip:inset 0 1.5px 0 #55555F}
@@ -22,9 +22,11 @@ html[data-theme="dark"] .sign{--fall:0 10px 16px rgba(0,0,0,.7);--bench:linear-g
 .sign-frame>i.up{background:var(--slot-on)}
 /* an empty socket shows the two clips that will hold the letter */
 html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:absolute;inset:7px 24%;background:linear-gradient(var(--pin),var(--pin)) 0 0/100% 4px no-repeat,linear-gradient(var(--pin),var(--pin)) 0 100%/100% 4px no-repeat;opacity:.75}
-/* the next place: its socket is lit in the accent color */
-.sign-frame>i.now{--pin:var(--now-c)}
-.sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--now-c);background:color-mix(in srgb,var(--now-c) 26%,transparent)}
+/* the next place: its socket has a white edge and a soft white light that comes and goes, like the cursor where you write. Never red: here red is a wrong word */
+.sign-frame>i.now{--pin:#FFF}
+.sign-frame>i.now::before,.sign-frame>i.now::after{animation:signcur 1.3s ease-in-out infinite}
+.sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #FFF;background:rgba(255,255,255,.3)}
+@keyframes signcur{0%,40%,100%{opacity:1}72%{opacity:.5}}/* it waits until the letters of a wrong word have come down */.sign:has(.sign-loose b.hot) .sign-frame>i.now::after{animation:none;opacity:0}@media (prefers-reduced-motion:reduce){.sign-frame>i.now::before,.sign-frame>i.now::after{animation:none}}
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:600 21px/28px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
@@ -42,8 +44,10 @@ html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-wall>.say>span{padding
 .sign[data-n="7"] .sign-loose{grid-template-columns:repeat(8,minmax(0,1fr))}
 .sign-loose>button{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border:0;background:none;font:900 var(--l,100px)/1 var(--f-wide);color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .sign:is([data-n="5"]) .sign-loose>:nth-child(4),.sign[data-n="7"] .sign-loose>:nth-child(5){grid-column:2/span 2}
-.sign-keys{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:1fr 1.1fr 1.1fr 1.7fr;gap:8px;padding:0 16px 24px}
-html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{width:auto;height:52px;min-height:44px!important;margin:0;padding:0;font-size:16px}
+.sign-keys{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:66px 1fr 1fr 42%;gap:8px;padding:0 16px 24px}
+html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{width:auto;min-width:0;height:52px;min-height:44px!important;margin:0;padding:0;font-size:16px}
+/* taking a letter back stands apart from the two that help */
+html[data-scr="game"]:not(#m):not(#n) .stage .sign-keys>#ub{margin-right:10px}
 @media (max-width:699px){
 html.lay-d[data-scr="game"] .stage>.sign{flex:1 1 0;min-height:0;width:auto;max-width:none;height:auto;margin:-12px -16px -24px;border-radius:0;overflow:clip visible;background:none}
 html[data-room][data-scr="game"]:not(.help) .stage:has(>.sign)>.timerbar{--line:#33333C;--ink:#F4F4F6}
