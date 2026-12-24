@@ -49,10 +49,11 @@ html[data-skin]:not(#x) .gktop .gkcol small{position:relative}html[data-skin]:no
 /* no usual score yet: only the foot of the column stands */
 html[data-skin]:not(#x) .gktop .gkcol.stump :is(.cap,.shaft){display:none}
 html[data-skin]:not(#x) .gktop .psk b{font-size:14px;line-height:18px;font-weight:600;white-space:nowrap}
-html[data-skin]:not(#x) .gktop .psk em{display:flex;align-items:center;gap:3px;font:500 13px/18px var(--f-body);white-space:nowrap}
+html[data-skin]:not(#x) .gktop .psk em{display:flex;align-items:center;gap:3px;font:500 13px/15px var(--f-body);white-space:nowrap;margin-top:2px;min-height:15px}
 html[data-skin]:not(#x) .gktop .psk em:is(.up,.down){font-weight:700}
-/* up or down so far, not yet sure: the same color, paler and without an arrow */
-html[data-skin]:not(#x) .gktop .psk em.hi{color:#4B7440}html[data-skin]:not(#x) .gktop .psk em.lo{color:#8F5450}html[data-skin][data-theme="dark"]:not(#x) .gktop .psk em.hi{color:#A9CFA0}html[data-skin][data-theme="dark"]:not(#x) .gktop .psk em.lo{color:#E0AFA8}
+/* only a proven rise is green, and its column wears a gilded capital */
+html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap{--g1:#FFF3BF;--g2:#F2C74E;--g3:#CB9526;--g4:#E3AE38;--g5:#A97416;--g6:#8A5C10}
+html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(1){fill:var(--g1)}html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(2){fill:var(--g2)}html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(3){fill:var(--g3)}html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(4){fill:var(--g4)}html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(5){fill:var(--g5)}html[data-skin]:not(#x) .gktop .psk:has(em.up) .cap path:nth-child(n+6){fill:var(--g6)}
 html[data-skin]:not(#x) .gktop .psk .trarw{width:9px;height:9px;margin:0}
 @media (max-width:360px){html[data-skin]:not(#x) .gktop .psk b{font-size:12.5px}html[data-skin]:not(#x) .gktop .psk em{font-size:12px}}
 /* what the line is; under each column the verdict, and one plaque for the column you tap */
@@ -63,7 +64,7 @@ html[data-skin]:not(#x) .gktop .psk b{position:relative}
 html[data-skin]:not(#x) .gktop .psk.sel b::after{content:"";position:absolute;inset:auto 0 -2px;height:2px;border-radius:1px;background:var(--red)}
 html[data-skin]:not(#x) .gkplq{display:grid;min-height:56px;margin:4px 0 24px}
 /* on a tall phone the next card starts below the tab bar, not as a sliver above it */
-@media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x) .gkplq{margin-bottom:56px}}
+@media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x) .gkplq{margin-bottom:46px}}
 html[data-skin]:not(#x) .gkplq .gktap{align-self:center;margin:0;text-align:center;font-size:14px;color:var(--muted)}
 html[data-skin]:not(#x) .gkplq a{position:relative;display:grid;gap:1px;align-content:center;padding:8px 36px 10px 14px;border-radius:10px;background:#EFEADF;box-shadow:inset 0 2px 0 #FFFEFA,inset 0 -4px 0 #A39884,0 3px 3px -1px rgba(31,42,54,.25);color:#1F2A36;text-decoration:none}
 html[data-skin]:not(#x) .gkplq a b{font-size:15px;line-height:19px}
