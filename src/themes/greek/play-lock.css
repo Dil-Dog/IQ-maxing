@@ -14,8 +14,9 @@ html[data-skin="greek"] .slk-seat{border-radius:3px}
 html[data-skin="greek"] :is(.slk-row,.slk-face) u{font-family:"Cinzel",Georgia,serif;letter-spacing:0}
 html[data-skin="greek"] .slk-grip::after{background:linear-gradient(rgba(21,13,5,.75) 0 16%,rgba(21,13,5,.3) 16% 34%,transparent 34% 66%,rgba(21,13,5,.3) 66% 84%,rgba(21,13,5,.75) 84%)}
 html[data-skin="greek"] .slk-face.ask{color:#2F7A22}html[data-skin="greek"] .slk-face .car{background:#2F7A22}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#111216,#111216);--rest-sh:inset 0 3px 0 #000,inset 0 0 0 1.500px #5B4020;--rest-ink:#D3C2A4;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#D3C2A4!important;text-shadow:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#6A4618,#6A4618);--rest-sh:inset 0 3px 0 #4A3010,0 1.5px 0 #A67C42;--rest-ink:#F3E2BE;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#F3E2BE!important;text-shadow:none!important}
+/* above: Check while there is nothing to check is a hollow in the bronze, not a black key */
 /* these digits stand higher on their line than Lab's */
 html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
 @media (max-height:620px){html[data-skin="greek"] .slk-face u{font-size:.9em}}
