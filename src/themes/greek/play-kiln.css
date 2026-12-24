@@ -1,0 +1,16 @@
+/* ABOUT THIS FILE
+   Greek theme, Echo Grid: how a try ends in fired clay. Right: the nine tiles are glazed, from the middle outward: green runs over the clay and the rosette opens on it,
+   turned by one petal. All nine alike, so it tells nothing about the next pattern. Wrong: the tile you tapped cracks into shards. The tiles: play-pads.css. Listed by play-wins.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad-broken:url("data:image/svg+xml,{{svg-url assets/greek/pad-broken.svg}}")}
+@media (max-width:699px){
+/* the glaze lies ready on every tile, unseen; it drains again when the next pattern begins */
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.pgrid button:not(.bad)::before{content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;background:#3E9B2F;box-shadow:inset 0 2px 0 #A8EE8A,inset 0 0 0 7px #2F7A22,inset 0 0 0 8.5px #7ED957,0 6px 0 #1D4E14;opacity:0;transition:opacity .2s;pointer-events:none}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.cue.good~.pgrid button:not(.bad)::before{opacity:1;transition:opacity .12s calc(var(--kd,0)*1ms)}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.cue.good~.pgrid button:not(.bad)::after{content:"";position:absolute;z-index:1;inset:0;margin:0;width:auto;height:auto;border:0;background:var(--pad-roslit) center/62% auto no-repeat;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.cue.good~.pgrid button:not(.bad)::after{animation:kilnros .34s cubic-bezier(.2,1.2,.4,1) calc(var(--kd,0)*1ms) backwards}}
+html[data-skin="greek"] .pgrid button:nth-child(even){--kd:50}html[data-skin="greek"] .pgrid button:is(:nth-child(1),:nth-child(3),:nth-child(7),:nth-child(9)){--kd:100}
+/* the tile that breaks */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) #stage>.pgrid button.bad{overflow:visible;border-radius:6px!important;background:var(--pad-broken) center/100% 100% no-repeat,#14060A!important;box-shadow:0 4px 0 #14060A!important}
+}
+@keyframes kilnros{from{opacity:0;transform:scale(.35) rotate(-45deg)}}

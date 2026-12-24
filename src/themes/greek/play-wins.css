@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the reward of a right answer fills something big, in Greek materials. Cube Fold: the slab under the closed cube is glazed green, like the key
-   you pressed. Sudoku: a finished box is glazed green, then stands there as fired clay. Crowns: when the board is solved the marble crowns turn to gold.
+   you pressed. Sudoku: a finished box is glazed green, then stands there as fired clay. Echo Grid: play-kiln.css. Crowns: when the board is solved the marble crowns turn to gold.
    And the words that say "solved" are the leaf green of this look, not Lab's mint. Only for what you earned. When it happens: the games' own files. Listed by play.css.
 */
 /* ---- Cube Fold: the glaze lies behind the cube, which stands in front in a pale outline ---- */
@@ -26,5 +26,7 @@ html[data-skin="greek"][data-scr="game"] .crwon .cell.seated .cast::after{conten
 /* ---- the words, and the count beside the clock ---- */
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.crowns,.trail))>.lgline.good .cin.cin.cin>b:not(#u){color:#8CDB78}
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage .rules.rules.rules i.on{--rc:#8CDB78}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage>.pgrid button.miss.miss.miss{box-shadow:0 0 0 3px var(--glaze),0 0 0 7px #8CDB78!important}
 html[data-skin="greek"] .sdsay.all.all b{color:#8CDB78}
 html[data-skin="greek"] .vp.up .wlk>i::before,html[data-skin="greek"] .vp.up .wlk>i::after{background:#7ED957!important}
+@include themes/greek/play-kiln.css
