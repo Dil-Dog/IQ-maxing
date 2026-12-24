@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Number Hunt: the Schulte table. A sheet of 25 tokens, like the cardboard sheets that come with a board game,
-   under a counter whose roller turns to the next number. A found token is pushed out through the sheet and leaves its hole. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
+   Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
+   A found key falls through the board and leaves a pale well with its number. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -10,8 +10,8 @@ G({
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
-    // the counter: the number you want on a roller as wide as its window, two pins pointing at it. Under it the sheet: every number is a
-    // token (drawn by CSS from data-n) that lies over a hole; the button's own text is what you read in the hole once the token is out
+    // the counter: the number you want on a roller as wide as its window, two pins pointing at it. Under it the board: every number is a
+    // key (drawn by CSS from data-n) that stands over a well; the button's own text is what you read in the well once the key is gone
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><div class="hwin"><div class="hroll"><i></i><b></b><i></i></div><small>Find</small><u class="hpin"></u><u class="hpin r"></u></div></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" style="--k:${x}"><span>${x}</span></button>`).join("")}</div>`;
@@ -28,14 +28,14 @@ G({
     roll(); say();
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
-      if (v !== next) { // the token does not come out, and the roller jams
+      if (v !== next) { // the key does not go down, and the roller jams
         wrong++; SFX.p("schulte.no"); play(b, "bad", 420);
         FX.solo(roller, [0, -7, 5, -4, 2, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 260, easing: "ease-out" });
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); next++; roll();
-      if (next > 25) { // every token comes back, from 1 to 25, and the sheet is whole again
+      if (next > 25) { // every key comes back, from 1 to 25, and the board is whole again
         const t = (performance.now() - start) / 1000; hs.textContent = "Done"; SFX.p("schulte.done");
         count.classList.add("all"); hg.classList.add("full"); ctx.t(() => ctx.done(Math.round(t * 10) / 10), FX.ok() ? 520 : 0);
       } else say();
