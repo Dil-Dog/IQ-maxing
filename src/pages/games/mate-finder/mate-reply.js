@@ -22,7 +22,7 @@ function mateReply(game, m, left) {
     return pool.find(r => mateUci(r) === best) || pool[0];
   } catch (e) { return all.find(r => r.to === m.to) || all[0]; }
 }
-// [small line, big line]. m: your move, r: the answer (null: there is none), check: your move gave check, after: the position after the answer, stops: the answer ended a threat of mate. A quiet answer to a quiet move: the reason is said (no check, or no threat), the arrow shows the answer
+// [the reason, what he does]: the reason stands large. m: your move, r: the answer (null: there is none), check: your move gave check, after: the position after the answer, stops: the answer ended a threat of mate. A quiet answer to a quiet move: the reason is said (no check, or no threat), the arrow shows the answer
 const mateMiss = (m, left) => { const san = m.san.replace("+", ""); return left > 1 ? `${san} misses the mate` : `${san} is ${san !== m.san ? "check, not mate" : "not mate"}`; };
 function mateSays(m, r, left, check, after, stops) {
   const NAME = { q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }, who = m.color === "w" ? "Black" : "White", king = r && r.piece === "k";

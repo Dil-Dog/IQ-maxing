@@ -38,4 +38,6 @@ html[data-scr="game"]:not(#m):not(#n) .rushbar .mtscore{display:flex;align-items
 html[data-scr="game"]:not(#m):not(#n) .rushbar .mtscore .lives i{display:block;position:static;width:22px;height:28px;margin:-4px 0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}html[data-scr="game"]:not(#m):not(#n) .rushbar .mtscore .lives svg{display:block;width:100%;height:100%;overflow:visible}html[data-scr="game"]:not(#m):not(#n) .rushbar .mtscore .lives .x svg{opacity:.35;transform:rotate(86deg) scale(.7)}
 html:not([data-theme="dark"]) .rushbar .lives .wh.wh,html[data-theme="dark"] .rushbar .lives .bl.bl{display:none!important}
 html[data-scr="game"]:not(#m):not(#n) .rushbar #rs[data-clock]::before{content:attr(data-clock)}
+/* a run has no keys: the empty rail takes no room, so the page doesn't scroll */
+html[data-scr="game"]:not(#m):not(#n) .stage>.board~.lgrail:has(.mtrun){display:none}
 }

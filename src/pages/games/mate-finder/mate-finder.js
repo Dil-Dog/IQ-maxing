@@ -152,9 +152,9 @@ G({
       else ok = false;
       if (!ok) {
         locked = true; SFX.p("mate.wrong"); tried = to; sqEl(to).classList.add("tried"); notes[step] = { m, bad: true }; bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
-        if (rush) { rMiss++; log.push(false); shelf(log); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
+        if (rush) { rMiss++; log.push(false); shelf(log); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", m.san, game.in_check() ? "Check, but not mate" : "Not the winning move"); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
-        status(`${mateMiss(m, remaining)}.`, "bad", mateMiss(m, remaining), mover("answers")); refute(m, remaining); return;
+        status(`${mateMiss(m, remaining)}.`, "bad", mover("answers"), mateMiss(m, remaining)); refute(m, remaining); return;
       }
       notes[step] = { t: m.san };
       if (game.in_checkmate()) {
@@ -181,7 +181,7 @@ G({
       ctx.t(() => {
         const r = mateReply(game, m, left), stops = r && !check && mateThreat(game.fen()); if (r) game.move(r);
         const [small, big] = mateSays(m, r, left, check, game, stops); if (r) game.undo();
-        ms.textContent = `${small}. ${big}.`; cue(/^(It|The king is) /.test(big) ? small : "", big, "bad"); // what he does stands alone, large: the board and the strip already show which move missed. A sentence about your own move keeps its name
+        ms.textContent = `${small}. ${big}.`; cue(big, small, "bad"); // the reason stays large until you try again; what he does stands under it (mate-reply.css) and is seen on the board
         const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
         ctx.t(() => {
           if (game !== g0) return;
