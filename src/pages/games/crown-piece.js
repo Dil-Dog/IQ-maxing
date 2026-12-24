@@ -18,4 +18,4 @@ function crownArt() { // the drawing itself; the how-to card shows it too (compo
   return `${head}</defs><g fill="#1D1E27" stroke="#1D1E27" stroke-width="7" stroke-linejoin="round">${rim}</g>${art}</svg>`;
 }
 const CROWN_RULES = [["row", "One per ", "000111000"], ["column", "One per ", "010010010"], ["region", "One per ", "110010011"], ["touching", "No ", "222212222"]].map(([t, lead, map]) =>
-  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small${lead === "No " ? ' class="no"' : ""}><u>${lead}</u>${t}</small>`);
+  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small><u>${lead}</u>${t}</small>`);

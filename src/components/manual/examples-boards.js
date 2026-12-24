@@ -17,7 +17,7 @@ Object.assign(HOW_ART, {
   // the game's own tray and rope (pages/games/trail-board.js), with the numbers as pale discs
   trail: () => {
     const P = [0, 1, 2, 3, 7, 6, 5, 4, 8, 12, 13, 9, 10, 14, 15, 11], k = .74;
-    return hxB(8, 3, 304, 298, "", 0, { k: "d", d: 6, r: 12 }) + `<g class="trail" transform="translate(12 5)">${hxPic(trailBed(4, []), 0, 0, 296, 296)}<g transform="scale(${k})">${trailCord(4, P)}</g></g>`
+    return hxB(8, 3, 304, 298, "", 0, { k: "d", d: 6, r: 12 }) + `<g class="trail" transform="translate(12 5)">${hxPic(trailBed(4), 0, 0, 296, 296)}<g transform="scale(${k})">${trailCord(4, P)}</g></g>`
       + [0, 5, 10, 15].map((q, n) => { const [cx, cy] = trailCtr(4, P[q]), x = 12 + cx * k, y = 5 + cy * k; return `<circle cx="${x}" cy="${y + 1}" r="26" class="hhole"/><circle cx="${x}" cy="${y + 2}" r="24" class="hs-w"/><circle cx="${x}" cy="${y - 1}" r="24" class="hf-w"/>` + hxT(x, y - 1, n + 1, 23, "hd"); }).join("");
   },
   crowns: () => {

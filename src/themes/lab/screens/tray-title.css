@@ -1,0 +1,35 @@
+/* ABOUT THIS FILE
+   Trail and Crowns on a tall phone: what to do now stands in large letters on the page itself, as N-Back's name does, with one quiet line under it. The case begins
+   below that with one thin strip: Trail's numbers in order, Crowns' four rules. So the board has square cells as wide as the phone and no empty panel over it.
+   Lower phones keep the words inside the case (trail-room.css, crowns-room.css). Both looks. Listed by trail-room.css.
+*/
+.lgline .cin>small{white-space:nowrap}
+@media (max-width:699px) and (min-height:780px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline{position:relative;flex:1 1 0;min-height:112px;max-height:none!important;height:auto;margin:0 -8px calc(-1*var(--sg))!important;padding:0;border-radius:0;background:none;box-shadow:none!important;container-type:size}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline::after{background:var(--slab)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1.1fr) auto/minmax(0,1fr);gap:0;width:100%;height:100%;padding:0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>b:not(#v),html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>b{grid-area:2/1;display:block;justify-self:start;padding:0 0 0 8px;font-size:min(48px,12vw);line-height:50px;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;display:block;justify-self:start;text-align:left;min-height:26px;box-sizing:border-box;padding:4px 0 0 8px;font:500 17px/22px var(--f-body);color:var(--muted)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.bad .cin.cin.cin>b:not(#u){color:var(--bad)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.good .cin.cin.cin>b:not(#u){color:#11804B}html[data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.good .cin.cin.cin>b:not(#u){color:#4AD494}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>b:not(#u){font-size:min(33px,8.3vw)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>b:not(#u){font-size:min(29px,7.2vw)}
+/* the strip: the top of the case */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cfoot.cfoot.cfoot{grid-area:5/1;box-sizing:border-box;border-radius:var(--r) var(--r) 0 0;background:var(--slab);box-shadow:inset 0 1px 0 var(--slab-hi)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .chain.chain.chain{height:72px;padding:16px 10px 14px;background:var(--lipbg,var(--slab))}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline::after{background:var(--lipbg,var(--slab))}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules{height:64px;padding:6px 5px 2px}
+/* the boards: square */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{max-height:calc(var(--bw) - 4px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:var(--bw)}
+/* Crowns: the crowns still to place and Clear side by side in one low tray, as on a small phone */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{--cup:8px;flex:none;min-height:0;max-height:none;gap:10px;padding:10px 8px 14px;align-items:stretch}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row{display:grid;flex:0 0 100px;height:auto}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .btn.btn{--kh:58px;height:58px;font-size:16px!important}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock{align-items:center!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock i{height:auto;aspect-ratio:1/1.12}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock .cast.cast.cast.cast{bottom:5%}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline .crwipe.crwipe{display:none}
+}
+/* the Home Screen app of a 780 to 850 px phone gives the bars their room: the quiet line goes first */
+@container (max-height:134px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>small{display:none}}
+/* Greek: its band of keys lies on the strip, the top of the case */
+@media (max-width:699px) and (min-height:780px){
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline{margin-top:0!important}html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline::before{content:none}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cfoot.cfoot.cfoot{position:relative;margin-top:17px;border-radius:0;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cfoot.cfoot.cfoot::before{content:"";position:absolute;inset:auto;left:-2px;right:-2px;bottom:100%;height:17px;border-radius:var(--r) var(--r) 0 0;background:var(--band),var(--glaze);display:block}
+}

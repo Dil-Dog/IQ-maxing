@@ -1,23 +1,24 @@
 /* ABOUT THIS FILE
-   Digit Span after a wrong answer (pages/games/digit-span.js): the flaps stay where they are. A wrong one has turned to the right digit and has a green line round
-   it; under every flap hangs a small dark tag on two pins with the digit you typed, red where it was wrong. The keys have gone, their room is the tags'.
-   Both looks (Greek's clay: themes/greek/play-props.css). --th: how tall a tag is. Listed by digit-flap.css.
+   Digit Span after a wrong answer (pages/games/digit-span.js): two rows in the middle of the window, each with its name over it. Above, the right digits: a flap that was wrong has
+   turned and has a green line round it. Below, in smaller dark plates, what you typed, red where it was wrong. Under them the ladder of lengths (digit-case.css).
+   Both looks (Greek's clay: themes/greek/play-props.css). --th: how tall a typed plate is, --drop: the room for its name. Listed by digit-flap.css.
 */
-.dcells.sptold{isolation:isolate;--th:clamp(46px,calc(var(--fh)*.5),124px);--drop:26px}
+.dcells.sptold{isolation:isolate;--lb:34px;--drop:48px;--hh:min(46cqh,230px);--th:clamp(40px,calc(var(--fh)*.56),124px);transform:translateY(calc((var(--lb) - var(--drop) - var(--th))/2))}
 .dcells.sptold i.y{background:linear-gradient(#FFF,#F1F1F4 49.5%,#DCDCE2 50%,#F2F2F5 70%);color:var(--up-ink);box-shadow:0 0 0 4px #1FA465,0 9px 0 4px #0E5C37,0 18px 16px rgba(0,0,0,.5)}.dcells.sptold i.y::after{background:#77777F}
-.sptag{position:absolute;z-index:-1;left:0;right:0;top:calc(100% + var(--drop));box-sizing:border-box;height:var(--th);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:linear-gradient(#4A4A55,#3A3A43 49.5%,#2C2C34 50%,#3A3A43);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #17171B,0 5px 0 #000;font-weight:inherit;font-size:min(calc(var(--th)*.74),calc(var(--w)*.86));line-height:1;color:#D3D3DB}
+/* the axle has moved up with its row */
+.dig:has(.sptold)::before{display:none}.dcells.sptold:not(:has(i:nth-child(6)))::before{content:"";position:absolute;z-index:-1;left:-40px;right:-40px;top:calc(50% - var(--rod-h)/2);height:var(--rod-h);background:var(--rod)}html[data-skin="greek"] .dcells.sptold.sptold::before{left:-12px;right:-12px}
+.sptag{position:absolute;left:0;right:0;top:calc(100% + var(--drop));box-sizing:border-box;height:var(--th);display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:linear-gradient(#4A4A55,#3A3A43 49.5%,#2C2C34 50%,#3A3A43);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 #17171B,0 5px 0 #000;font-weight:inherit;font-size:min(calc(var(--th)*.74),calc(var(--w)*.86));line-height:1;color:#D3D3DB}
 .sptag.n{color:#FF8E92;box-shadow:inset 0 0 0 2px #FF7F84,0 4px 0 #17171B,0 5px 0 #000}
-/* the two pins it hangs on */
-.sptag::before{content:"";position:absolute;left:20%;right:20%;bottom:calc(100% - 3px);height:calc(var(--drop) + 4px);background:linear-gradient(90deg,#B4B4BF 5px,transparent 5px calc(100% - 5px),#B4B4BF 0)}
-.sptold small{position:absolute;left:0;bottom:calc(100% + 13px);font:700 17px/22px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap;color:var(--q-ok)}
-.sptold small.u{bottom:auto;top:calc(100% + var(--drop) + var(--th) + 14px);color:var(--on-soft,var(--q-soft))}
-/* six digits or more: between the two rows there is room for the first row's tags */
-.dcells.sptold:has(i:nth-child(6)){--th:clamp(34px,calc(var(--fh)*.46),66px);--drop:18px;align-self:flex-start;margin-top:26px;row-gap:calc(var(--th) + var(--drop) + 26px)}
-.stage:has(.sptold)>.kform[hidden]{visibility:hidden}
-@media (max-height:740px){.dcells.sptold:not(:has(i:nth-child(6))){transform:translateY(20px)}}
-@media (max-height:620px){.dcells.sptold{--drop:18px;transform:translateY(14px)}.sptold small{font-size:15px;line-height:18px;bottom:calc(100% + 7px)}.sptold small.u{top:calc(100% + var(--drop) + var(--th) + 10px)}}
-/* a computer: the dark box takes the keys' room, so the tags have a wall to hang on */
+.sptold small{position:absolute;left:0;bottom:calc(100% + 10px);font:700 17px/22px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap;color:var(--on,var(--q))}
+.sptold small.u{bottom:auto;top:calc(100% + var(--drop) - 28px)}
+/* six digits or more hang in two rows: under each its own typed plates; the names stand over the first */
+.dcells.sptold:has(i:nth-child(6)){--hh:20cqh;--th:clamp(28px,calc(var(--fh)*.5),60px);--drop:36px;--rg:calc(var(--th) + var(--drop) + 22px);row-gap:var(--rg)}.dcells.sptold:has(i:nth-child(6)) small.u{top:calc(100% + var(--drop) - 25px)}
+.dcells.sptold:has(i:nth-child(15)){--hh:11cqh;--th:26px;--drop:32px}
+@media (max-height:779px){.dcells.sptold{--lb:30px;--drop:42px}}
+@media (max-height:620px){.dcells.sptold{--lb:24px;--drop:32px;--hh:40cqh;--th:clamp(34px,calc(var(--fh)*.5),60px)}.sptold small{font-size:15px;line-height:18px;bottom:calc(100% + 6px)}.sptold small.u{top:calc(100% + var(--drop) - 21px)}
+.dcells.sptold:has(i:nth-child(6)){--th:26px;--drop:28px;--rg:calc(var(--th) + var(--drop) + 12px)}.dcells.sptold:has(i:nth-child(6)) small.u{top:calc(100% + var(--drop) - 20px)}}
+/* a computer: the dark box takes the keys' room, so the second row has its place */
 @media (min-width:700px){
 .stage:has(.sptold)>.kform[hidden]{display:none!important}.stage:has(.sptold)>.qbox{height:560px;flex:none}
-.dcells.sptold{--hh:172px}.dcells.sptold:has(i:nth-child(6)){--hh:110px;margin-top:32px}
+.dcells{--dsw:calc(min(100vw,520px) - 100cqw + 16px)}.dcells.sptold:not(:has(i:nth-child(6))){--hh:38cqh}
 }

@@ -1,0 +1,32 @@
+/* ABOUT THIS FILE
+   Digit Span on a phone, Lab: the body the digits live in, a board like the ones in a station. One graphite case fills the stage: in its top edge what to do and a lamp for each
+   digit that has shown, in the middle a dark window with the flap on its axle, along its foot the ladder of lengths (3, 4, 5 ...; .dsladder, pages/games/digit-span.js):
+   green line under the lengths you have, white the one you are at. On your turn the case is only as tall as the row you fill, and the keys lie under it.
+   After a miss it fills the stage again and shows the two rows (digit-told.css). Greek has its painted scene for a body and shows the ladder after a miss only. Listed by digit-flap.css.
+*/
+.dsladder{display:none}
+@media (max-width:699px){
+/* ---- the ladder ---- */
+html.lay-d:not([data-x]) #stage#stage#stage#stage:is(.spdeal,.dstold)>.qbox>.dsladder{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:center;margin:0 18px;padding:0 0 16px}
+.dsladder small{grid-column:1/-1;padding:0 0 4px;font:500 15px/20px var(--f-body);color:var(--on-soft)}.stage.dstold .dsladder small{font-weight:700;font-size:17px;line-height:22px;color:var(--on)}
+.dsladder i{height:38px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);font:800 17px/1 var(--f-wide);font-variant-numeric:lining-nums;background:#141419;color:#8E8E9A;box-shadow:inset 0 2px 2px #000,0 1px 0 rgba(255,255,255,.16)}
+.dsladder i.got{color:#F4F4F6;box-shadow:inset 0 -4px 0 #1FA465,inset 0 2px 2px #000,0 1px 0 rgba(255,255,255,.16)}.dsladder i.now{color:#17171B;background:linear-gradient(#FFF,#ECECF0);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 4px 0 #000}
+html[data-skin="greek"] .dsladder i{background:#33201A;color:#CDB9A6;box-shadow:inset 0 3px 0 #1F110C}html[data-skin="greek"] .dsladder i.got{color:#F6F2E9;box-shadow:inset 0 -4px 0 #4FA83A}html[data-skin="greek"] .dsladder i.now{background:#F6F2E9;color:#1F2A36;box-shadow:0 4px 0 #A99F8A}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage.dstold>.qbox>.dsladder{margin:0;padding:12px 14px 16px;border-radius:var(--r);background:var(--glaze);box-shadow:inset 0 0 0 2px var(--terra),0 4px 0 var(--terra-lo)}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage.spdeal>.qbox>.dsladder{display:none}
+/* the keys have left: the case has the whole stage */
+html.lay-d:not([data-x]) #stage#stage#stage#stage.dstold>.kform[hidden]{display:none!important}
+/* ---- the case ---- */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig){--sph:58px;position:relative;overflow:visible;width:auto;align-self:stretch;margin:2px -8px 10px;border-radius:18px;background:linear-gradient(#4A4A55,#30303A 26px,#26262D)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 1.5px 0 0 rgba(255,255,255,.1),inset -1.5px 0 0 rgba(255,255,255,.1),0 10px 0 #16161B,0 11px 0 #000!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.say{flex:0 0 var(--sph);height:var(--sph);margin:0;padding:0 18px!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.sppips{right:18px;gap:7px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.sppips i{width:16px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.dig{--dsw:58px;overflow:hidden;margin:0 10px 14px;border-radius:10px;background:radial-gradient(90% 60% at 50% 0,#1D1D23,#08080A 78%);box-shadow:inset 0 4px 6px #000,0 1.5px 0 rgba(255,255,255,.2)}
+/* the axle runs from wall to wall of the window, in a bearing at each end */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.dig::before{left:0;right:0;background:linear-gradient(90deg,#5A5A66 0 9px,#08080A 9px 11px,transparent 11px calc(100% - 11px),#08080A calc(100% - 11px) calc(100% - 9px),#5A5A66 calc(100% - 9px)),var(--rod)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig) .flap::before,html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig) .flap::after{width:7px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig) .flap::before{right:100%}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig) .flap::after{left:100%}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig) .spfloor{display:none!important}
+}
+@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig){--sph:48px}html.lay-d:not([data-x]) #stage#stage#stage#stage:is(.spdeal,.dstold)>.qbox>.dsladder{padding-bottom:12px}.dsladder i{height:32px;font-size:15px}html.lay-d:not([data-x]) #stage#stage#stage#stage.spdeal>.qbox>.dsladder{display:none}}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig){--sph:33px;margin:0 -8px 6px;border-radius:14px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 6px 0 #16161B,0 7px 0 #000!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.dig{margin:0 7px 6px}.dsladder i{height:26px;font-size:14px}.stage.dstold .dsladder small{font-size:15px;line-height:18px;padding-bottom:2px}html.lay-d:not([data-x]) #stage#stage#stage#stage.dstold>.qbox>.dsladder{padding-bottom:9px;gap:5px}}
+/* a computer: only the words of the ladder, after a miss */
+@media (min-width:700px){.stage.dstold>.qbox>.dsladder{display:block;flex:none;padding:0 4px 6px;text-align:center;color:var(--q)}.stage.dstold .dsladder i{display:none}}

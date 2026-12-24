@@ -1,18 +1,19 @@
 /* ABOUT THIS FILE
-   Crowns: the four rules over the board, engraved in the lip of the tray. You read them, so they have no wells and no caps: a small drawing of nine cells (the row, the
-   column, the region that takes one crown, the cells round a crown that stay free) with its word under it (pages/games/crown-piece.js). A broken rule turns red
-   and gets a cross; all four turn green when the board is solved. Both looks. Listed by crowns-room.css.
-   --rm: the size of a drawing.
+   Crowns: the four rules, one compact strip engraved in the top of the case, right on the board. You read them, so they have no wells and no caps: four equal places
+   with a cut line between them, in each a small drawing of nine cells (the row, the column, the region that takes one crown, the cells round a crown that stay free)
+   and its words beside it (pages/games/crown-piece.js). A broken rule turns red and gets a cross; all four turn green when the board is solved. Both looks. Listed by crowns-room.css.
+   --rm: the size of a drawing. How tall the strip is on a tall phone: tray-title.css.
 */
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:28px;grid-area:2/1/3/3;display:flex;align-items:flex-end;justify-content:space-between;gap:0;box-sizing:border-box;width:100%;height:auto;max-height:none;margin:0;padding:0 6px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules::before{content:"One per";display:block;flex:none;margin:0;font:500 14px/18px var(--f-body);color:#C9C9D1}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{--rc:#F4F4F6;position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;height:auto;margin:0;padding:0;font-style:normal;background:none;box-shadow:none;transition:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:23px;grid-area:2/1/3/3;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.03fr) minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:0;box-sizing:border-box;width:100%;height:46px;max-height:none;margin:0;padding:0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules::before{content:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{--rc:#F4F4F6;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:36px;margin:0;padding:0;font-style:normal;background:none;box-shadow:none;transition:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i+i{box-shadow:inset 1px 0 0 rgba(0,0,0,.55),inset 2px 0 0 rgba(255,255,255,.1)}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules .crmap.crmap{display:block;flex:none;width:var(--rm);height:var(--rm);overflow:visible}
 .rules .crmap rect{fill:#0C0C0F;stroke:#FFF;stroke-opacity:.2;stroke-width:1;transition:fill .18s}.rules .crmap .is{fill:var(--rc);stroke:none}.rules .crmap .un{fill:none;stroke:var(--rc);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:2.500 2}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small{flex:none;font:600 14px/18px var(--f-body);color:var(--rc);white-space:nowrap}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules small u{display:none;font:inherit;color:inherit;text-decoration:none}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules small.no u{display:inline}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small{flex:none;text-align:left;font:700 13px/16px var(--f-body);letter-spacing:-.01em;color:var(--rc);white-space:nowrap}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small u{display:block;font-weight:500;color:color-mix(in srgb,var(--rc) 78%,var(--slab));text-decoration:none}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad{--rc:#FF7D80}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.on{--rc:#4FD392}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad::after{content:"";position:absolute;left:calc(50% + var(--rm)/2 - 8px);top:-8px;width:18px;height:18px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,#C4232A;box-shadow:0 0 0 1.5px #FFF}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad .crmap{opacity:1}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad::after{content:"";position:absolute;left:0;top:-3px;width:18px;height:18px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,#C4232A;box-shadow:0 0 0 1.5px #FFF}
 }
-@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:23px;margin:4px 0 6px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{gap:4px}}
+@media (max-width:374px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{--rm:20px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{gap:5px}}
