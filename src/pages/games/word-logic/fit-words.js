@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. There are two letter
-   sizes (--vbl and --vbs in word-plates.css and word-rail.css): large, or small when a word is too long for it. Inside a size only the width of the letters changes, so the
+   Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. There are three letter
+   sizes (--vbx, --vbl and --vbs in word-plates.css and word-rail.css): the largest whose longest word fits. Inside a size only the width of the letters changes, so the
    longest word fills its card. All four answers count, so the socket gives nothing away.
 */
 const VB_WD = [62, 100]; // the narrowest and the widest cut of the letter
@@ -11,8 +11,8 @@ function vbFit(root) {
   const set = (size, wd) => all.forEach(el => { el.style.fontSize = size + "px"; el.style.fontVariationSettings = `"wdth" ${wd}`; });
   // how much of its room the longest word takes: 1 = all of it
   const need = () => Math.max(wide(keys) / room(keys[0].parentNode), ...(socket ? [wide(keys) / room(socket.parentNode), wide(caps) / room(caps[0].parentNode)] : []));
-  const at = (size, wd) => { set(size, wd); return need(); }, [lo, hi] = VB_WD, large = num(keys[0], "--vbl"), small = num(keys[0], "--vbs");
-  let size = large, n = at(size, lo); if (n > 1) n = at(size = small, lo);
+  const at = (size, wd) => { set(size, wd); return need(); }, [lo, hi] = VB_WD, sizes = ["--vbx", "--vbl", "--vbs"].map(p => num(keys[0], p));
+  let size = sizes[0], n = at(size, lo); for (const s of sizes.slice(1)) if (n > 1) n = at(size = s, lo);
   if (n > 1) return set(Math.floor(size / n * 10) / 10 - .1, lo); // a very long word
   const m = at(size, hi); set(size, m <= 1 ? hi : Math.max(lo, Math.floor(lo + (hi - lo) * (1 - n) / (m - n)) - 1));
 }
