@@ -14,7 +14,7 @@ html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}htm
 html:not([data-skin="greek"]) .mbox>.sum>em{color:var(--mc-ink)}
 /* Greek: where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
    its room belongs to the numbers. The newest lands on the right, in green; older ones move left, and one that does not fit whole is not shown */
-.mtrail{display:none}
+.mtrail{display:none}.mtrail.off>i{visibility:hidden}
 @media (max-width:699px) and (min-height:741px){
 html[data-skin="greek"] .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:14px 6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:rgba(255,255,255,.1)}
 .mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:linear-gradient(#46464F,#383841);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #1F1F24;color:#E4E4EA;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
