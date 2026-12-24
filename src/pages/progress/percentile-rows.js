@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Progress, percentiles: every row is the hill of all adults (a bell curve in the stone of the page), standing on a ruler with 25, 50 and 75 on it. The bright part of the hill is the share of adults you are ahead of;
+   Progress, percentiles: every row is the hill of all adults (a bell curve in the stone of the page), standing on a ruler with 25, 50 and 75 on it (the numbers under the first one). The bright part of the hill is the share of adults you are ahead of;
    it ends at the solid mark, the middle of your last five rounds. The ring on the slope is your best round. A form of its own: the rails above it (rails.js) compare you with yourself. Placed against the published norm (components/percentiles/). Tapping a row opens its curve; the method
    and the sources stay folded under the list. Highest first; a long list shows its first four, with the button for the rest at its end.
    A part of progress-lab.js.
@@ -29,9 +29,10 @@ function normCurve(btn) {
 function percentilesHtml() {
   const rows = Object.entries(NORMS).map(normRow); if (!rows.some(r => r.html)) return "";
   const all = rows.filter(r => r.html).sort((a, b) => (b.p ?? -1) - (a.p ?? -1)).concat(rows.filter(r => r.nil)), cut = all.length > PCT_SHOWN + 2;
-  // the ruler the hills stand on, and the two marks
-  const heads = `<li class="nhd" aria-hidden="true"><span class="nky"><span><i class="hln"></i>now</span><span><i class="hlr"></i>best</span></span><span class="hil">${[25, 50, 75].map(t => `<b style="left:${hillX(t).toFixed(1)}%">${t}</b>`).join("")}</span></li>`;
-  const list = all.map((r, i) => { const h = r.html || r.nil; return cut && i >= PCT_SHOWN ? h.replace('class="nrow', 'class="hid nrow') : h; }).join("") + (cut ? `<li class="nall"><button>Show ${all.length - PCT_SHOWN} more<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>` : "");
+  // the two marks; the numbers of the ruler stand under the first hill's own ticks
+  const heads = `<li class="nhd" aria-hidden="true"><span class="nky"><span><i class="hln"></i>now</span><span><i class="hlr"></i>best</span></span></li>`;
+  const nums = `<span class="hnm">${[25, 50, 75].map(t => `<b style="left:${hillX(t).toFixed(1)}%">${t}</b>`).join("")}</span></span><em>`;
+  const list = all.map((r, i) => { const h = i ? r.html || r.nil : r.html.replace('class="nrow', 'class="nrow first').replace("</span><em>", nums); return cut && i >= PCT_SHOWN ? h.replace('class="nrow', 'class="hid nrow') : h; }).join("") + (cut ? `<li class="nall"><button>Show ${all.length - PCT_SHOWN} more<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>` : "");
   // the method text, norms list and sources are the ones the app already wrote
   const t = document.createElement("div"); t.innerHTML = normsSection().replace("drawn below", "drawn when you tap a test");
   const about = [...t.querySelector("#norms").children].filter(x => !x.matches(".ph,.ncurves")).map(x => x.outerHTML).join("");

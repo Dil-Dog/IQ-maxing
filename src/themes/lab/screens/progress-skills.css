@@ -27,6 +27,7 @@ html:not([data-skin="greek"]) .prog.lab :is(.lnn,.lnv) b{font-size:16px;line-hei
 html:not([data-skin="greek"]) .prog.lab .lnk small{font:400 13px/16px var(--f-body);letter-spacing:0;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .lnv{justify-items:end;text-align:right}
 html:not([data-skin="greek"]) .prog.lab .lnv b{font:900 20px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:#F4F4F6}
+html:not([data-skin="greek"]) .prog.lab .lnv b i{margin-left:4px;font:400 13px/16px var(--f-body);letter-spacing:0;color:#C9C9D2}
 html:not([data-skin="greek"]) .prog.lab .lnr small{text-align:center}
 html:not([data-skin="greek"]) .prog.lab .lnr.still{grid-template-rows:40px}
 /* clearly up or down: the same row, told louder */
@@ -43,7 +44,7 @@ html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius
 html:not([data-skin="greek"]) .prog.lab .lnt .far{top:2px;height:10px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:#F4F4F6;box-shadow:0 0 0 1.5px #17171B}
 /* the legend over the list: the band and the mark as they lie on the rails */
-html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;justify-content:space-between;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .lnkey span{display:flex;align-items:center;gap:7px}
 html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border-radius:4px;background:#474753}
 html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Progress, percentiles (pages/progress/percentile-rows.js): a small hill of stone in every row, all adults, on a ruler with 25, 50 and 75 over the list. The part you are ahead of lies in the light, up to the
+   Progress, percentiles (pages/progress/percentile-rows.js): a small hill of stone in every row, all adults, on a ruler with 25, 50 and 75 under the first. The part you are ahead of lies in the light, up to the
    solid mark of your last five rounds; the ring on the slope is your best. --hill is the outline, --rock the stone, --y how high the hill is at a mark. Listed by progress.css.
 */
 html:not([data-skin="greek"]) .prog.lab .hil{--hh:30px;position:relative;display:block;height:var(--hh);margin:0}
@@ -10,8 +10,8 @@ html:not([data-skin="greek"]) .prog.lab .nrow .hil::before{content:"";position:a
 html:not([data-skin="greek"]) .prog.lab .hlt{bottom:-5px;width:1px;height:4px;background:rgba(255,255,255,.45)}
 html:not([data-skin="greek"]) .prog.lab .hln{bottom:-1px;width:5px;height:calc(var(--hh)*var(--y) + 6px);margin-left:-2.5px;border-radius:2.5px;background:#FFF;box-shadow:0 0 0 1.5px #17171B}
 html:not([data-skin="greek"]) .prog.lab .hlr{box-sizing:border-box;bottom:calc(var(--hh)*var(--y) - 5.5px);width:11px;height:11px;margin-left:-5.5px;border:2px solid #F4F4F6;border-radius:50%;background:#17171B;box-shadow:0 0 0 1.5px #17171B}
-/* the ruler and the two marks */
-html:not([data-skin="greek"]) .prog.lab .nhd{display:grid;grid-template-columns:minmax(0,1fr) var(--sc) 28px;align-items:center;gap:12px;height:30px;margin-top:6px;font-size:13px;line-height:16px;color:var(--muted);border-bottom:1px solid var(--line)}
+/* the two marks, and the numbers under the first ruler */
+html:not([data-skin="greek"]) .prog.lab .nhd{display:grid;align-items:center;height:30px;margin-top:6px;font-size:13px;line-height:16px;color:var(--muted);border-bottom:1px solid var(--line)}
 html:not([data-skin="greek"]) .prog.lab .nky{display:flex;gap:18px}html:not([data-skin="greek"]) .prog.lab .nky span{display:flex;align-items:center;gap:7px}html:not([data-skin="greek"]) .prog.lab .nky i{position:static;flex:none;margin:0;box-shadow:none}html:not([data-skin="greek"]) .prog.lab .nky .hln{height:15px}
-html:not([data-skin="greek"]) .prog.lab .nhd .hil{height:16px}html:not([data-skin="greek"]) .prog.lab .nhd .hil b{position:absolute;translate:-50% 0;font-weight:400;font-feature-settings:"tnum"}
+html:not([data-skin="greek"]) .prog.lab .nrow.first button{padding:8px 0 12px}html:not([data-skin="greek"]) .prog.lab .hnm{position:absolute;left:0;right:0;top:calc(100% + 5px);height:14px}html:not([data-skin="greek"]) .prog.lab .hnm b{position:absolute;translate:-50% 0;font:400 12px/14px var(--f-body);font-feature-settings:"tnum";color:#C9C9D2}
 html:not([data-skin="greek"]) .prog.lab .hlr.on{z-index:1;background:#FFF;border-color:#17171B;box-shadow:0 0 0 2px #FFF;bottom:calc(var(--hh)*var(--y) + 1px)}
