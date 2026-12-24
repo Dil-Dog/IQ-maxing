@@ -1,9 +1,10 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket; a wrong pick is told what it fails. Odd one out: the five words hang from hooks and are the keys themselves; the odd one falls off its hook, the four that belong stay up.
-   Looks: themes/lab/screens/word-plates.css and word-rail.css. The link and the closing up: word-joins.js.
+   until your answer drops into its socket; a wrong pick is told what it fails. Odd one out: the five words hang from hooks and are the keys themselves; the four that belong snap together into one block, the odd one is left out.
+   Looks: themes/lab/screens/word-plates.css and word-rail.css. The link: word-joins.js; the block: word-block.js.
 */
 @include pages/games/word-logic/word-joins.js
+@include pages/games/word-logic/word-block.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
@@ -40,21 +41,19 @@ G({
       vbFitRoot = stage; vbFit(stage);
       SFX.p("verbal.deal", qi);
       if (vq) $$(".vp", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
-      $$("button", vo).forEach((el, k) => FX.a(el, [{ transform: "translateY(14px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, delay: 120 + k * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+      if (odd) wlDeal(vo); else $$("button", vo).forEach((el, k) => FX.a(el, [{ transform: "translateY(14px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, delay: 120 + k * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
       b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no || "Not quite", "bad"); }
-      // odd one out: what the four share, on each of them
-      if (odd) for (const k of $$("button", vo)) if (k !== b && k !== good) answerTab(k, cur.tag, "wlfit");
       if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
-      if (odd) wlDrop(vo, good, ok ? null : b);
+      if (odd) wlBlock(vo, good, ok ? null : b, cur.tag);
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
         const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
