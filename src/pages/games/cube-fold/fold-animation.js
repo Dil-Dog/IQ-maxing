@@ -63,7 +63,7 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
   const S = 40, ox = W * 20, oy = H * 20; // net svg units: 40 per cell, origin at the net's top-left
   const layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.setAttribute("class", "fold3d"); svg.appendChild(layer); svg.classList.add("folding");
   // the folded cube fills the display: its outline (and the face behind it) measured in edges, then the biggest edge that fits
-  const box = { width: svg.clientWidth, height: svg.clientHeight }, k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.42;
+  const box = { width: svg.clientWidth, height: svg.clientHeight }, k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.74;
   let x0 = -0.707, x1 = 0.707, y0 = -0.816, y1 = 0.816;
   if (apart) for (const m of marks) { const n = R(model[m].n), sx = (n[0] - n[2]) * 0.707, sy = (n[0] + n[2]) * 0.408 - n[1] * 0.816, g = 0.5 + GAP, w = n[1] ? 0.707 : 0.354, h = n[1] ? 0.408 : 0.612; x0 = Math.min(x0, sx * g - w); x1 = Math.max(x1, sx * g + w); y0 = Math.min(y0, sy * g - h); y1 = Math.max(y1, sy * g + h); }
   const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.96 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
@@ -84,11 +84,11 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
     const edge = f => marks.includes(f.i) ? `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="fmark"/>` : "";
     const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, dark: ((x, y) => Math.max(0, x) * 0.42 + Math.max(0, -x) * 0.2 + Math.max(0, y) * 0.06)((n[0] - c[0]) / sc, (n[1] - c[1]) / sc), depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
     layer.innerHTML = faces.map(f => {
-      const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : "bk"}"/>`;
+      const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : away && marks.includes(f.i) ? "bk out" : "bk"}"/>`;
       if (!f.front && !(away && marks.includes(f.i))) return poly;
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
       // the mark lies over the shade, so it keeps its own color on every side, as on the cubes below
-      return poly + `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/><g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${f.front ? "" : ` class="thru"`}>${model[f.i].g.s}</g>` + (f.front ? "" : edge(f));
+      return poly + `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/><g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g>` + (f.front ? "" : edge(f));
     }).join("") + faces.filter(f => f.front).map(edge).join(""); // the outlines last, whole, over every face
     if (el < TOTAL) requestAnimationFrame(frame);
   }

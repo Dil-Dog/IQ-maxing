@@ -1,13 +1,13 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket. Odd one out: the five words hang from hooks and are the keys themselves; the odd one falls off its hook, the four that belong stay up.
+   until your answer drops into its socket; a wrong pick is told what it fails. Odd one out: the five words hang from hooks and are the keys themselves; the odd one falls off its hook, the four that belong stay up.
    Looks: themes/lab/screens/word-plates.css and word-rail.css. The link and the closing up: word-joins.js.
 */
 @include pages/games/word-logic/word-joins.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
-  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2] };
+  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
 }));
 G({
   id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
@@ -45,7 +45,10 @@ G({
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, "Not quite", "bad"); } if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no || "Not quite", "bad"); }
+      // odd one out: what the four share, on each of them
+      if (odd) for (const k of $$("button", vo)) if (k !== b && k !== good) answerTab(k, cur.tag, "wlfit");
+      if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -57,7 +60,7 @@ G({
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
-      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", cur.why + ".");
+      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", (cur.why + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
     }
