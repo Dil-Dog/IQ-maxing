@@ -12,6 +12,7 @@ html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:0;padding:7px 0 0 12px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){position:relative;z-index:1;grid-area:1/1;font-size:min(27px,7.2cqw);line-height:33px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small.small,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{position:relative;z-index:1;grid-area:2/1;padding:0 0 0 1px;font-size:min(18px,4.6vw);line-height:22px;color:#EDEDF2}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>:is(b,b:not(#v)){font-size:min(25px,6.7cqw)}
 /* ---- the stand: each step has a top you look down on, an edge that catches the light, a front ---- */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{--cw:66px;--cp:84px;--cr:25px;position:absolute;inset:0;display:block;width:auto;height:auto;margin:0;padding:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="8"]{--cw:52px;--cp:56px;--cr:28px}

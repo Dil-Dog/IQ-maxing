@@ -67,7 +67,7 @@ G({
   mount(stage, ctx) {
     const n = +ctx.mode; const { reg, q } = genCrowns(n);
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
-    const st = new Array(n * n).fill(0); let start = 0, done = false;
+    const st = new Array(n * n).fill(0); let start = 0, done = false, turnId = 0;
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
     const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb), step = crownStep($(".lgline .cin", stage), n); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
@@ -76,22 +76,28 @@ G({
     const els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
-      const bad = new Set(), broken = new Set(); const rings = [];
+      const bad = new Set(), broken = new Set(); const marks = [];
       for (const a of crowns) for (const b of crowns) if (a < b) {
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); const near = Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1;
-          // every broken rule is marked once, on the first two crowns that break it: a line goes round the row, the column, the region they share, and a bar ties two that touch; the rest of the board goes darker
-          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); rings.push([k, x]); } });
+          // every broken rule is marked once, on the first two crowns that break it: a line goes round the row, the column, the region they share, or a bar ties two that touch
+          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); marks.push([k, x, a, b]); } });
         }
       }
       const why = crownWhy([...broken].sort());
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); }
-      cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = clashRing(n, rings);
+      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); }
+      cs.style.setProperty("--qp", crowns.length / n); 
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
-      const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);
-      if (crownStand.matches) { cue.foot("", 0); cue.rack("rules", 4, rule); } else { cue.foot("rules", 4, rule); cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]); }
+      step(n - crowns.length);
+      if (crownStand.matches) cue.foot("", 0); else cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]);
+      // one broken rule at a time is drawn on the board, and only its picture has the cross; the others follow, a second each, and the last one stays
+      const show = m => {
+        ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", !!m && (i === m[2] || i === m[3])));
+        (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]);
+      };
+      const id = ++turnId; marks.sort((a, b) => a[0] - b[0]); show(marks[0]); if (FX.ok()) marks.slice(1).forEach((m, k) => ctx.t(() => id === turnId && show(m), 1100 * (k + 1)));
       if (solved && !done) {
         done = true; const time = end(.5); cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done(time), 620);

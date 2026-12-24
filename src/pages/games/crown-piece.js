@@ -46,8 +46,8 @@ function crownsSink(cb, n, reg) {
     run(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], t, 240).finished.then(() => g.remove(), () => g.remove());
   });
 }
-// k = the broken rules, 0 to 3 as in CROWN_RULES: always one short line, two rules are both named
-const crownWhy = k => k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : k.length > 2 ? `${k.length} rules broken`
-  : k.includes(3) ? `${["Row", "Column", "Region"][k[0]]}, touching` : `${["Row", "Column"][k[0]]} and ${["", "column", "region"][k[1]]}`;
+// k = the broken rules, 0 to 3 as in CROWN_RULES, all named in one short line
+const crownWhy = k => { const w = k.map(x => ["row", "column", "region", k.length > 2 ? "apart" : "touching"][x]), t = k.length > 3 ? "all four rules" : k.length > 2 || k.includes(3) ? w.join(", ") : w.join(" and ");
+  return k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : t[0].toUpperCase() + t.slice(1); };
 const CROWN_RULES = [["Row", "000111000"], ["Column", "010010010"], ["Region", "110010011"], ["Apart", "222212222"]].map(([t, map]) =>
   `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small>${t}</small>`);
