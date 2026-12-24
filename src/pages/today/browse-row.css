@@ -1,18 +1,23 @@
 /* ABOUT THIS FILE
-   Today's Browse row: slow icon ticker and the dice key (labelled "Random" since v169).
+   Today's Browse row: all games, with three small things from them, and the dice key (labelled "Random" since v169).
 */
-/* v67: Browse row = slow icon ticker + dice key (random game) */
 .brx{display:flex;gap:8px;align-items:stretch}
 html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:56px}
 .brx .bt{display:grid;gap:2px;min-width:0;flex:1}
 .brx .bt b{font-weight:600;font-size:14px;color:var(--ink)}
 .brx .bt span{color:var(--muted);font-weight:400;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brx .ar{color:var(--muted);font-size:14px}
-.btick{flex:none;width:96px;height:30px;overflow:hidden;color:var(--ink);-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-.btick>span{display:flex;gap:10px;width:max-content;height:100%;align-items:center;animation:btick 60s linear infinite}
-.btick .gico{width:22px;height:22px;flex:none}
-.btick .gico.r{color:var(--red)}
-@keyframes btick{to{transform:translateX(-50%)}}
+/* three things from other games, standing side by side like the ones on the tiles above */
+html .brx .browse:has(.brthree){gap:4px;padding-inline:14px 9px}
+.brthree{flex:none;display:flex;gap:3px;height:42px;pointer-events:none}
+html:root .brthree .gart{width:40px;height:42px}
+html[data-theme="dark"]:not([data-skin="greek"]) .brthree .hart{filter:drop-shadow(-.5px -1px 0 rgba(214,224,250,.68))}
+/* the arrow in a disc, like the one on Up next */
+html:root .brthree+.ar{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17171B;color:#fff}html:root .brthree+.ar .arw{width:16px;height:16px}
+html[data-theme="dark"]:not([data-skin="greek"]) .brthree+.ar{background:#F4F4F6;color:#17171B}html[data-skin="greek"] .brthree+.ar{background:#1F5FB8}html[data-skin="greek"] .brthree+.ar .arw{stroke:#fff}
+@media (max-width:385px){.brthree .gart:last-child{display:none}}
+@media (max-width:345px){.brthree .gart:nth-child(2){display:none}}
+@media (max-height:700px){html:root .brthree,html:root .brthree .gart{height:36px}}
 .dkey{all:unset;cursor:pointer;flex:none;width:56px;min-height:56px;border-radius:var(--r-s,8px);border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;perspective:220px;box-sizing:border-box}
 .dkey{width:72px;grid-auto-rows:auto;align-content:center;gap:9px;padding:8px 0}
 .dkey .dlab{color:var(--muted);font-weight:400;font-size:12.5px;line-height:1}
@@ -30,5 +35,4 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .die>i:nth-child(5){transform:rotateX(90deg) translateZ(12px)}
 .die>i:nth-child(6){transform:rotateX(-90deg) translateZ(12px)}
 .die.roll{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
-@media (prefers-reduced-motion:reduce){.btick>span{animation:none!important}}
 

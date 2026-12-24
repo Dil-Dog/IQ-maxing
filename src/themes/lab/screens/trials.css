@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The bold look (v180): Trials. Trial 01 is a graphite plate led by the Creation hands; Start is the one red area. Listed by lists.css.
+   The bold look (v180): Trials. Trial 01 is led by the Creation hands, on their own plaster (trial-wall.css); Start is the one red area. Listed by lists.css.
    Both themes use this layout; Greek adds its own stone and colors in themes/greek/list-screens.css.
 */
 html:root .trp{grid-template-columns:minmax(0,1fr);gap:16px;max-width:640px}
@@ -30,11 +30,6 @@ html:root .trc .need li{display:grid;grid-template-columns:1fr auto;gap:7px;alig
 html:root .trc .need b{font-weight:700;font-variant-numeric:tabular-nums}
 html:root .trc .need em{font-style:normal;font-weight:400;color:var(--tile-muted)}
 html:root .trc .need i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(255,255,255,.16) 0)}
-/* Lab: the painting falls into shadow (multiplied, so the plaster stays warm and never turns gray) and the title stands on the last of it */
-html:not([data-skin="greek"]) .trc .gap{isolation:isolate}html[data-theme="dark"]:not([data-skin="greek"]) .trc .gap{--sink:58%}
-html:not([data-skin="greek"]) .trc .gap::after{content:"";position:absolute;inset:0;background:linear-gradient(#FFF 40%,#8A7C70 62%,#352C27 80%,#0B0A0B 95%);mix-blend-mode:multiply;pointer-events:none}
-html:not([data-skin="greek"]) .trc .gap::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent var(--sink,82%),var(--tile) 98%);pointer-events:none}
-html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
 @include themes/lab/screens/trial-wall.css
 /* the next trial: a second plate behind the first, showing its lower edge */
 html:root .trc{position:relative;z-index:1}
@@ -42,7 +37,6 @@ html:root .trghost{display:flex;align-items:center;gap:10px;box-sizing:border-bo
 html:root .trghost svg{width:16px;height:16px}
 html:root .trghost b{font-size:13px;line-height:20px;font-weight:800;color:inherit}
 html:root .trghost span{margin-left:auto;font:400 13px/20px var(--f-body,inherit);text-transform:none;color:inherit}
-html:not([data-skin="greek"]) .trc{box-shadow:0 2px 0 #000,0 6px 10px -2px rgba(0,0,0,.5)}
 html:not([data-skin="greek"]) .trghost{box-shadow:0 2px 0 #1B1B20,0 6px 10px -4px rgba(23,23,40,.4)}
 html[data-theme="dark"]:not([data-skin="greek"]) .trghost{background:#2B2B32}
 /* cleared: the six rounds that did it */

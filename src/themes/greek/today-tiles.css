@@ -6,7 +6,7 @@
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk>.gart{--hero-acc:#1F5FB8}
 /* to play: a high slab with a bright top edge, a thick front and a shadow on the page */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){--c-tile:#58B841;--c-hi:#C6F2B2;box-shadow:inset 0 3px 0 var(--c-hi),inset 0 -8px 0 var(--c-edge),0 4px 0 -1px rgba(24,40,20,.3),0 8px 7px -3px rgba(24,40,20,.45)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk:not(.done):nth-child(n){--c-tile:#58B841;--c-hi:#C6F2B2;box-shadow:inset 0 3px 0 var(--c-hi),inset 0 -8px 0 var(--c-edge),0 3px 0 #2A6419,0 7px 0 -1px rgba(24,40,20,.24),0 10px 8px -3px rgba(24,40,20,.45)!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x.six .pk:nth-child(n){box-shadow:inset 0 -5px 0 var(--c-edge),0 3px 3px -1px rgba(24,40,20,.34)!important}
 /* the object takes all the room above the words, in front of the key band, and is cut off by the slab's edges */
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart{flex:1 1 0;position:relative;box-sizing:border-box;width:calc(100% + 24px);min-height:0;height:auto;margin:-12px -12px 3px;overflow:hidden;pointer-events:none}
@@ -16,7 +16,7 @@ html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
 /* finished: the same bright green (Dylan's choice), but pressed in: a gold rim, the shade of its upper edge, no front. The object stays, small and in gold, as the crest in the opening of the laurel that holds today's score */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#fff;padding:9px 6px 9px!important;align-items:center;text-align:center;color:#fff!important;background:#4FAB3A!important;box-shadow:inset 0 0 0 2px #E3AE38,inset 0 3px 0 #A97416,inset 0 9px 0 #35801F,0 2px 0 var(--gk-lip,#FFFDF6)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#fff;padding:9px 6px 9px!important;align-items:center;text-align:center;color:#fff!important;background:#58B841!important;box-shadow:inset 0 0 0 2px #E3AE38,inset 0 3px 0 #A97416,inset 5px 0 0 -1px #479F31,inset -5px 0 0 -1px #479F31,inset 0 12px 0 #2F7A1B,0 2px 0 var(--gk-lip,#FFFDF6)!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.ok,.pcat){display:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:none!important;width:48px!important;height:34px!important;margin:3px 0 -10px!important;z-index:1;overflow:visible!important;filter:grayscale(1) contrast(.75) brightness(1.12) sepia(1) saturate(3.6) hue-rotate(-6deg) drop-shadow(0 1px 0 rgba(20,60,10,.55))}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart .hart{inset:0!important;width:100%!important;height:100%!important}
