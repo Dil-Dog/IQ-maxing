@@ -16,7 +16,7 @@ function raceBar(stage, g, st) {
       const [a, b] = line.dataset.clock.split(":"), at = b ? a * 60 + +b : parseFloat(a); // "0:42" or "12.3 s"
        if (el._at === at) return;
       if (at < el._at || !b) mark.style.transitionDuration = "0s"; el._at = at;
-      mark.style.transform = `translateX(${Math.min(1, at / best) * (drain ? -100 : 100)}%)`; el.classList.toggle("over", at > best);
+      mark.style.transform = `translateX(${Math.min(1, at / best) * (drain ? -100 : 100)}%)`; el.classList.toggle("over", at > best); el.classList.toggle("late", at > best * .85); /* the flag of Number Hunt then hangs to the left */
     };
     step(); new MutationObserver(step).observe(line, { attributes: true, attributeFilter: ["data-clock"] }); return null;
   }

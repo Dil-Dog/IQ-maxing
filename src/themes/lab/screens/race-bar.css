@@ -19,6 +19,9 @@ html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
 .racebar u::after{content:"";position:absolute;left:0;top:0;width:3px;height:12px;border-radius:1.5px;background:var(--ink)}
 .racebar.over u::after{opacity:.45}
+/* Number Hunt: the mark is a small flag that says "best", hanging from the bar; the counter below makes room for it */
+.racebar.bytime:has(~.hcount) s{inset:-4px 0 -18px}.racebar.bytime:has(~.hcount) u::before{content:"best";position:absolute;left:0;top:8px;padding:0 5px 1px;border-radius:0 0 4px 4px;background:var(--ink);color:var(--bg);font:700 12px/13px var(--f-body);letter-spacing:0}.racebar.bytime.late:has(~.hcount) u::before{left:auto;right:calc(100% - 3px)}
+html.lay-d[data-scr="game"] .racebar.bytime~.hcount{margin-top:10px}
 /* points: this bar stands in for the time bar, the clock above says the time */
 html.lay-d[data-scr="game"]:not([data-x]) #stage#stage:has(>.racebar)>.timerbar{display:none}
 }
