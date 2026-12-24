@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Chess Coach: drawing static boards and arrows, and the saved reviews. The advantage graph is in review-graph.js.
+   Chess Coach: drawing static boards and arrows, and the saved reviews. What the pieces do (moves, captures, checks) is in board-acts.js, listed at the end; the advantage graph is in review-graph.js.
 */
 // live helpers
 async function ccWhy(before, u, r, p0, opp, prev) { return ccBad(before, u, r, p0 ? { u: p0.best, pv: p0.pv, score: p0.score } : null, { poss: "your", Opp: opp, oppPoss: opp + "'s", prev }).t; }
@@ -20,7 +20,7 @@ function ccBoard(bd, game, flip, last, arrows, badge, selq) {
     const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
     html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}">${glyph}${bdg}${cf}${cr}</div>`;
   }
-  bd.innerHTML = html; ccArrows(bd, arrows || [], flip);
+  bd.innerHTML = html; ccArrows(bd, (arrows || []).concat(ccCheckArrows(game)), flip);
 }
 // thin arrows from beside the moving piece to the edge of the square it goes to, so no piece is hidden
 function ccArrows(bd, arrows, flip) {
@@ -33,20 +33,7 @@ function ccArrows(bd, arrows, flip) {
   }).join("");
   bd.insertAdjacentHTML("beforeend", `<svg class="mvarrow ccarrow" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`);
 }
-function ccMoveFx(bd, m, ctx, game) {
-  const a = bd.querySelector(`[data-sq="${m.from}"]`), b = bd.querySelector(`[data-sq="${m.to}"]`), pc = b && b.querySelector(".pc"); if (!a || !pc) return;
-  const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); SFX.p(m.captured ? "mate.capture" : "mate.move");
-  if (!ccNoSlide) FX.a(pc, [{ transform: `translate(${ra.left - rb.left}px,${ra.top - rb.top}px)` }, { transform: "none" }], { duration: 230, easing: "cubic-bezier(.3,.9,.3,1)" });
-  if (m.captured) ctx.t(() => { FX.ring(b, "var(--red)", 1.5, 480); FX.sparks(b, 6); }, 180);
-  if (game.in_checkmate()) {
-    SFX.p("mate.mate");
-    ctx.t(() => { const k = bd.querySelector(".pc.mated"), sq = k && k.parentElement; if (sq) { FX.wave($$(".sq", bd), sq, 30, FX.tint(FX.RED, 0.35), { duration: 520 }); FX.sparks(sq, 14); } }, 240);
-  } else if (game.in_check()) {
-    SFX.p("mate.check");
-    const k = bd.querySelector(".sq.chk"); if (k) FX.a(k, FX.tint(FX.RED, 0.5), { duration: 700, delay: 200 });
-  }
-}
 // review cache in this browser only (full text is cheap to rebuild)
 function ccRevCache(id) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); return all[id] && all[id].v === 11 ? all[id] : null; } catch (e) { return null; } }
 function ccRevSave(id, R) { try { const all = JSON.parse(localStorage.getItem("iqmax.ccrev") || "{}"); R.v = 11; all[id] = R; const ks = Object.keys(all).sort((a, b) => b - a); ks.slice(8).forEach(k => delete all[k]); localStorage.setItem("iqmax.ccrev", JSON.stringify(all)); } catch (e) {} }
-
+@include pages/games/chess-coach/board-acts.js

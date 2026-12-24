@@ -6,8 +6,9 @@
 html:not([data-x]) .ccover{align-items:flex-end;padding:0;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
 /* what the display covers steps away */
 html:not([data-x]) .cc-play:has(.ccover) :is(.ccpanel,.ccbtns,.ccbar.me){visibility:hidden}
-html:not([data-x]) .ccover .panel{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;margin:0;padding:20px 16px 18px;box-shadow:var(--disp-sh),0 0 0 8px var(--bg)!important;animation:ccrise .28s cubic-bezier(.2,.8,.2,1) both}
-html:not([data-x]) .ccover .eyebrow{font:500 13px/18px var(--f-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+html:not([data-x]) .ccover .panel{width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;margin:0;padding:20px 16px 18px;box-shadow:var(--plate-sh,var(--disp-sh)),0 0 0 8px var(--bg)!important;animation:ccrise .28s cubic-bezier(.2,.8,.2,1) both}
+/* why it ended always stands there (results-fit.css may drop small lines elsewhere) */
+html:not([data-x]) .ccover .eyebrow{display:block!important;font:500 13px/18px var(--f-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
 html:not([data-x]) .ccover .ccbig{font-size:30px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 html:not([data-x]) .rk .ccover .ccbig{font-size:22px}
 html:not([data-x]) .ccover p{margin:0;font-size:15px;line-height:1.4;color:var(--ink);text-align:left;text-wrap:pretty}
@@ -19,7 +20,7 @@ html:not([data-x]) .ccover .row{display:grid;grid-template-columns:1fr 1fr;gap:1
 html:not([data-x]) .ccover .row .btn{min-height:48px;margin:0;font-size:15px;width:100%}
 html:not([data-x]) .ccover .row :is(.pri,[data-o="next"]){grid-column:1/-1}
 html:not([data-x]) .ccover .row .pri{min-height:56px;font-size:17px}
-@media (min-height:830px) and (max-width:699px){html:not([data-x]) .cc-play:not(.rk) .ccover .panel{gap:12px;padding:24px 16px 20px}}
+@media (min-height:830px) and (max-width:699px){html:not([data-x]) .cc-play:not(.rk) .ccover .panel{gap:8px;padding:16px}html:not([data-x]) .cc-play:not(.rk) .ccover .ccbig{font-size:26px}}
 @keyframes ccrise{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){html:not([data-x]) .ccover .panel{animation:none}}
 /* a short phone: every word stays, the keys stand in one row, and the display ends below the board */

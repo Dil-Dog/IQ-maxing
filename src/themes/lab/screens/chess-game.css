@@ -27,7 +27,7 @@ html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .ccav.me{background:ra
 /* ---- the coach's display: helmet and words above, the score sheet under them ---- */
 html:not([data-skin="greek"]) .cc-play .ccpanel{padding:0 16px}
 html:not([data-skin="greek"]) .cc-play .ccoach.alert .ccface .eyes path{fill:#FF7A70}
-html:not([data-skin="greek"]) .cc-play .ccpanel:has(.alert){box-shadow:var(--disp-sh),inset 0 0 0 2px var(--bad)!important}
+html:not([data-skin="greek"]) .cc-play .ccpanel:has(.alert){box-shadow:var(--plate-sh),inset 0 0 0 2px var(--bad)!important}
 html:not([data-skin="greek"]) .cc-play .ccoach p:empty::before{color:var(--muted)}
 html:not([data-skin="greek"]) .cc-play .ccmoves{font:500 15px/24px var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
 html:not([data-skin="greek"]) .cc-play .ccmoves .now{justify-self:start;font-weight:700;background:var(--ink);color:#17171B;border-radius:4px;padding:0 6px;margin:0}

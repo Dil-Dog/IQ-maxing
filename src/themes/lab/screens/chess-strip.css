@@ -1,30 +1,33 @@
 /* ABOUT THIS FILE
-   A Chess Coach game on a tall phone, both looks: what the coach says is a slim strip (helmet, words, speaker), and the moves stand on the page over it, so the
-   board is the heaviest thing on the screen; it keeps the page's margin on both sides, with the advantage bar in the left one. When he has more to say (coach-words.js) the strip grows up over the line of moves, and at his longest into the
-   room round your name. Everything he can take is counted in the page from the start, so the board never moves.
-   --strip: the strip, --mvl: the line of moves with its gap. Shorter phones: play-screen.css. Listed by chess.css.
+   A Chess Coach game on a tall phone, both looks. The board is as wide as the page and the heaviest thing on it; the two players are slim rows with small portraits, and every
+   pixel that is left belongs to the coach's box (helmet, words, speaker). Nobody has moved yet: he has the whole room between your name and the keys. From the first
+   move on, the line of moves stands on the page over his box. When he has more to say (coach-words.js) the words get smaller, then the line of moves gives him its room; only a
+   question may cover the keys. The board never moves. --barh: a player's row, --mvl: the line of moves with its gap. Shorter phones: play-screen.css. Listed by chess.css.
 */
 @media (max-width:699px) and (min-height:800px){
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play{--side:32px;--strip:84px;--mvl:30px;--rest:402px;--hh:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--bar:calc((var(--hh) - var(--bw) - 304px)/2);--av:clamp(40px,var(--bar) - 18px,72px);--up:clamp(0px,var(--bar) - 46px,40px);--pg-ink:var(--ink);--pg-mut:var(--muted)}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play.rk{--rest:402px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbwrap.ccbwrap{margin:0 0 0 -14px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel{position:relative;flex:0 0 var(--strip);margin-top:var(--mvl)}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.nomv{flex-basis:calc(var(--strip) + var(--mvl));margin-top:0}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t1:not(.ovk){flex-basis:calc(var(--strip) + var(--mvl) + var(--up));margin-top:calc(-1*var(--up));z-index:1}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ovk{flex-basis:calc(var(--strip) + var(--mvl) + 74px);margin:0 0 -74px;z-index:1}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ovk.t2{flex-basis:calc(var(--strip) + var(--mvl) + var(--up) + 74px);margin-top:calc(-1*var(--up))}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.me:has(~:is(.t1:not(.ovk),.t2)){--av:44px;padding-bottom:var(--up)!important;box-sizing:border-box}
-/* his strip in Lab: one plain dark plate, so the helmet and the words are all there is */
-html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ccopenw){padding:0 14px 0 12px;background:linear-gradient(#2A2A31,#17171B)!important}html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ccopenw,:has(.alert)){box-shadow:var(--ink-sh)!important}
-/* the words: a short line is large, a longer one smaller, before the strip has to grow */
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert){padding:8px 0;gap:8px;align-items:center;border:0!important}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert) .ctxt{align-self:center;padding-right:26px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t2) .ccoach:not(.alert) .ccoach-av{width:66px;height:68px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t2 .ccoach:not(.alert) .ccoach-av{width:44px;height:50px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short:not(.alert) p{font-size:22px;line-height:27px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short,.alert) p{font-size:17px;line-height:22px;letter-spacing:0}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play{--mvl:24px;--rest:382px;--hh:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--barh:clamp(44px,(var(--hh) - var(--bw) - 291px)*.5,56px);--av:clamp(38px,var(--barh) - 8px,44px);--pg-ink:var(--ink);--pg-mut:var(--muted);gap:clamp(6px,(var(--hh) - 740px)*.1,10px)}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar.ccbar{flex:0 0 var(--barh);min-height:0;padding:0}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel{position:relative;flex:1 1 0;min-height:0;max-height:260px;margin:var(--mvl) 0 0;transition:none}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel:is(.nomv,:has(.ccmoves.none)){margin-top:0}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.ccpanel.ovk{margin-bottom:-74px;z-index:1}
+html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ccopenw){padding:0 14px 0 12px}
+/* the words: a short line is large, a longer one smaller */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert){padding:8px 0;gap:12px;align-items:center;border:0!important}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach:not(.alert) .ctxt{align-self:center;padding-right:26px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t2) .ccoach:not(.alert) .ccoach-av{width:76px;height:80px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t2 .ccoach:not(.alert) .ccoach-av{width:44px;height:50px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.lead:not(.alert) .ccoach-av{width:104px;height:108px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short:not(.alert) p{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccoach.short.lead:not(.alert) p{font-size:26px;line-height:32px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short) p{font-size:18px;line-height:24px;letter-spacing:0}
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t1:not(.t2) .ccoach:not(.short) p{font-size:16px;line-height:21px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel.t2 .ccoach p{font-size:15px;line-height:20px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv,.ovk) .vtgl{top:calc(50% - 22px)}
-/* the moves, on the page: their line is empty until the first one, its room is kept */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv,.ovk) .ccoach:not(.alert)~.vtgl,html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv,.ovk) .ccoach:not(.alert) .vtgl{top:calc(50% - 22px)}
+/* the moves, on the page over his box */
 html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv) .ccmoves.ccmoves{position:absolute;left:0;right:0;bottom:calc(100% + 6px);box-sizing:border-box;height:24px;margin:0;padding:0 2px;--ink:var(--pg-ink);--muted:var(--pg-mut);color:var(--ink);font-size:15px}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv) .ccmoves.none{visibility:hidden}
-html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccmoves .now{color:var(--bg)}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.nomv) .ccmoves.none{display:none}
+html:not([data-skin="greek"]).lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel .ccmoves .now{color:var(--bg)}
+/* your row begins under the slab's side, and what the players took keeps inside their rows */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbwrap.ccbwrap{margin-bottom:5px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccbar .capt{--cp:clamp(20px,var(--barh)*.44,28px)}
+/* the result closes up on a phone that loses height to its bars, so the last row of the board stays in view */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play:not(.rk) .ccover .panel{gap:clamp(3px,(var(--hh) - 740px)*.08,8px);padding-block:clamp(10px,(var(--hh) - 740px)*.15,16px)}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccover .row .pri{min-height:clamp(48px,var(--hh) - 720px,56px)}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .cckings{height:clamp(84px,var(--hh)*.22 - 83px,104px)}
+/* "Hold on" closes up a little, so four lines and the two answers fit without covering the keys */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ovk) .ccoach.alert{padding:10px 0 8px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o):not(#p) .cc-play .ccpanel:not(.ovk,.t1,.t2) .ccoach.alert p{line-height:22px}
 }
