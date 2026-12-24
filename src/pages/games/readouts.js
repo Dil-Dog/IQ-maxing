@@ -10,10 +10,11 @@ function roundClock(stage, left, total) {
   if (bar) { bar.style.width = (left / total * 100) + "%"; bar.parentNode.classList.toggle("last", left <= 10); }
   if (line) line.classList.toggle("last", left <= 10); // the last ten seconds turn red
 }
-// a game whose best is a time shows that time counting up, first on the line. secs() = the seconds so far, with any penalty
+// a game whose best is a time shows that time counting up, first on the line. secs() = the seconds so far, with any penalty.
+// The function it gives back stops the clock: end(wait) freezes it on the time that is saved wait seconds later, and returns that time, so the clock never runs on over a finished board
 function runClock(stage, ctx, secs) {
-  const line = $(".status", stage), show = () => line.dataset.clock = fmtTime(Math.floor(secs()));
-  show(); ctx.iv(show, 250); return show;
+  let last = null; const line = $(".status", stage), show = () => line.dataset.clock = fmtTime(last ?? Math.floor(secs()));
+  show(); ctx.iv(show, 250); return wait => { last = secs() + wait; show(); return last; };
 }
 // The stage: the dark display above a board. One small line, one big value, and a row at its foot that fills as the round goes on.
 // cue(small, big, "good" or "bad") sets the words: a number shows huge, words a step smaller.

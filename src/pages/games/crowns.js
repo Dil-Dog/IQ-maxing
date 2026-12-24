@@ -71,7 +71,7 @@ G({
     stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
     const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb), step = crownStep($(".lgline .cin", stage), n); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
-    runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
+    const end = runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
     const els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
@@ -93,8 +93,8 @@ G({
       const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);
       if (crownStand.matches) { cue.foot("", 0); cue.rack("rules", 4, rule); } else { cue.foot("rules", 4, rule); cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]); }
       if (solved && !done) {
-        done = true; cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
-        ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
+        done = true; const time = end(.5); cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
+        ctx.t(() => ctx.done(time), 500);
       }
     }
     const crFx = (i, el) => {

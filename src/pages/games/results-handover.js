@@ -16,7 +16,7 @@ function handOver(stage, show) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); return; }
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
-      const s = dial.offsetWidth * .72 / Math.hypot(board.offsetWidth, board.offsetHeight), there = `translate(${X - x}px,${Y - y}px) scale(${s})`;
+      const s = dial.offsetWidth * .62 / Math.hypot(board.offsetWidth, board.offsetHeight), there = `translate(${X - x}px,${Y - y}px) scale(${s})`;
       [...old.children].forEach(e => e !== board && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       FX.a(board, [{ transform: "none" }, { transform: there }], { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" });
       const end = FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }), off = () => old.remove();
