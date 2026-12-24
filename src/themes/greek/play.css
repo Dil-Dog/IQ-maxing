@@ -40,4 +40,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @include themes/greek/play-daylight.css
 @include themes/greek/play-rooms.css
 @include themes/greek/play-landscape.css
+@include themes/greek/play-one-light.css
 @include themes/greek/how-to.css
