@@ -23,7 +23,7 @@ G({
     const turn = on => { input = on; qg.classList.toggle("yours", on); };
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
-      cells.forEach(c => { c.classList.remove("lit", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
+      cells.forEach(c => { c.classList.remove("lit", "bad", "won"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; turn(false);
       qs.innerHTML = tries ? `<b>${len} squares</b> · second try` : `<b>${len} squares</b><span class="cq"> · watch</span>`; say("Remember the order", "Watch", 0, "egshow"); qs.className = "status";
       const w = 600, on = 500, ioi = 1000; playing = true;
@@ -47,7 +47,8 @@ G({
         if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
         else ctx.t(round, after);
         return; }
-      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · Correct</span>`; qs.className = "status good"; say(len < 9 ? `Next: ${len + 1} squares` : "The longest there is", "Correct", len, "good"); ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
+      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · Correct</span>`; qs.className = "status good"; say(len < 9 ? `Next: ${len + 1} squares` : "The longest there is", "Correct", len, "good"); cells.forEach(c => c.classList.remove("lit", "ember")); seq.forEach(k => cells[k].classList.add("won")); // the whole pattern stands in green
+        ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
         if (len >= 9) { ctx.t(() => ctx.done(9, "All 9 squares: the longest possible span"), 900); return; }
         len++; ctx.t(round, 700); }
     };
