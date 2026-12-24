@@ -1,13 +1,14 @@
 /* ABOUT THIS FILE
    Unscramble: anagrams. Heavy letters lie loose on a bench; the ones you tap go up, lit, into the sockets of a big sign. A right word lights the whole
    sign green, then goes up on the wall as a small sign of its own, and the room gets a little brighter. After a wrong word the letters drop back to the bench. A letter Hint gave you, and a word you skipped, are outlines only.
-   Its part: sign-letters.js (cuts each letter to its place). Looks: themes/lab/screens/sign.css, Greek: themes/greek/play-architrave.css.
+   Its parts: sign-letters.js (cuts each letter to its place), sign-fall.js (the way down after a wrong word). Looks: themes/lab/screens/sign.css, Greek: themes/greek/play-architrave.css.
 */
 /* ---------- Unscramble (anagrams) ---------- */
 // other real words made from the same letters as a word in the list: typing one of these also counts
 const ALT_WORDS = "hater bowel tones onset enlist tinsel inlets ranged gander hatred dearth master tamers prides melon sliver livers ramble hornet foster softer lanced cleats platen finder aligns latent cleric nicest raptor storey impure battle timbre mentors allergy wreathe rested theatre rancho twiner laciest largely regally thicken bolster selves deters donator archon ambler addles larded onager lasing latices prised spired cutlers whereat thereat tandoor bolters odorant gracile flacon incest".split(" ");
 const WORDS = "planet garden silver bridge candle forest window market rocket castle pencil butter dragon throne marble mirror jungle saddle puzzle quartz anchor violin carpet orange lemon pirate spider winter summer autumn spring desert island valley harbor engine stream thread cotton velvet copper bronze timber meadow canyon glacier volcano thunder lantern compass captain fortune journey kingdom library monster network picture station theater victory weather balance blanket cabinet chicken crystal diamond eclipse feather gallery harvest insight justice kitchen lobster machine nucleus orchard pattern quarter rainbow shelter tornado uniform vampire whisper airport beneath biscuit cluster dolphin elastic falcon garlic hammer insect jacket kettle ladder magnet napkin oyster parrot rabbit saddle tablet umpire vessel walnut yellow zipper archer branch circle danger empire flight guitar honest invent jigsaw kidney legend mosaic narrow object palace quiver remedy sketch talent unlock vortex wisdom yogurt zenith signal friend listen silent stone notes heart earth night thing below elbow ocean canoe".split(" ");
 @include pages/games/sign-letters.js
+@include pages/games/sign-fall.js
 G({
   id: "anagram", name: "Unscramble", cat: "verbal", dir: "hi",
   room: () => document.documentElement.dataset.skin !== "greek", // in Lab the page is dark while you play: the sign hangs on it
@@ -43,16 +44,17 @@ G({
       const w = ua.value, keep = told >= 0 && w.toLowerCase().startsWith(cur.slice(0, told + 1)) ? told + 1 : 0, at = [...sl.children].map(el => el.getBoundingClientRect()), was = from.slice();
       missed = w; ua.value = w.slice(0, keep); mark(); if (!FX.ok()) return;
       const s = parseFloat(getComputedStyle(sl).fontSize) / parseFloat(getComputedStyle(ul).getPropertyValue("--l"));
-      was.slice(keep).forEach((i, k) => { const key = ul.children[i], a = at[k + keep]; if (!key || !a) return; const b = key.getBoundingClientRect();
-        const x = a.left + a.width / 2 - b.left - b.width / 2, y = a.top + a.height / 2 - b.top - b.height / 2, wait = k * 38, l = key.firstElementChild.cloneNode(true);
-        key.classList.add("land"); l.className = "hot"; l.style.setProperty("--hot", wait + "ms"); key.append(l); // its print lies on the bench until it is there
-        ctx.t(() => landed(key, l), wait + 230);
-        // straight down out of its socket first, then over to its place
-        FX.a(l, [{ translate: `${x}px ${y}px`, scale: `${Math.min(s, (a.width - 2) / key.firstElementChild.getBoundingClientRect().width)} ${s}`, easing: "cubic-bezier(.5,0,.9,.7)" }, { translate: `${x * .8}px ${y * .4}px`, scale: s + (1 - s) * .35, offset: .5, easing: "cubic-bezier(.2,.4,.5,1)" }, { translate: "0 4px", scale: 1, offset: .84 }, { translate: "0 0", scale: 1 }], { duration: 230, easing: "linear", delay: wait, fill: "backwards" }); });
+      const jobs = was.slice(keep).map((i, k) => { const key = ul.children[i], a = at[k + keep]; if (!key || !a) return null; const b = key.getBoundingClientRect(), l = key.firstElementChild.cloneNode(true);
+        key.classList.add("land"); l.className = "hot"; key.append(l); // its print lies on the bench until it is there
+        return { key, l, a, b, x: a.left + a.width / 2 - b.left - b.width / 2, y: a.top + a.height / 2 - b.top - b.height / 2, sx: Math.min(s, (a.width - 2) / key.firstElementChild.getBoundingClientRect().width), s }; }).filter(Boolean);
+      signFall(jobs).forEach(({ key, l, wait, frames }) => { l.style.setProperty("--hot", wait + "ms"); ctx.t(() => landed(key, l), wait + SIGN_FALL); FX.a(l, frames, { duration: SIGN_FALL, easing: "linear", delay: wait, fill: "backwards" }); });
     };
-    const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); };
-    const drop = () => { const w = ua.value; if (FX.ok()) ctx.t(() => { if (sg.dataset.is === "bad") FX.a(sl.firstElementChild && sl, [{ opacity: 1 }, { opacity: .6, offset: .4 }, { opacity: 1 }], { duration: 110, easing: "linear" }); }, 90);
-      ctx.t(() => { if (sg.dataset.is === "bad" && ua.value === w) clear(); }, FX.ok() ? 200 : 700); };
+    // the last letter is down: the verdict goes with it, unless a new try has its own to say
+    const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); if (!$(".hot", ul) && sg.dataset.is === "" && ue.classList.contains("no")) ask(); };
+    // before they come off, the sign flickers like a tube that fails: two short dips, 120 ms
+    const drop = () => { const w = ua.value, still = () => sg.dataset.is === "bad" && ua.value === w, dips = [{ opacity: 1 }, { opacity: .25, offset: .2 }, { opacity: 1, offset: .42 }, { opacity: .12, offset: .7 }, { opacity: .8, offset: .85 }, { opacity: .5 }];
+      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach(el => FX.a(el, dips, { duration: 120, easing: "linear" })); }, 90);
+      ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? 210 : 700); };
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
     // a tap on a letter on the sign takes it down again
