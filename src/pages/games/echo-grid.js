@@ -15,17 +15,17 @@ G({
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}<i class="egbed" aria-hidden="true"></i><i class="egfloor" aria-hidden="true"></i></div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
-    // the stage, with nine places for lamps (the longest pattern) and one lamp in use for each square of this one: on = how many have shown or been tapped. It never says which squares
-    const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : j < on ? "on" : ""); };
+    // the stage, with nine places for lamps (the longest pattern) and one numbered lamp in use for each step of this one: on = how many have shown or been tapped. It never says which squares
+    const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : [j < on ? "on" : "", String(j + 1)]); };
     // on your turn the squares rise and turn into keys
     const turn = on => { input = on; qg.classList.toggle("yours", on); };
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
       cells.forEach(c => { c.classList.remove("lit", "miss", "bad"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; turn(false);
-      qs.innerHTML = tries ? `<b>${len} squares</b> · second try` : `<b>${len} squares</b><span class="cq"> · watch</span>`; say("Remember the order", "Watch", 0); qs.className = "status";
+      qs.innerHTML = tries ? `<b>${len} squares</b> · second try` : `<b>${len} squares</b><span class="cq"> · watch</span>`; say("Remember the order", "Watch", 0, "egshow"); qs.className = "status";
       const w = 600, on = 500, ioi = 1000; playing = true;
-      seq.forEach((k, j) => { at(() => { say("Remember the order", "Watch", j + 1); cells[k].classList.add("lit"); SFX.p("sequence.note", k); }, w + j * ioi); at(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
+      seq.forEach((k, j) => { at(() => { say("Remember the order", "Watch", j + 1, "egshow"); cells[k].classList.add("lit"); SFX.p("sequence.note", k); }, w + j * ioi); at(() => cells[k].classList.remove("lit"), w + j * ioi + on); });
       at(() => { turn(true); playing = false; qs.innerHTML = `<b>${len} squares</b><span class="cq"> · your turn</span>`; say("Same order", "Your turn", 0); }, w + (len - 1) * ioi + on);
     }
     // the app went to the background while the squares were flashing: show a new pattern for the same try
@@ -45,7 +45,7 @@ G({
         if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
         else ctx.t(round, after);
         return; }
-      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · Correct</span>`; qs.className = "status good"; say("Same order", "Correct", len, "good"); ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
+      pos++; say("Same order", "Your turn", pos); if (pos === seq.length) { input = false; best = len; tries = 0; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · Correct</span>`; qs.className = "status good"; say(len < 9 ? `Next: ${len + 1} squares` : "The longest there is", "Correct", len, "good"); ctx.t(() => SFX.p("sequence.ok"), 160); FX.wave(cells, b, 40, FX.tint(FX.GOOD, 0.45));
         if (len >= 9) { ctx.t(() => ctx.done(9, "All 9 squares: the longest possible span"), 900); return; }
         len++; ctx.t(round, 700); }
     };

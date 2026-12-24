@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    N-Back and Echo Grid: the nine squares are built into one graphite deck with a thick front edge, standing in the dark room (dark-room.css) as wide
    as the boards of the logic games. The plates behind N-Back's: nback-lamps.css. Echo Grid's deck is a machine of its own in Lab (echo-case.css); in Greek it stands alone, its words
-   and one lamp for each square of the pattern right above it as one group, in the middle of the screen. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
+   and the lamps for the steps of the pattern (echo-steps.css) right above it as one group, in the middle of the screen. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
 */
 html{--deck:linear-gradient(#36363F,#26262D);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.24),0 10px 0 #16161B,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7);--trk:rgba(0,0,0,.42);--trk-sh:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.14)}
 html[data-theme="dark"]{--deck:linear-gradient(#2B2B33,#1E1E24);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.22),0 10px 0 #121216,0 11px 0 #000}
@@ -19,8 +19,8 @@ html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{margin:20px auto auto}
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{margin:0;justify-self:end;justify-content:flex-end;align-items:center;gap:var(--lg,8px)}
 }
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.off{display:none}
-@media (max-width:699px) and (min-height:621px) and (max-height:779px){html{--lg:6px}}
 @media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:min(62px,15.6vw);line-height:60px}}
 @include themes/lab/screens/lamp-light.css
 @include themes/lab/screens/echo-light.css
 @include themes/lab/screens/echo-case.css
+@include themes/lab/screens/echo-steps.css
