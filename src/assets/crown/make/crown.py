@@ -6,8 +6,8 @@
 import sys, numpy as np
 from PIL import Image, ImageFilter
 OUT, N, S = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 960, 240
-W, PITCH, MID = 31.8, np.radians(17), 9.5                       # units across the picture, how far you look down, the height in its middle
-R, LEAN, LOW, HIGH = 8.6, .2, 7.0, 16.0                         # foot radius, how much it widens, the valleys, the points
+W, PITCH, MID = 31.4, np.radians(17), 10.9                       # units across the picture, how far you look down, the height in its middle
+R, LEAN, LOW, HIGH = 8.9, .13, 8.2, 19.0                         # foot radius, how much it widens, the valleys, the points
 sm = lambda a, b, k: np.minimum(a, b) - np.maximum(k - np.abs(a - b), 0) ** 2 / (4 * k)
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 nz = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
@@ -19,8 +19,8 @@ def solid(p):
     x, y, z = p[..., 0], p[..., 1], p[..., 2]; r = np.hypot(x, z); a = np.arctan2(x, z)
     t = np.abs((a / STEP + .5) % 1 - .5) * 2                     # 0 at a point, 1 in the valley between two
     top = LOW + (HIGH - LOW) * (1 - t) ** 1.55
-    wall = R + LEAN * np.maximum(y, 0) + .01 * np.maximum(y, 0) ** 2
-    shell = np.abs(r - wall) - .72 + .14 * ss(4, HIGH, y)
+    wall = R + LEAN * np.maximum(y, 0) + .0065 * np.maximum(y, 0) ** 2
+    shell = np.abs(r - wall) - .8 + .14 * ss(4, HIGH, y)
     k = .3; cut = (y - top) * .62; shell = -sm(-shell, -cut, k); shell = -sm(-shell, y, k)
     rib = np.hypot((r - wall - .42) * 1.0, (y - top + .55) * .62) - .34   # a fine raised line follows the edge
     shell = sm(shell, np.where(y > 3, rib, 9), .25)
@@ -31,7 +31,7 @@ def solid(p):
         s = 2 * np.pi / n; b = (a - at + s / 2) % s - s / 2
         return np.sqrt((r * np.sin(b)) ** 2 + (r * np.cos(b) - rad) ** 2 + (y - h) ** 2) - size
     gem = np.minimum(beads(0, 2.05, R + 1.3, .98, 5), beads(STEP / 2, 2.05, R + 1.3, .62, 5))
-    balls = np.minimum(beads(0, HIGH + .75, R + LEAN * HIGH + 2.3, 1.9, 5), 99)
+    balls = np.minimum(beads(0, HIGH + .75, R + LEAN * HIGH + 2.25, 2.15, 5), 99)
     body = sm(shell, balls, .5)
     d = np.stack([body, band, gem], -1); i = d.argmin(-1)
     i = np.where((i == 0) & (balls < shell), 2, i)
@@ -64,16 +64,16 @@ def room(d):                                                     # what polished
 def paint(kind):
     env = sum(room(nz(refl + j)) for j in np.array([[0, 0, 0], [.16, 0, 0], [-.16, 0, 0], [0, .16, 0], [0, -.16, 0], [0, 0, .16], [0, 0, -.16]])) / 7
     env = env * np.where(block, .28, 1); inside = ss(.2, -.5, (n[:, 0] * p[:, 0] + n[:, 2] * p[:, 2]) / np.hypot(p[:, 0], p[:, 2]))
-    silver = (.03 + .24 * amb + .3 * key + env * (.62 + .3 * fr) * (.35 + .65 * amb)) * (1 - .42 * inside)
-    lum, col = silver * 1.02, np.tile([.965, .98, 1.035], (len(p), 1))
+    silver = (.03 + .24 * amb + .3 * key + env * (.62 + .3 * fr) * (.35 + .65 * amb)) * (1 - .62 * inside)
+    lum = silver * 1.02; lum = lum * (.7 + .46 * ss(.1, .9, lum)); col = np.tile([.965, .98, 1.035], (len(p), 1))
     if kind == "marble":
-        lum = (.16 + .52 * amb + .42 * key + .07 * env) * (1 - .22 * inside); col = np.tile([1.02, .965, .87], (len(p), 1))
+        lum = (.16 + .52 * amb + .42 * key + .07 * env) * (1 - .45 * inside); col = np.tile([1.02, .965, .87], (len(p), 1))
         gold = part > 0; lum = np.where(gold, .1 + silver * .95, lum); col[gold] = [1.05, .74, .32]
     v = lum[:, None] * col; v = v / (1 + np.maximum(v - .6, 0) * .55)
     im = np.zeros((N * N, 4)); im[idx, :3] = 255 * np.clip(v, 0, 1) ** (1 / 2.2); im[idx, 3] = 255; im = im.reshape(N, N, 4)
     edge, ec = Image.fromarray(im[..., 3].astype(np.uint8)), np.array([22, 22, 32] if kind == "silver" else [44, 26, 16])
-    for _ in range(int(N * .009)): edge = edge.filter(ImageFilter.MaxFilter(3))
+    for _ in range(int(N * .0125)): edge = edge.filter(ImageFilter.MaxFilter(3))
     k = np.asarray(edge.filter(ImageFilter.GaussianBlur(1.4))) / 255 * .92; A = im[..., 3:] / 255; al = np.maximum(A[..., 0], k)[..., None]
     pre = np.dstack([(im[..., :3] * A + ec * (1 - A)) * al, al * 255]); f = N // S; pre = pre.reshape(S, f, S, f, 4).mean((1, 3)); al = pre[..., 3:] / 255
-    Image.fromarray(np.dstack([pre[..., :3] / np.maximum(al, 1e-4), pre[..., 3:]]).clip(0, 255).round().astype(np.uint8), "RGBA").crop((0, 24, S, 214)).save(f"{OUT}/{kind}.webp", quality=84, alpha_quality=90, method=6)
+    Image.fromarray(np.dstack([pre[..., :3] / np.maximum(al, 1e-4), pre[..., 3:]]).clip(0, 255).round().astype(np.uint8), "RGBA").crop((0, 10, S, 228)).save(f"{OUT}/{kind}.webp", quality=84, alpha_quality=90, method=6)
 for kind in ("silver", "marble"): paint(kind)

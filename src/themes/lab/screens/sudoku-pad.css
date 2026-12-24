@@ -5,13 +5,15 @@
 */
 @media (max-width:699px){
 .stage>.pad{--lay:3px;--st-a:#D3D3DC;--st-b:#7B7B88;--st-bed:rgba(0,0,0,.34)}
-html[data-theme="dark"] .stage>.pad{--st-a:#74747F;--st-b:#1B1B20;--st-bed:#000}
+html[data-theme="dark"] .stage>.pad{--st-a:#666671;--st-b:#1B1B20;--st-bed:#000}
 html[data-skin="greek"] .stage>.pad{--st-a:#D3C9B4;--st-b:#85785F;--st-bed:#0B0C0F}
 html[data-skin="greek"][data-theme="dark"] .stage>.pad{--st-a:#6E655A;--st-b:#1C1815}
 /* the seat of a stack; what is left of it shows under the last tiles */
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 calc(9*var(--lay));background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
 /* the key itself, on top */
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(9*var(--lay));border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
+/* in the dark the tops are clearly the lightest thing in the frame, with one crisp line of light along the upper edge */
+html[data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{background:linear-gradient(#72727E,#656571);box-shadow:inset 0 1.5px 0 #C2C2CD,inset 0 -1.5px 0 #4C4C57}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{box-shadow:inset 0 2px 0 #6B645A,inset 0 -2px 0 #37322D}
 /* the tiles under it, one edge each */
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - 9*var(--lay) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}
