@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Mate Finder, what lies in the case under the board. mateMoves(): a row of squares, light for your moves and dark for the answers; the piece that was played
-   stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there (in a mate in three a small pale pawn of that color), so it never tells more than "mate in 2" does.
+   stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there, so it never tells more than "mate in 2" does.
    mateRun(): the row of Puzzle Rush, three large places: the last two puzzles of this run and the next one. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
 */
 // puts the line at the top of the rail. show(played, n, now, bad): played = the moves so far as chess.js gives them, n = mate in how many,
@@ -8,12 +8,13 @@
 function mateMoves(rail) {
   const el = document.createElement("div"); el.className = "mtplies"; el.innerHTML = `<div class="mtrow"></div>`; rail.prepend(el); const row = $(".mtrow", el);
   return (played, n, now, bad, side) => {
-    const N = 2 * n - 1; el.dataset.n = n; while (row.children.length > N) row.lastChild.remove(); while (row.children.length < N) row.append(document.createElement("i"));
+    const N = 2 * n - 1; el.dataset.n = n; rail.style.setProperty("--part", Math.min(1, played.length / N)); // how much of the line is filled (mate-again.css)
+    while (row.children.length > N) row.lastChild.remove(); while (row.children.length < N) row.append(document.createElement("i"));
     [...row.children].forEach((i, k) => {
       const m = played[k], word = m && m.san.replace(/^[KQRBN]/, "");
       const cls = [k % 2 ? "re" : "you", m ? "in" : "", m && m.color === "b" ? "bk" : "", k === now ? "now" : "", k === bad ? "bad" : "", m && /#/.test(m.san) ? "won" : "", m && word.length > 4 ? "long" : ""].filter(Boolean).join(" ");
-      const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : N === 5 && k % 2 ? `<svg class="who" viewBox="0 0 45 45" role="img" aria-label="${side === "w" ? "Black" : "White"} answers">${PSVG[(side === "w" ? "b" : "w") + "p"]}</svg>` : "";
-      i.dataset.k = k / 2 + 1; i.dataset.w = k % 2 ? (side === "w" ? "Black" : "White") : `Move ${k / 2 + 1}`; if (i.className !== cls) i.className = cls; if (i._h !== html) i.innerHTML = i._h = html;
+      const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : "";
+      i.dataset.k = k / 2 + 1; i.dataset.w = k % 2 ? (side === "w" ? "Black" : "White") : `Move${N === 5 ? "\n" : " "}${k / 2 + 1}`; if (i.className !== cls) i.className = cls; if (i._h !== html) i.innerHTML = i._h = html;
     });
   };
 }
