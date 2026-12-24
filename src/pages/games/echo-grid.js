@@ -39,11 +39,11 @@ G({
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => { b.classList.remove("lit"); if (input) { b.classList.add("ember"); ctx.t(() => b.classList.remove("ember"), 300); } }, 180);
       if (k !== seq[pos]) { turn(false); tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
         const last = tries >= 2; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · ${last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"}</span>`; qs.className = "status"; say("Here is the pattern", "Not quite", pos, "bad");
-        const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.replace("bad", "wastap"); cells.forEach(c => c.classList.remove("lit")); }, 500); // the cross stays, fainter, during the replay: where you tapped beside where it was
+        const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.replace("bad", "wastap"); cells.forEach(c => c.classList.remove("lit")); }, 700); // "Not quite" and the red square stand for 0.7 s, then the cross stays, fainter, during the replay: where you tapped beside where it was
         seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; replay(j + 1); c.classList.add("lit");
           let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }
           const i = document.createElement("i"); i.textContent = j + 1; t.appendChild(i); t.dataset.n = t.children.length;
-          SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 500 + j * gap));
+          SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 700 + j * gap));
         const after = 700 + seq.length * gap + 1500;
         if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
         else ctx.t(round, after);

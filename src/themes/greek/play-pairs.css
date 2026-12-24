@@ -45,7 +45,8 @@ html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{--st:#F4EEE1 0 3p
 html[data-skin="greek"][data-theme="dark"] #stage#stage#stage>.pairs.pairs::after{--st:#978D7A 0 3px,#6B6355 3px 15px,#2B2721 15px 16px}
 }
 @media (max-height:620px){html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{display:none!important}}
-/* the three steps under the wall keep their room */
+/* the three steps under the wall keep their room; 36 doors on a lower phone have room for two */
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-skin="greek"]:not([data-x]):not(#x) #stage#stage#stage:has(>.pairs button:nth-child(17)){--leg:20px}html[data-skin="greek"] #stage#stage#stage>.pairs.pairs:has(button:nth-child(17))::after{height:32px}}
 @media (max-width:699px) and (min-height:780px){html.lay-d[data-skin="greek"]:not([data-x]):not(#x) #stage#stage#stage:has(>.pairs){--leg:72px;--prr:.54}}
 /* and two bronzes, row by row, so the eye keeps its row */
 html[data-skin="greek"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--dr:#D2A050}html[data-skin="greek"][data-theme="dark"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--dr:#9C6D31}

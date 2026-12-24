@@ -15,10 +15,10 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, t0 = 0; // t0: when this turn began
-    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx" style="--nbn:${N}"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b></i>`).join("")}<i class="nbfront" aria-hidden="true"><s></s><b>Now</b></i><i class="nbfloor" aria-hidden="true"></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx" style="--nbn:${N}"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b></i>`).join("")}<i class="nbfront" aria-hidden="true"><b>Now</b></i><i class="nbslip" aria-hidden="true"></i><i class="nbfloor" aria-hidden="true"></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const ng = $("#ng", stage), cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
     // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them a stack of glass plates (nback-glass.css): in front the one with the nine lamps, "Now", behind it one for each step back
-    // (.nbback), "1 ago", "2 ago"; .nbfront: the light that runs through the front one, .nbfloor: its reflection. Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green,
+    // (.nbback), "1 ago", "2 ago"; .nbfront: its rim, .nbslip: the blank sheet that leaves it at every step, .nbfloor: its reflection. Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green,
     // a mistake red, at the moment the words say so too. At its end your best level. Below, the Match key
     const lamps = roundLamps(stage, T), had = S().stats[statKey("nback", ctx.mode)];
     if (had && had.best != null) ctx.meta(`<span class="chip">Best <b>${Math.floor(had.best)}-back</b></span>`);
@@ -32,8 +32,12 @@ G({
       const tgt = seq[i] === seq[i - N];
       lamps.set(i, tgt); SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx, told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
     }
-    // a square goes dark: one more turn lies behind you, so every plate behind the front one moves one place back (all alike, they show nothing about where it was), and one light runs through the frame, behind the lamps
-    function nbStep() { if (!FX.ok()) return; const s = $(".nbfront s", stage); if (s && s.offsetWidth) FX.a(s, [{ transform: "translateX(-110%)" }, { transform: "translateX(260%)" }], { duration: 900, easing: "cubic-bezier(.4,0,.5,1)" }); $$(".nbback", stage).forEach(b => b.offsetWidth && FX.solo(b, [{ translate: "0 var(--stp)", scale: "1.05 1" }, { translate: "0 0", scale: "1 1" }], { duration: 280, easing: "cubic-bezier(.3,.7,.3,1)" })); }
+    // a square goes dark: one more turn lies behind you. A blank sheet lifts off the front plate and slides one place back, and every plate behind moves one place back with it (all alike and always blank: they show nothing about where the square was)
+    function nbStep() { if (!FX.ok()) return; const s = $(".nbslip", stage), o = { duration: 460, easing: "cubic-bezier(.45,0,.25,1)" }; if (!s || !s.offsetWidth) return;
+      const gone = `translateY(calc(-1*var(--stp))) scale(${1 - 2 * Math.min(9, 40 / N) / s.offsetWidth},.95)`; // where the first plate behind stands (--nar: nback.css)
+      FX.solo(s, [{ transform: "scale(1.015)", opacity: 0 }, { transform: "scale(1.015)", opacity: 0.74, offset: 0.12 }, { opacity: 0.74, offset: 0.66 }, { opacity: 0.45, offset: 0.9 }, { transform: gone, opacity: 0 }], o);
+      $$(".nbback", stage).forEach(b => FX.solo(b, [{ translate: "0 var(--stp)", scale: "1.05 1" }, { translate: "0 0", scale: "1 1" }], o));
+    }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
     function score() {
