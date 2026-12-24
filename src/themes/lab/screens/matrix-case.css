@@ -8,7 +8,7 @@ html:not([data-skin="greek"]) .mxbox.mxbox{--disp-bg:linear-gradient(#45454F,#2E
 html[data-theme="dark"]:not([data-skin="greek"]) .mxbox.mxbox{--disp-bg:linear-gradient(#63636F,#4B4B56 74px,#3C3C46);--mxc-lip:rgba(255,255,255,.34)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.qbox.mxbox{width:auto;align-self:stretch;margin:0 -8px;--px:14px;--py:14px;border-radius:22px 22px 0 0!important;box-shadow:inset 0 1.5px 0 #8E8E9A!important}
 /* the well */
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .mxbox>.mx{margin:0 -2px;padding:9px 9px 13px!important;border-radius:14px!important;background:var(--mxc-w)!important;box-shadow:var(--mxc-cut)!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .mxbox>.mx{margin:0 -2px;padding:9px 9px calc(var(--tg) + 4px)!important;border-radius:14px!important;background:var(--mxc-w)!important;box-shadow:var(--mxc-cut)!important}
 /* the tray */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mxbox)>.opts{position:relative;box-sizing:border-box;width:auto!important;max-width:none;align-self:stretch;margin:calc(-1*var(--mxt-gap,12px)) -8px 0;padding:27px 12px 17px;border-radius:0 0 22px 22px;background:var(--mxt-bg);box-shadow:var(--mxt-sh)}
 html:not([data-skin="greek"]) .stage:has(>.mxbox){--mxt-bg:linear-gradient(#8E8E9A,#B1B1BC 26px,#C3C3CC);--mxt-sh:inset 0 0 0 1px rgba(255,255,255,.3),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 14px 14px -6px rgba(23,23,40,.34)}

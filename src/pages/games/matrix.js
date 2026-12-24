@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: a green line
-   runs along the last row, with a tag on each of its tiles (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
+   Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: a light
+   runs along the three rows, with a tag under each tile (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
 */
 @include pages/games/matrix-rule.js
 @include pages/games/matrix-inlay.js
@@ -63,26 +63,30 @@ G({
       if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
       FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
-    // right: the tile clicks home, the case takes the knock, and the bed under all nine tiles is green (looks: themes/lab/screens/answer-won.css)
+    // right: the tile clicks home and the case takes the knock; the bed under the last row turns green (matrix-told.css)
     function mxSeat() {
-      ctx.t(() => xm.classList.add("mxgot"), FX.ok() ? 250 : 0); FX.a(xm.parentNode, [{ transform: "none" }, { transform: "translateY(3px)", offset: .4 }, { transform: "none" }], { duration: 150, delay: 240 });
+      FX.a(xm.parentNode, [{ transform: "none" }, { transform: "translateY(3px)", offset: .4 }, { transform: "none" }], { duration: 150, delay: 240 });
     }
     let cur;
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
       cur = make(qi); locked = false; lamps.at(qi); sayAsk(xe, "Which tile completes the grid?"); stage.style.setProperty("--qp", qi / 12);
       xs.innerHTML = `<b>${right} correct</b><span class="rdk"> · Question ${qi + 1}/12</span>`; xs.className = "status";
-      xm.className = "mx"; xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
+      xm.className = "mx"; xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("") + MX_TRACKS + '<em class="mxbed"></em>';
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
     }
     xo.onclick = e => {
       const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
       const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
       b.classList.add(ok ? "ok" : "no");
-      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); answerTab(from); answerTab(b, "Not quite", "bad"); xm.classList.add("rvl"); }
-      $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
-      SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); if (ok) mxSeat(); drawRule(xm, cur);
-      mxDrop(t, from); if (ok) floatPts(b, "+1"); else keyDrop(b);
+      const mine = cur.opts[+b.dataset.o], from = $$("button", xo)[cur.opts.indexOf(cur.ans)];
+      const seat = () => {
+        if (!ok) { from.classList.add("rvl"); answerTab(from); xm.classList.add("rvl"); }
+        $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`; const t = xm.children[8]; t.classList.add("won");
+        if (ok) mxSeat(); mxDrop(t, from); drawRule(xm, cur);
+      };
+      SFX.p(ok ? "matrix.ok" : "matrix.no");
+      if (ok) { seat(); floatPts(b, "+1"); } else { answerTab(b, missName(mine, cur.ans), "bad"); mxMiss(xm, b, ctx.t, seat); }
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);
