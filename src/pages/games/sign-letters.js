@@ -16,9 +16,9 @@ function signLetter(ch, size, room) {
 }
 // how each place on the bench is turned (degrees) and pushed (px): by place, not by letter, so nothing jumps from word to word
 const SIGN_TILT = [[-8, -3], [5, 4], [-4, -2], [7, 2], [-6, -3], [4, 3], [-7, 0], [5, 2]];
-// the biggest type that fits the bench: cap height is .7 of it, and a turned letter needs a little more room each way
+// the biggest type that fits the bench: cap height is .7 of it, and a turned letter needs a little more room each way; the tail of a Q more still
 function signBench(ul, letters) {
-  const cols = letters.length > 6 ? 4 : 3, cw = ul.clientWidth / cols, rh = ul.clientHeight / 2, size = Math.max(30, Math.min((rh - 14) / 0.82, cw * (cols > 3 ? 1.42 : 1.16), 170));
+  const cols = letters.length > 6 ? 4 : 3, cw = ul.clientWidth / cols, rh = ul.clientHeight / 2, size = Math.max(30, Math.min((rh - 14) / (letters.includes("q") ? 0.98 : 0.86), cw * (cols > 3 ? 1.36 : 1.1), 156));
   ul.style.setProperty("--l", size + "px");
-  return letters.map((c, k) => { const [r, y] = SIGN_TILT[k], a = Math.abs(r) * Math.PI / 180, room = (cw - 13 - size * 0.7 * Math.sin(a)) / Math.cos(a); return `<button type="button" tabindex="-1" aria-label="${c.toUpperCase()}" style="--r:${r}deg;--s:${Math.tan(r * Math.PI / 180).toFixed(3)};--y:${y}px">${signLetter(c, size, room)}</button>`; }).join("");
+  return letters.map((c, k) => { const [r, y] = SIGN_TILT[k], a = Math.abs(r) * Math.PI / 180, room = (cw - 15 - size * 0.7 * Math.sin(a)) / Math.cos(a); return `<button type="button" tabindex="-1" aria-label="${c.toUpperCase()}" style="--r:${r}deg;--s:${Math.tan(r * Math.PI / 180).toFixed(3)};--y:${y}px">${signLetter(c, size, room)}</button>`; }).join("");
 }
