@@ -7,9 +7,9 @@ Run:  python3 stair.py [scale]   (needs numpy and Pillow; scale = how fine it is
 """
 import sys, os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = 2; SS = float(sys.argv[1]) if len(sys.argv) > 1 else 4
-W, H = 520, 346; SP, CP = np.sin(np.radians(24)), np.cos(np.radians(24)); SLANT = -.22; T = np.float32
+W, H, B = 520, 346, 300; SP, CP = np.sin(np.radians(24)), np.cos(np.radians(24)); SLANT = -.22; T = np.float32
 rng = np.random.default_rng(7); LAT = rng.random((32, 32, 32)).astype(T)
 
 def noise(p, s):                                        # smooth value noise, -1 to 1
@@ -23,7 +23,7 @@ def box(p, lo, hi, r):                                  # a block from corner lo
     return np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0) - r
 
 STEP = [(-60 if i == 0 else 22 + 56 * i, 700 if i == 6 else 78 + 56 * i, (40 + 26 * i + (14 if i == 6 else 0)) / CP) for i in range(7)]
-TOP = STEP[6][2]; TX, TY = 441., 27.                    # where the temple stands
+TOP = STEP[6][2]; WALL = 62.; TX, TY = 441., 27.                    # where the temple stands
 
 def temple(p):
     q = p - np.array([TX, TY, TOP], T); d = box(q, (-73, -24, -3), (73, 24, 4.5), .8); d = np.minimum(d, box(q, (-68, -21.5, 3), (68, 21.5, 9.5), .8))
@@ -50,6 +50,7 @@ def coins(p):                                   # with a raised rim round a fiel
 def scene(p, parts=False):
     d = np.full(len(p), 1e3, T)
     for x0, x1, h in STEP: d = np.minimum(d, box(p, (x0, 0, -80), (x1, 59, h), 1.9))
+    d = np.minimum(d, box(p, (-90, -9, -700), (700, 90, 0), 1.9))                                                  # the block they stand on
     near = (p[:, 0] > 350) & (p[:, 2] > TOP - 8)
     if near.any(): d[near] = np.minimum(d[near], temple(p[near]))
     d = d + (noise(p, 9.) * .55 + noise(p, 3.1) * .22) * np.where(p[:, 2] > TOP + 6, .5, 1); c = coins(p)  # the stone is worn, not machined
@@ -70,10 +71,10 @@ def photo(u, v, s):
     return (ROCK[j, i] * (1 - a) + ROCK[j, k] * a) * (1 - b) + (ROCK[l, i] * (1 - a) + ROCK[l, k] * a) * b
 def grain(p, n, s=1.): w = np.abs(n) ** 4; w /= w.sum(1, keepdims=True); return w[:, 0] * photo(p[:, 1] + 90, p[:, 2], s) + w[:, 1] * photo(p[:, 0], -p[:, 2], s) + w[:, 2] * photo(p[:, 0] + 40, p[:, 1] + 150, s)
 
-w, h = int(W * SS), int(H * SS); X, Y = np.meshgrid((np.arange(w) + .5) / SS, H - (np.arange(h) + .5) / SS); X, Y = X.ravel().astype(T), Y.ravel().astype(T)
+w, h = int(W * SS), int((H + B) * SS); X, Y = np.meshgrid((np.arange(w) + .5) / SS, H - (np.arange(h) + .5) / SS); X, Y = X.ravel().astype(T), Y.ravel().astype(T)
 # a point (x, y, z) stands at x + y * slant, z * cos + y * sin on the page; the ray runs along what does not move there
 D = np.array([-SLANT, 1, -SP / CP], T); L = np.linalg.norm(D); D /= L; y0 = -60.; o = np.stack([X - y0 * SLANT, np.full_like(X, y0), (Y - y0 * SP) / CP], 1).astype(T); d = np.broadcast_to(D, o.shape)
-t, hit = march(o, d, 330, 220); P = (o + d * t[:, None])[hit]; e = .35; print("seen", hit.mean())
+t, hit = march(o, d, 460, 260); P = (o + d * t[:, None])[hit]; e = .35; print("seen", hit.mean())
 N = np.stack([scene(P + np.eye(3, dtype=T)[i] * e) - scene(P - np.eye(3, dtype=T)[i] * e) for i in range(3)], 1); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
 g = grain(P, N); fine = grain(P, N, 2.3); b = .8; bump = np.stack([grain(P + np.eye(3, dtype=T)[i] * b, N, 1.4) - grain(P - np.eye(3, dtype=T)[i] * b, N, 1.4) for i in range(3)], 1); M = N - bump * .85; M /= np.linalg.norm(M, axis=1, keepdims=True)
 occ = np.zeros(len(P), T)
@@ -83,9 +84,10 @@ occ = np.clip(1 - occ * .42, 0, 1) ** 1.3
 lamp = np.array([385., -125., 600.], T); v = lamp - P; far = np.linalg.norm(v, axis=1); v /= far[:, None]
 sh = march(P + N * .6, v, 300, 80, soft=7.); lit = np.clip((M * v).sum(1), 0, 1) * sh * np.clip(330 / far, 0, 1.4) ** .8
 up = np.clip(M[:, 2] * .5 + .5, 0, 1); isT = P[:, 2] > TOP + 1.2
-stone = (.03 + .52 * g + .2 * fine) * np.where(isT, 1.15, .62); warm, cool = np.array([1., .74, .47], T), np.array([.62, .66, .78], T)
+stone = (.03 + .52 * g + .2 * fine) * np.where(isT, 1.15, .62); warm, cool, sky = np.array([1., .8, .58], T), np.array([.62, .66, .78], T), np.array([1., .86, .7], T)
 half = v - D; half /= np.linalg.norm(half, axis=1, keepdims=True); shine = np.clip((M * half).sum(1), 0, 1) ** 18 * sh * .16
-C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 5.6, np.where(N[:, 2] > .6, 8.5, 7.8))[:, None] + (occ * (.05 + .2 * up))[:, None] * cool) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm
+foot = np.clip((P[:, 2] + 330) / 420, 0, 1)                                                                          # the foot of the block lies in the shade
+C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 6.4, np.where(N[:, 2] > .6, 9.5, 9.5))[:, None] + (occ * (.30 + .75 * up) * (.12 + .88 * foot ** 1.4))[:, None] * sky) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm
 # the shadow at the foot of every medal, deepest where it touches
 k = np.clip(np.round((P[:, 0] - 51.2) / 56), 0, 5).astype(int); foot = P - np.array([[51.2 + 56 * i, CY, STEP[i][2]] for i in range(6)], T)[k]
 C *= (1 - .85 * np.exp(-((foot[:, 0] - 1.5) / 11) ** 2 - ((foot[:, 1] + 1.5) / 5.5) ** 2) * (np.abs(foot[:, 2]) < 4))[:, None]
@@ -106,7 +108,10 @@ r = np.hypot(cu, cv) + 1e-6; face = (N[m] @ CN > .9) & (r < CR - 3); pale = .2 +
 one = np.clip((K * v[m]).sum(1), 0, 1) * (.35 + .65 * sh[m]) * np.clip(330 / far[m], 0, 1.4) ** .8; two = np.clip((K * door[m]).sum(1), 0, 1) * np.clip(150 / reach[m], 0, 1.15)
 C[m] = pale[:, None] * (one[:, None] * warm * np.where(face, 2.5, 4.2)[:, None] + two[:, None] * np.array([1.45, .62, .15], T) * 4 + (occ[m] * .22)[:, None] * cool) * (1 - .5 * face * lip * np.clip(cv / r + .35, 0, 1))[:, None]
 C = 1 - np.exp(-C * 1.35); C = np.clip(C, 0, 1) ** (1 / 1.75)
-img = np.zeros((h * w, 4), T); img[hit, :3] = C; img[hit, 3] = 1; img = img.reshape(h, w, 4)
+# the shadow the stair throws on the painted wall behind it
+wt = (WALL - o[:, 1]) / d[:, 1]; Q = (o + d * wt[:, None])[~hit]; to = lamp - Q; to /= np.linalg.norm(to, axis=1, keepdims=True); shade = np.zeros(len(Q), T); near = Q[:, 2] < TOP + 190
+shade[near] = 1 - march(Q[near], to[near], 260, 200, soft=4.)
+img = np.zeros((h * w, 4), T); img[hit, :3] = C; img[hit, 3] = 1; img[~hit, :3] = np.array([.24, .17, .11], T); all_ = np.zeros(h * w, T); all_[~hit] = shade * 255; all_[hit] = 140; img[~hit, 3] = (np.asarray(Image.fromarray(all_.reshape(h, w).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * SS)), T).ravel() / 255 * .5)[~hit]; img = img.reshape(h, w, 4)
 a = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA")
 # painted over: every spot takes the mean of the calmest of the four squares round it (Kuwahara), so grain turns into strokes and edges stay
 def brush(c, k):
@@ -119,5 +124,6 @@ def brush(c, k):
     return out
 px = np.asarray(a.convert("RGBa"), T) / 255; px = px * .3 + brush(px, max(2, round(1.5 * SS))) * .7; px[..., :3] = np.minimum(px[..., :3], px[..., 3:]); a = Image.frombytes("RGBa", a.size, (np.clip(px, 0, 1) * 255).astype(np.uint8).tobytes()).convert("RGBA")
 # mixed with its own see-through part, so the edge keeps no dark line
-if SS != OUT: pre = a.convert("RGBa").resize((W * OUT, H * OUT), Image.LANCZOS); a = pre.convert("RGBA")
-a.save(HERE + "/../stair.webp", quality=80, method=6, alpha_quality=90); print(os.path.getsize(HERE + "/../stair.webp"))
+if SS != OUT: pre = a.convert("RGBa").resize((W * OUT, (H + B) * OUT), Image.LANCZOS); a = pre.convert("RGBA")
+for name, box_ in (("stair", (0, 0, W * OUT, H * OUT)), ("block", (0, H * OUT, W * OUT, (H + B) * OUT))):
+    im = a.crop(box_); im = im if name == "stair" else im.convert("RGB"); im.save(f"{HERE}/../{name}.webp", quality=80 if name == "stair" else 66, method=6, alpha_quality=90); print(name, os.path.getsize(f"{HERE}/../{name}.webp"))

@@ -52,12 +52,15 @@
   const modeFor = g => { if (g.id === "mate") return "rush"; if (!g.modes) return null; const m = modeOf(g), k = x => plays(statKey(g.id, x)); return k(m) >= 3 ? m : g.modes.map(x => x.k).reduce((a, b) => k(b) > k(a) ? b : a, m); };
   const keyFor = g => statKey(g.id, modeFor(g));
   const goTrial = (id, el) => { const m = modeFor(gameById(id)); if (m) { S().modes = S().modes || {}; S().modes[id] = m; } go(id, el); };
-  function startRun() {
-    const order = CATS.map(c => {
+  // drawn when the page opens, so the stair can name the first round; used once
+  let drawn = null;
+  const drawOrder = () => drawn || (drawn = CATS.map(c => {
       const gs = GAMES.filter(g => g.cat === c.k && g.id !== "coach");
       const known = gs.filter(g => plays(keyFor(g)) >= 3), some = gs.filter(g => plays(keyFor(g)));
       const pool = known.length ? known : some.length ? some : gs; return pool[Math.floor(Math.random() * pool.length)].id;
-    }).sort(() => Math.random() - .5);
+    }).sort(() => Math.random() - .5));
+  function startRun() {
+    const order = drawOrder(); drawn = null;
     TR().run = { order, i: 0, res: [], at: Date.now() }; Store.commit();
     goTrial(order[0], document.querySelector(".trc .start") || document.body);
   }
@@ -129,7 +132,9 @@
     const art = `<div class="gap${+gap === 0 ? " closed" : ""}" style="--gap:${reduced ? gap : 0}"><img class="l" src="${IMG.l}" alt=""><img class="r" src="${IMG.r}" alt="The hands from The Creation of Adam${+gap === 0 ? ", touching" : ", apart"}"><span class="gm"></span></div>`;
     const bar = (l, v, m) => `<li><span>${l}</span><b>${Math.min(v, m)}<em> of ${m}</em></b><i style="--f:${Math.min(1, v / m)}"></i></li>`;
     // blank until the trial is cleared; before it opens a skill's rim fills on the way to its first rounds
-    const six = trialPath(P.skills.map(k => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? { cls: k.c === CATS[0] ? "first" : "" } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg(), IMG.l);
+    // open: the six skills in the order drawn for the next attempt, the first round's game by name
+    const steps = open && !done ? drawOrder().map(id => P.skills.find(k => k.c.k === gameById(id).cat)) : P.skills;
+    const six = trialPath(steps.map((k, i) => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? i ? {} : { cls: "first", name: `<i>First round</i>${gameById(drawn[0]).name}` } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg());
     const wins = done && trialRounds(done), step = !open && !done && gapStep(P.skills, P.total, GOAL);
     const body = done ? `<p class="tsay">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}
