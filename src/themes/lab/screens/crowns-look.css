@@ -11,7 +11,7 @@ html .crowns.crowns{background:var(--slab)}html[data-skin="greek"][data-scr="gam
 /* a slab is thick: its shadow in the groove, its dark side, the edge that catches the lamp, the face, and one light from above over all slabs together */
 .slabs .sfall{fill:rgba(0,0,0,.6);transform:translateY(14px)}.slabs .slip{fill:color-mix(in srgb,var(--rc) 52%,#101016);transform:translateY(8px)}.slabs .sedge{fill:color-mix(in srgb,var(--rc) 42%,#FFF);transform:translateY(-6px)}.slabs .sface{fill:var(--rc);transform:translateY(-2.5px)}.slabs .ssheen{fill:url(#slabsheen);transform:translateY(-2.5px)}
 /* solved: the slabs lie flush in the tray, a shade deeper, and the crowns stand in them (crownsSink(), crown-piece.js) */
-.slabs .sdeep{fill:var(--rd);transform:translateY(-2.5px);opacity:0}.slabs .sflash{fill:#FFF;transform:translateY(-2.5px);opacity:0}.crwon .slabs .stop{transform:translateY(6px)}.crwon .slabs .sdeep{opacity:1}.crwon>.cell{transform:translateY(5.5%)}
+.slabs .sdeep{fill:var(--rd);transform:translateY(-2.5px);opacity:0}.slabs .sflash{fill:color-mix(in srgb,var(--rc) 52%,#FFF);transform:translateY(-2.5px);opacity:0}.crwon .slabs .stop{transform:translateY(6px)}.crwon .slabs .sdeep{opacity:1}.crwon>.cell{transform:translateY(5.5%)}
 .slabs .cut{fill:none;stroke:rgba(12,12,28,.44);stroke-width:3;stroke-linecap:round}.slabs .cut.hi{stroke:rgba(255,255,255,.46);transform:translate(2.5px,2.5px)}
 html[data-theme="dark"] .slabs .sedge{fill:color-mix(in srgb,var(--rc) 74%,#FFF)}html[data-theme="dark"] .slabs .cut{stroke:rgba(0,0,0,.5)}html[data-theme="dark"] .slabs .cut.hi{stroke:rgba(255,255,255,.2)}
 /* a computer shows the same silver crown */

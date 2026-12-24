@@ -87,7 +87,7 @@ G({
       }
       const why = crownWhy([...broken].sort());
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : crowns.length ? `${n - crowns.length} to place` : `Place ${n} crowns`, bad.size ? "bad" : ""); }
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `Place <em>${n - crowns.length}</em>`, bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = clashRing(n, rings);
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);

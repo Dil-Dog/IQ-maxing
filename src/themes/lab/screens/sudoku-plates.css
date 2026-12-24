@@ -4,12 +4,12 @@
    on the plate, and it stays one, also in a finished box: at a glance you see what is your work.
    Four looks for a digit, no more: given, yours, the same number as the picked one (gray: a flat patch under a given, a gray tile for yours) and wrong (red; what it clashes with is
    ringed in the same red, and then nothing else is marked). The one gray wash is the row, column and box of the picked cell.
-   When a box is right its nine cells lift and drop into the case together and stay down (flat): one white sheet under the rim, no side, no lines, while green
+   When a box is right its nine cells lift and drop into the case together and stay down (flat): one sheet in the shade of the other plates under the rim, no side, no lines, while green
    light fills it and fades (.sdshut, closed() in sudoku.js). So the board closes plate by plate.
    Base of the board: sudoku-look.css. Greek has its own marble board. Listed by board-fill.css.
 */
-html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#EAEAEF;--peer:#D3D3DD;--hair:#CFCFD9;--cut:#FFF;--giv:#474752;--own:#0B0B0F;--cap:linear-gradient(#FFF,#F9F9FC);--cap-hi:#FFF;--cap-side:#9C9CAA;--mark:#9C9CAD;--mark-side:#666675;--mark-ink:#0B0B0F;--shut:#F5F5F8;--rim:rgba(16,16,24,.36);--note:#33333C;--clash:#F6D3D6;--clash-ink:#A9121B}
-html.lay-d[data-theme="dark"][data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#3A3A44;--peer:#50505D;--hair:#2D2D36;--cut:rgba(0,0,0,.7);--giv:#C6C6D1;--own:#FFF;--cap:linear-gradient(#7C7C89,#6A6A77);--cap-hi:#ACACB8;--cap-side:#16161A;--mark:#A9A9B8;--mark-side:#16161A;--mark-ink:#0B0B0F;--shut:#42424D;--rim:rgba(0,0,0,.3);--note:#F4F4F6;--clash:#5A1D22;--clash-ink:#FFB9BD}
+html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#EAEAEF;--peer:#D3D3DD;--hair:#CFCFD9;--cut:#FFF;--giv:#474752;--own:#0B0B0F;--cap:linear-gradient(#FFF,#F9F9FC);--cap-hi:#FFF;--cap-side:#9C9CAA;--mark:#9C9CAD;--mark-side:#666675;--mark-ink:#0B0B0F;--shut:#EAEAEF;--rim:rgba(16,16,24,.36);--note:#33333C;--clash:#F6D3D6;--clash-ink:#A9121B}
+html.lay-d[data-theme="dark"][data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#3A3A44;--peer:#50505D;--hair:#2D2D36;--cut:rgba(0,0,0,.7);--giv:#C6C6D1;--own:#FFF;--cap:linear-gradient(#7C7C89,#6A6A77);--cap-hi:#ACACB8;--cap-side:#16161A;--mark:#A9A9B8;--mark-side:#16161A;--mark-ink:#0B0B0F;--shut:#3A3A44;--rim:rgba(0,0,0,.3);--note:#F4F4F6;--clash:#5A1D22;--clash-ink:#FFB9BD}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c{font-size:var(--sdfs,clamp(17px,8.6cqw,38px));color:var(--own)}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c::before{content:none}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.given{color:var(--giv)}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.given:not(.sel)>b{text-shadow:0 1.5px 0 var(--cut)}
