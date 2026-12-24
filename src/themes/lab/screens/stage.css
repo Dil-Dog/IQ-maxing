@@ -19,11 +19,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks{gap:3px;height:20px;alig
 html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks[data-n="49"]{gap:2px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i{flex:1 1 0;max-width:12px;height:12px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .15s}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i.on{background:#D9D9DF}html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i.now{background:var(--red);height:20px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .ticks:not(.marks) i{background:#4AD494;height:12px}
-/* N-Back: a match you caught is a tall green tick, one you missed a hollow one, a false alarm a cross */
-html.lay-d[data-scr="game"]:not([data-x]) .stage .marks i.on{background:rgba(255,255,255,.42)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .marks i.hit{height:20px;background:#4AD494}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .marks i.miss{height:20px;box-sizing:border-box;border:2px solid #FF8E92;background:none}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .marks i.fa{background:linear-gradient(45deg,transparent 40%,#FF8E92 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#FF8E92 40% 60%,transparent 60%);border-radius:0}
 /* lamps: one for each square of the pattern */
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps{gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{flex:1 1 0;max-width:72px;height:clamp(16px,14cqh,36px);border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);transition:background .12s}

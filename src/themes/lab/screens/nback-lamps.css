@@ -1,0 +1,19 @@
+/* ABOUT THIS FILE
+   N-Back: the nine lamps (a metal rim, a dark glass dome, a cold filament: assets/nback/lamp.svg) and, behind their deck, the two decks that stand a step and
+   two steps back, leaning away. Those are decoration: they are always dark and never show where a square was. Lit, the same lamp burns white and fills its
+   well with light. Greek has tiles of clay for lamps (themes/greek/play-pads.css) and its own two decks. Listed by nback.css.
+*/
+@media (max-width:699px){
+html:not([data-skin="greek"]){--nblamp:url("data:image/svg+xml,{{svg-url assets/nback/lamp.svg}}");--nbplates:url("data:image/svg+xml,{{svg-url assets/nback/plates.svg}}")}
+html[data-skin="greek"]{--nbplates:url("data:image/svg+xml,{{svg-url assets/nback/plates-greek.svg}}")}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.lit,.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;background:var(--nblamp) 50%/100% no-repeat}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;border-radius:50%;background:var(--lit-core);box-shadow:none}
+/* the light of the room falls on the top of the machine */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:radial-gradient(75% 48% at 50% 0,rgba(255,255,255,.2),transparent),var(--deck)}
+}
+/* a low phone has room for one deck behind, the lowest for none */
+@media (max-width:699px) and (min-height:621px){
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:56px;content:"";position:absolute;z-index:-1;inset:calc(-12px - var(--u)) -12px auto;height:var(--u);background:var(--nbplates) 0 100%/100% 56px no-repeat}
+}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:28px}}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{margin:auto auto 22px!important}}

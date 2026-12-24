@@ -1,7 +1,6 @@
 /* ABOUT THIS FILE
    N-Back and Echo Grid: the nine squares are built into one graphite deck with a thick front edge, standing in the dark room (dark-room.css) as wide
-   as the boards of the logic games. Behind N-Back's deck stand the edges of two more,
-   each a step further back, as in its picture on Today: decoration, they never show where a square was. Echo Grid's deck stands alone, its words
+   as the boards of the logic games. The two decks behind N-Back's: nback-lamps.css. Echo Grid's deck stands alone, its words
    and one lamp for each square of the pattern right above it as one group, in the middle of the screen. Greek: a glazed slab with a terracotta edge. The squares themselves: nback.css, boards-lamps.css, themes/greek/play-pads.css. Listed by dark-room.css.
 */
 html{--deck:linear-gradient(#36363F,#26262D);--deck-sh:inset 0 1.5px 0 rgba(255,255,255,.24),0 10px 0 #16161B,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7);--trk:rgba(0,0,0,.42);--trk-sh:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.14)}
@@ -11,13 +10,6 @@ html[data-skin="greek"]{--deck:linear-gradient(#26272E,#26272E);--deck-sh:inset 
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid{position:relative;--over:12px}
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid::before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);background:var(--deck);box-shadow:var(--deck-sh)}
 }
-/* ---- N-Back: two decks behind the first, their upper wells just showing. A low phone has room for one, the lowest for none ---- */
-@media (max-width:699px) and (min-height:621px){
-html{--dkb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 377 28' preserveAspectRatio='none'%3E%3Crect x='30' width='317' height='40' rx='10' fill='%234A4A54'/%3E%3Crect x='30' y='1.5' width='317' height='40' rx='10' fill='%231D1D22'/%3E%3Crect x='39.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='142.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='245.0' y='8' width='93' height='30' rx='7' fill='%230D0D11'/%3E%3Crect x='14' y='14' width='349' height='40' rx='11' fill='%236A6A76'/%3E%3Crect x='14' y='15.500' width='349' height='40' rx='11' fill='%2328282F'/%3E%3Crect x='24.0' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3Crect x='137.5' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3Crect x='251.0' y='22' width='102' height='30' rx='7' fill='%230E0E12'/%3E%3C/svg%3E")}
-html[data-skin="greek"]{--dkb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 377 28' preserveAspectRatio='none'%3E%3Crect x='30' width='317' height='40' rx='10' fill='%237E3D1F'/%3E%3Crect x='30' y='1.5' width='317' height='40' rx='10' fill='%2317181D'/%3E%3Crect x='39.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='142.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='245.0' y='8' width='93' height='30' rx='7' fill='%230C0D10'/%3E%3Crect x='14' y='14' width='349' height='40' rx='11' fill='%23CB6C3E'/%3E%3Crect x='14' y='15.500' width='349' height='40' rx='11' fill='%231F2026'/%3E%3Crect x='24.0' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3Crect x='137.5' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3Crect x='251.0' y='22' width='102' height='30' rx='7' fill='%23101115'/%3E%3C/svg%3E")}
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:28px;content:"";position:absolute;z-index:-1;inset:calc(-12px - var(--u)) -12px auto;height:var(--u);background:var(--dkb) 0 100%/100% 28px no-repeat}
-}
-@media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid::after{--u:14px}}
 /* ---- Echo Grid ---- */
 @media (max-width:699px) and (min-height:621px){
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue{margin-top:auto}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)::after{content:"";margin-top:auto}

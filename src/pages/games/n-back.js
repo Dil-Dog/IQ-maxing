@@ -16,23 +16,22 @@ G({
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false;
     stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> · level ${N}</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="pgrid" id="ng" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
-    const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, marks = [];
-    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), a tick for every step, the nine lamps. Under it the Match key
+    const cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
+    // .nbx (themes/lab/screens/nback.css): "1-BACK", the line of words (the whole rule until the first square), the nine lamps. How far the round is stands in the readouts. Under it the Match key
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
-    cue("", `${N}-BACK`); const ticks = () => cue.foot("ticks marks", T, k => marks[k] || (k < i ? "on" : k === i ? "now" : ""));
-    ask(); ticks();
+    cue("", `${N}-BACK`); ask();
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} ago`); } tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no"); marks[i] = tgt ? "hit" : "fa"; ticks();
+      SFX.p(tgt ? "nback.ok" : "nback.no"); if (tgt) FX.ring(nm, "#1FAA69", 1.3); else { FX.shake(nm); nbTag(seq[i - N], `${N} ago`); } tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
     }
     function nbTag(k, txt) { const c = cells[k]; if (!c) return; $$(".nbt", stage).forEach(x => x.remove()); const t = document.createElement("span"); t.className = "nbt"; t.textContent = txt; c.appendChild(t); FX.ring(c, "#8A8A92", 1.3, 520); FX.a(c, FX.tint("140,140,150", 0.45), { duration: 700 }); ctx.t(() => t.remove(), 820); }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
     function score() {
       missedLast = false;
-      if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; marks[i] = "miss"; } else if (resp) fa++; else cr++; }
+      if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) fa++; else cr++; }
     }
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
@@ -41,7 +40,7 @@ G({
       resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
       if (missedLast) { const me = i; words("Missed a match", "bad"); SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
-      ticks(); stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> · level ${N}`;
+      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> · level ${N}`;
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
       ctx.t(trial, 3000);
