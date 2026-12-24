@@ -21,14 +21,14 @@ G({
       const l = lock, off = () => l.remove(), rest = .6, o = { rest, duration: 430, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
       grip(o);
     };
-    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once. The strip on top says a way to get there, large and across its whole width (quick-math-method.js; Skip has nothing to skip then), the drums stay bright, and only the keys go dark until they take the next answer
+    // a miss: your number is struck through, large, where you typed it, and stands there for a moment; then it draws back, small, beside the right one that rolls in: you see both at once. The strip on top says a way to get there, large and across its whole width (quick-math-method.js; Skip has nothing to skip then), the drums stay bright, and only the keys go dark until they take the next answer
     const missed = said => {
       if (lock) lock.remove(); mv.className = "aslot shown"; mv.innerHTML = `<s class="qmine">${said}</s><b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */
       const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
       if (need > room) mv.style.fontSize = size * room / need + "px"; // two long numbers: both a little smaller
-      const a = s.getBoundingClientRect(), o = { rest: .3, duration: 340, easing: "cubic-bezier(.3,.7,.3,1)" }; if (!a.width) return;
+      const a = s.getBoundingClientRect(), o = { rest: .5, duration: 460, easing: "cubic-bezier(.3,.7,.3,1)" }; if (!a.width) return;
       const pad = greek ? w.width - 32 - room : 0; /* Greek: "=" stands in the same place */ const big = `translate(${w.left + (w.width + pad) / 2 - a.left - a.width / 2}px,${w.top + w.height / 2 - a.top - a.height / 2}px) scale(${Math.min(size / parseFloat(getComputedStyle(s).fontSize), (w.width - pad) * .9 / a.width)})`;
-      FX.a(s, [{ transform: big }, { transform: big, offset: o.rest }, { transform: "none" }], o); FX.a(mv.lastChild, [{ transform: "translateY(150%)" }, { transform: "translateY(150%)", offset: .42 }, { transform: "none" }], o); grip(o);
+      FX.a(s, [{ transform: big }, { transform: big, offset: o.rest }, { transform: "none" }], o); FX.a(mv.lastChild, [{ transform: "translateY(150%)" }, { transform: "translateY(150%)", offset: .54 }, { transform: "none" }], o); grip(o);
     };
     // Greek, on a low phone: the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
