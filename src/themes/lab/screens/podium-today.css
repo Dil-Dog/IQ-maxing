@@ -17,3 +17,5 @@ html:root:not([data-skin="greek"]) .podbox+.lbstep .go{box-shadow:var(--go-sh)}
 html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch{--ink:#17171B;--pm:#17171B;background:#FFF;box-shadow:none}
 html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch::after{background:#FFF}
 html:root:not([data-skin="greek"]) .podbox .tds .catch .gart::before{content:none}html:root:not([data-skin="greek"]) .podbox .tds .catch .gart .hart{filter:none}
+/* a short phone: a smaller podium, so the key under it is not pushed behind the tab bar */
+@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox .pod.pdavg{width:72%;margin-top:4px}}
