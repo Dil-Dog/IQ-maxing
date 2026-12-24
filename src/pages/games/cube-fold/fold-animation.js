@@ -96,6 +96,6 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
     }).join("") + faces.filter(f => f.front).map(edge).join(""); // the outlines last, whole, over every face
     if (el < TOTAL) requestAnimationFrame(frame);
   }
-  if (still) frame(0); else requestAnimationFrame(frame);
+  frame(T0); // the first picture at once, so the mat is never empty
 }
 
