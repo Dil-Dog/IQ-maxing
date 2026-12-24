@@ -76,8 +76,8 @@ G({
       const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
       if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · hint +${hints * 10}s` : `<span class="cqn">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`}`;
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
-      // over the board: the number to go to now, and the rope that is left
-      const got = nextNum() - 1; if (!done) cue("Fill every cell", !path.length ? "Start on <em>1</em>" : got === K - 1 ? `Finish on <em>${K}</em>` : `Go to <em>${Math.min(got + 1, K)}</em>`); spool(n * n - path.length);
+      // over the board: the number to go to now, how many cells still have to be filled, and the rope that is left
+      const got = nextNum() - 1; const left = n * n - path.length; if (!done) cue(`<em>${left}</em> ${left === 1 ? "cell" : "cells"} ${path.length ? "left" : "to fill"}`, !path.length ? "Start on <em>1</em>" : got >= K - 1 ? `Finish on <em>${K}</em>` : `Go to <em>${got + 1}</em>`); spool(left);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
