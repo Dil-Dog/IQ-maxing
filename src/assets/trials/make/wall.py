@@ -26,9 +26,8 @@ def crack(box, x, y, flip=False, turn=0, k=1.):
     if turn: g = g.rotate(turn, Image.BICUBIC, expand=True)
     g = np.asarray(g, F) / 255; h, w = g.shape; e = lambda n: np.clip(np.minimum(np.arange(n), np.arange(n)[::-1]) / 24, 0, 1); g = g * e(h)[:, None] * e(w)
     y0, x0, y1, x1 = max(y, 0), max(x, 0), min(y + h, H), min(x + w, W); out[y0:y1, x0:x1] *= 1 - k * g[y0 - y:y1 - y, x0 - x:x1 - x, None] * np.array([.8, .95, 1.1], F)
-LONG, FORK = (1310, 330, 1500, 561), (785, 0, 905, 98)
-crack(LONG, 640, 30, k=1.15); crack(LONG, 590, 236, turn=-10, k=1.1); crack(FORK, 560, 440, turn=190, k=1.1)
-crack(LONG, 40, 420, flip=True, turn=14, k=1.1); crack(FORK, 30, 640, turn=12, k=1.1); crack(LONG, 250, 640, turn=-24, k=.8)
+LONG = (1310, 330, 1500, 561)                            # only beside the hands, on the right: the title and the words under it lie on bare plaster
+crack(LONG, 640, 30, k=1.15); crack(LONG, 590, 236, turn=-10, k=1.1)
 # the color of the painting's lower edge, warmer and deeper the farther from the fingers
 yy, xx = np.mgrid[0:H, 0:W].astype(F); far = np.hypot((xx - 400) / 1.0, yy + 180); t = np.clip((far - 260) / 1500, 0, 1)[..., None]
 near, deep = np.array([.905, .878, .815], F), np.array([.70, .60, .485], F); lilac = np.array([.845, .815, .79], F)

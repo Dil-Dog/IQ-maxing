@@ -4,8 +4,8 @@
 */
 function sixPage(g, picks, num, say, best) {
   const n = daysPlayed(), up = beatUsual(picks), top = bestToday(picks);
-  const cell = (p, i) => { const r = todayRound(p), v = r ? tileFmt(p, r.v) : "", me = p.id === g.id, won = beatsUsual(p);
-    return `<li class="${me ? "me" : ""}${top && top.id === p.id ? " rdtop" : ""}" style="--i:${i}"><span class="rdi">${rowArt(p.id)}</span><span class="rdv"><b${me ? ' id="scoreN"' : ""} style="--n:${(me ? num : v).length}">${me ? num : v}</b>${won ? UP_MARK : ""}</span><small>${p.name}${won ? `<span class="rsig">, above your usual</span>` : ""}${me ? `<span class="rsig">, ${say[0].toLowerCase() + say.slice(1)}</span>` : ""}</small></li>`; };
+  const cell = (p, i) => { const r = todayRound(p), v = r ? tileFmt(p, r.v) : "", me = p.id === g.id, won = beatsUsual(p), t = me ? num : v, back = p.id === "nback" && /^\d/.test(t), n = back ? t.replace(/-back$/, "") : t; // "3" with a small "back"
+    return `<li class="${me ? "me" : ""}${top && top.id === p.id ? " rdtop" : ""}" style="--i:${i}"><span class="rdi">${rowArt(p.id)}</span><span class="rdv"><b${me && !back ? ' id="scoreN"' : ""} style="--n:${n.length}">${n}</b>${back ? "<i>back</i>" : ""}${won ? UP_MARK : ""}</span><small>${p.name}${won ? `<span class="rsig">, above your usual</span>` : ""}${me ? `<span class="rsig">, ${say[0].toLowerCase() + say.slice(1)}</span>` : ""}</small></li>`; };
   return `<div class="panel result rpage hasnext islast sixday"><div class="rspl" aria-hidden="true">${bestDots()}<div class="rg"></div></div>
     <h3 class="rsh">Six of six</h3><p class="rsd"><b>Day ${n}</b>${best ? `<span>${UP_MARK}New best in ${g.name}</span>` : up ? `<span>${UP_MARK}${plural(up, "game")} above usual</span>` : ""}</p>
     <ul class="rday">${picks.map(cell).join("")}</ul>

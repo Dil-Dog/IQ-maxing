@@ -13,12 +13,12 @@ html:not([data-skin="greek"]) .trc .tin>:not(.tpath){position:relative;z-index:3
 /* the title is cut in the plaster: its lower edge catches the light */
 html:not([data-skin="greek"]) .trc h3{text-shadow:0 1px 0 rgba(255,250,236,.7)}
 html:not([data-skin="greek"]) .trc .need i{background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(52,36,20,.2) 0)}
-/* the block, under everything after the stair */
-html:not([data-skin="greek"]) .trc .tpath.summit::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:600px;background:linear-gradient(transparent 60px,rgba(18,13,9,.62) 230px,#17120E 420px),var(--block) 0 0/100% auto no-repeat,#2B241D;filter:brightness(calc(1 - var(--wall-dim)))}
+/* the block, under everything after the stair: rough at its upper edge, then a smooth dark slab, so the key and the reward lie on a quiet ground */
+html:not([data-skin="greek"]) .trc .tpath.summit::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:600px;background:linear-gradient(rgba(48,40,32,.35),rgba(42,35,28,.9) 26px,rgba(34,28,22,.95) 120px,#1C1712 260px),var(--block) 0 0/100% auto no-repeat,#2B241D;filter:brightness(calc(1 - var(--wall-dim)))}
 html:not([data-skin="greek"]) .trc .tpath.summit~*,html:not([data-skin="greek"]) .trc .pv{--tile-ink:#FAF6EF;--tile-muted:#D9CFC2;--ink:#FAF6EF}
 html:not([data-skin="greek"]) .trc .tpath.summit+*{margin-top:16px}
 html:not([data-skin="greek"]) .trc .pv{z-index:3;border-top:0;box-shadow:inset 0 1px 0 rgba(0,0,0,.55),inset 0 2px 0 rgba(255,240,216,.16)}
-html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(18,13,9,.35),rgba(18,13,9,.35)),var(--block) 0 0/100% auto}
+html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(34,28,22,.92),rgba(34,28,22,.92)),var(--block) 0 0/100% auto}
 /* the first round of the next attempt: its name on the plaster, a line down to its medal */
 html:not([data-skin="greek"]) .tpath.summit li.first small{left:0;bottom:calc(100% + 58*var(--u));font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 98;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
 html:root .tpath li.first small i{display:block;font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none}
@@ -30,4 +30,6 @@ html:not([data-skin="greek"]) .trc .gap .gm{top:0;margin-top:calc(11.5% + var(--
 @media (max-height:700px){html:not([data-skin="greek"]) .trc .gap.gap{--hands:-16px;width:140%;margin-left:-11%}html:not([data-skin="greek"]) .trc .gap.gap img{top:var(--hands)}html:not([data-skin="greek"]) .trc .tin{margin-top:-5px}html:not([data-skin="greek"]) .trc .tsay+.tpath.summit.summit{margin-top:calc(min(100vw - 32px,640px)*-.27)}}
 /* the lowest: the foot of the stair is cut off, so the key stands clear of the home key */
 @media (max-height:620px){html:not([data-skin="greek"]) .trc .gap.gap{--hands:-24px;width:134%;margin-left:-5%}html:not([data-skin="greek"]) .trc .tpath.summit.summit{margin-bottom:-20px}html:not([data-skin="greek"]) .trc .tpath.summit::after{inset:calc(100% - 20px) 0 auto}}
+/* a narrow phone: the longest name (Symbol Code) stands clear of the second medal */
+@media (max-width:385px){html:not([data-skin="greek"]) .tpath.summit li.first small{font-size:14px;font-variation-settings:"wdth" 88}}
 @media (max-width:345px){html:not([data-skin="greek"]) .tpath.summit li.first small{font-size:13px;line-height:18px;font-variation-settings:"wdth" 88}}
