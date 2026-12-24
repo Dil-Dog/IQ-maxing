@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   The live line: the one line right under a game's name, in the same place in every game. LiveLine.tidy() takes whatever a game wrote on it
+   ("Question 3/12 · <b>2 correct</b> · level 1") and sets the live number first and large, its unit small, and the rest after it in quiet words.
+   Words that no longer fit beside the best score give way. A game only writes its status line; nothing here changes what it says.
+   Looks: themes/lab/screens/live-line.css. Listed by readouts.js.
+*/
+const LiveLine = {
+  // "0 of 25" → a large 0, a small "of 25". rollCount() has already put its number in a span
+  number(b) {
+    if ($(".rdn", b)) return;
+    const first = b.firstElementChild; if (first && first.tagName === "SPAN") { first.classList.add("rdn"); return; }
+    const m = /^([−\d.:]+)(.*)$/.exec(b.textContent); if (!m) return;
+    const n = document.createElement("span"); n.className = "rdn"; n.textContent = m[1]; b.replaceChildren(n, m[2]);
+  },
+  tidy(line) {
+    const b = $("b", line); if (!b) return; this.room(line);
+    if ($(".rdn", b) && $(":scope>.rdr", line)) return;
+    [...line.children].forEach(c => { if (c.textContent.trim() === "·") c.textContent = "\u2003"; });
+    this.number(b); if (b.parentNode !== line) return;
+    const put = [], word = (t, tight) => { const s = document.createElement("span"); s.className = tight ? "rdr rdu" : "rdr"; s.textContent = t; put.push(s); };
+    let after = false;
+    [...line.childNodes].forEach(n => {
+      if (n === b) { after = true; return; }
+      if (n.nodeType === 3) { const sep = !after || /^\s*·/.test(n.data); n.data.split("·").map(t => t.trim()).filter(Boolean).forEach((t, k) => word(t, !sep && !k)); n.remove(); return; }
+      if (after && n.firstChild && n.firstChild.nodeType === 3) n.firstChild.data = n.firstChild.data.replace(/^\s*·\s*/, "");
+    });
+    if (!put.length) { const s = document.createElement("span"); s.className = "rdr"; put.push(s); }
+    const qw = $(":scope>.qw", line); if (qw && put[0]) { put[0].prepend(qw); } // "Question " stays with its number
+    line.prepend(b); put.forEach(s => line.append(s));
+  },
+  // keep clear of the best score, and of the folded switch's word beside it
+  room(line) {
+    const m = $("#gmeta"), w = $(".mlab"), key = (m ? m.textContent : "") + (w ? w.textContent : "") + innerWidth; if (line._room === key) return; line._room = key;
+    const c = m && !$(".chip+.chip", m) && $(".chip", m); line.style.setProperty("--rdx", (c ? c.offsetWidth + 10 : 0) + (w ? w.offsetWidth + 12 : 0) + "px");
+  },
+  watch(stage) {
+    const go = () => { const l = $(":scope>.status", stage); if (l) this.tidy(l); }; go();
+    if (stage._live) return; stage._live = 1; new MutationObserver(go).observe(stage, { childList: true, subtree: true });
+  }
+};

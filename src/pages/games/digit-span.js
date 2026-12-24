@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Digit Span: remember the digits.
+   Digit Span: remember the digits. While they show the keys are away (.spdeal) and the digit has the whole room; on your turn the keys come up.
 */
 /* ---------- Digit Span ---------- */
 G({
@@ -26,9 +26,9 @@ G({
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; flap(""); sayAsk(de, "Remember the digits"); // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
-      df.hidden = true; ds.innerHTML = `<b>${len} digits</b> · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
+      df.hidden = true; stage.classList.add("spdeal"); ds.innerHTML = `<b>${len} digits</b> · ${lives === 2 ? "first try" : "second try"}`; ds.className = "status";
       [...cur].forEach((d, k) => { at(() => { flap(d); SFX.p("span.flap"); }, 600 + k * 1000); at(() => flap(""), 600 + k * 1000 + 750); });
-      at(() => { playing = false; df.hidden = false; da.value = ""; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
+      at(() => { playing = false; stage.classList.remove("spdeal"); df.hidden = false; FX.a(df, [{ transform: "translateY(72px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); da.value = ""; show(); da.focus(); sayAsk(de, back ? "Type them in reverse order" : "Type them in order"); }, 600 + len * 1000);
     }
     // the app went to the background while digits were showing: new digits for the same try
     ctx.away(() => { if (playing) unseen = true; }, () => { if (unseen) round(); });

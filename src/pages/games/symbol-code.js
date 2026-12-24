@@ -7,7 +7,7 @@ const CODE_GL = [
   `<path d="M7 24c4.600-10 8.400-10 13 0s8.400 10 13 0"/>`, `<path d="M8 28L20 12l12 16"/>`, `<rect x="8" y="8" width="24" height="24"/><path d="M8 32L32 8"/>`,
   `<path d="M9 8h22L9 32h22z"/>`, `<path d="M9 9v10a11 11 0 0 0 22 0V9"/>`, `<path d="M20 8v24M10 32h20M12 16h16"/>`,
 ];
-const codeSVG = k => `<svg viewBox="4 4 32 32" aria-hidden="true">${CODE_GL[k]}</svg>`;
+const codeSVG = (k, box = "4 4 32 32") => `<svg viewBox="${box}" aria-hidden="true">${CODE_GL[k]}</svg>`;
 G({
   id: "coding", name: "Symbol Code", cat: "speed", dir: "hi",
   blurb: "Translate symbols into digits with the key as fast as you can. Works like the Symbol Digit Modalities Test: 9 symbols, 90 seconds.",
@@ -21,7 +21,7 @@ G({
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
     cp.innerHTML = [...Array(N).keys()].map(d => `<button data-d="${d + 1}">${d + 1}</button>`).join("");
     // map[digit-1] = glyph slot shown above that digit
-    const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g])}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
+    const drawKey = () => { ck.innerHTML = map.map((g, d) => `<div class="kc" data-d="${d + 1}">${codeSVG(glyphs[g], "5.5 5.5 29 29")}<b>${d + 1}</b></div>`).join(""); ck.classList.toggle("hid", hidden); };
     const newSym = () => { let g; do g = rnd(0, N - 1); while (g === last); last = g; return g; };
     const drawQ = slide => {
       cq.innerHTML = `<div class="ctray">${gone}</div>` + queue.map((g, i) => `<div class="cs${i ? " nx" : ""}">${codeSVG(glyphs[g])}</div>`).join("");

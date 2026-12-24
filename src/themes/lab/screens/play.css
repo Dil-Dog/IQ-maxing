@@ -101,4 +101,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:non
 @include themes/lab/screens/mate-look.css
 @include themes/lab/screens/pairs-look.css
 @include themes/lab/screens/sudoku-look.css
+@include themes/lab/screens/live-line.css
+@include themes/lab/screens/why-line.css
 @include themes/lab/screens/results.css

@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   The live line (pages/games/live-line.js): time and score in the wide capitals, 22px, right under the game's name in every game, whether or not
+   the game has a difficulty switch. The switch, a slimmer one, stands under it and folds away with the first move (fold-switch.js).
+   Units, the question's number and the best score are 13px and gray. Both looks, phones only. Listed by play.css.
+*/
+.status .rdr{margin-left:12px;white-space:nowrap}.status .rdr:empty{display:none}.status .rdr.rdu{margin-left:4px}
+.status>b~.cq{margin-left:12px}
+@media (max-width:699px){
+/* ---- one place: 56px from the top. The switch gives up that place and goes under the line, by the heights both have ---- */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n) .gwrap:not(:has(.ccs,.cc)) .gmeta.gmeta{top:58px!important}html.lay-d[data-scr="game"]:not(#m):not(#n) .gwrap.going .mlab{top:58px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .modes{height:36px;padding:3px!important;margin-bottom:12px;background-clip:padding-box}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .mode.mode{height:30px;min-height:0!important;font-size:14px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .mode.mode::before{inset:-7px 0}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(.going,:has(.ccs,.cc)) .modes{position:relative;z-index:3;top:45px}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(.going,:has(.ccs,.cc)):has(.modes) .stage>:is(.status:not(.gsay),.rlamps,.timerbar){position:relative;top:calc(-1*var(--swh,48px))}
+/* ---- the line ---- */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):has(b){display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:24px 0;box-sizing:border-box;height:36px;overflow:hidden;padding-right:var(--rdx,0px)!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):not(:has(b)){font-size:15px!important;font-weight:600!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) .rdn,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{font-family:var(--f-wide)!important;font-variation-settings:"wdth" 118;font-weight:900!important;font-size:22px!important;line-height:24px!important;letter-spacing:-.025em!important;font-variant-numeric:tabular-nums}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{min-width:58px!important;margin-right:16px!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) b{display:block;font-size:13px!important;font-weight:600;white-space:pre}
+.status>.cq:has(b) b{display:inline!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status .rdn{margin-right:1px}
+/* Mate Finder: your rating is its live number */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip:first-child b{margin-left:3px;font-family:var(--f-wide)!important;font-variation-settings:"wdth" 118;font-weight:900!important;font-size:22px!important;letter-spacing:-.025em}
+/* the best score and the folded switch are for a glance */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) .chip.chip,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) .chip.chip b{font-size:13px!important;font-weight:500!important}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .modes{margin-bottom:8px}html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(.going,:has(.ccs,.cc)) .modes{top:42px}html.lay-d[data-scr="game"] .gwrap{--swh:44px}}

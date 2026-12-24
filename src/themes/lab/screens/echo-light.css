@@ -1,0 +1,24 @@
+/* ABOUT THIS FILE
+   Echo Grid: the light of a lit pad falls on the room. It runs along the deck's front edge and lies on the floor under it, below the column
+   the pad stands in (--ex), strongest for the lowest row (--ei). Only its opacity moves. Lab only; the pads themselves: boards-lamps.css.
+   Listed by memory-deck.css. Below: Digit Span while the digits show.
+*/
+@media (max-width:699px){
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid{--ex:50%;--ei:0}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid:has(>button:nth-child(3n+1).lit:not(.bad)){--ex:20%}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid:has(>button:nth-child(3n).lit:not(.bad)){--ex:80%}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid:has(>button.lit:not(.bad)){--ei:.5}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid:has(>button:nth-child(n+4).lit:not(.bad)){--ei:.72}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid:has(>button:nth-child(n+7).lit:not(.bad)){--ei:1}
+/* the front edge of the deck, and under it the floor as far as the foot of the phone */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:calc(100% + 12px);left:-20px;right:-20px;height:250px;background:radial-gradient(34% 200% at var(--ex) 0,color-mix(in srgb,var(--red) 70%,#FFF),var(--red) 36%,transparent) 50% 0/calc(100% - 32px) 9px no-repeat,radial-gradient(34% 58% at var(--ex) 0,rgba(var(--red-rgb),.62),rgba(var(--red-rgb),.24) 42%,rgba(var(--red-rgb),.07) 72%,transparent) 0 11px no-repeat;opacity:var(--ei);transition:opacity .09s linear}
+/* Greek's painted band lies under the switch */
+html.lay-d[data-skin="greek"]:not([data-x]) .gwrap:has(.modes):not(.going) #stage#stage#stage:has(>.pairs,>.qbox>.dig)::before{top:44px}
+/* ---- Digit Span: the digit has the room to itself, the keys come up on your turn ---- */
+html.lay-d:not([data-x]) #stage#stage#stage#stage.spdeal>.kform{display:none!important}
+html.lay-d:not([data-x]) #stage.spdeal .flap{--h:min(100cqh - 34px,96vw)}
+}
+html:not([data-skin="greek"]) #stage#stage#stage>.qbox:has(>.dig)>.say.say{background:none!important;box-shadow:none!important}
+@media (max-width:699px) and (min-height:621px){html.lay-d:not([data-x]) .gwrap:has(.modes):not(.going) #stage#stage#stage>.qbox:has(>.dig){margin-top:calc(-8px + var(--room-lip))}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage{--eas:.85}html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
+@media (prefers-reduced-motion:reduce){html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid::after{transition:none}}
