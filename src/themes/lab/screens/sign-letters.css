@@ -6,9 +6,9 @@
 */
 @font-face{font-family:"SignI";font-weight:900;font-display:block;src:url(data:font/woff2;base64,{{base64 assets/fonts/sign-i.woff2}}) format("woff2")}
 html:not([data-skin="greek"]) .sign b[data-c="I"]{font-family:"SignI",var(--f-wide)}
-.sign{--l1:#5E5E6A;--l2:#2E2E36;--l3:#1B1B20;--ls:#0A0A0C;--ls2:#000;--lt:#777784;--cast:rgba(23,23,40,.36);--print:#DBDBE1;--print-lo:#B4B4C0;--print-hi:#FFF;
+.sign{--l1:#5E5E6A;--l2:#2E2E36;--l3:#1B1B20;--ls:#0A0A0C;--ls2:#000;--lt:#777784;--cast:rgba(23,23,40,.36);--print:#C6C6D0;--print-lo:#9494A2;--print-hi:#FFF;
 --on1:#FFF;--on2:#B9B9C6;--on3:#7C7C8A;--on4:#3C3C46;--halo:rgba(255,255,255,.42);--bl:.166em}
-html[data-theme="dark"] .sign{--l1:#FFF;--l2:#E4E4EA;--l3:#BDBDC8;--ls:#7C7C88;--ls2:#4E4E59;--lt:#FFF;--cast:rgba(0,0,0,.6);--print:#3A3A44;--print-lo:#0E0E11;--print-hi:#5E5E69}
+html[data-theme="dark"] .sign{--l1:#FFF;--l2:#E4E4EA;--l3:#BDBDC8;--ls:#7C7C88;--ls2:#4E4E59;--lt:#FFF;--cast:rgba(0,0,0,.6);--print:#141418;--print-lo:#000;--print-hi:#5A5A66}
 .sign b{display:block;font-variation-settings:"wdth" var(--w,125)}
 /* ---- on the bench ---- (--s keeps the side of a turned letter hanging straight down) */
 .sign-loose b{position:relative;color:var(--l3);transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scaleX(var(--x,1));transition:transform .16s cubic-bezier(.3,.7,.4,1);
@@ -18,7 +18,9 @@ text-shadow:0 -1px 0 var(--lt),calc(var(--s)*1px) 1px 0 var(--ls),calc(var(--s)*
 .sign-loose>.used{cursor:default}.sign-loose>.used b{color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.used b::after{content:none}
 /* on its way down after a wrong word (a copy, .hot; its print waits on the bench, .land): red as on the sign until it has left it, then it cools to its own black */
 .sign-loose>.land>b:not(.hot){color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.land>b:not(.hot)::after{content:none}
-.sign-loose>.land{display:grid;place-items:center}.sign-loose>.land>b{grid-area:1/1}.sign-loose b.hot{z-index:2;transition:none}.sign-loose>.used>b.hot{display:none}
+.sign-loose>.land{display:grid;place-items:center}.sign-loose>.land>b{grid-area:1/1}.sign-loose b.hot{z-index:2;transition:none}.sign-loose>.used>b.hot:not(.soon){display:none}
+/* made ready, not seen yet: it waits at its place on the sign */
+.sign-loose b.hot{will-change:transform,opacity}.sign-loose b.hot::before{will-change:opacity}.sign-loose b.soon{opacity:.001}.sign-loose b.soon::before{animation-play-state:paused!important}
 .sign-loose b.hot::before{content:attr(data-c);position:absolute;z-index:1;inset:0;color:#FF5B60;text-shadow:1px 1px 0 #A51A20,2px 2px 0 #7A1015,3px 3px 0 #4A090C,4px 4px 0 #4A090C;animation:signcool .23s linear var(--hot,0s) both}
 @keyframes signcool{0%,52%{opacity:1}100%{opacity:0}}
 /* ---- on the sign ---- */

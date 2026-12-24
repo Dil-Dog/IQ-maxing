@@ -27,8 +27,6 @@ html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:ab
 .sign-frame>i.now::before,.sign-frame>i.now::after{animation:signcur 1.3s ease-in-out infinite}
 .sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #FFF;background:rgba(255,255,255,.3)}
 @keyframes signcur{0%,40%,100%{opacity:1}72%{opacity:.5}}/* it waits until the letters of a wrong word have come down */.sign:has(.sign-loose b.hot) .sign-frame>i.now::after{animation:none;opacity:0}@media (prefers-reduced-motion:reduce){.sign-frame>i.now::before,.sign-frame>i.now::after{animation:none}}
-/* until the first word is made there is nothing over the sign, so it hangs in the middle of the wall (Greek: it is a stone of the temple and stays) */
-html:not([data-skin="greek"]) .sign.first{--up:clamp(12px,5.6cqh,44px)}
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:600 21px/28px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
@@ -46,8 +44,8 @@ html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-wall>.say>span{padding
 .sign[data-n="7"] .sign-loose{grid-template-columns:repeat(8,minmax(0,1fr))}
 .sign-loose>button{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border:0;background:none;font:900 var(--l,100px)/1 var(--f-wide);color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .sign:is([data-n="5"]) .sign-loose>:nth-child(4),.sign[data-n="7"] .sign-loose>:nth-child(5){grid-column:2/span 2}
-.sign-keys{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.75fr);gap:8px;padding:0 16px 24px}
-html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{width:auto;min-width:0;height:52px;min-height:44px!important;margin:0;padding:0;font-size:16px}
+.sign-keys{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.15fr);gap:8px;padding:0 16px 24px}
+html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{width:auto;min-width:0;height:52px;min-height:44px!important;margin:0;padding:0;font-size:16px}html[data-scr="game"]:not(#m) .stage .sign-keys>.btn.pri{font-size:19px}
 @media (max-width:699px){
 html.lay-d[data-scr="game"] .stage>.sign{flex:1 1 0;min-height:0;width:auto;max-width:none;height:auto;margin:-12px -16px -24px;border-radius:0;overflow:clip visible;background:none}
 html[data-room][data-scr="game"]:not(.help) .stage:has(>.sign)>.timerbar{--line:#33333C;--ink:#F4F4F6}

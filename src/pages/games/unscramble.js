@@ -18,11 +18,12 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, sc = "", words = 0, hint = 0, told = -1, missed = "", hung = 0; // hung = how many words went up on the wall, told = the place whose letter Hint gave away, missed = the wrong word that just came down
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="sign first" id="sg"><div class="sign-wall"><i class="sign-glow" aria-hidden="true"></i><div class="say" id="ue" aria-live="polite"></div><div class="sign-done" id="ug" aria-hidden="true">${"<b class='sign-free next'></b>" + "<b class='sign-free'></b>".repeat(3)}</div><div class="sign-frame" id="usl" aria-hidden="true"></div></div><div class="sign-bench"><div class="sign-loose" id="ul"></div><form id="uf" class="sign-keys" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button><button class="btn pri" id="un">Enter</button></form></div></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="sign" id="sg"><div class="sign-wall"><i class="sign-glow" aria-hidden="true"></i><div class="say" id="ue" aria-live="polite"></div><div class="sign-done" id="ug" aria-hidden="true">${"<b class='sign-free next'></b>".repeat(2) + "<b class='sign-free'></b>".repeat(2)}</div><div class="sign-frame" id="usl" aria-hidden="true"></div></div><div class="sign-bench"><div class="sign-loose" id="ul"></div><form id="uf" class="sign-keys" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button><button class="btn pri" id="un">Enter</button></form></div></div>`;
     const sg = $("#sg", stage), ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage); let from = []; // from[k] = which loose letter the k-th letter came from
     const is = s => sg.dataset.is = s; // "" while you build, then "win", "bad" or "skip": the light of the whole sign
     // the loose letters: greedy match of what is typed to the letters on the bench
     function mark() {
+      forget();
       const loose = [...ul.children], used = new Set(), v = ua.value.toLowerCase(), fits = (i, ch) => sc[i] === ch && !used.has(i);
       from = [...v].map((ch, k) => { const t = fits(from[k], ch) ? from[k] : loose.findIndex((el, i) => fits(i, ch) && !from.slice(k + 1).includes(i)); const u = t < 0 ? loose.findIndex((el, i) => fits(i, ch)) : t; if (u >= 0) used.add(u); return u; });
       loose.forEach((el, i) => el.classList.toggle("used", used.has(i)));
@@ -40,22 +41,25 @@ G({
       FX.a(el, [{ transform: `translate(${(a.left + a.width / 2 - b.left - b.width / 2) / x}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})` }, { transform: "none" }], Object.assign({ duration: 170, easing: "cubic-bezier(.3,.9,.4,1)" }, o)); };
     // a wrong word: its letters come off the sign one after the other, still red, cool down as they fall and land each in its own place on the bench (what Hint gave you stays up). Nothing waits for it: a letter you tap or
     // type meanwhile starts the next try, and a letter you take off yourself keeps the rest standing
-    const clear = () => {
-      const w = ua.value, keep = told >= 0 && w.toLowerCase().startsWith(cur.slice(0, told + 1)) ? told + 1 : 0, at = [...sl.children].map(el => el.getBoundingClientRect()), was = from.slice();
-      missed = w; ua.value = w.slice(0, keep); mark(); if (!FX.ok()) return;
-      const s = parseFloat(getComputedStyle(sl).fontSize) / parseFloat(getComputedStyle(ul).getPropertyValue("--l"));
-      const jobs = was.slice(keep).map((i, k) => { const key = ul.children[i], a = at[k + keep]; if (!key || !a) return null; const b = key.getBoundingClientRect(), l = key.firstElementChild.cloneNode(true);
-        key.classList.add("land"); l.className = "hot"; key.append(l); // its print lies on the bench until it is there
+    let coming = null; // the falling copies, made while the word still stands red, so the fall starts without a hitch even on a slow phone
+    const keep = () => told >= 0 && ua.value.toLowerCase().startsWith(cur.slice(0, told + 1)) ? told + 1 : 0;
+    const ready = () => {
+      if (!FX.ok()) return; const n = keep(), at = [...sl.children].map(el => el.getBoundingClientRect()), s = parseFloat(getComputedStyle(sl).fontSize) / parseFloat(getComputedStyle(ul).getPropertyValue("--l"));
+      const jobs = from.slice(n).map((i, k) => { const key = ul.children[i], a = at[k + n]; if (!key || !a) return null; const b = key.getBoundingClientRect(), l = key.firstElementChild.cloneNode(true);
         return { key, l, a, b, x: a.left + a.width / 2 - b.left - b.width / 2, y: a.top + a.height / 2 - b.top - b.height / 2, sx: Math.min(s, (a.width - 2) / key.firstElementChild.getBoundingClientRect().width), s }; }).filter(Boolean);
-      signFall(jobs).forEach(({ key, l, wait, frames }) => { l.style.setProperty("--hot", wait + "ms"); ctx.t(() => landed(key, l), wait + SIGN_FALL); FX.a(l, frames, { duration: SIGN_FALL, easing: "linear", delay: wait, fill: "backwards" }); });
+      coming = signFall(jobs); coming.forEach(({ key, l, wait, frames }) => { key.classList.add("land"); l.className = "hot soon"; l.style.setProperty("--hot", wait + "ms"); const { offset, ...pose } = frames[0]; Object.assign(l.style, pose); key.append(l); }); // its print lies on the bench until it is there
+    };
+    const forget = () => { if (coming) coming.forEach(({ key, l }) => { l.remove(); key.classList.remove("land"); }); coming = null; };
+    const clear = () => {
+      const n = keep(), fall = coming || []; coming = null; missed = ua.value; ua.value = missed.slice(0, n); fall.forEach(j => j.l.classList.remove("soon")); mark();
+      fall.forEach(({ key, l, wait, frames }) => { l.style.translate = l.style.scale = l.style.rotate = ""; ctx.t(() => landed(key, l), wait + SIGN_FALL); FX.a(l, frames, { duration: SIGN_FALL, easing: "linear", delay: wait, fill: "backwards" }); });
     };
     // the last letter is down: the verdict goes with it, unless a new try has its own to say
     const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); if (!$(".hot", ul) && sg.dataset.is === "" && ue.classList.contains("no")) ask(); };
-    // first the whole sign stands bright red; then it flickers like a tube that fails, two short dips, and the letters come off
-    const drop = () => { const w = ua.value, still = () => sg.dataset.is === "bad" && ua.value === w, dips = [{ opacity: 1 }, { opacity: .25, offset: .2 }, { opacity: 1, offset: .42 }, { opacity: .12, offset: .7 }, { opacity: .8, offset: .85 }, { opacity: .5 }];
-      const loose = k => [0, 5, -4, 9].map(r => ({ rotate: (k % 2 ? r : -r) + "deg" })), stone = document.documentElement.dataset.skin === "greek"; // Greek: no lamps, the bronze letters work loose on their pins
-      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach((el, k) => FX.a(el, stone && el.matches("b") ? loose(k) : dips, { duration: 120, easing: "linear" })); }, SIGN_RED);
-      ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? SIGN_RED + 120 : 700); };
+    // first the word stands bright red, then its letters come off, still red (Greek: the bronze letters work loose on their pins first)
+    const drop = () => { const w = ua.value, still = () => sg.dataset.is === "bad" && ua.value === w, loose = k => [0, 5, -4, 9].map(r => ({ rotate: (k % 2 ? r : -r) + "deg" }));
+      if (FX.ok() && document.documentElement.dataset.skin === "greek") ctx.t(() => { if (still()) $$("b", sl).forEach((el, k) => FX.a(el, loose(k), { duration: 80, easing: "linear" })); }, SIGN_RED - 80);
+      ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? SIGN_RED : 700); };
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
     // a tap on a letter on the sign takes it down again
@@ -76,10 +80,6 @@ G({
     function stack(w, r) {
       const g = $("#ug", stage), most = matchMedia("(max-height:760px),(min-width:700px)").matches ? 2 : 4, b = document.createElement("b"), old = g.children[hung++ % most]; b.textContent = w; old.replaceWith(b); const free = g.children[hung % most]; if (free.classList.contains("sign-free")) free.classList.add("next");
       sg.style.setProperty("--hung", Math.min(1, 0.25 + hung * 0.09).toFixed(2));
-      if (sg.classList.contains("first")) { // the first word: the sign comes down from the middle of the wall and makes room for it
-        const y = sl.offsetTop, wall = sl.parentNode, h = parseFloat(getComputedStyle(wall, "::before").height); sg.classList.remove("first"); const up = sl.offsetTop - y, o = { duration: 240, easing: "cubic-bezier(.3,.7,.3,1)" };
-        if (r && up) { FX.a(sl, [{ transform: `translateY(${-up}px)` }, { transform: "none" }], o); FX.a(wall, [{ transform: `scaleY(${h / (h - up)})`, transformOrigin: "50% 100%" }, { transform: "none", transformOrigin: "50% 100%" }], { ...o, pseudoElement: "::before" }); }
-      }
       if (!r) return; const q = b.getBoundingClientRect();
       FX.a(b, [{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${Math.min(3.2, r.width / q.width)})`, opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
@@ -96,7 +96,7 @@ G({
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
       if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; rollCount(us, got, ptsWord(got)); ask(); uWin(w); }
-      else { SFX.p("anagram.no"); combo.miss(); is("bad"); FX.shake(sl); sayVerdict(ue, false, "Not that word"); drop(); }
+      else { SFX.p("anagram.no"); combo.miss(); is("bad"); ready(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); drop(); }
     };
     let uSkip = false, hold = false;
     $("#uk", stage).onclick = () => { if (uSkip) return; SFX.p("anagram.skip"); combo.miss(); sayAsk(ue, "It was"); // the word stands on the sign unlit, then the next letters come

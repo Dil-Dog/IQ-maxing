@@ -1,11 +1,11 @@
 /* ABOUT THIS FILE
    Word Logic: how words are joined. WL_LINK is one steel link (drawn in themes/lab/screens/word-plates.css). wlLatch() slides the open
-   link of an analogy across to the word that came in: it shuts on the right one, and slides back from a wrong one. In Odd one out the five signs hang on rails (wlHang: rails and hooks,
+   link of an analogy across to the word that came in: it shuts on the right one, and slides back from a wrong one. In Odd one out the five signs hang on rails (wlHang: rails, hooks and the name sign on the top rail,
    looks in word-rail.css); what they do after an answer is in word-block.js.
 */
 const wlSlide = k => `translateX(calc(var(--lk)*${50 * k}px)) scale(var(--lk)) rotateY(-180deg)`; // 0 = open, 1 = over both pins
 const WL_LINK = '<i class="wlk" aria-hidden="true"><i></i></i>';
-const wlHang = '<i class="wlrail"></i>'.repeat(3) + ["1/1", "1/2", "2/1/3/3", "3/1", "3/2"].map(a => `<b class="wlhook" style="grid-area:${a}" aria-hidden="true"></b>`).join("");
+const wlHang = '<div class="wlsign"><span>Four share</span><b class="ask">?</b></div>' + '<i class="wlrail"></i>'.repeat(3) + ["1/1", "1/2", "2/1/3/3", "3/1", "3/2"].map(a => `<b class="wlhook" style="grid-area:${a}" aria-hidden="true"></b>`).join("");
 // the open link lies folded back on its own word. As a word lands beside it, it slides across like a bolt and drops on the pin: it never leaves its own lane, so it covers no word
 function wlLatch(vq, ok, t) {
   const link = vq.querySelector(".wlk.open"), arm = link.firstElementChild; link.classList.remove("open");

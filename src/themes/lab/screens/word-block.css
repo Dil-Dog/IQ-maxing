@@ -1,17 +1,16 @@
 /* ABOUT THIS FILE
-   Word Logic, odd one out, after the answer: the four that belong stand edge to edge in one dark steel case with what they share written large on its foot (.wlcase),
-   the odd one lies alone below: green when you found it, a green outline when it is shown. Your wrong pick keeps a red edge and its reason inside the case. Moved by pages/games/word-logic/word-block.js,
-   which sets --bar, the height of the case's foot. A part of word-rail.css, which lists it.
+   Word Logic, odd one out: the name sign and what becomes of it. At rest it stands on the top rail and asks what four of the words share (.wlsign). After the answer it carries that name and
+   a case of the same color grows down from it (.wlcase) around the four that belong; the odd one lies alone below. Found: sign, case and odd word are green. Shown: the case stays dark, the odd one has a green
+   outline, your wrong pick a red edge and its reason. Moved by pages/games/word-logic/word-block.js. --sg, the sign's height, is set in word-rail.css, which lists this part.
 */
-html .wlodd{--case-bg:linear-gradient(#3A3A43,#1D1D22);--case-sd:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A0A0C,0 14px 12px rgba(23,23,40,.36);--case-ln:rgba(23,23,40,.3)}
-html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--case-bg:linear-gradient(#1D1D22,#0C0C0F);--case-sd:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #55555F,0 5px 0 #000,0 14px 12px rgba(0,0,0,.5)}
-html[data-skin="greek"] .wlodd{--case-bg:#2C3A48;--case-sd:inset 0 0 0 2px #B4884C,0 5px 0 #14202C}
-.wlcase{position:absolute;z-index:0;border-radius:16px;background:var(--case-bg);box-shadow:var(--case-sd);pointer-events:none}
-.wlcase>b{position:absolute;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;justify-content:center;font:800 min(27px,calc(var(--bar)*.62))/1 var(--f-body);letter-spacing:-.01em;color:#FFF}
-/* the four: no gap and no shadow between them, round only at the case's corners */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in{z-index:2!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--case-ln)!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in0{border-top-left-radius:12px!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in1{border-top-right-radius:12px!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in:is(.in2,.in3){background:var(--up-bg)!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in.no{z-index:3!important;box-shadow:inset 0 0 0 4px var(--c)!important}
-html .stage .wlodd>.vopts.odd>button.in>.rtag.rtag{border-radius:0}
+html .wlodd{--case-bg:linear-gradient(#3A3A43,#1D1D22 44px);--case-sd:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #0A0A0C,0 12px 10px -2px rgba(23,23,40,.36);--won-bg:linear-gradient(#1F9E61,#0E7143 44px);--won-sd:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230,0 12px 10px -2px rgba(23,23,40,.36)}
+html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--case-bg:linear-gradient(#1D1D22,#0C0C0F 44px);--case-sd:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #55555F,0 4px 0 #000,0 12px 10px -2px rgba(0,0,0,.5)}
+html[data-skin="greek"] .wlodd{--case-bg:#2C3A48;--case-sd:inset 0 0 0 2px #B4884C,0 4px 0 #14202C;--won-bg:#2F7A24;--won-sd:inset 0 0 0 2px #E3BE82,0 4px 0 #1D4E14}
+.wlsign,.wlcase{position:absolute;left:-5px;right:-5px;border-radius:12px;background:var(--case-bg);box-shadow:var(--case-sd);pointer-events:none}
+.wlsign{z-index:2;top:var(--sgt,0px);height:var(--sg);display:flex;align-items:center;justify-content:center;gap:9px;color:#FFF;font:700 17px/1 var(--f-body);letter-spacing:-.01em}
+.wlsign b{font:900 calc(var(--sg)*.6)/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:0;white-space:nowrap}.wlsign b:not(.ask){text-transform:uppercase}
+.wlsign .ask{color:var(--red-hi);font-variation-settings:"wdth" 118}
+.shut>.wlsign{background:none;box-shadow:none}
+.wlcase{z-index:0;transform-origin:50% 0}
+.won>.wlcase{background:var(--won-bg);box-shadow:var(--won-sd)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in{z-index:2!important}

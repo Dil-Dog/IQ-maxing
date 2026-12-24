@@ -29,7 +29,8 @@ html :is(.opts,.ropts,.fopts,.vopts)>button.no:has(>.rtag)::after{content:none}
 @keyframes akup{from{opacity:0}}
 html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
 html[data-scr="game"]:not(#m) .stage :is(.opts,.ropts,.fopts)>button:has(.rtag)>:is(svg,.spin){translate:0 calc(var(--ak-pl)*-.46);scale:calc(.84*var(--rk,1))}
-@media (min-height:741px){html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:calc(.92*var(--rk,1))}}
+/* Rotation: the word on the plate is as large as the key allows */
+html .ropts{--ak-pl:20px}@media (min-height:621px){html .ropts{--ak-pl:25px}html .ropts .rtag.rtag{font-size:15px;letter-spacing:-.01em}}@media (min-height:741px){html .ropts{--ak-pl:30px}html .ropts .rtag.rtag{font-size:17px}html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:calc(.88*var(--rk,1))}}
 html .fopts>button:has(.rtag)::before{bottom:calc(var(--ak-pl) + 3px)}
 @include themes/lab/screens/answer-won.css
 @media (max-height:620px){html{--ak-pl:18px}

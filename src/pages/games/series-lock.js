@@ -36,10 +36,12 @@ function slkFit(el, room) {
 function seriesLock(stage) {
   const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
   // the row fills the lock from side to side: a column for every number and an empty one at its end, whose arrow leads down into the window.
-  // The columns are equal while the numbers let them; all numbers share one size, as large as fits
-  const GAP = 14, SLOT = 44, fitRow = () => {
-    const r = $(".slk-row", row); if (!r) return; r.style.setProperty("--k", 1); const us = $$("u", r), room = r.clientWidth - us.length * GAP - SLOT, k = room / us.reduce((w, u) => w + u.offsetWidth, 0);
-    r.style.setProperty("--k", Math.min(1.28, Math.floor(k * 25) / 25)); $$(".hop", r).forEach(arc);
+  // The columns are equal while the numbers let them; all numbers share one size.
+  // A long row first gives up air (gaps, the empty column) and width of the letters, and only then size, so the numbers of all questions stay about as large
+  const fitRow = () => {
+    const r = $(".slk-row", row); if (!r) return; r.style.setProperty("--k", 1); const us = $$("u", r), size = tight => { r.classList.toggle("dense", tight); return (r.clientWidth - us.length * (tight ? 11 : 14) - (tight ? 26 : 44)) / us.reduce((w, u) => w + u.offsetWidth, 0); };
+    let k = size(false); if (k < 1) k = size(true);
+    r.style.setProperty("--k", Math.min(1.2, Math.floor(k * 25) / 25)); $$(".hop", r).forEach(arc);
   };
   const mid = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
   // a step told: an arc from the middle of one number to the middle of the next, with what was done in a gap at its top. The last one ends over the empty
