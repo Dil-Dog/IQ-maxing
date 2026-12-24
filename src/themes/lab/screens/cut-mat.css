@@ -11,12 +11,12 @@ html:not([data-skin="greek"]) .qbox .fnet.fnet:has(>.folding){--ml:rgba(255,255,
 html:not([data-skin="greek"]) .qbox .fnet{position:relative}
 html:not([data-skin="greek"]) .qbox .fnet::before{content:"";position:absolute;inset:0;box-sizing:border-box;padding:8px;outline:1px solid var(--ml5);outline-offset:-9px;pointer-events:none}
 /* the mat lies tipped a little away from you, the sheet on it with it; the sheet stands up to face you as it folds */
-html:not([data-skin="greek"]) .qbox .fnet::before,html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){transform:rotateX(17deg)}
+html:not([data-skin="greek"]) .qbox .fnet::before,html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){transform:rotateX(12deg)}
 @media (prefers-reduced-motion:no-preference){html:not([data-skin="greek"]) .qbox .fnet>svg{transition:transform .25s}}
 /* the sheet: as large as it can be with the mat showing all round it */
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:8px!important}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{position:relative;box-sizing:border-box;padding:6px 12px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:3px!important}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{position:relative;box-sizing:border-box;padding:0 12px}
 html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){filter:none}
-@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:1px 8px}}
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}
 @media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"]) .qbox .fnet::before{padding:5px;outline-offset:-6px}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:5px!important;margin:2px 0 20px}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:1px 8px}}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:2px!important;margin:2px 0 20px}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}
