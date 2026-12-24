@@ -17,7 +17,7 @@ G({
   mount(stage, ctx) {
     const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, sc = "", words = 0, hint = 0, told = -1, hung = 0; // hung = how many words went up on the wall, told = the place whose letter Hint gave away
     const sig = w => w.split("").sort().join("");
-    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="sign" id="sg"><div class="sign-wall"><i class="sign-glow" aria-hidden="true"></i><div class="say" id="ue" aria-live="polite"></div><div class="sign-done" id="ug" aria-hidden="true"></div><div class="sign-frame" id="usl" aria-hidden="true"></div></div><div class="sign-bench"><div class="sign-loose" id="ul"></div><form id="uf" class="sign-keys" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button><button class="btn pri" id="un">Enter</button></form></div></div>`;
+    stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="sign" id="sg"><div class="sign-wall"><i class="sign-glow" aria-hidden="true"></i><div class="say" id="ue" aria-live="polite"></div><div class="sign-done" id="ug" aria-hidden="true">${"<b class='sign-free'></b>".repeat(4)}</div><div class="sign-frame" id="usl" aria-hidden="true"></div></div><div class="sign-bench"><div class="sign-loose" id="ul"></div><form id="uf" class="sign-keys" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button><button class="btn pri" id="un">Enter</button></form></div></div>`;
     const sg = $("#sg", stage), ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage); let from = []; // from[k] = which loose letter the k-th letter came from
     const is = s => sg.dataset.is = s; // "" while you build, then "win", "bad" or "skip": the light of the whole sign
     // the loose letters: greedy match of what is typed to the letters on the bench
@@ -28,7 +28,7 @@ G({
       $("#un", stage).disabled = v.length < cur.length; is("");
       if (sl.children.length !== cur.length) { sl.innerHTML = "<i></i>".repeat(cur.length); sg.style.setProperty("--n", cur.length); }
       sg.style.setProperty("--lit", Math.min(1, v.length / cur.length)); sg.style.setProperty("--on", v ? 1 : 0);
-      const size = parseFloat(getComputedStyle(sl).fontSize), room = sl.firstElementChild.clientWidth - 7;
+      const size = parseFloat(getComputedStyle(sl).fontSize), room = sl.firstElementChild.clientWidth - 11;
       [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el._c !== ch || el._z !== size + room) { el._c = ch; el._z = size + room; el.innerHTML = ch ? signLetter(ch, size, room) : ""; } el.className = ch ? "up" + (k === told && ch === cur[k] ? " told" : "") : k === v.length ? "now" : ""; });
     }
     const lay = () => { ul.innerHTML = signBench(ul, [...sc]); mark(); };
@@ -53,9 +53,9 @@ G({
       hint = 0; told = -1; sg.dataset.n = cur.length; ua.value = ""; from = []; lay(); uFocus();
       [...ul.children].forEach((el, k) => FX.a(el, [{ transform: "translateY(-16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 150, delay: k * 14, fill: "backwards" })); // a tap counts from the first moment
     }
-    // a solved word goes up on the wall as a small sign; when every place is taken the newest replaces the oldest
+    // a solved word goes up on the wall as a small sign, in one of the places marked for it from the start; when every place is taken the newest replaces the oldest
     function stack(w, r) {
-      const g = $("#ug", stage), most = matchMedia("(max-height:760px),(min-width:700px)").matches ? 2 : 4, b = document.createElement("b"), old = g.children[hung++ % most]; b.textContent = w; if (old) old.replaceWith(b); else g.append(b);
+      const g = $("#ug", stage), most = matchMedia("(max-height:760px),(min-width:700px)").matches ? 2 : 4, b = document.createElement("b"), old = g.children[hung++ % most]; b.textContent = w; old.replaceWith(b);
       sg.style.setProperty("--hung", Math.min(1, 0.25 + hung * 0.09).toFixed(2));
       if (!r) return; const q = b.getBoundingClientRect();
       FX.a(b, [{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${Math.min(3.2, r.width / q.width)})`, opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.3,.7,.3,1)" });

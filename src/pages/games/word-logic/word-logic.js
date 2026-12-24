@@ -57,7 +57,7 @@ G({
         const pair = vq.lastElementChild, shut = () => { $(".wlk.open", vq).classList.remove("open"); if (ok) pair.classList.add("up"); }; if (FX.ok()) ctx.t(shut, 180); else shut();
       }
       vs.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${pts} ${ptsWord(pts)}</b> ${pips()}`; if (ok) rollCount(vs, pts, ptsWord(pts));
-      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", odd ? `${cur.ans[0].toUpperCase() + cur.ans.slice(1)} ${cur.why}.` : `The link: “${cur.why}”`);
+      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", cur.why + ".");
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
       ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
     }

@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Number Hunt in the Lab look: 25 machined tiles in a dark tray, like the sliding number puzzle. Every tile is the same: a flat face with a cut edge
+   (the border, lit from above) and a side you can see. A found tile is gone down to the bottom of the tray: a dark bed with its number still in it.
+   --nt-*: the four cut edges (top, sides, bottom), the face, the side. Greek has its marble wall (themes/greek/play-crafts.css). Listed by machine-keys.css.
+*/
+html:not([data-skin="greek"]) .stage>.sch.sch{--nt-t:#FFF;--nt-s:#D5D5DD;--nt-b:#B0B0BC;--nt-f:linear-gradient(#F0F0F4,#E3E3E9);--nt-side:#7C7C88;--nt-w:5px;--nt-bed:linear-gradient(#0B0B0E,#17171B);--nt-ink:#17171B}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage>.sch.sch{--nt-t:#8E8E9A;--nt-s:#5E5E69;--nt-b:#33333C;--nt-f:linear-gradient(#53535E,#474751);--nt-side:#1D1D22;--nt-bed:linear-gradient(#000,#0C0C0F);--nt-ink:#FFF}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.sch.sch>button:not(.bad,.gotit){border:var(--nt-w) solid;border-color:var(--nt-t) var(--nt-s) var(--nt-b)!important;border-radius:var(--r-in)!important;background:var(--nt-f) padding-box,var(--nt-s) border-box!important;color:var(--nt-ink)!important;box-shadow:0 4px 0 var(--nt-side),0 5px 0 #000,0 8px 5px rgba(0,0,0,.6)!important}
+/* under the finger the cut edge turns over: the light now falls on its lower side */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.sch.sch>button:not(.bad,.gotit,.done):is(:active,.down){transform:translateY(4px)!important;border-color:var(--nt-b) var(--nt-s) var(--nt-t)!important;box-shadow:0 1px 0 #000!important}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.sch.sch>button.done:not(.bad,.gotit){transform:translateY(4px);border-color:transparent!important;background:var(--nt-bed) border-box!important;color:#8E8E9A!important;box-shadow:inset 0 5px 5px -1px #000,inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.2)!important}
+html[data-scr="game"]:not([data-skin="greek"]) .stage>.sch.sch>button.gotit{border:0!important;border-radius:var(--r-in)!important}
+/* a wrong tile: red, with a cross at its top */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage>.sch.sch>button.bad{--nt-r:#C4232A;border:var(--nt-w) solid;border-color:#E8747A var(--nt-r) #7A1015!important;border-radius:var(--r-in)!important;color:#FFF!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") 50% 5px/11px no-repeat,var(--nt-r)!important;box-shadow:0 4px 0 #5A0B0F,0 5px 0 #000!important}
+/* the tray: dark, in the metal of the counter above it */
+html:not([data-skin="greek"]) .stage>.keytray.sch.sch{--tray-bg:linear-gradient(#0E0E11,#1D1D22 26px)}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage>.keytray.sch.sch{--tray-bg:linear-gradient(#000,#08080A 26px)}
+@media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"]) .stage>.sch.sch{--nt-w:4px}}
