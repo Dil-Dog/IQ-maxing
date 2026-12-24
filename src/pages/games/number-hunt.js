@@ -1,8 +1,9 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
-   A found key turns green, tips over and drops through its slot into the dark, so the board empties and you see the floor. The 25th stays, green, and from it the floor closes: green slabs come up in one
-   wave that runs out from the last key (--w: how far a slot is from it), while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
+   A found key turns green, tips over and drops into the dark, a lid slides over its slot, and one tooth more lights in the ring round the counter (number-ring.js): 25 close it. The 25th key stays,
+   green, and from it green slabs come up in one wave (--w: how far a slot is from it), while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
+@include pages/games/number-ring.js
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
   id: "schulte", name: "Number Hunt", cat: "speed", dir: "lo",
@@ -16,7 +17,7 @@ G({
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><div class="hwin"><div class="hroll"><i></i><b></b><i></i></div><small>Find</small><u class="hpin"></u><u class="hpin r"></u></div></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
-    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), roller = $(".hroll", stage), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
+    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), roller = $(".hroll", stage), tooth = numberRing(count), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
     const say = () => { hs.dataset.clock = secs() + "\u2009s"; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
     // a class that plays an animation once: taken off, and put on again even when it was still there
     const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
@@ -42,7 +43,7 @@ G({
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
-      wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll();
+      wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll(); tooth(next - 1);
       if (next > 25) { // the time is taken now; the wave and the roller only play it out
         const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + "\u2009s"; SFX.p("schulte.done");
         const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));

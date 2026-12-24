@@ -38,7 +38,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u{display:grid;place-content:center;justify-items:center;background:none;color:#241505;font:800 22px/20px "Cinzel",Georgia,serif;letter-spacing:-.02em;text-shadow:0 1.5px 0 #EFD29A}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u small{margin:-1px 0 0;font:700 12px/12px var(--f-body);text-shadow:none}
 /* wrong: the strip says the whole sum, large */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.say.told>span{font:800 18px/22px "Cinzel",Georgia,serif;letter-spacing:0}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.say.told>span{font:700 min(28px,(min(100vw,520px) - 60px)/(var(--n,20)*.48))/30px var(--f-body);letter-spacing:0;text-transform:none}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo i:not(.on){background:var(--wx-cut);box-shadow:none}
 @media (max-height:620px){
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo{--cd:40px;--cbu:-24px;top:calc(var(--sy) + var(--voice)/2 - 22px);gap:3px}

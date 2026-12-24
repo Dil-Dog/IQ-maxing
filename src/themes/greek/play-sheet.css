@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: Number Hunt. The Athenians voted with ostraka, broken bits of painted pots: 25 of them, black glaze outside, red clay where they broke, lie on a board of
    pale marble. Four outlines, each also turned over or upside down, and the red lines of the pot at its foot, its neck or nowhere, so no two neighbors match; all of it
-   is given by place and never by number; a found one sinks into a hollow of its own outline. Over it a painted lintel
+   is given by place and never by number; a found one tips into a dark hollow of its own outline, which closes to a pale print. Over it a painted lintel
    with an ivory roller between ends of fired clay. Shapes and motion: themes/lab/screens/number-sheet.css and number-roller.css. Listed by play-crafts.css.
 */
 html[data-skin="greek"] .hsheet{--sh-bg:linear-gradient(#E9E1D1,#DDD3C0);--sh-sh:inset 0 -2px 0 #C4B9A2,0 5px 0 #A89C84,0 6px 0 #776C57;--sh-well:linear-gradient(#CFC4AE,#D9CFBC);--sh-in:inset 0 3px 0 #B3A78F,inset 0 0 0 1px #B9AD95,0 1px 0 #FFFDF6;--tk-ink:#FFF3DC;--os-clay:linear-gradient(#D98455,#C2683A 60%,#8A4322 calc(100% - 5px),#5E2A13 calc(100% - 2px));--os-cast:rgba(78,60,30,.42);--tk-ok:#2F7A22;--tk-oks:#1D5214}
@@ -19,21 +19,22 @@ html[data-skin="greek"] .hsheet button:nth-child(8n+7){--os:polygon(0 38%,8% 10%
 html[data-skin="greek"] .hsheet button:nth-child(8n){--os:polygon(95% 24%,100% 51%,97% 99%,70% 95%,24% 100%,17% 85%,0 64%,4% 2%,40% 5%,89% 0);--os-l1:9px;--os-l2:13px}
 html[data-skin="greek"] .hsheet button>span{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;clip-path:var(--os)}
 html[data-skin="greek"] .hsheet button:not(.done)>span{opacity:1;color:transparent;background:var(--os-clay)}
-html[data-skin="greek"] .hsheet button.done{background:none;box-shadow:none}html[data-skin="greek"] .hsheet button.done>span{opacity:1;color:transparent;background:linear-gradient(#A3967B 0,#C3B79E 5px,#CFC4AE 30%,#D9CFBC)}
-html[data-skin="greek"][data-theme="dark"] .hsheet button.done>span{background:linear-gradient(#1F1B17 0,#37312A 5px,#3D3730)}
+html[data-skin="greek"] .hsheet button.done{background:none;box-shadow:none}html[data-skin="greek"] .hsheet button.done>span{opacity:1;color:transparent;background:linear-gradient(#C6BAA2 0 2px,#DAD0BC 2px)}
+html[data-skin="greek"][data-theme="dark"] .hsheet button.done>span{background:linear-gradient(#2F2A25 0 2px,#3E3831 2px)}
 html[data-skin="greek"] .hsheet button:is(*,.done,.bad,.want)::before{inset:2px 2px 6px;box-shadow:none;border-radius:0;clip-path:var(--os)}
-html[data-skin="greek"] .hsheet button.done::before{inset:0;background:linear-gradient(#1D5214 0 4px,#2F7A22 4px)}html[data-skin="greek"] .hsheet button:not(.done)::after{content:"";position:absolute;z-index:-1;inset:4px -1px -4px 1px;background:var(--os-cast);clip-path:var(--os)}html[data-skin="greek"] .hsheet button.done::after{content:none}
+html[data-skin="greek"] .hsheet button.done::before{inset:0;background:linear-gradient(#1D5214 0 4px,#2F7A22 4px)}html[data-skin="greek"] .hsheet button:not(.done)::after{content:"";position:absolute;z-index:-1;inset:4px -1px -4px 1px;background:var(--os-cast);clip-path:var(--os)}html[data-skin="greek"] .hsheet button.done::after{inset:0;z-index:0;border-radius:0;box-shadow:none;background:linear-gradient(#1C1610,#4A3D2B);clip-path:var(--os)}html[data-skin="greek"] .hsheet.full button.done::after{content:none}
 html[data-skin="greek"] .hsheet button:not(.done):active::before{transform:translateY(3px);box-shadow:none}
 /* the number shown after three wrong taps; and at the end every shard is glazed green */
 html[data-skin="greek"] .hsheet button.want:not(.done)>span{background:#4FC230}html[data-skin="greek"] .hsheet button.want:not(.done)::before{inset:6px 6px 9px}
 html[data-skin="greek"] .hsheet.full button.done::before{box-shadow:none;inset:2px 2px 6px;background:linear-gradient(#62B64F 0 4px,#2F7A22 4px)}html[data-skin="greek"] .hsheet.full button>span{color:transparent;background:linear-gradient(#8FE46B,#1D5214)}
-html[data-skin="greek"] .hcount{--hr-rail:var(--band),linear-gradient(var(--terra) 0 0);--hr-edge:none;--hr-face:linear-gradient(#FBF6EA 0 0);--hr-ink:#1F2A36;--hr-rib:linear-gradient(90deg,#CE8059 0 2px,#A4502D 2px 7px,#4E2210 7px 9px);--hr-now:#2F7A22;--hr-ok:#2F7A22;border-radius:8px 8px 0 0}
+html[data-skin="greek"] .hcount{--hr-rail:var(--band),linear-gradient(var(--terra) 0 0);--hr-edge:none;--hr-face:linear-gradient(#FBF6EA 0 0);--hr-ink:#1F2A36;--hr-rib:linear-gradient(90deg,#CE8059 0 2px,#A4502D 2px 7px,#4E2210 7px 9px);--hr-tooth:#6E2E16;--hr-lit:#A6EE86;--hr-now:#2F7A22;--hr-ok:#2F7A22;border-radius:8px 8px 0 0}
 html[data-skin="greek"][data-theme="dark"] .hcount{--hr-face:linear-gradient(#EAE2D2 0 0)}
 html[data-skin="greek"] .hroll :is(i,b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}html[data-skin="greek"] .hwin small{font-weight:800}
 @media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{height:clamp(88px,13.6dvh,118px);padding-top:23px}}
 /* a middle-sized phone: the number is no taller than its window, so it stands in the middle */
 @media (max-width:699px) and (max-height:779px){html[data-skin="greek"] .hcount{--hn:50px}}
 html[data-skin="greek"] .hcount.clack .hpin{background:#6CCB58}
+@media (prefers-reduced-motion:no-preference){html[data-skin="greek"] .hsheet:not(.full) button.done::after{animation:os-hollow .54s linear}}@keyframes os-hollow{0%,68%{opacity:1}100%{opacity:0}}
 /* a hollow stays empty until the wave brings its shard back, glazed green */
 @media (prefers-reduced-motion:no-preference){html[data-skin="greek"] .hsheet.full button.done>span{animation:os-last .02s calc(250ms + var(--w,0)*40ms) backwards}}.hoold .hsheet.full button[data-n]>span{animation:none!important}
-@keyframes os-last{from{background:#CFC4AE}}
+@keyframes os-last{from{background:#DAD0BC}}

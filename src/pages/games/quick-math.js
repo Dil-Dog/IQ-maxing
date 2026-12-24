@@ -21,7 +21,7 @@ G({
       const l = lock, off = () => l.remove(), rest = .6, o = { rest, duration: 430, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
       grip(o);
     };
-    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once. The strip on top says a way to get there (quick-math-method.js), the drums stay bright, and only the keys go dark until they take the next answer
+    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once. The strip on top says a way to get there, large and across its whole width (quick-math-method.js; Skip has nothing to skip then), the drums stay bright, and only the keys go dark until they take the next answer
     const missed = said => {
       if (lock) lock.remove(); mv.className = "aslot shown"; mv.innerHTML = `<s class="qmine">${said}</s><b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */
       const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
@@ -58,12 +58,12 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans, way: mathMethod(a, op, b) }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans, way: mathMethod(a, op, b) }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); mp.style.setProperty("--dm", a > 9 || b > 9 ? .9 : 1); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        mq.className = "say told"; mq.innerHTML = `<u class="isr">Not quite: ${cur.t} = ${cur.ans}.</u><span>${cur.way}</span>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
+        mq.className = "say told"; mq.innerHTML = `<u class="isr">Not quite: ${cur.t} = ${cur.ans}.</u><span style="--n:${cur.way.length}">${cur.way}</span>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

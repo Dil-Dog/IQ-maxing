@@ -55,7 +55,7 @@ G({
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 180);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 260);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
