@@ -7,6 +7,6 @@
    The stair and the reward on it are drawn by stair-art.js. A part of trials.js, which lists it. The look is in themes/lab/screens/trial-path.css.
 */
 @include pages/trials/stair-art.js
-const trialPath = (stops, top) => `<ol class="tpath${top ? " summit" : ""}">${stops.map((s, i) => `<li class="${s.cls || ""}${s.f ? " part" : ""}" style="--i:${i}${s.f ? `;--f:${s.f.toFixed(3)}` : ""}"><span class="coin">${s.icon}</span>${s.obj ? `<span class="fobj">${artSpot(s.obj, 58, 58, "xMidYMax")}</span>` : ""}<small>${s.name}</small></li>`).join("")}${top ? `<li class="land" style="--i:6"><span class="tprize">${top}</span></li>` : ""}<li class="stl" aria-hidden="true">${stairSvg(!!top, stops[0].cls === "first")}</li></ol>`;
+const trialPath = (stops, top) => `<ol class="tpath${top ? " summit" : ""}">${stops.map((s, i) => `<li class="${s.cls || ""}${s.f ? " part" : ""}" style="--i:${i}${s.f ? `;--f:${s.f.toFixed(3)}` : ""}"><span class="coin">${s.icon}</span>${s.obj ? `<span class="fobj">${artSpot(s.obj, 78, 70, "xMidYMax")}</span>` : ""}<small>${s.name}</small></li>`).join("")}${top ? `<li class="land" style="--i:6"><span class="tprize">${top}</span></li>` : ""}<li class="stl" aria-hidden="true">${stairSvg(!!top, stops[0].cls === "first")}</li></ol>`;
 const lastTry = t => t.last && !t.last.cleared && !(t.g1 && t.g1.done > t.last.at)
   ? `<p class="ltry"><span>Last attempt</span><span class="pips" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < t.last.n ? "ok" : ""}"></i>`).join("")}</span><b>${t.last.n} of 6</b></p>` : "";

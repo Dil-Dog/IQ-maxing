@@ -20,13 +20,13 @@ html:not([data-skin="greek"]) .trc .tpath.summit~*,html:not([data-skin="greek"])
 html:not([data-skin="greek"]) .trc .tpath.summit+*{margin-top:16px}
 html:not([data-skin="greek"]) .trc .pv{z-index:3;border-top:0}
 html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(34,28,22,.92),rgba(34,28,22,.92)),var(--block) 0 0/100% auto}
-/* the first round of the next attempt: what to reach and the game's name begin under the headline's left edge (20px in), clear of the medals up the stair; a thin accent line leads down to the game's own thing,
-   which stands on the accent step in place of a medal, small enough to stand on it whole and clear of the next medal */
+/* the first round of the next attempt: what to reach and the game's name begin under the headline's left edge (20px in), clear of the medals up the stair; a short accent line points from them to the game's own thing and ends over it.
+   The thing stands on the accent step in place of a medal, as wide as that step lets it */
 .fobj{display:none}html:not([data-skin="greek"]) .tpath.summit li.first .coin{visibility:hidden}
 html:not([data-skin="greek"]) .tpath.summit .fobj{--hero-acc:var(--acc);display:block;position:absolute;left:calc(50% - 8*var(--u));bottom:calc(-7*var(--u));translate:-50% 0;filter:drop-shadow(0 calc(2*var(--u)) calc(2*var(--u)) rgba(40,10,6,.45)) drop-shadow(0 -.6px 0 rgba(255,240,220,.5))}
-html:not([data-skin="greek"]) .tpath.summit .fobj .gart{width:calc(var(--tw)*1.08*var(--u));height:calc(var(--th)*1.08*var(--u))}
-html:not([data-skin="greek"]) .tpath.summit li.first small{left:calc(20px - 20.5*var(--u));bottom:calc(100% + 92*var(--u));width:max-content;white-space:nowrap;font:900 17px/20px var(--f-wide);font-variation-settings:"wdth" 110;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
-html:not([data-skin="greek"]) .tpath.summit li.first::after{content:"";position:absolute;left:calc(50% - 9*var(--u));bottom:calc(100% + 10*var(--u));width:2px;height:calc(74*var(--u));background:var(--acc)}
+html:not([data-skin="greek"]) .tpath.summit .fobj .gart{width:calc(var(--tw)*var(--u));height:calc(var(--th)*var(--u))}
+html:not([data-skin="greek"]) .tpath.summit .fobj .gart::before{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 8*var(--u));width:2px;height:calc(max(0,126 - var(--th))*var(--u));background:var(--acc)}
+html:not([data-skin="greek"]) .tpath.summit li.first small{left:calc(20px - 20.5*var(--u));bottom:calc(100% + 90*var(--u));width:max-content;white-space:nowrap;font:900 17px/20px var(--f-wide);font-variation-settings:"wdth" 110;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
 html[data-skin="greek"] .tpath.summit li.first small{width:min-content;white-space:normal}
 html:root .tpath li.first small i{display:block;white-space:nowrap;font:400 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none}
 html[data-skin="greek"] .tpath .aim{display:none!important}
