@@ -3,7 +3,7 @@
    level at the foot, seen a little from the right and above, so every step shows its front, its side and its top. Yours is the accent one. A part of podium.js.
      podiumArt(steps)  steps, best first = [{ h, n, me, low, bare }]: h = height, n = the number cut into the front, low = nobody there yet, bare = nobody at all.
                        Gives { svg, at }: at[i] = where a player stands, in % of the picture (x from the left, y from the bottom), and m = how the front of that
-                       step lies in the picture (a CSS matrix), px = its height; Greek hangs its wreaths there. gl, gr = the foot of the height mark on each side of the first step (podiumGap in podium.js): [x, y] in %
+                       step lies in the picture (a CSS matrix), px = its height; Greek hangs its wreaths there.
 */
   const PD_W = 106, PD_D = 84, PD_X = [0, -1, 1]; // a step's width and depth; first in the middle, second left, third right
   let pdN = 0;
@@ -40,7 +40,5 @@
     const defs = heroFlat ? `<linearGradient id="${id}c"><stop stop-opacity=".22"/><stop offset="1" stop-opacity=".22"/></linearGradient>` : `<linearGradient id="${id}f" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient><linearGradient id="${id}s" x2="1"><stop stop-opacity=".1"/><stop offset="1" stop-opacity=".34"/></linearGradient><linearGradient id="${id}c"><stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
     const at = steps.map((s, i) => { const x = PD_X[i] * PD_W, [px, py] = k.to([x, 0, s.h]), o = k.to([x, -PD_D / 2, s.h / 2]), a = k.to([x + 10, -PD_D / 2, s.h / 2]), b = k.to([x, -PD_D / 2, s.h / 2 - 10]);
       return { x: f1((px - x0) / vw * 100), y: f1((y1 - py) / vh * 100), fx: f1((o[0] - px) / vw * 100), fy: f1((o[1] - py) / vw * 100), h: f1(s.h / vw * 100), m: [a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1]].map(v => (v / 10).toFixed(3)).join() }; });
-    // beside the first step, in the plane of the fronts: on the right clear of its shaded side
-    const mark = (i, x) => { const q = k.to([x, -PD_D / 2, steps[i].h]), t = k.to([x, -PD_D / 2, steps[0].h]); return [f1((q[0] - x0) / vw * 100), f1((y1 - q[1]) / vh * 100), f1((q[1] - t[1]) / vh * 100)]; };
-    return { at, gap: [null, mark(1, -PD_W / 2 - 7), mark(2, PD_W / 2 + 27)], svg: k.svg("podart").replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="${f1(x0)} ${f1(y0)} ${f1(vw)} ${f1(vh)}"`).replace("<defs>", "<defs>" + defs) };
+    return { at, svg: k.svg("podart").replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="${f1(x0)} ${f1(y0)} ${f1(vw)} ${f1(vh)}"`).replace("<defs>", "<defs>" + defs) };
   }
