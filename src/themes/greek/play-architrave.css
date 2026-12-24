@@ -45,7 +45,7 @@ html[data-skin="greek"] .sign-frame>i{border-radius:0}
 /* the next place: a flat green tint under a green edge; the words so far are cut, they do not shine */
 /* the next place lights up once the fallen letters have left the wall */
 html[data-skin="greek"] .sign:has(.sign-loose b.hot) .sign-frame>i.now::after{opacity:0}
-html[data-skin="greek"] .sign-frame>i.now::after{background:linear-gradient(var(--now-c),var(--now-c)) 0 0/100% 4px no-repeat,color-mix(in srgb,var(--now-c) 34%,transparent)}
+html[data-skin="greek"] .sign-frame>i.now::after{box-shadow:inset 0 0 0 3px var(--now-c);border-radius:0;background:linear-gradient(var(--now-c),var(--now-c)) 0 0/100% 4px no-repeat,color-mix(in srgb,var(--now-c) 34%,transparent)}
 /* the wall: large blocks, their joints */
 html[data-skin="greek"] .sign-wall::before{-webkit-mask:none;mask:none}
 html[data-skin="greek"] .sign .sign-done b{padding-top:3px;font-size:26px;border-radius:0;letter-spacing:.04em;text-shadow:0 1.5px 0 var(--dn2)}

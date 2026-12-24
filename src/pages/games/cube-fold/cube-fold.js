@@ -118,7 +118,7 @@ G({
       $$("button", fo).forEach((el, k) => FX.a(el, [{ transform: "translateY(16px) scale(.94)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, delay: 250 + k * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
     // the three sides of the cube you can see once it is turned by R
-    const shown = (model, R) => model.map((f, k) => ["0,1,0", "0,0,1", "1,0,0"].includes(CV.k(R(f.n))) ? k : -1);
+    const shownAt = ["0,1,0", "0,0,1", "1,0,0"], shown = (model, R) => model.map((f, k) => shownAt.includes(CV.k(R(f.n))) ? k : -1);
     // a right answer: where two of its signs ended up, read off the cube itself
     const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); return `${t[0].toUpperCase() + t.slice(1)} on top, ${on("0,0,1")} on the left.`; };
     // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
@@ -126,8 +126,10 @@ G({
       const at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
       const own = c0.opts[c0.ans].R, opp = o.kind === "opp";
       const views = opp ? CUBE_ROTS : o.kind === "mirror" ? CUBE_ROTS.filter(Q => at.every(k => shown(c0.model, Q).includes(k))) : [o.view || own];
+      // the two that never touch are outlined on the cube you picked as well
+      if (opp) $$("g", fo.children[c0.opts.indexOf(o)]).forEach((g, k) => { if (o.marks.includes(o.m.filter(f => shownAt.includes(CV.k(o.R(f.n))))[k].g.id)) { const c = g.cloneNode(false); c.setAttribute("class", "cbad"); c.innerHTML = '<rect x="-46" y="-46" width="92" height="92"/>'; g.parentNode.append(c); } });
       at.forEach(k => { const f = $(`.nf[data-f="${k}"]`, fn); f.classList.add("hl"); f.parentNode.appendChild(f); }); // on top, so the whole outline shows
-      ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, views, { pace: .23, marks: at, apart: opp }); }, FX.ok() ? 380 : 0);
+      ctx.t(() => { if (cur === c0) foldAnim($("svg", fn), c0.cells, c0.model, views, { pace: .19, marks: at, apart: opp }); }, FX.ok() ? 160 : 0);
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;
