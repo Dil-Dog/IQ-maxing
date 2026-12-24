@@ -5,7 +5,7 @@
 */
 /* ---- N-Back ---- */
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbplate::before{background:rgba(20,21,27,.62);box-shadow:inset 0 0 0 2px var(--terra)}
-html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbplate::after{box-shadow:inset 0 0 0 4px #58B846}html[data-skin="greek"][data-scr="game"] #stage#stage .other .nbplate::after{box-shadow:inset 0 0 0 4px #D2463C}
+html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbplate{box-shadow:inset 0 0 0 5px #7ED957}html[data-skin="greek"][data-scr="game"] .stage:has(>.nbx)>.rlamps.rlamps i.ok{background:#7ED957}html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbplate::after{box-shadow:inset 0 0 0 4px #58B846}html[data-skin="greek"][data-scr="game"] #stage#stage .other .nbplate::after{box-shadow:inset 0 0 0 4px #D2463C}
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbpane{border:2px solid rgba(201,156,92,.34)}
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq{--face:#F3EDE0;--ring:#C99C5C;--cut:#5B4020;--low:#74542A;color:#1F2A36;background:radial-gradient(circle closest-side,var(--face) 0 77%,var(--cut) 78% 82%,var(--ring) 83% 100%);box-shadow:0 4px 0 var(--low)}
 html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq b{font-size:calc(var(--s)*.42)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq em{font-weight:800;font-size:calc(var(--s)*.19)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now em{font-size:calc(var(--s)*.24)}
