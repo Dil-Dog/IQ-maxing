@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Pairs: one door of the cabinet, and the lit niche behind it with its object (pages/games/card-faces.js). The door is graphite enamel, hinged on the left, with three air slots and a steel knob,
+   Pairs: one door of the cabinet, and the lit niche behind it with its object (pages/games/card-faces.js). The door is deep blue graphite enamel, hinged on the left, with three air slots and a steel knob,
    the same on every door. Behind it is a deep box with a lamp under its ceiling and the object standing on its floor. While you have a door open its box is
    plain white; a pair you found loses its door and stays lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
    How they swing: pairs-motion.css. Greek doors: themes/greek/play-pairs.css. Listed by pairs-look.css.
@@ -28,17 +28,17 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 .pairs button.got:has(.c0){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 26%,#FFF1D2 56%,#FFDDA3);--prs1:#DDBF85;--prs2:#FBE3B4;--prs3:#C4A468;--prs4:#FFF3D9;--prglow:#FFF1D2;--prhalo:0 0 14px 3px rgba(255,236,196,.5)}
 .pairs button.got:has(.c1){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 24%,#B2CFFF 56%,#3D7DF3);--prs1:#1F55BD;--prs2:#3F7AE8;--prs3:#183F92;--prs4:#A9C8FF;--prglow:#4D8BFF}
 .pairs button.got:has(.c2){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 20%,#FFDF94 54%,#FFA50F);--prs1:#C06F00;--prs2:#F29A0C;--prs3:#955400;--prs4:#FFDC93;--prglow:#FFB21F}
-#stage#stage#stage .pairs button.got .bk{visibility:hidden}
+#stage#stage#stage .pairs button.got .bk{visibility:hidden;transition:transform .29s cubic-bezier(.35,.1,.25,1),visibility 0s .2s}
 #stage#stage#stage .pairs button.got .in{border-radius:5px;box-shadow:0 0 0 2px var(--prglow),var(--prhalo,0 0 0 0 transparent)}
 /* its light falls on the doors round it; at a match one burst of the color itself does (pairs-motion.css) */
 #stage#stage#stage .pairs button.up{z-index:2}
 #stage#stage#stage .pairs button::before{content:"";position:absolute;inset:-32%;background:radial-gradient(closest-side,rgba(255,246,238,.8) 40%,rgba(255,246,238,.34) 62%,rgba(255,246,238,.1) 82%,transparent);opacity:0;pointer-events:none}
 #stage#stage#stage .pairs button.up:not(.got)::before{opacity:1}
 #stage#stage#stage .pairs button.got::before{background:radial-gradient(closest-side,var(--prglow) 68%,transparent)}
-/* ---- the door (Lab): deep graphite lacquer with a clear light edge, a raised panel with air slots, a steel knob. One lamp at the top left lights the whole cabinet: every door shows
+/* ---- the door (Lab): deep blue graphite lacquer with a clear light edge, a raised panel with air slots, a steel knob. One lamp at the top left lights the whole cabinet: every door shows
    its own part of that one light (--prpx, --prpy: which column and row), and it falls off by no more than a tenth, so all closed doors look alike ---- */
-html:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#565664,#383843 30%,#26262E);--prlamp:radial-gradient(142% 142% at 0 0,rgba(250,250,255,.3),rgba(250,250,255,.25))}
-html[data-theme="dark"]:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#484854,#2D2D36 30%,#1E1E25);--prlamp:radial-gradient(142% 142% at 0 0,rgba(250,250,255,.22),rgba(250,250,255,.18))}
+html:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#4A5F80,#2C3D58 30%,#1C293E);--prlamp:radial-gradient(142% 142% at 0 0,rgba(236,243,255,.2),rgba(236,243,255,.13))}
+html[data-theme="dark"]:not([data-skin="greek"]) .pairs{--prlac:linear-gradient(#3A4B67,#223047 30%,#151F30);--prlamp:radial-gradient(142% 142% at 0 0,rgba(236,243,255,.15),rgba(236,243,255,.1))}
 .pairs{--prn:4;--prpx:0%;--prpy:0%}.pairs button:nth-child(4n+2){--prpx:33.3333%}.pairs button:nth-child(4n+3){--prpx:66.6667%}.pairs button:nth-child(4n){--prpx:100%}.pairs button:nth-child(n+5){--prpy:33.3333%}.pairs button:nth-child(n+9){--prpy:66.6667%}.pairs button:nth-child(n+13){--prpy:100%}
 .pairs:has(button:nth-child(17)){--prn:6}.pairs:has(button:nth-child(17)) button:nth-child(n){--prpx:0%;--prpy:0%}.pairs:has(button:nth-child(17)) button:nth-child(6n+2){--prpx:20%}.pairs:has(button:nth-child(17)) button:nth-child(6n+3){--prpx:40%}.pairs:has(button:nth-child(17)) button:nth-child(6n+4){--prpx:60%}.pairs:has(button:nth-child(17)) button:nth-child(6n+5){--prpx:80%}.pairs:has(button:nth-child(17)) button:nth-child(6n){--prpx:100%}.pairs:has(button:nth-child(17)) button:nth-child(n+7){--prpy:20%}.pairs:has(button:nth-child(17)) button:nth-child(n+13){--prpy:40%}.pairs:has(button:nth-child(17)) button:nth-child(n+19){--prpy:60%}.pairs:has(button:nth-child(17)) button:nth-child(n+25){--prpy:80%}.pairs:has(button:nth-child(17)) button:nth-child(n+31){--prpy:100%}
 html:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{border:0;border-radius:4px!important;background:var(--prlamp),var(--prlac)!important;background-size:calc(var(--prn)*100%) calc(var(--prn)*100%),auto!important;background-position:var(--prpx) var(--prpy),0 0!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.62),inset 1.5px 0 0 rgba(255,255,255,.3),inset -1.5px 0 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.5)!important}
@@ -53,7 +53,7 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)
 @media (max-height:700px),(min-width:700px){html:not([data-skin="greek"]) #stage#stage#stage .pairs .prpan.prpan{background-size:58% 15.5px,auto;background-position:50% 11px,0 0}html:not([data-skin="greek"]) .pairs.pairs .prknob{top:58%}
 @media (max-height:620px){html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan.prpan{background-position:50% 6px,0 0}}}
 /* 36 doors: every other row is painted a tone paler (by place only, so it says nothing about what is inside), so the eye keeps its row. Greek: two bronzes (play-pairs.css) */
-html:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(#9A9AA7,#71717E 30%,#575763)}
-html[data-theme="dark"]:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(#7E7E8B,#5A5A67 30%,#43434E)}
+html:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(#7E93B4,#566B8D 30%,#40536F)}
+html[data-theme="dark"]:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(#65789A,#435674 30%,#304058)}
 /* the doors on the how-to card (components/manual/examples-shapes.js) */
-.prhd{fill:#565662}.prhd.now{fill:#E9E9EE}html[data-skin="greek"] .prhd{fill:#9A6C30}html[data-skin="greek"] .prhd.now{fill:#DDD3BF}html[data-skin="greek"] .prhv{display:none}
+.prhd{fill:#43546E}.prhd.now{fill:#E9E9EE}html[data-skin="greek"] .prhd{fill:#9A6C30}html[data-skin="greek"] .prhd.now{fill:#DDD3BF}html[data-skin="greek"] .prhv{display:none}

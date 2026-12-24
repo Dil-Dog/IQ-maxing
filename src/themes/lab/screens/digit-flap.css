@@ -8,7 +8,7 @@ html[data-skin="greek"] .dig{--rod:linear-gradient(#E6C48B 0 3px,#B4884C 3px 62%
 .dig::before{content:"";position:absolute;left:-16px;right:-16px;top:calc(50% - var(--rod-h)/2);height:var(--rod-h);background:var(--rod);box-shadow:0 10px 12px rgba(0,0,0,.5)}
 .dig:has(.dcells i:nth-child(6))::before{display:none}
 /* ---- the tall flap. The plates behind it are the next digits, blank ---- */
-.flap{--h:calc(100cqh - 34px);position:relative;width:calc(var(--h)*.84);height:var(--h);font-size:calc(var(--h)*.98);color:var(--up-ink);perspective:900px}
+.flap{--h:min(100cqh - 34px,(100cqw - 40px)*1.52);--fw:min(var(--h)*.84,100cqw - 40px);position:relative;width:var(--fw);height:var(--h);font-size:min(var(--h)*.98,var(--fw)*1.27);color:var(--up-ink);perspective:900px}
 .flap>span{position:absolute;left:0;right:0;height:calc(50% - 1.5px);overflow:hidden;display:block}
 .flap>.t{top:0;border-radius:14px 14px 3px 3px;background:linear-gradient(#FFF,#F1F1F4);transform-origin:50% 100%;box-shadow:inset 0 1px 0 #FFF}
 .flap>.u{bottom:0;border-radius:3px 3px 14px 14px;background:linear-gradient(#D6D6DD,#F4F4F6 34%,#ECECF0);transform-origin:50% 0;box-shadow:0 5px 0 #8E8E9A,0 6px 0 #5C5C67,0 11px 0 #3A3A43,0 12px 0 #202026,0 24px 22px rgba(0,0,0,.6)}
@@ -27,6 +27,8 @@ html[data-skin="greek"] .flap.flap::before,html[data-skin="greek"] .flap.flap::a
 .dcells{--m:var(--n);--hh:90cqh;--gx:10px;--w:min(124px,calc(var(--hh)*var(--fw,.76)),calc((min(100vw,520px) - var(--dsw,32px) - (var(--m) - 1)*var(--gx))/var(--m)));--fh:min(calc(var(--w)*1.95 + (var(--m) - 3)*22px),var(--hh));max-width:calc(var(--m)*(var(--w) + var(--gx)));margin:0 -4px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px var(--gx);width:100%}
 .dcells i{position:relative;width:var(--w);height:var(--fh);display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:var(--r);background:linear-gradient(#54545F,#44444E 49.5%,#2E2E36 50%,#3E3E48);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),0 5px 0 #222228,0 9px 0 #121216,0 10px 0 #000,0 18px 16px rgba(0,0,0,.5);font-style:normal;font-variation-settings:"wdth" 92;font-size:min(calc(var(--w)*1.3),calc(var(--fh)*.9));line-height:1}
 .dcells:has(i:nth-child(5)) i{border-radius:var(--r-in)}
+/* right: the window has grown into the room the keys left, and the cards with it, digit and card alike */
+@media (max-width:699px){.stage.dsup .dcells{--fh:min(calc(var(--w)*2.4 + (var(--m) - 3)*26px),var(--hh))}.stage.dsup .dcells i{font-size:min(calc(var(--w)*1.4),calc(var(--fh)*.9))}}
 /* six digits or more hang in two even rows */
 .dcells:has(i:nth-child(6)){--m:3;--hh:43cqh;--fw:.95}.dcells:has(i:nth-child(7)){--m:4}.dcells:has(i:nth-child(9)){--m:5}.dcells:has(i:nth-child(11)){--m:6}.dcells:has(i:nth-child(13)){--m:7}.dcells:has(i:nth-child(15)){--hh:20cqh}
 /* the seam in its middle, over the digit */
@@ -56,11 +58,11 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage#stage:has(.dig) .kform:has(inp
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(.dig) .kform:not([hidden]):not(:has(input:placeholder-shown)) .btn.pri{--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
 }
 @media (max-width:699px) and (max-height:740px){
-.qbox{--sph:64px}.flap{--h:calc(100cqh - 22px)}.dig{--rod-h:14px}.flap::before,.flap::after{height:30px;margin-top:-15px;width:9px}
+.qbox{--sph:64px}.flap{--h:min(100cqh - 22px,(100cqw - 40px)*1.52)}.dig{--rod-h:14px}.flap::before,.flap::after{height:30px;margin-top:-15px;width:9px}
 .dcells{--gx:8px;gap:12px var(--gx)}
 }
 @media (max-width:699px) and (max-height:620px){
-.qbox{--sph:46px}.flap{--h:calc(100cqh - 12px)}.flap>.u{box-shadow:0 3px 0 #8E8E9A,0 4px 0 #5C5C67}.dig{--rod-h:10px}
+.qbox{--sph:46px}.flap{--h:min(100cqh - 12px,(100cqw - 40px)*1.52)}.flap>.u{box-shadow:0 3px 0 #8E8E9A,0 4px 0 #5C5C67}.dig{--rod-h:10px}
 /* six and seven still hang in one row here, and the sides of the flaps are thin */
 .dcells:has(i:nth-child(6)):not(:has(i:nth-child(8))){--m:var(--n);--hh:90cqh}.dcells i:not(.y,.n){box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 3px 0 #222228,0 4px 0 #000}.dcells i.f{box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 4px 0 #3A3A43}.dcells i.cur{box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A,0 4px 0 #3A3A43}
 html.lay-d:not([data-x]) #stage#stage#stage>.qbox:has(>.dig)>.say{font-size:16px;line-height:20px}

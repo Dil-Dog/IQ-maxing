@@ -28,7 +28,7 @@ linear-gradient(90deg,var(--prt0),var(--prt1) 25%,var(--prt2) 40%,var(--prt3) 70
 linear-gradient(var(--prt1),#26262C) calc(var(--lx) - 5px) calc(100% - 24px)/20px 5px no-repeat,
 linear-gradient(var(--prt1),#26262C) calc(100% - var(--lx) + 5px) calc(100% - 24px)/20px 5px no-repeat,
 radial-gradient(closest-side,rgba(0,0,0,.75),transparent) 50% calc(100% - 10px)/96% 28px no-repeat,
-radial-gradient(closest-side,rgba(232,178,116,.5),rgba(214,150,90,.17) 62%,transparent) 50% 100%/116% 72px no-repeat}
+radial-gradient(closest-side,rgba(255,206,146,.85),rgba(232,170,104,.3) 62%,transparent) 50% 100%/116% 72px no-repeat}
 }
 @media (max-width:699px) and (max-height:779px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--leg:30px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs button:nth-child(17)){--leg:14px;--prl:9px;--prest:148px}}
 @media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pairs){--cg:5px;--cp:12px;--prl:9px;--leg:0px;--prest:144px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pairs.pairs::after{display:none}}

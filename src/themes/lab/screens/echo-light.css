@@ -6,4 +6,4 @@
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{position:relative;z-index:2}
 }
 html:not([data-skin="greek"]) #stage#stage#stage>.qbox:has(>.dig)>.say.say{background:none!important;box-shadow:none!important}
-@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid{--eas:.94}}

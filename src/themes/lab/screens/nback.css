@@ -16,7 +16,7 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.nbx)>.rlamps.rlamps{gap:
 /* your best level stays at the end of the row */
 html.lay-d[data-scr="game"] .gwrap.gwrap.gwrap.gwrap:has(.nbx) .gmeta.gmeta{opacity:1!important}
 /* ---- words (over them --pt, name --nh, words --wh, under them --pb), the plates behind --lp, the front one's rim --over, its lamps --gw by --gh, --rest: the height of all else ---- */
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:4px;--nh:32px;--wh:36px;--pb:12px;--sp:17px;--lp:max(var(--sp)*var(--nbn,1),min(20px + 24px*var(--nbn,1),68px));--over:26px;--rest:calc(392px + var(--lp));--gw:calc(100vw - 40px);--gh:min(var(--gw)*var(--asp,1.24),100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip));
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:4px;--nh:32px;--wh:36px;--pb:12px;--sp:17px;--lp:max(var(--sp)*var(--nbn,1),min(8px + 24px*var(--nbn,1),68px));--over:26px;--rest:calc(392px + var(--lp));--gw:calc(100vw - 40px);--gh:min(var(--gw)*var(--asp,1.24),100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip));
 position:relative;flex:1 1 0;min-height:0;align-items:stretch;justify-content:flex-start;gap:0;color:var(--on)}
 html.lay-d:not([data-x]) #stage#stage#stage>.nbx :is(.cue,.cin){display:contents}
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin small{display:none}
