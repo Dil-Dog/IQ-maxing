@@ -30,7 +30,7 @@
 .vopts button .k{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:10px;color:var(--muted)}
 .vopts button.ok{border-color:var(--good);background:var(--good-soft)}
 .vopts button.no{border-color:var(--red);background:var(--bad-soft)}
-.vopts.lock button:not(.ok):not(.no):not(.rvl){opacity:.45}
+.vopts.lock button:not(.ok):not(.no):not(.rvl){opacity:.62}
 .vopts.lock{pointer-events:none}
 /* Rotation */
 .rot{display:flex;align-items:center;gap:18px;width:min(94vw,640px)}

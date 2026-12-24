@@ -110,7 +110,7 @@ G({
     function next() {
       if (qi >= 10) { ctx.done(pts, `${right} of 10 correct · reached level ${peak}`); return; }
       cur = makeFold(lvl); locked = false; sayAsk(fe, "Which cube does this fold into?");
-      fs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Puzzle ${qi + 1}/10</span>`; fs.className = "status"; lamps.at(qi);
+      fn.classList.remove("fngot"); fs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Puzzle ${qi + 1}/10</span>`; fs.className = "status"; lamps.at(qi);
       fn.innerHTML = netSVG(cur.cells, cur.model);
       fo.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="cube ${i + 1}">${cubeSVG(o.m, o.R)}</button>`).join("");
       SFX.p("fold.deal");
@@ -131,11 +131,12 @@ G({
       const b = fo.children[i], ok = i === cur.ans, good = fo.children[cur.ans];
       b.classList.add(ok ? "ok" : "no"); good.classList.add("ok");
       if (ok) {
-        right++; pts += lvl; run++; SFX.p("fold.ok", lvl);
+        right++; pts += lvl; run++; SFX.p("fold.ok", lvl); ctx.t(() => fn.classList.add("fngot"), FX.ok() ? 370 : 0);
+        FX.a(fn, [{ transform: "none" }, { transform: "translateY(4px)", offset: .4 }, { transform: "none" }], { duration: 170, delay: 380 }); // the closed cube sets down on its mat (looks: themes/lab/screens/answer-won.css)
         FX.a($("svg", b), [{ transform: "none" }, { transform: "translateY(-8px) scale(1.06)", offset: 0.4 }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,.9,.3,1)" }); floatPts(b, "+" + lvl); FX.lit(fn.parentNode); foldAnim($("svg", fn), cur.cells, cur.model, cur.opts[i].R, { pace: .13, marks: shown(cur.model, cur.opts[i].R) });
         if (run >= 2 && lvl < 4) { lvl++; run = 0; peak = Math.max(peak, lvl); ctx.t(() => SFX.p("fold.up"), 300); }
-      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); answerTab(good); keyDrop(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
-      fs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Puzzle ${qi + 1}/10</span>`; sayVerdict(fe, ok, ok ? "Correct" : "Not that one", ok ? "" : cur.opts[i].why || "");
+      } else { run = 0; lvl = Math.max(1, lvl - 1); SFX.p("fold.no"); answerTab(good); answerTab(b, "Not quite", "bad"); keyDrop(b); ctx.t(() => FX.pop(good, 1.06, 320), 300); showWhy(cur, cur.opts[i]); }
+      fs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Puzzle ${qi + 1}/10</span>`; sayVerdict(fe, ok, ok ? "Correct" : "Not quite", ok ? "" : cur.opts[i].why || "");
       lamps.set(qi, ok); qi++; ctx.t(next, ok ? 1100 : FX.ok() ? 5600 : 2600);
     }
     fo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };

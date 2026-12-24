@@ -51,6 +51,9 @@ html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16px;line-
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .slk-form:not(:has(input:placeholder-shown)) .btn.pri{--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
 /* after a wrong answer there is nothing to check */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .slock.shut .slk-form .btn.pri{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important;transform:translateY(2px)!important}
+/* and the key you pressed says so: the verdict with its cross, what you typed */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .slock.shut .slk-form .btn.pri.slkno{background:var(--ak-no)!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.17)!important;color:#FFF!important;display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.slkno>svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round}
 html:not([data-skin="greek"]) .stage .slk-form{--k-side:#9A9AA6;--k-foot:#5E5E69;--k-cast:rgba(0,0,0,.55);--tool-bg:linear-gradient(#62626D,#4B4B56);--t-hi:rgba(255,255,255,.32);--t-lip:#41414B;--t-side:#2C2C34;--t-foot:#000}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .slk-form :is(.kpad .fn,.btn:not(.pri)):not(:disabled):not(#y):not(#z){color:#FFF!important}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .slk-form{--k-hi:rgba(255,255,255,.3);--k-lip:#17171B;--k-side:#101013;--k-foot:#000;--tool-bg:linear-gradient(#7D7D89,#6A6A76);--t-lip:#5A5A66;--t-side:#33333C}

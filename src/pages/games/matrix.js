@@ -63,6 +63,10 @@ G({
       if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
       FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: "translateY(-12px) scale(1.1)", offset: 0.68, easing: "cubic-bezier(.6,0,1,.6)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
     }
+    // right: the tile clicks home, the case takes the knock, and the bed under all nine tiles is green (looks: themes/lab/screens/answer-won.css)
+    function mxSeat() {
+      ctx.t(() => xm.classList.add("mxgot"), FX.ok() ? 250 : 0); FX.a(xm.parentNode, [{ transform: "none" }, { transform: "translateY(3px)", offset: .4 }, { transform: "none" }], { duration: 150, delay: 240 });
+    }
     let cur;
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
@@ -75,9 +79,9 @@ G({
       const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
       const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
       b.classList.add(ok ? "ok" : "no");
-      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); answerTab(from); xm.classList.add("rvl"); }
+      const from = $$("button", xo)[cur.opts.indexOf(cur.ans)]; if (!ok) { from.classList.add("rvl"); answerTab(from); answerTab(b, "Not quite", "bad"); xm.classList.add("rvl"); }
       $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
-      SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); drawRule(xm, cur);
+      SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.classList.add("won"); if (ok) mxSeat(); drawRule(xm, cur);
       mxDrop(t, from); if (ok) floatPts(b, "+1"); else keyDrop(b);
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands

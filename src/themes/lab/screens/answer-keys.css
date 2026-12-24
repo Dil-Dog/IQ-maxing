@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    What an answer does to a picture key (Matrix, Rotation, Cube Fold), both looks. Right: the key has left for its place, so what
-   is left is its empty seat (Cube Fold: the net closes above, its cube stays on the green key). Wrong: the key has dropped, dark and dim, with a red cross.
+   is left is its empty seat (Cube Fold: the net closes above, its cube stays on the green key). Wrong: the key has dropped, dark and dim, with the verdict and its red cross on a plate along its foot.
    The one you should have picked stands as it was in a green frame. A name plate lies along the foot of the key, inside it, and the picture moves up for it. Listed by success.css.
 */
 html{--ak-ok:#11804B;--ak-ok2:#0A5230;--ak-ink:#FFF;--ak-no:#C4232A;--ak-noink:#FFF;--ak-pl:22px}
@@ -22,13 +22,17 @@ html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>:is(svg,.spin){o
 .fopts>button.no::before{opacity:.4}
 /* shown: a green frame */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts>button.rvl,:is(.ropts,.fopts):has(>.no)>button.ok){box-shadow:inset 0 0 0 3px var(--ak-ok),var(--key-sh)!important}
-/* the name plate */
+/* the name plate; on the wrong key its cross is part of it, so the round one in the corner is gone */
+html .stage button>.rtag>svg{display:inline-block;width:11px;height:11px;filter:none;margin-right:6px;fill:none;stroke:currentColor;stroke-width:4.4;stroke-linecap:round}
+html :is(.opts,.ropts,.fopts,.vopts)>button.no:has(>.rtag)::after{content:none}
 :is(.opts,.ropts,.fopts) .rtag.rtag{left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r,12px) var(--r,12px);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
 @keyframes akup{from{opacity:0}}
 html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
 html[data-scr="game"]:not(#m) .stage :is(.opts,.ropts,.fopts)>button:has(.rtag)>:is(svg,.spin){translate:0 calc(var(--ak-pl)*-.46);scale:.84}
 @media (min-height:741px){html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:.92}}
 html .fopts>button:has(.rtag)::before{bottom:calc(var(--ak-pl) + 3px)}
+@include themes/lab/screens/answer-won.css
 @media (max-height:620px){html{--ak-pl:18px}
-/* Matrix's keys are too low for a plate here: the green frame says it */
+/* Matrix's keys are too low for a plate here: the green frame says it, and the cross in the corner */
+html .opts>button.no.no:has(>.rtag)::after{content:""}
 .opts .rtag.rtag{display:none}html[data-scr="game"]:not(#m):not(#n) .stage .opts>button:has(.rtag)>svg{translate:none;scale:none}}
