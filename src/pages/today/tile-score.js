@@ -42,8 +42,6 @@ const beatsUsual = g => usualSide(g) === 1;
 const beatUsual = picks => picks.filter(beatsUsual).length;
 /* the mark for it (Lab): a green arrow on a tile whose round was above usual, as soon as it is played, and beside the count when all six are done. Usual and below get none: a mark there read as a delete button */
 const UP_MARK = `<span class="upm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1"/></svg></span>`;
-/* a game still to play (Lab): a small arrow beside its best, the way in; a finished one has none */
-const OPEN_ARW = `<span class="oar" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.500 4H12v6.500"/></svg></span>`;
 const SIDE_SAY = { 1: ", above your usual", 0: ", in your usual range", "-1": ", below your usual" };
 /* one tick for each earlier round, lit for the ones today's round beat */
 const beatTicks = top => `<span class="beat" aria-hidden="true">${Array.from({ length: top.n }, (_, i) => `<i${i < top.beat ? ' class="on"' : ""}></i>`).join("")}</span>`;
@@ -65,7 +63,7 @@ function tileStat(g, next, all, top) {
   const st = S().stats[g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g))];
   if (st && st.best != null) {
     const u = S().skin === "greek" ? "" : tileUnit(g, st.best); // a small tile has no room for "correct"
-    return `<span class="pst">Best ${tileFmt(g, st.best)}${u && (next || u.length < 7) ? " " + u : ""}</span>`;
+    return `<span class="pst">Best ${next || S().skin === "greek" ? tileFmt(g, st.best) : `<strong>${tileFmt(g, st.best)}</strong>`}${u && (next || u.length < 7) ? " " + u : ""}</span>`;
   }
   return `<span class="pst new">${next ? "Not played yet" : "New"}</span>`;
 }
