@@ -12,17 +12,19 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage.dstold>.qbox>.dsladder{--sth:c
 html.lay-d:not([data-x]) #stage#stage#stage#stage.dsup>.qbox>.dsladder{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
 .dsladder small{position:absolute;z-index:3;left:4px;top:0;font:500 15px/20px var(--f-body);color:var(--on-soft)}.stage:is(.dstold,.dsup) .dsladder small{font-weight:700;font-size:17px;line-height:22px;color:var(--on)}
 /* a step: a graphite block, its number on the tread */
-.dsladder i{position:relative;display:block;height:calc(var(--cap) + (100% - var(--cap))*var(--k)/6);border-radius:var(--r-in) var(--r-in) 4px 4px;font-style:normal;background:linear-gradient(#17171C,#101014);box-shadow:inset 0 1.5px 0 #4A4A55,inset 0 0 0 1px #2C2C35}
-.dsladder b{position:absolute;z-index:2;left:0;right:0;top:0;height:var(--cap);display:flex;align-items:center;justify-content:center;font:800 16px/1 var(--f-wide);font-variant-numeric:lining-nums;color:#9A9AA6}.stage:is(.dstold,.dsup) .dsladder b{font-size:22px}
-.dsladder i.got{background:linear-gradient(#26262D,#1A1A20);box-shadow:inset 0 4px 0 #1FA465,inset 0 0 0 1px #3A3A44}.dsladder i.got b{color:#F4F4F6}
-.dsladder i.now{background:linear-gradient(#3A3A44,#26262D);box-shadow:inset 0 0 0 1px #4A4A55}.dsladder i.now b{color:#17171B}
+.dsladder i{position:relative;display:block;height:calc(var(--cap) + (100% - var(--cap))*var(--k)/6);border-radius:var(--r-in) var(--r-in) 4px 4px;font-style:normal;background:linear-gradient(#5C5C68,#42424C);box-shadow:inset 0 2px 0 #9292A0,inset 0 0 0 1px #6A6A76}
+.dsladder b{position:absolute;z-index:2;left:0;right:0;top:0;height:var(--cap);display:flex;align-items:center;justify-content:center;font:800 16px/1 var(--f-wide);font-variant-numeric:lining-nums;color:#E2E2E9}.stage:is(.dstold,.dsup) .dsladder b{font-size:22px}
+.dsladder i.got{box-shadow:inset 0 5px 0 #2FBF7A,inset 0 0 0 1px #6A6A76}.dsladder i.got b{color:#F4F4F6}
+.dsladder i.now{background:linear-gradient(#74747F,#4E4E59);box-shadow:inset 0 0 0 1px #84848F}.dsladder i.now b{color:#17171B}
+/* your longest so far: the word stands on its step, or under its number on the two highest steps */
+.dsladder em{position:absolute;z-index:1;left:-3px;right:-3px;bottom:calc(100% + 4px);font:700 13px/16px var(--f-body);font-style:normal;text-align:center;color:#F4F4F6}.dsladder i:nth-last-child(-n+2) em{bottom:auto;top:calc(var(--cap) + 2px)}
 /* the step just earned */
 .dsladder i.won{background:var(--ok-bg);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4)}.dsladder i.won b{color:#FFF}
 /* the white tread: the thing that climbs */
 .dsladder u{position:absolute;z-index:3;left:0;right:0;top:0;height:calc(var(--cap) - 5px);border-radius:var(--r-in);text-decoration:none;background:linear-gradient(#FFF,#ECECF0);box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A,0 5px 0 #000}
 .dsladder i.now b{z-index:4;height:calc(var(--cap) - 5px)}.dsladder u b{color:#17171B;opacity:0}
-html[data-skin="greek"] .dsladder i{background:#33201A;box-shadow:inset 0 3px 0 #5A3A2C}html[data-skin="greek"] .dsladder b{color:#CDB9A6}html[data-skin="greek"] .dsladder i.got{background:#4A2C20;box-shadow:inset 0 4px 0 #4FA83A}html[data-skin="greek"] .dsladder i.got b{color:#F6F2E9}
-html[data-skin="greek"] .dsladder i.now{background:#6B3E2A;box-shadow:none}html[data-skin="greek"] .dsladder i.now b{color:#1F2A36}html[data-skin="greek"] .dsladder i.won{background:var(--ok-bg);box-shadow:inset 0 3px 0 #62B64F}html[data-skin="greek"] .dsladder i.won b{color:#FFF}
+html[data-skin="greek"] .dsladder i{background:#6B402C;box-shadow:inset 0 3px 0 #A86A4A}html[data-skin="greek"] .dsladder b{color:#F3E4D3}html[data-skin="greek"] .dsladder i.got{box-shadow:inset 0 5px 0 #7ED957}html[data-skin="greek"] .dsladder i.got b{color:#F6F2E9}
+html[data-skin="greek"] .dsladder i.now{background:#8E5539;box-shadow:none}html[data-skin="greek"] .dsladder i.now b{color:#1F2A36}html[data-skin="greek"] .dsladder i.won{background:var(--ok-bg);box-shadow:inset 0 3px 0 #62B64F}html[data-skin="greek"] .dsladder i.won b{color:#FFF}
 html[data-skin="greek"] .dsladder u{background:#F6F2E9;box-shadow:inset 0 2px 0 #FFFDF8,0 4px 0 #A99F8A}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:is(.dstold,.dsup)>.qbox>.dsladder{margin:0!important;padding:12px 12px 14px;border-radius:var(--r);background:var(--glaze);box-shadow:inset 0 0 0 2px var(--terra),0 4px 0 var(--terra-lo)}html[data-skin="greek"] .dsladder small{margin:9px 0 0 11px}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage.spdeal>.qbox>.dsladder{display:none}
