@@ -1,10 +1,10 @@
 /* ABOUT THIS FILE
-   Greek theme: Pairs. A wall of marble with little temple doors of cast bronze, each in its own white marble frame: two sunk panels between rails with studs, a laurel in the upper one
-   and a ring to pull, all exactly alike. Behind a door is a niche of white marble lit from inside; a pair you find stays open, lit in the color of its object. The wall stands on three marble steps.
-   Nothing on a door is green, so green is never a hint. Sizes and how it works: themes/lab/screens/pairs-look.css, pairs-door.css. Its marble: play-rooms.css. Listed by play.css.
+   Greek theme: Pairs. A wall of marble with little temple doors of cast bronze, each in its own white marble frame: two sunk panels, a laurel in the upper one
+   and a ring to pull, all exactly alike; 36 small doors have one plain panel and the ring. The bronze is the one of Series' lock and N-Back's shields: three flat tones and an
+   ink line (--br-*, play-materials.css). Behind a door is a niche of white marble; a pair you find stays open in the color of its object, quieter while you open the next two. The wall stands on
+   three marble steps. Nothing on a door is green, so green is never a hint. Sizes and how it works: themes/lab/screens/pairs-look.css, pairs-door.css. Listed by play.css.
 */
-html[data-skin="greek"] .pairs{--bz:linear-gradient(#B98946,#9A6C30 45%,#80561F);--bz-hi:#F0D195;--bz-lo:#3A250C;--bz-in:linear-gradient(#5E3F16,#74501F);--bz-lip:#D9AE6C;--stud:radial-gradient(circle,#F3D595 0 1.1px,#CB9A4E 1.6px 2.3px,#3A250C 2.7px 3.2px,transparent 3.6px)}
-html[data-skin="greek"][data-theme="dark"] .pairs{--bz:linear-gradient(#94692F,#7A5322 45%,#644317);--bz-hi:#CBA76A;--bz-lo:#1F1405;--bz-in:linear-gradient(#422B0E,#543915);--bz-lip:#A67C42}
+html[data-skin="greek"] .pairs{--dr:var(--br);--rv:radial-gradient(circle,var(--br-hi) 0 1.7px,var(--br-ink) 2.2px 3px,transparent 3.4px)}
 html[data-skin="greek"] .pairs{--prwall:linear-gradient(#FFFDF6,#F8F3E8);--prs1:#C4B89F;--prs2:#DDD3BF;--prs3:#A5987E;--prs4:#EDE5D6;--prnow1:#D6CBB5;--prnow2:#EFE8DA;--prnow3:#B9AD95}
 html[data-skin="greek"][data-theme="dark"] .pairs{--prwall:linear-gradient(#F6EFE0,#EAE2D2);--prs1:#A89C85;--prs2:#C4B9A3;--prs3:#8A7F6A;--prs4:#DDD4C2}
 /* the short fluted column an object stands on */
@@ -13,28 +13,28 @@ html[data-skin="greek"] .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='h
 html[data-skin="greek"] .pairs button.got:has(.c0){--prwall:linear-gradient(#FFE3A3,#FFE3A3);--prs1:#B98A35;--prs2:#DDAF5B;--prs3:#8E6620;--prs4:#FFF3D0;--prglow:#FFD98A;--prhalo:0 0 0 0 transparent}
 html[data-skin="greek"] .pairs button.got:has(.c1){--prwall:linear-gradient(#A3C6F5,#A3C6F5);--prs1:#2A5AA3;--prs2:#4479C8;--prs3:#1F4583;--prs4:#C4DAFB;--prglow:#2F6FB3}
 html[data-skin="greek"] .pairs button.got:has(.c2){--prwall:linear-gradient(#FFCB57,#FFCB57);--prs1:#B06C00;--prs2:#DE930E;--prs3:#875300;--prs4:#FFE3A6;--prglow:#D9860B}
-/* and it stays lit: a second later the niche fades to a softer tone of the same color, never to brown. One drawing of shade (dark ceiling and left side, light floor) lies over the color */
+/* a second later, or as soon as you open the next door, it steps back: the same color at about seven tenths, mixed with the marble, never brown and never as light as an open
+   niche. One drawing of shade (dark ceiling and left side, light floor) lies over the color */
 html[data-skin="greek"]:not(#x) .pairs{--prdim:1;--prshade:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100L88 5.5H12Z' fill='%23142030' fill-opacity='.42'/%3E%3Cpath d='M0 0L12 5.5V83L0 100Z' fill='%23142030' fill-opacity='.3'/%3E%3Cpath d='M100 0L88 5.5V83L100 100Z' fill='%23142030' fill-opacity='.12'/%3E%3Cpath d='M0 100L12 83H88L100 100Z' fill='%23FFF' fill-opacity='.45'/%3E%3C/svg%3E")}html[data-skin="greek"][data-theme="dark"]:not(#x) .pairs{--prdim:.78}
-html[data-skin="greek"] .pairs button:has(.c0){--prcalm:#BECBD8}html[data-skin="greek"] .pairs button:has(.c1){--prcalm:#93B9EC}html[data-skin="greek"] .pairs button:has(.c2){--prcalm:#FFCF6B}
+html[data-skin="greek"] .pairs button:has(.c0){--prcalm:#B9C4CE}html[data-skin="greek"] .pairs button:has(.c1){--prcalm:#9DBCE2}html[data-skin="greek"] .pairs button:has(.c2){--prcalm:#EDC97C}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs button.got .in::after{background:var(--prstand) 50% calc(100% - var(--ch,82px)*.03)/76% calc(max(0px,(var(--ch,82px) - var(--cw,82px)*1.12)*.46) + var(--cw,82px)*.2) no-repeat,var(--prshade) 0 0/100% 100% no-repeat,var(--prcalm)}
-html[data-skin="greek"] #stage#stage#stage#stage .pairs:not(.prall) button.calm:nth-child(n)::after{--lp:var(--prcalm);opacity:1}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:not(.prall) button.calm:nth-child(n)::after,html[data-skin="greek"] #stage#stage#stage#stage .pairs:not(.prall):has(button.up:not(.got)) button.got:nth-child(n)::after{--lp:transparent;opacity:0}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:not(.prall):has(button.up:not(.got)) button.got .in::after{opacity:1}html[data-skin="greek"] #stage#stage#stage#stage .pairs:not(.prall):has(button.up:not(.got)) button.got .in{box-shadow:none}
 html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{border:0!important;border-radius:3px!important}
-/* the leaf: cast bronze, lit from above, with studs along its three rails */
-html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{background:var(--bz)!important;box-shadow:inset 0 2px 0 var(--bz-hi),inset 1.5px 0 0 rgba(255,232,180,.35),inset -1.5px 0 0 rgba(58,37,12,.4),inset 0 -3px 0 var(--bz-lo)!important}
-html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk::before{content:"";position:absolute;inset:0 5px;width:auto;height:auto;border:0;opacity:1;background:var(--stud) 0 4px/12px 7px space no-repeat,var(--stud) 0 calc(5px + (100% - 25px)*.68 + 1px)/12px 7px space no-repeat,var(--stud) 0 calc(100% - 5px)/12px 7px space no-repeat}
+/* the leaf: flat bronze in an ink line, lit along its top, its lower edge in the dark tone, a rivet in each corner */
+html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk{background:var(--dr)!important;box-shadow:inset 0 0 0 1.5px var(--br-ink),inset 0 4px 0 var(--br-hi),inset 0 -5px 0 var(--br-lo)!important}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk::before{content:"";position:absolute;inset:7px 4px 8px;width:auto;height:auto;border:0;opacity:1;background:var(--rv) 0 0/7px 7px no-repeat,var(--rv) 100% 0/7px 7px no-repeat,var(--rv) 0 100%/7px 7px no-repeat,var(--rv) 100% 100%/7px 7px no-repeat}
 /* two sunk panels; the laurel lies in the upper one */
-html[data-skin="greek"] #stage#stage#stage#stage .prpan{position:absolute;inset:13px 9px 14px}
-html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::before,html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{content:"";position:absolute;inset:0 0 calc(32% + 5px);border-radius:2px;background:url("data:image/svg+xml,{{svg-url assets/greek/wreath-bronze.svg}}") center/min(92%,72px) no-repeat,var(--bz-in);box-shadow:inset 0 3px 0 var(--bz-lo),inset 2px 0 0 rgba(58,37,12,.6),0 1.5px 0 var(--bz-lip)}
-html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{inset:calc(68% + 5px) 0 0;background:var(--bz-in)}
-/* the ring to pull hangs in the middle of the wreath: bronze */
-html[data-skin="greek"] #stage#stage#stage#stage .prknob{right:calc(50% - 11px);top:calc(13px + (100% - 27px)*.34 - 11px);width:22px;height:22px;box-sizing:border-box;border:3px solid #EDC47C;background:radial-gradient(circle at 50% 0,#F6D59A 0 3px,transparent 3.5px);box-shadow:inset 0 1.5px 1px rgba(40,14,0,.6),0 2.5px 1px rgba(40,14,0,.55)}
-html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prknob{right:calc(50% - 8px);top:calc(6px + (100% - 13px)*.34 - 9px);width:16px;height:16px;border-width:2.5px}
-/* wider screens have low doors: one panel */
-@media (min-width:700px){html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk::before,html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{content:none}html[data-skin="greek"] #stage#stage#stage#stage .prpan.prpan{inset:7px}html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::before{inset:0}html[data-skin="greek"] #stage#stage#stage#stage .prknob.prknob{top:calc(50% - 11px)}}
-/* 36 small doors: no room for studs */
-html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .bk::before{content:none}
-html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prpan{inset:6px 5px 7px}
-html[data-skin="greek"][data-theme="dark"] #stage#stage#stage#stage .prknob{border-color:#B98442}
+html[data-skin="greek"] #stage#stage#stage#stage .prpan{position:absolute;inset:14px 11px 15px}
+html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::before,html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{content:"";position:absolute;inset:0 0 calc(32% + 5px);border-radius:2px;background:url("data:image/svg+xml,{{svg-url assets/greek/wreath-bronze.svg}}") center/min(96%,72px) no-repeat,var(--br-lo);box-shadow:inset 0 0 0 1.5px var(--br-ink)}
+html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{inset:calc(68% + 5px) 0 0;background:var(--br-lo)}
+/* the ring to pull hangs in the middle of the wreath */
+html[data-skin="greek"] #stage#stage#stage#stage .prknob{right:calc(50% - 9px);top:calc(14px + (100% - 29px)*.34 - 11px);width:18px;height:18px;box-sizing:border-box;border:3.5px solid var(--br-hi);background:none;box-shadow:0 0 0 1.5px var(--br-ink),inset 0 0 0 1.5px var(--br-ink);filter:none}
+@media (min-width:700px){html[data-skin="greek"] #stage#stage#stage#stage .pairs .bk::before,html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::after{content:none}html[data-skin="greek"] #stage#stage#stage#stage .prpan.prpan{inset:9px 7px 10px}html[data-skin="greek"] #stage#stage#stage#stage .prpan:is(*,#a)::before{inset:0}html[data-skin="greek"] #stage#stage#stage#stage .prknob.prknob{top:calc(50% - 9px)}}
+/* 36 small doors: one plain panel and the ring, no laurel and no rivets, so the wall is quiet and an open niche stands out */
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .bk::before,html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prpan:is(*,#a)::after{content:none}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prpan{inset:9px 7px 10px}html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prpan:is(*,#a)::before{inset:0;background:var(--dr);box-shadow:inset 0 0 0 1.5px var(--br-ink),inset 0 4px 0 var(--br-lo)}
+html[data-skin="greek"] #stage#stage#stage#stage .pairs:has(button:nth-child(17)) .prknob{right:calc(50% - 8px);top:calc(50% - 8px);width:16px;height:16px;border-width:3px}
 @media (max-width:699px){
 /* ---- the wall: one block of marble with a ledge on top; every niche is cut into it ---- */
 html[data-skin="greek"] #stage#stage#stage#stage>.pairs.pairs::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:3px;background:var(--deck);box-shadow:var(--deck-sh)}
@@ -47,6 +47,5 @@ html[data-skin="greek"][data-theme="dark"] #stage#stage#stage>.pairs.pairs::afte
 @media (max-height:620px){html[data-skin="greek"] #stage#stage#stage>.pairs.pairs::after{display:none!important}}
 /* the three steps under the wall keep their room */
 @media (max-width:699px) and (min-height:780px){html.lay-d[data-skin="greek"]:not([data-x]):not(#x) #stage#stage#stage:has(>.pairs){--leg:72px;--prr:.54}}
-/* 36 doors: two bronzes, row by row, so the eye keeps its row */
-html[data-skin="greek"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--bz:linear-gradient(#D9AE6C,#C39450 45%,#AB7D3B);--bz-in:linear-gradient(#80581F,#966B2E);--bz-lip:#F0D195}
-html[data-skin="greek"][data-theme="dark"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--bz:linear-gradient(#B98946,#A27437 45%,#8A6029);--bz-in:linear-gradient(#5E3F16,#74501F);--bz-lip:#CBA76A}
+/* and two bronzes, row by row, so the eye keeps its row */
+html[data-skin="greek"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--dr:#D2A050}html[data-skin="greek"][data-theme="dark"] .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+7),:nth-child(12n+8),:nth-child(12n+9),:nth-child(12n+10),:nth-child(12n+11),:nth-child(12n)){--dr:#9C6D31}

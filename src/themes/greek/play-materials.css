@@ -4,6 +4,9 @@
    Key = marble you tap. Tool key = a darker, sandy stone. Go key = green, the one thing to do now. Display = painted pottery
    (play-vase.css), words and numbers in limestone. Piece = lies on a board. Never invent another shadow in a game. Listed by play.css.
 */
+/* bronze, wherever it is: light, body, dark and the ink line round it, all flat (Pairs' doors, Series' lock, N-Back's shields: the same tones are written into assets/greek/shield-*.svg) */
+html[data-skin="greek"]{--br-hi:#F2CC7E;--br:#BC8936;--br-lo:#7B5620;--br-ink:#2B1B08}
+html[data-skin="greek"][data-theme="dark"]{--br-hi:#C49A52;--br:#8E6528;--br-lo:#5A3D15;--br-ink:#160E04}
 html[data-skin="greek"][data-scr="game"]:not(#x){
 --field:#E6DFD0;--stone:#C2B7A2;--brz:#B4884C;--brz-lo:#74542A;--tile-ink:#F6F1E6;--lime:#7ED957;--stone-ink:#1F2A36;
 --key-bg:linear-gradient(#F6F2E9,#F6F2E9);--ks:inset 0 2px 0 #FFFEFA,inset 2px 0 0 #FCF9F2,inset -2px 0 0 #E6DECD,inset 0 -2px 0 #E6DECD;--kc1:#B9AD95;--kc2:#8C8069;--key-dn:#E6DFD0;--key-dn-sh:inset 0 2px 0 #CFC5B2,0 1px 0 #BFB49E;--key-ink:#1F2A36;
