@@ -43,7 +43,7 @@ html[data-skin]:not(#x) .gktop .gkcol .base{height:10px;flex:none}
 html[data-skin]:not(#x) .gktop .gkcol .shaft{width:32px;flex:none;height:calc((100% - 52px)*var(--f));min-height:2px;overflow:hidden}
 html[data-skin]:not(#x):not(#y) .gktop .gkcol small{order:-1;margin:0 -8px 4px;font:800 18px/22px "Cinzel",Georgia,serif;color:var(--ink);white-space:nowrap}
 /* the line of your usual score: behind the columns, at the height a usual column ends */
-html[data-skin]:not(#x) .gktop .gkline{position:absolute;z-index:-1;left:-6px;right:-6px;top:73px;height:0;border-top:2px dashed #A08F6B}
+html[data-skin]:not(#x) .gktop .gkline{position:absolute;z-index:-1;left:-6px;right:-6px;top:80px;height:0;border-top:2px dashed #A08F6B}
 html[data-skin][data-theme="dark"]:not(#x) .gktop .gkline{border-color:#8B9AA8}
 html[data-skin]:not(#x) .gktop .gkcol small{position:relative}html[data-skin]:not(#x) .gktop .gkcol small::before{content:"";position:absolute;z-index:-1;inset:0 2px;background:var(--bg)}
 /* no usual score yet: only the foot of the column stands */
