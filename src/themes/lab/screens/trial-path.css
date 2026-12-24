@@ -31,7 +31,9 @@ html:root .stair{position:absolute;inset:0;width:100%;height:100%;overflow:hidde
 html:root .stair{overflow:hidden}html:root .stair .g0{stop-color:var(--fr2);stop-opacity:0}html:root .stair .g1{stop-color:var(--fr2);stop-opacity:.92}
 /* the reward on the landing, in the warm light that falls from the painting */
 html:root .tpath.summit li.land{left:auto;right:calc(-6*var(--u));bottom:calc(216*var(--u));z-index:2}
-html:root .tprize{position:relative;display:block;width:calc(180*var(--u));height:calc(151*var(--u));cursor:pointer}html:root .tprize .hart{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible;filter:sepia(.38) saturate(1.35) brightness(.97)}html[data-skin]:not(#x) .tprize .hart{filter:none}
+/* the first step of an open trial in the rendered stair (Lab) */
+html:root .stfirst{isolation:auto}html:root .stfirst path{fill:var(--acc);mix-blend-mode:color-dodge;opacity:.9;stroke:none}html:root .stfirst .lip{fill:none;stroke:#FFF;stroke-opacity:.35;stroke-width:1.2;mix-blend-mode:normal}
+html:root .tprize{position:relative;display:block;width:calc(180*var(--u));height:calc(151*var(--u));cursor:pointer}html:root .tprize .hart{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible}
 html:root .tprize::before{content:"";position:absolute;left:-14%;right:-8%;bottom:0;height:150%;background:linear-gradient(transparent,rgba(255,205,150,.14) 40%,rgba(255,205,150,.34));clip-path:polygon(30% 0,62% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(90deg,transparent,#000 34% 66%,transparent);mask:linear-gradient(90deg,transparent,#000 34% 66%,transparent);pointer-events:none}
 /* the words beside the reward end before it, and the stair moves up under them */
 html:root .trc:has(.summit) .tin{overflow:visible}

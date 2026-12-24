@@ -1,17 +1,26 @@
 /* ABOUT THIS FILE
-   Results in the Lab look: your last 20 rounds as a strip of slim bars, the oldest on the left and this round last, in the accent color. The band behind them is your usual range,
-   named under it. A thin line stands at your best, named over it (not after a new best, which is the last bar). The bars start at zero where they can. A taller bar is always the better round, also in games where less is better; there the strip says so in words. After a new best the bar of the
-   old best is black and the gain stands over this round. A part of results-page.js, which lists it. The look: themes/lab/screens/results-range.css.
-     usualStrip(g, prev, now, { a, b, mid, old, gain, best, counted, na, nb })   best = your best so far, a, b = the ends of the usual range, mid = its words, na, nb = the ends as printed
+   Results in the Lab look: this round against your usual and your best, on the same kind of picture as a skill page's row (round-trace.js): your last 20 rounds as one thin pale line,
+   your usual range a band behind it, your best a level line, and this round the one strong mark at the end, in the accent. Better is always up, also where less is better; there it says so.
+   Heights are places on a scale, not lengths, so the scale may begin where your scores begin. After a new best the ground between the old best and this round is green, with the gain beside it.
+   The words stand right of the plot, each at the height of what it names. A part of results-page.js, which lists it. The look: themes/lab/screens/results-range.css.
+     usualStrip(g, prev, now, { a, b, old, gain, best, na, nb })   old = the best before this round, given only when it was beaten; a, b = the ends of the usual range, na, nb = as printed
 */
-function usualStrip(g, prev, now, { a, b, mid, old, gain, best, counted, na, nb }) {
-  const all = [...prev, now], lo = g.dir === "lo", ends = best == null ? all : [...all, best]; let mn = Math.min(...ends), mx = Math.max(...ends); if (mn === mx) { mn -= 1; mx += 1; }
-  if (!lo && mn > 0 && mn < mx * .75) mn = -mx * 4 / 21; // the bars start at zero, unless all scores are close together (16% is the shortest bar)
-  const H = v => { const t = (v - mn) / (mx - mn); return 16 + 84 * (lo ? 1 - t : t); }, f = v => v.toFixed(1);
-  let from = Math.min(H(a), H(b)), to = Math.max(H(a), H(b)); if (to - from < 10) { const c = Math.min(95, (from + to) / 2); from = c - 5; to = c + 5; } // a range of one score still shows
-  const was = old == null ? -1 : prev.lastIndexOf(old), up = lo ? g.id === "pairs" ? ", taller is fewer" : ", taller is faster" : "";
-  return `<div class="urng rstrip" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
-    <span class="urh">${counted ? "Each bar is a round" : `Your last ${prev.length} rounds`}${up}${gain ? `<b class="urg">${gain}</b>` : best != null ? `<span class="rsbn">best ${String(g.fmt(best)).replace(/ [a-z]+$/, "").replace(" · ", " ")}</span>` : ""}</span>
-    <div class="rsb">${best != null && !gain ? `<i class="rsbl" style="bottom:${f(H(best))}%"></i>` : ""}<i class="rsu" style="bottom:${f(from)}%;height:${f(to - from)}%"></i>${all.map((v, i) => `<i class="rsr${i === prev.length ? " now" : i === was ? " was" : ""}" style="height:${f(H(v))}%"></i>`).join("")}</div>
-    <div class="rsl"><span><i></i>${mid}</span><span>now</span></div></div>`;
+// moves the words apart: ys = wished heights in %, from the top down; each pair keeps the room its two words need
+function stripSpread(ys, room) {
+  const y = ys.slice(); for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + room[i - 1]);
+  if (y.length && y[y.length - 1] > 88) { y[y.length - 1] = 88; for (let i = y.length - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - room[i]); } return y;
+}
+function usualStrip(g, prev, now, { a, b, old, gain, best, na, nb }) {
+  const lo = g.dir === "lo", beat = old != null, top = beat ? old : best ?? Math[lo ? "min" : "max"](...prev, now), all = [...prev, now, top, a, b], mn = Math.min(...all), span = Math.max(...all) - mn || 1;
+  const Y = v => { const t = (v - mn) / span; return 9 + 82 * (lo ? t : 1 - t); }, f = v => v.toFixed(1), n = prev.length, end = Y(now), line = Y(top);
+  let t = Math.min(Y(a), Y(b)), u = Math.max(Y(a), Y(b)); if (u - t < 8) { const c = (t + u) / 2; t = c - 4; u = c + 4; } // a range of one score still shows
+  const bare = v => String(g.fmt(v)).replace(/ [a-z]+$/, "").replace(" · ", " "), lvl = g.id === "nback" && na.split(" ")[0] === nb.split(" ")[0] && na.split(" ")[0], cut = v => lvl ? v.split(" ")[1] : v, range = na === nb ? cut(na) : `${cut(na).replace("%", "")}–${cut(nb)}`;
+  const [, big, unit] = (gain || "").match(/^(\S+)(.*)$/) || ["", "New", ""]; // "−1.8 sec": the number big, its unit small under it
+  const words = [[line, beat ? "" : `<b>best</b> ${bare(top)}`, "rsw1"], [(t + u) / 2, `<b>usual${lvl ? ", " + lvl : ""}</b> ${range}`, "rsw2"]].filter(w => w[1]);
+  const at = stripSpread(beat ? [Math.max(20, (end + line) / 2), words[0][0]] : words.map(w => w[0]), [beat ? 42 : 34]), say = beat ? words.map((w, i) => [at[i + 1], w[1], w[2]]) : words.map((w, i) => [at[i], w[1], w[2]]);
+  const pts = prev.map((v, i) => `${f(i / n * 100)} ${f(Y(v))}`);
+  return `<div class="urng rstrip${beat ? " rsup" : ""}" role="img" aria-label="Your usual range is ${na} to ${nb}. ${beat ? "Your old best" : "Your best"} is ${g.fmt(top)}. This round: ${g.fmt(now)}.">
+    <div class="rsb"><div class="rsp"><i class="rsu" style="top:${f(t)}%;height:${f(u - t)}%"></i>${beat ? `<i class="rspo" style="top:${f(end)}%;height:${f(line - end)}%"></i>` : ""}<i class="rsbl" style="top:${f(line)}%"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join("L")}L100 ${f(end)}" vector-effect="non-scaling-stroke"/></svg><i class="rsnow" style="top:${f(end)}%"></i></div>
+    ${beat ? `<b class="urg" style="top:${f(at[0])}%;--n:${big.length}">${big}${unit || !gain ? `<small>${unit.trim() || "best"}</small>` : ""}</b>` : ""}${say.map(([y, w, c]) => `<span class="rsw ${c}" style="top:${f(y)}%">${w}</span>`).join("")}</div>
+    <div class="rsl"><span>${n} rounds ago${lo ? g.id === "pairs" ? ". Up is fewer" : ". Up is faster" : ""}</span><span>now</span></div></div>`;
 }

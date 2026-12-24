@@ -44,19 +44,18 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %: your usual score is always its middle, so all six ticks stand in one line; better is to the right. The way from it is drawn to scale
-// near the middle and gets slowly longer farther out, so nothing runs off. The segment is where the middle half of the earlier rounds fell. A score equal to one
-// end of it stands a little inside that end, because it is one of your usual scores; the first score past it stands clear outside
-const LANE_WAY = 46, LANE_ONE = 8, LANE_GAP = 5;
+// a lane's rail, in %: your usual range is the same band on all six, so the six can be compared at a glance; better is to the right. A marker inside the band stands where
+// the score lies between the range's two ends. Past an end the way is measured in widths of the range, slowly longer farther out, so nothing runs off
+const LANE_L = 31, LANE_R = 69, LANE_IN = 6, LANE_GAP = 7;
 // the numbers a lane compares, bigger = better: scores as printed, or N-Back's own order when more than one level is in play
 function laneNums(g, v, band) {
   const all = [v, ...band], levels = new Set(all.map(Math.floor)).size > 1, hi = PROG_DIR(g) === "lo" ? -1 : 1;
   const [x, a, b, m] = all.map(n => hi * (g.rank && levels ? g.rank(n) : vdShown(g, n))); return { x, m, lo: Math.min(a, b), hi: Math.max(a, b) };
 }
-// where the segment and the marker of score v stand: { x, l, r }
+// where the band and the marker of score v stand: { x, l, r }
 function lanePlace(g, v, band) {
-  const n = laneNums(g, v, band), w = Math.max(n.hi - n.lo, Math.abs(n.m) * .06, .1), at = y => 50 + LANE_WAY * (y - n.m) / (Math.abs(y - n.m) + w), l = Math.min(50 - LANE_ONE, at(n.lo)), r = Math.max(50 + LANE_ONE, at(n.hi)), x = at(n.x);
-  return { l, r, x: n.x === n.m ? 50 : n.x > n.hi ? Math.max(r + LANE_GAP, x) : n.x < n.lo ? Math.min(l - LANE_GAP, x) : Math.max(l + LANE_GAP, Math.min(r - LANE_GAP, x)) };
+  const n = laneNums(g, v, band), w = Math.max(n.hi - n.lo, Math.abs(n.m) * .06, .1), out = d => LANE_GAP + (LANE_L - LANE_GAP - 2) * d / (d + w), l = LANE_L, r = LANE_R;
+  return { l, r, x: n.x > n.hi ? r + out(n.x - n.hi) : n.x < n.lo ? l - out(n.lo - n.x) : n.hi === n.lo ? 50 : l + LANE_IN + (r - l - 2 * LANE_IN) * (n.x - n.lo) / (n.hi - n.lo) };
 }
 // where score v is: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
 const laneSide = (g, v, band) => { const n = laneNums(g, v, band); return n.x > n.hi ? 1 : n.x < n.lo ? -1 : 0; };

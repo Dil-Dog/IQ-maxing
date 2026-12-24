@@ -1,11 +1,11 @@
 /* ABOUT THIS FILE
-   A skill's page (pages/games-list/skill-page.js): each game is one key that starts it; a line of rounds under it when it clearly moved.
+   A skill's page (pages/games-list/skill-page.js): each game is one key that starts it; its line of rounds under it, larger when it clearly moved.
    And the small drawing in every game row (pages/games-list/row-art.js). Both themes. Listed by lists.css.
 */
 /* the drawing stands on the row itself, as big as the row allows */
 html:root .gart{--hero-acc:var(--red);flex:none;display:block;width:98px;height:80px;margin:0;contain:layout style}
 /* in the Games list it keeps inside its row, so no two drawings touch */
-html:root .grow:not(.big) .gart{width:80px;height:54px}
+html:root .grow:not(.big) .gart{width:104px;height:68px}
 html:root .gart .hart{width:100%;height:100%;overflow:visible}
 /* the chessboard goes on past the picture, so it fades out on both sides */
 html:root .gart .hart:is(.ha-mate,.ha-coach){overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent)}
@@ -19,14 +19,13 @@ html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relativ
 @media (min-width:346px) and (min-height:700px){html:root .rows.sk.n2 .grow.big{height:132px;gap:14px}html:root .rows.sk.n2 .gart{width:104px;height:100px}}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk.n2 .skrow:not(.moved) .grow.big{display:grid;grid-template:156px 58px/minmax(0,1fr) auto;align-items:center;height:auto!important;padding:10px 20px 6px}html:root .rows.sk.n2 .skrow:not(.moved) .gart{grid-column:1/-1;justify-self:center;width:260px;height:152px}html:root .rows.sk.n2 .ten{margin:0 20px 14px}html:root .rows.sk.n2 .skrow:not(.moved) .grow.big .gn b{font-size:18px}}
 html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long) b{font-size:15px;gap:3px}
-/* a game that has not clearly moved: its last ten rounds under its name, the drawing as tall as both lines */
+/* a game that has not clearly moved: its chart small under its name, the drawing as tall as both lines */
 html:root .rows.sk .skrow.traced .grow.big{height:62px;align-items:flex-start;padding-top:8px}
 html:root .rows.sk:not(.n2) .skrow.moved .gart{width:92px;height:68px}html:root .rows.sk .skrow.traced .gart{width:92px;height:88px}
-html:root .ten{display:flex;align-items:center;height:28px;margin:0 20px 8px 116px}
-html:root .ten .mvt{flex:1;--gut:86px;--band:#D9D9E0;--red:var(--ink);min-height:0}
+html:root .ten{display:flex;align-items:center;height:36px;margin:0 16px 10px 116px}
+html:root .ten .mvt{flex:1;--gut:86px;--band:#D9D9E0;min-height:0}html:root .ten.wide .mvt{--gut:106px}
 html:root .ten .mvt .ln{stroke-width:2;stroke:var(--muted)}
-html:root .ten .mvt .mte{right:-4px;width:8px;height:8px;margin-top:-4px}
-html:root .skkey{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:13px;line-height:16px;color:var(--muted)}html[data-skin]:not(#x) .skkey{margin-top:6px}html:root .skkey i{flex:none;width:16px;height:10px;border-radius:3px;background:var(--band,var(--heat0))}
+html:root .skkey{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:13px;line-height:16px;color:var(--muted)}html[data-skin]:not(#x) .skkey{margin-top:6px}html:root .skkey i.five{height:3px;margin-left:12px;border-radius:2px;background:var(--red)}html:root .skkey i:not(.five){height:10px;border-radius:3px;background:var(--band,var(--heat0))}html:root .skkey i{flex:none;width:16px}
 html:root .skrow.moved{padding-bottom:14px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:104px;gap:12px}html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .gart{width:92px;height:80px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
