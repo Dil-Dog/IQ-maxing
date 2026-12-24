@@ -7,7 +7,7 @@
 */
 function seriesColumns(row, shown) {
   const w = x => Math.max(1.9, String(x).replace("-", "").length + (x < 0 ? 0.6 : 0)) + 0.55;
-  row.style.setProperty("--m", shown.length + 1); row.style.gridTemplateColumns = shown.map(x => `minmax(0,${w(x)}fr)`).join(" ") + " minmax(0,3.7fr)";
+  row.style.setProperty("--m", shown.length + 1); row.classList.toggle("many", shown.length > 5); row.style.gridTemplateColumns = shown.map(x => `minmax(0,${w(x)}fr)`).join(" ") + " minmax(0,3.7fr)";
 }
 // --s: the height of a step in risers. --d: how many risers lie between it and the step before; .fall: it lies lower than that one
 function seriesHeights(row, nums, done) {
@@ -17,10 +17,11 @@ function seriesHeights(row, nums, done) {
 }
 function seriesFit(row) {
   if (!row || !row.isConnected || !row.children.length) return;
-  const nums = [...row.querySelectorAll("u")]; nums.forEach(n => { n.style.fontSize = ""; });
-  const base = parseFloat(getComputedStyle(nums[0]).fontSize), room = n => (n.parentNode.clientWidth - 10) / Math.max(1, n.offsetWidth), last = nums.pop();
+  const nums = [...row.querySelectorAll("u")], base = parseFloat(getComputedStyle(row).getPropertyValue("--fs")); nums.forEach(n => { n.style.fontSize = base + "px"; });
+  const room = n => (n.parentNode.clientWidth - 6) / Math.max(1, n.offsetWidth), last = nums.pop();
   const all = Math.min(1, ...nums.map(room)), size = k => Math.floor(base * k * 10) / 10 + "px";
-  const own = last.textContent === "?" ? 1 : Math.min(all, room(last)); nums.forEach(n => { n.style.fontSize = size(all); }); last.style.fontSize = size(own);
+  const own = Math.min(last.closest(".ok,.rvl") ? all : 1.2, room(last)); // what you type is a little larger than the numbers
+  nums.forEach(n => { n.style.fontSize = size(all); }); last.style.fontSize = size(own);
 }
 // Fit again when the phone turns or the fonts finish loading.
 const seriesRefit = () => $$(".nums").forEach(seriesFit);

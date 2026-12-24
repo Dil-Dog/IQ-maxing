@@ -85,7 +85,7 @@ G({
     stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox sebox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform keytray" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
     const eh = $("#eh", stage), go = $("#ef .btn.pri", stage), lamps = roundLamps(stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
-    // each number is a step of a stair, higher when the number is higher; before a step stands the piece of the line that leads to it, with what was done to the number
+    // each number is a block, higher when the number is higher; HOP, over the gap before it, tells what was done to the number
     const HOP = `<em class="hop"><i></i></em>`;
     const step = (a, b, ratio) => ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
     const hops = (s, ratio, last, delay) => { eq.classList.add("steps"); $$(".hop i", eq).forEach((el, k) => { if (k >= s.length - 1) return; el.textContent = step(s[k], s[k + 1], ratio); if (last) el.className = k === s.length - 2 ? last : ""; FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * delay, fill: "backwards" }); }); };
@@ -119,9 +119,9 @@ G({
       if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
       else { hops(sq, H.show === "ratio", ok ? "fin" : "rvl", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
       const tq = (sq.length - 1) * st, q0 = qi;
-      // the line climbs from step to step, up to the empty one
+      // the tops light up from block to block, up to the empty place
       spans.slice(1).forEach((el, k) => ctx.t(() => el.classList.add(ok ? "lit" : "led"), k * st));
-      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); seriesHeights(eq, sq, true); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a(q, [{ transform: "translateY(-22px)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.5,0,.8,.6)" }); }, tq); // the number drops onto its step
+      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); seriesHeights(eq, sq, true); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a($("u", q), [{ transform: "translateY(40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.3,1)" }); }, tq); // the block rises with its number
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };

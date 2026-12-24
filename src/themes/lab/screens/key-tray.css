@@ -14,4 +14,4 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.keytr
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage:has(>.ontray)>.keytray{margin-top:-12px;border-radius:0 0 var(--r) var(--r)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ontray{width:auto!important;margin:0 -8px!important;border-radius:var(--r) var(--r) 0 0!important}
 }
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.keytray{--tp:6px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ontray{margin:0 -6px!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.keytray{--tp:6px;margin-bottom:-4px;padding-bottom:9px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ontray{margin:0 -6px!important}}
