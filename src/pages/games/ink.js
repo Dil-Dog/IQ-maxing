@@ -35,14 +35,14 @@ G({
       drips.forEach((el, k) => FX.a(el, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 260, delay: late[k] || 40 + k * 40, fill: "backwards" }));
       FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: Math.max(330, ...late.map(t => t + 270)), fill: "backwards" });
       FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: Math.max(250, wait - 40, ...late.map(t => t && t + 210)), fill: "backwards" }); if (wait) FX.a($(".ipool", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: wait, fill: "backwards" }); shownAt = performance.now(); }
-    // after a miss the key you pressed is black with a cross and the right one has a black edge and a check (never red or green: those are answers here), only while the old word leaves: the next word comes in as they go out (it stands as
+    // after a miss the key you pressed has a red edge and a cross and the right one a graphite edge and a check (never a whole key in red or green: those are answers here), only while the old word leaves: the next word comes in as they go out (it stands as
     // soon as it ever did), so no mark ever points at an answer to it
     const clean = () => $$(".inkno,.inkyes", stage).forEach(x => x.classList.remove("inkno", "inkyes")); let dry = 0;
     $("#ib", stage).onclick = e => {
       const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
       const right = b.dataset.c === cur; clean(); clearTimeout(dry);
       if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b, 150); rts.push(performance.now() - shownAt); }
-      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, stage).classList.add("inkyes"); dry = setTimeout(clean, FLASH); }
+      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); floatPts(b, "\u22121"); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, stage).classList.add("inkyes"); dry = setTimeout(clean, FLASH); }
       is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right, FLASH), !right);
     };
     ctx.iv(() => { left--; roundClock(stage, left, 45); if (left <= 0) { const avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0; ctx.done(pts, `${ok} right, ${bad} wrong · best streak ${combo.best} · ${avg} ms average`); } }, 1000);

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Points for a right answer: "+4" comes up beside the score, in the line above the game, in the same place in every game; and the run counter in the
+   Points for a right answer: "+4" comes up beside the score (Ink also takes one away: "−1", red), in the line above the game, in the same place in every game; and the run counter in the
    message strip's right corner: five notches, one for each right answer in a row. When they are full a plate comes down over them like a stamp: ×2 pts, then ×3, ×4. Looks: themes/lab/screens/success.css.
 */
 /* ---------- combo streaks ---------- */
@@ -14,7 +14,7 @@ function floatPts(from, text) {
     const words = [...all.getClientRects()].filter(r => r.width && r.top < L.top + 20), nb = ($("b", line) || line).getBoundingClientRect(), f = document.createElement("span");
     // what else stands on the line: the mode key, and your best when it stays beside the key
     const best = $(".gwrap:is(.bst1,.bst2) #gmeta .chip"), key = $(".mlab"), stop = Math.min(innerWidth - 12, ...[best, key].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).filter(r => Math.abs(r.top - L.top) < 30).map(r => r.left - 4));
-    f.className = "floatpts"; f.textContent = text; f.setAttribute("aria-hidden", "true"); stage.appendChild(f);
+    f.className = text[0] === "+" ? "floatpts" : "floatpts off"; f.textContent = text; f.setAttribute("aria-hidden", "true"); stage.appendChild(f);
     const x = Math.max(...words.map(r => r.right), nb.right) + 8; if (x + f.offsetWidth > stop) { f.remove(); return; }
     f.style.left = x + "px"; f.style.top = nb.top + nb.height / 2 + "px";
     const off = () => f.remove(), at = (x, s) => `translate(${x}px,-50%) scale(${s})`;

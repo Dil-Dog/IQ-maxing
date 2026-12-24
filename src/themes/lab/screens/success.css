@@ -6,7 +6,7 @@
    Made in components/combo-streaks.js and FX.lit(), FX.yes() (components/effects.js). A part of play.css, which lists it.
 */
 .fxedge{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px #1FAA69}
-.floatpts{position:fixed;z-index:60;left:0;top:0;pointer-events:none;padding:0 8px;border-radius:8px;background:#11804B;color:#FFF;font:900 16px/24px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;white-space:nowrap;transform-origin:0 50%}
+.floatpts{position:fixed;z-index:60;left:0;top:0;pointer-events:none;padding:0 8px;border-radius:8px;background:#11804B;color:#FFF;font:900 16px/24px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;white-space:nowrap;transform-origin:0 50%}.floatpts.off{background:#C4161E!important}
 .plate,.rot{position:relative}
 /* the run counter, at home in the strip's right corner: five notches that fill, in the middle of the strip (--cbu: how far up); from x2 on they go down to make room for a small drum over them.
    White at every step: red is for mistakes and for what to do now */
