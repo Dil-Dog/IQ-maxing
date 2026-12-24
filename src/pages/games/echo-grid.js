@@ -17,13 +17,13 @@ G({
     const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
     // the stage, with nine places for panes (the longest pattern) and one numbered pane in use for each step of this one: on = how many have shown or been tapped. It never says which squares
     const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : [j < on ? "on" : "", String(j + 1)]); };
-    // the replay after a miss: the same light as while you watched. The words turn to "Watch again", the panes light one by one with the squares, and each square keeps its number (echo-again.css)
+    // the replay after a miss: in white light, not the accent color, which here would look like the mistake. The words turn to "Watch again", the panes light one by one with the squares, and each square keeps its number (echo-again.css)
     const replay = n => say("This was the order", "Watch again", n, "egshow again");
     // on your turn the squares rise and turn into keys
     const turn = on => { input = on; qg.classList.toggle("yours", on); };
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); unseen = document.hidden; // a restarted try drops the old timers
-      cells.forEach(c => { c.classList.remove("lit", "bad", "won"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
+      cells.forEach(c => { c.classList.remove("lit", "bad", "won", "wastap"); const t = c.querySelector(".eno"); if (t) c.removeChild(t); });
       seq = shuffle([...Array(9).keys()]).slice(0, len); pos = 0; turn(false);
       qs.innerHTML = tries ? `<b>${len} squares</b> · second try` : `<b>${len} squares</b><span class="cq"> · watch</span>`; say("Remember the order", "Watch", 0, "egshow"); qs.className = "status";
       const w = 600, on = 500, ioi = 1000; playing = true;
@@ -38,11 +38,11 @@ G({
       b.classList.add("lit"); if (k === seq[pos]) SFX.p("sequence.note", k); FX.pop(b, 0.9, 170); ctx.t(() => { b.classList.remove("lit"); if (input) { b.classList.add("ember"); ctx.t(() => b.classList.remove("ember"), 300); } }, 180);
       if (k !== seq[pos]) { turn(false); tries++; SFX.p("sequence.no"); FX.shake(qg); b.classList.add("bad");
         const last = tries >= 2; qs.innerHTML = `<b>${len} squares</b><span class="rdk"> · ${last ? "Missed twice. The pattern:" : "Wrong. Here's the pattern"}</span>`; qs.className = "status"; say("Here is the pattern", "Not quite", pos, "bad");
-        const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.remove("bad"); cells.forEach(c => c.classList.remove("lit")); }, 700); // the cross stays until the first square of the replay
+        const bad = b, gap = FX.ok() ? 420 : 0; ctx.t(() => { bad.classList.replace("bad", "wastap"); cells.forEach(c => c.classList.remove("lit")); }, 500); // the cross stays, fainter, during the replay: where you tapped beside where it was
         seq.forEach((kk, j) => ctx.t(() => { const c = cells[kk]; replay(j + 1); c.classList.add("lit");
           let t = c.querySelector(".eno"); if (!t) { t = document.createElement("span"); t.className = "eno"; c.appendChild(t); }
           const i = document.createElement("i"); i.textContent = j + 1; t.appendChild(i); t.dataset.n = t.children.length;
-          SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 700 + j * gap));
+          SFX.p("sequence.note", kk); FX.pop(c, 1.06, 220); ctx.t(() => c.classList.remove("lit"), Math.max(200, gap - 120)); }, 500 + j * gap));
         const after = 700 + seq.length * gap + 1500;
         if (last) ctx.t(() => ctx.done(best, `Missed both tries at ${len} squares`), after);
         else ctx.t(round, after);

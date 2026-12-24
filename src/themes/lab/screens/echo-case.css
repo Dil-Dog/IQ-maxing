@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Echo Grid's machine: an open case that stands on the floor. Its lid leans back and is the screen (what to do now, and the steps of the pattern: echo-steps.css), a steel hinge
-   joins it to the base, and in the base nine caps of thick frosted glass lie in a dark bed, a small lamp asleep under each. On your turn the hinge and the bed's edge light up white, the caps
-   rise, their edges catch the light and the lamps glimmer; under your finger the whole cap flashes; a cap you tapped leaves an ember that is gone in 0.3 s. All nine are alike. Lab look, phones; Greek hangs its clay tiles
+   joins it to the base, and in the base nine caps of thick frosted glass lie in a dark bed, a small lamp asleep under each. While you watch, the base lies in the dark. On your turn the hinge and the bed's edge light up white, the caps
+   rise and white light comes up from under each; under your finger the whole cap flashes; a cap you tapped leaves an ember that is gone in 0.3 s. All nine are alike. Lab look, phones; Greek hangs its clay tiles
    on a slab (memory-deck.css, themes/greek/play-pads.css). The light of a lit cap: lamp-light.css. Listed by memory-deck.css.
 */
 .egbed,.egfloor{display:none}
@@ -14,29 +14,30 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>.pgrid)>.cue::before
 background:linear-gradient(#08080A,#17171D);box-shadow:inset 0 2px 0 #A9A9B4,inset 1.5px 0 0 #5A5A66,inset -1.5px 0 0 #5A5A66,inset 0 0 0 11px #3E3E48,inset 0 -24px 0 #2B2B33,inset 0 14px 6px -2px #000}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>.pgrid)>.cue::after{content:"";position:absolute;z-index:0;left:18px;right:18px;top:calc(100% - 5px);height:var(--eh);border-radius:6px;
 background:linear-gradient(90deg,transparent 21%,#08080A 21% 21.8%,transparent 21.8% 78.2%,#08080A 78.2% 79%,transparent 79%),linear-gradient(#2A2A31,#D2D2DC 28%,#8A8A97 46%,#3A3A43 80%,#141418);box-shadow:0 3px 4px rgba(0,0,0,.6)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{position:absolute;z-index:2;inset:32px 30px 24px;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:8px 12px;align-items:center;justify-items:start;height:auto}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{grid-area:1/1;white-space:nowrap;font-size:min(50px,12.4vw);line-height:50px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{position:absolute;z-index:2;inset:34px 30px 28px;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);gap:4px 12px;align-items:center;justify-items:start;height:auto}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{grid-area:1/1;white-space:nowrap;font-size:min(33px,8.2vw);line-height:38px}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin small{grid-area:2/1;white-space:nowrap}
 /* your turn: a white light comes on in the hinge */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage:has(>.pgrid.yours)>.cue::after{background:linear-gradient(90deg,transparent 21%,#08080A 21% 21.8%,transparent 21.8% 78.2%,#08080A 78.2% 79%,transparent 79%),linear-gradient(#77777F,#FFF 26% 58%,#B9B9C4 66%,#3A3A43 88%,#141418);box-shadow:0 3px 4px rgba(0,0,0,.6),0 0 14px rgba(255,255,255,.4)}
 /* ---- the base ---- */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid{--bw:min(100vw - 48px,var(--ew));z-index:1;gap:10px;margin:0 auto calc(var(--eb) + var(--et) - 8px)}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid::before{z-index:-3;inset:-22px -20px calc(-1*var(--eb));border-radius:10px 10px 26px 26px;
-background:linear-gradient(#5A5A66,#3A3A44 14px,#2A2A32);
-box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 1.5px 0 0 rgba(255,255,255,.12),inset -1.5px 0 0 rgba(255,255,255,.12),0 var(--et) 0 #17171C,0 calc(var(--et) + 1px) 0 #000}
+background:linear-gradient(#33333B,#1F1F25 14px,#17171C);transition:background .18s;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.34),inset 1.5px 0 0 rgba(255,255,255,.12),inset -1.5px 0 0 rgba(255,255,255,.12),0 var(--et) 0 #17171C,0 calc(var(--et) + 1px) 0 #000}
 .pgrid>.egbed{display:block;position:absolute;z-index:-1;inset:-12px;border-radius:18px;background:#08080A;box-shadow:inset 0 3px 5px #000,0 1.5px 0 rgba(255,255,255,.24)}
 /* the grille the notes come out of */
 .pgrid>.egbed::before{content:"";position:absolute;left:12px;right:12px;top:calc(100% + 14px);height:33px;background:radial-gradient(circle,#070709 0 2.3px,transparent 2.9px) 50% 0/11px 11px,radial-gradient(circle at 50% calc(50% + 1px),rgba(255,255,255,.22) 0 2.3px,transparent 2.9px) 50% 0/11px 11px}
 .pgrid>.egbed::after{content:"";position:absolute;inset:-1px;border-radius:19px;border:3px solid #F4F4F6;box-shadow:0 0 12px rgba(255,255,255,.3);opacity:0;transition:opacity .18s}
 .pgrid.yours>.egbed::after{opacity:1}
 .cue.good~.pgrid>.egbed::after{border-color:#4AD494;box-shadow:0 0 14px rgba(74,212,148,.5)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>:is(.pgrid.yours,.cue.good~.pgrid)::before{background:linear-gradient(#666673,#44444F 14px,#30303A)}
 .pgrid>.egfloor{display:block;position:absolute;z-index:-4;left:-30px;right:-30px;bottom:calc(-1*var(--eb) - var(--et) - 26px);height:52px;background:radial-gradient(closest-side,rgba(255,255,255,.26),transparent)}
 html[data-skin="greek"] :is(.egbed,.egfloor){display:none!important}
 /* ---- a cap: a thick rim, frosted glass, and the lamp under it ---- */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button{border-radius:12px!important;background:radial-gradient(circle at 50% 52%,#7C7C8A 0,#60606C 9%,#3E3E48 14%,#26262D 17% 19%,rgba(120,120,136,.3) 22%,transparent 50%),linear-gradient(#484853,#2E2E37)!important;
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 8px rgba(255,255,255,.04),inset 0 0 0 9px rgba(0,0,0,.3),0 5px 0 #1D1D23,0 6px 0 #000!important;transform:none!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button{background:radial-gradient(circle at 50% 52%,rgba(255,255,255,.34),rgba(255,255,255,.2) 24%,rgba(255,255,255,.07) 48%,transparent 66%),linear-gradient(#6A6A77,#454550)!important;
-box-shadow:inset 0 2px 0 #FFF,inset 0 0 0 1.5px rgba(255,255,255,.72),inset 0 0 0 8px rgba(255,255,255,.08),inset 0 0 0 9px rgba(8,8,16,.34),0 8px 0 #30303A,0 9px 0 #000!important;transform:translateY(-3px)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button{border-radius:12px!important;background:radial-gradient(circle at 50% 52%,#4A4A55 0,#3A3A44 9%,#25252C 14%,#121216 17% 19%,transparent 22%),linear-gradient(#2C2C34,#1E1E24)!important;
+box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 8px rgba(255,255,255,.04),inset 0 0 0 9px rgba(0,0,0,.3),0 5px 0 #1D1D23,0 6px 0 #000!important;transform:none!important;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button{background:radial-gradient(88% 74% at 50% 104%,rgba(255,255,255,.92),rgba(238,240,250,.5) 42%,transparent),linear-gradient(#6E6E7B,#7C7C8A)!important;
+box-shadow:inset 0 2px 0 #FFF,inset 0 0 0 1.5px rgba(255,255,255,.72),inset 0 0 0 8px rgba(255,255,255,.08),inset 0 0 0 9px rgba(8,8,16,.34),0 8px 0 #8E8E9C,0 9px 0 #000!important;transform:translateY(-3px)!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button:active{transform:translateY(3px)!important;transition-duration:.03s}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno{font-size:40px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno[data-n="2"]{font-size:26px}
 /* lit: the same rim, red glass */
@@ -49,7 +50,7 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button.ember::befo
 html:not([data-skin="greek"]){--eb:18px;--et:10px;--eh:14px}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid::before{border-radius:10px 10px 24px 24px}.pgrid>.egbed::before{display:none}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{inset:22px 26px 22px;gap:4px 12px}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:40px;line-height:40px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:28px;line-height:32px}
 }
 @media (max-width:699px) and (max-height:620px){
 html:not([data-skin="greek"]){--eb:16px;--et:8px;--eh:12px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue{margin-bottom:20px}
