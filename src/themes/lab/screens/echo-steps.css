@@ -8,7 +8,7 @@
 */
 @media (max-width:699px){
 html{--p-bed:#1D1D24;--p-ink:#A6A6B2;--p-line:rgba(255,255,255,.2);--p-cut:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.16)}
-html[data-skin="greek"]{--p-bed:#241913;--p-ink:#D9C6B4;--p-line:#A4502D;--p-cut:none}
+html[data-skin="greek"]{--p-bed:#1B2430;--p-ink:#D3D9DE;--p-line:#4C6C8C;--p-cut:none}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{--pc:2;--pg:8px;grid-area:3/1/4/-1;place-self:stretch;display:flex;flex-wrap:wrap;align-content:stretch;align-items:stretch;justify-content:center;gap:var(--pg);width:auto;height:auto;min-height:0;margin:4px 0 0;padding:0}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(3):not(.off)){--pc:3}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(4):not(.off)){--pc:4}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(5):not(.off)){--pc:5}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(6):not(.off)){--pc:3;--pg:6px}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(7):not(.off)){--pc:4}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(9):not(.off)){--pc:5}
@@ -29,7 +29,7 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps 
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{grid-template:auto auto auto/minmax(0,1fr);column-gap:0}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{height:92px;margin:10px 0 0}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(6):not(.off)){height:100px;margin-top:4px}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{box-shadow:inset 0 0 0 2px var(--p-line)}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{color:#1F2A36;background:#F3EDE0;box-shadow:none}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF6EA;background:#A4502D}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:#2F7A22;box-shadow:inset 0 0 0 2px #8FE46B}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF6EA;background:#2C5F92}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:#2F7A22;box-shadow:inset 0 0 0 2px #8FE46B}
 }
 @keyframes egstep{from{opacity:.35}}
 /* lower phones: one row, whatever the length */
