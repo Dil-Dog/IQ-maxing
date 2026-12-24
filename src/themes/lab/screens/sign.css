@@ -1,29 +1,26 @@
 /* ABOUT THIS FILE
-   Unscramble: a sign on a roof at night. Above, in the dark, the frame of the sign: a post for every letter, two rails, a steel beam on two legs.
-   Below, the bench where the loose letters lie. The letters you tap hang lit on the frame; the next empty place glows in the accent color.
+   Unscramble: a sign on a roof at night. Above, in the dark, the rack: a lit recess for every letter, standing on a thick steel beam on two legs; a lamp
+   shines on the recess that is next. Over it a shelf with the words you solved.
+   Below, the bench where the loose letters lie. The letters you tap hang lit on the frame; the lamp has the accent color.
    This file is the scene and its layout, for both looks (Greek repaints it in themes/greek/play-architrave.css by setting the same names);
    the letters and their light are in sign-letters.css. Phones: edge to edge, the header stands on the same dark wall (room-header.css).
    A part of play.css, which lists it.
 */
-.sign{--ink-say:#F4F4F6;--post:linear-gradient(90deg,#4A4A55,#26262C);--railc:linear-gradient(#54545F,#2A2A31);--beam:linear-gradient(#9A9AA6 0 1.5px,#5C5C68 1.5px 3px,#3E3E48 3px,#2B2B33 84%,#101014 84%);--leg:linear-gradient(90deg,#4B4B56,#2B2B33 45%,#17171B);
---wall:linear-gradient(rgba(36,36,43,0) 25%,#1A1A20 70%,#26262E);--now-c:var(--red-hi);--seat:#5C5C68;
+.sign{--ink-say:#F4F4F6;--slot:linear-gradient(#1F1F25,#3A3A44 60%,#5A5A67);--slot-on:linear-gradient(#2E2E36,#5A5A67 60%,#8A8A98);--slot-sh:inset 0 4px 5px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -1.5px 0 rgba(255,255,255,.3);--shelf:linear-gradient(#8A8A96 0 1.5px,#4B4B56 1.5px 4px,#1B1B20 4px);--beam:linear-gradient(#9A9AA6 0 1.5px,#5C5C68 1.5px 3px,#3E3E48 3px,#2B2B33 84%,#101014 84%);--leg:linear-gradient(90deg,#4B4B56,#2B2B33 45%,#17171B);
+--wall:linear-gradient(rgba(36,36,43,0) 25%,#1A1A20 70%,#26262E);--now-c:var(--red-hi);
 --bench:linear-gradient(#D3D3DA,#E9E9ED 34px,#F1F1F3 90px);--lip:inset 0 1.5px 0 #FFF;--ok-c:88,235,165;--glow-c:214,216,235;
---F:min(32.5cqw,20cqh);--cell:calc((100cqw - 28px)/var(--n,6));--bm:clamp(14px,3.2cqh,24px);--lg:clamp(10px,6cqh,46px)}
+--F:min(42cqw,24cqh);--cell:calc((100cqw - 24px)/var(--n,6));--bm:clamp(16px,4.2cqh,32px);--lg:clamp(10px,5cqh,38px)}
 html[data-theme="dark"] .sign{--bench:linear-gradient(#17171B,#232329 34px,#29292F 90px);--lip:inset 0 1.5px 0 #55555F}
 .sign{position:relative;container-type:size;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:560px;height:clamp(480px,calc(100vh - 326px),640px);margin:0 auto;border-radius:12px;overflow:hidden;background:#0C0C0F}
 .sign-wall{position:relative;z-index:1;flex:0 0 auto;height:46%;box-sizing:border-box;display:flex;flex-direction:column;padding:clamp(8px,2.2cqh,18px) 0 calc(var(--bm) + var(--lg));background:var(--wall)}
 /* the legs, and in front of them the beam */
 .sign-wall::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:calc(var(--lg) + 2px);background:var(--leg) 11% 0/12px 100% no-repeat,var(--leg) 89% 0/12px 100% no-repeat}
-.sign-frame{position:relative;flex:none;height:calc(var(--F)*.69 + 12px);margin:auto 14px 0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));grid-template-rows:100%;font:900 min(var(--F),calc(var(--cell)*2.3))/1 var(--f-wide);cursor:pointer}
-.sign-frame::before{content:"";position:absolute;z-index:-1;inset:0 -14px;background:var(--railc) 0 0/100% 5px no-repeat,var(--railc) 0 54%/100% 4px no-repeat,var(--post) calc(100% - 12px) 0/4px 100% no-repeat}
-.sign-frame::after{content:"";position:absolute;z-index:-1;inset:100% -14px auto;height:var(--bm);background:var(--beam);box-shadow:0 10px 12px -4px rgba(0,0,0,.6)}
-.sign-frame>i{position:relative;display:flex;justify-content:center;align-items:flex-end;font-style:normal;background:var(--post) -2px 0/4px 100% no-repeat}
-/* the first post stands whole */
-.sign-frame>i:first-child{background-position:0 0}
-/* an empty place: the shelf a letter will stand on. The next one is on */
-.sign-frame>i:not(.up)::before{content:"";position:absolute;inset:auto 5px 0;height:4px;border-radius:2px 2px 0 0;background:var(--seat)}
-.sign-frame>i.now::after{content:"";position:absolute;inset:5px 2px 0;background:linear-gradient(transparent,var(--now-c));opacity:.36}
-.sign-frame>i.now::before{height:6px;background:var(--now-c)}
+.sign-frame{position:relative;flex:none;height:calc(min(var(--F),var(--cell)*var(--mx,2.5))*.69 + 16px);margin:auto 12px 0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));grid-template-rows:100%;font:900 min(var(--F),calc(var(--cell)*var(--mx,2.5)))/1 var(--f-wide);cursor:pointer}
+.sign-frame::after{content:"";position:absolute;z-index:-1;inset:100% -12px auto;height:var(--bm);background:var(--beam);box-shadow:0 10px 12px -4px rgba(0,0,0,.6)}
+.sign-frame>i{position:relative;display:flex;justify-content:center;align-items:flex-end;font-style:normal;margin:0 1.5px;border-radius:7px 7px 0 0;background:var(--slot);box-shadow:var(--slot-sh)}
+.sign-frame>i.up{background:var(--slot-on)}
+/* the lamp over the next place: its bar, its light falling down, and the light on the floor */
+.sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--now-c),var(--now-c)) 50% 0/62% 5px no-repeat,radial-gradient(62% 26% at 50% 100%,color-mix(in srgb,var(--now-c) 85%,transparent),transparent),radial-gradient(90% 100% at 50% 0,color-mix(in srgb,var(--now-c) 62%,transparent),transparent)}
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:500 18px/26px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
@@ -31,9 +28,10 @@ html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-star
 .sign-wall>.combo.combo b{height:28px;border-radius:0;background:none!important;box-shadow:none!important;font-size:22px!important;line-height:28px!important;text-align:right}
 .sign-wall>.combo.combo b::after{content:none}.sign-wall>.combo.combo.combo u{background:none!important;color:var(--ink-say)}
 .sign-wall>.combo i{height:5px;background:#3A3A44;box-shadow:none}.sign-wall>.combo i.on{background:rgb(var(--ok-c))}
-/* the words you solved, far off */
-.sign-done{position:relative;flex:none;height:26px;margin:clamp(4px,1.6cqh,14px) 20px 0;display:flex;gap:16px;white-space:nowrap}
-.sign-done b{flex:none;height:22px;padding:0 2px;border-bottom:3px solid #44444E;font:900 14px/20px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:.03em;text-transform:uppercase;color:rgb(var(--ok-c))}
+/* the words you solved: small lit metal letters on a shelf of their own */
+.sign-done{position:relative;flex:none;height:32px;margin:clamp(2px,1.2cqh,12px) 20px 0;display:flex;align-items:flex-end;gap:18px;padding:0 6px;white-space:nowrap}
+.sign-done::after{content:"";position:absolute;inset:100% 0 auto;height:7px;border-radius:1px 1px 3px 3px;background:var(--shelf);box-shadow:0 7px 7px -2px rgba(0,0,0,.6)}
+.sign-done b{flex:none;font:900 22px/22px var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:.01em;margin-bottom:0;text-transform:uppercase;color:var(--dn1,#C9F7DF);text-shadow:0 1px 0 var(--dn2,#2BAE70),1px 2px 0 var(--dn3,#17784A),1px 3px 0 var(--dn3,#17784A),0 0 14px rgba(var(--ok-c),.4)}
 /* the bench */
 .sign-bench{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bench);box-shadow:var(--lip)}
 .sign-loose{position:relative;z-index:1;flex:1;min-height:0;margin:clamp(4px,1.4cqh,12px) 8px clamp(2px,1cqh,10px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
@@ -52,6 +50,7 @@ html[data-room][data-scr="game"]:not(.help) .stage:has(>.sign){--now:var(--red-h
 @media (max-width:699px) and (max-height:760px){.sign-done{margin-right:84px}}
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"] .stage>.sign{margin:-8px -16px -12px}.sign-keys{padding-bottom:12px}html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{height:46px}
+.sign-done{height:24px}.sign-done b{font-size:18px;line-height:18px}
 html .sign-wall>.say{font-size:16px;height:24px;line-height:24px}.sign-wall>.combo{top:3px;gap:2px}
 }
 @include themes/lab/screens/sign-letters.css

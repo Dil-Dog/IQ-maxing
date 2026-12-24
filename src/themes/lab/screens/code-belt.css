@@ -2,16 +2,16 @@
    Symbol Code. On top the key: nine printed cards, a heavy symbol with its digit right under it. Under it, cut into the body, a dark belt.
    The belt reads past, now, next. The tile you are on stands in the middle; on the right wait the next three, each smaller and deeper in the
    shadow; on the left is a tray for the one you just answered: a card like those in the key, your digit stamped on it in green (right) or
-   red (wrong). Before the first answer there is no tray: its place on the belt is free.
+   red (wrong). Before the first answer the tray is empty.
    --cb-t, --cb-u, --cb-v: the three grays of a tile as it goes into the shadow. A part of play.css, which lists it.
 */
 html .cboard{--cb-t:#FFF;--cb-u:#C4C4CD;--cb-v:#8C8C97;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;gap:12px;align-items:stretch}
 html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-u:#D3C8B2;--cb-v:#A3967E;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28}
 /* ---- the key ---- */
 html .cboard>.ckey{flex:0 0 38%;width:100%;max-width:none;box-sizing:border-box;gap:2px;padding:0;background:none!important;box-shadow:none!important;border-radius:0}
-html .cboard .ckey .kc{display:grid;grid-template-rows:auto auto;align-content:center;gap:3px;padding:0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:94%;max-width:46px;overflow:visible;stroke-width:3.7;color:var(--up-ink)}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{width:100%;margin:0;border:0;padding:0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:26px;line-height:28px;color:var(--up-ink)!important;background:none}
+html .cboard .ckey .kc{display:grid;grid-template-rows:auto auto;align-content:center;gap:0;padding:0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:74%;max-width:38px;margin-bottom:8px;overflow:visible;stroke-width:3.7;color:var(--up-ink)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{width:100%;margin:0;border:0;padding:5px 0 0;box-shadow:0 -1.500px 0 -.25px var(--kc-line,#C3C3CC);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:26px;line-height:28px;color:var(--up-ink)!important;background:none}
 html[data-skin="greek"] .cboard .ckey .kc{box-shadow:inset 0 2px 0 #FFFDF8,0 3px 0 #A99F8A}
 html .ckey .kc.flash{animation:none}
 /* ---- the belt ---- */
@@ -21,14 +21,14 @@ html .cboard .cs{grid-row:1;position:relative}
 html .cboard .cs:not(.nx){grid-column:2;z-index:1;justify-self:center;width:min(100%,var(--cb-h,136px));height:auto;min-height:0;aspect-ratio:1;border:0;border-radius:var(--r);background:var(--cb-t);color:#17171B;box-shadow:0 0 0 3px var(--q-now),0 8px 0 0 var(--cb-side),0 12px 12px rgba(0,0,0,.5)!important;margin-bottom:6px}
 html .cboard .cs:not(.nx) svg{width:84%;stroke-width:2.5}
 /* waiting: real tiles, smaller and darker the farther away. Their symbol stays as clear as before */
-html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;width:37px;height:37px;border:0;border-radius:9px;opacity:1;background:var(--cb-t);color:#17171B;box-shadow:0 4px 0 var(--cb-side),0 6px 6px rgba(0,0,0,.45)!important}
-html .cboard .cs.nx~.cs.nx{width:31px;height:31px;margin-left:41px;border-radius:8px;background:var(--cb-u);box-shadow:0 3px 0 #6E6E7A,0 5px 5px rgba(0,0,0,.45)!important}
-html .cboard .cs.nx~.cs.nx~.cs.nx{width:26px;height:26px;margin-left:73px;border-radius:7px;background:var(--cb-v);box-shadow:0 3px 0 #4E4E58,0 4px 4px rgba(0,0,0,.45)!important}
-html .cboard .cs.nx svg{width:82%;stroke-width:2.8}
-/* the tray, and in it the answered card with its digit stamped on */
+html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;width:34px;height:34px;border:0;border-radius:9px;opacity:1;background:var(--cb-t);color:#17171B;box-shadow:0 4px 0 var(--cb-side),0 6px 6px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx~.cs.nx{width:28px;height:28px;margin-left:40px;border-radius:8px;background:var(--cb-u);box-shadow:0 3px 0 #6E6E7A,0 5px 5px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx~.cs.nx~.cs.nx{width:22px;height:22px;margin-left:74px;border-radius:7px;background:var(--cb-v);box-shadow:0 3px 0 #4E4E58,0 4px 4px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx svg{width:84%;stroke-width:2.9}
+/* the tray (fainter while it is empty), and in it the answered card with its digit stamped on */
 .ctray{--tw:58px;--th:88px;grid-column:1;grid-row:1;justify-self:end;position:relative;box-sizing:border-box;width:calc(var(--tw) + 10px);height:calc(var(--th) + 12px);max-height:100%;margin-right:6px;padding:5px;border-radius:13px;background:#0A0A0C;box-shadow:inset 0 3px 4px #000,0 0 0 1px #3A3A43,0 1px 0 1px #5C5C67}
-.ctray:empty{visibility:hidden}
 html[data-skin="greek"] .ctray{background:var(--glaze-lo,#0C0D10);box-shadow:inset 0 3px 0 rgba(0,0,0,.4),0 0 0 2px var(--glaze,#1B1C21)}
+.ctray:empty{opacity:.6}
 .cpv{position:relative;box-sizing:border-box;width:100%;height:calc(100% - 3px);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:8px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:var(--cb-no);--cb-c2:#6A1015}
 .cpv>svg{place-self:center;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
@@ -43,7 +43,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:no
 @media (max-width:699px) and (min-height:741px){html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
 html .cboard{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:8px}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{padding:0;font-size:22px;line-height:24px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{padding:3px 0 0;font-size:22px;line-height:24px}html .cboard .ckey .kc svg{margin-bottom:5px}
 html .cboard>.cstrip{--cb-h:88px}.ctray{--th:78px}
 }
 @media (max-width:699px) and (max-height:620px){html .cboard>.cstrip{--cb-h:66px;--cb-w:92px}.ctray{--tw:44px;--th:56px;padding:4px}.cpv>svg{width:32px;height:32px}html .cpv>b{font-size:17px;line-height:21px}}
