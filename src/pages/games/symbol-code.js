@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Symbol Code (the SDMT, 90 seconds). The next symbol stands in the gate the moment you answer. The one you answered is a card on the left, and a press
-   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit, with a red corner, and the symbol's own column in the key lights
+   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit is on it in green, your own beside it, small, red and struck, and the symbol's own column in the key lights
    up for a moment. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
 /* ---------- Symbol Code (coding) ---------- */
@@ -42,7 +42,7 @@ G({
       FX.a($(".cs svg", cq), [{ transform: "scale(.9)" }, { transform: "none" }], opt(90, { easing: "ease-out" }));
     };
     // the symbol you just answered stands on the left with its digit; the one before it goes under the roller
-    const done = (ok, d) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${d}</b></div>`];
+    const done = (ok, d, said) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${said}</s><i>${d}</i>`}</b></div>`];
     // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
     const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
@@ -59,7 +59,7 @@ G({
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        told(want); done(false, want); queue.shift(); queue.push(newSym()); drawQ(true);
+        told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }

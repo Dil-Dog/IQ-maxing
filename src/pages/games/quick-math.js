@@ -20,7 +20,7 @@ G({
       const l = lock, off = () => l.remove(), rest = .42, o = { rest, duration: 290, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
       grip(o);
     };
-    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once, and the line above says the sum
+    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once, and nothing else needs to say it
     const missed = said => {
       if (lock) lock.remove(); mv.className = "aslot shown"; mv.innerHTML = `<s class="qmine">${said}</s><b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */
       const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
@@ -32,9 +32,9 @@ G({
     // Greek, on a low phone: the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
     // Greek, on a tall phone: the solved sum leaves the window as one green card, drops into the slot at the foot of the panel, sinks with a click and
-    // pushes the older ones along; the window lights green for that moment
+    // pushes the older ones along; the window lights green for that moment. A miss takes it away, or it would stand there as a third sum
     const mr = $("#mr", stage), trail = v => {
-      const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; mr.prepend(c); if (!mr.offsetHeight) return false;
+      const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; if (mr.matches(".off")) { mr.classList.remove("off"); mr.textContent = ""; } mr.prepend(c); if (!mr.offsetHeight) return false;
       while (mr.children.length > 5) mr.lastChild.remove();
       const w = c.offsetWidth + 6; [...mr.children].forEach(el => FX.a(el, el === c ? [{ transform: "translateY(-52px) scale(1.5)", opacity: 0 }, { transform: "translateY(-30px) scale(1.35)", opacity: 1, offset: .25 }, { transform: "translateY(3px)", offset: .75 }, { transform: "none" }] : [{ transform: `translateX(${w}px)` }, { transform: "none" }], { duration: 220 })); FX.a(mr, [{ transform: "none" }, { transform: "none", offset: .7 }, { transform: "translateY(2px)", offset: .8 }, { transform: "none" }], { duration: 260 }); mv.classList.remove("hit"); void mv.offsetWidth; mv.classList.add("hit"); clearTimeout(mv.off); mv.off = setTimeout(() => mv.classList.remove("hit"), 260); return true;
     };
@@ -62,7 +62,7 @@ G({
     ma.oninput = () => {
       if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        sayVerdict(mq, false, "Not quite", `${cur.t} = ${cur.ans}`); missed(ma.value.replace(/\D/g, ""));
+        mq.className = "say told"; mq.innerHTML = `<span>Type the answer</span><u class="isr">Not quite: ${cur.t} = ${cur.ans}</u>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

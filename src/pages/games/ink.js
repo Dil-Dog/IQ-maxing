@@ -24,26 +24,26 @@ G({
       // the letters, and drips that can grow; when they have, .iall lies over both: the whole word as one piece, with no seam
       return `<span class="isr">${w}</span><svg class="iword" viewBox="0 0 300 ${h}" aria-hidden="true"><defs><filter id="ibl" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="1.9"/></filter></defs>${drips.map((d, k) => `<g class="idrip" data-y="${W.d[k][3]}">${lit("idc" + k, d)}</g>`).join("")}${lit("iwl", W.w)}<g class="iall">${lit("iwa", W.w + drips.join(""))}${W.d.map(glint).join("")}</g><g clip-path="url(#iwl)">${inkGloss(W.w, h)}</g><path class="irun" data-x="${x}" data-y="${end}"/></svg><svg class="ipool" viewBox="-150 -14 300 28" style="--x:${(x / 3).toFixed(1)}%" aria-hidden="true">${INK_POOL(greek)}</svg>`;
     };
-    let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
+    const FLASH = 110; let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
     stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="plate inkbox" data-ask="Tap the ink color, not the word"><div class="inkword" id="iw"></div></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}</button>`).join("")}</div>`;
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
     // a thread of ink still joins the longest drip to the pool, however far below it lies on this phone
     const thread = () => { const r = $(".irun", iw), a = $(".iword", iw).getBoundingClientRect(), b = $(".ipool", iw).getBoundingClientRect(); if (!a.width) { ctx.t(thread, 60); return r; } const y = (b.top + b.height / 2 - a.top) * 300 / a.width; const ring = $(".iring", iw), at = ((a.left + r.dataset.x * a.width / 300) - b.left - b.width / 2) * 300 / b.width; if (ring) ring.setAttribute("transform", `translate(${at.toFixed(1)} -1)`); r.dataset.pool = y; if (y > r.dataset.y) r.setAttribute("d", `M${r.dataset.x} ${r.dataset.y - 3}V${y.toFixed(1)}`); return r; };
-    function next(wait = 0) { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.innerHTML = wet(w[0]); iw.style.setProperty("color", ink[2], "important"); const run = thread(); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 170 }); 
+    function next(wait = 0, miss = false) { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.innerHTML = wet(w[0]); iw.style.setProperty("color", ink[2], "important"); const run = thread(); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { delay: miss ? FLASH - 10 : 0, duration: miss ? 70 : 170, fill: "backwards" });
       // on a low phone a long drip would run into the smear of a miss: it waits until that is gone
-      const drips = $$(".idrip", iw), late = drips.map(el => wait > 300 && run.dataset.pool - el.dataset.y < 40 ? wait - 70 : 0);
+      const drips = $$(".idrip", iw), late = drips.map(el => miss && run.dataset.pool - el.dataset.y < 40 ? wait - 70 : 0);
       drips.forEach((el, k) => FX.a(el, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 260, delay: late[k] || 40 + k * 40, fill: "backwards" }));
       FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: Math.max(330, ...late.map(t => t + 270)), fill: "backwards" });
       FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: Math.max(250, wait - 40, ...late.map(t => t && t + 210)), fill: "backwards" }); if (wait) FX.a($(".ipool", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: wait, fill: "backwards" }); shownAt = performance.now(); }
-    // the key you pressed is green, or red with a cross, only while the old word leaves: once you can read the next one all four keys are neutral. After a miss the smear says
-    // which color was right (ink-away.js), never a key: there it would point at a wrong answer to the word that is up now
-    const FLASH = 120, clean = () => $$(".inkno", stage).forEach(x => x.classList.remove("inkno")); let dry = 0;
+    // after a miss the key you pressed is red with a cross and the right one has a green edge, only while the old word leaves: the next word comes in as they go out (it stands as
+    // soon as it ever did), so no mark ever points at an answer to it
+    const clean = () => $$(".inkno,.inkyes", stage).forEach(x => x.classList.remove("inkno", "inkyes")); let dry = 0;
     $("#ib", stage).onclick = e => {
       const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
       const right = b.dataset.c === cur; clean(); clearTimeout(dry);
-      if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b, FLASH + 30); rts.push(performance.now() - shownAt); }
-      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); requestAnimationFrame(() => { clearTimeout(dry); dry = setTimeout(clean, FLASH); }); }
-      is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right, cur));
+      if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b, 150); rts.push(performance.now() - shownAt); }
+      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); b.classList.remove("gotit"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, stage).classList.add("inkyes"); dry = setTimeout(clean, FLASH); }
+      is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right, FLASH), !right);
     };
     ctx.iv(() => { left--; roundClock(stage, left, 45); if (left <= 0) { const avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0; ctx.done(pts, `${ok} right, ${bad} wrong · best streak ${combo.best} · ${avg} ms average`); } }, 1000);
     roundClock(stage, left, 45); next();

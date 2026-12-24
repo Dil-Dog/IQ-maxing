@@ -1,17 +1,13 @@
 /* ABOUT THIS FILE
-   Ink: how an answered word leaves the display. inkAway(box, right, color) copies the word that is up now and lays the copy behind the next one, which comes at once.
+   Ink: how an answered word leaves the display. inkAway(box, right, flash) copies the word that is up now and lays the copy behind the next one.
    Right: its letters let go one after the other and fall into the pool, which jumps in their color. Wrong: nothing falls, the word is wiped off to the right
-   along the floor and takes its pool with it. What stays, for less than half a second, is one smear (inkSmear) in the ink's own color with that color's name in it: "IT WAS BLUE".
-   No key says it, because the next word is up by then. Only moves and fades; with reduced motion the smear just stands there. Returns how long the next pool should wait.
+   along the floor and takes its pool with it. What stays for a moment is one smear (inkSmear) in the ink's own color, with no word in it: a color word would teach against the game.
+   Which color was right is said by the keys (ink.js), for flash ms, before the next word can be read. Only moves and fades; with reduced motion the old word just stands that long. Returns how long the next pool should wait.
    Used by ink.js, which lists it. Looks: themes/lab/screens/ink-word.css.
 */
-// what a hand leaves when it wipes the word: one stroke on the line y = 0, thick and round where it starts, even for as long as the words in it need (to = where
-// they end), then it runs dry in two fingers and a last drop. In units of a word 300 wide
-function inkSmear(from, to) {
-  const f = v => v.toFixed(1), m = (from + to) / 2, e = Math.min(250, to + 58);
-  return `M${f(from)} 1C${f(from - 1)}-10 ${f(from + 8)}-17 ${f(from + 24)}-17C${f(m - 20)}-19 ${f(m)}-15.500 ${f(to)}-17C${f(to + 24)}-17 ${f(e - 8)}-13 ${f(e + 20)}-9C${f(e + 30)}-7 ${f(e + 28)}-3.500 ${f(e + 14)}-3.200C${f(e + 2)}-3 ${f(e - 10)}-3 ${f(e - 10)} 0C${f(e - 10)} 3 ${f(e + 4)} 2 ${f(e + 3)} 6C${f(e + 1)} 10 ${f(to + 20)} 14 ${f(to)} 15.500C${f(m)} 18 ${f(m - 20)} 14 ${f(from + 22)} 15.500C${f(from + 7)} 15 ${f(from + 1)} 10 ${f(from)} 1ZM${f(e + 33)}-6C${f(e + 33)}-9 ${f(e + 45)}-9 ${f(e + 45)}-5.500S${f(e + 33)}-3 ${f(e + 33)}-6Z`;
-}
-function inkAway(box, right, color) {
+// what a hand leaves when it wipes the word: one stroke on the line y = 0, thick and round where it starts, then it runs dry in two fingers and a last drop. In units of a word 300 wide
+const inkSmear = "M6 1C5-10 14-17 30-17C62-19 82-15.500 156-17C180-17 206-13 234-9C244-7 242-3.500 228-3.200C216-3 204-3 204 0C204 3 218 2 217 6C215 10 176 14 156 15.500C82 18 62 14 28 15.500C13 15 7 10 6 1ZM247-6C247-9 259-9 259-5.500S247-3 247-6Z";
+function inkAway(box, right, flash) {
   const iw = $(".inkword", box), word = $(".iword", iw), pool = $(".ipool", iw), old = $(".igone", box);
   if (old) old.remove();
   if (!word || (right && !FX.ok())) return 0;
@@ -31,12 +27,12 @@ function inkAway(box, right, color) {
   w.className = "igone"; w.setAttribute("aria-hidden", "true"); w.style.color = getComputedStyle(iw).color;
   const at = `left:${a.left - b.left - box.clientLeft}px;top:${a.top - b.top - box.clientTop}px;width:${a.width}px;height:${a.height}px`;
   const falls = () => letters.map(l => `<path class="ilet" d="${l.d}"/>`).join("") + drops.map(d => `<circle class="ispl" cx="${px}" cy="${floor}" r="${d[2]}"/>`).join("");
-  // the smear lies where the pool was; the color's name in it is as large as fits
+  // the smear lies where the pool was
   const wiped = () => {
-    const d = inkSmear(6, 95 + color.length * 20);
-    return `<g transform="translate(0 ${(floor - 8).toFixed(1)})"><g class="ismear"><path class="idark" d="${d}" transform="translate(0 3.500)"/><path d="${d}"/><path class="ishine" d="M14 -8Q17 -13 32 -13.500"/></g><text class="iname" y="8.500"><tspan class="iwas" x="22">IT WAS</tspan><tspan x="84">${color}</tspan></text></g><path class="iwipe" d="${letters.map(l => l.d).join("")}"/>`;
+    return `<g transform="translate(0 ${(floor - 8).toFixed(1)})"><g class="ismear"><path class="idark" d="${inkSmear}" transform="translate(0 3.500)"/><path d="${inkSmear}"/><path class="ishine" d="M14 -8Q17 -13 32 -13.500"/></g></g><path class="iwipe" d="${letters.map(l => l.d).join("")}"/>`;
   };
   w.innerHTML = `<svg viewBox="0 0 300 ${h}" style="${at}">${right ? falls() : wiped()}</svg>`;
+  if (!right && !FX.ok()) { w.className += " still"; w.innerHTML = ""; word.style = at; w.append(word); }
   w.append(pool); iw.before(w);
   const go = (el, kf, duration, delay, easing) => FX.a(el, kf, { duration, delay, easing, fill: "both" });
   const last = e => { const off = () => w.remove(); if (e) e.finished.then(off, off); else off(); };
@@ -53,12 +49,11 @@ function inkAway(box, right, color) {
     last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 210, 65, "ease-out"));
     return 230;
   }
-  const HOLD = 480, t = ms => ms / HOLD;
-  if (!FX.ok()) { $(".iwipe", w).style.display = pool.style.display = "none"; setTimeout(() => w.remove(), HOLD); return HOLD; }
-  // the word is pressed down to the floor and pushed off to the right, over its own pool; the smear grows behind it, stands to be read, then dries from both sides
-  go($(".iwipe", w), [{ transform: `translate(6px,${low}px) skewX(-8deg) scale(1,.6)`, opacity: .9 }, { transform: `translate(60px,${drop * .7}px) skewX(-24deg) scale(1,.4)`, opacity: 1, offset: .4 }, { transform: `translate(340px,${drop * .72}px) skewX(-40deg) scale(1.1,.14)`, opacity: 1 }], 120, 0, "linear");
-  go(pool, [pose(1, 1), pose(.3, 0)], 60, 0, "linear");
-  go($(".iname", w), [{ opacity: 0 }, { opacity: 0, offset: t(50) }, { opacity: 1, offset: t(95) }, { opacity: 1, offset: t(415) }, { opacity: 0, offset: t(455) }, { opacity: 0 }], HOLD, 0, "linear");
-  last(go($(".ismear", w), [{ transform: "scale(.2,.7)", opacity: 1 }, { transform: "scale(.7,1)", opacity: 1, offset: t(50) }, { transform: "none", opacity: 1, offset: t(110) }, { transform: "none", opacity: 1, offset: t(415) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
+  const HOLD = 330, t = ms => ms / HOLD;
+  if (!FX.ok()) { setTimeout(() => w.remove(), flash); return 0; }
+  // the word stands for a blink, is pressed down to the floor and pushed off to the right, over its own pool; the smear grows behind it, then dries from both sides
+  go($(".iwipe", w), [{ transform: "none" }, { transform: "none", offset: .2 }, { transform: `translate(6px,${low}px) skewX(-8deg) scale(1,.6)`, offset: .36 }, { transform: `translate(60px,${drop * .7}px) skewX(-24deg) scale(1,.4)`, offset: .6 }, { transform: `translate(340px,${drop * .72}px) skewX(-40deg) scale(1.1,.14)` }], 160, 0, "linear");
+  go(pool, [pose(1, 1), pose(.3, 0)], 60, 40, "linear");
+  last(go($(".ismear", w), [{ transform: "scale(.15,.7)", opacity: 0 }, { transform: "scale(.15,.7)", opacity: 0, offset: t(50) }, { transform: "scale(.2,.7)", opacity: 1, offset: t(58) }, { transform: "none", opacity: 1, offset: t(140) }, { transform: "none", opacity: 1, offset: t(250) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
   return HOLD;
 }
