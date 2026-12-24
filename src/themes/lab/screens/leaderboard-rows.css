@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Leaderboard: the key under the podium that says what to play next (pages/leaderboard/next-step.js), and the look of everyone from
-   fourth place on: one white list, each with the same pawn as the players on the podium (a disc in Greek). Listed by leaderboard.css. Both themes.
+   fourth place on: plain lines, each with the same pawn as the players on the podium (a disc in Greek). Listed by leaderboard.css. Both themes.
 */
 html:root .lbstep{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:84px;margin-top:16px;padding:8px 16px 8px 12px;border-radius:var(--r);background:var(--key-bg);box-shadow:var(--key-sh);color:var(--ink);-webkit-tap-highlight-color:transparent}
 html:root .lbstep:active{transform:translateY(2px);box-shadow:none}
@@ -20,9 +20,9 @@ html:not([data-skin="greek"]) .podbox:has(+.lbgap) .catch{position:relative;bord
 html:not([data-skin="greek"]) .podbox:has(+.lbgap) .catch::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;background:#3E3E48}
 html:root:not([data-skin="greek"]) .podbox+.lbgap{padding-left:16px;box-shadow:0 2px 0 #050507}html:not([data-skin="greek"]) .lbgap .gart{display:none}
 html:root .lbgap b+small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}html:root:not([data-skin="greek"]) .lbgap b{font-size:22px;line-height:26px}
-/* fourth and on: one white list */
-html:not([data-skin="greek"]) :is(.tdrows,.lbrows){display:grid;border-radius:var(--r);background:var(--panel);overflow:hidden}
-html:not([data-skin="greek"]) :is(.tdline.me,.lbrows li.me){border-radius:0}
+/* fourth and on: you only read them, so they are plain lines on the page; only your own is a dark plate */
+html:not([data-skin="greek"]) :is(.tdrows,.lbrows){display:grid}
+html:root:not([data-skin="greek"]) :is(.tdline,.lbrows li):not(.me){padding-inline:0}html:root:not([data-skin="greek"]):not(#x) :is(.tdline,.lbrows li):not(.me)::before{inset-inline:0}
 /* the pawns */
 html:root .pwn.pwn{display:block;border-radius:0;background:none;box-shadow:none}html:root .pwn::after{content:none!important}
 html:root .pwn .pawn{--hero-acc:var(--red);display:block;width:100%;height:100%;overflow:visible}
