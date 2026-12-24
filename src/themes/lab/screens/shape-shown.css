@@ -8,7 +8,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q)[data-skin="greek"]
 :is(.ropts,.fopts):has(>.no)>button.ok.ok::after{display:none}
 /* the blocks stay graphite on a white key, white on a dark one */
 html:not([data-skin="greek"]):not([data-theme="dark"]) .ropts.ropts:has(>.no)>button.ok{--b1:#666672;--b2:#33333B;--b3:#212127;--bs:rgba(23,23,40,.35)}
-html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#m):not(#n):not(#o):not(#p):not(#q) .ropts:has(>.no)>button.ok rect{fill:#1F2A36!important}
+html[data-skin="greek"][data-scr="game"]:not([data-theme="dark"]):not(#m):not(#n):not(#o):not(#p):not(#q) .ropts:has(>.no)>button.ok .rpb{fill:#1F2A36!important}
 /* earned: Cube Fold's tray is green as well */
 .fopts:not(:has(>.no))>button.ok.ok::before{background:linear-gradient(#0E6B40,#11804B);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.25)}
 html[data-skin="greek"][data-scr="game"] .fopts:not(:has(>.no))>button.ok.ok::before{background:#266A1B;box-shadow:inset 0 3px 0 #1D4E14}

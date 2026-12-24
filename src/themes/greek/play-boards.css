@@ -42,11 +42,11 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{border-radius:var(--r)!important;font-family:"Cinzel",Georgia,serif!important;font-size:36px!important;font-weight:800!important}@media (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{font-size:28px!important}}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm:not(:disabled,.ok,.no){background:var(--key-bg)!important;color:var(--key-ink)!important;box-shadow:var(--key-sh)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),linear-gradient(var(--tile),var(--tile))!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt svg rect:not([class]){fill:#F6F2E9}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt svg .rpb{fill:#F6F2E9}
 /* a tablet or computer: the same slab, on its own */
 @media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{padding:12px!important;box-shadow:var(--disp-sh)!important;background:var(--tile)!important;border-radius:var(--r)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button{border-radius:var(--r-in)!important}}
 /* a low slab has no room for the band over its words */
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--tile)!important}}
 /* Ink: the four words as heavy and tight as Word Logic's. Rotation: the cubes of an answer are cut from the marble of the other games, also in the dark */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .inkbtns>button{font-weight:900!important;font-size:min(28px,7vw)!important;letter-spacing:0!important}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ropts>button:not(.ok,.no) rect{fill:#F2EDE2}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ropts>button:not(.ok,.no) .rpb{fill:#F2EDE2}

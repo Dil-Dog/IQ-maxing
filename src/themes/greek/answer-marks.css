@@ -13,4 +13,4 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has
 /* in the dark the two marks are bright, so their words are dark */
 html[data-skin="greek"][data-theme="dark"]:not(#x) .rtag.bad{color:#0E1826}
 /* Rotation: an answer the game shows you keeps its own dark cubes; only one you found turns white on green */
-html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .ropts:has(>.no)>button.ok rect{fill:var(--key-ink)}
+html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .ropts:has(>.no)>button.ok .rpb{fill:var(--key-ink)}

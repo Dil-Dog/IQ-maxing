@@ -7,7 +7,7 @@
 .opts button.no{border-color:var(--bad);background:var(--bad-soft)}
 .sch button.bad{background:var(--bad-soft);border-color:var(--bad)}
 .vopts button.no,.ropts button.no,.fopts button.no{border-color:var(--bad);background:var(--bad-soft)}
-.ropts button.no rect{fill:var(--bad)}
+.ropts button.no .rpb{fill:var(--bad)}
 html:root .cpad button.flash-bad{background:var(--bad)!important;color:#fff}
 html:not([data-skin="greek"])[data-theme="dark"] .rtag.bad{background:#C4222A}
 .pips i.no{background:var(--bad)}
