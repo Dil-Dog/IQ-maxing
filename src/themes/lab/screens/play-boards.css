@@ -25,7 +25,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts{width:100%;flex:non
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button{aspect-ratio:auto;height:clamp(120px,21.5dvh,182px);border:2px solid transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{width:auto;height:84%;aspect-ratio:1}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button.no{border-color:var(--bad)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtag{font-size:11px}
 /* Cube Fold */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts{order:1;width:100%;gap:8px;flex:none}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{aspect-ratio:auto;height:clamp(120px,20.6dvh,176px);border:2px solid transparent;padding:6px}

@@ -4,7 +4,7 @@
 /* ---------- Symbol Code (coding) ---------- */
 const CODE_GL = [
   `<circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="2.6" class="f"/>`, `<path d="M20 7L33 31H7z"/>`, `<path d="M20 7v26M7 20h26"/>`,
-  `<path d="M6 24c5-10 9-10 14 0s9 10 14 0"/>`, `<path d="M8 28L20 12l12 16"/>`, `<rect x="8" y="8" width="24" height="24"/><path d="M8 32L32 8"/>`,
+  `<path d="M7 24c4.600-10 8.400-10 13 0s8.400 10 13 0"/>`, `<path d="M8 28L20 12l12 16"/>`, `<rect x="8" y="8" width="24" height="24"/><path d="M8 32L32 8"/>`,
   `<path d="M9 8h22L9 32h22z"/>`, `<path d="M9 9v10a11 11 0 0 0 22 0V9"/>`, `<path d="M20 8v24M10 32h20M12 16h16"/>`,
 ];
 const codeSVG = k => `<svg viewBox="4 4 32 32" aria-hidden="true">${CODE_GL[k]}</svg>`;

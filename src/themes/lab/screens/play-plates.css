@@ -7,8 +7,6 @@
 /* ---- the question, on the plate's top edge ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage [data-ask]{position:relative}
 html.lay-d[data-scr="game"]:not([data-x]) .stage [data-ask]::before{content:attr(data-ask);position:absolute;top:var(--sy);left:var(--sx);right:var(--sx);height:var(--voice);box-sizing:border-box;padding:0 88px 0 14px;display:flex!important;align-items:center;justify-content:flex-start;text-align:left;text-wrap:balance;font:500 17px/22px var(--f-body);font-variation-settings:normal;letter-spacing:0;text-transform:none;color:#EDEDF1;background:var(--say-bg);border:0;border-radius:7px 7px 0 0;box-shadow:var(--say-sh);inset-block-end:auto}html[data-skin="greek"][data-scr="game"] .stage [data-ask]::before{border-radius:0!important}
-/* the tag under an answered shape gets its own space */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts .spin{transition:scale .2s,translate .2s}html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .ropts button:has(.rtag) .spin{scale:.8;translate:0 -9%}
 /* ---- Ink: one word needs less plate; the four answers take the room ---- */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.inkbtns button{height:clamp(80px,17.5dvh,156px);font-size:22px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts button .vw{font-size:24px}

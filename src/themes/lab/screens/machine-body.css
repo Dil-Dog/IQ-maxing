@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Speed games in the Lab look: each is a small machine. A moving part runs out of the housing to both edges of the phone.
-   Quick Math is the still one: an aluminium body, everything inside it. Symbol Code: a graphite body, a belt running through it.
+   Speed games in the Lab look: each is a small machine. Everything that moves stays inside its body.
+   Quick Math: an aluminium body. Symbol Code: a graphite body, a belt running in it.
    Number Hunt: a tally counter, its drum behind a window, the axle ending in a knob on either side. Ink's glass is in ink-word.css.
    Greek has its own materials (themes/greek/play-vase.css). Listed by number-rail.css.
 */
@@ -17,18 +17,17 @@ html:not([data-skin="greek"]) .mbox>.sum>em{color:var(--mc-ink)}
 /* where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
    its room belongs to the numbers. The newest lands on the right, in green; older ones move left, and one that does not fit whole is not shown */
 .mtrail{display:none}
-@media (max-width:699px){html:not([data-skin="greek"]) .cboard{--mc-out:calc(50% - 50vw)!important}}
 @media (max-width:699px) and (min-height:741px){
-html .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
+html .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:14px 6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
 html[data-skin="greek"] .mbox>.mtrail:not(:empty){background:rgba(255,255,255,.1);box-shadow:none}
 .mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:linear-gradient(#46464F,#383841);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #1F1F24;color:#E4E4EA;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
 .mtrail i svg{width:11px;height:11px;color:#4AD494}.mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230;color:#FFF}.mtrail i:first-child svg{color:#FFF}
 html[data-skin="greek"] .mtrail i{background:#4A5C6E;box-shadow:0 4px 0 #2E1910;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mbox)>.kpad button{height:clamp(44px,calc((100dvh - 500px)/5.4),66px)!important}
 }
-/* ---- Symbol Code: the belt comes in on the right and leaves on the left ---- */
-html:not([data-skin="greek"]) .cboard{--mc-out:calc(0px - var(--px));margin-bottom:6px!important}
-html:not([data-skin="greek"]) .cboard>.cstrip::before{left:var(--mc-out);right:var(--mc-out);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.6),inset 34px 0 26px -12px rgba(0,0,0,.7),inset -34px 0 26px -12px rgba(0,0,0,.7),0 4px 0 #0A0A0C,0 7px 7px rgba(0,0,0,.45)}
+/* ---- Symbol Code: the belt runs in a slot in the body, dark at both ends, so the cards on it stand out ---- */
+html:not([data-skin="greek"]) .cboard{margin-bottom:6px!important}
+html:not([data-skin="greek"]) .cboard>.cstrip::before{box-shadow:inset 0 4px 5px rgba(0,0,0,.75),inset 14px 0 14px -8px #000,inset -14px 0 14px -8px #000,0 1px 0 rgba(255,255,255,.2)}
 /* ---- Number Hunt: the tally counter ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.cue:has(~.sch){position:relative;margin:0 0 6px;background:var(--mc-alu);box-shadow:var(--mc-alu-sh)}
@@ -50,15 +49,13 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stag
 html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#9A9AA6}
 }
 /* a low counter has no dark window behind the last words */
-@container (max-height:139px){html[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not([data-theme="dark"]):not(#m) .stage>.cue.good:has(~.sch) .cin>b{color:#0E6B40}}
+@container (max-height:139px){html[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not([data-theme="dark"]):not(#m) .stage>.cue.good:has(~.sch) .cin>b{color:#0E6B40!important}}
 /* a low counter: the words, the drum in its window and the ticks side by side */
 @container (max-height:139px){
 html:not([data-skin="greek"]) .cue:has(~.sch) .cin::before{display:none}
 html:not([data-skin="greek"]) .cue.drum:has(~.sch) .cin.cin b{height:calc(100% - 14px)!important;padding:0 14px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
 html:not([data-skin="greek"]) .cue.drum:has(~.sch) .cin b::before{left:0;right:0}
 }
-/* the moving parts leave the housing: nothing cuts them off before the edge of the phone */
-@media (max-width:699px){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.qbox.cboard{overflow:visible}}
 /* the run counter clear of the housing's edge */
 @media (max-width:699px) and (max-height:740px){html:not([data-skin="greek"]) .mbox>.combo{margin-top:3px}}
 @media (min-height:741px){html:not([data-skin="greek"]) .mbox>.combo{margin-top:3px}}
