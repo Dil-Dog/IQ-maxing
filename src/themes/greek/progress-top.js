@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: the top of Progress. The scene from edge to edge with the days this week on its sky, the answer to "am I getting
    better?" cut into a marble tablet under it, then the six skills as one colonnade: a score on
-   each column, and its height is that score against your own usual one. The rest comes on a tap. The words come from Lab's page
+   each column, and its height is that score against your own usual one; a column that clearly moved carries by how much on its capital. The rest comes on a tap. The words come from Lab's page
    (pages/progress/answer.js), so both looks say the same things. The totals move down to Activity. Looks: progress-top.css.
    A part of greek.js, which lists it.
 */
@@ -19,7 +19,10 @@
     const k = a.getAttribute("href").replace("#prog-", ""), r = skillLead(rs.filter(r => r.g.cat === k)), em = a.querySelector("em"), skill = CATS.find(c => c.k === k).name; if (!em) return;
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; high[k] = null; told[k] = `<b>${skill}</b><span>Not played yet</span>`; return; }
     const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val, side = band ? vdLean(r) : 0;
-    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? "Usual" : r.need ? plural(r.need, "more round") : "Rating";
+    // a column that moved carries the size of the change on its capital, "+20" or "−3.5s" (the gain of Lab's lanes, laneGain); the word under it says which way that is
+    const gain = band && /^(up|down)$/.test(r.v) ? laneGain(g, r) : "", pairs = g.id === "pairs", less = /faster|fewer/.test(gain), more = /slower|more$/.test(gain), size = gain && (less ? "−" : more ? "+" : "") + gain.split(" ")[0];
+    if (size) a.dataset.gain = size;
+    const word = r.v === "up" ? trArw(true) + (less ? pairs ? "Fewer" : "Faster" : "Up") : r.v === "down" ? trArw(false) + (more ? pairs ? "More" : "Slower" : "Down") : band ? "Usual" : r.need ? plural(r.need, "more round") : "Rating";
     em.className = r.v === "up" || r.v === "down" ? r.v : "nil"; em.innerHTML = word;
     high[k] = band ? tall(r) : null; a.dataset.score = score;
     told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
@@ -42,6 +45,7 @@
     row.querySelectorAll(".psk").forEach(a => {
       const c = a.querySelector(".gkcol"), k = a.getAttribute("href").replace("#prog-", ""), t = c && c.querySelector("small"); if (!t) return;
       t.textContent = a.dataset.score || ""; c.removeAttribute("aria-label"); c.classList.toggle("stump", high[k] == null); c.style.setProperty("--f", high[k] ?? 0);
+      if (a.dataset.gain) { c.classList.add("told"); t.insertAdjacentHTML("afterend", `<u class="gkgain">${a.dataset.gain}</u>`); }
     });
   }
   function top() {
@@ -53,7 +57,7 @@
     fig.insertAdjacentHTML("beforeend", `<figcaption class="gkdays"><p><b>${n}</b><i>/</i><span>7</span></p><small>days this week</small></figcaption>`);
     if (!played) { prog.classList.add("gknew"); return; }
     const [head, text] = answerText(rs);
-    fig.insertAdjacentHTML("afterend", `<div class="gktablet"><h3>${head}</h3><p>${text}</p></div>`);
+    fig.insertAdjacentHTML("afterend", `<div class="gktablet"><h3 style="--n:${head.replace(/<br>/, "").length}">${head}</h3><p>${text}</p></div>`);
     const row = prog.querySelector(".pskills"), cols = [...prog.querySelectorAll(".psk")], title = row.previousElementSibling;
     cols.forEach(a => { a.setAttribute("role", "button"); a.setAttribute("aria-expanded", false); underColumn(a, rs); });
     plaque(row);
