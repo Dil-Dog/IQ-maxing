@@ -26,6 +26,8 @@ html[data-skin="greek"][data-scr="game"] .crwon .cell.seated .cast::after{conten
 /* ---- the words, and the count beside the clock ---- */
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.crowns,.trail))>.lgline.good .cin.cin.cin>b:not(#u){color:#8CDB78}
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage .rules.rules.rules i.on{--rc:#8CDB78}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage>.status.good:not(.gsay) b:not(#u){color:#2F7A22!important}html[data-skin="greek"]:is([data-theme="dark"],[data-room])[data-scr="game"]:not(#x):not(#y) .stage>.status.good:not(.gsay) b:not(#u){color:#8CDB78!important}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage :is(.cue.good .cin b,#ns.good){color:#8CDB78}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage #nm#nm.ok{background:#2F7A22!important}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage>.pgrid button.miss.miss.miss{box-shadow:0 0 0 3px var(--glaze),0 0 0 7px #8CDB78!important}
 html[data-skin="greek"] .sdsay.all.all b{color:#8CDB78}
 html[data-skin="greek"] .vp.up .wlk>i::before,html[data-skin="greek"] .vp.up .wlk>i::after{background:#7ED957!important}

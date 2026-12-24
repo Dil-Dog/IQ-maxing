@@ -7,6 +7,8 @@ html[data-skin][data-theme="dark"]:not(#x){--c-bg:#0E1826;--c-panel:#16222F;--c-
 html[data-skin]:not(#x){--bg:var(--c-bg);--panel:var(--c-panel);--panel2:var(--c-panel2);--ink:var(--c-ink);--muted:var(--c-muted);--dim:var(--c-muted);--line:var(--c-line);--red:var(--c-acc);--red-rgb:var(--c-acc-rgb);--red-hi:var(--c-acc);--track:var(--c-line);
  --plate1:var(--c-tile);--plate2:var(--c-tile);--plate-ink:var(--c-tile-ink);--key1:var(--c-tile);--key2:var(--c-tile);--key-edge:var(--c-edge);--key-ink:var(--c-tile-ink);
  --sq-l:#EDE8DC;--sq-d:#A9B6C2;--tint:transparent}
+/* right is the green of the hills, never Lab's bluish one */
+html[data-skin="greek"]:not(#x){--good:#2F7A22;--good-soft:rgba(47,122,34,.12)}html[data-skin="greek"][data-theme="dark"]:not(#x){--good:#6CC94C;--good-soft:rgba(108,201,76,.16)}
 html[data-skin]:not(#x) body{background:var(--c-bg)!important}
 /* the way back is never the thing to do now: slate on every page (black glaze in a game, play.css) */
 html[data-skin]:not(#x):not(#y) .gbar .back{width:44px!important;height:44px!important;background:var(--c-tile)!important;box-shadow:0 3px 0 var(--c-edge)!important}
