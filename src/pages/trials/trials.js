@@ -42,8 +42,8 @@
   /* ---- the trial run ---- */
   const median = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   // the score that clears this round, in the game's own words: "reach 32 pts", "0:42 or faster". N-Back's level and accuracy don't make one number
-  function toReach(g) {
-    if (g.rank) return ""; const med = median(((S().stats[statKey(g.id, modeOf(g))] || {}).hist || []).map(h => h[1])); if (med == null) return "any score clears it";
+  function toReach(g, key = statKey(g.id, modeOf(g))) {
+    if (g.rank) return ""; const med = median(((S().stats[key] || {}).hist || []).map(h => h[1])); if (med == null) return "any score clears it";
     const whole = g.id !== "schulte"; return g.dir === "lo" ? `${g.fmt(whole ? Math.floor(med) : med)} or faster` : `reach ${g.fmt(whole ? Math.ceil(med) : med)}`;
   }
   // Mate Finder always runs as Puzzle Rush in a trial (as in Today's Six): a Rated puzzle is a rating change, not a round
@@ -134,7 +134,8 @@
     // blank until the trial is cleared; before it opens a skill's rim fills on the way to its first rounds
     // open: the six skills in the order drawn for the next attempt, the first round's game by name
     const steps = open && !done ? drawOrder().map(id => P.skills.find(k => k.c.k === gameById(id).cat)) : P.skills;
-    const six = trialPath(steps.map((k, i) => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? i ? {} : { cls: "first", name: `<i>First round</i>${gameById(drawn[0]).name}` } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg());
+    const g1 = open && !done && gameById(drawn[0]), aim = g1 && toReach(g1, keyFor(g1)); // what its first round asks for
+    const six = trialPath(steps.map((k, i) => ({ icon: catIco(k.c.k), name: k.c.name, ...(done ? { cls: "ok" } : open ? i ? {} : { cls: "first", obj: drawn[0], name: `<i>First round</i>${gameById(drawn[0]).name}${aim ? `<i class="aim">${aim}</i>` : ""}` } : k.lvl >= GOAL.lvl ? { cls: "ok" } : { f: k.r / (GOAL.per * GOAL.lvl) }) })), templeSvg());
     const wins = done && trialRounds(done), step = !open && !done && gapStep(P.skills, P.total, GOAL);
     const body = done ? `<p class="tsay">Cleared ${fmtDate(done)}. Six skills in a row, every round at your usual score or better.</p>
         ${wins ? `<ul class="wins">${wins.map(w => `<li>${gameIco(w.g.id, "gico")}<b>${tileFmt(w.g, w.v)}</b><span>${w.g.name}</span></li>`).join("")}</ul>` : six}

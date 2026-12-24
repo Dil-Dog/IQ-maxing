@@ -20,12 +20,15 @@ html:not([data-skin="greek"]) .trc .tpath.summit~*,html:not([data-skin="greek"])
 html:not([data-skin="greek"]) .trc .tpath.summit+*{margin-top:16px}
 html:not([data-skin="greek"]) .trc .pv{z-index:3;border-top:0}
 html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(34,28,22,.92),rgba(34,28,22,.92)),var(--block) 0 0/100% auto}
-/* the first round of the next attempt: its name on the plaster, a line down to its medal */
-html:not([data-skin="greek"]) .tpath.summit li.first small{left:0;bottom:calc(100% + 58*var(--u));font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 98;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
+/* the first round of the next attempt: the game's own thing stands on the accent step in place of a medal, with its name and the score to reach right over it on the plaster */
+.fobj{display:none}html:not([data-skin="greek"]) .tpath.summit li.first .coin{visibility:hidden}
+html:not([data-skin="greek"]) .tpath.summit .fobj{--hero-acc:var(--acc);display:block;position:absolute;left:calc(50% + 1*var(--u));bottom:calc(-7*var(--u));translate:-50% 0;filter:drop-shadow(0 calc(3*var(--u)) calc(2*var(--u)) rgba(40,10,6,.45)) drop-shadow(0 -.6px 0 rgba(255,240,220,.5))}
+html:not([data-skin="greek"]) .tpath.summit .fobj .gart{width:calc(var(--tw)*1.4*var(--u));height:calc(var(--th)*1.4*var(--u))}
+html:not([data-skin="greek"]) .tpath.summit li.first small{left:0;bottom:calc(100% + 34*var(--u));font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 98;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
 /* a name of two words stands on two lines, clear of the medals up the stair */
 html:root .tpath.summit li.first small{width:min-content;white-space:normal}
 html:root .tpath li.first small i{display:block;white-space:nowrap;font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none}
-html:not([data-skin="greek"]) .tpath.summit li.first::before{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 3*var(--u));width:2px;height:calc(51*var(--u));border-radius:1px;background:var(--acc)}
+html[data-skin="greek"] .tpath .aim{display:none!important}
 @media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap.closed img{top:-12px}}
 /* the meter between the fingers stands at the fingertips, however low the picture is cut (a margin in % counts the picture's width) */
 html:not([data-skin="greek"]) .trc .gap .gm{top:0;margin-top:calc(11.5% + var(--hands,0px))}
