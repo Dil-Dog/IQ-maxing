@@ -13,11 +13,21 @@ G({
     const greek = document.documentElement.dataset.skin === "greek", GRIPS = greek ? "" : `<i class="qmgrip"><u></u></i><i class="qmgrip r"><u></u></i>`;
     stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox ontray"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp">${GRIPS}</div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div>${GRIPS}</div><div class="mtrail" id="mr" aria-hidden="true"></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kform keytray"><div class="kpad" id="mkp"></div><div class="row qmskip"><button class="btn" id="mk">Skip</button></div></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // Lab: a face leaves the answer drum over the top (green: your right answer; red and struck through: a wrong one, which stands a moment longer), the next one is already behind it. Typing takes it away at once
-    const turn = (v, cls) => {
-      if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface " + cls; lock.innerHTML = `<u>${v}</u>${cls === "no" ? '<i class="qmcut"></i>' : ""}`; mv.parentNode.appendChild(lock);
-      const l = lock, off = () => l.remove(), ok = cls === "ok", rest = ok ? .42 : .64, o = { duration: ok ? 290 : 440, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
-      $$(".qmgrip>u", mv.parentNode).forEach(g => FX.a(g, [{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-30px)" }], o));
+    // Lab: your right answer leaves the answer drum over the top, green; the next one is already behind it. Typing takes it away at once
+    const grip = o => $$(".qmgrip>u", mv.parentNode).forEach(g => FX.a(g, [{ transform: "none" }, { transform: "none", offset: o.rest }, { transform: "translateY(-30px)" }], o));
+    const turn = v => {
+      if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface ok"; lock.innerHTML = `<u>${v}</u>`; mv.parentNode.appendChild(lock);
+      const l = lock, off = () => l.remove(), rest = .42, o = { rest, duration: 290, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
+      grip(o);
+    };
+    // a miss: your number is struck through where you typed it, then draws back, small, beside the right one that rolls in: you see both at once, and the line above says the sum
+    const missed = said => {
+      if (lock) lock.remove(); mv.className = "aslot shown"; mv.innerHTML = `<s class="qmine">${said}</s><b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */
+      const s = mv.firstChild, size = parseFloat(getComputedStyle(mv).fontSize), w = mv.getBoundingClientRect(), room = w.width - parseFloat(getComputedStyle(mv).paddingLeft) - 32, need = mv.lastChild.getBoundingClientRect().right - s.getBoundingClientRect().left;
+      if (need > room) mv.style.fontSize = size * room / need + "px"; // two long numbers: both a little smaller
+      const a = s.getBoundingClientRect(), o = { rest: .3, duration: 340, easing: "cubic-bezier(.3,.7,.3,1)" }; if (!a.width) return;
+      const big = `translate(${w.left + w.width / 2 - a.left - a.width / 2}px,${w.top + w.height / 2 - a.top - a.height / 2}px) scale(${Math.min(size / parseFloat(getComputedStyle(s).fontSize), w.width * .9 / a.width)})`;
+      FX.a(s, [{ transform: big }, { transform: big, offset: o.rest }, { transform: "none" }], o); FX.a(mv.lastChild, [{ transform: "translateY(150%)" }, { transform: "translateY(150%)", offset: .42 }, { transform: "none" }], o); grip(o);
     };
     // Greek, on a low phone: the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
@@ -47,14 +57,12 @@ G({
       if (op === "−") { a = rnd(5, big + 10); b = rnd(1, a); ans = a - b; }
       if (op === "×") { a = rnd(2, 6 + L * 2); b = rnd(2, 12); ans = a * b; }
       if (op === "÷") { b = rnd(2, 6 + L); ans = rnd(2, 12); a = b * ans; }
-      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
+      cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
-      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans, "ok"); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
+      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        mv.className = "aslot shown"; mv.innerHTML = `<b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */ const said = ma.value.replace(/\D/g, ""); sayVerdict(mq, false, `You typed ${said}`); // while the struck number stands; once the drum has turned to the answer, the line says the whole sum
-        ctx.t(() => { if (mWait) sayVerdict(mq, false, "Not quite", `${cur.t} = ${cur.ans}`); }, 400);
-        if (!greek) { turn(said, "no"); FX.a($(".mans", mv), [{ transform: "translateY(110%)" }, { transform: "translateY(110%)", offset: .64 }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(.4,0,.3,1)" }); } else FX.a($(".mans", mv), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
+        sayVerdict(mq, false, "Not quite", `${cur.t} = ${cur.ans}`); missed(ma.value.replace(/\D/g, ""));
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

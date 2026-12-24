@@ -2,13 +2,13 @@
    Quick Math in the Lab look: two drums, one over the other, wider than the machine (math-machine.css), so that their ribbed wheels stick out on both sides.
    The upper one has three rings: number, sign, number; the lower one "=" and the ring that takes what you type. A right answer turns both on
    (roll() and turn() in pages/games/quick-math.js). Light falls on them from above, so they are darker where they turn away.
-   .mpast: the sum that is leaving; .qmface: the answer that is leaving, green when it was right. In Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
+   .mpast: the sum that is leaving; .qmface: the right answer that is leaving, green. .qmine: your wrong one. In Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
 */
 /* --m: digits in the longer number; three must fit their ring */
 .qbox.mbox>.sum{overflow:hidden;font-size:min(var(--s),(min(100vw,520px) - 134px)/2/(var(--m,2)*.76))}
 .qbox.mbox>.sum>:is(span,em){grid-row:1}.qbox.mbox>.sum>span:nth-of-type(odd){grid-column:1}.qbox.mbox>.sum>em{grid-column:2}.qbox.mbox>.sum>span:nth-of-type(even){grid-column:3}
 html:not([data-skin="greek"]) .mbox{--kn:19px;--sign:58px;--ring:#F4F4F7;--rsh:linear-gradient(rgba(10,10,20,.74),rgba(10,10,20,.26) 11%,rgba(10,10,20,.05) 25%,rgba(10,10,20,0) 38% 58%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.8))}
-html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#CACACF}html[data-theme="dark"]:not([data-skin="greek"]) .mbox .qmface{--bad:#C4161E}
+html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#DEDEE3}
 html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){overflow:hidden;gap:0 3px;margin:0 calc(-6px - var(--px));padding:0 calc(var(--kn) + 3px);border-radius:7px;background:#08080A}
 /* the two drums run on one axle, one right under the other: one opening in the body, not two */
 html:not([data-skin="greek"]) .qbox.mbox>.sum{border-radius:7px 7px 0 0}html:not([data-skin="greek"]) .qbox.mbox>.ansl{border-radius:0 0 7px 7px;box-shadow:0 -3px 0 #08080A,0 7px 7px -3px rgba(0,0,0,.6)}
@@ -30,8 +30,13 @@ html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
-html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.no{color:var(--bad)}
-.qmcut{position:absolute;left:50%;top:50%;width:min(74%,2.5em);height:.1em;border-radius:.05em;background:var(--bad);box-shadow:0 0 0 3px var(--ring);transform:translate(-50%,-50%)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
+/* after a miss (both looks): what you typed, small and struck through, beside the right answer */
+html[data-scr="game"] .stage .mbox>.say.no.no{--wy:28px;--wyl:32px;color:#FFF!important}html[data-skin="greek"][data-scr="game"] .stage .mbox>.say.no.no{color:var(--say-ink)!important}
+@media (max-height:740px){html[data-scr="game"] .stage .mbox>.say.no.no{--wy:24px;--wyl:27px}}.mbox>.combo>b{z-index:1}
+html[data-skin="greek"] .ansl>.aslot.shown{padding-left:64px}
+.aslot.shown{gap:.26em;--qm-no:#C4161E}.qmine{flex:none;position:relative;font-size:.5em;text-decoration:none;color:var(--qm-no)}.aslot:has(.qmine) .mans{font-size:.92em}
+.qmine::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--qm-no);transform:rotate(-14deg);box-shadow:0 0 0 .035em var(--ring,var(--wx-lo))}html[data-skin="greek"] .aslot.shown{--qm-no:#8E1B12}html[data-skin="greek"][data-theme="dark"] .aslot.shown{--qm-no:#6E0F08}
 /* told, not earned: the ring as it is, in a green outline */
 html:not([data-skin="greek"]) .stage .qbox.mbox>.ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 5px #1FA465}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
