@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Results: this round against your usual and your best, on the same drawing as a skill page's (round-trace.js): your last 20 rounds as one calm line that fades in from the left, your usual range a band behind it,
-   your best a level line, and this round the one accent stroke at the end, up or down from where you were, with the dot on it. Each point of the line is five rounds without their best and worst; the last is this round itself.
+   your best a level line, and this round the one accent stroke at the end, up or down from where you were, with the metal bead on it. Each point of the line is five rounds without their best and worst; the last is this round itself.
    Better is always up, also where less is better; there it says so. Heights are places on a scale, not lengths, so the scale may begin where your scores begin.
    After a new best the ground between the old best and this round is green, with the gain beside it.
    The words stand at the left end, each on the line or band it names. A part of results-page.js, which lists it. The look: themes/lab/screens/results-range.css, Greek themes/greek/results.css.
@@ -20,7 +20,7 @@ function usualStrip(g, past, now, { a, b, old, gain, best, na, nb }) {
   let t = has ? Math.min(Y(a), Y(b)) : 0, u = has ? Math.max(Y(a), Y(b)) : 9; if (u - t < 14) { const c = (t + u) / 2; t = c - 7; u = c + 7; } // a range of one score still shows
   const bare = v => String(g.fmt(v)).replace(/ [a-z]+$/, "").replace(" · ", " "), lvl = has && g.id === "nback" && na.split(" ")[0] === nb.split(" ")[0] && na.split(" ")[0], cut = v => lvl ? v.split(" ")[1] : v, range = !has ? "" : na === nb ? cut(na) : `${cut(na).replace("%", "")}–${cut(nb)}`;
   const [, big, unit] = (gain || "").match(/^(\S+)(.*)$/) || ["", "New", ""]; // "−1.8 sec": the number big, its unit small after it
-  const words = [[has && Math.abs(line - t) < 14 ? t - 13 : line, beat ? "" : `<b>best</b> <span class="rswn">${bare(top)}</span>`, "rsw1"], [(t + u) / 2, has && `<b>usual${lvl ? `<i class="rslv">, ${lvl}</i>` : ""}</b> <span class="rswn">${range}</span>`, "rsw2"]].filter(w => w[1]);
+  const words = [[has && Math.abs(line - t) < 14 ? Math.max(12, t - 13) : line, beat ? "" : `<b>best</b> <span class="rswn">${bare(top)}</span>`, "rsw1"], [(t + u) / 2, has && `<b>usual${lvl ? `<i class="rslv">, ${lvl}</i>` : ""}</b> <span class="rswn">${range}</span>`, "rsw2"]].filter(w => w[1]);
   const at = stripSpread(beat ? [Math.max(20, (end + line) / 2), ...words.map(w => w[0])] : words.map(w => w[0]), [beat ? 32 : 24]), say = words.map((w, i) => [at[i + (beat ? 1 : 0)], w[1], w[2]]);
   const pts = mids.map((v, i) => [n === 1 ? STRIP_NOW : i / (n - 1) * STRIP_NOW, Y(v)]).concat([[100, end]]);
   return `<div class="urng rstrip${beat ? " rsup" : " rsord"}${Math.max(range.length, bare(top).length) > 6 ? " rswide" : ""}" role="img" aria-label="${has ? `Your usual range is ${na} to ${nb}. ` : ""}${beat ? "Your old best" : "Your best"} is ${g.fmt(top)}. This round: ${g.fmt(now)}.">

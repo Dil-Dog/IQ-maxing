@@ -21,6 +21,8 @@ html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long
 html:root .rows.sk .skrow.traced .grow.big{height:56px;align-items:flex-start;padding-top:6px}
 html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.sk:not(.n2) .skrow .gart{width:118px;height:104px;margin-left:-2px}html:root .rows.sk .skrow.traced .gart{margin-top:-2px}
 html:not([data-skin="greek"]) .skrow{--band:#D9D9E0}html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4F4F5B;--tr5:var(--red-hi)}
+/* the tall card has room for a fact on two lines */
+html:root .skrow.moved .grow.big .gn small:has(.skw){white-space:normal;line-height:18px;text-wrap:balance}
 /* the verdict in a word, then the best */
 html:root .grow.big .gn .skw.skw{font:400 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}html:root .grow.big .skb{margin-left:8px}
 html:root .skrow.moved{padding-bottom:10px}
@@ -38,7 +40,7 @@ html:root .grow.big em svg{width:9px;height:9px}
 html:root .grow.big .gv b{font-size:30px;font-variation-settings:"wdth" 118}
 html:root .grow.big .gv.new b{font-size:17px}
 /* the line of a game told short: the same drawing, low, with only the name and value of the band */
-html:root .sktr.small{height:42px;margin:3px 16px 5px 142px;padding:0}
+html:root .sktr.small{height:40px;margin:5px 16px 7px 142px;padding:0}
 html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt .ln{stroke-width:1.75}html:root .sktr.small .mvt .l5{stroke-width:3}html:root .sktr.small .mvt .un{width:10px;height:10px;margin-top:-5px;right:-5px}
 /* the first game's line */
 html:root .sktr{display:block;height:76px;padding:6px 16px 18px;box-sizing:content-box}

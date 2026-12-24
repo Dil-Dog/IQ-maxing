@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   After an answer: a round red cross or green tick, and beside it the reason, large, in the place where the question stood. The same line in every
+   After an answer: the reason, large (a green tick before it when you were right; when not, the cross is on the key you pressed: answer-keys.css), in the place where the question stood. The same line in every
    question game: same place, size and form (written by sayVerdict() in pages/games/question-box.js). A long reason takes two lines and nothing under it moves.
    A game whose thing is no strip gives the line its own place: Series in the shackle (centered), Unscramble over the letters. Colors: the strip's own ink. Both looks. Listed by play.css.
 */
@@ -13,8 +13,8 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say>.ans-why{min-width
 @media (max-width:699px) and (min-height:741px){html .say.wy1{--wy:25px;--wyl:28px;--wym:30px}}@media (max-width:699px) and (min-height:621px) and (max-height:740px){html .say.wy1{--wy:22px;--wyl:25px}}
 /* while you read it the rest steps back: the keys that had no part in the answer grow pale (a reason is there when .ans-why has its hidden verdict) */
 .stage :is(.opts,.ropts,.fopts)>button,.stage .kform .kpad{transition:opacity .2s}
-html .stage:has(.ans-why>u) :is(.opts,.ropts,.fopts)>button:not(.ok,.no,.rvl){opacity:.42}
-html .stage:has(.ans-why>u) .kform .kpad{opacity:.5}
+html .stage:has(.ans-why>u) :is(.opts,.ropts,.fopts)>button:not(.ok,.no,.rvl){opacity:.58}
+html .stage:has(.ans-why>u) .kform .kpad{opacity:.58}
 /* the verdict in words is for a screen reader: the mark says it to the eye */
 .ans-why>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a second, quiet line: what you typed */
@@ -25,6 +25,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:i
 html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage :is(.qbox:has(>.fnet)>.say.say,.rtgt .rdeg.say.say){padding-left:0}
 /* Series: in the shackle, in the middle */
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:is(.ok,.no){justify-content:center;gap:8px;left:calc(var(--slx) + var(--slw) + 8px);right:calc(var(--slx) + var(--slw) + 6px)}
+html .slk-bow>.say.no>.ans-why{text-align:center}
 html .slk-bow{--wy:20px;--wyl:22px;--wym:24px}
 @media (max-height:740px){html{--wy:19px;--wyl:21px;--wym:24px}}
 @media (max-height:620px){html{--wy:17px;--wyl:19px;--wym:22px}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say:is(.ok,.no){gap:8px}}
