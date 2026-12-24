@@ -17,11 +17,11 @@ G({
     const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage), lamps = roundLamps(stage);
     function tile(t) {
       // as large as the tile allows, and the same clear space between any two: each shape is measured by how wide it is drawn, outline included
-      const n = t.count, k = { circle: 1.84, square: 1.64, triangle: 1.87, diamond: 2.1, hexagon: 1.96, star: 2 }[t.shape];
-      const r = n === 1 ? 35 : Math.min(n === 2 ? 24 : 18, 50 / (k + 0.27)), step = r * (k + 0.27) + 6, h = step * 0.45, line = n === 1 ? 7 : 5.5;
+      const n = t.count, [k, e] = { circle: [1.84, 1.84], square: [1.64, 1.64], triangle: [1.87, 1.62], diamond: [2.1, 2.1], hexagon: [1.96, 1.7], star: [2, 1.95] }[t.shape], w = k + 0.27; // how wide and how high it is drawn, for a radius of 1
+      const r = n === 1 ? 37 : n === 2 ? Math.min(25.5, 53.5 / w) : Math.min(19.5, 73 / (0.9 * w + e)), step = r * w + (n === 3 ? 4 : 6), h = step * 0.45, line = n === 1 ? 9 : 7;
       // two side by side; three stand one over two
-      const at = n === 1 ? [[59, 46]] : n === 2 ? [[59 - step / 2, 46], [59 + step / 2, 46]] : [[59, 46 - h], [59 - step / 2, 46 + h], [59 + step / 2, 46 + h]];
-      return `<svg viewBox="0 0 118 92">${at.map(([x, y]) => mxInlay(t.shape, x, y, r, COLORS[t.color], t.fill, line)).join("")}</svg>`;
+      const at = n === 1 ? [[61, 41]] : n === 2 ? [[61 - step / 2, 41], [61 + step / 2, 41]] : [[61, 41 - h], [61 - step / 2, 41 + h], [61 + step / 2, 41 + h]];
+      return `<svg viewBox="0 0 122 84">${at.map(([x, y]) => mxInlay(t.shape, x, y, r, COLORS[t.color], t.fill, line)).join("")}</svg>`;
     }
     function make(level) {
       const attrs = ["shape", "count", "color", "fill"];
@@ -86,7 +86,7 @@ G({
         if (ok) mxSeat(); mxDrop(t, from); drawRule(xm, cur);
       };
       SFX.p(ok ? "matrix.ok" : "matrix.no");
-      if (ok) { seat(); floatPts(b, "+1"); } else { answerTab(b, missName(mine, cur.ans), "bad"); mxMiss(xm, b, ctx.t, seat); }
+      if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.toggle("mxtwo", !miss.startsWith("Wrong")); mxMiss(xm, b, ctx.t, seat); }
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
       ctx.t(next, ok ? 2300 : 3700);

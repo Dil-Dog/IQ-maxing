@@ -1,21 +1,14 @@
 /* ABOUT THIS FILE
-   Crowns on a tall phone: the foot of the case, right under the board. The four rules in one row, each a drawing with its word under it; the words "One crown per"
-   stand once over the three they belong to, on a thin line that ties them together. Beside them Clear. What the rules look like when broken or kept: crowns-rules.css. Both looks. Listed by crowns-stand.css.
+   Crowns on a tall phone: the foot of the case, right under the board. The four rules in one row: four equal drawings, one word under each. Beside them Clear. What the rules look like when broken or kept: crowns-rules.css. Both looks. Listed by crowns-stand.css.
 */
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules{--rm:56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 0;width:auto;height:104px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.i,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i{display:grid;grid-template:19px 63px 22px/100%;gap:0;place-items:center;height:104px;box-shadow:none}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>u{display:block;position:relative;order:-1;font:600 15px/19px var(--f-body);color:#C6C6D0;text-decoration:none;white-space:nowrap}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(-n+3)>u:empty{width:100%;height:19px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>small{font-size:min(17px,4.3vw);line-height:22px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(4)>small::first-letter{text-transform:none}
-/* the tie: from the middle of the first drawing to the middle of the third, broken by the words */
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:is(:nth-child(1),:nth-child(3))>u::before{content:"";position:absolute;top:8px;height:8px;width:12px;box-sizing:border-box;border:solid rgba(255,255,255,.34);border-width:1px 0 0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(1)>u::before{left:50%;border-left-width:1px;border-top-left-radius:4px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i:nth-child(3)>u::before{right:50%;border-right-width:1px;border-top-right-radius:4px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i+i:nth-child(4){box-shadow:inset 1px 0 0 rgba(0,0,0,.55),inset 2px 0 0 rgba(255,255,255,.1)}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.bad::after{left:calc(50% + 14px);top:16px;width:18px;height:19px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:12px;min-height:0;max-height:none;padding:6px 10px 10px 6px;align-items:center}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules{--rm:54px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 0;width:auto;height:92px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.i,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i{display:grid;grid-template:66px 26px/100%;gap:0;place-items:center;height:92px;box-shadow:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>small{font-size:min(17px,4.3vw);line-height:24px;letter-spacing:-.02em}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.bad::after{left:calc(50% + 15px);top:-1px;width:18px;height:19px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:8px;min-height:0;max-height:none;padding:6px 10px 10px 6px;align-items:center}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row.row{display:block;flex:none;width:auto;height:auto;margin:0;padding:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:82px;display:flex;align-items:center;justify-content:center;gap:3px;width:70px;height:var(--kh);flex-direction:column;min-height:0;max-height:none;margin:0;padding:0;font-size:15px!important;line-height:20px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:82px;display:flex;align-items:center;justify-content:center;gap:3px;width:66px;height:var(--kh);flex-direction:column;min-height:0;max-height:none;margin:0;padding:0;font-size:15px!important;line-height:20px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe .ki{width:20px;height:20px}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .lgrail .crwipe{--tool-bg:linear-gradient(#585864,#42424D);--t-hi:rgba(255,255,255,.3);--t-lip:#393942;--t-side:#24242A}
 }

@@ -13,7 +13,8 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgli
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/minmax(0,1fr);gap:0;padding:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding-left:12px;font-size:28px;line-height:30px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline b em{display:block;font-size:88px;line-height:82px;letter-spacing:-.04em;margin-left:-3px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;width:176px;padding:4px 0 0 13px;font-size:15px;line-height:19px;white-space:normal;text-wrap:balance}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;width:176px;padding:6px 0 0 12px;font-size:20px;line-height:24px;font-weight:600;white-space:nowrap;color:#D6D6DF}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline small em{font-style:normal;font-weight:800;color:#FFF;font-variant-numeric:tabular-nums}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgline.lgline .trspool{grid-area:1/1/5/2;display:block;justify-self:end;align-self:stretch;min-height:0;max-height:calc((100cqw - 200px)*.966);margin:8px 10px 0 0;aspect-ratio:178/172}
 .trspool svg{display:block;width:100%;height:100%;overflow:visible}
 }
