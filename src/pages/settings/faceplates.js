@@ -27,8 +27,8 @@
 
   // evening reminder: the switch, with its one-line note under the label
   const remRow = rem => { const r = frow("Reminder", rem.querySelector(".hsw")), n = rem.querySelector(".remn"); if (n) r.firstElementChild.appendChild(n); r.classList.add("remf"); return r; };
-  // beside the dial: two real things of the app in the color the knob points at (hardware.js sets --dcol while it turns): the ring of your results, and Trail's board. Only a picture; the Lab theme picture below turns too. The look: color-tile.css
-  const colorTile = () => `<span class="cset" aria-hidden="true"><svg class="cring" viewBox="0 0 72 72"><circle class="d" cx="36" cy="36" r="35"/><circle class="g" cx="36" cy="36" r="30"/><circle class="a" cx="36" cy="36" r="30" pathLength="100" transform="rotate(-90 36 36)"/><path class="k" d="M36 1.500V10.500"/><text x="36" y="44" text-anchor="middle">32</text></svg>${heroArt("trail")}</span>`;
+  // beside the dial: Today's big tile, the game that is up next for you, in the color the knob points at (hardware.js sets --dcol while it turns). Only a picture; the Lab theme picture below turns too. The look: color-tile.css
+  const colorTile = () => { const g = dayInfo().next; return `<span class="ctile" aria-hidden="true">${heroArt(g.id)}<i>Up next</i><b>${g.name}</b></span>`; };
   function build(sh) {
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
@@ -50,7 +50,7 @@
       vce ? mark(frow("Coach voice", vce.querySelector(".hsw")), CC_FACE) : null, rem ? mark(remRow(rem), stroke('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 5V3.500"/>')) : null);
     // Look
     const cur = skin(), dial = col.querySelector(".hdial");
-    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b>${colorTile()}</span>`); }
+    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn"><b aria-live="polite">${dial.dataset.name}</b>${colorTile()}</span>`); }
     const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${ok ? "" : LOCK}${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
     const trow = frow("Theme", tl); trow.classList.add("trow");

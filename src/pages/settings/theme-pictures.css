@@ -15,3 +15,5 @@ html[data-theme=dark] .tp.greek{--tpp:url("data:image/webp;base64,{{base64 asset
 .tp.soon .cs{fill:#17171B;opacity:.2}.tp.soon .ch{fill:var(--c0);opacity:.8}.tp.soon .rim{fill:none;stroke:var(--rim);stroke-width:2;stroke-linecap:round}
 .tp.soon .pe{fill:#2F2F38}.tp.soon .pt{fill:#777784}.tp.soon .fs{fill:#000;opacity:.5}
 .tp.soon .rim2{fill:none;stroke:#AEB6CC;stroke-width:1.2;stroke-linecap:round}
+/* the floor it stands on: polished, so the plinth shows in it */
+.tp.soon .fl{fill:#FFF;opacity:.07}.tp.soon .fr{fill:#8B8B98;opacity:.2}

@@ -1,13 +1,11 @@
 /* ABOUT THIS FILE
-   Settings > Color, Lab: what the color does, beside the dial (colorTile() in faceplates.js): the ring of a result and Trail's board, both in the color the knob points at (--dcol).
-   No box round them, so they don't look like keys; the Lab theme picture under them turns its color at the same moment. Listed by faceplates.css.
+   Settings > Color, Lab: what the color does, beside the dial (colorTile() in faceplates.js): Today's big tile with the game that is up next, small, in the color the knob points at (--dcol).
+   It lies flat, without a key's lower edge or an arrow, so it reads as a sample; the Lab theme picture under it turns its color at the same moment. Listed by faceplates.css.
 */
-.fp .crow .cn{flex:1}
-.fp .cn .cset{--hero-acc:var(--dcol,var(--red));display:flex;align-items:center;gap:10px;height:84px;margin-top:2px}
-.cset .cring{flex:none;width:66px;height:66px;overflow:visible;fill:none;filter:drop-shadow(0 2px 2px rgba(23,23,40,.22))}
-.cset .cring .d{fill:var(--panel)}.cset .cring .g{stroke:#C6C6D0;stroke-width:5.500}.cset .cring .k{stroke:var(--ink);stroke-width:2.500}
-.cset .cring .a{stroke:var(--dcol,var(--red));stroke-width:5.500;stroke-linecap:round;stroke-dasharray:80 100;transition:stroke .2s}
-.cset .cring text{fill:var(--ink);font:900 23px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em}
-html[data-theme=dark] .cset .cring .d{fill:#34343C}html[data-theme=dark] .cset .cring .g{stroke:#15151A}
-.cset .hart{flex:none;width:74px;height:62px;overflow:visible}
-@media (max-width:385px){.fp .cn .cset{gap:7px}.cset .cring{width:62px;height:62px}.cset .hart{width:69px;height:58px}}@media (max-width:359px){.cset .hart{display:none}}
+.fp .crow .cn{flex:1;flex-flow:row wrap;align-items:baseline;align-content:center;justify-content:flex-start;gap:6px 8px}
+.fp .crow .cn>b{font-size:min(22px,5.6vw)}
+.fp .cn .ctile{--hero-acc:var(--dcol,var(--red));position:relative;flex:0 0 100%;height:122px;overflow:hidden;border-radius:12px;color:#fff;background:linear-gradient(rgba(255,255,255,.1),transparent 50%,rgba(0,0,0,.12)),var(--dcol,var(--red));transition:background-color .2s}
+.ctile .hart{position:absolute;right:-4px;top:-6px;width:116px;height:100px;overflow:visible}
+.ctile i{position:absolute;left:11px;top:9px;font:600 13px/16px var(--f-body);font-style:normal}
+.fp .cn .ctile b{position:absolute;left:11px;right:8px;bottom:9px;font-size:17px;line-height:18px;letter-spacing:-.01em;color:#fff}
+@media (max-width:385px){.ctile .hart{right:-10px;width:108px}.fp .cn .ctile b{font-size:15px;line-height:16px}}
