@@ -2,7 +2,7 @@
    The board of Crowns: every color region is one raised slab of enamel in a dark tray. regionSlabs() walks round each region, pulls
    its outline in a little (so a groove is left between two slabs), rounds the corners and draws it: its shadow, the lower lip, and in one group (.stop, which
    sinks into the tray when the board is solved) the edge that catches the light, the face, its deeper color and a flash of light for that moment, a soft sheen and the engraved cells. clashRing() draws the
-   same kind of outline, white with a red edge, round the cells two clashing crowns share, for one broken rule, and a shade over all other cells. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
+   same kind of outline, white with a red edge, round the cells two clashing crowns share, for one broken rule. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
 */
 // the outline of all cells whose reg is g: IX and IY = how far it stays inside them (sideways, up and down), R = its corners
 function cellOutline(n, reg, g, IX, IY, R) {
@@ -26,7 +26,7 @@ function cellOutline(n, reg, g, IX, IY, R) {
 function clashRing(n, [rule, shared]) {
   const on = Array.from({ length: n * n }, (_, i) => shared(i) ? 1 : 0), tie = on.flatMap((v, i) => v ? [`${i % n * 100 + 50} ${Math.floor(i / n) * 100 + 50}`] : []);
   const d = rule === 3 ? `M${tie.join("L")}` : cellOutline(n, on, 1, 2, 2, 16);
-  return `<path class="shade" d="${cellOutline(n, on, 0, 0, 0, 0)}"/>` + ["halo", "strip"].map(c => `<path class="${c}" d="${d}"/>`).join("");
+  return ["halo", "strip"].map(c => `<path class="${c}" d="${d}"/>`).join("");
 }
 // n = cells per side, reg = the region of every cell, color(g) = its css color, var(--rg0) to 7
 function regionSlabs(n, reg, color) {
