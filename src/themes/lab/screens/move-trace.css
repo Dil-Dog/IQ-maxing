@@ -18,10 +18,10 @@ html:root .mvt:has(>em){margin-bottom:18px}
 html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 13px/16px var(--f-body,inherit);color:var(--muted)}
 html:root .mvt>em:last-of-type:not(:first-of-type){left:auto;right:calc(var(--gut) - 6px)}
 html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
-/* a skill's page: best and usual stand in one column on the left (--lab wide), each beside its own mark, the rounds run to the right as a graphite line; only the dot, where you are now, is in the accent */
+/* a skill's page: best and usual stand in one column on the left (--lab wide), each beside its own mark, the rounds run to the right: graphite, then the last five in the accent */
 html:root .mvt.mvb.mvb{--gut:6px}html:root .mvt.mvb .mtp{left:var(--lab)}
 html:root .mvt.mvb .ub{left:calc(var(--lab)*-1);right:-6px}html:root .small .mvt.mvb .ub{left:0}
 html:root .mvt.mvb .bl{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:var(--ink)}
-html:root .mvt.mvb .l5{stroke:color-mix(in srgb,var(--ink) 62%,var(--panel));stroke-width:2.5}
+html:root .mvt.mvb .l5{stroke-width:3.5}
 html:root .mvt.mvb>small{left:0;color:var(--ink)}html:root .sktr:not(.small) .mvt.mvb>small.us{left:8px}
 html:root .mvt.mvb>em:first-of-type:not(:last-of-type){left:var(--lab)}html:root .mvt.mvb>em:last-of-type:not(:first-of-type){right:0;color:var(--ink)}

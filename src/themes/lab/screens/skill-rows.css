@@ -42,7 +42,7 @@ html:root .grow.big .gv b{font-size:30px;font-variation-settings:"wdth" 118}
 html:root .grow.big .gv.new b{font-size:17px}
 /* the line of a game told short: the same drawing, low, with only the name and value of the band */
 html:root .sktr.small{height:42px;margin:8px 16px 8px 140px;padding:0}
-html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt.mvb :is(.ln,.l5){stroke-width:2}html:root .sktr.small .mvt .un{width:10px;height:10px;margin-top:-5px;right:-5px}html:root .small .mvt.mvb .bl{height:1.5px}
+html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt.mvb .ln{stroke-width:2}html:root .sktr.small .mvt.mvb .l5{stroke-width:3}html:root .sktr.small .mvt .un{width:10px;height:10px;margin-top:-5px;right:-5px}html:root .small .mvt.mvb .bl{height:1.5px}
 /* the first game's line */
 html:root .sktr{display:block;height:76px;padding:6px 16px 18px;box-sizing:content-box}
 html:root .sktr .mvt{--gut:92px}
