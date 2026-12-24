@@ -3,13 +3,13 @@
    Each point is five rounds without their best and worst (the average of the middle three), so it shows the way a game went and not every round's luck, and the last point, under the dot,
    is the score printed beside it: the middle of your last five here, this round on the results screen. Better is always up, also where less is better.
    Its older part is thin and fades, its last five rounds are thick, and it ends in the one dot, in the accent (on the results screen the last step is in the accent too). It goes through every point and never swings past one, so no peak is invented.
+   On a skill's page every game shows the same smaller thing instead, its last five rounds as five steps (lastFive); only a rating is a line there.
      Echo Grid and Digit Span count a few whole squares and digits, so their line goes in steps from whole score to whole score: a curve between 6 and 7 would be invented.
      traceLine(pts, from, step) the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on; step = in steps
-     lastFive(g, s, { usual, top, best }) those few-scores games, and any game whose last five are all the same: no chart but the five rounds themselves, five steps as high as their scores, with the score on them
+     lastFive(g, s, { usual, top, best }) the last five rounds themselves (three at least): five steps, a better score higher, with the score on them; your usual range behind them, your best a level line
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
-     moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
-                                                   column on the left, each at the height of what it names, and the rounds run beside them, as on the results screen
+     moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page, a rating: top = your best score, a level line at its own height, `best` on the left at that height
    A rating is its own line, with no band. The results screen lays its own words round the line (pages/games/results-strip.js). A part of skill-page.js. The look: themes/lab/screens/move-trace.css.
 */
 const RT_MAX = VD_RECENT + VD_USUAL; // rounds looked at: the ones the verdict is made of
@@ -46,13 +46,16 @@ function traceLine(pts, from, step) {
 }
 const fiveOf = s => s.hist.filter(e => !e[2]).slice(-VD_RECENT).map(e => e[1]);
 const fiveSame = s => { const v = fiveOf(s); return v.length === VD_RECENT && v.every(x => x === v[0]); };
-const asFive = (g, s) => !s.rating && fiveOf(s).length === VD_RECENT && (g.id === "sequence" || g.id === "span" || fiveSame(s) && rtNum(g, fiveOf(s)[0]).length < 4);
+const asFive = (g, s) => !s.rating && fiveOf(s).length > 2;
 function lastFive(g, s, { usual, top, best }) {
-  const lo = PROG_DIR(g) === "lo", v = fiveOf(s), band = usual && vdBand(g, s), all = v.concat(band ? band[2] : [], top ?? []), a = Math.min(...all), b = Math.max(...all);
-  const Y = x => 3 + (lo ? x - a : b - x) / (b - a || 1) * 60, f = x => x.toFixed(1), same = band && top != null && rtNum(g, top) === rtNum(g, band[2]); // the lowest step still has room for its number
-  let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 58) { by = Math.max(4, by - 8); uy = by + 60; } // as far apart as on the cards with a line
+  const lo = PROG_DIR(g) === "lo", v = fiveOf(s), band = usual && vdBand(g, s), mixed = g.id === "nback" && new Set(v.map(Math.floor)).size > 1, R = x => mixed && g.rank ? g.rank(x) : x;
+  const all = v.concat(band || [], top ?? []).map(R), a = Math.min(...all), b = Math.max(...all), Y = x => 3 + (lo ? R(x) - a : b - R(x)) / (b - a || 1) * 60, f = x => x.toFixed(1); // the lowest step still has room for its number
+  const same = band && top != null && rtNum(g, top) === rtNum(g, band[2]), num = x => mixed ? Math.floor(x) : rtNum(g, x).replace(/[%s]$/, ""), nums = v.map(num), wide = Math.max(...nums.map(n => String(n).length));
+  // your usual range lies behind the steps; a range of one score still shows
+  let [u0, u1] = band ? [Y(band[0]), Y(band[1])].sort((x, y) => x - y) : [0, 0]; if (u1 - u0 < 14) { const c = (u0 + u1) / 2; u0 = c - 7; u1 = c + 7; }
+  let by = top == null ? 0 : Y(top) + 6, uy = band ? Y(band[2]) + 6 : 0; if (band && top != null && uy - by < 50) { by = Math.max(4, by - 8); uy = by + 50; } // best and usual never touch
   const lab = Math.max(70, 10 + Math.round(6.5 * Math.max(usual ? usual.length : 0, (best || "").length)));
-  return `<span class="mvt mvb mv5" style="--lab:${lab}px"><span class="mtp">${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map(x => `<i class="st" style="top:${f(Y(x))}%">${rtNum(g, x)}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${usual}</small>` : ""}</span>`;
+  return `<span class="mvt mvb mv5${wide > 3 ? " long" : ""}" style="--lab:${lab}px"><span class="mtp">${band ? `<i class="ub" style="top:${f(u0)}%;height:${f(u1 - u0)}%"></i>` : ""}${top == null ? "" : `<i class="bl" style="top:${f(Y(top))}%"></i>`}${v.map((x, i) => `<i class="st" style="top:${f(Y(x))}%">${wide > 4 ? "" : nums[i]}</i>`).join("")}</span>${same || top == null ? "" : `<small style="top:${f(by)}%">${best}</small>`}${band ? `<small class="us" style="top:${f(same ? by : uy)}%">${same ? "best, " : ""}${usual}</small>` : ""}</span>`;
 }
 function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", low: small }) {
   const lo = PROG_DIR(g) === "lo", full = vdBand(g, s), band = small && full ? full.map(() => full[2]) : full, all = band ? vdRounds(s) : s.hist.filter(e => s.rating || !e[2]), skip = s.rating || all.length < VD_RECENT + 3 ? 0 : VD_RECENT - 1;
