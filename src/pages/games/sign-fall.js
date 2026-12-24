@@ -2,9 +2,9 @@
    Unscramble: how the letters of a wrong word come down from the sign to the bench without ever crossing each other. signFall() gives every letter its way
    down and the moment it lets go. It draws nothing; unscramble.js plays it. Listed by unscramble.js.
 */
-const SIGN_RED = 160; // ms the wrong word stands bright red before the light fails (sign-wall.css keeps the same time)
+const SIGN_RED = 150; // ms the wrong word stands bright red before its letters come off
 const SIGN_DIM = 520; // ms the green light takes to go out after a right word
-const SIGN_FALL = 210; // ms from the sign to the bench, for one letter
+const SIGN_FALL = 280; // ms from the sign to the bench, for one letter
 // a job: a = its box on the sign, b = its box on the bench, x and y = from b to a, sx and s = how large it is on the sign against the bench
 const signPose = (j, u) => { // u from 0 (on the sign) to 1 (landed): straight down out of its socket, then over to its place
   const d = Math.min(1, Math.max(0, u)), side = Math.min(1, Math.max(0, (d - .16) / .7)), over = side * side * (3 - 2 * side), down = d ** 1.45;
@@ -19,7 +19,7 @@ function signFall(jobs) {
   const low = j => jobs.some(o => o.b.top < j.b.top - j.b.height / 2), rows = [jobs.filter(low), jobs.filter(j => !low(j))];
   let best = [];
   for (const row of rows) {
-    const from = best.length ? best[best.length - 1].wait : -22; let end = 360, won = null; // no free way in time: they come one by one
+    const from = best.length ? best[best.length - 1].wait : -22; let end = 330, won = null; // no free way in time: they come one by one
     for (const order of signOrders(row)) {
       const all = best.slice(); let last = from;
       for (const o of order) { const j = { ...o, wait: last + 22 }; while (j.wait < end && all.some(q => meet(j, q))) j.wait += 15; if ((last = j.wait) >= end) break; all.push(j); }
@@ -27,6 +27,7 @@ function signFall(jobs) {
     }
     best = won || best.concat(row.map((j, k) => ({ ...j, wait: from + 38 * (k + 1) })));
   }
+  const tip = [0, 9, 20, 24, 18, 8, -3, 0]; // degrees: it tips forward as it falls and lands flat
   const at = [0, .15, .3, .45, .6, .75, .9, 1];
-  return best.map(j => ({ key: j.key, l: j.l, wait: j.wait, frames: at.map(u => { const p = signPose(j, u); return { translate: `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`, scale: `${p.sx.toFixed(3)} ${p.sy.toFixed(3)}`, offset: u }; }) }));
+  return best.map((j, k) => ({ key: j.key, l: j.l, wait: j.wait, frames: at.map((u, n) => { const p = signPose(j, u); return { translate: `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`, scale: `${p.sx.toFixed(3)} ${p.sy.toFixed(3)}`, rotate: (k % 2 ? 1 : -1) * tip[n] + "deg", offset: u }; }) }));
 }
