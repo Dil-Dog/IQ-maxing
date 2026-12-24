@@ -1,7 +1,8 @@
 """ABOUT THIS FILE
 Renders the Trials picture of the Lab look: the stair with the small temple on its landing, one block of the rock Sisyphus climbs (../rock.webp),
 in the warm light that falls from the painting above. Written once into ../stair.webp, with nothing behind it (transparent).
-Six blank medals stand on the treads, each with its shadow at its foot, and a light burns inside the temple; their pictures are drawn on them by the page. The camera is the one of components/hero-art/solids.js, so the medallions stand where pages/trials/path.js puts them: one unit here is one unit of stairSvg().
+Six blank medals of the same stone stand on the treads, each with its shadow at its foot; their pictures are cut into them by the page. A light burns inside the temple and runs down the steps.
+Last the whole picture is painted over (brush()), so it belongs to the fresco above it: flat strokes of color, no camera sharpness. The camera is the one of components/hero-art/solids.js, so the medallions stand where pages/trials/path.js puts them: one unit here is one unit of stairSvg().
 Run:  python3 stair.py [scale]   (needs numpy and Pillow; scale = how fine it is drawn before it is made smaller, 4 takes a minute)
 """
 import sys, os
@@ -38,7 +39,7 @@ def temple(p):
     field = np.maximum(np.maximum((np.abs(q[:, 0]) * slope + q[:, 2] - 91 - 20.5) / n, 94.5 - q[:, 2]), np.abs(q[:, 1] + 26) - 4.5)
     return np.minimum(d, np.maximum(roof, -field))
 
-# six blank medals of dark steel, one standing on every tread: they lean back to face you, so each is a true circle on the page (COIN in pages/trials/stair-art.js), their feet a hair in the stone
+# six blank medals of pale stone, one standing on every tread: they lean back to face you, so each is a true circle on the page (COIN in pages/trials/stair-art.js), their feet a hair in the stone
 CR, SINK, CY = 21.5, .3, 37.; CV = np.array([.089, .4067, .9135], T); CV /= np.linalg.norm(CV); CU = np.array([1, 0, 0], T) - CV * CV[0]; CU /= np.linalg.norm(CU); CN = np.cross(CU, CV)  # to the right, up, to you
 MID = [np.array([51.2 + 56 * i, CY, STEP[i][2]], T) + CV * (CR - SINK) for i in range(6)]
 def coins(p):                                   # with a raised rim round a field that lies lower
@@ -74,7 +75,7 @@ w, h = int(W * SS), int(H * SS); X, Y = np.meshgrid((np.arange(w) + .5) / SS, H 
 D = np.array([-SLANT, 1, -SP / CP], T); L = np.linalg.norm(D); D /= L; y0 = -60.; o = np.stack([X - y0 * SLANT, np.full_like(X, y0), (Y - y0 * SP) / CP], 1).astype(T); d = np.broadcast_to(D, o.shape)
 t, hit = march(o, d, 330, 220); P = (o + d * t[:, None])[hit]; e = .35; print("seen", hit.mean())
 N = np.stack([scene(P + np.eye(3, dtype=T)[i] * e) - scene(P - np.eye(3, dtype=T)[i] * e) for i in range(3)], 1); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
-g = grain(P, N); fine = grain(P, N, 2.3); b = .8; bump = np.stack([grain(P + np.eye(3, dtype=T)[i] * b, N, 1.4) - grain(P - np.eye(3, dtype=T)[i] * b, N, 1.4) for i in range(3)], 1); M = N - bump * 1.5; M /= np.linalg.norm(M, axis=1, keepdims=True)
+g = grain(P, N); fine = grain(P, N, 2.3); b = .8; bump = np.stack([grain(P + np.eye(3, dtype=T)[i] * b, N, 1.4) - grain(P - np.eye(3, dtype=T)[i] * b, N, 1.4) for i in range(3)], 1); M = N - bump * .85; M /= np.linalg.norm(M, axis=1, keepdims=True)
 occ = np.zeros(len(P), T)
 for k, r in enumerate((2, 5, 11, 22)): occ += np.clip(r - scene(P + N * r), 0, r) / r * .5 ** (k * .5)
 occ = np.clip(1 - occ * .42, 0, 1) ** 1.3
@@ -84,28 +85,39 @@ sh = march(P + N * .6, v, 300, 80, soft=7.); lit = np.clip((M * v).sum(1), 0, 1)
 up = np.clip(M[:, 2] * .5 + .5, 0, 1); isT = P[:, 2] > TOP + 1.2
 stone = (.03 + .52 * g + .2 * fine) * np.where(isT, 1.15, .62); warm, cool = np.array([1., .74, .47], T), np.array([.62, .66, .78], T)
 half = v - D; half /= np.linalg.norm(half, axis=1, keepdims=True); shine = np.clip((M * half).sum(1), 0, 1) ** 18 * sh * .16
-C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 5.6, np.where(N[:, 2] > .6, 12.5, 7.8))[:, None] + (occ * (.05 + .2 * up))[:, None] * cool) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm
+C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 5.6, np.where(N[:, 2] > .6, 8.5, 7.8))[:, None] + (occ * (.05 + .2 * up))[:, None] * cool) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm
 # the shadow at the foot of every medal, deepest where it touches
 k = np.clip(np.round((P[:, 0] - 51.2) / 56), 0, 5).astype(int); foot = P - np.array([[51.2 + 56 * i, CY, STEP[i][2]] for i in range(6)], T)[k]
 C *= (1 - .85 * np.exp(-((foot[:, 0] - 1.5) / 11) ** 2 - ((foot[:, 1] + 1.5) / 5.5) ** 2) * (np.abs(foot[:, 2]) < 4))[:, None]
 # a light inside the temple: it fills the door and falls out between the columns on the steps
 q = P - np.array([TX, TY, TOP], T); inside = (np.abs(q[:, 0]) < 9.7) & (q[:, 1] > -3.6) & (q[:, 2] > 8) & (q[:, 2] < 55.6)
-C += (inside * (1.25 - .014 * np.clip(q[:, 2] - 8, 0, 50)) + isT * ~inside * 1.3 * np.exp(-(q[:, 0] / 17) ** 2 - (np.clip(q[:, 2] - 9, -9, 99) / 26) ** 2) * (.3 + .7 * np.clip(N[:, 2] + np.abs(N[:, 0]), 0, 1)))[:, None] * np.array([1.5, .66, .19], T)
+C += (inside * (1.25 - .014 * np.clip(q[:, 2] - 8, 0, 50)) + isT * ~inside * 1.9 * np.exp(-(q[:, 0] / 26) ** 2 - (np.clip(q[:, 2] - 9, -9, 99) / 26) ** 2) * (.3 + .7 * np.clip(N[:, 2] + np.abs(N[:, 0]), 0, 1)))[:, None] * np.array([1.5, .66, .19], T)
+# the same light runs down the steps: a second lamp before the temple, weaker with every step, and it throws the medals' shadows down the stair
+door = np.array([372., -14., TOP + 74.], T) - P; reach = np.linalg.norm(door, axis=1); door /= reach[:, None]; glow = march(P + N * .6, door, 420, 70, soft=9.)
+glow = np.clip((362 - P[:, 0]) / 24, 0, 1) * np.clip((M * door).sum(1), 0, 1) * glow * np.clip(140 / reach, 0, 1.3) ** 1.25 * ~isT; flat = N[:, 2] > .6
+C += (stone * glow * np.where(flat, 15., 12.))[:, None] * np.array([1.4, .62, .15], T)
 # a warm rim of light along the front edge of every tread, bottom step to landing, broken a little by the grain
 step = np.clip(np.floor((P[:, 0] - 22) / 56) + 0, 0, 6).astype(int); edge = P[:, 2] - np.array([s[2] for s in STEP], T)[step]
 rimlit = np.exp(-(np.clip(-edge, 0, 9) / 1.5) ** 2 - (np.clip(P[:, 1], 0, 30) / 2.4) ** 2) * (np.abs(edge) < 9) * ~isT * (.45 + 1.1 * g)
-C += (rimlit * 3.8)[:, None] * np.array([1., .7, .38], T)
-# the metal: turned on a lathe, so its field has fine rings and shows the lamp as two soft fans, as the dial in Settings does; brighter on the rim
-ds, dc = scene(P, True); m = dc < ds; q = P[m]; k = np.clip(np.round((q[:, 0] - 51.2) / 56), 0, 5).astype(int); q = q - np.array(MID)[k]; cu, cv = q @ CU, q @ CV; r = np.hypot(cu, cv) + 1e-6
-face = (N[m] @ CN > .9) & (r < CR - 3); ring = np.sin(r * 5.2) * .03; tilt = np.where(face, -.1 * r / CR + ring, 0)[:, None]; K = N[m] + tilt * (cu / r)[:, None] * CU + tilt * (cv / r)[:, None] * CV; K /= np.linalg.norm(K, axis=1, keepdims=True)
-R = D - 2 * (K @ D)[:, None] * K; sky = np.clip(R[:, 2] * .5 + .5, 0, 1) ** 2.2; key = np.clip((R * v[m]).sum(1), 0, 1); near = np.clip(330 / far[m], .62, 1.25)
-fan = np.clip(np.cos(np.arctan2(cv, cu) - 2.2) ** 2, 0, 1) ** 4 * np.clip(r / 9, 0, 1); lip = np.clip((r - CR + 8) / 5, 0, 1)                # lip: the shade of the rim on the field, up where the light comes from
-low = .1 + .05 * near + .17 * fan * near - .02 * lip * np.clip(cv / r, 0, 1)
-rim = .035 + .16 * sky * occ[m] ** .7 + (key ** 5 * .5 + key ** 40 * 1.3) * (.35 + .65 * sh[m]) * near + .16 * np.clip((K * v[m]).sum(1), 0, 1) * near
-C[m] = np.where(face, low * (.45 + .55 * occ[m]), rim * 1.5 + .05)[:, None] * np.where(face[:, None], np.array([1., .9, .82], T), np.array([1.08, .9, .74], T))
+C += (rimlit * 2.2)[:, None] * np.array([1., .7, .38], T)
+# the medals: the stair's own stone, cut smoother and paler, their raised rim and hollow field in the light of both lamps
+ds, dc = scene(P, True); m = dc < ds; K = N[m] - bump[m] * .5; K /= np.linalg.norm(K, axis=1, keepdims=True); q = P[m]; k = np.clip(np.round((q[:, 0] - 51.2) / 56), 0, 5).astype(int); q = q - np.array(MID)[k]; cu, cv = q @ CU, q @ CV
+r = np.hypot(cu, cv) + 1e-6; face = (N[m] @ CN > .9) & (r < CR - 3); pale = .2 + .42 * g[m] + .14 * fine[m]; lip = np.clip((r - CR + 7.5) / 4.5, 0, 1)   # lip: the shade of the rim on the field
+one = np.clip((K * v[m]).sum(1), 0, 1) * (.35 + .65 * sh[m]) * np.clip(330 / far[m], 0, 1.4) ** .8; two = np.clip((K * door[m]).sum(1), 0, 1) * np.clip(150 / reach[m], 0, 1.15)
+C[m] = pale[:, None] * (one[:, None] * warm * np.where(face, 2.5, 4.2)[:, None] + two[:, None] * np.array([1.45, .62, .15], T) * 4 + (occ[m] * .22)[:, None] * cool) * (1 - .5 * face * lip * np.clip(cv / r + .35, 0, 1))[:, None]
 C = 1 - np.exp(-C * 1.35); C = np.clip(C, 0, 1) ** (1 / 1.75)
 img = np.zeros((h * w, 4), T); img[hit, :3] = C; img[hit, 3] = 1; img = img.reshape(h, w, 4)
 a = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA")
+# painted over: every spot takes the mean of the calmest of the four squares round it (Kuwahara), so grain turns into strokes and edges stay
+def brush(c, k):
+    pre = np.pad(c, ((k, k), (k, k), (0, 0)), "edge"); S = [np.pad(np.cumsum(np.cumsum(x, 0, np.float64), 1), ((1, 0), (1, 0), (0, 0))) for x in (pre, pre.sum(2, keepdims=True) ** 2, pre.sum(2, keepdims=True))]
+    n = k + 1; hh, ww = c.shape[:2]; best = np.full((hh, ww), 1e9); out = np.zeros_like(c)
+    for y0 in (0, k):
+        for x0 in (0, k):
+            f = lambda s: (s[y0 + n:y0 + n + hh, x0 + n:x0 + n + ww] - s[y0:y0 + hh, x0 + n:x0 + n + ww] - s[y0 + n:y0 + n + hh, x0:x0 + ww] + s[y0:y0 + hh, x0:x0 + ww]) / n ** 2
+            var = (f(S[1]) - f(S[2]) ** 2)[..., 0]; b = var < best; best[b] = var[b]; out[b] = f(S[0])[b]
+    return out
+px = np.asarray(a.convert("RGBa"), T) / 255; px = px * .3 + brush(px, max(2, round(1.5 * SS))) * .7; px[..., :3] = np.minimum(px[..., :3], px[..., 3:]); a = Image.frombytes("RGBa", a.size, (np.clip(px, 0, 1) * 255).astype(np.uint8).tobytes()).convert("RGBA")
 # mixed with its own see-through part, so the edge keeps no dark line
 if SS != OUT: pre = a.convert("RGBa").resize((W * OUT, H * OUT), Image.LANCZOS); a = pre.convert("RGBA")
 a.save(HERE + "/../stair.webp", quality=80, method=6, alpha_quality=90); print(os.path.getsize(HERE + "/../stair.webp"))

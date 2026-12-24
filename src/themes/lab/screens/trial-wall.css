@@ -10,9 +10,12 @@ html:not([data-skin="greek"]) .trwall img{position:absolute;left:0;top:0;width:a
 html:not([data-skin="greek"]) .sealed .tpath.summit li.trwall{height:480px;-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
 html:not([data-skin="greek"]) .trwall::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(92% 96% at 50% -12%,#A58A6F,#77624F 34%,#544538 62%,#3A2F29 88%,#2A2320)}
 html:not([data-skin="greek"]) .trc .tin>:not(.tpath){position:relative;z-index:3}
-html:not([data-skin="greek"]) .trc:has(.trwall) .gap::after{background:radial-gradient(46% 116% at 41.6% 34%,#FFF 34%,#D8CCBF 52%,#A58F79 74%,#6E5A49 100%)}
+html:not([data-skin="greek"]) .trc:has(.trwall) .gap::after{background:radial-gradient(62% 122% at 47% 26%,#FFF 36%,#E9DFD2 52%,#C2AC93 68%,#8F7760 86%,#6E5A49 100%)}
 html:not([data-skin="greek"]) .trc:has(.trwall) .gap::before{display:none}
 @media (min-width:600px){html:not([data-skin="greek"]) .tpath.summit li.trwall.trwall{height:86cqw}}
 /* before it opens the hands are far apart and the title stands right under them: the light ends sooner */
 html:not([data-skin="greek"]) .trc.sealed:has(.trwall) .gap::after{background:linear-gradient(#FFF 40%,#8A7C70 62%,#4A3E36 82%,#352C27 97%)}
 html:not([data-skin="greek"]) .sealed .trwall::after{background:radial-gradient(100% 90% at 50% 0,#4A3E36,#3A3029 45%,#2A2320 75%,#1C1817)}
+/* the light in the temple's door warms the wall round it; while the hands touch they hang a little higher, so the lower fingers stay out of the shade */
+html:not([data-skin="greek"]) .trwall::before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(56% 50% at 84% 62%,rgba(255,170,84,.3),rgba(255,160,76,.12) 48%,transparent);pointer-events:none}
+@media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap.closed img{top:-12px}}
