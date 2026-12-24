@@ -29,7 +29,7 @@
 /* the coach's story */
 .cc-sum .coachcard{border:0;padding:16px;display:block}
 .cc-sum .coachcard .ccoach-av{float:left;width:44px;height:44px;border-radius:var(--r-in)!important;margin:0 12px 4px 0}
-.cc-sum .coachcard>div{padding-right:0}
+.cc-sum .coachcard>div{display:flow-root;padding-right:0}
 .cc-sum .coachcard p{margin:0;font-size:15px;line-height:1.45;text-wrap:wrap}
 .cc-sum .coachcard>div>p:first-child::before{content:"";float:right;width:40px;height:20px}
 .cc-sum .coachcard p.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}

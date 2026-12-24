@@ -57,7 +57,7 @@ G({
       cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
       ms.nextElementSibling.querySelector(".cfoot").dataset.say = moveOf();
       const at = notes.findIndex(n => n && n.bad); const h = game.history({ verbose: true }), now = at < 0 && !game.game_over() ? h.length : -1;
-      if (at >= 0) h[at * 2] = notes[at].m; plies(h, P.n, now, at * 2, moveNow()); // a move that did not work stays written down until you try again
+      if (at >= 0) h[at * 2] = notes[at].m; plies(h, P.n, now, at * 2, flip ? "b" : "w"); // a move that did not work stays written down until you try again
     };
     const moveNow = () => Math.min(P.n, Math.max(step + 1, notes.length)), moveOf = () => `Move ${moveNow()} of ${P.n}`;
     function buttons(list) {

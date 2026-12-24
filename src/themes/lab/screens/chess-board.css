@@ -36,8 +36,9 @@ html[data-skin="greek"] .pcturn,html:not([data-skin="greek"]) .pcline{display:no
 /* the pieces: lit from above, with a small shadow where the foot meets the square */
 html:not([data-skin="greek"]) .pc svg,html:not([data-skin="greek"]) .stage>.board .pc{filter:none}
 html:not([data-skin="greek"]) .pc svg{position:relative;width:100%;height:100%}
-/* a very small board: a hair more outline, so white stays readable on the pale squares */
-html:not([data-skin="greek"]) .ccmini .pc.w svg{filter:drop-shadow(0 0 .35px #15151B)}
+/* a very small board: deeper squares and a firm outline, so white stays readable on the pale ones */
+html:not([data-skin="greek"]):not(#m) .ccmini i.l{background:#CFCFD7}html:not([data-skin="greek"]):not(#m) .ccmini i.d{background:#8D8C96}html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .ccmini i.l{background:#BDBDC6}html[data-theme="dark"]:not([data-skin="greek"]):not(#m) .ccmini i.d{background:#7F7E88}
+html:not([data-skin="greek"]) .ccmini .pc.w svg{filter:drop-shadow(0 0 .5px #101016) drop-shadow(0 0 .5px #101016)}
 html:not([data-skin="greek"]) .pc::before{content:"";position:absolute;left:6%;right:6%;top:82%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,8,18,.85),rgba(10,10,22,.4) 62%,transparent)}
 html:not([data-skin="greek"]) .sq.sel .pc::before{top:88%;opacity:.6}
 html:not([data-skin="greek"]) :is(.pc.mated,.ccghost .pc)::before{display:none}

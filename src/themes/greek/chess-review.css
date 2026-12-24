@@ -12,3 +12,5 @@ html[data-skin]:not(#x) .rvlr{background:none!important;box-shadow:none!importan
 html[data-skin]:not(#x) .cc-step .ccbwrap{margin-bottom:0}
 html[data-skin][data-theme="dark"]:not(#x) .cc-step .ccseg button[aria-pressed="true"]{background:#31465C}
 @include themes/greek/chess-pages.css
+/* a mistake's small board marks the move in gold, as the large ones do */
+html[data-skin]:not(#x) .ccmini i.mkd::before{background:#D9A02E;opacity:.55}html[data-skin]:not(#x) .ccmini i.mkd:has(.pc)::before{opacity:.95}
