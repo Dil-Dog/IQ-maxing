@@ -76,7 +76,7 @@ const App = {
         if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
       },
     };
-    g.mount(stage, ctx);
+    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage);
   }
 };
 

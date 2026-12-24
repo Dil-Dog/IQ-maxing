@@ -29,3 +29,4 @@ html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps{margin:0;just
 html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps.lamps i.off{display:none}
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html{--lg:6px}}
 @media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:min(62px,15.6vw);line-height:60px}}
+@include themes/lab/screens/echo-light.css

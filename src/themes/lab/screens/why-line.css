@@ -1,0 +1,17 @@
+/* ABOUT THIS FILE
+   After a wrong answer: a small red plate, and under it the reason in 17px, on the left edge of the strip above the board. The same in every question game, and on the same edge as the
+   question it takes the place of. On a phone with little height the reason stands beside the plate. Both looks. Listed by play.css.
+*/
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say{align-items:flex-start;justify-content:center;text-align:left}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.ttray,.mxbox,.sebox)>.say.one{align-items:center;justify-content:flex-start}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage .qbox:has(>.fnet)>.say.say{padding-left:0}
+@media (max-width:699px) and (min-height:621px){
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no{flex-direction:column;gap:3px}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:17px;line-height:20px;font-weight:600}
+}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:16px;line-height:18px}}
+@media (max-height:620px){
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say.no>b{flex:none}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no)>span{font-size:15px;line-height:17px;font-weight:600}
+}

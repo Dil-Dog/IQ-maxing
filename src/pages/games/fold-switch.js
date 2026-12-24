@@ -21,7 +21,7 @@ const SwitchFold = {
     const m = $("#gmeta"); if (m && !m._mlab) { m._mlab = 1; new MutationObserver(() => this.place()).observe(m, { childList: true }); }
   },
   // just left of the best score, or on the right edge when there is none
-  place() { const b = $(".mlab"), c = $$("#gmeta .chip").pop(); if (b) b.style.right = (c && c.offsetWidth ? c.offsetWidth + 12 : 0) + "px"; }
+  place() { const b = $(".mlab"), c = $$("#gmeta .chip").pop(); if (b) b.style.right = (c && c.offsetWidth ? c.offsetWidth + 12 : 0) + "px"; const l = $("#stage>.status"); if (l) LiveLine.room(l); }
 };
 ["click", "input"].forEach(ev => document.addEventListener(ev, e => {
   if (e.target.closest && e.target.closest("#stage") && (ev === "input" || e.target.closest("button,[role=button],[data-i],[data-k],.sq,.cell"))) setTimeout(() => SwitchFold.fold(), 0);
