@@ -20,7 +20,7 @@ html:not([data-skin="greek"]) .prog.lab .bcw .trarw{width:11px;height:11px;margi
 html:not([data-skin="greek"]) .prog.lab .bcw.up{color:var(--good);font-weight:600}
 html:not([data-skin="greek"]) .prog.lab .bcw.down{color:var(--bad);font-weight:600}
 /* the chart */
-html:not([data-skin="greek"]) .prog.lab .bct{position:relative;height:200px;margin:16px 0 0;touch-action:pan-y}
+html:not([data-skin="greek"]) .prog.lab .bct{position:relative;height:216px;margin:4px -16px 0;touch-action:pan-y}
 html:not([data-skin="greek"]) .prog.lab .bct svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
 html:not([data-skin="greek"]) .prog.lab .bct .gl{stroke:var(--line);stroke-width:1}
 html:not([data-skin="greek"]) .prog.lab .bct .draw{position:relative}
@@ -37,6 +37,7 @@ html:not([data-skin="greek"]) .prog.lab .bct .at path{stroke:var(--muted);stroke
 html:not([data-skin="greek"]) .prog.lab .bct .at circle{fill:var(--ink);stroke:#4A4A55;stroke-width:2}
 html:not([data-skin="greek"]) .prog.lab .bct .tip{position:absolute;pointer-events:none;display:grid;padding:6px 10px;border-radius:var(--r-in);background:var(--ink);color:var(--bg);font-size:13px;white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .bct .tip b{font-size:15px}
+html:not([data-skin="greek"]) .prog.lab .bct .sc{paint-order:stroke;stroke:rgba(23,23,27,.75);stroke-width:3px}
 /* modes, three facts, and the way in */
 html:not([data-skin="greek"]) .prog.lab .bigc .psel{display:flex;flex-wrap:nowrap;gap:0;margin:16px 0 0;padding:3px;border-radius:999px;background:var(--heat0)}
 html:not([data-skin="greek"]) .prog.lab .bigc .psel button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-height:38px;padding:0 6px;border-radius:999px;text-align:center;font-size:13px;line-height:16px;display:grid;place-items:center;color:var(--ink)}
