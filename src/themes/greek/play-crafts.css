@@ -16,4 +16,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox{--say-bg:none;--say-sh:none}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool{left:clamp(18%,calc(4% + var(--x)*.92),81%)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool>ellipse,html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool>path:nth-of-type(n+3){display:none}
-@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool{padding-bottom:26px;background-size:90px auto;bottom:6px}}
+/* lower phones: RED stays clear of the line above it, and the bowl under its drop */
+@media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .stage>.inkbox .inkword .iword{width:80%}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool{left:clamp(18%,calc(10% + var(--x)*.8),81%)}}
+@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.inkbox .ipool{padding-bottom:26px;background-size:90px auto;bottom:6px;left:calc(12% + var(--x)*.76)}html[data-skin="greek"] .stage>.inkbox .inkword .iword{width:76%}}
