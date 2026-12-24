@@ -15,8 +15,9 @@ G({
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}<i class="egbed" aria-hidden="true"></i><i class="egfloor" aria-hidden="true"></i></div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
-    // the stage, with nine places for panes (the longest pattern) and one numbered pane in use for each step of this one: on = how many have shown or been tapped. It never says which squares
-    const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : [j < on ? "on" : "", String(j + 1)]); };
+    // the stage, with nine places for panes (the longest pattern) and one numbered pane in use for each step of this one: on = how many have shown or been tapped. It never says which squares.
+    // The small line explains the game in the first round; after that the big word and the panes are enough
+    const say = (small, big, on, cls = "") => { cue(!best && !tries ? small : "", big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : [j < on ? "on" : "", String(j + 1)]); };
     // the replay after a miss: in white light, not the accent color, which here would look like the mistake. The words turn to "Watch again", the panes light one by one with the squares, and each square keeps its number (echo-again.css)
     const replay = n => say("This was the order", "Watch again", n, "egshow again");
     // on your turn the squares rise and turn into keys
