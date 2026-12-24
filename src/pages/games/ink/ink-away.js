@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Ink: how an answered word leaves the display. inkAway(box, right) copies the word that is up now and lays the copy behind the next one, which comes at once.
    Right: its letters let go one after the other and fall into the pool, which jumps in their color. Wrong: nothing falls, the word is wiped off to the right
-   and leaves a short smear low on the glass. Gone in under 400 ms; only moves and fades. Returns how long the next pool should wait (0 with reduced motion).
+   and leaves a short smear low on the glass. It starts well under the next word and is gone in 300 ms, so two words never lie over each other. Only moves and fades. Returns how long the next pool should wait (0 with reduced motion).
    Used by ink.js, which lists it. Looks: themes/lab/screens/ink-word.css.
 */
 // the strokes a rag leaves: long tapered streaks, x from 0 to 300, drawn round y = 0
@@ -14,7 +14,7 @@ function inkAway(box, right) {
   const b = box.getBoundingClientRect(), a = word.getBoundingClientRect(), p = pool.getBoundingClientRect(), u = 300 / a.width;
   if (!a.width) return 0;
   // where the pool lies, in the word's own units
-  const px = (p.left + p.width / 2 - a.left) * u, floor = (p.bottom - p.height * (greek ? .75 : .5) - a.top) * u, drop = floor - h;
+  const px = (p.left + p.width / 2 - a.left) * u, floor = (p.bottom - p.height * (greek ? .75 : .5) - a.top) * u, drop = floor - h, low = Math.min(drop * .55, 86);
   const drips = W.d.map(d => inkDrip(d, h)), parts = W.w.split("Z").filter(Boolean).map(s => s + "Z");
   // every letter with the drips that hang from it
   const letters = inkSpans(W.w).map(([l, r]) => {
@@ -35,17 +35,17 @@ function inkAway(box, right) {
   if (right) {
     $$(".ilet", w).forEach((el, k) => {
       const dx = px - letters[k].x, to = (f, y, s) => `translate(${dx * f}px,${y}px) scale(${s})`;
-      go(el, [{ transform: "translateY(10px)", opacity: .4 }, { transform: to(.3, drop * .66, ".62,.86"), opacity: .85, offset: .28 }, { transform: to(.66, drop, ".5,.34"), opacity: 1, offset: .88 }, { transform: to(.7, drop + 4, ".5,.05"), opacity: 0 }], 210, k * 6, "linear");
+      go(el, [{ transform: to(.16, low, ".8,.62"), opacity: .9 }, { transform: to(.4, drop * .8, ".6,.62"), opacity: 1, offset: .35 }, { transform: to(.66, drop, ".5,.3"), opacity: 1, offset: .85 }, { transform: to(.7, drop + 4, ".5,.05"), opacity: 0 }], 130, k * 5, "linear");
     });
     $$(".ispl", w).forEach((el, k) => {
       const [x, y] = drops[k];
-      go(el, [{ transform: "scale(.4)", opacity: 0 }, { transform: `translate(${x * .6}px,${y}px)`, opacity: 1, offset: .5 }, { transform: `translate(${x}px,0) scale(.6)`, opacity: 0 }], 210, 135, "ease-out");
+      go(el, [{ transform: "scale(.4)", opacity: 0 }, { transform: `translate(${x * .6}px,${y}px)`, opacity: 1, offset: .5 }, { transform: `translate(${x}px,0) scale(.6)`, opacity: 0 }], 210, 70, "ease-out");
     });
-    last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 250, 120, "ease-out"));
-    return 290;
+    last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 210, 65, "ease-out"));
+    return 230;
   }
-  go($(".iwipe", w), [{ transform: "translateY(10px)", opacity: .4 }, { transform: `translate(40px,${drop * .5}px) skewX(-24deg) scale(1,.45)`, opacity: .8, offset: .32 }, { transform: `translate(330px,${drop * .55}px) skewX(-40deg) scale(1.1,.2)`, opacity: 0 }], 190, 0, "linear");
-  go(pool, [pose(1, 1), pose(.3, 0)], 160, 0, "ease-in");
-  last(go($(".ismear", w), [{ transform: "scaleX(0)", opacity: .85 }, { transform: "scaleX(1)", opacity: .85, offset: .45 }, { transform: "scaleX(1)", opacity: .8, offset: .7 }, { transform: "scaleX(1)", opacity: 0 }], 340, 40, "ease-out"));
-  return 200;
+  go($(".iwipe", w), [{ transform: `translate(8px,${low}px) skewX(-10deg) scale(1,.55)`, opacity: .9 }, { transform: `translate(70px,${drop * .52}px) skewX(-28deg) scale(1,.4)`, opacity: .85, offset: .35 }, { transform: `translate(330px,${drop * .55}px) skewX(-40deg) scale(1.1,.2)`, opacity: 0 }], 140, 0, "linear");
+  go(pool, [pose(1, 1), pose(.3, 0)], 130, 0, "ease-in");
+  last(go($(".ismear", w), [{ transform: "scaleX(0)", opacity: .85 }, { transform: "scaleX(1)", opacity: .85, offset: .45 }, { transform: "scaleX(1)", opacity: .8, offset: .7 }, { transform: "scaleX(1)", opacity: 0 }], 270, 20, "ease-out"));
+  return 160;
 }
