@@ -22,6 +22,6 @@ function wlClose(vo, oddKey) {
     const c = document.createElement("i"); c.className = "wlclip" + (up ? " up" : ""); c.setAttribute("aria-hidden", "true"); c.style.left = x + "px"; c.style.top = y + "px"; vo.append(c);
     if (move) FX.a(c, [{ transform: "scale(1.5)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 90, delay: 200, fill: "backwards" });
   };
-  const seam = box[0].x + W + gap / 2, mids = [box[0].y + H * .8, low + H * .8];
+  const seam = box[0].x + W + gap / 2, mids = [box[0].y + H * .87, low + H * .87];
   mids.forEach(y => link(seam, y)); [box[0], box[1]].forEach(b => link(b.x + W / 2, low - gap / 2, true));
 }

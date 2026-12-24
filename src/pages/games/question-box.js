@@ -13,7 +13,7 @@ function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>$
 // after an answer: a tick or a cross, and the reason as the headline (the verdict itself, big, when there is no reason). note: a quiet second line
 function sayVerdict(el, ok, big, why = "", note = "") {
   const own = ok && !!el.closest(".ttray,.mxbox,.slock"); // these say "right" with the thing itself
-  el.className = "say " + (ok ? "ok" : "no");
+  el.className = "say " + (ok ? "ok" : "no") + ((why || big).length < 25 && !note ? " wy1" : ""); // wy1: short enough for one large line
   el.innerHTML = `<i class="ans-mark">${QMARK[ok ? "ok" : "no"]}</i><span class="ans-why">${why ? `<u>${big}. </u>` : ""}${why || big}${note ? `<small>${note}</small>` : ""}</span>`;
   if (ok && !own) FX.lit(el.closest(".plate"));
   FX.a(el.lastElementChild, [{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });

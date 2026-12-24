@@ -1,12 +1,15 @@
 /* ABOUT THIS FILE
    Unscramble: the wall behind the sign, the light on it, and the words you solved.
-   The wall is a rolled-down steel shutter, slat over slat; what shows it is light: a soft one round the sign, white as far as the word has come (--on, --lit), green over the whole
-   sign and down on the bench when it is right, red when it is not. Every solved word is a small green sign on the wall in a place of its own (four, two on a small
+   The wall is flat and dark; only behind the sign hangs a band of rolled-down steel shutter, slat over slat. What shows it is light: a soft one round the sign, white as far as the word has come (--on, --lit), green over the whole
+   sign and down on the bench when it is right, red when it is not. Every solved word is a small green sign on the wall in a place of its own, and a place shows only when its word is there (four, two on a small
    phone and on a computer; then the newest takes the place of the oldest), and --hung, 0 to 1, lets the room grow brighter with each. Set by pages/games/unscramble.js.
    Light changes by opacity and transform only. Both looks; Greek repaints it in themes/greek/play-architrave.css. A part of sign.css, which lists it.
 */
 .sign{--wall-by:100% 18px;--brick:linear-gradient(rgba(255,255,255,.2) 0 1px,rgba(255,255,255,.085) 1px,rgba(255,255,255,.02) 7px,rgba(0,0,0,.2) 12px,rgba(0,0,0,.52) 15.5px,#000 16px 17.5px,rgba(0,0,0,.6) 17.5px)}
-.sign-wall::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--bm);background:var(--brick) 50% 100%/var(--wall-by);-webkit-mask:linear-gradient(transparent,#000 110px);mask:linear-gradient(transparent,#000 110px)}
+.sign-wall::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--bm);background:var(--brick) 50% 100%/var(--wall-by);}
+/* Lab: the band of slats, under a lit steel edge */
+html:not([data-skin="greek"]) .sign-wall::before{top:auto;height:calc(var(--gap) + var(--lg) + var(--fh) + clamp(18px,3.4cqh,30px));box-shadow:0 -1.5px 0 #6E6E7A,0 -4px 0 #26262D,0 -5px 0 #000}
+.sign .sign-done .sign-free.sign-free{visibility:hidden}
 .sign-glow,.sign-frame::before,.sign-done::before,.sign-bench::after{pointer-events:none;transition:opacity .16s}
 /* the light that is always there, round the sign */
 .sign-frame::before{content:"";position:absolute;z-index:-3;inset:calc(-1*min(150px,20cqh)) -70px -90px;background:radial-gradient(closest-side,rgba(222,224,240,.6),rgba(214,216,235,.3) 50%,transparent)}

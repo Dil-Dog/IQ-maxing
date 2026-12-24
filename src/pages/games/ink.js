@@ -31,8 +31,11 @@ G({
     // right: the next drop lands harder, its pool jumps. The word itself is left alone, for it is already the next question
     const splash = () => { const at = document.documentElement.dataset.skin === "greek" ? y => `translateX(-50%) translateY(${(y - 1) * 7}px)` : y => `translateX(-50%) scale(${1 + (y - 1) * .25},${y})`; // the Greek bowl takes the drop with a dip
       FX.a($(".ipool", iw), [{ transform: at(.4) }, { transform: at(1.7), offset: .45 }, { transform: at(.85), offset: .75 }, { transform: at(1) }], { duration: 320, easing: "ease-out" }); };
+    // the key is a stamp: it leaves a ring of black ink on the page, always black, which dries away
+    const print = b => { const m = document.createElement("i"), off = () => m.remove(); m.className = "inkmark"; m.style.cssText = `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`; b.parentNode.append(m);
+      m.animate(FX.ok() ? [{ transform: "scale(.96)", opacity: 1 }, { transform: "none", opacity: 1, offset: .2 }, { transform: "none", opacity: .9, offset: .5 }, { transform: "none", opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 620 }).finished.then(off, off); };
     $("#ib", stage).onclick = e => {
-      const was = cur, b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
+      const was = cur, b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; print(b); // a double tap must not answer the next word
       if (b.dataset.c === cur) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(b.dataset.c), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b); rts.push(performance.now() - shownAt); } else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); iw.classList.remove("flash-bad"); void iw.offsetWidth; iw.classList.add("flash-bad"); const rb = $(`[data-c="${cur}"]`, $("#ib", stage)), col = getComputedStyle(iw).color; if (rb) { rb.style.setProperty("--ic", col); rb.classList.remove("inkans"); void rb.offsetWidth; rb.classList.add("inkans"); clearTimeout(rb.off); rb.off = setTimeout(() => rb.classList.remove("inkans"), 700); FX.ring(rb, col, 1.2, 420); } }
       is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(); if (b.dataset.c === was) splash();
     };

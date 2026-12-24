@@ -1,41 +1,41 @@
 /* ABOUT THIS FILE
    Word Logic, analogies: each word is a block of black type (type-tray.css) with the letters of the keys below. A steel link
-   joins the two words of a pair. In the second pair the link hangs open over a deep socket; the key you choose drops in, the link swings
-   shut and its pin goes in. Links, pins and holes keep to a margin along the top (--ly), so every word stands in the very middle of its cap. The link is drawn here as a picture (--wlink); bronze in Greek. The letter size comes from
+   joins the two words of a pair: a pair is a column, one word over the other, and the link stands upright in the middle, across the gap. In the second pair
+   it hangs open over a deep socket; the key you choose drops in, the link swings shut and its pin goes in. The link is drawn here as a picture (--wlink); bronze in Greek. The letter size comes from
    pages/games/word-logic/fit-words.js. Odd one out is in word-rail.css. A part of play.css, which lists it.
 */
-html{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 28'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23C9C9D2'/%3E%3Cstop offset='.5' stop-color='%239494A1'/%3E%3Cstop offset='1' stop-color='%236F6F7C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h22c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-22c-6 0-8-4-14-4z' transform='translate(0 2.5)' fill='%232A2A32'/%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h22c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-22c-6 0-8-4-14-4z' fill='url(%23a)' stroke='%232A2A32' stroke-width='1'/%3E%3Cpath d='M4.500 10C6 5.500 10 4.500 13 4.500c6 0 8 4 14 4h22c6 0 8-4 14-4c3 0 7 1 8.500 5.500' fill='none' stroke='%23F4F4F8' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13.600' r='5.500' fill='%232A2A32'/%3E%3Ccircle cx='13' cy='13' r='4.500' fill='%23F4F4F8'/%3E%3Ccircle cx='63' cy='13.300' r='5.500' fill='%2317171B'/%3E%3C/svg%3E")}
-html[data-skin="greek"]{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 28'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23E0B878'/%3E%3Cstop offset='.5' stop-color='%23B4884C'/%3E%3Cstop offset='1' stop-color='%2393692F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h22c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-22c-6 0-8-4-14-4z' transform='translate(0 2.5)' fill='%234A3417'/%3E%3Cpath d='M13 3a10 10 0 0 0 0 20c6 0 8-4 14-4h22c6 0 8 4 14 4a10 10 0 0 0 0-20c-6 0-8 4-14 4h-22c-6 0-8-4-14-4z' fill='url(%23a)' stroke='%234A3417' stroke-width='1'/%3E%3Cpath d='M4.500 10C6 5.500 10 4.500 13 4.500c6 0 8 4 14 4h22c6 0 8-4 14-4c3 0 7 1 8.500 5.500' fill='none' stroke='%23F6DDB0' stroke-width='1.300' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13.600' r='5.500' fill='%234A3417'/%3E%3Ccircle cx='13' cy='13' r='4.500' fill='%23F6DDB0'/%3E%3Ccircle cx='63' cy='13.300' r='5.500' fill='%232B1E0C'/%3E%3C/svg%3E")}
+html{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 26'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23D6D6DE'/%3E%3Cstop offset='.42' stop-color='%23B4B4C0'/%3E%3Cstop offset='.6' stop-color='%23B4B4C0'/%3E%3Cstop offset='1' stop-color='%2383838F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 .7a12.3 12.3 0 0 0 0 24.6c7 0 8.500-3.800 15-3.800h20c6.500 0 8 3.800 15 3.800a12.3 12.3 0 0 0 0-24.6c-7 0-8.500 3.800-15 3.800h-20c-6.500 0-8-3.800-15-3.800z' fill='url(%23a)' stroke='%232A2A32' stroke-width='1.200'/%3E%3Cpath d='M13 2.6a10.4 10.4 0 0 0 0 20.8c6.200 0 8-3.800 15-3.800h20c7 0 8.800 3.800 15 3.800a10.4 10.4 0 0 0 0-20.8c-6.200 0-8 3.800-15 3.800h-20c-7 0-8.800-3.800-15-3.800z' fill='none' stroke='%23FFFFFF' stroke-width='1.100' stroke-opacity='.8'/%3E%3Ccircle cx='13' cy='13' r='6.600' fill='%232A2A32'/%3E%3Ccircle cx='13' cy='13' r='5.200' fill='%23F4F4F8'/%3E%3Ccircle cx='63' cy='13' r='6.600' fill='%2317171B'/%3E%3C/svg%3E")}
+html[data-skin="greek"]{--wlink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 26'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23E3BE82'/%3E%3Cstop offset='.42' stop-color='%23C99B5A'/%3E%3Cstop offset='.6' stop-color='%23C99B5A'/%3E%3Cstop offset='1' stop-color='%2393692F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 .7a12.3 12.3 0 0 0 0 24.6c7 0 8.500-3.800 15-3.800h20c6.500 0 8 3.800 15 3.800a12.3 12.3 0 0 0 0-24.6c-7 0-8.500 3.800-15 3.800h-20c-6.500 0-8-3.800-15-3.800z' fill='url(%23a)' stroke='%234A3417' stroke-width='1.200'/%3E%3Cpath d='M13 2.6a10.4 10.4 0 0 0 0 20.8c6.200 0 8-3.800 15-3.800h20c7 0 8.800 3.800 15 3.800a10.4 10.4 0 0 0 0-20.8c-6.200 0-8 3.800-15 3.800h-20c-7 0-8.800-3.800-15-3.800z' fill='none' stroke='%23FBE6BE' stroke-width='1.100' stroke-opacity='.8'/%3E%3Ccircle cx='13' cy='13' r='6.600' fill='%234A3417'/%3E%3Ccircle cx='13' cy='13' r='5.200' fill='%23F6DDB0'/%3E%3Ccircle cx='63' cy='13' r='6.600' fill='%232B1E0C'/%3E%3C/svg%3E")}
 /* an answer you did not choose is an outline on the key's own edge */
 html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage>.vopts>button{border-width:0}
 /* the answers: thick keys with a side you can see, and they go all the way down */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:15px 10px;padding-bottom:7px}
-@media (max-width:699px) and (min-height:621px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:clamp(84px,13.2dvh,120px)}}
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:clamp(84px,14.6dvh,132px)}}
 /* one lettering for caps and keys, so a word looks the same in both places */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-variation-settings:"wdth" 82;font-weight:900;font-size:42px;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
-.vq.veq .vp{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 0;min-height:0;max-height:172px;width:100%;gap:0 var(--lg)!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-variation-settings:"wdth" 76;font-weight:900;font-size:46px;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:stretch!important;align-content:stretch!important;gap:12px;position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
+.vq.veq .vp{display:grid!important;grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr);flex:1 1 0;min-width:0;min-height:0;gap:var(--lg) 0!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{box-sizing:border-box;min-width:0;min-height:0;border:0!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;padding:0 var(--wp);background:var(--type-bg)!important;box-shadow:var(--type-sh)!important;color:var(--type-ink)!important;text-shadow:none!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important;margin-bottom:-5px;padding-bottom:0}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:46px!important;font-variation-settings:"wdth" 118!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important;margin-bottom:0}
-html[data-scr="game"] .qbox .veq b.eq{align-self:center;font:500 15px/16px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--q-soft)}
+html[data-scr="game"] .qbox .veq b.eq{position:absolute;left:50%;top:calc(50% + var(--eqy,0px));translate:-50% -50%;font:600 17px/18px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--q-soft)}
 /* the cap flies in from its key, over the edge of the display */
 html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq){overflow:visible;z-index:1}
-/* ---- the link: near the top of the caps, across the gap, a pin in the edge of each. --lg: the gap, --wp: the least room beside a word, --ly: how far the pins are from the top ---- */
-.vq.veq{--lg:18px;--wp:12px;--ly:25px;--lk:.92}
+/* ---- the link: upright over the gap between the two caps, a pin in each. --lk: its size, --in: how deep its pins stand in the caps, --wp: the least room beside a word ---- */
+.vq.veq{--lk:1.7;--in:22px;--lg:calc(50px*var(--lk) - 2*var(--in));--wp:8px;--eqy:0px}
 .vq .vp{position:relative}
-.wlk{grid-area:1/2;position:relative;z-index:3;align-self:start;justify-self:start;margin:var(--ly) 0 0 calc(var(--lg)/-2);width:0;height:0;scale:var(--lk,1)}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:1/2}
-.wlk>i{position:absolute;left:-38px;top:-13px;width:76px;height:28px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transition:transform .13s cubic-bezier(.5,0,.8,.6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.wlk{position:absolute;z-index:3;left:50%;top:calc(50% - 3px - 25px*var(--lk));width:0;height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:2/1}
+.wlk>i{position:absolute;left:-13px;top:-13px;width:76px;height:26px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transform:scale(var(--lk)) rotate(90deg);transition:transform .13s cubic-bezier(.5,0,.8,.6)}
 /* its right pin */
-.wlk>i::after{content:"";position:absolute;left:58.500px;top:8.500px;width:9px;height:9px;border-radius:50%;background:#F4F4F8;transition:transform .08s .1s}
+.wlk>i::after{content:"";position:absolute;left:57.800px;top:7.800px;width:10.400px;height:10.400px;border-radius:50%;background:#F4F4F8;transition:transform .08s .1s}
 html[data-skin="greek"] .wlk>i::after{background:#F6DDB0}
 /* the fit: a steel pin stands in the open socket, and every answer has the hole that goes over it, in the same place */
 .vq .w.q{position:relative}
-.vq .w.q::before,.stage>.vopts:not(.odd) .vw::before{content:"";position:absolute;box-sizing:border-box;width:var(--hs,18px);height:var(--hs,18px);margin:calc(var(--hs,18px)/-2) 0 0 calc(var(--hs,18px)/-2);border-radius:50%}
-.vq .w.q::before{left:calc(25px*var(--lk) - var(--lg)/2);top:var(--ly);background:radial-gradient(circle at 50% 36%,#FFF 0 18%,#C9C9D2 42%,#7C7C88 72%);box-shadow:0 0 0 1px #2A2A32,0 5px 0 #4B4B56,0 9px 5px 1px rgba(0,0,0,.5)}
-.stage>.vopts:not(.odd) .vw::before{top:var(--hy,22px);background:var(--plug,#33333C);box-shadow:inset 0 4px 3px rgba(0,0,0,.65),0 1.5px 0 rgba(255,255,255,.9)}
-.stage>.vopts:not(.odd) .vw::before{left:calc(var(--hy,22px) + 1px)}html .vq .w.q:is(.ok,.rvl)::before{content:none}
+.vq .w.q::before,.stage>.vopts:not(.odd) .vw::before{content:"";position:absolute;box-sizing:border-box;width:var(--hs,20px);height:var(--hs,20px);margin:calc(var(--hs,20px)/-2) 0 0 calc(var(--hs,20px)/-2);border-radius:50%}
+.vq .w.q::before{left:50%;top:var(--in);background:radial-gradient(circle at 50% 36%,#FFF 0 18%,#C9C9D2 42%,#7C7C88 72%);box-shadow:0 0 0 1px #2A2A32,0 5px 0 #4B4B56,0 9px 5px 1px rgba(0,0,0,.5)}
+.stage>.vopts:not(.odd) .vw::before{top:var(--hy,21px);background:var(--plug,#33333C);box-shadow:inset 0 4px 3px rgba(0,0,0,.65),0 1.5px 0 rgba(255,255,255,.9)}
+.stage>.vopts:not(.odd) .vw::before{left:50%}html .vq .w.q:is(.ok,.rvl)::before{content:none}
 /* keys that are out of play: a flat hole */
 html[data-scr] .stage>.vopts.lock>button:not(.ok,.no,.rvl) .vw::before{background:var(--line);box-shadow:none}html[data-skin="greek"][data-scr] .stage>.vopts.lock>button:not(.ok,.no,.rvl) .vw::before{background:#33343C}
 html[data-theme="dark"] .stage>.vopts:not(.odd) .vw::before{--plug:#0A0A0C;box-shadow:inset 0 3px 3px #000,0 1.5px 0 rgba(255,255,255,.22)}
@@ -44,24 +44,24 @@ html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 13p
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 36px}.stage>.vopts:not(.odd)>button>.k{left:auto!important;right:12px}}
 /* right: the closed pair rises as one, its walls longer, the pins green */
 .vq .vp>:is(.w,.wlk){transition:transform .2s .13s cubic-bezier(.3,1.5,.5,1)}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .vp.up>:is(.w,.wlk){transform:translateY(var(--rise,-8px))}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .vp.up>:is(.w,.wlk){transform:translateY(var(--rise,-6px))}
 html:not([data-skin="greek"]) .ttray .vp.up{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 13px 0 #0A0A0C,0 19px 12px rgba(23,23,40,.45);--ok-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 13px 0 #0A5230,0 19px 12px rgba(23,23,40,.45)}
 html[data-theme="dark"]:not([data-skin="greek"]) .ttray .vp.up{--type-sh:inset 0 1px 0 #FFF,0 13px 0 #8E8E9A,0 19px 12px rgba(0,0,0,.6)}
 html[data-skin="greek"] .ttray .vp.up{--type-sh:inset 0 2px 0 #FFFDF8,0 12px 0 #A99F8A;--ok-sh:inset 0 2px 0 #62B64F,0 12px 0 #1D4E14}
-.vp.up .wlk>i::before,.vp.up .wlk>i::after{background:#2FD07F!important}.vp.up .wlk>i::before{content:"";position:absolute;left:8.500px;top:8.500px;width:9px;height:9px;border-radius:50%}
-.wlk.open>i{transform:rotate(64deg)}.wlk.open>i::after{transform:scale(0)}
+.vp.up .wlk>i::before,.vp.up .wlk>i::after{background:#2FD07F!important}.vp.up .wlk>i::before{content:"";position:absolute;left:7.800px;top:7.800px;width:10.400px;height:10.400px;border-radius:50%}
+.wlk.open>i{transform:scale(var(--lk)) rotate(48deg)}.wlk.open>i::after{transform:scale(0)}
 @media (max-width:699px) and (max-height:740px){
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:37px}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:6px;padding:4px 0}.vq.veq .vp{padding-bottom:5px}
-.vq.veq{--ly:15px;--lk:.74;--hs:14px;--wp:8px}.stage>.vopts{--hy:16px;--hs:14px}html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 9px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:10px;padding:4px 0}
+.vq.veq{--lk:1.15;--in:15px;--hs:15px}.stage>.vopts{--hy:15px;--hs:15px}html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 9px}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:13px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:64px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-size:30px}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:3px;padding:6px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
-.vq.veq{--lg:14px;--ly:12px;--lk:.62;--hs:12px;--rise:-3px}.stage>.vopts{--hy:12px;--hs:12px}html:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 6px 0 #0A0A0C;--ok-sh:inset 0 1px 0 rgba(255,255,255,.4),0 6px 0 #0A5230}html[data-theme="dark"]:not([data-x]):not([data-y]):not([data-skin="greek"]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 #FFF,0 6px 0 #8E8E9A}html[data-skin="greek"]:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 2px 0 #FFFDF8,0 8px 0 #A99F8A;--ok-sh:inset 0 2px 0 #62B64F,0 8px 0 #1D4E14}html[data-scr="game"] .qbox .veq b.eq{display:none}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:10px;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
+.vq.veq{--lk:.8;--in:11px;--hs:11px;--rise:-3px}.stage>.vopts{--hy:10px;--hs:11px}html:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 6px 0 #0A0A0C;--ok-sh:inset 0 1px 0 rgba(255,255,255,.4),0 6px 0 #0A5230}html[data-theme="dark"]:not([data-x]):not([data-y]):not([data-skin="greek"]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 #FFF,0 6px 0 #8E8E9A}html[data-skin="greek"]:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 2px 0 #FFFDF8,0 8px 0 #A99F8A;--ok-sh:inset 0 2px 0 #62B64F,0 8px 0 #1D4E14}html[data-scr="game"] .qbox .veq b.eq{font-size:14px}
 }
-@media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:350px}}
+@media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:344px}.vq.veq{--lk:1.3;--in:16px}.stage>.vopts:not(.odd){--hy:16px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
 @media (prefers-reduced-motion:reduce){.wlk>i,.wlk>i::after,.vq .vp>:is(.w,.wlk){transition:none}}
 @include themes/lab/screens/answer-plate.css
 @include themes/lab/screens/word-rail.css
