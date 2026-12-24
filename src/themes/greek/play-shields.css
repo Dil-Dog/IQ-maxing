@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the nine lamps of N-Back are round bronze shields hung on the dark slab, a sun with sixteen rays on each (all nine alike, so nothing marks a place). Lit, the same
-   shield burns green. The slabs behind show the tops of the same shields (--nbrim; nback-lamps.css). Under them the Match key: flush, dark stone until there is a square to compare
+   shield burns green. The slabs behind are plain (nback-lamps.css). Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
    with, then raised marble. Drawings: assets/greek/shield*.svg. Echo Grid keeps its clay tiles (play-pads.css). Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--nbsh:url("data:image/svg+xml,{{svg-url assets/greek/shield.svg}}");--nbshlit:url("data:image/svg+xml,{{svg-url assets/greek/shield-lit.svg}}");--nbrim:url("data:image/svg+xml,{{svg-url assets/greek/shield-dim.svg}}")}
@@ -8,4 +8,4 @@ html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--nbsh:var(-
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.nbx .pgrid button:not(.lit,.bad){background:var(--nbsh) 50%/contain no-repeat!important;box-shadow:none!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.nbx .pgrid button.lit:not(.bad){background:var(--nbshlit) 50%/contain no-repeat,radial-gradient(circle closest-side,#A4F07F 70%,rgba(126,217,87,.34) 100%)!important;box-shadow:0 0 0 2px #C9F9B0!important}
 /* the key while it can't be used */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#1D2B33!important;color:#8E9BA5!important;text-shadow:none!important;box-shadow:inset 0 3px 0 #101A20,inset 0 -2px 0 #3A4C57!important;opacity:1!important;transform:translateY(4px)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
