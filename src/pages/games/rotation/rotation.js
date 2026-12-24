@@ -49,8 +49,10 @@ function polySVG(cs, scale, a = 0, id = "t") {
 }
 // the biggest block size that keeps the shape inside its circle, however it is turned
 const polyScale = cs => { const [cx, cy] = polyMid(cs, 0); let r = 0; for (const [x, y] of cs) for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) r = Math.max(r, Math.hypot(a - cx, b - cy)); return 54 / r; };
+// how much of its circle the shape on the table fills: its farthest corner just clears the ticks
+const TURN_FIT = .95;
 // the turntable's ring: a tick every 5 degrees, longer at 15 and 90. It turns with the shape; the white pointer on top stays
-const TURN_RING = [[90, 6.4, "a"], [15, 4.4, "b"], [5, 2.6, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
+const TURN_RING = [[90, 5.4, "a"], [15, 4, "b"], [5, 2.4, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
 const turntable = shape => `<div class="rtab"><div class="rturn"><svg class="rring" viewBox="-60 -60 120 120" aria-hidden="true">${TURN_RING}</svg>${shape}</div><svg class="rptr" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="arc" r="55.500" pathLength="360" stroke-dasharray="0 360" transform="rotate(-90)"/><path class="ptr" d="M-4.500-60.500H4.500L0-51.500Z"/></svg></div>`;
 G({
   id: "rotate", name: "Rotation", cat: "spatial", dir: "hi",
@@ -75,7 +77,7 @@ G({
       const seen = new Set(), turn = it => { const n = 360 / polyTurns(it.cs), id = polyNorm(it.cs); let a; do a = ang(); while (seen.has(id + a % n)); seen.add(id + a % n); return a; };
       cur = { cs, sc, opts: shuffle(items).map(it => ({ ...it, a: turn(it) })) };
       cur.ans = cur.opts.findIndex(o => o.ok);
-      rg.innerHTML = turntable(polySVG(cs, sc * .87));
+      rg.innerHTML = turntable(polySVG(cs, sc * TURN_FIT));
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
@@ -87,7 +89,7 @@ G({
       const tag = (btn, txt, cls) => { const t = document.createElement("span"); t.className = "rtag " + cls; t.textContent = txt; btn.appendChild(t); };
       const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `Turned ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
       const dur = ok ? 280 : 700, wait = ok ? 0 : 280;
-      $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * .87, d); // lit from above again once it has turned
+      $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on");
       FX.a(table, [{ transform: "rotate(0deg)" }, { transform: `rotate(${d}deg)` }], { duration: dur, delay: wait, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
       FX.a(arc, [{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay: wait, fill: "backwards" });
@@ -105,7 +107,7 @@ G({
       const o = cur.opts[i], k = polyScale(o.cs), key = $(".spin", ro.children[i]), t = $(".rtab", rg).getBoundingClientRect(), b = ro.children[i].getBoundingClientRect(), c = document.createElement("div");
       c.className = "rfly"; c.innerHTML = polySVG(o.cs, k, o.a, "fly"); c.style.cssText = `left:${t.left + t.width / 2}px;top:${t.top + t.height / 2}px;width:${t.width}px`; rg.parentNode.appendChild(c);
       const x = b.left + b.width / 2 - t.left - t.width / 2, y = b.top + b.height / 2 - t.top - t.height / 2, at = (x, y, s) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${o.a}deg)`, off = () => { c.remove(); land(); };
-      c.animate([{ transform: at(x, y, key.offsetWidth * 1.1 / t.width) }, { transform: at(0, 0, cur.sc * .87 / k) }], { duration: dur, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }).finished.then(off, off);
+      c.animate([{ transform: at(x, y, key.offsetWidth * 1.1 / t.width) }, { transform: at(0, 0, cur.sc * TURN_FIT / k) }], { duration: dur, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" }).finished.then(off, off);
     }
     function answer(i) {
       if (locked || !cur || i < 0 || i > 3) return; locked = true;

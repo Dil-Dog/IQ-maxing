@@ -11,6 +11,8 @@ html[data-theme="dark"] .floatpts{box-shadow:0 0 0 3px #17171B,0 5px 10px rgba(0
 .plate,.rot{position:relative}
 /* the run counter, at home in the strip's right corner: a small drum that rolls on to x2, x3, x4 over five notches that fill */
 .combo{position:absolute;z-index:3;top:calc(var(--sy) + (var(--voice) - 45px)/2);right:calc(var(--sx) + 9px);width:66px;display:grid;gap:5px;pointer-events:none;color:var(--q)}
+/* no run yet, nothing to count: it comes with the first right answer */
+.combo.m1:not(.on){visibility:hidden}
 .combo b{position:relative;display:block;height:34px;overflow:hidden;border-radius:7px;background:#0A0A0C;box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(255,255,255,.18);font:900 21px/34px var(--f-wide)!important;font-variation-settings:"wdth" 112!important;letter-spacing:-.02em;text-align:center}
 .combo b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(23,23,27,.5),rgba(23,23,27,.08) 22%,rgba(23,23,27,0) 40%,rgba(23,23,27,0) 66%,rgba(23,23,27,.12) 80%,rgba(23,23,27,.52))}
 .combo u{position:absolute;inset:0;text-decoration:none;background:linear-gradient(#FFF,#ECECF0);color:#17171B}

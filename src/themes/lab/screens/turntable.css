@@ -46,4 +46,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{padding:calc(var(--s
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rot>.ropts.ropts{row-gap:11px;padding-bottom:0}}
 /* a computer: the table beside its four keys, tall enough for the message strip and the counter over it */
 @media (min-width:700px){html[data-scr="game"] .stage>.rot{align-items:stretch}html[data-scr="game"] .stage>.rot .rtgt{box-sizing:border-box;flex:none;width:300px;height:330px;aspect-ratio:auto;padding:calc(var(--sy) + var(--voice) + 10px) 0 16px}html[data-scr="game"] .stage>.rot .rtab{height:100%}html[data-scr="game"] .stage>.rot .ropts{grid-template-columns:1fr 1fr;width:300px}.rot>.combo{right:auto;left:225px}}
+/* the question keeps to one line, and on a low phone the table takes a little of the keys' height */
+@media (max-width:699px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .rot>.rtgt::before{padding-right:76px;letter-spacing:-.01em}}
 @include themes/lab/screens/studio.css
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage>.rot .rtgt{padding:58px 0 32px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.rot .ropts button{height:112px}}

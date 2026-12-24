@@ -2,7 +2,7 @@
    Symbol Code. On top the key: nine tall printed cards, a symbol and its digit on each. Under it, cut into the body, a dark belt.
    The belt reads past, now, next. The tile you are on stands in the middle; on the right wait the next three, each smaller and deeper in the
    shadow; on the left is a tray for the one you just answered: a card like those in the key, your digit stamped on it in green (right) or
-   red (wrong). Before the first answer the tray is empty.
+   red (wrong). Before the first answer there is no tray: its place on the belt is free.
    --cb-t, --cb-u, --cb-v: the three grays of a tile as it goes into the shadow. A part of play.css, which lists it.
 */
 html .cboard{--cb-t:#FFF;--cb-u:#C4C4CD;--cb-v:#8C8C97;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;gap:12px;align-items:stretch}
@@ -10,7 +10,7 @@ html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-u:#D3C8B2;--cb-v:#A3967E;--c
 /* ---- the key ---- */
 html .cboard>.ckey{flex:0 0 51%;width:100%;max-width:none;box-sizing:border-box;gap:2px;padding:0;background:none!important;box-shadow:none!important;border-radius:0}
 html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:95%;max-width:46px;stroke-width:3.3;color:var(--up-ink)}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:84%;max-width:42px;stroke-width:3.4;color:var(--up-ink)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{width:100%;margin:0;border:0;padding:4px 0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:26px;line-height:28px;color:var(--up-ink)!important;background:rgba(23,23,40,.11)}
 html[data-skin="greek"] .cboard .ckey .kc{box-shadow:inset 0 2px 0 #FFFDF8,0 3px 0 #A99F8A}
 html .ckey .kc.flash{animation:none}
@@ -27,6 +27,7 @@ html .cboard .cs.nx~.cs.nx~.cs.nx{width:26px;height:26px;margin-left:78px;border
 html .cboard .cs.nx svg{width:82%;stroke-width:2.8}
 /* the tray, and in it the answered card with its digit stamped on */
 .ctray{--tw:58px;--th:88px;grid-column:1;grid-row:1;justify-self:end;position:relative;box-sizing:border-box;width:calc(var(--tw) + 10px);height:calc(var(--th) + 12px);max-height:100%;margin-right:6px;padding:5px;border-radius:13px;background:#0A0A0C;box-shadow:inset 0 3px 4px #000,0 0 0 1px #3A3A43,0 1px 0 1px #5C5C67}
+.ctray:empty{visibility:hidden}
 html[data-skin="greek"] .ctray{background:var(--glaze-lo,#0C0D10);box-shadow:inset 0 3px 0 rgba(0,0,0,.4),0 0 0 2px var(--glaze,#1B1C21)}
 .cpv{position:relative;box-sizing:border-box;width:100%;height:calc(100% - 3px);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:8px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:var(--cb-no);--cb-c2:#6A1015}
