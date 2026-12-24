@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   A Chess Coach game, both looks: how loud the coach's place is. Nothing to say: no dark box, the last move stands on the page in plain words
+   (pages/games/chess-coach/last-move-line.js) and one small line says he is there. "Hold on": the loudest thing on the page, its first words in the
+   large wide type, the reason under them over the whole width, then the two answers. What lies between: chess-strip.css. Listed by chess.css.
+*/
+.cclast{display:none}
+/* ---- nothing to say ---- */
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.hush{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)){display:grid;grid-template:auto 20px/56px 16px minmax(0,1fr);align-content:center;align-items:center;gap:2px 0;padding:0;border:0!important}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .cclast:not(:empty){display:contents}
+.cclast svg{grid-area:1/1/3/2;display:block;width:56px;height:56px;overflow:visible;filter:drop-shadow(0 1px 1px rgba(23,23,40,.35))}
+.cclast span{grid-area:1/2/2/4;padding-left:12px;font:600 22px/27px var(--f-body);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)) .ctxt{grid-area:2/2/3/4;align-self:center;padding:0 0 0 12px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)) p{font:500 13px/20px var(--f-body);letter-spacing:0;color:var(--muted)}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)) :is(.ccoach-av,.vtgl){display:none}
+html:not(#m):not(#n) .cc-play .hush .vtgl{display:none}
+html[data-theme="dark"]:not([data-skin="greek"]) .cclast svg:not(:has([fill="#fff"],[data-f="fff"])){filter:brightness(2.1) contrast(.9)}
+html:not([data-skin="greek"]):not(#m) .cc-play .hush .ccmoves .now{color:var(--bg)}
+/* ---- "Hold on" ---- */
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 14px;border:0!important;position:relative}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .ctxt{flex:none;align-self:stretch;width:100%;padding:0;margin:auto 0}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .ccoach-av{display:none}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert #cctxt{font-size:20px;line-height:27px;font-weight:500;letter-spacing:-.005em}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert #cctxt::before{content:none}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccoach.alert #cctxt>b:first-child:not(.ccsq){display:block;margin:0 0 8px;font:900 34px/40px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;text-transform:uppercase}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t1 .ccoach.alert #cctxt{font-size:17px;line-height:22px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t2 .ccoach.alert #cctxt{font-size:15px;line-height:20px}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .t2 .ccoach.alert #cctxt>b:first-child:not(.ccsq){font-size:22px;line-height:26px;margin-bottom:2px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .row:not(:empty){margin:14px 0 0}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .row .btn{min-height:52px;font-size:16px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .vtgl{top:8px;right:-10px}
+@media (max-height:760px){
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert{padding:7px 0}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert #cctxt{font-size:16px;line-height:21px}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t1 .ccoach.alert #cctxt{font-size:15px;line-height:19px}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t2 .ccoach.alert #cctxt{font-size:14px;line-height:18px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccoach.alert #cctxt>b:first-child:not(.ccsq){font-size:22px;line-height:26px;margin-bottom:2px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .row:not(:empty){margin-top:7px}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel .ccoach.alert .row .btn{min-height:44px;font-size:15px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .t2 .ccoach.alert #cctxt>b:first-child:not(.ccsq){display:inline;margin:0;font-size:16px;line-height:18px}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t2 .ccoach.alert .ctxt{overflow:visible}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .ccpanel.t2 .ccoach.alert #cctxt::before{content:"";width:26px;height:36px}
+.cclast span{font-size:17px;line-height:21px;padding-left:10px}.cclast svg{width:40px;height:40px}
+html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)){grid-template-columns:40px 16px minmax(0,1fr);gap:0}html:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .cc-play .hush .ccoach:has(.cclast:not(:empty)) .ctxt{padding-left:10px}
+}

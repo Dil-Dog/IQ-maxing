@@ -41,7 +41,7 @@ function mateThreat(fen) {
   const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-";
   try { return mateNow(p.join(" ")); } catch (e) { return false; }
 }
-// the piece he took: a pale ghost a third of a square aside, behind the one that stands there now. It leans to the free side, away from where he came from
+// the piece he took fades out after a moment (mate-reply.css): a pale ghost a third of a square aside, behind the one that stands there now. It leans to the free side, away from where he came from
 function mateGhost(bd, a) {
   const sq = q => $(`[data-sq="${q}"]`, bd), one = sq(a.from), two = sq(a.to); if (!two) return; const row = [...bd.querySelectorAll(".sq")], at = row.indexOf(two), col = at % 8;
   const from = Math.sign(one.offsetLeft - two.offsetLeft), empty = d => col + d >= 0 && col + d < 8 && !$(".pc", row[at + d]), side = [-from || 1, from || -1].find(empty) || (col ? -1 : 1);

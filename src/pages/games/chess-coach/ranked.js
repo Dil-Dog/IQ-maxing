@@ -78,6 +78,6 @@
     }
     function overR(rec, bot, why, title) {
       const d = rec.after - rec.before, R = rkState();
-      return `<div class="ccover"><div class="panel result">${ccEndKings(rec.res, rec.color)}<span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</em></div>${ccGlLeft(R.rd) ? `<p class="rknote">Provisional: while the app is still learning your level, each game moves your rating more. The swings shrink as you play.</p>` : ""}<p>The coach watched the whole game. Go through it now.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
+      return `<div class="ccover"><div class="panel result">${ccEndKings(rec.res, rec.color)}<span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</em></div>${ccGlLeft(R.rd) ? `<p class="rknote">Provisional: your first games move your rating more.</p>` : ""}${ccGlLeft(R.rd) ? "" : `<p>Go through it move by move with your coach.</p>`}<div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
     }
 

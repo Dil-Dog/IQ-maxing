@@ -39,7 +39,7 @@
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {
           if (!live()) return;
-          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result">${ccEndKings(res, you)}<span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><p class="rknote">Practice game, unrated. Play Ranked to move your Elo.</p><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
+          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result">${ccEndKings(res, you)}<span class="eyebrow">Practice game · ${esc(why)}</span><div class="ccbig">${title}</div><p>Go through it move by move with your coach.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
           $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "again") newGame(); if (o === "lobby") lobby(); };
         }, res === "win" && game.in_checkmate() ? 1100 : 500);
       }

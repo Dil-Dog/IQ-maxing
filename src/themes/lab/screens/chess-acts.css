@@ -26,8 +26,8 @@ html[data-skin="greek"] .cckings i:is(*,#x) svg{filter:drop-shadow(0 0 1px #E4DC
 html:not([data-skin="greek"]) .cckings img{filter:drop-shadow(0 0 .8px rgba(255,255,255,.75)) drop-shadow(0 4px 5px rgba(0,0,0,.5))}
 @keyframes cckfall{from{transform:none}30%{transform:rotate(-9deg)}}
 .cckings .down{animation:cckfall .3s cubic-bezier(.5,0,.7,1) .32s backwards}
-html:not([data-x]) .ccover .panel:has(.cckings){position:relative}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,.rknote){max-width:calc(100% - 130px)}
-@media (max-height:760px){.cckings{top:10px;right:10px;width:92px;height:78px}.cckings .up.two{right:42px}.cckings .down{right:31px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,.rknote){max-width:calc(100% - 100px)}}
+html:not([data-x]) .ccover .panel:has(.cckings){position:relative}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 130px)}
+@media (max-height:760px){.cckings{top:10px;right:10px;width:92px;height:78px}.cckings .up.two{right:42px}.cckings .down{right:31px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 100px)}}
 @media (prefers-reduced-motion:reduce){.cckings .down{animation:none}}
-@media (max-height:620px){.cckings{width:70px;height:58px}.cckings .up.two{right:32px}.cckings .down{right:23px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,.rknote){max-width:calc(100% - 74px)}}
-@media (max-width:340px){.cckings{display:none}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,.rknote){max-width:none}}
+@media (max-height:620px){.cckings{width:70px;height:58px}.cckings .up.two{right:32px}.cckings .down{right:23px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 74px)}}
+@media (max-width:340px){.cckings{display:none}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:none}}

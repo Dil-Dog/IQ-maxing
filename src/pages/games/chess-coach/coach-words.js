@@ -26,13 +26,13 @@
     }
     function fitNow(p, say, box, words) {
       const room = () => { const cs = getComputedStyle(say); return say.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - words.offsetHeight; };
-      box.classList.remove("nomv", "ovk", "t1", "t2", "ccopenw"); p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
+      box.classList.remove("nomv", "ovk", "t1", "t2", "ccopenw"); if (say.classList.contains("alert")) box.classList.add("nomv", "ovk"); // "Hold on" waits for an answer: his card has the room of the moves and of the keys
+      p.classList.remove("ccclip"); p.style.maxHeight = ""; $(".ccmore", say)?.remove();
       if (p.id !== "cctxt") say.classList.toggle("short", p.textContent.length <= (innerHeight >= 800 ? 240 : 110)); // a few words are said large (a game sets this itself)
       say.classList.toggle("lead", !!$("#ccmv.none", stage) && say.classList.contains("short")); // nobody has moved yet: he has the whole card (score-sheet.css)
       if (room() < 0) say.classList.remove("lead");
       if (room() < 0) say.classList.remove("short");
       if (room() < 0) box.classList.add("nomv");
-      if (room() < 0 && say.classList.contains("alert")) box.classList.add("ovk"); // he waits for an answer: his card may cover the keys
       if (room() < 0) box.classList.add("t1");
       if (room() < 0) box.classList.add("t2");
       const mv = $("#ccmv", stage); if (mv) lastMoves(mv); // the newest move stays in view when the sheet changes size

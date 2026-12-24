@@ -69,7 +69,7 @@ G({
     };
     const moveNow = () => Math.min(P.n, Math.max(step + 1, notes.length)), moveOf = () => `Move ${moveNow()} of ${P.n}`;
     function buttons(list) {
-      const B = { hint: `<button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
+      const B = { hint: `<button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn pri" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn${list[1] ? "" : " pri"}" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
     }
     mb.onclick = e => {
@@ -184,7 +184,7 @@ G({
         const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
         ctx.t(() => {
           if (game !== g0) return;
-          answered = r ? { from: r.from, to: r.to, color: opp, plies: 2, took: r.captured && !(r.flags || "").includes("e") ? m.color + r.captured : "" } : { plies: 1 }; if (r) { last = game.move(r); if (r.to === tried) tried = null; }
+          answered = r ? { from: r.from, to: r.to, color: opp, plies: 2, took: r.captured && !(r.flags || "").includes("e") ? m.color + r.captured : "" } : { plies: 1 }; if (r) { last = game.move(r); } tried = null;
           draw(); locked = false; buttons(["retry", "sol", "next"]);
         }, 320);
       }, 380);

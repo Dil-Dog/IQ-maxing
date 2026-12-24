@@ -3,7 +3,8 @@
    shows how the opponent answers a move that did not work (pages/games/mate-finder/mate-reply.js). Both looks. Listed by mate-board.css.
    The king grows with the banner.
 */
-.mtghost{position:absolute;z-index:1;inset:0;opacity:.62;pointer-events:none}.sq:has(.mtghost) .pc{position:relative;z-index:2}.mtghost svg{display:block;width:100%;height:100%;overflow:visible}
+/* the piece he took is seen going, then it is gone */
+.mtghost{position:absolute;z-index:1;inset:0;opacity:0;pointer-events:none;animation:mtgone .28s ease-in .5s backwards}@keyframes mtgone{from{opacity:.75}}@media (prefers-reduced-motion:reduce){.mtghost{animation:none}}.sq:has(.mtghost) .pc{position:relative;z-index:2}.mtghost svg{display:block;width:100%;height:100%;overflow:visible}
 .mtarrow{position:absolute;z-index:3;left:0;top:0;pointer-events:none;overflow:visible;--ln:#1B1B20;--rim:#FFF}
 .mtarrow.w{--ln:#FFF;--rim:#1B1B20}
 .mtarrow path{fill:none;stroke-linejoin:round;stroke-linecap:round}
