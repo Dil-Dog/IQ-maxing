@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The Games list: a row of six skill keys, then one block per skill: the game you play most as a dark tile with its picture and best score
-   (featTile), under it the skill's other games as white keys, two side by side, an odd last one across the page (gameRow), each with its drawing (row-art.js). A tap anywhere on either starts the game. A small accent mark says a game is in Today's Six and not played yet.
+   (featTile), under it the skill's other games as white keys, two side by side, an odd last one across the page (gameRow), each with its drawing (row-art.js). A tap anywhere on either starts the game. A small accent mark says a game is in Today's Six and not played yet, a small green arrow that you are clearly better at it lately.
    A skill's own page is in skill-page.js.
 */
 function applyLay() {
@@ -30,17 +30,19 @@ const roundsTxt = n => n ? `${n} round${n === 1 ? "" : "s"}` : "Not played yet";
 const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
 // in Today's Six and still to play; the red dot is said in words too
 const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
+// a green arrow beside the name of a game that is clearly up (verdicts.js); the others get none
+const upMark = g => gameReport(g).v === "up" ? UP_MARK + `<span class="rsig">, clearly up</span>` : "";
 // look: "half" (one of two side by side) or "wide" (across the page)
 function gameRow(g, look) {
   const f = rowFacts(g);
-  return `<button class="grow gl-${look}" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow gl-${look}" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}${upMark(g)}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 // further down the list it comes after the page has opened (row-art.js)
 const featArt = (id, later) => { if (later && HERO_SCENES[id]) return `<span class="fart" data-art="${id}"></span>`; const a = heroSpot(id).replace(/viewBox="[^"]+" preserveAspectRatio="\w+/, `viewBox="${(ROW_CUT[id] || [0, 0, 240, 200]).join(" ")}" preserveAspectRatio="xMidYMid`); return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
 function featTile(g, most, later) {
   const f = rowFacts(g);
-  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id, later)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id, later)}<b class="fn">${g.name}${upMark(g)}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
 function skillBlock(gs, later) {

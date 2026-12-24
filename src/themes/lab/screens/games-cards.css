@@ -9,6 +9,10 @@ html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-sh:var(--key-sh
 html[data-skin="greek"]:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-bg:var(--panel);--gl-sh:0 3px 0 var(--c-line)}
 html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{transform:translateY(2px)}html:root:not([data-skin="greek"]):not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{--gl-sh:var(--key-dn-sh)}
 html:root .rows .grow:is(.gl-half,.gl-wide)::before{content:none}
+/* clearly up: a small green arrow after the name, in both looks */
+html:root :is(.grow,.gfeat) .upm.upm{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:7px;border-radius:50%;background:#11804B;vertical-align:-3px}html:root .gfeat .upm.upm{width:20px;height:20px;margin-left:9px;vertical-align:-1px}
+html:root .upm+.rsig{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:385px){html:root .rows .grow.gl-half .gn b:has(.upm){font-size:13px}html:root .grow .upm.upm{width:16px;height:16px;margin-left:5px}}
 /* wide */
 html:root .rows .grow.gl-wide{grid-column:1/-1;height:88px;padding:0 16px 0 14px;gap:14px}
 html:root .rows .grow.gl-wide .gart{width:124px;height:88px;margin:-16px 0 0}html:root .rows .grow.gl-wide .gart .hart{transform:none}
