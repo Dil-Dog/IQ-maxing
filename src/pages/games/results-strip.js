@@ -2,7 +2,7 @@
    Results: this round against your usual and your best, on the same drawing as a skill page's (round-trace.js): your last 20 rounds as one calm line that fades in from the left, your usual range a band behind it,
    your best a level line, and this round the one accent stroke at the end, up or down from where you were, with the metal bead on it. Each point of the line is five rounds without their best and worst; the last is this round itself.
    Better is always up, also where less is better; there it says so. Heights are places on a scale, not lengths, so the scale may begin where your scores begin.
-   The names stand on the picture itself, in a column on the right the line never enters: "best 40" on its line, "usual 27–36" inside the band. No key to look up, no bracket: an ordinary round is no loss, so its main reading is your usual range.
+   The names stand on the picture itself, on the left, where the line has not begun yet: "best 40" on its line, "usual 27–36" inside the band. No key to look up, no bracket: an ordinary round is no loss, so its main reading is your usual range.
    After a new best the line runs from edge to edge, the ground between the old best and this round is green with the gain on it, and the usual range stands in the row under it.
    A part of results-page.js, which lists it. The look: themes/lab/screens/results-range.css, Greek themes/greek/results.css.
      usualStrip(g, past, now, { a, b, old, gain, best, na, nb })   past = the rounds before this one, oldest first; old = the best before this round, given only when it was beaten;

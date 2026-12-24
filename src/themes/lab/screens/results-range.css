@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The bold look, results: this round against your usual and your best (usualStrip() in pages/games/results-strip.js): one line over your usual range,
-   your best a level line, this round the accent stroke with its dot at the end; after a new best the ground won is green, its gain the biggest thing there. The line runs from edge to edge; on any other round the names "best" and "usual" have a column of their own on the right (--rg wide). Lays out both looks (:not([data-x]) only keeps the weight of the rule);
+   your best a level line, this round the accent stroke with its dot at the end; after a new best the ground won is green, its gain the biggest thing there. The line runs from edge to edge; on any other round it ends at the right edge too, and the names "best" and "usual" stand where it has not begun yet, on the left (--gut wide). Lays out both looks (:not([data-x]) only keeps the weight of the rule);
    Greek adds its own stone and letters in themes/greek/results.css. A part of results.css, which lists it.
    It is made like the dial above it: a strip cut into the page (--rswell), your usual range milled a little deeper into it, your best a scribed line, this round a metal bead.
 */
@@ -25,12 +25,12 @@ html.lay-d[data-scr="game"]:not([data-x]) .rspo.thin{left:-8px}
 @keyframes rspo{from{transform:scaleY(0)}}
 html.lay-d[data-scr="game"]:not([data-x]) .urng .urg{position:absolute;left:14px;margin:0;translate:0 -50%;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:min(38px,calc(120px/(var(--n)*.8)));line-height:.8;letter-spacing:-.03em;color:var(--rsgain)}
 html.lay-d[data-scr="game"]:not([data-x]) .urng .urg small{margin-left:5px;font:600 15px/16px var(--f-body);letter-spacing:0}
-/* a round under your best: a column on the right for the two names, inside the picture */
-html.lay-d[data-scr="game"]:not([data-x]) .rsord{--rg:112px}
-html.lay-d[data-scr="game"]:not([data-x]) .rsord :is(.rsw,.rsus){left:auto;right:0;box-sizing:border-box;width:calc(var(--rg) - 19px);text-align:left}
+/* a round under your best: the two names stand at the left, on the best line and inside the band, before the line begins; the line runs on to the right edge, as after a new best */
+html.lay-d[data-scr="game"]:not([data-x]) .rsord{--gut:104px}
+html.lay-d[data-scr="game"]:not([data-x]) .rsord :is(.rsw,.rsus){left:14px;text-align:left}
 html.lay-d[data-scr="game"]:not([data-x]) .rsus{position:absolute;top:clamp(var(--un) + 4px,var(--at) - 18px,100% - 34px);white-space:nowrap;font-size:13px;line-height:15px;color:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-x]) .rsus strong{display:block;margin-top:2px;font:900 min(20px,calc(84px/(var(--c)*.72)))/18px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em}html.lay-d[data-scr="game"]:not([data-x]) .rsus strong.two{margin:0;font:700 13px/15px var(--f-body);letter-spacing:0}
-html.lay-d[data-scr="game"]:not([data-x]) .rsord .rsl{padding-right:calc(var(--rg) - 14px)}
+html.lay-d[data-scr="game"]:not([data-x]) .rsord .rsl{padding-left:calc(var(--gut) - 4px)}
 /* a new best: the gain is as tall as the green allows */
 html.lay-d[data-scr="game"]:not([data-x]) .rsb{container-type:size}html.lay-d[data-scr="game"]:not([data-x]) .rsup:not(.rsthin) .urg{font-size:clamp(20px,calc(var(--fh)*1.05cqh),38px)}html.lay-d[data-scr="game"]:not([data-x]) .rsup:not(.rsthin) .urg small{display:inline}
 /* a new best so close to the old one that the gain finds no room on the green: it stands before it */
