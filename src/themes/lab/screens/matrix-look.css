@@ -23,6 +23,9 @@ html:not([data-skin="greek"]) .mxbox{--mx-floor:linear-gradient(#050507,#17171C)
 .mxbox .tile.won{animation:none!important}
 /* the tile in its socket: sunk between the walls, no side of its own any more; the walls close round it as it lands */
 .mxbox .tile.won::before{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 5px var(--mx-wall,#08080A),inset 0 11px 7px -4px rgba(0,0,0,.55);animation:mxsit .1s .19s backwards}@keyframes mxsit{from{opacity:0}}
+/* the edges of an inlaid shape (matrix-inlay.js); Greek shapes are painted, so they have none */
+.mxin .sh{stop-color:#000;stop-opacity:.42}.mxin .hi{stop-color:#FFF;stop-opacity:.3}.mxin .fa{stop-color:#FFF;stop-opacity:.13}.mxin .no{stop-opacity:0}.mxlip{color:#FFF}html[data-theme="dark"] .mxlip{color:#5E5E69}
+html[data-skin="greek"] .mxin stop{stop-opacity:0}html[data-skin="greek"] .mxlip{display:none}
 /* the rule */
 html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minmax(0,1fr)) clamp(66px,21vw,84px)}
 .mrule{position:relative;grid-column:4;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 3px;border-radius:8px;color:var(--q);--c1:#F4F4F6;--c2:#7DA7FF;--c3:#F0AE3C}

@@ -1,8 +1,9 @@
 /* ABOUT THIS FILE
    Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: every row ends in a tag that shows
-   what that row holds (matrix-rule.js). Looks: themes/lab/screens/matrix-look.css.
+   what that row holds (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
 */
 @include pages/games/matrix-rule.js
+@include pages/games/matrix-inlay.js
 /* ---------- Matrix (abstract reasoning) ---------- */
 G({
   id: "matrix", name: "Matrix", cat: "reasoning", dir: "hi",
@@ -12,7 +13,7 @@ G({
   mount(stage, ctx) {
     const SH = ["circle", "square", "triangle", "diamond", "hexagon", "star"];
     let qi = 0, right = 0, locked = false;
-    stage.innerHTML = `<div class="status" id="xs"></div><div class="plate qbox mxbox"><div class="say" id="xe" aria-live="polite"></div><div class="mx" id="xm"></div></div><div class="opts" id="xo"></div>`;
+    stage.innerHTML = `${MX_DEFS}<div class="status" id="xs"></div><div class="plate qbox mxbox"><div class="say" id="xe" aria-live="polite"></div><div class="mx" id="xm"></div></div><div class="opts" id="xo"></div>`;
     const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage), lamps = roundLamps(stage);
     function tile(t) {
       // as large as the tile allows, and the same clear space between any two: each shape is measured by how wide it is drawn, outline included
@@ -20,7 +21,7 @@ G({
       const r = n === 1 ? 35 : Math.min(n === 2 ? 24 : 18, 50 / (k + 0.27)), step = r * (k + 0.27) + 6, h = step * 0.45, line = n === 1 ? 7 : 5.5;
       // two side by side; three stand one over two
       const at = n === 1 ? [[59, 46]] : n === 2 ? [[59 - step / 2, 46], [59 + step / 2, 46]] : [[59, 46 - h], [59 - step / 2, 46 + h], [59 + step / 2, 46 + h]];
-      return `<svg viewBox="0 0 118 92">${at.map(([x, y]) => shape(t.shape, x, y, r, COLORS[t.color], t.fill)).join("").replace(/stroke-width="(?!2")[^"]*"/g, `stroke-width="${line}"`)}</svg>`;
+      return `<svg viewBox="0 0 118 92">${at.map(([x, y]) => mxInlay(t.shape, x, y, r, COLORS[t.color], t.fill, line)).join("")}</svg>`;
     }
     function make(level) {
       const attrs = ["shape", "count", "color", "fill"];
