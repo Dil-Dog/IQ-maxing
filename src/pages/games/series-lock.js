@@ -28,17 +28,17 @@ function slkBow(lock) {
   const turnUp = Math.min(30, 4 + top * .8); lock.style.setProperty("--tilt", -Math.asin(turnUp / (r - l)) * 180 / Math.PI + "deg"); lock.style.setProperty("--slo", `${l}px ${h}px`);
   lock.style.setProperty("--stop", top + "px"); lock.style.setProperty("--slx", x + "px"); lock.style.setProperty("--slw", sw + "px"); lock.style.setProperty("--sup", -up + "px");
 }
-// one cut of the letter (--wd) in every question; only a text too long for its room gets smaller (--k)
+// one cut of the letter (--wd) in every question; only a text too long for its room gets smaller (--k), all of it together, and then with wider gaps (.long)
 function slkFit(el, room) {
-  el.style.setProperty("--k", 1); const w = el.scrollWidth;
+  el.style.setProperty("--k", 1); el.classList.remove("long"); if (el.scrollWidth > room) el.classList.add("long"); const w = el.scrollWidth;
   if (w > room) el.style.setProperty("--k", Math.floor(room / w * 1000) / 1000);
 }
 function seriesLock(stage) {
   const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
   const fitRow = () => { const cs = getComputedStyle(row); slkFit($(".slk-row", row) || row, row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
-  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const hop = $(".hop", f), side = hop && hop.textContent ? hop.offsetWidth + 14 : 16; slkFit($("span", f), win.clientWidth - 2 * side); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const side = Math.max(16, ...$$(".hop,.was", f).map(e => e.textContent ? e.offsetWidth + 18 : 0)); slkFit($("span", f), win.clientWidth - 2 * side); };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
-  const face = (text, cls, hop = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop">${hop}</em><span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : ""}</span>`; return f; };
+  const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop"></em>${was ? `<s class="was">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
   // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it
   function turn(f) {
     const old = win.lastElementChild; win.appendChild(f); fitFace(); if (!old) return;
@@ -71,8 +71,13 @@ function seriesLock(stage) {
       const at = (up, turn) => ({ transform: `translateY(calc(var(--sup)*${up})) rotate(calc(var(--tilt)*${turn}))` }); // it jumps out, then swings open
       FX.a(arm(), [at(0, 0), { ...at(1.1, .1), offset: .35 }, { ...at(1, 1.15), offset: .75 }, at(1, 1)], { duration: 360, easing: "ease-out" });
     },
-    rattle() { lock.classList.add("shut"); FX.a(arm(), [[0, 0], [-1.5, -4], [1.5, 0], [-1.5, -3], [1, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px,${y}px)` })), { duration: 280, easing: "linear" }); },
-    show(ans) { turn(face(slkNum(ans), "rvl")); },
+    // wrong: what you typed is struck through in red at once, and the shackle gives one short tug and stays shut
+    refuse(v) {
+      win.replaceChildren(face(slkNum(v), "bad")); fitFace(); FX.a($(".slk-cut", win), [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 130 }); lock.classList.add("shut");
+      FX.a(arm(), [{ transform: "none" }, { transform: "translateY(-7px)", offset: .3 }, { transform: "translateY(1.5px)", offset: .65 }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+    },
+    // then the roller turns to the answer, and what you typed stands small beside it
+    show(ans, was) { turn(face(slkNum(ans), "rvl", slkNum(was))); },
     get face() { return win; }
   };
 }

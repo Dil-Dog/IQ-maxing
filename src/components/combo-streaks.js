@@ -1,17 +1,25 @@
 /* ABOUT THIS FILE
-   Points for a right answer: "+4" pops up on the key you pressed and flies into the score, and the run counter in the message strip's
-   right corner: a drum that rolls from ×1 to ×4 over five notches; five right in a row fill them and roll it on. Looks: themes/lab/screens/success.css.
+   Points for a right answer: "+4" comes up beside the score, in the line above the game, in the same place in every game; and the run counter in the
+   message strip's right corner: five notches, one for each right answer in a row. When they are full the drum over them comes: ×2, then ×3, ×4. Looks: themes/lab/screens/success.css.
 */
 /* ---------- combo streaks ---------- */
+// "+4" stands right after the words on the line, never over the board: the score beside it rolls to its new number at the same moment
 function floatPts(from, text) {
-  const stage = from && from.closest("#stage"), score = stage && $(".status b", stage);
-  if (!score || !FX.ok()) return;
-  // on the key's top edge; a low key keeps its middle free, and so do the letters of a word. In Quick Math's window: at its right end, clear of the next sum
-  const b = from.getBoundingClientRect(), r = { left: from.matches(".aslot") ? b.right - b.width / 2 - 52 : b.height < 110 ? b.left - b.width / 2 + 30 : b.left, width: b.width, top: from.matches(".aslot") ? b.top + b.height / 2 : b.top - (from.closest(".sign-frame") ? 22 : 0) }, q = score.getBoundingClientRect(), f = document.createElement("span");
-  f.className = "floatpts"; f.textContent = text; f.setAttribute("aria-hidden", "true");
-  f.style.left = (r.left + r.width / 2) + "px"; f.style.top = r.top + "px"; document.body.appendChild(f);
-  const off = () => { f.remove(); if (stage.isConnected) FX.pop($(".status b", stage), 1.25, 200); }, x = q.left + 16 - r.left - r.width / 2, y = q.top + 12 - r.top, at = (x, y, s) => `translate(-50%,-50%) translate(${x}px,${y}px) scale(${s})`;
-  f.animate([{ transform: at(0, 12, 0.5), opacity: 0 }, { transform: at(0, 0, 1.12), opacity: 1, offset: 0.18 }, { transform: at(0, 0, 1), opacity: 1, offset: 0.45, easing: "cubic-bezier(.5,0,.8,.6)" }, { transform: at(x, y, 0.55), opacity: 0.9 }], { duration: 340 }).finished.then(off, off);
+  const stage = from && from.closest("#stage"), line = stage && $(".status", stage); if (!line || !FX.ok()) return;
+  requestAnimationFrame(() => { // by now the game has written the new score
+    if (!line.isConnected || !line.offsetHeight) return;
+    const n = $(".rdn", line) || $("b", line); if (n && !n.getAnimations().length) { n.style.display = "inline-block"; FX.a(n, [{ transform: "translateY(12px)", opacity: 0.35 }, { transform: "translateY(-2px)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 220 }); }
+    const old = $(".floatpts", stage); if (old) old.remove();
+    const L = line.getBoundingClientRect(), all = document.createRange(); all.selectNodeContents(line);
+    const words = [...all.getClientRects()].filter(r => r.width && r.top < L.top + 20), nb = ($("b", line) || line).getBoundingClientRect(), f = document.createElement("span");
+    // what else stands on the line: the mode key, and your best when it stays beside the key
+    const best = $(".gwrap:is(.bst1,.bst2) #gmeta .chip"), key = $(".mlab"), stop = Math.min(innerWidth - 12, ...[best, key].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).filter(r => Math.abs(r.top - L.top) < 30).map(r => r.left - 4));
+    f.className = "floatpts"; f.textContent = text; f.setAttribute("aria-hidden", "true"); stage.appendChild(f);
+    const x = Math.max(...words.map(r => r.right), nb.right) + 8; if (x + f.offsetWidth > stop) { f.remove(); return; }
+    f.style.left = x + "px"; f.style.top = nb.top + nb.height / 2 + "px";
+    const off = () => f.remove(), at = (x, s) => `translate(${x}px,-50%) scale(${s})`;
+    f.animate([{ transform: at(0, 0.4), opacity: 0 }, { transform: at(0, 1.12), opacity: 1, offset: 0.14 }, { transform: at(0, 1), opacity: 1, offset: 0.26 }, { transform: at(0, 1), opacity: 1, offset: 0.8 }, { transform: at(-14, 0.7), opacity: 0 }], { duration: 700 }).finished.then(off, off);
+  });
 }
 function makeCombo(after) {
   const box = $(".plate,.rot,.sign-wall", after.parentNode), el = document.createElement("div"); el.className = "combo"; box.appendChild(el);

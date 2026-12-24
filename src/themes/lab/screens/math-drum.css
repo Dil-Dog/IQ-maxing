@@ -31,6 +31,7 @@ html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radiu
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.no{color:var(--bad)}
+.qmcut{position:absolute;left:50%;top:50%;width:min(74%,2.5em);height:.1em;border-radius:.05em;background:var(--bad);box-shadow:0 0 0 3px var(--ring);transform:translate(-50%,-50%)}
 /* told, not earned: the ring as it is, in a green outline */
 html:not([data-skin="greek"]) .stage .qbox.mbox>.ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 5px #1FA465}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}

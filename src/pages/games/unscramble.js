@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Unscramble: anagrams. Heavy letters lie loose on a bench; the ones you tap go up, lit, into the sockets of a big sign. A right word lights the whole
-   sign green, then goes up on the wall as a small sign of its own, and the room gets a little brighter. A letter Hint gave you, and a word you skipped, are outlines only.
+   sign green, then goes up on the wall as a small sign of its own, and the room gets a little brighter. After a wrong word the letters drop back to the bench. A letter Hint gave you, and a word you skipped, are outlines only.
    Its part: sign-letters.js (cuts each letter to its place). Looks: themes/lab/screens/sign.css, Greek: themes/greek/play-architrave.css.
 */
 /* ---------- Unscramble (anagrams) ---------- */
@@ -15,7 +15,7 @@ G({
   how: "Type the word or tap the letter tiles, then press Enter. Hint reveals the next letter but resets your streak, and a word with more than one hint scores nothing.",
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
-    const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, sc = "", words = 0, hint = 0, told = -1, hung = 0; // hung = how many words went up on the wall, told = the place whose letter Hint gave away
+    const pool = shuffle([...new Set(WORDS)]); let k = 0, got = 0, left = 90, cur, sc = "", words = 0, hint = 0, told = -1, missed = "", hung = 0; // hung = how many words went up on the wall, told = the place whose letter Hint gave away, missed = the wrong word that just came down
     const sig = w => w.split("").sort().join("");
     stage.innerHTML = `<div class="timerbar"><i id="ut" style="width:100%"></i></div><div class="status" id="us"><b>0 pts</b></div><div class="sign" id="sg"><div class="sign-wall"><i class="sign-glow" aria-hidden="true"></i><div class="say" id="ue" aria-live="polite"></div><div class="sign-done" id="ug" aria-hidden="true">${"<b class='sign-free'></b>".repeat(4)}</div><div class="sign-frame" id="usl" aria-hidden="true"></div></div><div class="sign-bench"><div class="sign-loose" id="ul"></div><form id="uf" class="sign-keys" autocomplete="off"><input class="ans typed" id="ua" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your word"><button type="button" class="btn" id="ub" aria-label="Delete last letter"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button><button type="button" class="btn" id="uh">Hint</button><button type="button" class="btn" id="uk">Skip</button><button class="btn pri" id="un">Enter</button></form></div></div>`;
     const sg = $("#sg", stage), ul = $("#ul", stage), ua = $("#ua", stage), us = $("#us", stage), ue = $("#ue", stage), combo = makeCombo(us), sl = $("#usl", stage); let from = []; // from[k] = which loose letter the k-th letter came from
@@ -37,23 +37,34 @@ G({
     const rise = (k, o = {}) => { const el = sl.children[k] && sl.children[k].firstElementChild, key = ul.children[from[k]]; if (!el || !key || !FX.ok()) return;
       const a = key.getBoundingClientRect(), b = sl.children[k].getBoundingClientRect(), x = parseFloat(el.style.getPropertyValue("--x")) || 1, s = parseFloat(getComputedStyle(ul).getPropertyValue("--l")) / parseFloat(getComputedStyle(sl).fontSize);
       FX.a(el, [{ transform: `translate(${(a.left + a.width / 2 - b.left - b.width / 2) / x}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})` }, { transform: "none" }], Object.assign({ duration: 170, easing: "cubic-bezier(.3,.9,.4,1)" }, o)); };
-    ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
+    // a wrong word: the tubes flicker out and its letters drop back to their places on the bench (what Hint gave you stays up). Nothing waits for it: a letter you tap or
+    // type meanwhile starts the next try, and a letter you take off yourself keeps the rest standing
+    const clear = () => {
+      const w = ua.value, keep = told >= 0 && w.toLowerCase().startsWith(cur.slice(0, told + 1)) ? told + 1 : 0, at = [...sl.children].map(el => el.getBoundingClientRect()), was = from.slice();
+      missed = w; ua.value = w.slice(0, keep); mark(); if (!FX.ok()) return;
+      const s = parseFloat(getComputedStyle(sl).fontSize) / parseFloat(getComputedStyle(ul).getPropertyValue("--l"));
+      was.slice(keep).forEach((i, k) => { const key = ul.children[i], a = at[k + keep]; if (!key || !a) return; const b = key.getBoundingClientRect();
+        FX.a(key, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})` }, { transform: "translateY(4px)", offset: .8 }, { transform: "none" }], { duration: 190, easing: "cubic-bezier(.5,0,.7,1)", delay: k * 8, fill: "backwards" }); });
+    };
+    const drop = () => { const w = ua.value; if (FX.ok()) ctx.t(() => { if (sg.dataset.is === "bad") FX.a(sl.firstElementChild && sl, [{ opacity: 1 }, { opacity: .3, offset: .3 }, { opacity: .9, offset: .5 }, { opacity: .15 }], { duration: 110, easing: "linear" }); }, 220);
+      ctx.t(() => { if (sg.dataset.is === "bad" && ua.value === w) clear(); }, FX.ok() ? 330 : 700); };
+    ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
     // a tap on a letter on the sign takes it down again
     sl.onclick = e => { const k = [...sl.children].indexOf(e.target.closest("i")); if (!uSkip && k >= 0 && k < ua.value.length) { SFX.p("anagram.back"); ua.value = ua.value.slice(0, k) + ua.value.slice(k + 1); from.splice(k, 1); ask(); mark(); } uFocus(); };
-    ul.onclick = e => { const t = e.target.closest("button"); if (uSkip || !t || t.classList.contains("used") || ua.value.length >= cur.length) return; const i = [...ul.children].indexOf(t); from[ua.value.length] = i; ua.value += sc[i]; SFX.p("anagram.tile", ua.value.length); ask(); mark(); rise(ua.value.length - 1); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
+    ul.onclick = e => { const t = e.target.closest("button"); if (uSkip || !t) return; if (sg.dataset.is === "bad") { clear(); if (t.classList.contains("used")) return; t.getAnimations().forEach(a => a.cancel()); } if (t.classList.contains("used") || ua.value.length >= cur.length) return; const i = [...ul.children].indexOf(t); from[ua.value.length] = i; ua.value += sc[i]; SFX.p("anagram.tile", ua.value.length); ask(); mark(); rise(ua.value.length - 1); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
     $("#ub", stage).onclick = () => { if (uSkip) return; ask(); SFX.p("anagram.back"); ua.value = ua.value.slice(0, -1); mark(); uFocus(); };
     $("#uh", stage).onclick = () => {
-      if (uSkip) return; ask(); let p = 0; while (p < ua.value.length && ua.value[p].toLowerCase() === cur[p]) p++; // letters already right stay
+      if (uSkip) return; ask(); if (missed && ua.value.length <= told + 1) ua.value = missed; let p = 0; while (p < ua.value.length && ua.value[p].toLowerCase() === cur[p]) p++; // letters already right stay
       if (p >= cur.length - 1) { ua.value = cur.slice(0, p); mark(); uFocus(); return; }
       SFX.p("anagram.hint"); hint++; told = p; ua.value = cur.slice(0, p + 1); combo.miss(); mark(); rise(p); uFocus(); };
     function next() {
       cur = pool[k++ % pool.length];
       let tries = 0; do sc = shuffle(cur.split("")).join(""); while ((sc === cur || WORDS.includes(sc) || ALT_WORDS.includes(sc)) && tries++ < 50);
-      hint = 0; told = -1; sg.dataset.n = cur.length; ua.value = ""; from = []; lay(); uFocus();
+      hint = 0; told = -1; missed = ""; sg.dataset.n = cur.length; ua.value = ""; from = []; lay(); uFocus();
       [...ul.children].forEach((el, k) => FX.a(el, [{ transform: "translateY(-16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 150, delay: k * 14, fill: "backwards" })); // a tap counts from the first moment
     }
-    // a solved word goes up on the wall as a small sign, in one of the places marked for it from the start; when every place is taken the newest replaces the oldest
+    // a solved word goes up on the wall as a small sign, in a place of its own; when every place is taken the newest replaces the oldest
     function stack(w, r) {
       const g = $("#ug", stage), most = matchMedia("(max-height:760px),(min-width:700px)").matches ? 2 : 4, b = document.createElement("b"), old = g.children[hung++ % most]; b.textContent = w; old.replaceWith(b);
       sg.style.setProperty("--hung", Math.min(1, 0.25 + hung * 0.09).toFixed(2));
@@ -71,7 +82,7 @@ G({
     $("#uf", stage).onsubmit = e => {
       e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
       if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; rollCount(us, got, ptsWord(got)); ask(); uWin(w); }
-      else { SFX.p("anagram.no"); combo.miss(); is("bad"); FX.shake(sl); sayVerdict(ue, false, "Not that word"); }
+      else { SFX.p("anagram.no"); combo.miss(); is("bad"); FX.shake(sl); sayVerdict(ue, false, "Not that word"); drop(); }
     };
     let uSkip = false, hold = false;
     $("#uk", stage).onclick = () => { if (uSkip) return; SFX.p("anagram.skip"); combo.miss(); sayAsk(ue, "It was"); // the word stands on the sign unlit, then the next letters come

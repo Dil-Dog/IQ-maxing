@@ -28,7 +28,7 @@ html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:ab
 /* what the game says, and the run */
 html .sign-wall>.say{position:relative;z-index:2;flex:none;align-items:flex-start;height:28px;padding:0 100px 0 20px;font:500 18px/26px var(--f-body);color:var(--ink-say);text-align:left;text-shadow:none!important}
 .sign-wall>.fxedge{display:none}
-.sign-wall>.combo{top:clamp(4px,1.3cqh,10px);right:16px;width:54px;gap:4px;transition:opacity .2s}
+.sign-wall>.combo{top:clamp(4px,1.3cqh,10px);right:16px;width:54px;gap:4px;--cbu:-16px}
 .sign-wall>.combo.combo b{height:28px;border-radius:0;background:none!important;box-shadow:none!important;font-size:22px!important;line-height:28px!important;text-align:right}
 .sign-wall>.combo.combo b::after{content:none}.sign-wall>.combo.combo.combo u{background:none!important;color:var(--ink-say)}
 .sign-wall>.combo i{height:5px;background:#3A3A44;box-shadow:none}.sign-wall>.combo i.on{background:rgb(var(--ok-c))}
