@@ -17,6 +17,9 @@ html[data-skin]:not(#x) .pk:nth-child(n){background:var(--wear,none),var(--c-blo
 /* Dylan's pick (2026-11-29): Stone everywhere, Meadow's green tiles with blue accents on Today */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{--c-tile:#4FA83A;--c-edge:#367C25;--c-tile-mute:#F2FBEC;--muted:#F2FBEC;--c-tacc:#174E9C;--red:#174E9C;--red-hi:#174E9C;--c-blue:#1F5FB8;
  --c-hi:color-mix(in srgb,var(--c-tile) 80%,#fff);--c-block:linear-gradient(180deg,var(--c-hi) 0 3px,transparent 0),var(--c-tile);--c-blocksh:inset 0 -5px 0 var(--c-edge)}
+/* the one accent of every game's object is this blue, on all screens (green stays for "yours" and "better"); the blue is lost on fired clay, so N-Back and Echo Grid take gold */
+html[data-skin="greek"]:not(#x):not(#y) :is(.gart,.fart,.fobj,.rnext,.dkey){--hero-acc:#2566C4}
+html[data-skin="greek"]:not(#x):not(#y) :is([data-art="nback"],[data-art="sequence"]){--hero-acc:#E9B843}
 
 /* Dylan 2026-11-29: animated scenes (clouds, birds, swaying trees and grass, pennants); static copies when the device asks for less motion */
 @media (prefers-reduced-motion:reduce){html[data-skin]:not(#x){--c-scene:url("data:image/svg+xml,{{svg-url assets/greek/scene-static.svg}}");--c-colo:url("data:image/svg+xml,{{svg-url assets/greek/colo-static.svg}}")}}
