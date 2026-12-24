@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Sudoku. Lab: nine metal plates standing in the graphite slab (logic-stage.css), a gutter between them. Given numbers are printed, black and heavy;
-   yours are tiles laid in shallow trays (sudoku-plates.css). The picked cell is a white key with a ring in the accent color and, while it is empty, a blinking caret. A finished plate settles flush and shines. k1 to k4 are a plate's corners, kb its bottom row, flat a finished
+   yours are tiles laid in shallow trays (sudoku-plates.css). The picked cell is a white key with a ring in the accent color and, while it is empty, a blinking caret. A finished plate clicks shut: its nine cells draw together, drop flush into the frame and shine. k1 to k4 are a plate's corners, kb its bottom row, flat a finished
    plate, --bx and --by a cell's place in it (pages/games/sudoku.js). Greek has its own marble board (themes/greek/). Listed by play.css.
 */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((100% - 10px)/9);--g:calc(var(--u) + 5px);--sq:#F3F3F6;--peer:#DCDCE4;--same:#ABABB8;--hair:#D3D3DC;--side:#9A9AA8;--pen:#1F5BD0;--lip:#FFF;--tilebg:linear-gradient(#FFF,#FAFAFC);--tileside:#B4B4C2;--pick:linear-gradient(#FFF,#FBFBFD);--pick-side:#83838F;grid-template-columns:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));grid-template-rows:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));box-sizing:border-box;border:0;padding:9px;overflow:visible;border-radius:var(--r)!important;background:var(--slab)}
@@ -17,7 +17,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user{color:var(--p
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.user:not(.sel,.wrong,.flat)::before{content:"";position:absolute;z-index:-1;inset:3px 4px 6px 3px;border-radius:5px;background:var(--tilebg);box-shadow:0 2px 0 var(--tileside),0 3px 3px rgba(12,12,28,.22)}
 /* a finished plate: it lies flush in the frame, one piece of brushed metal, no lines */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.flat.flat{box-shadow:none;background:linear-gradient(118deg,#DADAE2 12%,#FFF 42%,#E6E6EC 60%,#D3D3DC) calc(var(--bx)*50%) calc(var(--by)*50%)/300% 300%}html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.flat.flat{background-image:linear-gradient(118deg,#23232A 12%,#474752 42%,#2B2B33 60%,#202026)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:sdsink .28s cubic-bezier(.3,.7,.4,1)}@keyframes sdsink{from{transform:translateY(-3px)}}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.flat.sinks{animation:sdsink .29s cubic-bezier(.5,0,.3,1)}@keyframes sdsink{0%{transform:translate(calc((var(--bx) - 1)*4px),calc((var(--by) - 1)*4px - 5px))}55%{transform:translate(0,-2px)}100%{transform:none}}
 /* the picked cell: a raised white key with a strong ring, ready to be written in. Its row, column and plate are a shade darker, the same number a middle gray */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.peer:not(.flat){background:var(--peer)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.same{background:var(--same);font-weight:900}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.same.given{color:var(--ink)}

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Crowns on a phone: the board comes first. One line of words with Clear, one slim row of rules, and the height that is saved goes into the board,
+   Crowns on a phone: the board comes first. One line of words with Clear, the four rules (crowns-rules.css), and the height that is saved goes into the board,
    whose cells are square where there is room; the regions wear one set of deep enamel colors. Both looks. Listed by board-fill.css, whose rules it finishes.
 
 */
@@ -8,12 +8,9 @@ html:root:root[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#DB6129;--rg1:#F
 html:root:root[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#BC5120;--rg1:#D29C1C;--rg2:#6A9C2E;--rg3:#106A50;--rg4:#4FA5BF;--rg5:#2854B0;--rg6:#805BBE;--rg7:#B33767}
 @media (max-width:699px) and (min-height:780px){
 /* ---- Crowns ---- */
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.lgline{flex:none;height:144px;container-type:normal;padding:16px 8px 12px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin{grid-template:52px 44px/minmax(0,1fr) auto;gap:8px 10px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin>b.b.b,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin>b{font-size:26px;line-height:32px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.bad .cin.cin.cin>b{font-size:18px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules{height:44px;max-height:44px;align-items:center}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules::before{display:block}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules .crmap.crmap,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules small:not(.no) u{display:none!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules small u{display:inline;font:inherit;color:inherit}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i{flex:1 1 auto;height:40px;padding:0 6px;display:flex;align-items:center;justify-content:center}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small{font:600 15px/20px var(--f-body)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.lgline{flex:none;height:152px;container-type:normal;padding:16px 8px 12px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin{grid-template:48px 62px/minmax(0,1fr) auto;gap:12px 12px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin>b.b.b,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline .cin.cin.cin>b{font-size:23px;line-height:30px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.bad .cin.cin.cin>b{font-size:18px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.05)}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns~.lgrail.lgrail.lgrail{flex:1 1 96px;min-height:64px;max-height:116px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns>.slabs{height:100%}
@@ -22,3 +19,4 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crow
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.05)}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.lgline{flex:none}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns~.lgrail.lgrail.lgrail{flex:1 1 60px}
 }
+@include themes/lab/screens/crowns-rules.css
