@@ -82,46 +82,46 @@ G({
   fmt: s => s + "/12", statLabel: "Best score",
   mount(stage, ctx) {
     let qi = 0, right = 0, cur, locked = false, hint = 0;
-    stage.innerHTML = `<div class="status" id="es"></div><div class="plate qbox sebox"><div class="say" id="ee" aria-live="polite"></div><div class="nums" id="eq"></div></div><form id="ef" class="kform keytray" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
-    const eh = $("#eh", stage), go = $("#ef .btn.pri", stage), lamps = roundLamps(stage);
+    stage.innerHTML = `<div class="status" id="es"></div>` + SLK_HTML;
+    const eh = $("#eh", stage), go = $("#ef .btn.pri", stage), lamps = roundLamps(stage), lock = seriesLock(stage);
+    const es = $("#es", stage), ea = $("#ea", stage), ee = $("#ee", stage);
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
-    // each number is a block, higher when the number is higher; HOP, over the gap before it, tells what was done to the number
-    const HOP = `<em class="hop"><i></i></em>`;
+    // what was done to a number to get the next one
     const step = (a, b, ratio) => ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
-    const hops = (s, ratio, last, delay) => { eq.classList.add("steps"); $$(".hop i", eq).forEach((el, k) => { if (k >= s.length - 1) return; el.textContent = step(s[k], s[k + 1], ratio); if (last) el.className = k === s.length - 2 ? last : ""; FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * delay, fill: "backwards" }); }); };
     const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
     function showHint() {
       if (locked || hint >= 3) return; hint++; SFX.p("series.hint", hint);
       const H = SHINT[cur.k] || SHINT[0], s = cur.shown;
       if (hint === 1 && H.show) {
-        if (H.show === "split") $$(".n", eq).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga"));
-        else hops(s, H.show === "ratio", "", 50);
+        if (H.show === "split") lock.split();
+        else s.slice(1).forEach((x, k) => ctx.t(() => { if (!locked && s === cur.shown) lock.hop(k, step(s[k], x, H.show === "ratio")); }, k * 50));
       }
       const say = x => typeof x === "function" ? x(cur) : x, txt = hint === 1 ? say(H.a) : hint === 2 ? say(H.b) : ruleLine(cur.e);
-      sayAsk(ee, `<i>Hint ${hint} of 3</i> ${txt}`); FX.a(ee.lastElementChild, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
+      sayAsk(ee, `<i>Hint ${hint} of 3</i> ${txt.replace(/ = /g, "\u00a0=\u00a0")}`); FX.a(ee.lastElementChild, [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 220 });
       eh.textContent = hint >= 3 ? "No more hints" : "Another hint"; eh.disabled = hint >= 3; if (!matchMedia("(pointer:coarse)").matches) ea.focus({ preventScroll: true });
     }
     eh.onclick = showHint;
 
-    const es = $("#es", stage), eq = $("#eq", stage), ea = $("#ea", stage), ee = $("#ee", stage); keypad(ea, $("#ekp", stage), { neg: true });
-    const show = typedInto(ea, v => { if (locked) return; const q = $(".q", eq); q.classList.toggle("has", !!v); $("u", q).textContent = v || "?"; seriesFit(eq); });
+    keypad(ea, $("#ekp", stage), { neg: true });
+    const show = typedInto(ea, v => { if (!locked) lock.typed(v); });
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
       cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit"); ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<span class="qw">Question </span>${qi + 1}/12 · <b>${right} correct</b>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
-      eq.className = "nums"; eq.innerHTML = cur.shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? HOP : ""}<u>${String(x).replace("-", "−")}</u></span>`).join("") + `<span class="n q" style="--i:${cur.shown.length}">${HOP}<u>?</u></span>`; seriesColumns(eq, cur.shown); seriesHeights(eq, cur.shown); show(); SFX.p("series.deal", cur.shown.length); ea.focus();
+      lock.deal(cur.shown); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; if (ok) go.classList.add("gotit");
       if (ok) rollCount(es, right, "correct"); sayVerdict(ee, ok, ok ? (hint ? "Correct, half a point" : "Correct") : `Not quite <s>${ea.value.trim().replace("-", "−")}</s>`, ruleLine(cur.e));
-      const H = SHINT[cur.k] || SHINT[0], sq = cur.shown.concat(cur.ans), spans = $$(".n", eq), st = FX.ok() ? 200 : 0;
-      if (H.show === "split") spans.forEach((el, k) => { el.classList.remove("ga", "gb"); ctx.t(() => { el.classList.add(k % 2 ? "gb" : "ga"); FX.pop($("u", el), 1.1, 220); }, k * st); });
-      else { hops(sq, H.show === "ratio", ok ? "fin" : "rvl", st); spans.slice(1, -1).forEach((el, k) => ctx.t(() => FX.pop($("u", el), 1.1, 220), k * st)); }
-      const tq = (sq.length - 1) * st, q0 = qi;
-      // the tops light up from block to block, up to the empty place
-      spans.slice(1).forEach((el, k) => ctx.t(() => el.classList.add(ok ? "lit" : "led"), k * st));
-      ctx.t(() => { $(".q u", eq).textContent = String(cur.ans).replace("-", "−"); const q = $(".q", eq); q.classList.add(ok ? "ok" : "rvl"); seriesHeights(eq, sq, true); seriesFit(eq); SFX.p(ok ? "series.ok" : "series.no"); lamps.set(q0, ok); if (ok) { q.insertAdjacentHTML("beforeend", QMARK.ok); floatPts(q, hint ? "+½" : "+1"); } FX.a($("u", q), [{ transform: "translateY(40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.3,1)" }); }, tq); // the block rises with its number
+      const H = SHINT[cur.k] || SHINT[0], split = H.show === "split", ratio = H.show === "ratio", sq = cur.shown.concat(cur.ans), last = sq.length - 2, st = FX.ok() ? 200 : 0, tq = (sq.length - 1) * st;
+      // the lock answers at once; then the steps are told one by one, up to the answer
+      SFX.p(ok ? "series.ok" : "series.no"); lamps.set(qi, ok);
+      if (ok) { lock.open(cur.ans); floatPts(lock.face, hint ? "+½" : "+1"); } else lock.rattle();
+      if (split) lock.split();
+      const tell = k => { if (!split) lock.hop(k, step(sq[k], sq[k + 1], ratio), ok ? "ok" : "", k === last); lock.pop(k + 1); };
+      for (let k = 0; k < last; k++) ctx.t(() => tell(k), k * st);
+      ctx.t(() => { if (!ok) lock.show(cur.ans); tell(last); }, tq);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };

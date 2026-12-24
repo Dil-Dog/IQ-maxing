@@ -15,7 +15,7 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]) .stage :is(.opts,.r
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts{width:100%;max-width:none;flex:1 1 0;min-height:0;max-height:300px;grid-auto-rows:minmax(0,1fr);gap:8px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button{aspect-ratio:auto;height:auto;max-height:none;box-sizing:border-box;border-width:2px;border-color:transparent}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.ok{border-color:var(--good)}html.lay-d[data-scr="game"]:not([data-x]) .stage>.opts button.no{border-color:var(--bad)}
-/* Series and Digit Span: the answer strip is the bottom of the plate */
+
 /* Rotation */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot{width:100%;flex:1;min-height:0;gap:12px;flex-direction:column}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.rot .rtgt{width:100%;flex:1 1 0;min-height:0;aspect-ratio:auto;background:var(--tile)!important}
