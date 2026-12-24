@@ -45,8 +45,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not([data-x]):not(#m) .stage .ink
 .igone :is(.ilet,.ispl,.iwipe){transform-box:fill-box;transform-origin:50% 100%}.igone .ismear{transform-box:fill-box;transform-origin:0 50%}.igone .idark{fill:color-mix(in srgb,currentColor 62%,#000)}.igone .ishine{fill:none;stroke:#FFF;stroke-opacity:.7;stroke-width:2;stroke-linecap:round}
 /* the next word has no pool yet while a smear lies in its place */
 .igone:has(.ismear)~.inkword :is(.ipool,.irun){visibility:hidden}
-/* what the smear says: letters wiped out of the ink, as dark as the glass behind it */
-.iname{fill:#141418;font:900 26.5px/1 var(--f-wide);font-variation-settings:"wdth" 108}.iname .iwas{font-size:15px;font-variation-settings:"wdth" 100}
-html[data-skin="greek"] .iname{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
+/* no motion: the old word stands while the keys tell, and the next one is there when they are neutral again */
+.igone.still~.inkword{visibility:hidden}
 /* the thread that still joins the longest drip to the pool */
 .irun{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 0}

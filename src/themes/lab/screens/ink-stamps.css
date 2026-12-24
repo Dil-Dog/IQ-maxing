@@ -1,9 +1,10 @@
 /* ABOUT THIS FILE
    Ink's four answers in the Lab look: the app's plain white key with a large word on it, nothing else. Everything is black and white: no color may help.
-   After a miss, only until the next word can be read (both looks): the key you pressed is red with a cross (.inkno). Which color was right is said by the smear.
+   After a miss, only until the next word can be read (both looks): the key you pressed is red with a cross (.inkno), the right one has a green edge (.inkyes).
    Set by pages/games/ink.js. Listed by ink-word.css.
 */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:not(:has(.cc,.les))>.inkbtns>button.inkno.inkno{position:relative;background:var(--ak-no)!important;color:#FFF!important;text-shadow:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #6A1015!important;transform:translateY(var(--ksink,3px))!important;transition:none!important}
+.inkbtns>button.inkyes{position:relative}.inkbtns>button.inkyes::after{content:"";position:absolute;inset:0;border:6px solid #1FA465;border-radius:inherit}html[data-skin="greek"] .inkbtns>button.inkyes::after{border-color:#2F7A22}html[data-skin="greek"][data-theme="dark"] .inkbtns>button.inkyes::after{border-color:#4FA83A}
 .inkbtns>button.inkno::after{content:"";position:absolute;right:12px;top:12px;width:18px;height:18px;background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}html[data-skin="greek"] .inkbtns>button.inkno::after{right:17px;top:17px;width:15px;height:15px}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage>.inkbtns{row-gap:20px;margin-bottom:10px}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage:not(:has(.cc,.les))>.inkbtns>button{font-size:min(38px,9.7vw);font-variation-settings:"wdth" 84;letter-spacing:0}
