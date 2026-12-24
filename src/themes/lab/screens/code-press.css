@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Symbol Code in the Lab look: one pale metal body from the key plate down to the last number, and one dark thing in it, the belt, flat from edge to edge.
+   Symbol Code in the Lab look: one pale metal body from the key plate down to the last number, and one dark thing in it, the window with the belt.
    What you read is white on the belt or on the plate; the nine numbers are the app's usual white caps. By night the body and its caps are slate.
    Greek keeps its slab. Listed by code-belt.css.
 */
@@ -9,8 +9,9 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:no
 /* the plate: nine columns, a hairline between them */
 html:not([data-skin="greek"]) .cboard>.ckey{background:#FFF!important;box-shadow:0 3px 0 #A5A5B1!important}html[data-theme="dark"]:not([data-skin="greek"]) .cboard>.ckey{box-shadow:0 3px 0 #83838F!important}
 html:not([data-skin="greek"]) .cboard .ckey .kc{background:none;color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc+.kc{box-shadow:inset 1px 0 0 #D6D6DE}
-html:not([data-skin="greek"]) .cboard>.cstrip::before{inset:0 -8px}html:not([data-skin="greek"]) .cboard>.cstrip::after{margin-left:-8px}html:not([data-skin="greek"]) .cboard .ctrail{margin-left:1px;clip-path:inset(-99px -400px -99px -2px)}
-html[data-theme="dark"]:not([data-skin="greek"]) .cboard>.cstrip::before{background:#19191D}html[data-theme="dark"]:not([data-skin="greek"]) .cboard{--slot:#000}
+/* the window: its lower edge catches the light */
+html:not([data-skin="greek"]) .cboard>.cstrip{box-shadow:0 1.5px 0 var(--sc-hi)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cboard{--belt:#1B1B1F;--gate:#2A2A30;--win:inset 0 4px 5px #000,inset 0 0 0 1px #000}
 @media (min-height:741px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.cpad.cpad button{font-size:38px}}
 @media (max-width:699px){html:not([data-skin="greek"]):not(#x) .stage>.keytray.cpad{--tray-bg:linear-gradient(var(--sc-b),var(--sc-c));--tray-sh:0 5px 0 var(--sc-side),0 6px 0 var(--sc-foot),0 14px 14px -6px var(--sc-cast)}}
 html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad button{padding:0;display:grid;place-items:center}

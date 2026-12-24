@@ -51,5 +51,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* a low slab has no room for the band over its words */
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--tile)!important}}
 /* Ink: the four words as heavy and tight as Word Logic's. Rotation: the cubes of an answer are cut from the marble of the other games, also in the dark */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .inkbtns>button{font-weight:900!important;font-size:min(28px,7vw)!important;letter-spacing:0!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .inkbtns>button{font-weight:900!important;font-size:min(30px,7.6vw)!important;padding-inline:0!important;letter-spacing:0!important}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ropts>button:not(.ok,.no) .rpb{fill:#F2EDE2}

@@ -28,13 +28,13 @@ G({
       if (slide) { // everything on the belt moves one place to the left, and grows or shrinks to its new size on the way
         const cur = $(".cs", cq).getBoundingClientRect(), Q = $$(".cs", cq), T = $$(".cpv", cq), box = e => e.getBoundingClientRect(), mid = r => r.left + r.width / 2, opt = { duration: 170, easing: "cubic-bezier(.2,.8,.2,1)" };
         const R = Q.map(box);
-        T.forEach(el => { if (el.matches(".out")) { FX.a(el, [{ transform: "none" }, { transform: "translateX(-110%)" }], opt); return; } const to = box(el); FX.a(el, [{ transform: `translateX(${mid(cur) - mid(to)}px) scale(${cur.width / to.width * .8})` }, { transform: "none" }], opt); });
+        T.forEach(el => { const out = el.matches(".out"); if (out || el.matches(".old")) { FX.a(el, [{ transform: `translateX(${el.offsetWidth * (out ? .4 : 1) + 4}px)`, opacity: 1 }, { opacity: 1, offset: .7 }, { transform: out ? "translateX(-60%)" : "none", opacity: out ? 0 : 1 }], opt); return; } const to = box(el); FX.a(el, [{ transform: `translateX(${mid(cur) - mid(to)}px) scale(${cur.width / to.width * .8})` }, { transform: "none" }], opt); });
         Q.forEach((q, k) => { const from = R[k + 1] || { left: R[k].left + 34, width: R[k].width * .8 }; FX.a(q, [{ transform: `translateX(${mid(from) - mid(R[k])}px) scale(${from.width / R[k].width})` }, { transform: "none" }], opt); });
       }
       shownAt = performance.now();
     };
-    // the symbol you just answered goes left to the slot as a card, your digit stamped on it, with a cross if it was wrong; the card before it slides into the slot
-    const done = (ok, d) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? "" : QMARK.no}${d}</b></div>`];
+    // the symbol you just answered goes left as a card, your digit stamped on it, with a cross if it was wrong; the two before it move on, the oldest under the roller
+    const done = (ok, d) => gone = [...gone.slice(-2).map(c => c.replace("cpv old ", "cpv out ").replace(/cpv (?=[yn])/, "cpv old ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? "" : QMARK.no}${d}</b></div>`];
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
