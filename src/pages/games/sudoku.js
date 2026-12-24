@@ -77,8 +77,8 @@ G({
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
-      const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip against the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); if (told) say.textContent = told;
+      const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip under the board speaks only when it has something to say
+      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); sdMakeRoom(sp, !!told); if (told) say.textContent = told;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };

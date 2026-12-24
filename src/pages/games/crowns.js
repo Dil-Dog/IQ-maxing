@@ -82,7 +82,7 @@ G({
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); const near = Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1;
           // every broken rule is marked once, on the first two crowns that break it: a line goes round the row, the column, the region they share, or a bar ties two that touch
-          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); marks.push([k, x]); } });
+          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); marks.push([k, x, a, b]); } });
         }
       }
       const rules = [...broken].sort(), why = crownWhy(rules); cb.classList.toggle("crmany", rules.length === 3);
@@ -94,8 +94,8 @@ G({
       if (crownStand.matches) cue.foot("", 0); else cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]);
       // one broken rule at a time is drawn on the board, and only its picture has the cross; the others follow, a second each, and the last one stays
       const show = m => {
-        ring.innerHTML = m ? clashRing(n, m) : "";
-        (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : solved ? "on" : "", CROWN_RULES[k]]);
+        ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", !!m && (i === m[2] || i === m[3])));
+        (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]);
       };
       const id = ++turnId; marks.sort((a, b) => a[0] - b[0]); show(marks[0]); if (FX.ok()) marks.slice(1).forEach((m, k) => ctx.t(() => id === turnId && show(m), 1100 * (k + 1)));
       if (solved && !done) {

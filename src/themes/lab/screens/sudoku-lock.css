@@ -1,22 +1,24 @@
 /* ABOUT THIS FILE
    Sudoku, two things. A finished box is locked: a thin green edge of light stays round it for the rest of the game (--bx and --by: a cell's place in its box, 0 to 2, so every cell draws only its outer sides).
-   And the strip against the lower edge of the board (.sdsay): it comes only with something to say, why a number is wrong or what a hint did, and lies over the upper edge of the
-   keys, which stay tappable under it. Both looks. Listed by sudoku-plates.css.
+   And the strip between the board and the keys (.sdsay): it comes only with something to say, why a number is wrong or what a hint did. While it is there (.pad.told) the two rows of
+   keys are a little lower and closer, so it covers none of them, and the middle of every key stays on that key: a finger on its way still hits (they glide, sdMakeRoom() in sudoku-say.js).
+   On a wide screen it is a line under the keys that takes no room. Both looks. Listed by sudoku-plates.css.
 */
 .sd{--lock:#12935A}html[data-theme="dark"] .sd{--lock:#35C982}html[data-skin="greek"] .sd{--lock:#2E8A1F}html[data-skin="greek"][data-theme="dark"] .sd{--lock:#7FD562}
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.sd:not(.sdone) .c.flat.flat:not(.sel){box-shadow:inset calc((1 - var(--bx))*3px) calc((1 - var(--by))*3px) 0 var(--lock)!important}
 .sdsay{display:none}html[data-theme="dark"]:not([data-skin="greek"]) .stage>.sd .c.flat.user{--own:#B4C8FF}
-@media (min-width:700px){.sdsay{display:block;grid-column:1/-1;min-height:22px;margin:0;font:700 15px/22px var(--f-body);text-align:center;color:var(--ink);visibility:hidden}.sdsay.on{visibility:visible}.sdsay.bad{color:var(--bad)}}
+@media (min-width:700px){.pad:has(>.sdsay){position:relative}.sdsay{display:block;position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0;font:700 15px/20px var(--f-body);text-align:center;color:var(--ink);visibility:hidden}.sdsay.on{visibility:visible}.sdsay.bad{color:var(--bad)}}
 @media (max-width:699px){
-html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){position:relative}
-.sdsay.on{display:flex;align-items:center;justify-content:center;gap:8px;position:absolute;z-index:6;left:6px;right:6px;top:-9px;height:30px;box-sizing:border-box;margin:0;padding:0 10px;border-radius:8px;pointer-events:none;background:#FFF;color:#17171B;box-shadow:0 0 0 1.5px #17171B,0 5px 8px rgba(0,0,0,.4);font:700 15px/20px var(--f-body);letter-spacing:-.01em;white-space:nowrap;text-align:left;animation:sdsay .14s ease-out}
+html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){position:relative;--say:25px;--say-y:3px}
+.sdsay.on{display:flex;align-items:center;justify-content:center;gap:8px;position:absolute;left:8px;right:8px;top:var(--say-y);height:var(--say);box-sizing:border-box;margin:0;padding:0 10px;border-radius:7px;pointer-events:none;background:#FFF;color:#17171B;font:700 15px/20px var(--f-body);letter-spacing:-.01em;white-space:nowrap;animation:sdsay .14s ease-out}
 .sdsay.bad{background:#F6D3D6;color:#A3101A}
-.sdsay.bad::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#B3131C}
+.sdsay.bad::before{content:"";flex:none;width:17px;height:17px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#B3131C}
+html[data-theme="dark"] .sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:inset 0 0 0 1.5px #C8303A}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){padding-top:33px}
 }
-@media (max-width:699px){html[data-theme="dark"] .sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:0 0 0 1.5px #C8303A,0 5px 8px rgba(0,0,0,.5)}}
-@keyframes sdsay{from{opacity:0;transform:translateY(-8px)}}
+@keyframes sdsay{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sdsay.on{animation:none}}
-/* where the keys are lower the strip is too, so the digits on them stay free */
-html[data-skin="greek"] .sdsay.on{height:27px;top:-10px}
-@media (max-width:699px) and (max-height:779px){.sdsay.on,html[data-skin="greek"] .sdsay.on{height:27px;top:-11px}}
-@media (max-width:699px) and (max-height:620px){.sdsay.on,html[data-skin="greek"] .sdsay.on{height:23px;top:-13px;font-size:14px}}
+/* lower phones: a lower strip, and only the keys give height, so the board and the helpers stay where they are */
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:21px;--say-y:2px}.sdsay.on{font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){padding-top:28px}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){--lay:1.5px;padding-top:26px;padding-bottom:9px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad)>button[data-left]{height:49px!important;min-height:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad) .tools button.tl#nb{height:44px!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}
