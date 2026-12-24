@@ -4,7 +4,7 @@
 */
 .trspool{--sp1:#F2F2F5;--sp2:#9A9AA7;--spe:#62626E;--spi:#4A4A55;--sph:#24242B}html[data-skin="greek"] .trspool{--sp1:#EBC58A;--sp2:#A8743A;--spe:#6E4A20;--spi:#5A3B19;--sph:#241708}
 .trspool .f1{stop-color:var(--sp1)}.trspool .f2{stop-color:var(--sp2)}.trspool .tspface{fill:url(#tspface)}.trspool .tspedge{fill:var(--spe)}.trspool .tspin{fill:var(--spi)}.trspool .tspcore{fill:var(--sph)}.trspool .tsphole{fill:var(--sph)}
-.trspool .tspwon{fill:url(#tspgold);opacity:0}.trspool .tspw1{fill:url(#tspgold);filter:brightness(.72)}.lgline.good .trspool .tspwon{opacity:1}.lgline.good .trspool .tspedge{fill:#7E5314;transition:fill .2s .33s}.trspool .tspflash{fill:#FFF;opacity:0}
+.trspool .tspwon{fill:url(#tspgold);opacity:0}.trspool .tspw1{fill:url(#tspgold);filter:brightness(.72)}.lgline.good .trspool .tspwon{opacity:1}.lgline.good .trspool .tspedge{fill:#7E5314;transition:fill .07s .13s}.trspool .tspflash{fill:#FFF;opacity:0}
 .trspool .tsplip{fill:none;stroke:rgba(0,0,0,.28);stroke-width:1.2}.trspool .tspfall{fill:rgba(0,0,0,.45)}html .trspool .tspshade{fill:url(#tspshade)}.trspool .tspturn{transition:transform .16s}
 .trspool .trail path{fill:none;stroke-linecap:butt;stroke-linejoin:round}html .trspool .trail .cord.fall{stroke:none}
 @media (prefers-reduced-motion:reduce){.trspool .tspturn{transition:none}}
