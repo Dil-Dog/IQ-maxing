@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: Today's five small tiles. One still to play is a raised slab with the game's object standing on it (heroArt() in clay, marble,
-   blue and gold); a finished one is let into the page, the same object cut from cream marble, today's score under it.
+   blue and gold); a finished one is let into the page behind a line of gold, today's score in gold under it.
    With all six done the objects stand up again. Placing of the slab itself: frieze.css, which lists this file.
 */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
@@ -19,14 +19,19 @@ html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:not(.nx):is([data-g="n
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
-/* finished: pale and pressed into the page, its words in dark green; the object has turned to a small statue of cream marble. The bright green belongs to what is still to do */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile:#C6DDB6;--c-hi:var(--c-tile);--c-tile-ink:#1D4315;--c-tile-mute:#33562A;color:#1D4315!important;background:#C6DDB6!important;box-shadow:inset 0 6px 0 #97BC84,inset 3px 0 0 #AFCF9E,inset -3px 0 0 #AFCF9E,0 2px 0 #FFFDF6!important}
-html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile:#24401F;--c-tile-ink:#E3F2DA;--c-tile-mute:#B4CDA9;color:#E3F2DA!important;background:#24401F!important;box-shadow:inset 0 6px 0 #142711,inset 3px 0 0 #1B3217,inset -3px 0 0 #1B3217,0 1.500px 0 rgba(255,255,255,.2)!important}
+/* finished: the same green, set into the page like an inlay (no side, a shade along its upper edge), framed by a thin line of gold; the object keeps its colors and the score is gold too */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile:#3D942D;--c-hi:var(--c-tile);--c-tile-ink:#FFF;--c-tile-mute:#FFF;--gild:#F2CF74;color:#FFF!important;background:#3D942D!important;box-shadow:inset 0 5px 0 #276B1B,inset 2px 0 0 #2F7A22,inset -2px 0 0 #2F7A22,0 2px 0 #FFFDF6!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done::after{content:"";position:absolute;z-index:-1;inset:10px 7px 7px;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--gild),0 1px 0 #276B1B,inset 0 2.5px 0 rgba(20,60,12,.5);pointer-events:none}
+html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile:#2F7523;--gild:#D9B45C;background:#2F7523!important;box-shadow:inset 0 5px 0 #184A10,inset 2px 0 0 #1F5815,inset -2px 0 0 #1F5815,0 1.500px 0 rgba(255,255,255,.2)!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) :is(b,.pst,.pst em){color:var(--c-tile-ink)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em,html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst>em{color:var(--gild)!important}
 /* no key band on it: the band belongs to what is still to do */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done::before{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.done .pst{line-height:20px;margin-top:2px}
 html[data-skin]:not(#x):not(#y) .h2x .pk.done .pst em{font:800 21px/20px "Cinzel",Georgia,serif;color:#fff}
-html[data-skin]:not(#x) .h2x:not(.six) .pk.done>.gart{filter:grayscale(1) contrast(.5) brightness(1.42) sepia(.34)}
-html[data-skin][data-theme="dark"]:not(#x) .h2x:not(.six) .pk.done>.gart{filter:grayscale(1) contrast(.55) brightness(1.05) sepia(.34)}
 html[data-skin]:not(#x):not(#y) .h2x .pk.done[data-g="nback"] .pst em{font-size:16px;text-transform:lowercase;font-family:var(--f-body)}
+/* nothing to read under 13px */
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x .pk :is(.pcat,.pcat i,.pst,.pst i){font-size:13px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x .pk.nx .pst{font-size:15px!important}
+html[data-skin]:not(#x):not(#y):not(#z) .hdate{font-size:13px}
+@media (max-width:385px){html[data-skin]:not(#x):not(#y):not(#z) .h2x .pk.done .pst em{font-size:17px}}
