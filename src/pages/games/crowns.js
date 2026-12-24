@@ -72,7 +72,7 @@ G({
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb); stage.style.cssText += crownCasts();
     runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
-    const els = $$(".cell", cb), ring = $(".crclash", cb), order = [...new Set(reg)]; // regions in reading order: their own numbers would give away the rows
+    const els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
       const bad = new Set(); let why = "", clash = () => false, rule = -1;
@@ -88,9 +88,9 @@ G({
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
       if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? "" : " crowns"}${bad.size ? `. ${why}` : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
-      // the four rules on the top lip of the tray: a broken one lights up. A crown waits on each region's color in the rail and leaves it once placed
+      // the four rules on the top lip of the tray: a broken one lights up. In the lower lip stand the crowns you still have to place
       cue.foot("rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]);
-      cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });
+      cue.rack("crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]);
       if (crowns.length === n && !bad.size && !done) {
         done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);

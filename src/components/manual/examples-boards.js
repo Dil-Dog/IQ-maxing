@@ -10,7 +10,7 @@ const hxChess = (fen, from, to, ok) => {
 };
 // a lamp of the N-Back and Echo Grid boards, dark or lit
 const hxLamp = (x, y, s, on, t = "") => hxB(x, y, s, s, "", 0, { k: on ? "l" : "d", d: s * .07, r: s * .13 }) + hxR(x + s * .14, y + s * .14, s * .72, s * .72, on ? "hglow" : "hpane", s * .07) + (t === "" ? "" : hxT(x + s / 2, y + s / 2, t, s * .46, "hw"));
-const hxCrown = () => { const k = heroKit({ yaw: 0, pitch: 24, cx: 120, cy: 150, zoom: 1.3 }); hCrown(k, 0, 0, 0, 40, "g", 1.15); return k.svg().replace('viewBox="0 0 240 200" preserveAspectRatio="xMaxYMid meet"', 'viewBox="38 14 164 164"'); };
+const hxCrown = () => crownArt(); // the silver crown of the game (pages/games/crown-piece.js)
 Object.assign(HOW_ART, {
   mate: () => hxChess("6k1/5ppp/8/8/8/8/5PPP/R5K1", "a1", "a8", true),
   coach: () => hxChess("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR", "g1", "f3"),

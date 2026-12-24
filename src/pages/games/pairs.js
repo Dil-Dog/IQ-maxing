@@ -3,10 +3,10 @@
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
-// the back of a card: one planet of foil dots in a thin printed frame, a small dot of the accent color at its middle. The planet is a stencil
+// the back of a card: a pale metal rim round a dark enamel field, on it one planet of foil dots with a small dot of the accent color at its middle. The planet is a stencil
 // (--planet; the small cards of 6×6 have fewer, larger dots); every back is the same picture: themes/lab/screens/pairs-look.css
 const cardBack = `<i class="foil"></i><i class="core"></i>`;
-const cardPlanet = () => cardPlanet.made = cardPlanet.made || [[9, 6.6], [6, 9.4]].map(([rows, big]) => {
+const cardPlanet = () => cardPlanet.made = cardPlanet.made || [[9, 7], [6, 10]].map(([rows, big]) => {
   let d = ""; // rows of dots round a ball seen from the front: they crowd and shrink toward its rim
   for (let r = 0; r < rows; r++) {
     const a = (r + .5) / rows * Math.PI, y = -Math.cos(a), w = Math.sin(a), n = Math.max(3, Math.round(w * rows * 2));
@@ -29,7 +29,7 @@ G({
     const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b><span class="cq"> · ${found} of ${N / 2} pairs</span>`;
     stage.innerHTML = `<div class="status" id="ps"><b>0 moves</b><span class="cq"> · 0 of ${N / 2} pairs</span></div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     stage.style.setProperty("--planet", cardPlanet()[N > 16 ? 1 : 0]); const pg = $("#pg", stage), ps = $("#ps", stage);
-    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), caught = [], /* its colors need names of their own: a hidden tray must not take the cards' */ cue = makeCue(ps), tray = () => { cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); cue.foot("caught", N / 2, k => caught[k] === undefined ? "" : ["on", `<span>${cardFace(kinds[caught[k]].s, kinds[caught[k]].c).replace(/\bha(?=\d)|(?<=url\(#)ha/g, "hc")}</span>`]); }; tray();
+    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), caught = [], /* the pile of pairs won. Its colors need names of their own: a hidden pile must not take the cards' */ cue = makeCue(ps), tray = () => { cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); cue.foot("caught", N / 2, k => caught[k] === undefined ? "" : ["on", `<span>${cardFace(kinds[caught[k]].s, kinds[caught[k]].c).replace(/\bha(?=\d)|(?<=url\(#)ha/g, "hc")}</span>`]); }; tray();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="card ${i + 1}"><span class="in"><span class="bk">${cardBack}</span><span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg);
     pg.onclick = e => {

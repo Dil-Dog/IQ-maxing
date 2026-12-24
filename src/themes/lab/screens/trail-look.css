@@ -1,19 +1,18 @@
 /* ABOUT THIS FILE
-   Trail: a graphite tray with deep channels milled into it, pale discs lying in them, slim steel gates let into the posts, and a glossy tube in the accent
-   color with a ball at its head. A number the line has passed sinks and takes the accent. Drawn by pages/games/trail-board.js. Colors: --plate, --floor
-   (bottom of a channel), --deep (its shaded edge), --lip (the edge that catches the light), --post, --bar (the gates). Both looks. Listed by play.css.
+   Trail: a graphite tray filled with paler plates, one to a cell, pale discs lying on them, thick steel barriers between two posts where the way is closed, and
+   a glossy tube in the accent color with a ball at its head. The 1 waits in the accent color; a number the line has passed sinks and takes it too. Drawn by
+   pages/games/trail-board.js. Colors: --plate (the tray), --tc, --tc-hi, --tc-lo (the cells), --post, --bar (the barriers). Both looks. Listed by play.css.
 */
 .trail svg path,.trail .cord{fill:none;stroke-linecap:round;stroke-linejoin:round}
-html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--post:#42424C;--post-hi:#6A6A77;--post-lo:#0A0A0D;--bar:#C3C3CE;--bar-hi:#FFF;--bar-lo:#5C5C69;--seat:rgba(0,0,0,.55)}
-html[data-theme="dark"]{--plate:linear-gradient(#3F3F49,#33333B);--floor:#141418;--post:#474752;--post-hi:#7A7A88}
-html :is(.trail,.trail+.lgrail){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] .trail{--tube:var(--red);--post:var(--slab);--post-hi:var(--lip);--post-lo:var(--deep)}
-/* ---- channels, posts, and a paler plate in every cell ---- */
-.trail>.trbed{overflow:visible}.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plate */
-.trail .trbed :is(.cut,.post){stroke:none}.trbed .rim{fill:var(--lip);transform:translateY(3px)}.trail .trbed .cut.deep{fill:var(--deep)}.trail .trbed .cut.floor{fill:var(--floor);transform:translateY(7px)}
-.trail .trbed .pfall{fill:rgba(0,0,0,.42);transform:translateY(11px)}.trail .trbed .pside{fill:var(--post-lo,var(--deep));transform:translateY(5px)}.trail .trbed .plit{fill:var(--post-hi,var(--lip))}.trail .trbed .pface{fill:var(--post,var(--slab));transform:translateY(2.5px)}
-.trail .trbed .dimple{stroke:none;fill:color-mix(in srgb,var(--post) 46%,var(--floor))}
-/* ---- gates: a slim bar of steel across the channel, its two ends let into the posts ---- */
-.trbed .gate.seat{stroke:rgba(0,0,0,.5);stroke-width:18;transform:translateY(5px)}.trbed .gate.side{stroke:var(--bar-lo);stroke-width:13;transform:translateY(3.5px)}.trbed .gate.face{stroke:var(--bar);stroke-width:13}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:4;transform:translate(-2px,-2.500px)}
+html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--bar:#C3C3CE;--bar-hi:#FFF;--bar-lo:#5C5C69;--seat:rgba(0,0,0,.45);--tc:#4B4B57;--tc-hi:#6C6C7A;--tc-lo:#0C0C10}
+html[data-theme="dark"]{--plate:linear-gradient(#34343C,#2A2A31);--floor:#141418;--tc:#50505D;--tc-hi:#737382;--tc-lo:#08080B}
+html :is(.trail,.trail+.lgrail){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] .trail{--tube:var(--red)}
+/* ---- the cells: one level floor, a thin joint between two plates ---- */
+.trail>.trbed{overflow:visible}.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the cord, never the plates */
+.trail .trbed :is(.tcell,.post){stroke:none}.trbed .cside{fill:var(--tc-lo);transform:translateY(3.5px)}.trail .trbed .clit{fill:var(--tc-hi)}.trail .trbed .cface{fill:var(--tc);transform:translateY(2px)}
+/* ---- barriers: a thick bar of steel, a side you can see and a shadow on the floor, slotted between two darker posts ---- */
+.trbed .gate{stroke-width:21}.trbed .gate.seat{stroke:rgba(0,0,0,.5);stroke-width:27;transform:translateY(8px)}.trbed .gate.side{stroke:var(--bar-lo);transform:translateY(4px)}.trbed .gate.face{stroke:var(--bar);transform:translateY(-3px)}.trbed .gate.lit{stroke:var(--bar-hi);stroke-width:6;transform:translate(-3px,-8px)}
+.trail .trbed .pfall{fill:rgba(0,0,0,.5);transform:translateY(10px)}.trail .trbed .pside{fill:color-mix(in srgb,var(--bar-lo) 50%,#000);transform:translateY(4px)}.trail .trbed .plit{fill:color-mix(in srgb,var(--bar) 78%,#000);transform:translateY(-6px)}.trail .trbed .pface{fill:color-mix(in srgb,var(--bar) 52%,#101014);transform:translateY(-4px)}
 /* ---- the tube ---- */
 .trail .cord,html .trail svg .cord.seg{stroke-width:42;opacity:1;filter:none}
 .trail .cord.fall,html .trail svg .cord.fall{stroke:rgba(0,0,0,.5);transform:translateY(8px)}.trail .cord.side,html .trail svg .cord.side{stroke:color-mix(in srgb,var(--tube) 58%,#000)}
@@ -32,6 +31,8 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.trail
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .trail .num{box-shadow:inset 0 2px 0 #6B7F92,inset 0 calc(-1*var(--th)) 0 #26313C,0 0 0 2px var(--seat)!important}
 html.lay-d[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les)) .trail .num{box-shadow:inset 0 2px 0 #FFFDF8,inset 0 calc(-1*var(--th)) 0 #8F8672,0 0 0 2px var(--seat)!important}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail:has(.cell:nth-child(37)) .num{--th:3px}
+/* before the first step the 1 is the thing to touch: it lies there in the accent color, in a white ring */
+html.lay-d[data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les))>.trail:not(:has(.on)) .num.one{color:#FFF!important;background:linear-gradient(color-mix(in srgb,var(--tube) 92%,#000),color-mix(in srgb,var(--tube) 80%,#000))!important;box-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--tube) 55%,#FFF),inset 0 calc(-1*var(--th)) 0 color-mix(in srgb,var(--tube) 48%,#000),0 0 0 3px #FFF,0 5px 6px 2px rgba(0,0,0,.4)!important;animation:trstart 1.8s ease-in-out infinite}@keyframes trstart{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.trail .num.one{animation:none!important}}
 /* passed: the puck is pressed down into the plate and takes the accent; the one the line stands on wears a white ring */
 html.lay-d[data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.trail .on .num{padding:0;color:#FFF!important;background:linear-gradient(color-mix(in srgb,var(--tube) 72%,#000),color-mix(in srgb,var(--tube) 89%,#000) 60%)!important;box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip),0 0 0 2px var(--seat)!important}
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les))>.trail .on .num{background:#338527!important;box-shadow:inset 0 4px 0 #1F5A17,0 0 0 2px var(--seat)!important}
@@ -46,7 +47,7 @@ html.lay-d[data-scr="game"]:not(#m) .stage .chain b{position:relative;z-index:1;
 html.lay-d[data-scr="game"]:not(#m) .stage .chain i.on b{padding:0;color:#FFF;background:linear-gradient(color-mix(in srgb,var(--tube) 72%,#000),color-mix(in srgb,var(--tube) 89%,#000) 60%);box-shadow:inset 0 3px 4px rgba(0,0,0,.4),0 1.5px 0 var(--lip)}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m) .stage .chain i.on b{background:#338527;box-shadow:inset 0 4px 0 #1F5A17}
 html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="8"] b{width:36px;height:36px;font-size:15px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] b{width:32px;height:32px;font-size:13px}
 html.lay-d[data-scr="game"]:not(#m) .stage .chain i.now b{outline:3px solid var(--red-hi);outline-offset:3px}html.lay-d[data-scr="game"]:not(#m) .stage .chain[data-n="10"] i.now b{outline-offset:1px}
-html.lay-d[data-scr="game"]:not(#m) .stage>.trail+.lgrail{padding:2px 10px 12px;max-height:126px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status{margin-bottom:0}
+html.lay-d[data-scr="game"]:not(#m) .stage>.trail+.lgrail{padding:2px 10px 12px;max-height:108px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status{margin-bottom:0}
 /* the count of cells is on the readout line, the number to go to is in the rail */
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.status .cqn{display:none}
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .btn{min-height:88px;flex-direction:column;gap:6px;font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.trail)>.row .ki{width:24px;height:24px}
