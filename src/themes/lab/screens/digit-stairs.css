@@ -36,4 +36,4 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage.dstold>.kform>.dsladder{--sth:
 html.lay-d:not([data-x]) #stage#stage#stage#stage:is(.spdeal,.dstold,.dsup)>.kform>.dsladder{--cap:30px;--sth:min(130px,100% - 40px)}.dsladder b{font-size:16px}
 html.lay-d:not([data-x]) #stage#stage#stage#stage.dstold>.kform>.dsladder{--sth:62px}
 }
-@media (min-width:700px){.stage.dstold>.kform>.dsladder{display:block;padding:0 4px 6px;text-align:center;color:var(--q)}.stage.dstold .dsladder i{display:none}}
+@media (min-width:700px){.stage.dstold>.kform>.dsladder{display:block;padding:0 4px 6px;text-align:center}.stage.dstold .dsladder small{color:var(--ink);font:600 17px/24px var(--f-body)}.stage.dstold .dsladder i{display:none}}
