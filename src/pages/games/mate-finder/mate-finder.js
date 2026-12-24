@@ -4,6 +4,7 @@
 /* ---------- Mate Finder (chess tactics) ---------- */
 @include pages/games/mate-finder/mate-king.js
 @include pages/games/mate-finder/mate-moves.js
+@include pages/games/mate-finder/mate-reply.js
 G({
   id: "mate", name: "Mate Finder", cat: "logic", dir: "hi",
   blurb: "Spot the forced checkmate. Mate in 1, 2 or 3, rated so puzzles get harder as you improve. Or race the clock in Puzzle Rush.",
@@ -15,6 +16,7 @@ G({
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
     const r0 = ch.rating; let tries = 0; // how many puzzles this visit
+    let answered = null; // after a move that did not work: the opponent's answer, which stands on the board
     let notes = [], tried = null; // the moves behind the stage's pips, and the move that did not work
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
@@ -40,15 +42,21 @@ G({
       pool.sort((a, b) => Math.abs(PUZZLES[a].r - R) - Math.abs(PUZZLES[b].r - R));
       return pick(pool.slice(0, 6));
     }
-    const sideTxt = () => `${game.turn() === "w" ? "White" : "Black"} to move. Mate in ${P.n}.`;
+    const sideTxt = (n = P.n) => `${game.turn() === "w" ? "White" : "Black"} to move. Mate in ${n}.`;
     function load(idx) {
       P = PUZZLES[idx]; P.idx = idx; game = new Chess(P.f); flip = game.turn() === "b";
-      sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true; notes = []; tried = null;
+      sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true; notes = []; tried = answered = null;
       status(sideTxt());
       buttons(rush ? [] : ["hint"]); draw(); meta(); lives();
       if (rush) { bd.classList.remove("pop"); void bd.offsetWidth; bd.classList.add("pop"); }
     }
-    function reset() { game = new Chess(P.f); notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
+    // the moves on the board are taken back and the pieces slide home: all of them, or only your last move and its answer
+    function takeBack(plies) {
+      const h = game.history({ verbose: true }), back = plies ? h.slice(-plies) : h; answered = null;
+      if (!plies) reset(); else { back.forEach(() => game.undo()); notes.length = step; tried = last = null; status(sideTxt(P.n - step)); buttons(["hint"]); draw(); }
+      if (back.length) { SFX.p("mate.move"); mateBack(back, sqEl); }
+    }
+    function reset() { game = new Chess(P.f); answered = null; notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
     function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn(), game.in_checkmate()); slots(); }
     const mover = (tail = "to move") => `${game.turn() === "w" ? "White" : "Black"} ${tail}`;
@@ -67,7 +75,7 @@ G({
     mb.onclick = e => {
       const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
       if (a === "next") load(choose());
-      if (a === "retry") reset();
+      if (a === "retry") takeBack();
       if (a === "hint") { hinted = true; hintSq = onLine ? P.s[step * 2].slice(0, 2) : ((P.n - step === 1 ? mateMove() : game.moves({ verbose: true }).find(m => { game.move(m); const ok = game.in_checkmate() || forcesMate2(); game.undo(); return ok; })) || {}).from || null; SFX.p("mate.hint"); draw(); }
       if (a === "sol") showSolution();
     };
@@ -92,7 +100,7 @@ G({
         const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
         html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }[p.type] : ""}">${glyph}${cf}${cr}</div>`;
       }
-      bd.innerHTML = html;
+      bd.innerHTML = html; if (answered && answered.from) mateArrow(bd, answered.from, answered.to, answered.color);
       if (last && last !== animLast) { animLast = last; mvFx(last); }
     }
     const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
@@ -112,6 +120,7 @@ G({
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;
       const el = e.target.closest("[data-sq]"); if (!el) return;
+      if (answered) takeBack(answered.plies); // a tap on the board takes the move back too
       const sq = el.dataset.sq, p = game.get(sq);
       if (sel) {
         const mv = game.moves({ square: sel, verbose: true }).filter(m => m.to === sq);
@@ -144,9 +153,7 @@ G({
         locked = true; SFX.p("mate.wrong"); tried = to; sqEl(to).classList.add("tried"); notes[step] = { m, bad: true }; bd.classList.remove("flash-bad"); void bd.offsetWidth; bd.classList.add("flash-bad");
         if (rush) { rMiss++; log.push(false); shelf(log); lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
-        status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad", game.in_check() ? "Check, but not mate" : "Not the winning move", m.san);
-        ctx.t(() => { game.undo(); last = null; draw(); slots(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
-        return;
+        status(`${mateMiss(m, remaining)}.`, "bad", mateMiss(m, remaining), mover("answers")); refute(m, remaining); return;
       }
       notes[step] = { t: m.san };
       if (game.in_checkmate()) {
@@ -167,8 +174,23 @@ G({
         status(`Now finish it. Mate in ${P.n - step}.`);
       }, 550);
     }
+    // the opponent answers a move that did not work: first the arrow and the words, then his piece moves. It stays on the board until you try again
+    function refute(m, left) {
+      const g0 = game, check = game.in_check(), opp = game.turn(); king(opp);
+      ctx.t(() => {
+        const r = mateReply(game, m, left), stops = r && !check && mateThreat(game.fen()); if (r) game.move(r);
+        const [small, big] = mateSays(m, r, left, check, game, stops); if (r) game.undo();
+        ms.textContent = `${small}. ${big}.`; cue(small, big, "bad");
+        const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
+        ctx.t(() => {
+          if (game !== g0) return;
+          answered = r ? { from: r.from, to: r.to, color: opp, plies: 2 } : { plies: 1 }; if (r) { last = game.move(r); if (r.to === tried) tried = null; }
+          draw(); locked = false; buttons(["retry", "sol", "next"]);
+        }, 320);
+      }, 380);
+    }
     function showSolution() {
-      const g0 = game = new Chess(P.f); king(game.turn()); last = null; step = 0; notes = []; tried = null; draw(); locked = true; buttons(["next"]);
+      const g0 = game = new Chess(P.f); king(game.turn()); last = null; step = 0; notes = []; tried = answered = null; draw(); locked = true; buttons(["next"]);
       status("Solution: " + P.s.map((u, i) => (i % 2 ? "…" : "") + u.slice(0, 2) + "-" + u.slice(2, 4)).join("  "), "", "Solution", `Mate in ${P.n}`);
       const gap = FX.ok() ? 1300 : 900;
       P.s.forEach((u, i) => { ctx.t(() => { if (game === g0) mvArrow(u.slice(0, 2), u.slice(2, 4), i % 2 === 0); }, 400 + i * gap); ctx.t(() => { if (game !== g0) return; last = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); if (i % 2 === 0) { notes[i / 2] = { t: last.san }; } slots(); draw(); if (game.in_checkmate()) mateFx(); }, 400 + i * gap + (FX.ok() ? 600 : 0)); });

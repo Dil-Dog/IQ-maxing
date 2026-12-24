@@ -32,7 +32,3 @@ html:not([data-skin="greek"]) .cc-play .ccoach p:empty::before{color:var(--muted
 html:not([data-skin="greek"]) .cc-play .ccmoves{font:500 15px/24px var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
 html:not([data-skin="greek"]) .cc-play .ccmoves .now{justify-self:start;font-weight:700;background:var(--ink);color:#17171B;border-radius:4px;padding:0 6px;margin:0}
 @media (max-height:799px){html:not([data-skin="greek"]) .cc-play .ccmoves .now{margin:0 0 0 4px}}
-/* ---- the keys: help on the left; Draw and Resign stand apart, without a key under them (chess-keys.css) ---- */
-html:not([data-skin="greek"]) .cc-play:not(.rk) .ccib[data-a="draw"]{margin-left:8px}
-html:not([data-skin="greek"]) .cc-play .ccib:is([data-a="draw"],[data-a="resign"]) svg{width:18px;height:18px}
-html:not([data-skin="greek"]) .cc-play:not(.rk) .ccbtns{grid-auto-flow:row;grid-template-columns:minmax(0,12fr) minmax(0,12fr) minmax(0,7fr) minmax(0,6fr)}
