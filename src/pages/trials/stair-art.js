@@ -13,10 +13,14 @@ const ROCK = "data:image/webp;base64,{{base64 assets/trials/rock.webp}}";
 // drawn in the stone of the look that is on now, also when the page opens before the theme has switched the drawing set
 function inStone(draw) { const was = heroFlat; heroFlat = document.documentElement.dataset.skin === "greek"; try { return draw(); } finally { heroFlat = was; } }
 const stairSvg = (land, first) => inStone(() => land && !heroFlat ? stairPhoto(first) : stairDraw(land, first)), templeSvg = () => inStone(() => heroFlat ? templeDraw() : `<i class="temple"></i>`);
-// the picture; the first step of an open trial is tinted with the accent, the grain of the rock stays
+// the picture, six blank medals let into its treads (the page draws their pictures on them). The first step of an open trial is the same rock in the accent: its own light and grain,
+// taken as gray, colored and brighter. The red goes round the medal that stands in it
 function stairPhoto(first) {
-  const { in: at, w, foot, deep } = STAIR, x = at + w, y = 346 - foot, dx = deep * .22, dy = deep * Math.sin(24 * Math.PI / 180), step = `M0 ${y - dy}H${x - dx}L${x} ${y}V346H0Z`;
-  return `<svg class="hart stair" viewBox="0 0 520 346" aria-hidden="true"><defs><linearGradient id="stgp" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="346"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient></defs><image href="${STAIR_PIC}" width="520" height="346"/>${first ? `<g class="stfirst"><path d="${step}"/><path class="lip" d="M0 ${y}H${x}"/></g>` : ""}<path d="M0 230H520V346H0Z" fill="url(#stgp)" stroke="none"/></svg>`;
+  const { in: at, w, foot, deep } = STAIR, x = at + w, y = 346 - foot, dx = deep * .22, back = y - deep * Math.sin(24 * Math.PI / 180), cx = at + 21, low = y - 15, [a, b] = [22.2, 15.9]; // a, b: half the medal where the tread begins and where it enters the stone
+  const step = `M0 ${back}H${cx - a}A24 24 0 0 0 ${cx - b} ${low}H${cx + b}A24 24 0 0 0 ${cx + a} ${back}H${x - dx}L${x} ${y}V346H0Z`;
+  return `<svg class="hart stair" viewBox="0 0 520 346" aria-hidden="true"><defs><linearGradient id="stgp" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="346"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient>${first ? `<clipPath id="stfc"><path d="${step}"/></clipPath>
+    <filter id="stfr" filterUnits="userSpaceOnUse" x="0" y="270" width="80" height="76" color-interpolation-filters="sRGB"><feColorMatrix values="1.75 1.75 .4 0 .1 1.75 1.75 .4 0 .1 1.75 1.75 .4 0 .1 0 0 0 1 0" result="g"/><feFlood class="stfa"/><feComposite in2="g" operator="arithmetic" k1="1" k3=".1"/><feComposite in2="SourceGraphic" operator="in"/></filter>` : ""}</defs>
+    <image id="stpic" href="${STAIR_PIC}" width="520" height="346"/>${first ? `<g filter="url(#stfr)"><g clip-path="url(#stfc)"><use href="#stpic"/></g></g>` : ""}<path d="M0 230H520V346H0Z" fill="url(#stgp)" stroke="none"/></svg>`;
 }
 // the photo stands once in the drawing (id + "r"); every face shows its own part of it
 const rock = (id, cut, o, soft) => `<g clip-path="url(#${cut})"><use href="#${id}r" opacity="${o}"${soft ? ' style="mix-blend-mode:soft-light"' : ""}/></g>`;

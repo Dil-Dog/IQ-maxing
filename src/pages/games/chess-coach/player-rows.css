@@ -17,11 +17,8 @@
 .cc-play .capt .cprow i.nk{margin-left:calc(var(--cp)*.22)} /* another kind of piece starts */
 html .cc-play .ccbar .capt svg{display:block;width:var(--cp);height:var(--cp);margin:0;overflow:visible;filter:drop-shadow(0 1px .6px rgba(23,23,40,.38))}
 .cc-play .ccbar .capt em{margin:0;min-width:24px;text-align:right;font:700 17px/1 var(--f-body);font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
-/* White or Black, with a small square of that color, like one cut from the board's edge */
+/* White or Black, with a pawn of that side */
 .cc-play .capt .cpside{display:flex;align-items:center;gap:8px;font:500 15px/20px var(--f-body);color:var(--muted)}
-.cc-play .capt .cpside::after{content:"";width:16px;height:16px;margin-right:1px;border-radius:4px;background:linear-gradient(#FFF,#E4E4EA);box-shadow:0 0 0 1px rgba(23,23,40,.34),0 2px 2px rgba(23,23,40,.16)}
-.cc-play .capt .cpside.b::after{background:linear-gradient(#44444D,#1E1E23);box-shadow:0 0 0 1px rgba(10,10,20,.5),0 2px 2px rgba(23,23,40,.2)}
-html[data-theme="dark"] .cc-play .capt .cpside.b::after{box-shadow:0 0 0 1px #85858F}
 @media (max-height:799px){.cc-play .ccbar .capt{--cp:18px}.cc-play .capt .cprows{gap:0}.cc-play .ccbar .capt em{font-size:15px}}
 /* Lab's pieces stand a little apart while there is room, and the last one ends flush with the board */
 html:not([data-skin="greek"]) .cc-play .capt .cprow:not(:has(i:nth-child(6))) i{width:calc(var(--cp)*.58)}

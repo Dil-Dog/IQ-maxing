@@ -11,6 +11,7 @@ html.kb .fp .donek:focus-visible{outline:2px solid var(--red);outline-offset:3px
 .fp .ptl{font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);margin:10px 0 0}
 .fp .fplate{background:var(--panel2);border-radius:16px;padding:4px 16px;min-width:0}
 .fp .frow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.fp .frow>.fl{margin-right:auto}.fp .setic{flex:none;display:grid;place-items:center;width:26px;height:26px;color:var(--ink)}.fp .setic svg{display:block;width:24px;height:24px}.fp .setic .ccface{width:28px;height:28px}
 .fp .frow+.frow{box-shadow:0 -1px 0 var(--line)}
 .fp .frow>.fl{font-size:15px;font-weight:500;color:var(--ink)}
 .fp .frow.vrow label.vol{flex:1;margin:0}

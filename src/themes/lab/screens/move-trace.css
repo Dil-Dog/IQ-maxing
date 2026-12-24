@@ -5,13 +5,11 @@
 html:root .mvt{--gut:52px;position:relative;display:block;height:100%;min-height:36px}
 html:root .mvt .mtp{position:absolute;inset:0 var(--gut) 0 0}
 html:root .mvt svg{position:absolute;left:0;top:0;width:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-html:root .mvt .ln{stroke:var(--ink);stroke-width:2}
-/* "usual before" runs under the whole line as the reference */
+html:root .mvt .ln{stroke:color-mix(in srgb,var(--ink) 58%,var(--panel));stroke-width:1.5}
+/* your usual range runs under the whole line as the reference */
 html:root .mvt .ub{position:absolute;left:0;right:-6px;border-radius:4px;background:var(--band,var(--heat0))}
-/* your usual score, the middle of that band */
-html:root .mvt .um{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:color-mix(in srgb,var(--ink) 50%,transparent)}
-/* the last five rounds, their middle: behind the line, so no round is hidden */
-html:root .mvt .un{position:absolute;right:-6px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red)}
+/* the last five rounds, their middle: the one mark in color, behind the line, so no round is hidden */
+html:root .mvt .un{position:absolute;right:-6px;height:4px;margin-top:-2px;border-radius:2px;background:var(--red)}
 html:root .mvt .mte{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;box-sizing:border-box;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 html:root .mvt>small{color:var(--muted)}

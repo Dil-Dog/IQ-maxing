@@ -51,7 +51,7 @@ const skillKeys = (attr, on) => `<div class="sktiles">${CATS.map((c, i) => `<but
 function gamesView(view) {
   if (view.startsWith("skill-")) return skillPage(view.slice(6));
   return `<div class="gbar lhd"><h2>Games</h2>${gearKey()}</div>${skillKeys("data-cat")}
-    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs)}</section>`; }).join("")}`;
+    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}" style="--gn:${gs.length}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs)}</section>`; }).join("")}`;
 }
 @include pages/games-list/row-art.js
 @include pages/games-list/skill-page.js

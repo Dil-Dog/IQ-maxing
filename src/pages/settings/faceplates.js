@@ -20,6 +20,9 @@
     // v170: a tap anywhere on a switch row flips its switch (the switch alone is a small target)
     if (r.querySelector(".hsw [role=switch]")) { r.classList.add("tapr"); r.addEventListener("click", e => { if (e.target.closest("button,a,input,select,textarea")) return; const b = r.querySelector(".hsw [role=switch]"); if (b && !b.closest(".locked")) b.click(); }); }
     return r; };
+  // a small drawing before a name; Sound takes the slider's speaker, whose waves show how loud, and the coach's voice his helmet
+  const stroke = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+  const mark = (row, art) => { if (row && art) { const i = document.createElement("span"); i.className = "setic"; if (art.nodeType) i.append(art); else i.innerHTML = art; row.prepend(i); } return row; };
   const plate = (cls, ...rows) => { const p = document.createElement("div"); p.className = "fplate " + (cls || ""); rows.forEach(r => r && p.appendChild(r)); return p; };
   const ptl = t => { const s = document.createElement("span"); s.className = "ptl"; s.textContent = t; return s; };
 
@@ -39,7 +42,9 @@
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Sound
     const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const sound = plate("", frow("Sound", snd.querySelector(".hsw")), vr, hap ? frow("Haptics", hap.querySelector(".hsw")) : null, vce ? frow("Coach voice", vce.querySelector(".hsw")) : null, rem ? remRow(rem) : null);
+    const sound = plate("", mark(frow("Sound", snd.querySelector(".hsw")), vol && vol.querySelector(".vi")), vr,
+      hap ? mark(frow("Haptics", hap.querySelector(".hsw")), stroke('<rect x="7.500" y="3.500" width="9" height="17" rx="2.200"/><path d="M11 17.500h2M4 8.500v7M1.500 10.500v3M20 8.500v7M22.500 10.500v3"/>')) : null,
+      vce ? mark(frow("Coach voice", vce.querySelector(".hsw")), CC_FACE) : null, rem ? mark(remRow(rem), stroke('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 5V3.500"/>')) : null);
     // Look
     const cur = skin(), dial = col.querySelector(".hdial");
     const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("afterbegin", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b></span>`); }

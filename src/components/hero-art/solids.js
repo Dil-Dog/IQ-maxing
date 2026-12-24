@@ -27,6 +27,13 @@ function heroTone(mat, t) {
   const r = (heroFlat ? HERO_STONE : HERO_RAMP)[mat], i = Math.min(r.length - 2, Math.floor(t * (r.length - 1))), f = t * (r.length - 1) - i;
   return `rgb(${r[i].map((c, k) => Math.round(c + (r[i + 1][k] - c) * f)).join()})`;
 }
+// a blend without the stops its neighbors already make (less than 4 of 255 apart): the same picture with far fewer parts. tones = [[offset, tone], ...]
+function heroSlim(mat, tones) {
+  const col = tones.map(([, t]) => mat === "a" ? [Math.min(t, .62) * 200, Math.max(0, t - .62) * 200] : heroTone(mat, t).match(/\d+/g).map(Number)), keep = new Set([0, tones.length - 1]);
+  const cut = (a, b) => { let far = 4, at = 0; for (let i = a + 1; i < b; i++) { const f = (tones[i][0] - tones[a][0]) / (tones[b][0] - tones[a][0] || 1), d = Math.max(...col[i].map((c, k) => Math.abs(c - col[a][k] - (col[b][k] - col[a][k]) * f))); if (d >= far) { far = d; at = i; } } if (at) { keep.add(at); cut(a, at); cut(at, b); } };
+  if (!heroFlat) cut(0, tones.length - 1);
+  return tones.filter((_, i) => heroFlat || keep.has(i)).map(([o, t]) => [o, heroTone(mat, t)]);
+}
 function heroTurn({ rx = 0, ry = 0, rz = 0 } = {}) { // turn round x, then y, then z (degrees)
   const [a, b, c] = [rx, ry, rz].map(d => d * Math.PI / 180), s = Math.sin, k = Math.cos;
   return ([x, y, z]) => { [y, z] = [y * k(a) - z * s(a), y * s(a) + z * k(a)]; [x, z] = [x * k(b) + z * s(b), -x * s(b) + z * k(b)]; return [x * k(c) - y * s(c), x * s(c) + y * k(c), z]; };
@@ -44,7 +51,7 @@ const hInset = (o, b) => o.map((p, i) => { // every edge moved in by b
 let heroCount = 0;
 function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 }) {
   const id = "ha" + ++heroCount, Y = yaw * Math.PI / 180, P = pitch * Math.PI / 180, sY = Math.sin(Y), cY = Math.cos(Y), sP = Math.sin(P), cP = Math.cos(P);
-  const items = [], defs = [], n2 = x => +x.toFixed(2);
+  const items = [], defs = [], same = {}, n2 = x => +x.toFixed(2);
   const eye = slant ? hv.norm([slant, -cP, sP]) : [0, -cP, sP], lamp = hv.norm([-.42, -.34, .86]), box = hv.norm([-.5, .1, .86]), rim = hv.norm([.9, .2, .38]);
   const spin = ([x, y, z]) => [x * cY + y * sY, -x * sY + y * cY, z]; // into the camera's own left, away, up
   const to = p => { const [u, v, z] = spin(p); return [n2(cx + (u + v * slant) * zoom), n2(cy - (v * sP + z * cP) * zoom)]; };
@@ -55,7 +62,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 
     return mat === "g" ? .17 + .36 * d + .6 * g + .4 * r : mat === "w" ? .16 + .74 * d + .2 * g + .1 * r : .24 + .43 * d + .16 * g + .08 * r;
   };
   const add = (html, lay, dist) => items.push({ html, lay, dist });
-  const grad = (stops, xy) => { const k = id + "g" + defs.length; defs.push(`<linearGradient id="${k}" ${xy}>${heroStops(stops).map(([o, c]) => `<stop offset="${n2(o)}" style="stop-color:${c}"/>`).join("")}</linearGradient>`); return `url(#${k})`; };
+  const grad = (stops, xy) => { const in1 = `${xy}>${heroStops(stops).map(([o, c]) => `<stop offset="${n2(o)}" style="stop-color:${c}"/>`).join("")}`; if (same[in1]) return same[in1]; const k = id + "g" + defs.length; defs.push(`<linearGradient id="${k}" ${in1}</linearGradient>`); return same[in1] = `url(#${k})`; };
   const placed = (at = {}) => { const turn = heroTurn(at), o = [at.x || 0, at.y || 0, at.z || 0]; return { p: q => turn(q).map((c, i) => c + o[i]), n: q => spin(turn(q)) }; };
   const poly = ps => "M" + ps.map(p => to(p).join(" ")).join("L") + "Z";
   const kit = {
@@ -86,7 +93,7 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 
       for (let i = 1; i < prof.length; i++) {
         const [r0, z0] = prof[i - 1], [r1, z1] = prof[i], m = hv.norm([z1 - z0, r0 - r1, 0]), A = ell(r0, z0), B = ell(r1, z1);
         if (m[1] < -.999) continue;
-        const stops = Array.from({ length: 13 }, (_, k) => { const f = (k / 12 * 180 - 90) * Math.PI / 180; return [(Math.sin(f) + 1) / 2, heroTone(mat, lit([Math.sin(f) * m[0], -Math.cos(f) * m[0], m[1]], mat))]; });
+        const stops = heroSlim(mat, Array.from({ length: 13 }, (_, k) => { const f = (k / 12 * 180 - 90) * Math.PI / 180; return [(Math.sin(f) + 1) / 2, lit([Math.sin(f) * m[0], -Math.cos(f) * m[0], m[1]], mat)]; }));
         const X = A[0], w = Math.max(A[2], B[2]) || 1, d = ring(A) + ring(B) + `M${n2(X - A[2])} ${A[1]}L${n2(X - B[2])} ${B[1]}L${n2(X + B[2])} ${B[1]}L${n2(X + A[2])} ${A[1]}Z`;
         html += `<path d="${d}" fill="${grad(stops, `gradientUnits="userSpaceOnUse" x1="${n2(X - w)}" y1="0" x2="${n2(X + w)}" y2="0"`)}" fill-rule="nonzero" stroke="none"/>`;
       }

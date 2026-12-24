@@ -61,7 +61,7 @@
     if (!S) return;
     rg.classList.add("planet"); rg.innerHTML = "";
     const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true");
-    size(cv, S); infoT = 0; cv._end = !!rg.closest(".rspl"); cv._t0 = performance.now();
+    size(cv, S); infoT = 0; const done = rg.closest(".h2x.six") && document.documentElement.dataset.skin !== "greek"; cv._end = !!(done || rg.closest(".rspl")); cv._t0 = performance.now() - (done ? 2000 : 0); // Today: already red, the results page has shown it fill
     rg.appendChild(cv); live.add(cv); kick();
     // pop the newest moon if a game was just finished
     try { const d = dayInfo(), key = "iqmax.moons", prev = JSON.parse(localStorage.getItem(key) || "{}"), was = prev.d === today() ? prev.n : 0;
