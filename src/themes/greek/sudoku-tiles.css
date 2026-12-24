@@ -3,7 +3,7 @@
    the black board). The same number as the picked one stands on clay (by night: on cream).
    A finished box is fired: its marble turns to terracotta with black figures and lies lower than the rest, so the board becomes a painted vase box by box. The board: play-logic.css. Listed by play-logic.css.
 */
-html[data-skin="greek"] .sd{--gt-sm:#FFF;--gt-shut:#E6BD9E;--gt-shutink:#17181C;--gt-rim:rgba(74,33,16,.55);--gt:linear-gradient(#34353D,#25262C);--gt-hi:#6A6B76;--gt-lo:#0C0D10;--gt-ink:#F6BE97;--gt-same:linear-gradient(#C4683C,#A9532B);--gt-cut:#FFF}
+html[data-skin="greek"] .sd{--gt-sm:#FFF;--gt-shut:#DFA780;--gt-shutink:#17181C;--gt-rim:rgba(74,33,16,.55);--gt:linear-gradient(#34353D,#25262C);--gt-hi:#6A6B76;--gt-lo:#0C0D10;--gt-ink:#F6BE97;--gt-same:linear-gradient(#C4683C,#A9532B);--gt-cut:#FFF}
 html[data-skin="greek"][data-theme="dark"] .sd{--gt-sm:#1B1C21;--gt-shut:#4B2616;--gt-shutink:#FBE9DB;--gt-rim:#120803;--gt:linear-gradient(#B25C33,#9E4C26);--gt-hi:#DB9068;--gt-lo:#4A2110;--gt-ink:#FFF;--gt-same:linear-gradient(#F0D9C6,#E2BFA4);--gt-cut:#000}
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c{font-size:clamp(17px,8.2cqw,36px)!important;font-variant-numeric:lining-nums;line-height:1;isolation:isolate}
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c>b{position:relative}
