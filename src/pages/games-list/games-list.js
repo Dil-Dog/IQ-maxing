@@ -35,15 +35,16 @@ function gameRow(g) {
   return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
-const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
-function featTile(g, most) {
+// further down the list it comes after the page has opened (row-art.js)
+const featArt = (id, later) => { if (later && HERO_SCENES[id]) return `<span class="fart" data-art="${id}"></span>`; const a = heroSpot(id); return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
+function featTile(g, most, later) {
   const f = rowFacts(g);
-  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id, later)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
-function skillBlock(gs) {
+function skillBlock(gs, later) {
   const n = gs.map(g => rowFacts(g).plays), top = Math.max(...n), lead = top ? gs[n.indexOf(top)] : gs.find(g => dailyPicks().includes(g)) || gs[0];
-  return `<div class="rows">${featTile(lead, top > 0 && gs.length > 1)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
+  return `<div class="rows">${featTile(lead, top > 0 && gs.length > 1, later)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 // the six keys: on the Games list they jump down to that skill (data-cat), on a skill's page they switch skill (data-skill)
@@ -51,7 +52,7 @@ const skillKeys = (attr, on) => `<div class="sktiles">${CATS.map((c, i) => `<but
 function gamesView(view) {
   if (view.startsWith("skill-")) return skillPage(view.slice(6));
   return `<div class="gbar lhd"><h2>Games</h2>${gearKey()}</div>${skillKeys("data-cat")}
-    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}" style="--gn:${gs.length}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs)}</section>`; }).join("")}`;
+    ${CATS.map((c, ci) => { const gs = GAMES.filter(g => g.cat === c.k); return `<section class="cat" id="cat-${c.k}" style="--gn:${gs.length}"><button class="cathead" data-skill="${c.k}" style="--ci:${ci}"><h3>${c.name}</h3><span class="more">${gamesTxt(gs.length)}<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>${skillBlock(gs, ci > 0)}</section>`; }).join("")}`;
 }
 @include pages/games-list/row-art.js
 @include pages/games-list/skill-page.js

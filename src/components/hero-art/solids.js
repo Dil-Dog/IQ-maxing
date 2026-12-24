@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The drawing set behind the big game pictures (hero-art.js lists it): a tiny camera and lamp that turn solid shapes into SVG.
    Space: x to the right, y away from you, z up. Three materials: "g" graphite (the statue's), "w" white, "a" the player's accent color.
-     heroKit(camera)  starts a picture; camera = yaw, pitch, zoom, and slant: fronts stay level and square while the depth runs off to one side (steps, the podium); its tools add solids, and svg() sorts them back to front and writes the picture
+     heroKit(camera)  starts a picture; camera = yaw, pitch, zoom, and slant: fronts stay level and square while the depth runs off to one side (steps, the podium); its tools add solids, and parts() sorts them back to front and svg() writes the picture
      .block(outline, h, mat, place)  a flat outline given height h, with a small bevel that catches the light; place = {x,y,z, rx,ry,rz}
      .turned(profile, mat, place)    a shape turned on a lathe (chess king, ink bottle), profile = [[radius, height], ...]
      .ball(r, mat, place), .shade(outline, place)  a ball; a soft shadow lying at height z
@@ -122,8 +122,9 @@ function heroKit({ yaw = 0, pitch = 40, cx = 120, cy = 100, zoom = 1, slant = 0 
       const o = p([0, 0, 0]), a = to(o), b = to(p([10, 0, 0])), c = to(p([0, -10, 0])), f = mat === "k" ? heroFlat ? "#1F2A36" : "#141417" : mat === "a" ? "var(--hero-acc)" : mat === "l" ? "#F4F4F6" : mat;
       add(`<g transform="matrix(${[b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]].map(v => (v / 10).toFixed(4)).join(" ")} ${a.join(" ")})" fill="${f}" color="${f}" stroke="none">${html}</g>`, lay, near(o) + bias); return kit;
     },
+    parts: () => ({ items: items.sort((a, b) => a.lay - b.lay || a.dist - b.dist), defs }),
     svg(cls = "") {
-      items.sort((a, b) => a.lay - b.lay || a.dist - b.dist);
+      kit.parts();
       // shadows on one surface are blurred together
       let html = "", soft = null; items.forEach(i => { if (i.soft !== soft) { html += (soft ? "</g>" : "") + (i.soft ? heroFlat ? "<g>" : `<g filter="url(#${i.soft})">` : ""); soft = i.soft; } html += i.html; }); if (soft) html += "</g>";
       return `<svg class="hart ${cls}" viewBox="0 0 240 200" preserveAspectRatio="xMaxYMid meet" stroke-width=".5" stroke-linejoin="round" aria-hidden="true"><defs>${defs.join("")}</defs>${html}</svg>`;

@@ -13,9 +13,12 @@ How it works (no magic):
      A file can list its own parts the same way (the chess engine, Chess Coach and the online code do).
   3. Replace {{base64 ...}}, {{svg-url ...}}, {{svg-url-plain ...}} and {{json-string ...}} with the
      picture or font from src/assets/, written the way a web page can carry it inline.
-  4. For the Home Screen copy, swap the online fonts and chess.js for the local copies and add src/home-app/.
+  4. Write out the :is(...) lists in the style rules, so browsers find the right rules faster (fast_css.py).
+  5. For the Home Screen copy, swap the online fonts and chess.js for the local copies and add src/home-app/.
 """
 import base64, hashlib, json, os, re, sys, urllib.parse
+
+import fast_css
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -62,7 +65,7 @@ def build_page():
     page = re.sub(r"^@include (\S+)\n", include, strip_about("app.html", read("app.html")), flags=re.M)
     if re.search(r"^@include ", page, flags=re.M) or "{{" in page:
         sys.exit("an @include or {{asset}} was left unreplaced")
-    return page
+    return fast_css.fast_page(page)
 
 
 def home_copy(page):
