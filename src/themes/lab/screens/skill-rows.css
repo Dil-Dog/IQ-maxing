@@ -41,10 +41,10 @@ html:root .grow.big em svg{width:9px;height:9px}
 html:root .grow.big .gv b{font-size:30px;font-variation-settings:"wdth" 118}
 html:root .grow.big .gv.new b{font-size:17px}
 /* the line of a game told short: the same drawing, low, with only the name and value of the band */
-html:root .sktr.small{height:42px;margin:8px 16px 8px 140px;padding:0}
-html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt.mvb .ln{stroke-width:2}html:root .sktr.small .mvt.mvb .l5{stroke-width:3}html:root .sktr.small .mvt .un{width:10px;height:10px;margin-top:-5px;right:-5px}html:root .small .mvt.mvb .bl{height:1.5px}
+html:root .sktr.small{height:58px;margin:8px 16px 8px 140px;padding:0}
+html:root .sktr.small .mvt{--gut:78px;min-height:0}html:root .sktr.small .mvt.mvb .ln{stroke-width:2}html:root .sktr.small .mvt.mvb .l5{stroke-width:4.5}html:root .sktr.small .mvt .un{width:12px;height:12px;margin-top:-6px;right:-6px}html:root .small .mvt.mvb .bl{height:1.5px}html:root .small .mvt.mvb>small{font-weight:600}html:root .small .mvt.mvb>small.us{font-weight:400}
 /* the first game's line */
-html:root .sktr{display:block;height:76px;padding:6px 16px 18px;box-sizing:content-box}
+html:root .sktr{display:block;height:92px;padding:6px 16px 18px;box-sizing:content-box}
 html:root .sktr .mvt{--gut:92px}
 html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}

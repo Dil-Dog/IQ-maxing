@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    One skill's page: its games as big rows. The whole row is one key that starts the game: its drawing, its name, a plain verdict, and one measure in every row, the middle of
    your last five rounds, the same number Progress shows. (Before there is a usual range the big number is the best.)
-   Every row shows the rounds behind that number as one line, the last five in the accent, between your best and your usual, each named once at its own height (round-trace.js). The first game, the one that clearly moved,
+   Every row shows the rounds behind that number as one line, the last five thick, between your best and your usual: two numbers at the line's height, named "best" and "usual" in the first row only (round-trace.js). The first game, the one that clearly moved,
    else the one played most, has a larger drawing of them with more words beside it.
    Listed by games-list.js.
 */
@@ -24,7 +24,7 @@ function skillRow(g, lead) {
   const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? `<span class="skw">${side && word !== "Usual" ? word : bestAway(g, s, v.now) || "Usual"}</span>` : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
   const marks = known ? { usual: "usual " + rtNum(g, v.before, lv), top: top ? vdShown(g, s.best) : null, best: top, plain: 1 } : { plain: 1 };
   const more = full ? `<span class="sktr">${moveTrace(g, s, { ...marks, dates: true })}</span>`
-    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { low: 1, ...marks })}</span>` : "";
+    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { ...marks, low: 1, usual: known ? rtNum(g, v.before, lv) : "", best: top.replace(/^best /, "") })}</span>` : "";
   return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b><small>${say}</small></span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${sec ? "seconds" : cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 // the game told in full: the one Progress speaks of when it clearly moved, else the one with the most rounds

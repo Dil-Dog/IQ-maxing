@@ -2,12 +2,12 @@
    The one drawing of "how your rounds went", the same on a skill's page, in an open Progress lane and on the results screen: one calm line over a gray band, your usual range.
    Each point is five rounds without their best and worst (the average of the middle three), so it shows the way a game went and not every round's luck, and the last point, under the dot,
    is the score printed beside it: the middle of your last five here, this round on the results screen. Better is always up, also where less is better.
-   Its older part fades, its newest part is in the accent and ends in the one dot. It goes through every point and never swings past one, so no peak is invented.
-     traceLine(pts, from)       the line through pts = [[x, y], ...] in %, in the accent from point number `from` on
+   Its older part is thin and fades, its last five rounds are thick, and it ends in the one dot, in the accent (on the results screen the last step is in the accent too). It goes through every point and never swings past one, so no peak is invented.
+     traceLine(pts, from)       the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
      moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
-                                                   column on the left, each at the height of what it names, and the rounds run beside them, as on the results screen
+                                                   column on the left (in a small row, `low`, the bare numbers), each at the height of what it names, and the rounds run beside them, as on the results screen
    A rating is its own line, with no band. The results screen lays its own words round the line (pages/games/results-strip.js). A part of skill-page.js. The look: themes/lab/screens/move-trace.css.
 */
 const RT_MAX = VD_RECENT + VD_USUAL; // rounds looked at: the ones the verdict is made of
@@ -52,9 +52,9 @@ function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", 
   if (by && now && Math.abs(uy - end) < 24) uy = uy < end || end > 74 ? end - 24 : end + 24; // the two names never touch: "usual" gives way
   // a skill's page: two names never touch either, each gives way by half; a best that is also your usual is said once
   const ty = plain && peak != null ? Y(peak) : null, same = ty != null && by && rtNum(g, peak) === rtNum(g, band[2]); let by2 = ty;
-  if (plain && by) { uy = (by[0] + by[1]) / 2; const miss = (small ? 38 : 21) - (uy - ty); if (ty != null && miss > 0) { uy += miss / 2; by2 -= miss / 2; } }
-  const said = !plain ? "" : same ? `<small class="us" style="top:${f(ty)}%">best, ${usual}</small>` : (ty == null ? "" : `<small style="top:${f(by2)}%">${best}</small>`) + (usual && by ? `<small class="us" style="top:${f(uy)}%">${usual}</small>` : "");
-  const lab = said ? Math.round(10 + 6.5 * Math.max(usual.length + (same ? 6 : 0), best.length)) : 0;
+  if (plain && by) { uy = (by[0] + by[1]) / 2; const miss = (small ? 30 : 19) - (uy - ty); if (ty != null && miss > 0) { uy += miss / 2; by2 -= miss / 2; } }
+  const said = !plain ? "" : same ? `<small class="us" style="top:${f(ty)}%">${small ? usual : `best, ${usual}`}</small>` : (ty == null ? "" : `<small style="top:${f(by2)}%">${best}</small>`) + (usual && by ? `<small class="us" style="top:${f(uy)}%">${usual}</small>` : "");
+  const lab = said ? Math.round(10 + 6.5 * Math.max(usual.length + (same && !small ? 6 : 0), best.length)) : 0;
   const pts = vals.map((v, i) => [n === 1 ? 100 : i / (n - 1) * 100, Y(v)]);
   return `<span class="mvt${plain ? ` mvb" style="--lab:${lab}px` : ""}"><span class="mtp">${ty == null ? "" : `<i class="bl" style="top:${f(ty)}%"></i>`}${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1))}<i class="un" style="top:${f(end)}%"></i></span>
     ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${said || (usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : "")}${dates && n > 1 ? `<em>${upIs(g) || day(kept[0])}</em><em>${plain && !s.rating ? "last five rounds" : day(kept[n - 1])}</em>` : ""}</span>`;
