@@ -16,7 +16,7 @@
     const k = a.getAttribute("href").replace("#prog-", ""), r = skillLead(rs.filter(r => r.g.cat === k)), em = a.querySelector("em"), skill = CATS.find(c => c.k === k).name; if (!em) return;
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; high[k] = null; told[k] = `<b>${skill}</b><span>Not played yet</span>`; return; }
     const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val, side = band ? laneSide(g, now, band) : 0;
-    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? ["A bit<br>below", "Usual", "A bit<br>above"][side + 1] : r.need ? plural(r.need, "more round") : "Rating";
+    const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? ["Below", "Usual", "Above"][side + 1] : r.need ? plural(r.need, "more round") : "Rating";
     em.className = r.v === "up" || r.v === "down" ? r.v : "nil"; em.innerHTML = word;
     high[k] = band ? tall(lanePlace(g, now, band), side, r.v === "up" || r.v === "down") : null; a.dataset.score = score;
     told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
