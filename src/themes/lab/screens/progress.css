@@ -33,13 +33,11 @@ html:not([data-skin="greek"]) .prog.lab .answer p b{font-weight:600;color:var(--
 html:not([data-skin="greek"]) .prog.lab .firstplay{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;padding:0 20px;border-radius:var(--r);background:var(--go-bg);box-shadow:var(--go-sh);color:var(--hero-ink);font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;text-align:center}
 @include themes/lab/screens/progress-skills.css
 html:not([data-skin="greek"]) .prog.lab :is(.nrow button,.nall button,.nmore,.firstplay,.playgame):focus-visible{outline:2px solid var(--red);outline-offset:2px}
-/* percentiles: the dot is now, the ring is the best */
-html:not([data-skin="greek"]) .prog.lab .pt5{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red)}
-html:not([data-skin="greek"]) .prog.lab .ring{display:inline-block;box-sizing:border-box;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+/* percentiles: the rails of the six skills (.lnt in progress-skills.css), the best round an open mark */
+html:not([data-skin="greek"]) .prog.lab .ring{box-sizing:border-box;display:inline-block;width:8px;height:16px;border:2px solid #B9B9C4;border-radius:4px;background:#17171B}
+html:not([data-skin="greek"]) .prog.lab .lnt .ring{top:-1px;margin-left:-4px;box-shadow:0 0 0 1.5px #17171B}
+html:not([data-skin="greek"]) .prog.lab .lnt .peak{box-shadow:0 0 0 2px #17171B,0 0 0 4px #B9B9C4}
 html:not([data-skin="greek"]) .prog.lab .pcts ul:not(.nlist,.nsrc){list-style:none;margin:0;padding:0;position:relative;--sc:clamp(104px,41vw,160px)}
-/* the scale: one ruler cut in the stone under all the rows, a groove every ten, the middle deepest; a groove has a dark side and a lit one */
-html:not([data-skin="greek"]) .prog.lab .pcts ul:not(.nlist,.nsrc)::before{content:"";position:absolute;right:40px;top:30px;bottom:0;width:calc(var(--sc) + 2px);margin-right:-1px;background:linear-gradient(90deg,#000 1px,rgba(255,255,255,.26) 0) 50% 0/2px 100% no-repeat,repeating-linear-gradient(90deg,#08080A 0 1px,rgba(255,255,255,.085) 1px 2px,transparent 2px calc(var(--sc)/10))}
-html:not([data-skin="greek"]) .prog.lab .pcts ul.cut::before{bottom:44px}
 html:not([data-skin="greek"]) .prog.lab .nrow button,html:not([data-skin="greek"]) .prog.lab .nrow.nil{all:unset;box-sizing:border-box;width:100%;position:relative;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) var(--sc) 28px;align-items:center;gap:12px}
 html:not([data-skin="greek"]) .prog.lab .nrow button{cursor:pointer}
 html:not([data-skin="greek"]) .prog.lab .nrow b small{display:block;font-size:13px;line-height:16px;font-weight:400;color:var(--muted)}
@@ -53,19 +51,9 @@ html:not([data-skin="greek"]) .prog.lab .nrow b{font-size:15px;font-weight:600;c
 html:not([data-skin="greek"]) .prog.lab .nrow b span{margin-left:5px;font-weight:400;font-size:13px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .nrow button em{font:800 17px/1 var(--f-wide);font-variation-settings:"wdth" 112;text-align:right;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .nrow.nil em{font-size:13px;color:var(--muted)}
-html:not([data-skin="greek"]) .prog.lab .trk{position:relative;height:12px}
-html:not([data-skin="greek"]) .prog.lab .trk::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;border-radius:1px;background:#4A4A55}
-html:not([data-skin="greek"]) .prog.lab .trk i{position:absolute;top:0;width:12px;height:12px;margin-left:-6px}
-html:not([data-skin="greek"]) .prog.lab .trk .ring{background:var(--bg)}
-html:not([data-skin="greek"]) .prog.lab .trk .peak{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .pcts .cap b{font-weight:600;color:var(--ink)}
 /* the headings over the rows */
-html:not([data-skin="greek"]) .prog.lab .nhd{display:grid;grid-template-columns:minmax(0,1fr) var(--sc) 28px;align-items:center;gap:12px;height:36px;font-size:13px;color:var(--muted)}
-html:not([data-skin="greek"]) .prog.lab .nhd>span:first-child{display:flex;align-items:center;gap:5px}html:not([data-skin="greek"]) .prog.lab .nhd .ring{margin-left:9px}
-html:not([data-skin="greek"]) .prog.lab .nhd b{font-size:13px;font-weight:600;text-align:right;color:var(--ink)}
-html:not([data-skin="greek"]) .prog.lab .nax{position:relative;height:14px;top:-4px}
-html:not([data-skin="greek"]) .prog.lab .nax i:first-child{transform:none}html:not([data-skin="greek"]) .prog.lab .nax i:last-child{transform:translateX(-100%)}
-html:not([data-skin="greek"]) .prog.lab .nax i{position:absolute;transform:translateX(-50%);font-style:normal;line-height:14px;font-variant-numeric:tabular-nums}
+html:not([data-skin="greek"]) .prog.lab .nhd .lnkey{gap:18px}
 html:not([data-skin="greek"]) .prog.lab .ncv{position:relative;padding:4px 0 12px;background:var(--bg)}
 html:not([data-skin="greek"]) .prog.lab .ncv p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .nmore{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Progress, percentiles as dot rows. The dot is the middle of the last five rounds, the ring is the best round,
-   both named in the row of headings, which also marks 1, 50 and 99 on the scale, and placed against the published norm (components/percentiles/). Tapping a row opens its curve; the method
+   Progress, percentiles on the same rails as the six skills (rails.js): the band is the middle half of adults (25 to 75), its notch is 50, the solid mark
+   the middle of the last five rounds, the open one the best round. The row of headings names them. Placed against the published norm (components/percentiles/). Tapping a row opens its curve; the method
    and the sources stay folded under the list. Highest first; a long list shows its first four, with the button for the rest at its end.
    A part of progress-lab.js.
 */
@@ -11,7 +11,7 @@ function normRow([key, n]) {
   if (n.cur ? !rate : !played) return { key, nil: `<li class="nrow nil"><b>${name}</b><em>${n.cur ? g.id === "coach" ? "No ranked game yet" : "No rating yet" : "Not played yet"}</em></li>` };
   const few = !n.cur && st.hist.filter(e => !e[2]).length < VD_RECENT, x = n.cur ? Math.round(rate) : few ? null : vdUsual(g, { hist: st.hist });
   const p = x == null ? null : normPct(n, x), best = n.cur ? null : normPct(n, st.best);
-  return { key, p, best, html: `<li class="nrow"><button aria-expanded="false" data-norm="${key}" aria-label="${g.name}${md ? " " + md.label : ""}: ${p == null ? "" : ordinal(p) + " percentile, last five rounds. "}${best == null ? "" : ordinal(best) + " percentile, best round"}"><b>${name}${few ? `<small>${plural(VD_RECENT - st.hist.filter(e => !e[2]).length, "more round")}</small>` : ""}</b><span class="trk" aria-hidden="true">${best == null || best === p ? "" : `<i class="ring" style="left:${best}%"></i>`}${p == null ? "" : `<i class="pt5${best === p ? " peak" : ""}" style="left:${p}%"></i>`}</span><em>${p == null ? "" : p}</em></button><div class="ncv" hidden></div></li>` };
+  return { key, p, best, html: `<li class="nrow"><button aria-expanded="false" data-norm="${key}" aria-label="${g.name}${md ? " " + md.label : ""}: ${p == null ? "" : ordinal(p) + " percentile, last five rounds. "}${best == null ? "" : ordinal(best) + " percentile, best round"}"><b>${name}${few ? `<small>${plural(VD_RECENT - st.hist.filter(e => !e[2]).length, "more round")}</small>` : ""}</b><span class="trk lnt" aria-hidden="true"><i class="us" style="left:25%;width:50%"></i>${best == null || best === p ? "" : `<i class="ring" style="left:${best}%"></i>`}${p == null ? "" : `<i class="ndl${best === p ? " peak" : ""}" style="left:${p}%"></i>`}</span><em>${p == null ? "" : p}</em></button><div class="ncv" hidden></div></li>` };
 }
 function normCurve(btn) {
   const n = NORMS[btn.dataset.norm], g = gameById(btn.dataset.norm.split(".")[0]), st = S().stats[btn.dataset.norm], box = btn.nextElementSibling, on = box.hidden;
@@ -23,13 +23,13 @@ function normCurve(btn) {
 function percentilesHtml() {
   const rows = Object.entries(NORMS).map(normRow); if (!rows.some(r => r.html)) return "";
   const all = rows.filter(r => r.html).sort((a, b) => (b.p ?? -1) - (a.p ?? -1)).concat(rows.filter(r => r.nil)), cut = all.length > PCT_SHOWN + 2;
-  // the headings: what the two marks are, the scale over the lines
-  const heads = `<li class="nhd" aria-hidden="true"><span><i class="pt5"></i>now<i class="ring"></i>best</span><span class="nax"><i style="left:0">1</i><i style="left:50%">50</i><i style="left:100%">99</i></span></li>`;
+  // the headings: what the band and the two marks are
+  const heads = `<li class="nhd" aria-hidden="true"><p class="lnkey"><span><i class="us"></i>middle half of adults</span><span><i class="ndl"></i>now</span><span><i class="ring"></i>best</span></p></li>`;
   const list = all.map((r, i) => { const h = r.html || r.nil; return cut && i >= PCT_SHOWN ? h.replace('class="nrow', 'class="hid nrow') : h; }).join("") + (cut ? `<li class="nall"><button>Show ${all.length - PCT_SHOWN} more<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>` : "");
   // the method text, norms list and sources are the ones the app already wrote
   const t = document.createElement("div"); t.innerHTML = normsSection().replace("drawn below", "drawn when you tap a test");
   const about = [...t.querySelector("#norms").children].filter(x => !x.matches(".ph,.ncurves")).map(x => x.outerHTML).join("");
-  return `<section class="pcts" id="norms"><h3>Percentiles</h3><p class="cap">Out of 100 adults (Lichess players for chess). 50 is the middle. The number is where your last five rounds stand.</p>
+  return `<section class="pcts" id="norms"><h3>Percentiles</h3><p class="cap">Your place among 100 adults (Lichess players for chess), from your last five rounds.</p>
     <ul${cut ? ' class="cut"' : ""}>${heads}${list}</ul>
     <button class="nmore" aria-expanded="false">How percentiles work, and sources</button><div class="nbody" hidden>${about}</div></section>`;
 }
