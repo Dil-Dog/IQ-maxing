@@ -2,8 +2,8 @@
 import sys,numpy as np
 from PIL import Image,ImageFilter
 d,N,S=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);tot=0
-EDGE={'w':((18,18,28),1.05,1),'b':((4,4,7),.3,1)} # colour, width in units, strength
-TONE={'w':lambda v:255*(1-(1-v/255)*.8),'b':lambda v:255*(v/255)**1.35*.95} # white a little paler, black a little deeper, so a glance tells them apart
+EDGE={'w':((30,30,42),.55,.9),'b':((4,4,7),.3,1)} # colour, width in units, strength
+TONE={'w':lambda v:255*(v/255)**1.28,'b':lambda v:255*(v/255)**1.35*.95} # white keeps its shaded sides, so a thin rim is enough on pale squares; black a little deeper
 for c in 'wb':
   for t in (sys.argv[4] if len(sys.argv)>4 else 'pnbrqk'):
     a=np.frombuffer(open(f'{d}/{c}{t}.rgba','rb').read(),np.uint8).reshape(N,N,4).astype(float)

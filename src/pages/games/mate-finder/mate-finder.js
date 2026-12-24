@@ -17,7 +17,7 @@ G({
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
     let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
-    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; // log: this rush so far, true for every puzzle solved
+    const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage), cue = makeCue(ms, bd), log = []; cue.rail.append(mb); /* the keys lie in the lower lip of the board */ // log: this rush so far, true for every puzzle solved
     const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">${tries ? `Solved <b>${wins} of ${tries}</b> this time` : `Solved <b>${ch.solved || 0}</b>`}</span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
     // the rail under the board: ten places in the frame, and every puzzle of this run or visit drops into one (the last ten)

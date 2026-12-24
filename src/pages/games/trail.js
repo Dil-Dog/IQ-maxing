@@ -37,7 +37,7 @@ G({
     const wall = (a, b) => walls.has(Math.min(a, b) + "-" + Math.max(a, b));
     let path = [], start = 0, done = false, drawing = false, trPrev = 0, hints = 0;
     stage.innerHTML = `<div class="status" id="ts">Start on 1.</div><div class="trail" id="tb" style="--tn:${n}">${trailBed(n, walls)}<div class="cells" style="grid-template-columns:repeat(${n},1fr)"></div><svg class="trline" viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true"></svg></div><div class="row"><button class="btn" id="tu"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L4 9l5 5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button><button class="btn" id="tc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button><button class="btn" id="th"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button></div>`;
-    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb);
+    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb); cue.rail.append($(".row", stage)); // the tools lie in the lower lip of the board
     cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num${num[i] === 1 ? " one" : ""}">${num[i]}</span>` : ""}</div>`).join("");
     const secs = () => (start ? (performance.now() - start) / 1000 : 0) + hints * 10;
     runClock(stage, ctx, secs); // each hint adds 10 seconds
@@ -51,8 +51,8 @@ G({
       const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
       if (!done) { ts.innerHTML = (path.length ? `<span class="cq"><b>${path.length} of ${n * n}</b> cells${hints ? "" : `<span class="cqn">. Next number: ${Math.min(nextNum(), K)}</span>`}</span>` : `<span class="cq"><b>0 of ${n * n}</b> cells<span class="cqn">. Start on 1.</span></span>`) + (hints ? `<span class="cq"> · </span>hints +${hints * 10}s` : ""); }
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
-      // the rail of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
-      const got = nextNum() - 1; cue.rack("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
+      // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
+      const got = nextNum() - 1; cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Small shared things of the board games on a phone: the pictures on tool keys (.ki), the size switch that goes quiet once you have begun, and the
-   board sizes of Echo Grid, N-Back and Pairs on a tall phone. The logic games' slab, line and rail: logic-stage.css. Listed by play.css.
+   board sizes of Echo Grid and N-Back on a tall phone. The logic games' slab, line and rail: logic-stage.css. Listed by play.css.
 */
 .ki{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:699px){
@@ -11,6 +11,4 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.row:empty{display:none}
 }
 @media (max-width:699px) and (min-height:780px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid{--rest:300px}
-/* ---- Pairs: cards of a real deck, 57 by 88 ---- */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pairs.pairs{--rest:280px;--ca:.62}
 }
