@@ -105,6 +105,10 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   One chart line for results and skill pages: `traceLine` in `round-trace.js` (up is always better, no dot per round). `hero-art/pictures.js` (`heroPicture`): objects for lists and pages.
   Greek games stand before a horizon (`play-landscape.css`). `fast_css.py` (called by `build.py`) writes out `:is(...)` lists in the built page only.
   **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
+- v183, round four (ten loops, notes in `/mnt/project-files/improved-look-v183/round4/`): `sign-fall.js` (a wrong word tumbles), `quick-math-method.js` (a way to work it out),
+  `nback-plate.js` (one plate per step back), `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-block.js` (the pair as one block), `digit-stairs.css`, `number-roller.css`,
+  `sudoku-lock.css` and `sudoku-say.js` (green edge on a finished box; the reason has a place that is always kept free, so no key moves), chess: `board-acts.js`, `last-move-line.js`,
+  `chess-acts.css`, `chess-hush.css`; Greek: `play-wins.css`, `play-one-light.css`, `play-floor.css`. Lesson: put a change beside the old version blind before keeping it; strong screens only get repairs.
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
