@@ -12,7 +12,9 @@ html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .ccbar.me::before{back
 }
 /* ---- the players ---- */
 html:not([data-skin="greek"]) .cc-play .ccbar{padding:2px 0;min-height:44px;box-sizing:border-box}
-html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-size:15px}
+html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-family:var(--f-wide);font-weight:900;font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;font-size:15px}
+/* whoever has the move has a ring round the portrait: yours in the accent, because it is now up to you */
+html:not([data-skin="greek"]) .cc-play .ccbar:has(.turn:not(:empty)) .ccav{transform:scale(.9);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--muted)}html:not([data-skin="greek"]) .cc-play .ccbar.me:has(.turn:not(:empty)) .ccav{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--red)}html:not([data-skin="greek"]) .cc-play .ccbar .ccav{transition:transform .2s}html:not([data-skin="greek"]) .cc-play .ccbar.me .turn:not(:empty)::before{display:none}
 html:not([data-skin="greek"]) .cc-play .ccbar .nm em{font-family:var(--f-body);font-size:13px}
 html:not([data-skin="greek"]) .cc-play .ccbar .clk{font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;border:0;background:var(--well-bg);box-shadow:var(--well-sh);border-radius:var(--r-in);font-variant-numeric:tabular-nums}
 html:not([data-skin="greek"]) .cc-play .ccbar .clk.on{background:var(--disp-bg);box-shadow:var(--disp-sh);color:#F4F4F6}

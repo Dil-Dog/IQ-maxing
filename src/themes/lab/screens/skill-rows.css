@@ -23,9 +23,9 @@ html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long
 html:root .rows.sk .skrow.traced .grow.big{height:62px;align-items:flex-start;padding-top:8px}
 html:root .rows.sk:not(.n2) .skrow.moved .gart{width:92px;height:68px}html:root .rows.sk .skrow.traced .gart{width:92px;height:88px}
 html:root .ten{display:flex;align-items:center;height:36px;margin:0 16px 10px 116px}
-html:root .ten .mvt{flex:1;--gut:86px;--band:#D9D9E0;min-height:0}html:root .ten.wide .mvt{--gut:106px}
-html:root .ten .mvt .ln{stroke-width:2;stroke:var(--muted)}
-html:root .skkey{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:13px;line-height:16px;color:var(--muted)}html[data-skin]:not(#x) .skkey{margin-top:6px}html:root .skkey i.five{height:3px;margin-left:12px;border-radius:2px;background:var(--red)}html:root .skkey i:not(.five){height:10px;border-radius:3px;background:var(--band,var(--heat0))}html:root .skkey i{flex:none;width:16px}
+html:root .ten .mvt{flex:1;--gut:86px;min-height:0}html:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#D9D9E0}html:root .ten.wide .mvt{--gut:106px}
+/* what band and mark are, right under the skill */
+html:root .skkey{display:flex;align-items:center;gap:20px;margin:0 0 10px;font-size:13px;line-height:16px;color:var(--muted)}html:root .skkey span{display:flex;align-items:center;gap:8px}html:root .sksub:has(+.skkey){height:auto;min-height:32px;padding-block:4px;box-sizing:border-box}html:root .skkey i.five{height:4px;border-radius:2px;background:var(--red)}html:root .skkey i:not(.five){height:10px;border-radius:3px;background:var(--band,var(--heat0))}html:root .skkey i{flex:none;width:16px}
 html:root .skrow.moved{padding-bottom:14px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:104px;gap:12px}html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .gart{width:92px;height:80px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
@@ -44,11 +44,11 @@ html:root .grow.big .gv.new b{font-size:17px}
 html:root .grow.big .go{flex:none;width:13px;height:13px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* a game that moved: its line */
 html:root .sktr{display:block;height:88px;padding:8px 16px 18px;box-sizing:content-box}
-html:root .sktr .mvt{--gut:104px;--band:#D9D9E0}
+html:root .sktr .mvt{--gut:104px}
 html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 html:root .sktr .mvt>small{font-size:13px}
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.skrow,.skkey,.ten .mvt){--band:#4F4F5B}html[data-theme="dark"]:not([data-skin="greek"]) .sktr .mvt{--band:#4F4F5B}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#4F4F5B}
 html:root .sktr{position:relative}html:root .lowb{position:absolute;right:16px;bottom:-2px;width:92px;white-space:nowrap;font-size:13px;line-height:16px;color:var(--muted)}
 @media (max-width:385px){html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}}
 @media (max-width:345px){html:root:not(#x) .grow .gart{width:58px;height:46px}html:root:not(#x) .rows.sk:not(.n2) .ten{margin-left:74px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}

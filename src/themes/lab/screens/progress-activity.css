@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
-   Progress, activity (pages/progress/activity-weeks.js): the foot of the page. The hill comes back, as wide as the phone and with the same slope as under the statue, and runs down to the tab bar.
+   Progress, activity (pages/progress/activity-weeks.js): the foot of the page. The hill comes back, as wide as the phone and with the same slope as under the statue, and runs on under the tab bar to the very end of the page (--foot: the room the page keeps for the bar), 32px past the last line.
    On it the days and rounds in all and one small key for every day: a day off is a hole in the stone, a played day a cap, the lighter the more rounds. Listed by progress.css. Only used outside the Greek look.
 */
-html:not([data-skin="greek"]) .prog.lab .acts{--ink:var(--tile-ink);--muted:var(--tile-muted);--heat0:#121215;--line:rgba(255,255,255,.12);--red:var(--red-hi);--foot:92px;position:relative;margin:0 -16px calc(var(--foot)*-1);padding:52px 16px calc(var(--foot) + 4px);color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .acts{--ink:var(--tile-ink);--muted:var(--tile-muted);--heat0:#121215;--line:rgba(255,255,255,.12);--red:var(--red-hi);--foot:calc(124px + env(safe-area-inset-bottom,0px));position:relative;margin:0 -16px calc(var(--foot)*-1);padding:52px 16px calc(var(--foot) - 27px);color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .acts::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% min(28.4vw,140px),100% 100%,0 100%);background:linear-gradient(#2A2A31,#17171B 240px)}
 html:not([data-skin="greek"]) .prog.lab .acts>*{position:relative}
 html:not([data-skin="greek"]) .prog.lab .acts>h3{color:var(--ink)}
@@ -32,5 +32,6 @@ html:not([data-skin="greek"]) .prog.lab .hgrid .hf{border:0;box-shadow:inset 0 0
 html:not([data-skin="greek"]) .prog.lab .hgrid .now{outline:2px solid var(--ink);outline-offset:2px}
 html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin:16px 0 0;font-size:13px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .hkey span:first-child{margin-left:0}
-/* a wide window: the keys stay keys */
+/* a wide window has no tab bar to run under; the keys stay keys */
+@media (min-width:1000px){html:not([data-skin="greek"]) .prog.lab .acts{--foot:36px;padding-bottom:40px}}
 @media (min-width:600px){html:not([data-skin="greek"]) .prog.lab .actg{max-width:480px}}

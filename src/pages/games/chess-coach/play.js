@@ -63,7 +63,7 @@
         const m = ccMat(game), diff = m.w - m.b;
         const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns. None yet: which side this is
           const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, rows = ["qrbn", "p"].map(k => lostBy(o, k)).filter(r => r.length);
-          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}</b>`);
+          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
         };
         show(you, "#capM"); show(them, "#capT");
       }

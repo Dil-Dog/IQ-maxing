@@ -29,8 +29,8 @@ html:not([data-skin="greek"]) .h2x .h2sub span{font-size:15px;line-height:1}
 html.lay-d:not([data-skin="greek"]) .h2x .picks{grid-template-rows:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;
   height:clamp(324px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
 /* the "not saved here" note takes room, so the tiles tighten up */
-html:not([data-skin="greek"]) .h2x:has(.swarn){--fix:518px!important}
-html:not([data-skin="greek"]) .h2x:has(.swarn) .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
+html:not([data-skin="greek"]) .h2x.warns{--fix:518px!important}
+html:not([data-skin="greek"]) .h2x.warns .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:12px;height:56px}
 html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;padding-block:0!important}
 }
@@ -53,8 +53,8 @@ html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 13px/1 var(
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-ink)}
 html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#F4F4F6;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
 html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:12px;height:12px}
-html.lay-d:not([data-skin="greek"]) .h2x:has(.swarn) .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
-html:not([data-skin="greek"]) .h2x:has(.swarn) .pk .pst em{font-size:22px}
+html.lay-d:not([data-skin="greek"]) .h2x.warns .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
+html:not([data-skin="greek"]) .h2x.warns .pk .pst em{font-size:22px}
 /* Up Next: the one red area */
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx{background:var(--hero)!important;color:#fff;padding:16px!important;box-shadow:none!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx>*{--red:var(--hero-mark);--panel:var(--hero-mark)}

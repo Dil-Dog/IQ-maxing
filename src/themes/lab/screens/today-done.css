@@ -7,10 +7,10 @@ html.lay-d:not([data-skin="greek"]) .h2x.six .pk{background:var(--tile)!importan
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk b{color:var(--tile-ink)!important}
 html:not([data-skin="greek"]) .h2x.six .pbest{display:block;order:4;margin-top:4px;font:400 13px/1.2 var(--f-body,inherit);color:var(--tile-muted)}
 html:not([data-skin="greek"]) .h2x.six .pbest.nb{color:var(--tile-ink);font-weight:700}
-html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(:has(.dbest)){grid-template-rows:repeat(2,minmax(0,1fr))!important}
-html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(:has(.dbest)) .pk svg.gico{width:72px!important;height:72px!important;margin-left:-4px!important}
+html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(.led){grid-template-rows:repeat(2,minmax(0,1fr))!important}
+html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(.led) .pk svg.gico{width:72px!important;height:72px!important;margin-left:-4px!important}
 /* beside the day's best the other five keep to score and name, like tiles played earlier in the day */
-html:not([data-skin="greek"]) .h2x.six .picks:has(.dbest) .pk:not(.dbest) .pbest:not(.nb){display:none}
+html:not([data-skin="greek"]) .h2x.six .picks.led .pk:not(.dbest) .pbest:not(.nb){display:none}
 /* the day's best round */
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest{grid-column:span 2;grid-row:span 2;order:-1;padding:16px!important}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pcat{display:block;position:absolute;left:16px;top:16px;font:700 15px/1 var(--f-body,inherit)!important;letter-spacing:0!important;text-transform:none;color:var(--tile-ink)}
@@ -40,7 +40,8 @@ html:not([data-skin="greek"]) .h2x.six .pk .upm{position:absolute;top:12px;left:
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .upm{top:13px;right:auto;left:158px;width:22px;height:22px;z-index:1}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .upm svg{width:14px;height:14px}
 html:not([data-skin="greek"]) .h2x .h2sub>span:has(.upm){display:flex;align-items:center;gap:6px}
-@media (max-width:389px){html:not([data-skin="greek"]) .h2x.six .h2sub h3{white-space:nowrap;font-size:20px!important}html:not([data-skin="greek"]) .h2x.six .h2sub>span{white-space:nowrap;font-size:13px!important}}
+html:not([data-skin="greek"]) .h2x.six .h2sub :is(h3,h3+span){white-space:nowrap}
+@media (max-width:409px){html:not([data-skin="greek"]) .h2x.six .h2sub h3+span{font-size:13px}}@media (max-width:389px){html:not([data-skin="greek"]) .h2x.six .h2sub h3{font-size:20px!important}}
 /* one more, if you like */
 @media (max-width:389px){html:not([data-skin="greek"]) .h2x .browse.more .ar{display:none}}
 html:not([data-skin="greek"]) .h2x .browse.more svg.gico{flex:none;width:32px!important;height:32px!important}
@@ -55,5 +56,5 @@ html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest svg.hart{margin-top:22px;
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk.dbest .pst{margin-bottom:8px}
 html:not([data-skin="greek"]) .h2x .beat{margin-top:8px;height:10px}
 html:not([data-skin="greek"]) .h2x.six .pk.dbest .pbest{font-size:13px}
-html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(:has(.dbest)) .pk svg.gico{width:52px!important;height:52px!important}
+html.lay-d:not([data-skin="greek"]) .h2x.six .picks:not(.led) .pk svg.gico{width:52px!important;height:52px!important}
 }

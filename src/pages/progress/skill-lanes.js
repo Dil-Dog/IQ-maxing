@@ -4,7 +4,7 @@
    Inside the band is "Usual"; past it a bar runs from the band's end to the marker, so what you see is how far you left your usual behind. Better is to the right.
    All are placed from the numbers as printed (lanePlace() in verdicts.js); the numbers of the usual range are said when a lane is opened.
    Three verdicts: up, usual, down (laneWord()). Clearly up or down is a solid badge with a solid bar: the gain told in the headline. A marker past
-   the usual range without that could still be luck: "Up so far", a pale word and a pale bar. The best stands first, the worst last. A tap opens a lane and says what its word means.
+   the usual range without that could still be luck: "Up so far", said in gray with a gray bar. Green is only for a proven gain. The best stands first, the worst last. A tap opens a lane and says what its word means.
    A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
 */
 // the game a lane is about: one that clearly moved, else the one with the most rounds this month
@@ -12,11 +12,11 @@ function skillLead(mine) {
   const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length, l = mine.filter(r => r.s).sort((a, b) => n(b) - n(a) || vdLast(b.s) - vdLast(a.s));
   return l.find(r => r.v === "up") || l.find(r => r.v === "down") || l.find(r => r.v === "level") || l[0];
 }
-// how far the middle moved: "+20", "3.5s faster"; "" when the middles tie or point the other way, though the rounds around them clearly moved
+// how far the middle moved: "+20 points of accuracy", "3.5s faster"; "" when the middles tie or point the other way, though the rounds around them clearly moved
 function laneGain(g, r) {
   const better = PROG_DIR(g) === "lo" ? r.now < r.before : r.now > r.before; if (r.now === r.before || better !== (r.v === "up")) return "";
   const sign = r.now > r.before ? "+" : "−";
-  if (g.id === "nback") { const [a, b] = [r.now, r.before].map(x => g.fmt(x).split(" · ").map(parseFloat)); return a[0] === b[0] ? sign + Math.abs(a[1] - b[1]) : sign + plural(Math.abs(a[0] - b[0]), "level"); }
+  if (g.id === "nback") { const [a, b] = [r.now, r.before].map(x => g.fmt(x).split(" · ").map(parseFloat)); return a[0] === b[0] ? `${sign + plural(Math.abs(a[1] - b[1]), "point")} of accuracy` : sign + plural(Math.abs(a[0] - b[0]), "level"); }
   const d = Math.round(Math.abs(r.now - r.before) * 10) / 10, up = r.v === "up"; if (PROG_DIR(g) !== "lo") return sign + d;
   return g.id === "pairs" ? d + (up ? " fewer" : " more") : `${d < 60 ? d + "s" : g.fmt(d)} ${up ? "faster" : "slower"}`;
 }

@@ -7,9 +7,9 @@
 */
   const PD_W = 106, PD_D = 84, PD_X = [0, -1, 1]; // a step's width and depth; first in the middle, second left, third right
   let pdN = 0;
-  // (Greek: marble steps, a little lower, as the Colosseum stands above them)
+  // (Greek: marble steps, a little higher, room for the wreaths on them)
   function podiumArt(steps) {
-    if (heroFlat) steps = steps.map(s => ({ ...s, h: s.low ? s.h : s.h * .86 }));
+    if (heroFlat) steps = steps.map(s => ({ ...s, h: s.low ? s.h : s.h * 1.07 }));
     const k = heroKit({ pitch: 17, slant: .26, cx: 200, cy: 200 }), id = "pdg" + ++pdN, pale = heroFlat || steps[0].bare && document.documentElement.dataset.theme !== "dark", // nobody yet: white blocks by day, dark ones by night
        f1 = v => +v.toFixed(1), W = PD_W * 3, base = 13, lip = 11;
     const face = (q, fill, lay, bias) => k.add(`<path d="M${q.map(p => k.to(p).join(" ")).join("L")}Z" fill="${fill}" stroke="none"/>`, lay, bias);
@@ -27,7 +27,7 @@
       // the taller neighbor's shade on a lower top
       const up = PD_X[i] === 1 ? steps[0] : null; if (up && up.h > h) face([[x - w, -d, h], [x - w, d, h], [x - w + 34, d, h], [x - w + 22, -d, h]], `url(#${id}c)`, lay, 3e4);
       // the number, cut in: dark along its upper edge, a thin light along its lower one
-      const size = s.low ? 17 : s.n === 1 ? 84 : s.n === 2 ? 60 : 44, t = hWord(s.n, size), c = `${id}n${i}`;
+      const size = s.low ? 17 : s.n === 1 ? 76 : s.n === 2 ? 54 : 38, t = hWord(s.n, size), c = `${id}n${i}`;
       k.mark(`<g class="pdnum${s.bare ? " bare" : ""}"><clipPath id="${c}">${t}</clipPath><g class="lo" transform="translate(0 1.300)">${t}</g><g class="cut">${t}</g><g clip-path="url(#${c})"><g class="in" transform="translate(${size * .012} ${size * .035})">${t}</g></g></g>`, { x, y: y - .1, z: (h - b) / 2, rx: 90 }, "l", { lay, bias: 4e4 });
     });
     const P = [], see = p => P.push(k.to(p)), ends = [-W / 2 - lip, W / 2 + lip], deep = [-PD_D / 2 - lip, PD_D / 2 + lip];
