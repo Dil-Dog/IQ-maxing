@@ -22,6 +22,8 @@ html[data-skin]:not(#x) .rsub{margin:8px 0 0;font-size:16px;line-height:1.4;colo
 /* your rounds over your usual range, laid out by themes/lab/screens/results-range.css: here a band of pale stone, and the letters */
 html[data-skin]:not(#x) .urng{--rsword:#4D4636;--rsflat:#E3DCCB;--rswell:#E6DFD0;--rswellsh:inset 0 3px 0 #C4B9A2;--rslip:transparent;--rscut:inset 0 2px 0 #B8AC93;--rsband:#D2C8B2;--rspale:#6F6650;--rsgain:#11804B}
 html[data-skin][data-theme="dark"]:not(#x) .urng{--rsword:#C6D2DE;--rsflat:#1A2838;--rswell:#1A2838;--rswellsh:inset 0 3px 0 #0D1722;--rslip:transparent;--rscut:inset 0 2px 0 #131F2C;--rsband:#2B3E53;--rspale:#9FB0C2;--rsgain:#4CCB8B}
+/* the picture takes the room the page has left, also that of a leaderboard line that is not there, so there is no hole over Up next */
+@media (min-height:741px){html.lay-d[data-skin="greek"][data-scr="game"]:not(#x) .urng{max-height:min(38dvh,340px)}html[data-skin]:not(#x):not(#y) .rpage .olb:empty{height:0;margin:0}}
 /* today's round is a gold coin laid on the line */
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x) .urng .rsnow{width:28px;height:28px;margin:-14px;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='15.500' r='12.500' fill='%238A5E12'/%3E%3Ccircle cx='14' cy='13.500' r='12.500' fill='%23E3AE38'/%3E%3Ccircle cx='14' cy='13.500' r='9.800' fill='%23A97416'/%3E%3Ccircle cx='14' cy='14.200' r='9.200' fill='%23FFE08A'/%3E%3Cpath d='M14 20.500C8.500 19 7.500 13 10 8.500M14 20.500C19.500 19 20.500 13 18 8.500' fill='none' stroke='%23A97416' stroke-width='2.200' stroke-linecap='round' stroke-dasharray='2.800 2.300'/%3E%3Ccircle cx='14' cy='13' r='2.200' fill='%23A97416'/%3E%3C/svg%3E") 50%/contain no-repeat}
 html[data-skin]:not(#x) .urng :is(.rsw,.rsl){font-size:15px;line-height:18px}
@@ -36,7 +38,7 @@ html[data-skin]:not(#x) .rnorm .bell .bd{r:10px;fill:var(--red);stroke:none}
 html[data-skin]:not(#x) .rnorm b{display:block;font-size:16px;line-height:1.3}
 html[data-skin]:not(#x) .rnorm span{display:block;font-size:14px;line-height:1.3;color:var(--muted);text-wrap:balance}
 html[data-skin]:not(#x) .rnorm a{font-size:14px;color:var(--ink);text-underline-offset:3px;padding:14px 0}
-/* the leaderboard line arrives late, so its place is kept */
+/* the leaderboard line arrives late; on a low phone its place is kept, on a tall one the picture above gives way */
 html[data-skin]:not(#x) .rpage .olb,html[data-skin]:not(#x) .rpage .olb:empty{display:block;width:100%;height:32px;margin-top:4px;flex:none}
 html[data-skin]:not(#x) .rpage .olline{min-height:32px;height:32px;padding:0;border:0;background:none;justify-content:center;gap:8px;font-size:14px}
 html[data-skin]:not(#x) .rpage .olline>b:last-child{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
