@@ -1,16 +1,9 @@
 /* ABOUT THIS FILE
-   The Games list's dark tile: a skill's most played game, with its picture and best score, on top of the skill's other rows
+   The Games list's dark tile: a skill's most played game, with its picture and best score, on top of the skill's other games (games-cards.css)
    (featTile() in pages/games-list/games-list.js). Both themes use this layout. Listed by lists.css.
 */
 html:root .gfeat{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;width:100%;height:160px;padding:16px;overflow:hidden;border-radius:var(--r);background:var(--disp-bg,var(--tile));color:var(--tile-ink);--ink:var(--tile-ink);--muted:var(--tile-muted);--panel:var(--tile);-webkit-tap-highlight-color:transparent}
 html[data-theme="dark"]:not([data-skin="greek"]) .gfeat{background:var(--tile)}
-html:root .rows:has(.gfeat){background:none}
-html:root .rows .gfeat+.grow{margin-top:4px}
-html:root .rows .gfeat~.grow{background:var(--panel)!important;border-radius:0!important}
-html:root .rows .gfeat~.grow:active{background:var(--panel2)!important}
-html:root .rows .gfeat+.grow::before{content:none}
-html:root .rows .gfeat+.grow{border-radius:var(--r-in) var(--r-in) 0 0!important}
-html:root .rows .gfeat~.grow:last-child{border-bottom-left-radius:var(--r)!important;border-bottom-right-radius:var(--r)!important}
 html:root .gfeat:active{filter:brightness(1.12)}
 html:root .gfeat:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
 html:root .gfeat>:not(.fart){position:relative}
@@ -30,4 +23,5 @@ html:root .tdm{display:inline-flex;align-items:center;gap:5px;margin-left:10px;f
 html:root .tdm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
 .gfeat.first .tdm{margin-left:0!important}
 @include themes/lab/screens/games-stages.css
+@include themes/lab/screens/games-cards.css
 @media (max-width:345px){html:root .gfeat .fart{right:8px;width:128px;height:110px}html:root .gfeat .fart.ico{right:12px;bottom:18px;width:92px;height:92px}html:root .gfeat .fv b{font-size:36px}}

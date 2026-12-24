@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The Games list: a row of six skill keys, then one block per skill: the game you play most as a dark tile with its picture and best score
-   (featTile), the skill's other games as rows under it, each with a small drawing (row-art.js). A tap anywhere on either starts the game. A small accent mark says a game is in Today's Six and not played yet.
+   (featTile), under it the skill's other games as white keys, two side by side and the rest across the page (gameRow), each with its drawing (row-art.js). A tap anywhere on either starts the game. A small accent mark says a game is in Today's Six and not played yet.
    A skill's own page is in skill-page.js.
 */
 function applyLay() {
@@ -30,9 +30,10 @@ const roundsTxt = n => n ? `${n} round${n === 1 ? "" : "s"}` : "Not played yet";
 const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
 // in Today's Six and still to play; the red dot is said in words too
 const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
-function gameRow(g) {
+// look: "half" (one of two side by side) or "wide" (across the page)
+function gameRow(g, look) {
   const f = rowFacts(g);
-  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow gl-${look}" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 // further down the list it comes after the page has opened (row-art.js)
@@ -43,8 +44,8 @@ function featTile(g, most, later) {
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
 function skillBlock(gs, later) {
-  const n = gs.map(g => rowFacts(g).plays), top = Math.max(...n), lead = top ? gs[n.indexOf(top)] : gs.find(g => dailyPicks().includes(g)) || gs[0];
-  return `<div class="rows">${featTile(lead, top > 0 && gs.length > 1, later)}${gs.filter(g => g !== lead).map(gameRow).join("")}</div>`;
+  const n = gs.map(g => rowFacts(g).plays), top = Math.max(...n), lead = top ? gs[n.indexOf(top)] : gs.find(g => dailyPicks().includes(g)) || gs[0], rest = gs.filter(g => g !== lead);
+  return `<div class="rows">${featTile(lead, top > 0 && gs.length > 1, later)}${rest.map((g, i) => gameRow(g, rest.length > 2 && i < 2 ? "half" : "wide")).join("")}</div>`;
 }
 const skillWeek = k => weekPlays(id => (gameById(id) || {}).cat === k);
 // the six keys: on the Games list they jump down to that skill (data-cat), on a skill's page they switch skill (data-skill)
