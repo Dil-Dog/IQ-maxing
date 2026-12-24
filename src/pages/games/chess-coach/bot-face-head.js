@@ -23,7 +23,7 @@ function ccFaceHead(L, G, id, hair) {
   const under = hair.edge ? `<path fill="var(--s2)" transform="translate(.5 1.9)" d="${hair.edge}"/>` : `<path fill="var(--s0)" d="${ccFaceLens(cx - w * .72, T + 8, cx - w * .42, T + 1.4, cx + w * .3, T + 3, 1.7)}"/>`;
   const brow = hair.edge ? `<path fill="var(--s0)" d="M${n(cx - w * .62)} ${n(ey - 5)} C${n(cx - w * .6)} ${n(G.hy + 4.4)} ${n(cx - w * .34)} ${n(G.hy + 2)} ${n(cx + 1)} ${n(G.hy + 2.3)} C${n(cx - w * .2)} ${n(G.hy + 4)} ${n(cx - w * .44)} ${n(G.hy + 5)} ${n(cx - w * .62)} ${n(ey - 5)}Z"/>` : "";
   const S = k => ccFaceSoft(id, k), planes = `<g clip-path="url(#${id}k)"><g transform="translate(-.8 .35)"><path fill="var(--s1)" d="${G.head}"/><g ${S(2)}>${brow}${shade}</g><g ${S(1)}>${under}</g></g></g>`;
-  return ear(1) + ear(-1) + `<path fill="var(--s0)" d="${G.head}"/><path fill="#fff" fill-opacity=".22" d="${G.head}"/>${planes}${ccFaceFeatures(L, G, id)}${hair.front}` + (L.glasses ? ccFaceGlasses(L, G) : "");
+  return ear(1) + ear(-1) + `<path fill="var(--s0)" d="${G.head}"/><path fill="#fff" fill-opacity=".22" d="${G.head}"/>${planes}${ccFaceFeatures(L, G, id)}${ccFaceLit(id, G.head, L.beard ? "" : "k")}${ccFaceShine(L, G, id)}${hair.front}${hair.edge ? ccFaceLit(id, hair.edge, hair.rim && "q", "lk", 1.3, hair.rim) : ""}` + (L.glasses ? ccFaceGlasses(L, G) : "");
 }
 function ccFaceEye(L, G, s, id) {
   const n = x => +x.toFixed(2), far = s * G.t > 0 ? .86 : 1, x = n(G.fx + s * (L.eyeGap + .55) * far), y = G.ey, r = (G.y ? 1.95 : 1.75) * far, lash = G.f ? .5 : 0;

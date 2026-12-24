@@ -55,13 +55,13 @@ G({
     // one pip for each of your moves; a mate in one needs none
     const slots = () => {
       cue.foot("moves", P.n > 1 ? P.n : 0, k => notes[k] ? notes[k].bad ? "bad" : "on" : k === step ? "now" : "");
-      ms.nextElementSibling.querySelector(".cfoot").dataset.say = moveOf(); const o = $(".mtof", mb); if (o) o.textContent = moveOf();
+      ms.nextElementSibling.querySelector(".cfoot").dataset.say = moveOf();
       const at = notes.findIndex(n => n && n.bad); const h = game.history({ verbose: true }), now = at < 0 && !game.game_over() ? h.length : -1;
-      if (at >= 0) h[at * 2] = notes[at].m; plies(h, P.n, now, at * 2); // a move that did not work stays written down until you try again
+      if (at >= 0) h[at * 2] = notes[at].m; plies(h, P.n, now, at * 2, moveNow()); // a move that did not work stays written down until you try again
     };
-    const moveOf = () => `Move ${Math.min(P.n, Math.max(step + 1, notes.length))} of ${P.n}`;
+    const moveNow = () => Math.min(P.n, Math.max(step + 1, notes.length)), moveOf = () => `Move ${moveNow()} of ${P.n}`;
     function buttons(list) {
-      const B = { hint: `<span class="mtof">${moveOf()}</span><button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
+      const B = { hint: `<button class="btn" data-a="hint"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button>`, retry: `<button class="btn" data-a="retry">Try again</button>`, sol: `<button class="btn" data-a="sol">Show solution</button>`, next: `<button class="btn pri" data-a="next">Next puzzle</button>` };
       mb.innerHTML = list.map(k => B[k]).join("");
     }
     mb.onclick = e => {

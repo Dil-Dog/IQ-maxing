@@ -1,15 +1,15 @@
 /* ABOUT THIS FILE
-   Mate Finder, what lies in the case under the board. mateMoves(): the move line, with a place for each of your moves and each answer; the piece that was played
-   stands in its place with the square it went to. An empty place is only a stroke, so it never tells more than "mate in 2" does.
+   Mate Finder, what lies in the case under the board. mateMoves(): which move this is, and a row of squares, light for your moves and dark for the answers; the piece that was played
+   stands on its square with the name of the square it went to. An empty one shows only the number of your move, so it never tells more than "mate in 2" does.
    mateRun(): the row of Puzzle Rush, which grows by one with every puzzle of this run. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
 */
 // puts the line at the top of the rail. show(played, n, now, bad): played = the moves so far as chess.js gives them, n = mate in how many,
-// now = the place that is waited for (or -1), bad = the place with a move that did not work (or -1)
+// now = the place that is waited for (or -1), bad = the place with a move that did not work (or -1), at = which of your moves this is
 function mateMoves(rail) {
-  const el = document.createElement("div"); el.className = "mtplies"; rail.prepend(el);
-  return (played, n, now, bad) => {
-    const N = 2 * n - 1; el.dataset.n = n; while (el.children.length > N) el.lastChild.remove(); while (el.children.length < N) el.append(document.createElement("i"));
-    [...el.children].forEach((i, k) => {
+  const el = document.createElement("div"); el.className = "mtplies"; el.innerHTML = `<span class="mtsay">Move<b></b></span><div class="mtrow"></div>`; rail.prepend(el); const say = $("b", el), row = $(".mtrow", el);
+  return (played, n, now, bad, at) => {
+    const N = 2 * n - 1; el.dataset.n = n; say.textContent = `${at} of ${n}`; while (row.children.length > N) row.lastChild.remove(); while (row.children.length < N) row.append(document.createElement("i"));
+    [...row.children].forEach((i, k) => {
       const m = played[k], word = m && m.san.replace(/^[KQRBN]/, "");
       const cls = [k % 2 ? "re" : "you", m ? "in" : "", m && m.color === "b" ? "bk" : "", k === now ? "now" : "", k === bad ? "bad" : "", m && /#/.test(m.san) ? "won" : "", m && word.length > 4 ? "long" : ""].filter(Boolean).join(" ");
       const html = m ? `<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[m.color + m.piece]}</svg><b aria-label="${m.san}">${word}</b>` : "";

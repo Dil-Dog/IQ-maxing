@@ -2,7 +2,7 @@
 import sys,numpy as np
 from PIL import Image,ImageFilter
 d,N,S=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);tot=0
-EDGE={'w':((14,14,22),.62,1),'b':((4,4,7),.34,1)} # colour, width in units, strength
+EDGE={'w':((14,14,22),.62,1),'b':((226,226,234),.5,.8)} # colour, width in units, strength: white has a dark rim, black a light one, so each stands off the squares of its own tone
 TONE={'w':lambda v:255*(.5*(v/255)**1.25+.5*(v/255)**.62)*1.02,'b':lambda v:255*(v/255)**1.35*.95} # white is lifted in its middle tones and keeps its shaded sides; a firm dark rim holds it on pale squares; black a little deeper
 for c in 'wb':
   if not __import__('os').path.exists(f'{d}/{c}{(sys.argv[4] if len(sys.argv)>4 else "p")[0]}.rgba'): continue # only one colour was drawn
