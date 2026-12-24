@@ -1,19 +1,37 @@
 /* ABOUT THIS FILE
-   Quick Math: the sum stands on one drum that lies across the panel, three rings on one axle: number, sign, number. A right answer turns it to the next sum
-   (roll() in pages/games/quick-math.js). Light falls on it from above, so it is darker where it turns away. The rings (.mpast: the sum that is leaving) are clipped by the drum.
-   Lab's material; in Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
+   Quick Math in the Lab look: two drums, one over the other, wider than the machine (math-machine.css), so that their ribbed wheels stick out on both sides.
+   The upper one has three rings: number, sign, number; the lower one "=" and the ring that takes what you type. A right answer turns both on
+   (roll() and turn() in pages/games/quick-math.js). Light falls on them from above, so they are darker where they turn away.
+   .mpast: the sum that is leaving; .qmface: the answer that is leaving, green when it was right. In Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
 */
 /* --m: digits in the longer number; three must fit their ring */
 .qbox.mbox>.sum{overflow:hidden;font-size:min(var(--s),(min(100vw,520px) - 134px)/2/(var(--m,2)*.76))}
 .qbox.mbox>.sum>:is(span,em){grid-row:1}.qbox.mbox>.sum>span:nth-of-type(odd){grid-column:1}.qbox.mbox>.sum>em{grid-column:2}.qbox.mbox>.sum>span:nth-of-type(even){grid-column:3}
-html:not([data-skin="greek"]) .qbox.mbox>.sum{--kn:14px;grid-template:minmax(0,1fr)/minmax(0,1fr) 58px minmax(0,1fr);gap:0 3px;margin:0 -5px;padding:0 calc(var(--kn) + 3px);border-radius:10px;background:repeating-linear-gradient(90deg,#1B1B20 0 2px,#5A5A66 2px 4px);box-shadow:0 0 0 1px #17171B,0 0 0 4px rgba(23,23,40,.16),0 5px 0 1px rgba(255,255,255,.6)}
-html[data-theme="dark"]:not([data-skin="greek"]) .qbox.mbox>.sum{box-shadow:0 0 0 1px #000,0 0 0 4px rgba(0,0,0,.4),0 5px 0 1px rgba(255,255,255,.12)}
+html:not([data-skin="greek"]) .mbox{--kn:19px;--sign:58px;--ring:#F4F4F7;--rsh:linear-gradient(rgba(10,10,20,.74),rgba(10,10,20,.26) 11%,rgba(10,10,20,.05) 25%,rgba(10,10,20,0) 38% 58%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.8))}
+html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#E6E6EB}
+html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){overflow:hidden;gap:0 3px;margin:0 calc(-6px - var(--px));padding:0 calc(var(--kn) + 3px);border-radius:7px;background:#08080A;box-shadow:0 0 0 1px #08080A,0 2px 0 1px #000,0 9px 9px -2px rgba(0,0,0,.6)}
+html:not([data-skin="greek"]) .qbox.mbox>.sum{grid-template:minmax(0,1fr)/minmax(0,1fr) var(--sign) minmax(0,1fr)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl{grid-template:minmax(0,1fr)/var(--sign) minmax(0,1fr)}
 /* the rings: white, graphite, white */
-html:not([data-skin="greek"]) .qbox.mbox>.sum::before{left:calc(var(--kn) + 3px);right:calc(var(--kn) + 3px);top:0;bottom:0;height:auto;border-radius:0;box-shadow:0 0 0 3px #08080A;background:linear-gradient(rgba(255,255,255,0) 14%,rgba(255,255,255,.16) 36%,rgba(255,255,255,0) 66%),linear-gradient(90deg,#F7F7F9 calc(50% - 32px),#08080A 0 calc(50% - 29px),#34343D 0 calc(50% + 29px),#08080A 0 calc(50% + 32px),#F7F7F9 0)}
-/* the turn of the drum: bright a little above its middle, dark at both edges. Over the numbers, so they turn away too */
-.qbox.mbox>.sum::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none}
-html:not([data-skin="greek"]) .qbox.mbox>.sum::after{background:linear-gradient(rgba(10,10,20,.72),rgba(10,10,20,.26) 10%,rgba(10,10,20,.05) 24%,rgba(10,10,20,0) 36% 60%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.78))}
+html:not([data-skin="greek"]) .qbox.mbox>.sum::before{left:calc(var(--kn) + 3px);right:calc(var(--kn) + 3px);top:0;bottom:0;height:auto;border-radius:0;box-shadow:none;background:linear-gradient(90deg,var(--ring) calc(50% - 32px),#08080A 0 calc(50% - 29px),#3A3A44 0 calc(50% + 29px),#08080A 0 calc(50% + 32px),var(--ring) 0)}
+/* the turn of the drum, over the numbers, so they turn away too */
+html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl)::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:var(--rsh)}
 html[data-scr="game"]:not([data-skin="greek"]) .qbox.mbox>.sum>:is(span,em){height:100%;margin:0;border-radius:0;background:none;box-shadow:none;align-self:stretch;display:flex;align-items:center;justify-content:center;color:#17171B}
-html[data-scr="game"]:not([data-skin="greek"]) .qbox.mbox>.sum>em{color:#FFF}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl)>em{color:#FFF}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>em{grid-area:1/1;z-index:0;align-self:stretch;justify-self:stretch;margin:0;display:flex;align-items:center;justify-content:center;background:#3A3A44}
+/* the wheels: ribs run along the axle, so you see them turn */
+.qmgrip{display:none}
+html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute;z-index:2;left:0;top:0;bottom:0;width:var(--kn);overflow:hidden;background:#111114}html:not([data-skin="greek"]) .qbox.mbox .qmgrip.r{left:auto;right:0}
+.qmgrip>u{position:absolute;left:0;right:0;top:0;bottom:-30px;background:repeating-linear-gradient(#9A9AA6 0 2px,#4A4A55 2px 4px,#111114 4px 6px)}
+/* the ring that takes the answer */
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.no{color:var(--bad)}
+/* told, not earned: the ring as it is, in a green outline */
+html:not([data-skin="greek"]) .stage .qbox.mbox>.ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 5px #1FA465}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
 /* no empty band over it: the words stand right on the drum */
-@media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:54px}html:not([data-skin="greek"]) .qbox.mbox>.say{margin-bottom:-10px}}
+@media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:54px;gap:18px;padding-bottom:22px}html:not([data-skin="greek"]) .qbox.mbox>.say{margin-bottom:-10px}}
+@media (min-width:700px){html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){margin:0 -5px}}
+@include themes/lab/screens/math-machine.css

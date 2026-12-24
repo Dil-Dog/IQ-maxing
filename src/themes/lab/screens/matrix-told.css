@@ -15,3 +15,4 @@ html[data-scr="game"] .stage .mx.told .tile:nth-child(n+7) svg{translate:0 -9px;
 @media (max-height:740px),(min-width:700px){.mxway{--wh:20px;--wb:3px}html[data-scr="game"] .stage .mx.told .tile:nth-child(n+7) svg{translate:0 -11px;scale:.78}html[data-scr="game"]:not(#m) .stage .mx.told .tile.mxn3 svg{translate:0 -11px;scale:.7}}
 .mx.told{position:relative}
 @media (max-height:620px){.mxway{column-gap:5px;--wh:18px;--wb:2px;--wi:15px}}
+@include themes/lab/screens/matrix-case.css
