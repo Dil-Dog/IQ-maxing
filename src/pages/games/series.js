@@ -106,23 +106,23 @@ G({
     const show = typedInto(ea, v => { if (!locked) lock.typed(v); });
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 · hinted answers count as half`); return; }
-      cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit", "slkno"); go.textContent = "Check"; ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
+      cur = makeSeries(qi, ctx.mode); locked = false; hint = 0; lamps.at(qi); go.classList.remove("gotit", "slkno"); go.textContent = "Check"; go.removeAttribute("aria-label"); ea.value = ""; sayAsk(ee, "What comes next?"); eh.textContent = "Hint"; eh.disabled = false;
       es.innerHTML = `<b>${right} correct</b><span class="rdk"> · Question ${qi + 1}/12</span>`; es.className = "status"; stage.style.setProperty("--qp", qi / 12);
       lock.deal(cur.shown); SFX.p("series.deal", cur.shown.length); ea.focus();
     }
     $("#ef", stage).onsubmit = e => {
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
-      const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; if (ok) go.classList.add("gotit");
+      const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; 
       if (ok) rollCount(es, right, "correct"); sayVerdict(ee, ok, ok ? "Correct" : "Not quite", ruleLine(cur.e), ok && hint ? "Half a point, with a hint" : "");
-      if (!ok) { go.classList.add("slkno"); go.innerHTML = `${QMARK.no}You typed ${ea.value.trim().replace("-", "−")}`; } // the verdict stands on the key you pressed
+      go.classList.add(ok ? "gotit" : "slkno"); go.innerHTML = QMARK[ok ? "ok" : "no"]; go.setAttribute("aria-label", ok ? "Correct" : "Not quite"); // the verdict's mark stands on the key you pressed
       const H = SHINT[cur.k] || SHINT[0], split = H.show === "split", ratio = H.show === "ratio", sq = cur.shown.concat(cur.ans), last = sq.length - 2, st = FX.ok() ? 200 : 0, tq = (sq.length - 1) * st;
       // the lock answers at once; then the steps are told one by one, up to the answer
       SFX.p(ok ? "series.ok" : "series.no"); lamps.set(qi, ok);
-      if (ok) { lock.open(cur.ans); floatPts(lock.face, hint ? "+½" : "+1"); } else lock.rattle();
+      if (ok) { lock.open(cur.ans); floatPts(lock.face, hint ? "+½" : "+1"); } else { lock.refuse(ea.value.trim()); ctx.t(() => lock.show(cur.ans, ea.value.trim()), FX.ok() ? 260 : 700); }
       if (split) lock.split();
       const tell = k => { if (!split) lock.hop(k, step(sq[k], sq[k + 1], ratio), ok ? "ok" : "", k === last); lock.pop(k + 1); };
       for (let k = 0; k < last; k++) ctx.t(() => tell(k), k * st);
-      ctx.t(() => { if (!ok) lock.show(cur.ans); tell(last); }, tq);
+      ctx.t(() => tell(last), ok ? tq : Math.max(tq, 720));
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };
