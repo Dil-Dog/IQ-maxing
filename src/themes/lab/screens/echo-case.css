@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Echo Grid's machine: an open case that stands on the floor. Its lid leans back and is the screen (what to do now, and the steps of the pattern: echo-steps.css), a steel hinge
    joins it to the base, and in the base nine caps of thick frosted glass lie in a dark bed, a small lamp asleep under each. While you watch, the base lies in the dark. On your turn the hinge and the bed's edge light up white, the caps
-   rise and white light comes up from under each; under your finger the whole cap flashes; a cap you tapped leaves an ember that is gone in 0.3 s. All nine are alike. Lab look, phones; Greek hangs its clay tiles
+   rise and white light comes up from under each; under your finger the whole cap flashes white; a cap you tapped leaves an ember that is gone in 0.3 s. All nine are alike. Lab look, phones; Greek hangs its clay tiles
    on a slab (memory-deck.css, themes/greek/play-pads.css). The light of a lit cap: lamp-light.css. Listed by memory-deck.css.
 */
 .egbed,.egfloor{display:none}
@@ -42,9 +42,12 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button{backg
 box-shadow:inset 0 2px 0 #FFF,inset 0 0 0 1.5px rgba(255,255,255,.72),inset 0 0 0 8px rgba(255,255,255,.08),inset 0 0 0 9px rgba(8,8,16,.34),0 8px 0 #8E8E9C,0 9px 0 #000!important;transform:translateY(-3px)!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid.yours button:active{transform:translateY(3px)!important;transition-duration:.03s}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno{font-size:40px}html.lay-d:not([data-skin="greek"]) #stage#stage#stage .pgrid .eno[data-n="2"]{font-size:26px}
-/* lit: the same rim, red glass */
+/* lit while you watch: the same rim, red glass */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 62%,#FFF),inset 0 0 0 8px rgba(255,255,255,.16),inset 0 0 0 9px rgba(90,0,0,.22),0 5px 0 color-mix(in srgb,var(--red) 60%,#000),0 6px 0 #000!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button.ember::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,color-mix(in srgb,var(--red) 40%,#FFF) 12%,var(--red) 70%);opacity:0;animation:egember .3s ease-out}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid button.ember::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,#FFF 40%,#DFE3F2);opacity:0;animation:egember .3s ease-out}
+/* your own tap: the same strong lamp in white. Red is the pattern you are shown, or a mistake; right turns green (echo-again.css) */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid.yours button.lit:not(.bad){background:radial-gradient(circle farthest-side,#FFF 42%,#D3DAEF)!important;box-shadow:inset 0 0 0 2px #FFF,0 5px 0 #B4B8C8,0 6px 0 #000,0 0 0 3px #FFF,0 0 26px 8px rgba(236,241,255,.75)!important}
+html.lay-d:not([data-skin="greek"]):not([data-x]) #stage#stage#stage .pgrid.yours{--lrgb:236,241,255}
 }
 @keyframes egember{from{opacity:.85}}
 /* lower phones: a lower lid, no grille */
