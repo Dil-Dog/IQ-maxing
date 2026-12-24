@@ -84,8 +84,8 @@ function seriesLock(stage) {
     hop(k, text, color, last) {
       const el = last ? $(".hop.last", row) : $$(".hop", row)[k]; if (!el) return; const line = $(".slk-arc", el.parentNode);
       el.textContent = text; el.classList.toggle("tight", text.length > 3); el.classList.toggle("tiny", text.length > 4); [el, line].forEach(e => { e.classList.add("told"); e.classList.toggle("ok", color === "ok"); }); arc(el);
-      FX.a(line, [{ transform: last ? "translateY(-6px)" : "scaleX(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 });
-      FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 200 });
+      FX.a(line, [{ transform: last ? "translateY(-6px)" : "scaleX(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 160 });
+      FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 160 });
     },
     split() { $$(".n", row).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga")); },
     pop(k) { const el = $$(".n u", row)[k]; if (el) FX.pop(el, 1.08, 220); },
@@ -96,7 +96,7 @@ function seriesLock(stage) {
     },
     // wrong: what you typed is struck through in red at once, and the shackle gives one short tug and stays shut
     refuse(v) {
-      win.replaceChildren(face(slkNum(v), "bad")); fitFace(); FX.a($(".slk-cut", win), [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 130 }); lock.classList.add("shut");
+      win.replaceChildren(face(slkNum(v), "bad")); fitFace(); FX.a($(".slk-cut", win), [{ transform: "scaleX(.4)" }, { transform: "none" }], { duration: 80 }); lock.classList.add("shut");
       FX.a(arm(), [{ transform: "none" }, { transform: "translateY(-7px)", offset: .3 }, { transform: "translateY(1.5px)", offset: .65 }, { transform: "none" }], { duration: 220, easing: "ease-out" });
     },
     // then the roller turns to the answer, and what you typed stands small beside it

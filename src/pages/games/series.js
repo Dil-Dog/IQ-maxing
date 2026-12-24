@@ -114,14 +114,14 @@ G({
       e.preventDefault(); if (locked || ea.value.trim() === "") return; locked = true;
       const ok = Number(ea.value.trim()) === cur.ans; if (ok) right += hint ? 0.5 : 1; eh.disabled = true; 
       if (ok) rollCount(es, right, "correct"); sayVerdict(ee, ok, ok ? "Correct" : "Not quite", ruleLine(cur.e), ok && hint ? "Half a point, with a hint" : "");
-      const H = SHINT[cur.k] || SHINT[0], split = H.show === "split", ratio = H.show === "ratio", sq = cur.shown.concat(cur.ans), last = sq.length - 2, st = FX.ok() ? 200 : 0, tq = (sq.length - 1) * st;
-      // the lock answers at once, and nothing else says it again (the key only rests); then the steps are told one by one, up to the answer
+      const H = SHINT[cur.k] || SHINT[0], split = H.show === "split", ratio = H.show === "ratio", sq = cur.shown.concat(cur.ans), last = sq.length - 2, st = FX.ok() ? 70 : 0, tq = FX.ok() ? (sq.length - 1) * 200 : 0; // st: between two steps; tq: how long the whole answer used to be told, and the time to the next question still counts from there
+      // the lock answers at once, and nothing else says it again (the key only rests); then the steps run along the row and down to the answer, all within half a second
       SFX.p(ok ? "series.ok" : "series.no"); lamps.set(qi, ok);
       if (ok) { lock.open(cur.ans); floatPts(lock.face, hint ? "+½" : "+1"); } else { lock.refuse(ea.value.trim()); ctx.t(() => lock.show(cur.ans, ea.value.trim()), FX.ok() ? 260 : 700); }
       if (split) lock.split();
       const tell = k => { if (!split) lock.hop(k, step(sq[k], sq[k + 1], ratio), ok ? "ok" : "", k === last); lock.pop(k + 1); };
       for (let k = 0; k < last; k++) ctx.t(() => tell(k), k * st);
-      ctx.t(() => tell(last), ok ? tq : Math.max(tq, 720));
+      ctx.t(() => tell(last), last * st);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));
     };
     window.IQ_test = { get cur() { return cur; } };
