@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The line of your rounds over your usual range (moveTrace() in pages/games-list/round-trace.js), on a skill's page and in an open Progress lane, in both themes.
-   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds. The results screen has the same line (results-range.css). Listed by lists.css.
+   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds and the end. The results screen has the same line (results-range.css). Listed by lists.css.
 */
 html:root .mvt{--gut:52px;position:relative;display:block;height:100%;min-height:36px}
 html:root .mvt .mtp{position:absolute;inset:0 var(--gut) 0 0}
@@ -18,10 +18,10 @@ html:root .mvt:has(>em){margin-bottom:18px}
 html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 13px/16px var(--f-body,inherit);color:var(--muted)}
 html:root .mvt>em:last-of-type:not(:first-of-type){left:auto;right:calc(var(--gut) - 6px)}
 html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
-/* a skill's page: best and usual stand in one column on the left (--lab wide), each beside its own mark, the rounds run to the right: graphite, then the last five in the accent */
+/* a skill's page: best and usual stand in one column on the left (--lab wide), each beside its own mark, the rounds run to the right: thin, then the last five thick, all in graphite: red would read as bad news on a dip. Only the end is in the accent */
 html:root .mvt.mvb.mvb{--gut:6px}html:root .mvt.mvb .mtp{left:var(--lab)}
 html:root .mvt.mvb .ub{left:calc(var(--lab)*-1);right:-6px}html:root .small .mvt.mvb .ub{left:0}
-html:root .mvt.mvb .bl{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:var(--ink)}
-html:root .mvt.mvb .l5{stroke-width:3.5}
+html:root .mvt.mvb .bl{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:color-mix(in srgb,var(--ink) 50%,var(--panel))}
+html:root .mvt.mvb .l5{stroke:var(--ink);stroke-width:5}
 html:root .mvt.mvb>small{left:0;color:var(--ink)}html:root .sktr:not(.small) .mvt.mvb>small.us{left:8px}
 html:root .mvt.mvb>em:first-of-type:not(:last-of-type){left:var(--lab)}html:root .mvt.mvb>em:last-of-type:not(:first-of-type){right:0;color:var(--ink)}

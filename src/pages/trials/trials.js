@@ -141,7 +141,7 @@
         ${lastTry(t)}<button class="start again">Take it again</button>`
       : open ? `<p class="tsay">One round from each skill. <br>Miss your usual once and it ends.</p>
         ${six}
-        ${lastTry(t)}<button class="start pri">Start the trial</button>`
+        ${lastTry(t)}<button class="start pri">Start the trial<small>${steps.length} rounds, back to back</small></button>`
       : `<p class="tsay"><b class="far">${pct(P.p)}</b>The gap closes as you train. At 100% the trial opens.</p>
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}<li><span>Skills with ${GOAL.per * GOAL.lvl} rounds</span><b>${P.done}<em> of 6</em></b></li></ul>${six}
         ${step.note ? `<p class="tsay last">${step.note}</p>` : ""}${step.id ? `<button class="start step" data-id="${step.id}">${step.label}</button>` : ""}`;

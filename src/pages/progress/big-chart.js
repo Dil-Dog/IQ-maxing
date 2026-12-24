@@ -3,9 +3,9 @@
    of your last five rounds and how that compares with the rounds before, then the chart, the modes, and best, last and rounds.
      bigChartHtml(rs)  the dark panel, still empty; drawBig() fills it for the game in BIG
    In the chart one bold line is the middle of five rounds moving along, ending in "now"; the band behind it, "usual 30 to 38%", runs through the
-   whole chart and holds the middle half of the rounds before the last five. When the game is clearly up, the gain over it is a soft green.
-   Single rounds have no marks: a finger on the chart reads them. A rating is its own line on a light
-   fill, with no band: round numbers on the left are the scale, and rings mark where it started and its highest point.
+   whole chart and holds the middle half of the rounds before the last five.
+   Single rounds have no marks: a finger on the chart reads them. A rating is its own line,
+   with no band: round numbers on the left are the scale, and a ring marks its highest point. Under every line lies the stone of the hill (ROCK in pages/trials/stair-art.js).
    A part of progress-lab.js.
 */
 const BIG = { id: null, i: null };
@@ -69,15 +69,16 @@ function bigTrace(el, g, s, f) {
   const A = s.rating ? 44 : 3, P = histPos(h), p0 = P[from], end = P[n - 1] - p0 || 1, X = i => n - 1 === from ? E : A + (P[i] - p0) / end * (E - A), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B - 24);
   const pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], line = bigPath(pts);
   const by = old ? old.map(Y).sort((a, b) => a - b) : null; if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
-  const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 6.8), gain = by && f.cls === "up" && pts.length > 1 && last[1] < by[0];
-  // a rating: its scale, and rings at the start and at the highest point (unless that is now)
-  const peak = v.lastIndexOf(Math.max(...v)), top = s.rating && peak === n - 1 && n > 1, ring = (i, w) => `<circle class="mk" cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="5"/><text class="wt" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1] + (w === "start" ? 24 : -12)).toFixed(1)}" text-anchor="${w === "start" ? "start" : "middle"}">${w}</text>`;
+  const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 6.8);
+  // a rating: its scale, and a ring at the highest point (unless that is now)
+  const peak = v.lastIndexOf(Math.max(...v)), top = s.rating && peak === n - 1 && n > 1;
   const scale = s.rating ? scaleSteps(lo, hi).map(x => `<path class="gl" d="M${A} ${Y(x).toFixed(1)}H${E}"/><text x="0" y="${(Y(x) + 4).toFixed(1)}">${x}</text>`).join("") : "";
-  const area = s.rating && pts.length > 1 ? `<defs><linearGradient id="rtfill" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs><path fill="url(#rtfill)" d="${line}V${H - B + 6}H${pts[0][0].toFixed(1)}Z"/>` : "";
-  el.innerHTML = `${gain ? `<svg class="gain" width="${E}" height="${by[0].toFixed(1)}" aria-hidden="true"><path d="${line}V${H}H${pts[0][0].toFixed(1)}Z"/></svg>` : ""}<svg class="draw" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${plural(s.plays, "round")}, from ${s.fmt(v[0])} to ${s.fmt(v[n - 1])}">
-    ${by ? `<rect class="usb" x="0" y="${by[0].toFixed(1)}" width="${W}" height="${(by[1] - by[0]).toFixed(1)}" rx="4"/>` : ""}
-    ${scale}${area}<path class="gl" d="M0 ${H - B + 6}H${W}"/>${pts.length > 1 ? `<path class="ln${soft ? "" : " rt"}" d="${line}"/>` : ""}${lab ? `<text class="wt" x="${lab[0]}" y="${lab[1].toFixed(1)}">${name}</text>` : ""}
-    ${s.rating && n > 2 ? ring(0, "start") + (top || !peak ? "" : ring(peak, "best")) : ""}<circle class="end" cx="${last[0]}" cy="${last[1]}" r="8"/><text class="nw" x="${E + 15}" y="${(last[1] + (soft || top ? -1 : 5)).toFixed(1)}">${now}</text>${soft ? `<text class="wt" x="${E + 15}" y="${(last[1] + 13).toFixed(1)}">${n < VD_RECENT ? "so far" : "last five"}</text>` : top ? `<text class="wt" x="${E + 15}" y="${(last[1] + 13).toFixed(1)}">your best</text>` : ""}
+  // the ground under the line is the hill of the statue above: the same stone, with a lit ledge along its top, and the ball at "now"
+  const foot = H - B + 6, x0 = pts[0][0].toFixed(1), area = pts.length > 1 ? `<defs><clipPath id="rtcut"><path d="${line}V${foot}H${x0}Z"/></clipPath><linearGradient id="rtdeep" x2="0" y2="1"><stop stop-color="#17171B" stop-opacity="0"/><stop offset="1" stop-color="#17171B" stop-opacity=".9"/></linearGradient></defs><g clip-path="url(#rtcut)"><image href="${ROCK}" x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" preserveAspectRatio="xMidYMid slice"/><rect x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" fill="url(#rtdeep)"/><path class="ledge" d="${line}"/></g>` : "";
+  el.innerHTML = `<svg class="draw" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${plural(s.plays, "round")}, from ${s.fmt(v[0])} to ${s.fmt(v[n - 1])}">
+    ${scale}${area}${by ? `<rect class="usb" x="0" y="${by[0].toFixed(1)}" width="${W}" height="${(by[1] - by[0]).toFixed(1)}" rx="4"/>` : ""}
+    <path class="gl" d="M0 ${H - B + 6}H${W}"/>${pts.length > 1 ? `<path class="ln${soft ? "" : " rt"}" d="${line}"/>` : ""}${lab ? `<text class="wt" x="${lab[0]}" y="${lab[1].toFixed(1)}">${name}</text>` : ""}
+    ${s.rating && n > 2 && !top && peak ? `<circle class="mk" cx="${pts[peak][0].toFixed(1)}" cy="${pts[peak][1].toFixed(1)}" r="5"/><text class="wt" x="${pts[peak][0].toFixed(1)}" y="${(pts[peak][1] - 12).toFixed(1)}" text-anchor="middle">best</text>` : ""}<circle class="end" cx="${last[0]}" cy="${last[1]}" r="9"/><ellipse class="shine" cx="${last[0] - 2.5}" cy="${last[1] - 4}" rx="3.2" ry="2.2"/><text class="nw" x="${E + 15}" y="${(last[1] + (soft || top ? -1 : 5)).toFixed(1)}">${now}</text>${soft ? `<text class="wt" x="${E + 15}" y="${(last[1] + 13).toFixed(1)}">${n < VD_RECENT ? "so far" : "last five"}</text>` : top ? `<text class="wt" x="${E + 15}" y="${(last[1] + 13).toFixed(1)}">your best</text>` : ""}
     ${pts.length > 1 ? `<text x="${s.rating ? A : 0}" y="${H - 6}">${day(h[from][4] || h[from][0])}</text><text x="${E}" y="${H - 6}" text-anchor="end">${day(h[n - 1][0])}</text>` : ""}
     <g class="at" style="opacity:0"><path d="M0 ${T}V${H - B + 6}"/><circle r="5"/></g></svg><div class="tip" style="opacity:0"></div>`;
   const svg = el.querySelector(".draw"), at = el.querySelector(".at"), tip = el.querySelector(".tip"), one = i => histN(h[i]) > 1 ? `average of ${histN(h[i])} rounds` : "";

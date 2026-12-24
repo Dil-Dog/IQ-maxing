@@ -27,7 +27,7 @@ html:not([data-skin="greek"]) .h2x .h2sub h3{font-size:22px;line-height:1}
 html:not([data-skin="greek"]) .h2x .h2sub span{font-size:15px;line-height:1}
 /* the six tiles */
 html.lay-d:not([data-skin="greek"]) .h2x .picks{grid-template-rows:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;
-  height:clamp(324px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
+  --ph:clamp(324px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px);height:var(--ph);--tl:calc((var(--ph) - 16px)/3)}
 /* the "not saved here" note takes room, so the tiles tighten up */
 html:not([data-skin="greek"]) .h2x.warns{--fix:518px!important}
 html:not([data-skin="greek"]) .h2x.warns .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
@@ -93,7 +93,7 @@ html:not([data-skin="greek"]) .h2x .brx{display:none}
 html:not([data-skin="greek"]) .h2inst .bigst{display:flex;align-items:baseline;gap:10px}
 html:not([data-skin="greek"]) .h2inst .bigst b,html:not([data-skin="greek"]) .h2inst .bigst[data-d="3"] b{font-size:44px!important}
 html.lay-d:not([data-skin="greek"]) .h2x .h2inst .rg{--sz:104px!important;width:104px;height:104px}
-html.lay-d:not([data-skin="greek"]) .h2x .picks{height:clamp(270px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
+html.lay-d:not([data-skin="greek"]) .h2x .picks{--ph:clamp(270px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
 }
 /* very narrow phones: the title needs the date's room */
 @media (max-width:359px){html:not([data-skin="greek"]) .hdate{display:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst{font-size:11px!important}}

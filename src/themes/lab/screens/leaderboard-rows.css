@@ -45,6 +45,7 @@ html:root:not([data-skin="greek"]) .lbnote .lbbtn{border-radius:var(--r)!importa
 /* Lab, today's six: a smaller podium and tighter panel, so the first screen ends under a whole row, the fourth player */
 html:root:not([data-skin="greek"]) .podbox>.pod{--side:2%;padding-inline:var(--side)}html:root:not([data-skin="greek"]) .podbox>.pod ol{inset-inline:var(--side)}
 html:root:not([data-skin="greek"]) .podbox .tds li{gap:4px}html:root:not([data-skin="greek"]) .podbox .tds .gart{height:40px}
-html:not([data-skin="greek"]) .podbox:has(+.lbstep) .tdplate.tdplate{padding-bottom:96px}
-html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep{height:76px;min-height:76px;margin:-84px 8px 20px}
+html:not([data-skin="greek"]) .podbox:has(+.lbstep) .tdplate.tdplate{padding-bottom:88px}
+/* the key is the panel's own lower half, edge to edge */
+html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep{width:100%;height:76px;min-height:76px;margin:-76px 0 20px;border-radius:0 0 var(--r) var(--r)}
 @media (max-height:700px){html:root:not([data-skin="greek"]) .podbox>.pod{--side:0%}}

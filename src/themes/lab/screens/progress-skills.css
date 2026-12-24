@@ -28,6 +28,7 @@ html:not([data-skin="greek"]) .prog.lab .lnk small{font:400 13px/16px var(--f-bo
 html:not([data-skin="greek"]) .prog.lab .lnv{justify-items:end;text-align:right}
 html:not([data-skin="greek"]) .prog.lab .lnv b{font:900 20px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:#F4F4F6}
 html:not([data-skin="greek"]) .prog.lab .lnr small{text-align:center}
+html:not([data-skin="greek"]) .prog.lab .lnr.still{grid-template-rows:40px}
 /* clearly up or down: the same row, told louder */
 html:not([data-skin="greek"]) .prog.lab .lane.moved{--sure:var(--gain)}
 html:not([data-skin="greek"]) .prog.lab .lane.down{--sure:var(--loss)}
@@ -38,7 +39,7 @@ html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;align-self:center
 html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
 html:not([data-skin="greek"]) .prog.lab .lnt i{position:absolute}
 html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #50505D}
-html:not([data-skin="greek"]) .prog.lab .lnt .far{top:3px;height:8px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .lnt .far{top:2px;height:10px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:#F4F4F6;box-shadow:0 0 0 1.5px #17171B}
 /* the legend over the list: the band and the mark as they lie on the rails */
 html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
@@ -63,7 +64,7 @@ html:not([data-skin="greek"]) .prog.lab .lnx a svg{width:7px;height:12px;fill:no
 /* before any round */
 html:not([data-skin="greek"]) .prog.lab.fresh .lanes{--lh:39px}
 /* small phones: a smaller statue and the headline alone, so the lanes are whole over the tab bar */
-@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:66vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lanes{--lh:46px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:63vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .slab{padding-top:calc(var(--aw)*.2 + 8px)}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lanes{--lh:45px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
 /* the shortest phones */
 @media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:64vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
 /* the red in the stone ends in a curve, as a line around a ball does when you look a little down on it; it dips as far below its level in the middle as it rises above it at the sides; when the stone is full the curve is gone.

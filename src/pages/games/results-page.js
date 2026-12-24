@@ -34,7 +34,7 @@ function earlyLine(g, prev, score, best) {
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
   const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
 }
-// an ordinary round, said by the best true thing about it, on two lines: it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
+// an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
 // how far your best is then stands in the picture under it (results-strip.js)
 function placeLine(g, prev, score, verdict) {
   const last = prev.slice(-UR_WIN), n = last.length, won = v => betterScore(g.id, score, v, g.dir), beat = last.filter(won).length, back = last.slice().reverse(), run = back.findIndex(v => !won(v));
@@ -93,7 +93,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
-  const lab = S().skin !== "greek";
+  const lab = S().skin !== "greek", arc = lab && ur.ready && share < 1 ? [ur.a, ur.b].map(v => ringShare(g, v, r.best)).sort((x, y) => x - y) : null; // your usual range on the ring
   const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
@@ -103,8 +103,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
-    <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? " two" : ""}" style="--n:${say.length}">${place ? place.join(" <br>") : say}</h3>
+    <div class="scorewrap">${ringSvg(share, share < 1, arc && arc[1] > arc[0] && arc)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
     <div class="olb" data-olb></div>

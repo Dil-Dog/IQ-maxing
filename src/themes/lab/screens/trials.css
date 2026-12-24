@@ -15,6 +15,9 @@ html:root .trc .tsay{margin:0;font-size:15px;line-height:1.45;color:var(--tile-i
 html:root .trc .tsay.last{color:var(--tile-muted);margin-top:-4px}
 @include themes/lab/screens/trial-path.css
 html:root .trc .start{all:unset;box-sizing:border-box;cursor:pointer;height:56px;border-radius:var(--r);background:var(--go-bg,var(--red));box-shadow:var(--go-sh);color:#fff;text-align:center;font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;-webkit-tap-highlight-color:transparent}
+/* the key says how long the trial is, under its name */
+html:root:not(#x):not(#y) .trc .start:has(small){display:grid;align-content:center;line-height:20px}
+html:root .trc .start small{font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none}
 html:root .trc :is(.start,.pv):focus-visible{outline:2px solid #fff;outline-offset:-5px}
 /* the reward, at the foot of the plate; once the trial is cleared its picture stands here too */
 html:root .trc .pv:has(.tp){height:92px!important}

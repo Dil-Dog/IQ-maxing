@@ -31,14 +31,19 @@ function bestToday(picks) {
   }
   return top;
 }
-/* was today's round above your usual range? The same test as "Above your usual" on its results screen (usualRange() in pages/games/results-page.js), or a new best */
-function beatsUsual(g) {
-  const r = todayRound(g); return !!r && (r.best || usualRange(g, r.hist.slice(0, -1), r.v).verdict === 1);
+/* today's round against your usual range: 1 above, 0 inside, -1 below, null while there is no range. The same test as the headline on its results screen (usualRange() in pages/games/results-page.js); a new best is above */
+function usualSide(g) {
+  const r = todayRound(g); if (!r) return null;
+  if (r.best) return 1;
+  const u = usualRange(g, r.hist.slice(0, -1), r.v); return u.ready ? u.verdict : null;
 }
-/* how many of the six were */
+const beatsUsual = g => usualSide(g) === 1;
+/* how many of the six were above */
 const beatUsual = picks => picks.filter(beatsUsual).length;
-/* the mark for it: a green arrow up, on the tile and beside the count (Lab, all six done) */
-const UP_MARK = `<span class="upm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1"/></svg></span>`;
+/* the marks for it (Lab, all six done): a green arrow up on the tile and beside the count, a gray dash for usual, a pale arrow down for below */
+const sideMark = v => v == null ? "" : `<span class="upm${v ? v < 0 ? " dn" : "" : " eq"}" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="${v ? "M6 9.6V2.6M2.9 5.6 6 2.5l3.1 3.1" : "M3 6h6"}"/></svg></span>`;
+const UP_MARK = sideMark(1);
+const SIDE_SAY = { 1: ", above your usual", 0: ", in your usual range", "-1": ", below your usual" };
 /* one tick for each earlier round, lit for the ones today's round beat */
 const beatTicks = top => `<span class="beat" aria-hidden="true">${Array.from({ length: top.n }, (_, i) => `<i${i < top.beat ? ' class="on"' : ""}></i>`).join("")}</span>`;
 /* all six done, something optional: Trial 01 if it is open and not cleared, else a game not played today from the skill with the fewest rounds this week */

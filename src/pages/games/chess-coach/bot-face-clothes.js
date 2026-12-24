@@ -43,5 +43,5 @@ function ccFaceKnit({ cx, w, T, ey, hy }, id) {
   const y = hy - .4, a = cx - w - 1.6, z = cx + w + 1.6, dome = `M${a} ${y} C${a - .6} ${T - 1} ${cx - 8} ${T - 6.4} ${cx} ${T - 6.4} C${cx + 8} ${T - 6.4} ${z + .6} ${T - 1} ${z} ${y}Z`;
   const fold = `M${a - .5} ${y - 2.6} Q${cx} ${y - 6.4} ${z + .5} ${y - 2.6} L${z + .3} ${y + 3.2} Q${cx} ${y - .8} ${a - .3} ${y + 3.2}Z`;
   const ribs = [-12, -8, -4, 0, 4, 8, 12].map(k => `M${cx + k} ${y - 5 + k * k * .017} l${k * .03} 4.6`).join(" ");
-  return `<path fill="#000" opacity=".28" d="M${a} ${y + 3.2} Q${cx} ${y - .6} ${z} ${y + 3.2} Q${cx} ${y + 1.6} ${a} ${y + 3.2}Z"/>` + ccFaceCut(id, "n", dome, "c") + ccFaceLit(id, dome, "n") + ccFaceCut(id, "v", fold, "c") + `<path fill="none" stroke="var(--c2)" stroke-width=".9" stroke-linecap="round" opacity=".75" d="${ribs}"/>` + ccFaceLit(id, fold, "v");
+  return `<path fill="#000" opacity=".28" d="M${a} ${y + 3.2} Q${cx} ${y - .6} ${z} ${y + 3.2} Q${cx} ${y + 1.6} ${a} ${y + 3.2}Z"/>` + ccFaceCut(id, "n", dome, "c") + ccFaceLit(id, dome) + ccFaceCut(id, "v", fold, "c") + `<path fill="none" stroke="var(--c2)" stroke-width=".9" stroke-linecap="round" opacity=".75" d="${ribs}"/>` + ccFaceLit(id, fold);
 }

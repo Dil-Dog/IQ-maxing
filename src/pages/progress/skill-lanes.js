@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Progress, the six skills on the dark hill under the statue: one lane for each. The best stands first, the worst last.
-   All six stand on one grid of three columns, two lines each: the skill and its game; the rail (rails.js) and the verdict in words under it; the middle of the last five rounds and your usual one.
+   All six stand on one grid of three columns, two lines each: the skill and its game; the rail (rails.js), and under it the verdict in words when a skill is clearly up or down (else the mark says it); the middle of the last five rounds and your usual one.
    A skill that is clearly up or down is told louder (green or red, a larger score), never in another place. Over the list a legend names the band and the mark. Before any round every rail has an empty place where the band will lie, and one line says when (laneFirst).
    A tap opens a lane: its game, what its verdict means, its line of rounds. A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
 */
@@ -26,7 +26,7 @@ function skillLane({ c, r }) {
   const to = laneScore(g, s, now, nb && (other || !band)), from = band ? laneScore(g, s, r.before, other)[0] : "", what = g.name + (nb ? `, ${level}` : "");
   const said = band ? `${word}, last five rounds ${s.fmt(now)}, usually ${s.fmt(r.before)}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`;
   return `<div class="lane${moved ? " moved " + r.v : ""}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${catIco(c.k)}${col("lnn", c.name, what)}
-    <span class="lnr" aria-hidden="true"><span class="lnt">${band ? railMarks(r) : ""}</span><small>${word}</small></span>${col("lnv", to[0], band ? `usual ${from}` : to[1])}</button>
+    <span class="lnr${band && !moved ? " still" : ""}" aria-hidden="true"><span class="lnt">${band ? railMarks(r) : ""}</span>${band && !moved ? "" : `<small>${word}</small>`}</span>${col("lnv", to[0], band ? `usual ${from}` : to[1])}</button>
     <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${to[0]}`, usual: `usual ${from}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
 }
 // the legend: what the band and the mark are, and which way is better
@@ -35,7 +35,6 @@ const laneKey = `<p class="lnkey"><span><i class="us"></i>normal ups and downs</
 const laneFirst = `<p class="lnkey"><span><i class="us"></i>Your usual shows here after ${VD_NEED} rounds of a game</span></p>`;
 function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 9 + x.r.at : v(x) === "down" ? -9 + x.r.at : v(x) !== "level" ? -99 : x.r.at;
-  railSide(all.map(x => x.r));
   return (all.some(x => x.r) ? laneKey : laneFirst) + `<div class="lanes">${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
 }
 // one lane is open at a time
