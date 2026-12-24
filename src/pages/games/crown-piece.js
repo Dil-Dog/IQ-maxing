@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
    gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on two velvet steps under the words (crownStep(), tall phones)
-   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns turn to gold and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each with a small
+   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns turn to gold and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each one word and a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
 */
@@ -49,5 +49,5 @@ function crownsSink(cb, n, reg) {
 // k = the broken rules, 0 to 3 as in CROWN_RULES: always one short line, two rules are both named
 const crownWhy = k => k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : k.length > 2 ? `${k.length} rules broken`
   : k.includes(3) ? `${["Row", "Column", "Region"][k[0]]}, touching` : `${["Row", "Column"][k[0]]} and ${["", "column", "region"][k[1]]}`;
-const CROWN_RULES = [["row", "", "000111000"], ["column", "One crown per", "010010010"], ["region", "", "110010011"], ["apart", "Keep", "222212222"]].map(([t, lead, map]) =>
-  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><u>${lead}</u><small>${t}</small>`);
+const CROWN_RULES = [["Row", "000111000"], ["Column", "010010010"], ["Region", "110010011"], ["Apart", "222212222"]].map(([t, map]) =>
+  `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><small>${t}</small>`);

@@ -2,7 +2,7 @@
    Crowns: the four rules. You read them, so they have no wells: four places, in each a small drawing of nine cells (the row, the
    column, the region that takes one crown, the cells round a crown that stay free) and one word (pages/games/crown-piece.js). A broken rule turns red and
    gets a cross, nothing is green before the board is solved. On a low phone they are one strip over the board, drawing and word side by side (where there is height, the word under it); on a tall one
-   they lie in the foot of the case, right under the board, with the words that go before them: crowns-foot.css. Both looks. Listed by crowns-room.css.
+   they lie in the foot of the case, right under the board: crowns-foot.css. Both looks. Listed by crowns-room.css.
    --rm: the size of a drawing.
 */
 @media (max-width:699px){
@@ -12,7 +12,6 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rule
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules .crmap.crmap{display:block;flex:none;width:var(--rm);height:var(--rm);overflow:visible}
 .rules .crmap rect{fill:#0C0C0F;stroke:#FFF;stroke-opacity:.2;stroke-width:1;transition:fill .18s}.rules .crmap .is{fill:var(--rc);stroke:none}.rules .crmap .un{fill:none;stroke:var(--rc);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:2.500 2}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small{flex:none;text-align:left;font:700 14px/18px var(--f-body);letter-spacing:-.01em;color:var(--rc);white-space:nowrap}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules small::first-letter{text-transform:uppercase}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i>u{display:none}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad{--rc:#FF7D80}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.on{--rc:#4FD392}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad .crmap{opacity:1}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .rules.rules.rules i.bad::after{content:"";position:absolute;left:-6px;top:-5px;width:16px;height:16px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/10px 10px no-repeat,#C4232A;box-shadow:0 0 0 1.5px #FFF}
 }
