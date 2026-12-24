@@ -1,0 +1,42 @@
+/* ABOUT THIS FILE
+   Greek theme: the Trials card is one place outdoors. The olive wreath hangs in the sky over the title, under it the marble stair climbs to the temple
+   (assets/trials/stair-marble.webp) with green hills behind, and the keys stand on the black pottery at its foot. The sky follows the clock (data-gktod);
+   behind the words it is always dark enough for white, only the strip over the hills is bright. Layout: themes/lab/screens/trials.css and trial-path.css. Listed by list-screens.css.
+*/
+html[data-skin]:not(#x){--sky:#1F5C9F,#2C6CB2 45%,#3A7CC2;--dawn:rgba(207,233,250,0),#CFE9FA;--cloud:#8FBCE4;--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40C30 22 66 14 104 22S160 30 196 14 300 0 361 0V130H0Z' fill='%23A9D08F'/%3E%3Cpath d='M0 58C28 46 60 40 96 46S200 40 361 34V130H0Z' fill='%2378B45A'/%3E%3Cpath d='M0 80C40 66 90 66 140 72L361 66V130H0Z' fill='%23579A3E'/%3E%3C/svg%3E")}
+html[data-skin]:not(#x)[data-gktod="dawn"]{--sky:#3E5590,#6B5F98 45%,#8E5F86;--dawn:rgba(250,196,150,0),#FAC496;--cloud:#A893BC}
+html[data-skin]:not(#x)[data-gktod="dusk"]{--sky:#34427F,#6A4781 40%,#954B74;--dawn:rgba(246,164,110,0),#F6A46E;--cloud:#9C7BA6;--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40C30 22 66 14 104 22S160 30 196 14 300 0 361 0V130H0Z' fill='%238FB878'/%3E%3Cpath d='M0 58C28 46 60 40 96 46S200 40 361 34V130H0Z' fill='%236BA150'/%3E%3Cpath d='M0 80C40 66 90 66 140 72L361 66V130H0Z' fill='%234C8737'/%3E%3C/svg%3E")}
+html[data-skin]:not(#x)[data-gktod="night"]{--sky:#0B1532,#152449 50%,#1C3160;--dawn:rgba(58,92,158,0),#3A5C9E;--cloud:#2C4174;--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40C30 22 66 14 104 22S160 30 196 14 300 0 361 0V130H0Z' fill='%2335603F'/%3E%3Cpath d='M0 58C28 46 60 40 96 46S200 40 361 34V130H0Z' fill='%232A5232'/%3E%3Cpath d='M0 80C40 66 90 66 140 72L361 66V130H0Z' fill='%23214527'/%3E%3C/svg%3E")}
+/* the card: sky from the top down, a terracotta rim */
+html[data-skin]:not(#x):not(#y) .trc{--red:var(--c-tacc);--tile-muted:#E6E4EA;border:0!important;background:linear-gradient(var(--sky))!important;box-shadow:0 4px 0 var(--vz-low)!important}
+html[data-skin]:not(#x):not(#y) .trc::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--vz-rim);pointer-events:none}
+/* the wreath and two clouds */
+html[data-skin]:not(#x):not(#y) .trc .gap{width:100%!important;margin-left:0!important;aspect-ratio:361/126;background:none}
+html[data-skin]:not(#x):not(#y) .trc .gap::before{content:"";position:absolute;inset:0;background:var(--cloud);-webkit-mask:var(--clouds) 50% 0/100% auto no-repeat;mask:var(--clouds) 50% 0/100% auto no-repeat;--clouds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 196'%3E%3Cg%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3Cg transform='translate(347 28) scale(-.8 .8)'%3E%3Ccircle cx='34' cy='43' r='9'/%3E%3Ccircle cx='46' cy='36' r='12'/%3E%3Ccircle cx='61' cy='40' r='10'/%3E%3Ccircle cx='70' cy='45' r='7'/%3E%3Crect x='34' y='41' width='36' height='11' rx='4'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-skin]:not(#x):not(#y) .trc .gap img{content:url("data:image/svg+xml,{{svg-url assets/greek/laurel.svg}}");width:auto;height:112%;top:-13%;left:50%;transform:translateX(-50%)}
+html[data-skin][data-gktod="night"]:not(#x):not(#y) .trc .gap img{filter:brightness(.86) saturate(.9)}
+html[data-skin]:not(#x):not(#y) .trc .tin{position:relative;gap:16px;padding:10px 20px 16px}
+html[data-skin]:not(#x):not(#y) .trc .tsay{text-shadow:0 1px 0 rgba(16,24,58,.35)}
+/* the hills and the light over them, behind the stair */
+html[data-skin]:not(#x):not(#y) .tpath{--fr2:#6E6A78}
+html[data-skin]:not(#x):not(#y) .trc .tpath.summit::before{content:"";position:absolute;inset:34% 0 0;background:var(--hills) 0 100%/100% 76% no-repeat,linear-gradient(var(--dawn) 50%)}
+html[data-skin]:not(#x):not(#y) .trc .tpath.summit::after{content:"";position:absolute;inset:100% 0 auto;height:400px;background:var(--vz-band) 0 0/16px 17px round no-repeat,var(--vz)}
+html[data-skin][data-theme="dark"]:not(#x):not(#y) .tpath.summit .hart{filter:brightness(.88)}
+html[data-skin][data-gktod="night"]:not(#x):not(#y) .tpath.summit .hart{filter:brightness(.74) saturate(.6)}
+/* daylight falls everywhere: no beam over the temple; the first step of an open trial is painted green, its veins still there */
+html[data-skin]:not(#x):not(#y) .tprize::before{display:none}
+html[data-skin]:not(#x):not(#y) .stfirst path{mix-blend-mode:multiply;fill:#4FB338;opacity:1}html[data-skin]:not(#x):not(#y) .stfirst .lip{mix-blend-mode:normal;fill:none;stroke:#D9F6CD;stroke-opacity:.8}
+html[data-skin]:not(#x):not(#y) .stair .g1{stop-opacity:.42}
+/* the keys, on the pottery */
+html[data-skin]:not(#x):not(#y) .trc .tpath.summit~*{position:relative;z-index:2}html[data-skin]:not(#x):not(#y) .trc .tpath.summit+*{margin-top:25px}
+html[data-skin]:not(#x):not(#y) .trc .start{border-radius:12px}html[data-skin]:not(#x):not(#y) .trc .start:not(.again){background:var(--c-btn);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
+html[data-skin]:not(#x):not(#y) .trc .pv{z-index:2;margin-bottom:5px;border-top:1px solid color-mix(in srgb,var(--vz-rim) 55%,transparent);background:var(--vz)}
+html[data-skin]:not(#x):not(#y) .trc .pv .tp{box-shadow:0 0 0 2px #F4F4F6,0 0 0 4px var(--vz-rim)}
+/* the next trial, whole over the tab bar */
+html[data-skin]:not(#x):not(#y):not(#z) .trghost{background:var(--vz-lo);box-shadow:inset 0 0 0 1.5px var(--vz-low)!important;color:var(--vz-soft)}
+@media (min-height:800px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .trc .tsay{font-size:16px}html[data-skin]:not(#x):not(#y) .trghost{height:68px}}
+/* a short phone: a lower picture and closer lines, so the reward stands whole over the tab bar */
+@media (max-height:740px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .trc .gap{aspect-ratio:361/74}html[data-skin]:not(#x):not(#y) .trc .tin{gap:8px;padding:8px 20px 10px}html[data-skin]:not(#x):not(#y) .trc .start{height:48px;line-height:48px}html[data-skin]:not(#x):not(#y) .trc .pv:not(:has(.tp)){height:56px!important}}
+/* the lowest phones: the foot of the stair is cut off, so the key stands clear of the home key */
+@media (max-height:620px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .trc .gap{aspect-ratio:361/62}html[data-skin]:not(#x):not(#y) .trc .tpath.summit{margin-bottom:-34px}html[data-skin]:not(#x):not(#y) .trc .tpath.summit::after{inset:calc(100% - 34px) 0 auto;z-index:1}}
+@media (max-height:740px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .trc .gap::before{-webkit-mask-position:50% -18px;mask-position:50% -18px}}

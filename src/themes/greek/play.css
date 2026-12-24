@@ -17,7 +17,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 }
 @media (max-width:699px) and (min-height:741px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .explain{font-size:16px!important}}
 /* the rule words after a wrong Matrix answer: small enough for four on a short phone */
-@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .explain .mchips{gap:4px;font-size:12px}}
+@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .explain .mchips{gap:4px;font-size:13px}}
 /* tool and commit keys say their word at one size */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.btn,.pad .tools button){font-family:var(--f-body)!important;font-size:17px!important;font-weight:700!important;letter-spacing:0!important}
 @include themes/greek/play-materials.css
@@ -33,4 +33,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 @include themes/greek/play-tray.css
 @include themes/greek/play-architrave.css
 @include themes/greek/play-crafts.css
+@include themes/greek/play-daylight.css
+@include themes/greek/play-rooms.css
 @include themes/greek/how-to.css
