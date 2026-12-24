@@ -3,7 +3,8 @@
    Each point is five rounds without their best and worst (the average of the middle three), so it shows the way a game went and not every round's luck, and the last point, under the dot,
    is the score printed beside it: the middle of your last five here, this round on the results screen. Better is always up, also where less is better.
    Its older part is thin and fades, its last five rounds are thick, and it ends in the one dot, in the accent (on the results screen the last step is in the accent too). It goes through every point and never swings past one, so no peak is invented.
-     traceLine(pts, from)       the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on
+     Echo Grid and Digit Span count a few whole squares and digits, so their line goes in steps from whole score to whole score: a curve between 6 and 7 would be invented.
+     traceLine(pts, from, step) the line through pts = [[x, y], ...] in %, its newest part (.l5) from point number `from` on; step = in steps
      moveTrace(g, s, { now, usual, dates, low })   s = one kind of round (from progSeries), now = the words beside the end, usual = words for the band,
                                                    dates = the days of the line's first and last point stand under it, low = your usual is a thin bar at its middle score
      moveTrace(g, s, { plain: 1, usual, top, best, low, dates })  a skill's page: top = your best score, a level line at its own height; the words `best` and `usual` stand in one
@@ -35,14 +36,16 @@ function traceWay(p) {
 // the points of the line before the last: one for every round, h = [time, score] oldest first
 const traceVals = h => h.map((_, i) => { const w = h.slice(Math.max(0, i - VD_RECENT + 1), i + 1).map(e => e[1]).sort((a, b) => a - b), m = w.length < VD_RECENT ? w : w.slice(1, -1); return m.reduce((a, b) => a + b, 0) / m.length; });
 let traceN = 0; // every line has its own fade
-function traceLine(pts, from) {
+// the same in steps: level at each score, up or down halfway to the next point
+const stepWay = p => p.slice(1).reduce((s, q, i) => { const a = p[i]; return s + (q[1] === a[1] ? "" : `H${((a[0] + q[0]) / 2).toFixed(1)}V${q[1].toFixed(1)}`) + (i === p.length - 2 ? `H${q[0].toFixed(1)}` : ""); }, `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`);
+function traceLine(pts, from, step) {
   if (pts.length < 2) return "";
-  const id = "trf" + traceN++, whole = traceWay(pts), cut = whole.split("C"), [x, y] = pts[from];
-  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${Math.max(x, 1).toFixed(1)}" y1="0" y2="0"><stop stop-opacity=".12"/><stop offset=".6" stop-opacity="1"/></linearGradient></defs>${from ? `<path class="ln" stroke="url(#${id})" d="${cut.slice(0, from + 1).join("C")}" vector-effect="non-scaling-stroke"/>` : ""}<path class="l5" d="M${x.toFixed(1)} ${y.toFixed(1)}C${cut.slice(from + 1).join("C")}" vector-effect="non-scaling-stroke"/></svg>`;
+  const id = "trf" + traceN++, cut = step ? [] : traceWay(pts).split("C"), [x, y] = pts[from], old = step ? stepWay(pts.slice(0, from + 1)) : cut.slice(0, from + 1).join("C"), new5 = step ? stepWay(pts.slice(from)) : `M${x.toFixed(1)} ${y.toFixed(1)}C${cut.slice(from + 1).join("C")}`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${Math.max(x, 1).toFixed(1)}" y1="0" y2="0"><stop stop-opacity=".12"/><stop offset=".6" stop-opacity="1"/></linearGradient></defs>${from ? `<path class="ln" stroke="url(#${id})" d="${old}" vector-effect="non-scaling-stroke"/>` : ""}<path class="l5" d="${new5}" vector-effect="non-scaling-stroke"/></svg>`;
 }
 function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", low: small }) {
   const lo = PROG_DIR(g) === "lo", full = vdBand(g, s), band = small && full ? full.map(() => full[2]) : full, all = band ? vdRounds(s) : s.hist.filter(e => s.rating || !e[2]), skip = s.rating || all.length < VD_RECENT + 3 ? 0 : VD_RECENT - 1;
-  const from = Math.max(skip, all.length - RT_MAX), kept = all.slice(from), vals = s.rating || all.some(e => e[2]) ? all.slice(from).map(e => e[1]) : [...traceVals(all).slice(from, -1), vdShown(g, vdMiddle(g, all.slice(-VD_RECENT)))], n = vals.length, day = e => PROG_DAY.format(e[0]); if (!n) return `<span class="mvt none"></span>`;
+  const from = Math.max(skip, all.length - RT_MAX), kept = all.slice(from), few = g.id === "sequence" || g.id === "span", vals = few ? [...traceVals(all).slice(from, -1).map(Math.round), vdMiddle(g, all.slice(-VD_RECENT))] : s.rating || all.some(e => e[2]) ? all.slice(from).map(e => e[1]) : [...traceVals(all).slice(from, -1), vdShown(g, vdMiddle(g, all.slice(-VD_RECENT)))], n = vals.length, day = e => PROG_DAY.format(e[0]); if (!n) return `<span class="mvt none"></span>`;
   const seen = vals.concat(band || [], peak ?? []), tight = small && !!band, mx = Math.max(...seen), mn = Math.min(...seen), whole = !tight && !s.rating && (band || [vals[n - 1]]).every(Number.isInteger) && g.id !== "schulte" && mx - mn <= 6; // whole: a score stands in the middle of its own height, so a line never lies on the band's edge
   const half = whole ? .5 : 0, thin = whole ? 0 : Math.max(0, Math.max(Math.abs(mx) * .04, .1) - (mx - mn)) / 2, air = (band ? Math.abs(band[1] - band[0]) + 2 * half : 0) * (tight ? 0 : .4);
   const low = Math.min(mn - half - thin, band ? Math.min(band[0], band[1]) - half - air : Infinity), top = Math.max(mx + half + thin, band ? Math.max(band[0], band[1]) + half + air : -Infinity);
@@ -56,8 +59,8 @@ function moveTrace(g, s, { now, usual = "", dates, plain, top: peak, best = "", 
   const ty = plain && peak != null ? Y(peak) : null, same = ty != null && by && rtNum(g, peak) === rtNum(g, band[2]); let by2 = ty;
   if (plain && by) { uy = (by[0] + by[1]) / 2; const miss = (small ? 30 : 19) - (uy - ty); if (ty != null && miss > 0) { uy += miss / 2; by2 -= miss / 2; } }
   const said = !plain ? "" : same ? `<small class="us" style="top:${f(ty)}%">${small ? usual : `best, ${usual}`}</small>` : (ty == null ? "" : `<small style="top:${f(by2)}%">${best}</small>`) + (usual && by ? `<small class="us" style="top:${f(uy)}%">${usual}</small>` : "");
-  const lab = said ? Math.round(10 + 6.5 * Math.max(usual.length + (same && !small ? 6 : 0), best.length)) : 0;
+  const lab = said ? Math.max(70, 10 + Math.round(6.5 * Math.max(usual.length + (same && !small ? 6 : 0), best.length))) : 0;
   const pts = vals.map((v, i) => [n === 1 ? 100 : i / (n - 1) * 100, Y(v)]);
-  return `<span class="mvt${plain ? ` mvb" style="--lab:${lab}px` : ""}"><span class="mtp">${ty == null ? "" : `<i class="bl" style="top:${f(ty)}%"></i>`}${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1))}<i class="un" style="top:${f(end)}%"></i></span>
-    ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${said || (usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : "")}${dates && n > 1 ? `<em>${upIs(g) || day(kept[0])}</em><em>${plain && !s.rating ? "last five rounds" : day(kept[n - 1])}</em>` : ""}</span>`;
+  return `<span class="mvt${plain ? ` mvb" style="--lab:${lab}px` : ""}"><span class="mtp">${ty == null ? "" : `<i class="bl" style="top:${f(ty)}%"></i>`}${by ? `<i class="ub" style="top:${f(by[0])}%;height:${f(by[1] - by[0])}%"></i>` : ""}${traceLine(pts, Math.max(0, n - VD_RECENT - 1), few)}<i class="un" style="top:${f(end)}%"></i></span>
+    ${now ? `<b style="top:${f(end)}%">${now}</b>` : ""}${said || (usual && by ? `<small style="top:${f(uy)}%">${usual}</small>` : "")}${dates && n > 1 ? `<em${upIs(g) ? ' class="way"' : ""}>${upIs(g) || day(kept[0])}</em><em>${plain && !s.rating ? upIs(g) ? "last five" : "last five rounds" : day(kept[n - 1])}</em>` : ""}</span>`;
 }

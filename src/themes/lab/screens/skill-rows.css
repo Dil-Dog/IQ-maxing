@@ -17,13 +17,19 @@ html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relativ
 html:root .rows.sk.n2 .skrow.moved .grow.big{height:112px}html:root .rows.sk.n2 .skrow.moved .gart{width:126px;height:110px}
 @media (min-height:760px){html:root .rows.sk.n2 .skrow.moved .grow.big{height:128px}html:root .rows.sk.n2 .skrow.moved .gart{width:130px;height:126px}html:root .rows.sk.n2 .sktr{height:108px;padding-top:12px}}
 html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long) b{font-size:15px;gap:3px}
+/* the first game stands on the same two columns as the others: its thing large on the left, on the right its name and score, and under them its chart, so "best" and "usual" have one left edge on the whole page */
+html:root .rows.sk:not(.n2) .skrow.moved{padding-bottom:8px}
+html:root .rows.sk:not(.n2) .skrow.moved .mvt.mvb>em.way{left:0}
+html:root .rows.sk:not(.n2) .skrow.moved .grow.big{position:static;height:72px;align-items:flex-start;padding-top:6px}html:root .rows.sk:not(.n2) .skrow.skrow.moved .gart{position:absolute;left:8px;top:50%;width:124px;height:124px;margin:-64px 0 0}
+html:root .rows.sk:not(.n2) .skrow.moved .gn{margin-left:128px}html:root .rows.sk:not(.n2) .skrow.moved .sktr{height:76px;margin-left:140px;padding:6px 0 20px;margin-right:16px}
+html:root .rows.sk:not(.n2) .skrow.moved .mvt.mvb .ub{left:0}html:root .rows.sk:not(.n2) .skrow.moved .mvt.mvb>small.us{left:0}
 /* a game told short: its line right under its name, the drawing as tall as both */
 html:root .rows.sk .skrow.traced .grow.big{height:48px;align-items:flex-start;padding-top:3px}
-html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.sk:not(.n2) .skrow .gart{width:118px;height:104px;margin-left:-2px}html:root .rows.sk .skrow.traced .gart{margin-top:1px}
+html:root .rows.sk:not(.n2) .skrow .gart{width:118px;height:104px;margin-left:-2px}html:root .rows.sk .skrow.traced .gart{margin-top:1px}
 html:not([data-skin="greek"]) .skrow{--band:#D9D9E0}html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4F4F5B;--tr5:var(--red-hi)}
 /* the tall card has room for a fact on two lines */
 html:root .skrow.moved .grow.big .gn small{white-space:normal;line-height:18px;text-wrap:balance}
-@media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}html:root .rows.sk .sktr.small{margin-left:118px}}
+@media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}html:root .rows.sk .sktr.small,html:root .rows.sk:not(.n2) .skrow.moved .sktr{margin-left:118px}html:root .rows.sk:not(.n2) .skrow.skrow.moved .gart{width:104px}html:root .rows.sk:not(.n2) .skrow.moved .gn{margin-left:106px}}
 html:root .skrow.moved{padding-bottom:10px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:112px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
@@ -47,6 +53,6 @@ html:root .sktr .mvt{--gut:92px}
 html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 html:root .sktr .mvt>small{font-size:13px}
-@media (max-width:385px){html:root .rows.sk:not(.n2) .skrow.moved:has(.gv.long) .gart.gart{width:108px}html:root .grow.big .gv.gv.long b{font-size:21px}html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}}
+@media (max-width:385px){html:root .rows.sk:not(.n2) .skrow.moved:has(.gv.long) .gart.gart{width:104px}html:root .grow.big .gv.gv.long b{font-size:21px}html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}}
 @media (max-width:345px){html:root:not(#x) .grow .gart{width:58px;height:46px}html:root:not(#x) .rows.sk:not(.n2) .sktr.small{margin-left:70px}html:root:not(#x) .rows.sk .skrow:is(.traced,.moved) .gart{width:58px;height:60px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}
 html:root .skrow .gn .trarw{margin:0}
