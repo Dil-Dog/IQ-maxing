@@ -52,7 +52,7 @@
       const three = list.filter(p => p.done).slice(0, 3), rest = list.filter(p => !three.includes(p)), mine = list.find(p => p.me && p.done);
       let on = mine || three[0];
       if (!on) { box.innerHTML = lead("Nobody has played yet", "Your friends' scores show up here once they play today's six.") + `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>`; return; }
-      box.innerHTML = lead(dayLead(list), "Average finish over the six games" + (dayGap(list) ? ", " + dayGap(list) : ". Lower is better"))
+      box.innerHTML = lead(dayLead(list), dayMean(list))
         + `<div class="podbox"></div>${nextStep(list, picks)}${rest.length ? `<ol class="tdrows">${rest.map(p => tdRow(p, picks)).join("")}</ol>` : ""}`;
       RowArt.scan();
       const pb = box.querySelector(".podbox"), draw = () => { pb.innerHTML = podium(three.map(p => ({ rank: p.rank, name: p.name, me: p.me, val: p.apS, unit: "", avg: true })), on.name) + tdBase(on, picks); RowArt.scan(); toCatch(); };

@@ -15,8 +15,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin:14px 0 
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd b{color:var(--ink)}
 @include themes/lab/screens/results-shelf.css
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd>span:not(.upm){display:flex;align-items:center;gap:6px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rthis{margin:12px 0 0;font-size:15px;line-height:20px;color:var(--muted);animation:up .5s .85s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rthis b{color:var(--ink);font-weight:700}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .olb.olb:empty{height:0}
 /* the way back to Today: nothing is left to do, so it is graphite */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{display:grid;grid-template-columns:minmax(0,1fr);gap:0;justify-items:center;align-items:center;min-height:56px;margin-top:auto;padding:0;border-radius:var(--r);background:var(--ink-bg);box-shadow:var(--ink-sh)}
@@ -25,7 +23,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix .rtd{al
 @media (max-height:740px){
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl{--pl:calc(min(100vw,33dvh)*var(--rk,1))}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsh{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin:8px 0 8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rthis{margin-top:8px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{min-height:48px}
 }
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix .rtd{line-height:48px}}
