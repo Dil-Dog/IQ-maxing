@@ -1,22 +1,28 @@
 /* ABOUT THIS FILE
-   The nine opponents in the Chess Coach lobby, both looks: Mirror first, then the bots from the lowest rating to the highest, three
-   by three in one tray cut into the page. The picked one is the raised key in it, with the accent ring around the face.
-   Listed by lobby-sheet.css. The picked opponent stands big on the stage above (themes/lab/screens/chess-lobby.css).
+   The nine opponents in the Chess Coach lobby, both looks: Mirror first, then the bots from the lowest rating to the highest, in one tray cut
+   into the page. A tall phone shows large faces three by three; a shorter one shows Mirror at the left and the eight bots beside it in two rows.
+   The picked one lies on a dark plate, the same as the stage above it (themes/lab/screens/chess-lobby.css), in the accent ring. Listed by lobby-sheet.css.
 */
-.cspicks{--face:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(64px,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--well-bg);box-shadow:var(--well-sh)}
-.cspick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:0;padding:0 4px 0 6px;border-radius:8px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.cspicks{--face:70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(108px,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--well-bg);box-shadow:var(--well-sh)}
+.cspick{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;border-radius:8px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .cspick .ccav.md{width:var(--face);height:var(--face);flex:none}
-.cspick>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cspick>span:last-child{display:flex;align-items:baseline;gap:6px;min-width:0}
 .cspick b{font-size:15px;line-height:1.1;color:var(--ink);font-weight:600}
 .cspick em{font-style:normal;font-size:13px;line-height:1.1;color:var(--muted);font-variant-numeric:tabular-nums}
-.cspick[aria-pressed="true"]{background:var(--key-bg);box-shadow:var(--opp-sh,0 1px 0 #CDCDD5,0 2px 3px rgba(23,23,40,.14))}
-.cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px var(--red)}
-html[data-theme="dark"] .cspicks{--opp-sh:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 #050507}
-html[data-skin="greek"] .cspicks{--opp-sh:inset 0 2px 0 #FFFEFA,0 2px 0 #B9AD95}
-html[data-skin="greek"][data-theme="dark"] .cspicks{--opp-sh:inset 0 2px 0 #4C6177,0 2px 0 #060C13}
+.cspick[aria-pressed="true"]{--ink:#F4F4F6;--muted:#C9C9D1;background:var(--opp-bg,linear-gradient(#34343C,#1D1D22));box-shadow:var(--opp-sh,inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #FFF,0 3px 5px -1px rgba(23,23,40,.35))}
+.cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px #1D1D22,0 0 0 5px var(--red-hi,var(--red))}
+html[data-theme="dark"] .cspicks{--opp-bg:linear-gradient(#4A4A55,#383841);--opp-sh:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #050507}
+html[data-skin="greek"] .cspicks{--opp-bg:#34465A;--opp-sh:inset 0 2px 0 #5B6F82,0 2px 0 #1C252E}
+html[data-skin="greek"] .cspick[aria-pressed="true"] .ccav{box-shadow:0 0 0 2px #1C252E,0 0 0 5px #7ED957}
 .cspick:active{transform:scale(.97)}
 .cspick:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-@media (max-height:760px){.cspicks{--face:44px;grid-auto-rows:minmax(52px,1fr)}}
-@media (max-height:620px){.cspicks{--face:38px;grid-auto-rows:44px;gap:2px}.cspick>span:last-child{gap:1px}}
-@media (max-width:340px){.cspicks{--face:36px}.cspick{gap:6px;padding:0 0 0 4px}}
+@media (max-height:779px){
+.cspicks{--face:50px;grid-template-columns:minmax(0,1.24fr) repeat(4,minmax(0,1fr));grid-auto-rows:minmax(92px,1fr);gap:2px}
+.cspick{gap:5px}.cspick:first-child{grid-row:1/3;--face:60px}
+.cspick>span:last-child{flex-direction:column;align-items:center;gap:2px}
+}
+@media (max-height:620px){.cspicks{--face:44px;grid-auto-rows:70px}.cspick{gap:5px}.cspick:first-child{--face:60px}.cspick b{font-size:13px}.cspick:not(:first-child) em{display:none}}
+@media (max-width:340px) and (max-height:779px){.cspicks{--face:40px}.cspick:first-child{--face:48px}.cspick b{font-size:13px}}
+/* a computer screen is low: the Play key stays in sight */
+@media (min-width:700px) and (max-height:940px){.cspicks{--face:54px;grid-auto-rows:86px}}
 @media (prefers-reduced-motion:reduce){.cspick{transition:none}}

@@ -6,7 +6,7 @@ const hxChess = (fen, from, to, ok) => {
   const S = 36, X = 16, Y = 11, at = q => [X + (q.charCodeAt(0) - 97) * S, Y + (8 - +q[1]) * S], [ax, ay] = at(from), [bx, by] = at(to); let r = 0, f = 0, sq = "", pc = "";
   for (let i = 0; i < 64; i++) sq += `<rect x="${X + (i % 8) * S}" y="${Y + Math.floor(i / 8) * S}" width="${S}" height="${S}" class="${(i % 8 + Math.floor(i / 8)) % 2 ? "hsqd" : "hsql"}"/>`;
   for (const ch of fen) { if (ch === "/") { r++; f = 0; } else if (/\d/.test(ch)) f += +ch; else { pc += `<svg x="${X + f * S}" y="${Y + r * S}" width="${S}" height="${S}" viewBox="0 0 45 45">${PSVG[(ch < "a" ? "w" : "b") + ch.toLowerCase()]}</svg>`; f++; } }
-  return `${hxR(X - 5, Y - 5, S * 8 + 10, S * 8 + 10, "hframe", 8)}${sq}<rect x="${bx}" y="${by}" width="${S}" height="${S}" class="ha" opacity=".5"/>${pc}${hxArrow(ax + S / 2, ay + S / 2, bx + S / 2, by + S / 2, 6)}${ok ? hxTick(bx + 3, by + 5) : ""}`;
+  return `${hxR(X - 5, Y - 5, S * 8 + 10, S * 8 + 10, "hframe", 8)}${sq}<rect x="${bx}" y="${by}" width="${S}" height="${S}" class="ha" opacity=".5"/>${pc}${hxArrow(ax + S / 2 + (bx - ax) * .16, ay + S / 2 + (by - ay) * (Math.abs(by - ay) > 3 * S ? .08 : .26), bx + S / 2, by + S / 2, 6)}${ok ? hxTick(bx + 3, by + 5) : ""}`;
 };
 // a lamp of the N-Back and Echo Grid boards, dark or lit
 const hxLamp = (x, y, s, on, t = "") => hxB(x, y, s, s, "", 0, { k: on ? "l" : "d", d: s * .07, r: s * .13 }) + hxR(x + s * .14, y + s * .14, s * .72, s * .72, on ? "hglow" : "hpane", s * .07) + (t === "" ? "" : hxT(x + s / 2, y + s / 2, t, s * .46, "hw"));
@@ -14,10 +14,11 @@ const hxCrown = () => crownArt(); // the silver crown of the game (pages/games/c
 Object.assign(HOW_ART, {
   mate: () => hxChess("6k1/5ppp/8/8/8/8/5PPP/R5K1", "a1", "a8", true),
   coach: () => hxChess("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR", "g1", "f3"),
+  // the game's own tray and tube (pages/games/trail-board.js), with the numbers as pale discs
   trail: () => {
-    const P = [0, 1, 2, 3, 7, 6, 5, 4, 8, 12, 13, 9, 10, 14, 15, 11], S = 74, at = i => [12 + (i % 4) * S + S / 2, 7 + Math.floor(i / 4) * S + S / 2], d = `M${P.map(i => at(i).join(" ")).join("L")}`;
-    return hxR(8, 3, 304, 304, "hboard", 12) + hxGrid(4, 14, 9, 70, 4, (i, x, y) => hxR(x, y, 70, 70, "hcell", 8)) + `<path d="${d}" class="hcord0"/><path d="${d}" class="hal" stroke-width="20"/><path d="${d}" class="hcord1" transform="translate(0 -4)"/>`
-      + [0, 5, 10, 15].map((k, n) => { const [x, y] = at(P[k]); return `<g class="hsh"><circle cx="${x}" cy="${y + 2}" r="22" class="hs-d"/><circle cx="${x}" cy="${y - 1}" r="22" class="hpuck"/></g>` + hxT(x, y - 1, n + 1, 22, "hw"); }).join("");
+    const P = [0, 1, 2, 3, 7, 6, 5, 4, 8, 12, 13, 9, 10, 14, 15, 11], k = .74;
+    return hxB(8, 3, 304, 298, "", 0, { k: "d", d: 6, r: 12 }) + `<g class="trail" transform="translate(12 5)">${hxPic(trailBed(4, []), 0, 0, 296, 296)}<g transform="scale(${k})">${trailCord(4, P, false, false)}</g></g>`
+      + [0, 5, 10, 15].map((q, n) => { const [cx, cy] = trailCtr(4, P[q]), x = 12 + cx * k, y = 5 + cy * k; return `<circle cx="${x}" cy="${y + 1}" r="26" class="hhole"/><circle cx="${x}" cy="${y + 2}" r="24" class="hs-w"/><circle cx="${x}" cy="${y - 1}" r="24" class="hf-w"/>` + hxT(x, y - 1, n + 1, 23, "hd"); }).join("");
   },
   crowns: () => {
     const R = "AABBBADBBCADDCCDDEECDEEEC", C = [0, 7, 14, 16, 23], S = 58, crown = hxCrown(), O = { A: 5, B: 7, C: 1, D: 3, E: 6 };

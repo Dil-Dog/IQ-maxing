@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Bot faces, part 2: a bot's portrait as a small SVG. ccBotFace(bot) returns the SVG text.
+   Bot faces, part 2: a bot's portrait as a small SVG. ccBotFace(bot, big) returns the SVG text; big = the large portrait on the lobby's stage.
    Every feature (face shape, skin, hair, eyes, glasses, beard, clothes, turn of the head) is picked by a random number
    generator seeded with the bot's id, so a bot always gets the same face, and a bot added later gets
    one with no extra work. bot-face-looks.js nudges the picks. The drawing is a modelled bust: soft planes lit from above and a
@@ -61,19 +61,24 @@ function ccFaceTones(L) {
   return Object.keys(t).map(k => `--${k}:${t[k]}`).join(";");
 }
 
-// soft edges: three strengths of blur, 1 (a crease) to 3 (the turn of a whole shape). Defined once in each portrait.
-const ccFaceSoft = (id, n) => `filter="url(#${id}s${n})"`;
-const ccFaceSoftDefs = id => [.42, 1.1, 2.2].map((v, i) => `<filter id="${id}s${i + 1}" filterUnits="userSpaceOnUse" x="-12" y="-14" width="88" height="92" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${v}"/></filter>`).join("");
-// one solid shape turning from its lit tone (m + "1") into shade (m + "2") on the right and underneath, with a rim of light (m + "0") on its right edge
-function ccFaceCut(id, k, d, m, dx = -4.2, dy = -1.3, x = 25, y = -9) {
-  return `<clipPath id="${id}${k}"><path d="${d}"/></clipPath><path fill="var(--${m}0)" d="${d}"/><g clip-path="url(#${id}${k})"><path fill="var(--${m}2)" ${ccFaceSoft(id, 1)} d="${d}" transform="translate(-.9 .5)"/><g fill="var(--${m}1)" ${ccFaceSoft(id, 3)}><path d="${d}" transform="translate(${dx} ${dy})"/><path d="M-4 ${y}H${x}V70H-4Z"/></g></g>`;
+// soft edges: 1 blurs a crease (only in the large portrait, a small face is too small to show it), 2 the turn of the whole head.
+// Phones are slow at blurs, so everything else turns into shade with a gradient: a small face has one blur, the large one a few.
+let ccFaceBig = false; // set by ccBotFace for the portrait it is drawing
+const ccFaceSoft = (id, n) => n > 1 || ccFaceBig ? `filter="url(#${id}s${n})"` : "";
+const ccFaceSoftDefs = id => [.42, 1.1].map((v, i) => i || ccFaceBig ? `<filter id="${id}s${i + 1}" filterUnits="userSpaceOnUse" x="-12" y="-14" width="88" height="92" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${v}"/></filter>` : "").join("");
+// how hair (h) and cloth (c) turn from their own tone into shade on the right, and the lit cheek
+const ccFaceTurnDefs = id => [["h", 33, 15, 47, 21], ["c", 37, 50, 57, 57]].map(([m, x1, y1, x2, y2]) => `<linearGradient id="${id}t${m}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop style="stop-color:var(--${m}1)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--${m}1) 72%,var(--${m}2))"/><stop offset="1" style="stop-color:var(--${m}2)"/></linearGradient>`).join("")
+  + `<radialGradient id="${id}ck"><stop offset=".2" style="stop-color:var(--s0)"/><stop offset="1" style="stop-color:var(--s0);stop-opacity:0"/></radialGradient>`;
+// one solid shape turning from its lit tone (m + "1") into shade (m + "2") on the right, with a thin rim of light (m + "0") on its right edge
+function ccFaceCut(id, k, d, m) {
+  return `<clipPath id="${id}${k}"><path d="${d}"/></clipPath><path style="fill:color-mix(in srgb,var(--${m}0) ${k === "r" ? 0 : 50}%,var(--${m}1))" d="${d}"/><g clip-path="url(#${id}${k})"><path fill="url(#${id}t${m})" d="${d}" transform="translate(-.6 .3)"/></g>`;
 }
 // a sliver of light: a curve from a to b that is t thick in the middle and sharp at both ends
 function ccFaceLens(ax, ay, qx, qy, bx, by, t) { const n = v => +v.toFixed(2); return `M${n(ax)} ${n(ay)} Q${n(qx)} ${n(qy)} ${n(bx)} ${n(by)} Q${n(qx)} ${n(qy + t * 2)} ${n(ax)} ${n(ay)}Z`; }
 
 // the whole portrait
-function ccBotFace(b) {
-  const id = "ccf" + (++ccFaceN);
+function ccBotFace(b, big) {
+  const id = "ccf" + (++ccFaceN); ccFaceBig = !!big;
   if (b.id === "mirror") return ccMirrorFace(id, `<defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs>`);
   const L = ccFaceLook(b), G = ccFaceShape(L), grad = (k, stops, x = "0", y = "1") => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="${x}" y2="${y}">${stops.map(([o, c]) => `<stop offset="${o}" style="stop-color:var(--${c})"/>`).join("")}</linearGradient>`;
   const hair = ccFaceHair(L, G, id), dark = { "#25252B": 1, "#402E24": 1 }[L.hairC] ? " hd" : L.age === 2 ? " hg" : "";
@@ -81,7 +86,7 @@ function ccBotFace(b) {
   return `<svg class="bface${dark}" viewBox="3 2 58 58" style="${ccFaceTones(L)}"><defs><clipPath id="${id}"><circle cx="32" cy="31" r="29"/></clipPath><clipPath id="${id}k"><path d="${G.head}"/></clipPath>`
     + grad("d", [[0, "d0"], [1, "d1"]]) + grad("f", [[0, "c0"], [.45, "c0"], [1, "c1"]], ".7")
     + `<radialGradient id="${id}o" cx=".36" cy=".24" r=".8"><stop offset="0" style="stop-color:var(--h0)"/><stop offset=".38" style="stop-color:var(--h1)"/><stop offset=".95" style="stop-color:var(--h2)"/></radialGradient><linearGradient id="${id}b"><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>`
-    + ccFaceSoftDefs(id) + `</defs><g clip-path="url(#${id})"><rect class="fbg" fill="url(#${id}d)" width="64" height="64"/>${turn(hair.back)}${ccFaceClothes(L, G, id)}${turn(ccFaceHead(L, G, id, hair))}</g></svg>`;
+    + ccFaceTurnDefs(id) + ccFaceSoftDefs(id) + `</defs><g clip-path="url(#${id})"><rect class="fbg" fill="url(#${id}d)" width="64" height="64"/>${turn(hair.back)}${ccFaceClothes(L, G, id)}${turn(ccFaceHead(L, G, id, hair))}</g></svg>`;
 }
 @include pages/games/chess-coach/bot-face-head.js
 @include pages/games/chess-coach/bot-face-hair.js

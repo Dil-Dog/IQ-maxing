@@ -2,12 +2,12 @@
    How-to pictures for the number games: Series, Quick Math, Digit Span, Number Hunt, Sudoku. Part of manual.js.
 */
 Object.assign(HOW_ART, {
-  // the blocks with a hop over each pair, then the last place filled
-  series: () => {
-    const row = (y, last) => [3, 6, 12, 24].map((n, i) => hxB(10 + i * 61, y, 56, 76, n, 25)).join("") + (last ? hxOk(254, y, 56, 76, 48, 25) : hxHole(254, y, 56, 80, true) + hxT(282, y + 40, "?", 26, "hat"))
-      + [0, 1, 2, 3].map(i => `<path d="M${40 + i * 61} ${y - 6}c5-20 51-20 56 0" class="hln"/>` + hxT(68 + i * 61, y - 32, "×2", 15, i === 3 && last ? "hgt" : "hi")).join("");
-    return row(56) + row(204, true);
-  },
+  // the stair of the game: a higher number is a higher step; the last one is the answer
+  series: () => [3, 6, 12, 24, 48].map((n, i) => {
+    const x = 10 + i * 60, h = 80 + i * 45, y = 292 - h, ok = i === 4;
+    return `<rect x="${x}" y="${y}" width="60" height="${h}" class="${ok ? "hf-o" : "hstep"}"/><rect x="${x}" y="${y}" width="60" height="12" class="${ok ? "hstepk" : "hstept"}"/><path d="M${x + .8} ${y}v${h}" class="hseam"/>` + hxT(x + 30, y + 40, n, 27, ok ? "hw" : "hd")
+      + (i ? hxT(x + 1, y - 15, "×2", 17, ok ? "hgt" : "hi") : "");
+  }).join("") + `<rect x="4" y="292" width="312" height="10" rx="3" class="hf-m"/>` + hxTick(306, 34),
   math: () => `<rect x="8" y="126" width="304" height="9" rx="4.500" class="hf-m"/>` + hxB(16, 28, 116, 98, 7, 62, { d: 7, r: 12 }) + hxT(160, 77, "×", 36) + hxB(188, 28, 116, 98, 8, 62, { d: 7, r: 12 })
     + hxB(16, 172, 288, 98, "", 0, { k: "o", d: 7, r: 12 }) + hxT(52, 221, "=", 40, "hw") + hxT(160, 221, 56, 62, "hw") + hxTick(302, 174),
   // three flaps, one after the other, then the digits typed back

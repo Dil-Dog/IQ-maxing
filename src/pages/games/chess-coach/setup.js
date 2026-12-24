@@ -14,7 +14,7 @@
     const meta = () => ctx.meta("");
     const avatar = (b, cls = "") => {
       const r = b.id === "mirror" ? (C.rating ? myElo() : 800) : b.r, f = Math.min(1, (r - 200) / 2200), L = 2 * Math.PI * 21;
-      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg>${ccBotFace(b)}</span>`;
+      return `<span class="ccav ${cls}" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" class="trk"/><circle cx="24" cy="24" r="21" class="arc" stroke-dasharray="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 24 24)"/></svg>${ccBotFace(b, cls === "xl")}</span>`;
     };
     // the lobby's settings strip, play key and row arrow (design D, 2026-12-02): tap a setting to step to its next value
     const CS_OPTS = { color: [["w", "White"], ["r", "Random"], ["b", "Black"]], clock: CC_CLOCKS.map(c => [c.k, c.k === "off" ? "None" : c.label]), watch: [[true, "On"], [false, "Off"]], rkpace: [["human", "Human"], ["fast", "Fast"]] };

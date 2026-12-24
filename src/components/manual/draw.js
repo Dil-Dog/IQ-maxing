@@ -3,7 +3,7 @@
    any phone. Every picture is 320 by 310 and stands on the game's own dark stage. Materials are classes from manual.css: w white,
    o the right answer (green), d dark, l lit in the accent, each with a face and a side. Part of manual.js.
 */
-const hxDefs = `<defs>${["w", "o", "d", "l", "m"].map(k => `<linearGradient id="hx-${k}" x1="0" y1="0" x2="0" y2="1"><stop class="h1-${k}"/><stop offset="1" class="h2-${k}"/></linearGradient>`).join("")}</defs>`;
+const hxDefs = `<defs>${["w", "o", "d", "l", "m", "s", "k"].map(k => `<linearGradient id="hx-${k}" x1="0" y1="0" x2="0" y2="1"><stop class="h1-${k}"/><stop offset="1" class="h2-${k}"/></linearGradient>`).join("")}</defs>`;
 const hxT = (x, y, t, sz = 20, cls = "hi") => `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="${sz}" class="${cls}">${t}</text>`;
 const hxR = (x, y, w, h, cls = "hc", rx = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${cls}"/>`;
 const hxNote = (x, y, t) => `<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" class="hn">${t}</text>`;
