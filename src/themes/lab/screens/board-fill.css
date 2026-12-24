@@ -52,7 +52,7 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage:has(>.board)>
 /* ---- Sudoku ends at the same line; its keys take the height ---- */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.pad.pad:not(.cpad){margin-bottom:calc(var(--edge) - 8px)}}
 @media (max-width:699px) and (min-height:741px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.pad.pad:not(.cpad){max-height:none!important}}
-@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.pad.pad:not(.cpad),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.sd.sd.sd{--k:clamp(44px,(100dvh - 100vw - 180px + var(--fold,0px))/2,84px)!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.sd.sd.sd{--rest:calc(217px + 2*var(--k))!important}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.pad.pad:not(.cpad),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.sd.sd.sd{--k:clamp(44px,(100dvh - 100vw - 180px + var(--fold,0px))/2,72px)!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.sd.sd.sd{--rest:calc(217px + 2*var(--k))!important}}
 @include themes/lab/screens/mate-scene.css
 @include themes/lab/screens/sudoku-plates.css
 @include themes/lab/screens/sudoku-pad.css

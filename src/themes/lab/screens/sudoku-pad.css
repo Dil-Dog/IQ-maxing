@@ -1,18 +1,35 @@
 /* ABOUT THIS FILE
-   Sudoku's keys on a phone: under each number one thin quiet line, which fills as its nine places on the board are
-   set, so you see at a glance which numbers are nearly done. No counting. Undo, Notes, Hint and Erase
-   are helpers: lower, darker keys that stay in the case. Both looks. The frame they lie in: sudoku-keys.css. Listed by board-fill.css.
+   Sudoku's keys on a phone: every number is a small stack of tiles. Under the key lie as many edges as there are of that number still to place, so a
+   stack gets lower with every tile you lay on the board, and an empty seat is left when all nine are there. Undo, Notes, Hint and Erase are helpers:
+   lower, darker keys. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. The display over them: sudoku-say.css. Listed by board-fill.css.
 */
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.pad.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";--on:color-mix(in srgb,var(--ink) 62%,transparent);--offc:color-mix(in srgb,var(--ink) 13%,transparent);width:var(--sdlw,36px);height:3px;border-radius:2px;opacity:1;background:linear-gradient(90deg,var(--on) calc((9 - var(--left))/9*100%),var(--offc) 0)}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.pad.pad:not(.cpad) .tools button.tl:not(.on){--tool-bg:linear-gradient(#5A5A65,#474752);--t-hi:rgba(255,255,255,.28);--t-lip:#3D3D47;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot)}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"])[data-scr] .stage>.pad.pad:not(.cpad) .tools button.tl:not(.on):not(#y):not(#z){color:#FFF!important}
-html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) .stage>.pad.pad:not(.cpad)>button[data-left]:not(.full)::after{--on:rgba(31,42,54,.66);--offc:rgba(31,42,54,.14)}html.lay-d[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t) .stage>.pad.pad:not(.cpad)>button[data-left]:not(.full)::after{--on:rgba(239,233,220,.7);--offc:rgba(239,233,220,.16)}
+.stage>.pad{--lay:3px;--st-a:#D3D3DC;--st-b:#7B7B88;--st-bed:rgba(0,0,0,.34)}
+html[data-theme="dark"] .stage>.pad{--st-a:#74747F;--st-b:#1B1B20;--st-bed:#000}
+html[data-skin="greek"] .stage>.pad{--st-a:#D3C9B4;--st-b:#85785F;--st-bed:#0B0C0F}
+html[data-skin="greek"][data-theme="dark"] .stage>.pad{--st-a:#6E655A;--st-b:#1C1815}
+/* the seat of a stack; what is left of it shows under the last tiles */
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 calc(9*var(--lay));background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
+/* the key itself, on top */
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(9*var(--lay));border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{box-shadow:inset 0 2px 0 #6B645A,inset 0 -2px 0 #37322D}
+/* the tiles under it, one edge each */
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - 9*var(--lay) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{text-shadow:none;padding:0 0 calc(9*var(--lay))}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.pad:not(.cpad) .tools button.tl:not(.on){--tool-bg:linear-gradient(#5A5A65,#474752);--t-hi:rgba(255,255,255,.28);--t-lip:#3D3D47;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot);color:#FFF!important}
 /* Notes while it is on: a white key among the dark ones */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.pad.pad:not(.cpad) .tools button.tl.on:not(#y):not(#z):not(#w){background:linear-gradient(#FFF,#ECECF0)!important;color:#17171B!important;box-shadow:inset 0 1.5px 0 #FFF,0 calc(var(--kd) - 1px) 0 #A9A9B6,0 var(--kd) 0 #000!important}
 }
 @media (max-width:699px) and (min-height:741px){
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.pad.pad:not(.cpad){grid-template-rows:minmax(0,1fr) minmax(0,1fr) 50px}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.pad.pad:not(.cpad)>button[data-left]{gap:9px;font-size:34px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){grid-template-rows:minmax(0,1fr) minmax(0,1fr) 50px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]{gap:0;font-size:32px}
+.stage>.pad{--lay:2px}
 }
-@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.pad.pad:not(.cpad)>button[data-left]{--sdlw:28px;gap:6px}}
+@media (max-width:699px) and (min-height:800px){
+.stage>.pad{--lay:3px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){padding-top:4px;grid-template-rows:44px minmax(0,1fr) minmax(0,1fr) 50px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad .tools button.tl[data-d]{grid-row:3}
+}
+@media (max-width:699px) and (max-height:740px){.stage>.pad{--lay:2px}}
+@media (max-width:699px) and (max-height:620px){.stage>.pad{--lay:1.5px}}
+@include themes/lab/screens/sudoku-say.css

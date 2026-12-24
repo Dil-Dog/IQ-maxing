@@ -4,6 +4,7 @@
    glaze and marble; bright green is what you are doing now. The regions of Crowns are fresco pigments (they stay apart for color-blind players).
    Phones; the slab and the rail under a board are laid out in themes/lab/screens/logic-stage.css. Listed by play.css.
 */
+@include themes/greek/sudoku-tiles.css
 /* the materials of each board: --slab is the body, --slab-lo its edge */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--slab-lo:var(--terra-lo)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.crowns,.crowns+.lgrail,.board,.board+.lgrail){--slab:var(--glaze)}

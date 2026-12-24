@@ -11,6 +11,8 @@ html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--key-edge:#1B1B20;--key-tile:linear-gradient(#464651,#34343D);--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.055)),linear-gradient(#36363F,#42424C)}
 html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--ksink:3px}
 @media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--ksink:3px}}
+/* Sudoku's number keys by night: two steps lighter than the case, with a crisp upper edge */
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) .pad:not(.cpad){--k-hi:rgba(255,255,255,.5);--k-lip:#3A3A44;--key-edge:#2A2A32;--k-side:#2B2B33;--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.06)),linear-gradient(#50505C,#5C5C69)}
 html[data-scr="game"]:not([data-skin="greek"]) .stage :is(.tiles,.opts){--key-bg:var(--key-tile)}
 /* written out again on the dense pads, so that they take their own --kd */
 html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)),html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){
