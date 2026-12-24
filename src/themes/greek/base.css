@@ -24,7 +24,7 @@ html[data-skin]:not(#x) .h2inst .rg{visibility:hidden}
 html[data-skin]:not(#x) .h2inst :is(b,span,.stat b,.stat span){color:#fff!important;text-shadow:0 2px 0 rgba(16,52,104,.45)}
 /* Leaderboard = the Colosseum, whole, in a low, wide banner, so what to play next clears the tab bar */
 .gkban{display:none}
-html[data-skin]:not(#x) .gkban{display:block;width:100%;aspect-ratio:400/76;border-radius:16px;background:var(--c-colo) center 100%/cover no-repeat;margin:0}
+html[data-skin]:not(#x) .gkban{display:block;aspect-ratio:400/102;margin:-5px -16px 0;background:var(--c-colo) center 100%/cover no-repeat}
 html[data-skin][data-theme="dark"]:not(#x) :is(.h2inst,.gkban){filter:var(--c-scene-f)}
 /* Sisyphus redrawn as clip art (same frame and layers, so the push animation still runs) */
 html[data-skin]:not(#x) .sisy .art>img:not(.man){content:var(--c-sis-rock)}
