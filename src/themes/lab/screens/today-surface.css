@@ -13,11 +13,9 @@ html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.n
 html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done,html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x.six .pk:not(.dbest){background:linear-gradient(#53535F,#363640)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 2px 0 #000,0 4px 6px -2px rgba(0,0,0,.5)!important}
 /* dark: a rim of light along the top of the dark things */
 html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart{opacity:1}html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart .hart{filter:drop-shadow(0 -1px 0 rgba(255,255,255,.42))}
-/* the letters step clear of the mark in the corner */
-html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>:is(.ok,.upm))>.gart .ha-anagram{translate:9% 3%}
-/* a tile holds the game's drawing (pages/games-list/row-art.js), running off the top right corner. It ends 8px above the words: nothing drawn ever stands behind them */
+/* a tile holds the game's drawing (pages/games-list/row-art.js), always whole, 6px clear of the edges (only the big Up next picture runs off its tile). It ends 8px above the words: nothing drawn ever stands behind them */
 html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>.gart){overflow:hidden}
-html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{flex:1 1 0;min-height:0;position:relative;width:calc(100% + 26px);height:auto;margin:-20px -26px 8px 0;pointer-events:none}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{flex:1 1 0;min-height:0;position:relative;width:auto;height:auto;margin:-6px -8px 8px 12px;pointer-events:none}
 html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart .hart{position:absolute;inset:0;transform:none;width:100%;height:100%}
 html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart+.gico{display:none}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>.gart)>b{margin-top:0;position:relative}
@@ -35,4 +33,6 @@ html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart:is(.ha-schulte,.ha-
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-schulte{translate:12% 9%}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-anagram{translate:3% 5%}
 /* a small phone: the drawing is whole, in the corner beside the mark, and ends above the score */
-@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart{width:auto;margin:-6px -6px 7px 24px;-webkit-mask:none;mask:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>:is(.ok,.upm))>.gart .ha-anagram{translate:none}}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart{width:auto;margin:-6px -6px 7px 24px;-webkit-mask:none;mask:none}}
+/* the die: one solid thing in the light of the game pictures (HERO_SCENES.die); while it tumbles its six faces take over (pages/today/browse-row.css) */
+html:not([data-skin="greek"]) .h2x .dkey .hart.ha-die{width:40px;height:33px;margin-top:-2px}html:not([data-skin="greek"]) .h2x .dkey.dkey{gap:3px}html:not([data-skin="greek"]) .h2x .dkey .die{top:4px}

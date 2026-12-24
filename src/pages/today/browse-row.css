@@ -18,8 +18,10 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .dkey .dlab{color:var(--muted);font-weight:400;font-size:12.5px;line-height:1}
 .dkey:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .die{width:24px;height:24px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(32deg)}
-.die>i{position:absolute;inset:0;border-radius:5px;background:var(--panel);border:1.5px solid var(--ink);box-sizing:border-box;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.die>i u{width:4px;height:4px;border-radius:50%;background:var(--ink);place-self:center}
+.die>i{position:absolute;inset:0;border-radius:4px;background:#ECECF0;box-shadow:inset 0 0 0 1px #D2D2DA;box-sizing:border-box;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.die>i u{width:4px;height:4px;border-radius:50%;background:#141417;place-self:center}
+/* at rest the die is a drawing (HERO_SCENES.die); the turning one stands behind it and shows only while it rolls */
+.dkey{position:relative}.dkey .ha-die{width:46px;height:40px;overflow:visible}.dkey .die{position:absolute;left:50%;top:8px;margin-left:-12px}.dkey .die:not(.roll){visibility:hidden}.dkey:has(.die.roll) .ha-die{visibility:hidden}
 .die>i u.r{background:var(--red);width:6px;height:6px}
 .die>i:nth-child(1){transform:translateZ(12px)}
 .die>i:nth-child(2){transform:rotateY(180deg) translateZ(12px)}

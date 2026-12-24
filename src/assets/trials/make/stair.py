@@ -81,19 +81,23 @@ for k, r in enumerate((2, 5, 11, 22)): occ += np.clip(r - scene(P + N * r), 0, r
 occ = np.clip(1 - occ * .42, 0, 1) ** 1.3
 # the lamp: up where the fingers meet, in front of the stair; it reaches the landing first and pales on the way down; the treads, which face it, take the most of it
 lamp = np.array([385., -125., 600.], T); v = lamp - P; far = np.linalg.norm(v, axis=1); v /= far[:, None]
-sh = march(P + N * .6, v, 300, 80, soft=7.); lit = np.clip((M * v).sum(1), 0, 1) * sh * np.clip(330 / far, 0, 1.4) ** 3.
+sh = march(P + N * .6, v, 300, 80, soft=7.); lit = np.clip((M * v).sum(1), 0, 1) * sh * np.clip(330 / far, 0, 1.4) ** 1.3
 up = np.clip(M[:, 2] * .5 + .5, 0, 1); isT = P[:, 2] > TOP + 1.2
 stone = (.03 + .52 * g + .2 * fine) * np.where(isT, 1.15, .62); warm, cool = np.array([1., .74, .47], T), np.array([.62, .66, .78], T)
 half = v - D; half /= np.linalg.norm(half, axis=1, keepdims=True); shine = np.clip((M * half).sum(1), 0, 1) ** 18 * sh * .16
 C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 5.6, np.where(N[:, 2] > .6, 12.5, 7.8))[:, None] + (occ * (.05 + .2 * up))[:, None] * cool) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm
+# a warm rim of light along the front edge of every tread, bottom step to landing, broken a little by the grain
+step = np.clip(np.floor((P[:, 0] - 22) / 56) + 0, 0, 6).astype(int); edge = P[:, 2] - np.array([s[2] for s in STEP], T)[step]
+rimlit = np.exp(-(np.clip(-edge, 0, 9) / 1.5) ** 2 - (np.clip(P[:, 1], 0, 30) / 2.4) ** 2) * (np.abs(edge) < 9) * ~isT * (.45 + 1.1 * g)
+C += (rimlit * 1.7)[:, None] * np.array([1., .77, .5], T)
 # the metal: turned on a lathe, so its field has fine rings and shows the lamp as two soft fans, as the dial in Settings does; brighter on the rim
 ds, dc = scene(P, True); m = dc < ds; q = P[m]; k = np.clip(np.round((q[:, 0] - 51.2) / 56), 0, 5).astype(int); q = q - np.array(MID)[k]; cu, cv = q @ CU, q @ CV; r = np.hypot(cu, cv) + 1e-6
 face = (N[m] @ CN > .9) & (r < CR - 3); ring = np.sin(r * 5.2) * .03; tilt = np.where(face, -.1 * r / CR + ring, 0)[:, None]; K = N[m] + tilt * (cu / r)[:, None] * CU + tilt * (cv / r)[:, None] * CV; K /= np.linalg.norm(K, axis=1, keepdims=True)
 R = D - 2 * (K @ D)[:, None] * K; sky = np.clip(R[:, 2] * .5 + .5, 0, 1) ** 2.2; key = np.clip((R * v[m]).sum(1), 0, 1); near = np.clip(330 / far[m], .62, 1.25)
 fan = np.clip(np.cos(np.arctan2(cv, cu) - 2.2) ** 2, 0, 1) ** 4 * np.clip(r / 9, 0, 1); lip = np.clip((r - CR + 8) / 5, 0, 1)                # lip: the shade of the rim on the field, up where the light comes from
-low = .03 + .028 * near + .1 * fan * near - .02 * lip * np.clip(cv / r, 0, 1)
+low = .1 + .05 * near + .17 * fan * near - .02 * lip * np.clip(cv / r, 0, 1)
 rim = .035 + .16 * sky * occ[m] ** .7 + (key ** 5 * .5 + key ** 40 * 1.3) * (.35 + .65 * sh[m]) * near + .16 * np.clip((K * v[m]).sum(1), 0, 1) * near
-C[m] = np.where(face, low * (.45 + .55 * occ[m]), rim * 1.25)[:, None] * np.where(face[:, None], np.array([1., .9, .82], T), np.array([1.08, .9, .74], T))
+C[m] = np.where(face, low * (.45 + .55 * occ[m]), rim * 1.5 + .05)[:, None] * np.where(face[:, None], np.array([1., .9, .82], T), np.array([1.08, .9, .74], T))
 C = 1 - np.exp(-C * 1.35); C = np.clip(C, 0, 1) ** (1 / 1.75)
 img = np.zeros((h * w, 4), T); img[hit, :3] = C; img[hit, 3] = 1; img = img.reshape(h, w, 4)
 a = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA")

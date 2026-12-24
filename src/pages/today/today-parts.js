@@ -22,7 +22,7 @@ const CODE_PFX = { logic: "LG", reasoning: "RS", verbal: "VB", spatial: "SP", me
 function gcode(g) { const same = GAMES.filter(x => x.cat === g.cat); return `${CODE_PFX[g.cat] || "GM"}-${String(same.indexOf(g) + 1).padStart(2, "0")}`; }
 /* v67: dice key on Today opens a random game after one tumble */
 const DIE_PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-const dieHtml = () => `<span class="die">${[1, 6, 2, 5, 3, 4].map(n => `<i>${Array.from({ length: 9 }, (_, j) => DIE_PIPS[n].includes(j) ? `<u class="${n === 1 ? "r" : ""}" style="grid-area:${1 + Math.floor(j / 3)}/${1 + j % 3}"></u>` : "").join("")}</i>`).join("")}</span>`;
+const dieHtml = () => `${heroArt("die")}<span class="die">${[1, 6, 2, 5, 3, 4].map(n => `<i>${Array.from({ length: 9 }, (_, j) => DIE_PIPS[n].includes(j) ? `<u class="${n === 1 ? "r" : ""}" style="grid-area:${1 + Math.floor(j / 3)}/${1 + j % 3}"></u>` : "").join("")}</i>`).join("")}</span>`;
 const tickHtml = () => { const row = GAMES.map((g, i) => gameIco(g.id, "gico" + (i % 7 === 3 ? " r" : ""))).join(""); return `<span class="btick" aria-hidden="true"><span>${row}${row}</span></span>`; };
 document.addEventListener("click", e => {
   const key = e.target.closest("[data-dice]"); if (!key) return;
