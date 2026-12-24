@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Big game pictures with pieces: chess, crowns, the trail and the ink bottle (heroArt() in hero-art.js shows them), drawn with heroKit (solids.js).
+   Big game pictures with pieces: chess, crowns, the trail, the ink bottle and the die (heroArt() in hero-art.js shows them), drawn with heroKit (solids.js).
 */
 // a smooth line through a few points
 const hSmooth = (ps, n = 4, loop) => {
@@ -73,5 +73,15 @@ HERO_SCENES.stroop = () => {
   for (let a = -58; a < 58; a += 4) q.push([at(a, 22), at(a + 4, 22), at(a + 4, 72), at(a, 72)]);
   k.sheet(q, "w", {}, { bias: 150, side: .16 });
   [..."YELLOW"].forEach((c, i) => { const a = [-41, -24.5, -9.5, 4, 20.5, 41][i], [x, y, z] = at(a, 47, R + 1); k.mark(hWord(c, 27, 100), { x, y, z, rx: 90, rz: a }, "a", { bias: 300 }); });
+  return k;
+};
+// the die of the Random key on Today (pages/today/today-parts.js): one, two and three spots in sight
+HERO_SCENES.die = () => {
+  const k = heroKit({ yaw: 36, pitch: 30, cx: 120, cy: 158, zoom: 1.02 }), s = 112, e = s / 2 + .3, u = 30, spot = (x, y, r = 12) => `<circle cx="${x * u}" cy="${y * u}" r="${r}"/>`;
+  k.shade(hBox(s, s, 20), { x: 4, y: -8 }, { lay: 0, soft: 8, dark: .5 });
+  k.block(hBox(s, s, 17), s, "w", {}, { bevel: 11 });
+  k.mark(spot(0, 0, 20), { y: -e, z: s / 2, rx: 90 }, "a", { bias: 400 });
+  k.mark([-1, 1].flatMap(x => [-1, 0, 1].map(y => spot(x, y))).join(""), { x: e, z: s / 2, rx: 90, rz: 90 }, "k", { bias: 400 });
+  k.mark([-1, 0, 1].map(i => spot(i, i)).join(""), { z: s + .3 }, "k", { bias: 400 });
   return k;
 };

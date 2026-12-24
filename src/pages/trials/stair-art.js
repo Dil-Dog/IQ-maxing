@@ -18,7 +18,7 @@ const stairSvg = (land, first) => inStone(() => !land ? stairDraw(land, first) :
 function stairPhoto(first) {
   const { in: at, w, foot, deep } = STAIR, x = at + w, y = 346 - foot, dx = deep * .22, back = y - deep * Math.sin(24 * Math.PI / 180), cx = at + 21, low = y - 15, [a, b] = [22.2, 15.9]; // a, b: half the medal where the tread begins and where it enters the stone
   const step = `M0 ${back}H${cx - a}A24 24 0 0 0 ${cx - b} ${low}H${cx + b}A24 24 0 0 0 ${cx + a} ${back}H${x - dx}L${x} ${y}V346H0Z`;
-  return `<svg class="hart stair" viewBox="0 0 520 346" aria-hidden="true"><defs><linearGradient id="stgp" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="346"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient>${first ? `<clipPath id="stfc"><path d="${step}"/></clipPath>
+  return `<svg class="hart stair" viewBox="0 0 520 346" aria-hidden="true"><defs><linearGradient id="stgp" gradientUnits="userSpaceOnUse" x1="0" y1="284" x2="0" y2="346"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient>${first ? `<clipPath id="stfc"><path d="${step}"/></clipPath>
     <filter id="stfr" filterUnits="userSpaceOnUse" x="0" y="270" width="80" height="76" color-interpolation-filters="sRGB"><feColorMatrix values="1.75 1.75 .4 0 .1 1.75 1.75 .4 0 .1 1.75 1.75 .4 0 .1 0 0 0 1 0" result="g"/><feFlood class="stfa"/><feComposite in2="g" operator="arithmetic" k1="1" k3=".1"/><feComposite in2="SourceGraphic" operator="in"/></filter>` : ""}</defs>
     <image id="stpic" href="${STAIR_PIC}" width="520" height="346"/>${first ? `<g filter="url(#stfr)"><g clip-path="url(#stfc)"><use href="#stpic"/></g></g>` : ""}<path d="M0 230H520V346H0Z" fill="url(#stgp)" stroke="none"/></svg>`;
 }

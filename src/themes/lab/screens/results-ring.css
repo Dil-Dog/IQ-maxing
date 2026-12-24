@@ -11,7 +11,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-col
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
 @keyframes rarc{from{stroke-dasharray:0 400px}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}
-/* the stopwatch marks inside the groove. Your usual range stands on the rail below (results-range.css), so it is not said here again */
+/* the stopwatch marks inside the groove. Your usual range under them: results-rail.css */
 .sring .dial{display:none}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial{display:block;animation:up .5s .55s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial path{fill:none;stroke:var(--muted);stroke-width:.5;opacity:.55}

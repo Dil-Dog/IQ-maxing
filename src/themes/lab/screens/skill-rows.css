@@ -5,7 +5,7 @@
 /* the drawing stands on the row itself, as big as the row allows */
 html:root .gart{--hero-acc:var(--red);flex:none;display:block;width:98px;height:80px;margin:0;contain:layout style}
 /* in the Games list it keeps inside its row, so no two drawings touch */
-html:root .grow:not(.big) .gart{width:104px;height:68px}
+html:root .grow:not(.big) .gart{width:98px;height:56px}
 html:root .gart .hart{width:100%;height:100%;overflow:visible}
 /* the chessboard goes on past the picture, so it fades out on both sides */
 html:root .gart .hart:is(.ha-mate,.ha-coach){overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent);mask:linear-gradient(90deg,transparent,#000 26% 74%,transparent)}
@@ -17,15 +17,23 @@ html:root .rows.sk{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:8
 html:root .skrow{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;min-width:0;padding:4px 0;border-radius:var(--r);background:var(--panel);color:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1);-webkit-tap-highlight-color:transparent}
 /* a skill with two games: on a tall phone each is a big card, the drawing over the words */
 @media (min-width:346px) and (min-height:700px){html:root .rows.sk.n2 .grow.big{height:132px;gap:14px}html:root .rows.sk.n2 .gart{width:104px;height:100px}}
-@media (min-width:346px) and (min-height:760px){html:root .rows.sk.n2 .skrow:not(.moved) .grow.big{display:grid;grid-template:156px 58px/minmax(0,1fr) auto;align-items:center;height:auto!important;padding:10px 20px 6px}html:root .rows.sk.n2 .skrow:not(.moved) .gart{grid-column:1/-1;justify-self:center;width:260px;height:152px}html:root .rows.sk.n2 .ten{margin:0 20px 14px}html:root .rows.sk.n2 .skrow:not(.moved) .grow.big .gn b{font-size:18px}}
+@media (min-width:346px) and (min-height:760px){html:root .rows.sk.n2 .skrow:not(.moved) .grow.big{display:grid;grid-template:156px 58px/minmax(0,1fr) auto;align-items:center;height:auto!important;padding:10px 20px 6px}html:root .rows.sk.n2 .skrow:not(.moved) .gart{grid-column:1/-1;justify-self:center;width:260px;height:152px}html:root .rows.sk.n2 .skrail{margin:4px 20px 16px}html:root .rows.sk.n2 .skrow:not(.moved) .grow.big .gn b{font-size:18px}}
 html:root .grow.big .gv.long b{font-size:22px}html:root .grow.big .gn:has(+.long) b{font-size:15px;gap:3px}
-/* a game that has not clearly moved: its chart small under its name, the drawing as tall as both lines */
-html:root .rows.sk .skrow.traced .grow.big{height:62px;align-items:flex-start;padding-top:8px}
-html:root .rows.sk:not(.n2) .skrow.moved .gart{width:92px;height:68px}html:root .rows.sk .skrow.traced .gart{width:92px;height:88px}
-html:root .ten{display:flex;align-items:center;height:36px;margin:0 16px 10px 116px}
-html:root .ten .mvt{flex:1;--gut:86px;min-height:0}html:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#D9D9E0}html:root .ten.wide .mvt{--gut:106px}
-/* what band and mark are, right under the skill */
-html:root .skkey{display:flex;align-items:center;gap:20px;margin:0 0 10px;font-size:13px;line-height:16px;color:var(--muted)}html:root .skkey span{display:flex;align-items:center;gap:8px}html:root .sksub:has(+.skkey){height:auto;min-height:32px;padding-block:4px;box-sizing:border-box}html:root .skkey i.five{height:4px;border-radius:2px;background:var(--red)}html:root .skkey i:not(.five){height:10px;border-radius:3px;background:var(--band,var(--heat0))}html:root .skkey i{flex:none;width:16px}
+/* a game told short: its rail under its name, the drawing as tall as both lines */
+html:root .rows.sk .skrow.traced .grow.big{height:66px;align-items:flex-start;padding-top:8px}
+html:root .rows.sk:not(.n2) .skrow.moved .gart{width:92px;height:72px}html:root .rows.sk .skrow.traced .gart{width:92px;height:84px}
+html:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#D3D3DB}html[data-theme="dark"]:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#4F4F5B}
+html:root .skrail{position:relative;display:block;height:16px;margin:2px 18px 12px 116px}
+html:root .skrail::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:1px;background:var(--line)}
+html:root .skrail i{position:absolute}
+html:root .skrail .us{top:3px;height:10px;border-radius:3px;background:var(--band,var(--heat0))}
+html:root .skrail .far{top:5px;height:6px;background:color-mix(in srgb,var(--ink) 45%,var(--panel))}html:root .skrail.up .far{background:var(--good)}html:root .skrail.down .far{background:var(--bad)}
+html:root .skrail .ndl{top:0;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
+/* the verdict in a word, then the best */
+html:root .grow.big .gn .skw.skw{font:600 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--ink)}html:root .grow.big .skb{margin-left:8px}
+/* what the marks are, right under the skill: the words and order of Progress (RAIL_KEY in pages/progress/rails.js) */
+html:root .skkey{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:13px;line-height:16px;color:var(--muted)}html:root .skkey span{display:flex;align-items:center;gap:8px}html:root .sksub:has(+.skkey){height:auto;min-height:32px;padding-block:4px;box-sizing:border-box}
+html:root .skkey .ndl{width:6px;height:14px;border-radius:3px;background:var(--red)}html:root .skkey .us{width:18px;height:10px;border-radius:3px;background:var(--band,var(--heat0))}html:root .skkey svg{width:11px;height:9px;margin-left:-4px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 html:root .skrow.moved{padding-bottom:14px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:104px;gap:12px}html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .gart{width:92px;height:80px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
@@ -43,13 +51,11 @@ html:root .grow.big .gv.new b{font-size:17px}
 /* the arrow of Up next, quiet: this key starts the game */
 html:root .grow.big .go{flex:none;width:13px;height:13px;fill:none;stroke:var(--muted);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* a game that moved: its line */
-html:root .sktr{display:block;height:88px;padding:8px 16px 18px;box-sizing:content-box}
-html:root .sktr .mvt{--gut:104px}
+html:root .sktr{display:block;height:96px;padding:10px 16px 20px;box-sizing:content-box}
+html:root .sktr .mvt{--gut:92px}
 html:root .sktr .mvt>b{font-size:15px;line-height:18px;font-weight:700}
 html:root .sktr .mvt>b i{font-style:normal;font-weight:400;font-size:13px;color:var(--muted)}
 html:root .sktr .mvt>small{font-size:13px}
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.skrow,.skkey){--band:#4F4F5B}
-html:root .sktr{position:relative}html:root .lowb{position:absolute;right:16px;bottom:-2px;width:92px;white-space:nowrap;font-size:13px;line-height:16px;color:var(--muted)}
-@media (max-width:385px){html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}}
-@media (max-width:345px){html:root:not(#x) .grow .gart{width:58px;height:46px}html:root:not(#x) .rows.sk:not(.n2) .ten{margin-left:74px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}
+@media (max-width:385px){html:root .grow.big .gv.gv.long b{font-size:21px}html:root .sksub{font-size:13px;white-space:nowrap}html:root .grow.big .gv b{font-size:26px}html:root .grow.big .gn b{font-size:15px;font-variation-settings:"wdth" 112}}
+@media (max-width:345px){html:root:not(#x) .grow .gart{width:58px;height:46px}html:root:not(#x) .rows.sk:not(.n2) .skrail{margin-left:74px}html:root:not(#x) .grow.big{padding-inline:8px 12px;gap:8px}html:root:not(#x) .grow.big .gn b{font-size:13px}html:root:not(#x) .grow.big .gv b{font-size:20px}}
 html:root .skrow .gn .trarw{margin:0}

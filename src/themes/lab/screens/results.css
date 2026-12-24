@@ -82,6 +82,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:not(:empty){hei
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:72px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage *{animation:none!important}}
+@include themes/lab/screens/results-rail.css
 @include themes/lab/screens/results-best.css
 @include themes/lab/screens/results-day.css
 @include themes/lab/screens/results-six.css

@@ -84,3 +84,4 @@ function gameReport(g) {
   return out;
 }
 const skillReport = rs => ({ up: rs.filter(r => r.v === "up"), down: rs.filter(r => r.v === "down"), level: rs.filter(r => r.v === "level"), wait: rs.filter(r => r.v === "wait") });
+@include pages/progress/rails.js
