@@ -2,17 +2,18 @@
    Matrix, the three tracks under the rows (pages/games/matrix-rule.js). At rest each is a thin groove in the gutter. After an answer the light runs along them, with a tag
    under each tile. The first two rows are the proof: steel. The last row is the answer: when you found it, its bed and its tags are solid green; when the
    game shows it, they are outlined. Both looks. Listed by matrix-look.css.
-   --tg: the gutter. --wh: how high a tag is. --wi: one sign in it. --wx: the gap between two tiles.
+   A tag hangs from its own row: its top touches those tiles, and it ends clear of the row below.
+   --tg: the gutter. --wh: how high a tag is, its rim included. --wi: one sign in it. --wx: the gap between two tiles.
 */
-html{--tg:22px}
-.mxtrack{--wh:28px;--wi:23px;--wx:9px;--wc:#24242B;--ws:#C3C3CC;--wg:#1FAA69;--wk:#11804B;position:absolute;left:0;right:0;bottom:calc(-1*var(--tg));height:var(--tg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--wx);align-items:center;justify-items:center;pointer-events:none}
-.mxtrack>i{position:absolute;left:0;right:0;top:calc(50% - 3.5px);height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
+html{--tg:30px}
+.mxtrack{--wh:25px;--wi:21px;--wx:9px;--wc:#24242B;--ws:#C3C3CC;--wg:#1FAA69;--wk:#11804B;position:absolute;left:0;right:0;bottom:calc(-1*var(--tg));height:var(--tg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--wx);align-items:start;justify-items:center;pointer-events:none}
+.mxtrack>i{position:absolute;left:0;right:0;top:calc(var(--wh)/2 + .5px);height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
 .mxtrack.lit{z-index:5}
 .mxtrack.lit>i{left:16.6%;right:16.6%;background:var(--ws);transform-origin:0 50%}
-.mxtrack>b{position:relative;top:-2px;display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:var(--wh);box-sizing:border-box;padding:0 6px;border-radius:9px;background:var(--wc);color:#FFF;box-shadow:0 0 0 2px var(--ws)}
-.mxtrack.four{--wi:19px}.mxtrack.four>b{gap:2px;padding:0 4px}
+.mxtrack>b{position:relative;top:2px;display:flex;align-items:center;justify-content:center;gap:3px;min-width:44px;height:var(--wh);box-sizing:border-box;padding:0 6px;border-radius:8px;background:var(--wc);color:#FFF;box-shadow:inset 0 0 0 2px var(--ws)}
+.mxtrack.four{--wi:18px}.mxtrack.four>b{gap:2px;padding:0 4px}
 .mxtrack svg{display:block;width:var(--wi);height:var(--wi);overflow:visible}
-.mxtrack text{font:900 23px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
+.mxtrack text{font:900 24px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
 html[data-skin="greek"] .mxtrack{--wc:#1F2A36;--ws:#D9CFBA;--wg:#58B846;--wk:#1D4E14}html[data-theme="dark"]:not([data-skin="greek"]) .mxtrack{--wc:#0C0C0F}
 /* the last row */
 .mx.told>.mxtrack:nth-child(12){--ws:var(--wg)}.mx.told:not(.rvl)>.mxtrack:nth-child(12){--wc:var(--wk);--ws:#B4EBC4}
@@ -22,6 +23,6 @@ html .stage .mxbox>.mx{position:relative;isolation:isolate}
 .stage>.mxbox.qbox:has(.mxno){z-index:2}
 /* the wrong tile, on its way to a place it does not fit */
 html[data-scr="game"] .stage .mxbox>.mx .tile.mxno{position:absolute;inset:0;grid-area:3/3/4/4;z-index:6;animation:none!important;box-shadow:0 0 0 4px var(--ak-no),0 9px 10px rgba(0,0,0,.45)!important}
-@media (max-height:740px),(min-width:700px){html{--tg:15px}.mxtrack{--wh:25px;--wi:20px}.mxtrack.four{--wi:18px}}
-@media (max-height:620px){html{--tg:12px}.mxtrack{--wx:5px;--wh:21px;--wi:17px}.mxtrack>b{border-radius:7px;min-width:36px}}
+@media (max-height:740px),(min-width:700px){html{--tg:23px}.mxtrack{--wh:20px;--wi:17px}.mxtrack.four{--wi:15px}.mxtrack>b{top:1.5px;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--ws)}}
+@media (max-height:620px){html{--tg:19px}.mxtrack{--wx:5px;--wh:17px;--wi:15px}.mxtrack>b{border-radius:6px;min-width:36px}}
 @include themes/lab/screens/matrix-case.css
