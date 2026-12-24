@@ -19,7 +19,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .lgline>.rushbar #rs#rs[data-clock]::before{font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
 /* Trail's numbers are marble pucks: a lit top edge, a stone side */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les))>.trail .cell:not(.on) .num{box-shadow:inset 0 2px 0 #FFFEFA,inset 0 calc(-1*var(--th,4px)) 0 #BDB097,0 0 0 2px var(--seat)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .chain:not([data-n="8"],[data-n="10"]) b{width:46px;height:46px}
 /* the frame: rim on both sides, edge below; the band stands on top of it where there is height for it */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board){overflow:visible!important;box-shadow:0 0 0 2px var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}
 /* Mate Finder: no rim between the line and the board, they are one frame */

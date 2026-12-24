@@ -14,12 +14,13 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn{white-sp
 /* ---- Sudoku: two rows of big number keys where there is room; one row of nine on a short phone ---- */
 @media (max-width:699px) and (min-height:741px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:420px;margin:0 auto}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){flex:1 1 0;max-height:290px;max-width:none;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:1fr 1fr 56px;gap:8px 0!important;margin-inline:-4px;width:auto}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button{grid-column:span 3;height:auto;font-size:26px;margin:0 4px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){flex:1 1 0;max-height:290px;max-width:none;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:1fr 1fr 56px;gap:8px 0!important;margin-inline:-4px;width:auto}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button{grid-column:span 4;height:auto;font-size:26px;margin:0 4px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button[data-left]::after{right:8px;top:6px;font-size:11px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools{display:contents}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{grid-column:span 5;height:auto;margin:0 4px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button[data-d]{grid-column:13/16;grid-row:2;border-radius:var(--r-s)!important}
+/* 6 to 9 stand right over the four tools, as wide as they are */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button:is([data-d="6"],[data-d="7"],[data-d="8"],[data-d="9"]){grid-column:span 5}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){top:108px}

@@ -81,13 +81,13 @@ G({
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); const near = Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1;
-          // every broken rule is marked once, on the first two crowns that break it: a red strip goes round the row, the column, the region they share, and a bar ties two that touch
+          // every broken rule is marked once, on the first two crowns that break it: a line goes round the row, the column, the region they share, and a bar ties two that touch; the rest of the board goes darker
           [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); rings.push([k, x]); } });
         }
       }
       const why = crownWhy([...broken].sort());
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `Place <em>${n - crowns.length}</em>`, bad.size ? "bad" : ""); }
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${why}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = clashRing(n, rings);
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       const solved = crowns.length === n && !bad.size, rule = k => [broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]; step(n - crowns.length);

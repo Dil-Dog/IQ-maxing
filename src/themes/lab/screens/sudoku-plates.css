@@ -4,8 +4,8 @@
    on the plate, and it stays one, also in a finished box: at a glance you see what is your work.
    Four looks for a digit, no more: given, yours, the same number as the picked one (gray: a flat patch under a given, a gray tile for yours) and wrong (red; what it clashes with is
    ringed in the same red, and then nothing else is marked). The one gray wash is the row, column and box of the picked cell.
-   When a box is right its nine cells lift and drop into the case together and stay down (flat): one sheet in the shade of the other plates under the rim, no side, no lines, while green
-   light fills it and fades (.sdshut, closed() in sudoku.js). So the board closes plate by plate.
+   When a box is right green light runs over it cell by cell from your last number, each cell drops into the case as it is reached and they stay down (flat): one sheet in the shade of the other plates under the rim, no side, no lines, while the green
+   fades (.sdshut, closed() in sudoku.js). So the board closes plate by plate.
    Base of the board: sudoku-look.css. Greek has its own marble board. Listed by board-fill.css.
 */
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#EAEAEF;--peer:#D3D3DD;--hair:#CFCFD9;--cut:#FFF;--giv:#474752;--own:#0B0B0F;--cap:linear-gradient(#FFF,#F9F9FC);--cap-hi:#FFF;--cap-side:#9C9CAA;--mark:#9C9CAD;--mark-side:#666675;--mark-ink:#0B0B0F;--shut:#EAEAEF;--rim:rgba(16,16,24,.36);--note:#33333C;--clash:#F6D3D6;--clash-ink:#A9121B}
@@ -20,7 +20,7 @@ html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.
 /* a finished plate: down in the case, the rim's shadow on its upper edge, light on the lower rim */
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.flat.flat:not(.sel){background:var(--shut)}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.flat.flat:not(.sel){box-shadow:inset 0 max(0px,calc(3px - var(--by)*3px)) 0 var(--rim),0 max(0px,calc(var(--by)*1px - 1px)) 0 rgba(255,255,255,.2)}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd:not(.sdone) .c.flat{transform:translateY(2px)}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.flat.given{--cut:rgba(255,255,255,.55)}html.lay-d[data-theme="dark"][data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.flat.given{--cut:#000}
-html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd:not(.sdone) .c.flat.sinks{animation:sdsink .4s linear}@keyframes sdsink{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}34%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.7,0,1,.6)}50%{transform:translateY(5px);animation-timing-function:ease-out}74%{transform:translateY(.5px);animation-timing-function:ease-in-out}100%{transform:translateY(2px)}}
+html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd:not(.sdone) .c.flat.sinks{animation:sdsink .4s linear var(--sd,0s) backwards}@keyframes sdsink{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}34%{transform:translateY(-6px);animation-timing-function:cubic-bezier(.7,0,1,.6)}50%{transform:translateY(5px);animation-timing-function:ease-out}74%{transform:translateY(.5px);animation-timing-function:ease-in-out}100%{transform:translateY(2px)}}
 /* the same number, given or yours: on mid-gray */
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.same.same{color:var(--mark-ink);font-weight:800}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.same.same>b{text-shadow:none}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.same::before{inset:2.5px;background:var(--mark)}html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c.same:not(.flat)>b{top:0}
 /* yours keeps its raised tile, in the darker gray */
@@ -42,7 +42,7 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:n
 @media (prefers-reduced-motion:reduce){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c{animation:none}}
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c{background-image:linear-gradient(118deg,#33333C 12%,#5A5A66 42%,#41414B 60%,#2E2E36)!important}
 /* the light of a plate that has just closed: over all of it, and a bright rim (closed()) */
-.sdshut{position:absolute;pointer-events:none}.sdshut :is(i,s){position:absolute;z-index:4;inset:0;border-radius:9px;opacity:0}.sdshut i{background:linear-gradient(rgba(110,240,170,.62),rgba(38,186,116,.5))}.sdshut s{box-shadow:inset 0 0 0 4px #1FAA69,0 0 0 1px rgba(8,40,24,.35)}
+.sdshut{position:absolute;pointer-events:none}.sdshut :is(i,s){position:absolute;z-index:4;inset:0;border-radius:9px;opacity:0}.sdshut i{background:linear-gradient(rgba(110,240,170,.62),rgba(38,186,116,.5))}.sdshut i{inset:auto;border-radius:3px}.sdshut s{box-shadow:inset 0 0 0 4px #1FAA69,0 0 0 1px rgba(8,40,24,.35)}
 html:not([data-theme="dark"]) .sdshut i{mix-blend-mode:overlay;background:linear-gradient(#35E08C,#12C46E)}html:not([data-theme="dark"]):not([data-skin="greek"]) .sdshut i{mix-blend-mode:multiply;background:linear-gradient(#7CEBB4,#4AD494)}
 html[data-theme="dark"] .sdshut s{box-shadow:inset 0 0 0 4px #3BD68C}
 @media (prefers-reduced-motion:reduce){.sd .c.c.c.flat.sinks{animation:none!important}}

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Sudoku's keys on a phone: every number is a small stack of tiles. Under the key lie as many edges as there are of that number still to place, so a
    stack gets lower with every tile you lay on the board, and an empty seat is left when all nine are there. Undo, Notes, Hint and Erase are helpers:
-   lower, darker keys. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. The display over them: sudoku-say.css. Listed by board-fill.css.
+   one row of four equal, darker keys. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. The display over them: sudoku-say.css. Listed by board-fill.css.
 */
 @media (max-width:699px){
 .stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
@@ -23,14 +23,13 @@ html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]):not([dat
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.pad.pad:not(.cpad) .tools button.tl.on:not(#y):not(#z):not(#w){background:linear-gradient(#FFF,#ECECF0)!important;color:#17171B!important;box-shadow:inset 0 1.5px 0 #FFF,0 calc(var(--kd) - 1px) 0 #A9A9B6,0 var(--kd) 0 #000!important}
 }
 @media (max-width:699px) and (min-height:741px){
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){grid-template-rows:minmax(0,1fr) minmax(0,1fr) 50px}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){grid-template-rows:minmax(0,1fr) minmax(0,1fr) 56px}
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]{gap:0;font-size:32px}
 .stage>.pad{--lay:2px}
 }
 @media (max-width:699px) and (min-height:800px){
 .stage>.pad{--lay:3px}
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){padding-top:4px;grid-template-rows:44px minmax(0,1fr) minmax(0,1fr) 50px}
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad .tools button.tl[data-d]{grid-row:3}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad){padding-top:4px;grid-template-rows:44px minmax(0,1fr) minmax(0,1fr) 60px}
 }
 @media (max-width:699px) and (max-height:740px){.stage>.pad{--lay:2px}}
 @media (max-width:699px) and (max-height:620px){.stage>.pad{--lay:1.5px}}

@@ -20,11 +20,10 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .btn{--kh:44p
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.lgrail .ki{width:20px;height:20px}
 /* ---- Crowns: Clear is a small key at the end of the row of crowns ---- */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.crowns~.lgrail .row{flex:0 0 88px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.crowns~.lgrail .crstock i{flex:1 1 0;width:auto;max-width:46px;height:auto;aspect-ratio:1}
-/* ---- Trail: the numbers in the upper lip ---- */
+/* ---- Trail: where to go now in the upper lip ---- */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline{display:flex;align-items:center;margin:0 -8px calc(-1*var(--sg))!important;padding:6px 10px 0;height:44px;border-radius:var(--r) var(--r) 0 0;background:var(--lipbg,var(--slab))}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage:has(>.trail)>.lgline{--lipbg:#34343C;box-shadow:inset 0 1px 0 var(--slab-hi)}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .cin.cin{display:block;width:100%;height:100%}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .cin>:is(small,b){display:none}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline .chain{display:flex;height:100%;width:100%;align-items:stretch;margin:0}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage>.trail~.lgrail{--slab:#2A2A31}
 /* ---- Mate Finder: the letters are printed on the frame, as on the Chess Coach's board ---- */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .row:has(.btn:only-child){flex:0 0 auto}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .btn:only-child{padding-inline:22px}
@@ -34,9 +33,6 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board,html.lay-d[dat
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail{position:relative}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::before{position:absolute;left:12px;top:calc(50% - 21px);visibility:visible!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .cfoot{visibility:visible!important;height:18px;margin-top:20px}
 /* three keys take the whole lip */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail:has(.btn+.btn)::before,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail:has(.btn+.btn) .cfoot{display:none}
-}
-@media (max-width:699px) and (max-height:779px){
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] b{width:32px;height:32px;font-size:14px;padding-bottom:3px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.on b{padding:0}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage .chain.chain[data-n] i.now b{outline-width:2.5px;outline-offset:1px}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage{--sg:8px}
