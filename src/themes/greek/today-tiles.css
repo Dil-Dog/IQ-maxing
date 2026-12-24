@@ -19,21 +19,23 @@ html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
-/* finished: object and score stand clear of the leaves on every side. The same bright green (Dylan's choice), lying flat on a pale stone foot that carries the name. A gold wreath fills the green; in it stands the game's
+/* finished: the same bright green (Dylan's choice), lying flat on a pale stone foot that carries the name. A gold wreath fills the green; in it stands the game's
    object, with today's score under it. The wreath and the foot tell it from an open one, never a pale field */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#1F2A36;padding:0!important;align-items:center;text-align:center;color:#fff!important;overflow:hidden!important;background:var(--gk-laurel) 50% 3px/auto calc(100% - 30px) no-repeat,#48A535!important;box-shadow:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.ok,.pcat){display:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile.svg}}")}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:1 1 0!important;width:50px!important;min-height:0;height:auto!important;margin:12px 0 2px!important;overflow:visible!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:1 1 0!important;width:58px!important;min-height:0;height:auto!important;margin:13px 0 0!important;overflow:visible!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart .hart{inset:0!important;width:100%!important;height:100%!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:none;display:block!important;margin:0 0 19px!important;padding:0;color:#fff!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:#fff!important;font:800 27px/27px "Cinzel",Georgia,serif!important;letter-spacing:-.03em;text-shadow:0 2px 0 #2A6419}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:none;display:block!important;margin:0 0 14px!important;padding:0;color:#fff!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:#fff!important;display:block;font:800 28px/30px "Cinzel",Georgia,serif!important;letter-spacing:-.03em;text-shadow:0 2px 0 #2A6419}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{box-sizing:border-box;align-self:stretch;flex:none;color:var(--c-tile-ink)!important;margin:0!important;padding:5px 2px 6px;background:#EFE9DC;box-shadow:inset 0 2px 0 #FFFEFA,inset 0 -3px 0 #B9AD95,0 -1.5px 0 #2F7A1B}
 html[data-skin="greek"][data-theme="dark"][data-scr="home"] .h2x:not(.six) .pk.done:nth-child(n) b{filter:brightness(.86)}
 /* a wreath already says "done today", so the word is kept for screen readers only */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the padlock leans to the left, so it is moved off the leaves */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done[data-g="series"]>.gart{transform:translateX(3px)}
 /* a longer score is set smaller, so it stays inside the leaves (tile-score.js counts its signs) */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:20px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:20px!important;transform:translateY(-3px) scaleX(.88)}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em[data-len="6"]{font-size:18px!important}
 /* the name on one line, so every wreath has the same room */
 html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{white-space:nowrap;font-size:13px!important;line-height:16px!important;letter-spacing:-.03em!important}
