@@ -18,7 +18,7 @@ html[data-scr="game"] .stage .say.no>b{padding:1px 12px 2px 9px;border-radius:7p
 /* a right answer in the word and reasoning games: one line, the tick before it. A wrong one: the plate, and the reason at its side */
 .say.one{flex-direction:row!important;gap:9px!important}.say.one>b>u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.say.one>b>svg{width:21px;height:21px;stroke-width:3.8}
 html[data-scr="game"] .stage .say.one>span{font-weight:600;font-size:16px;line-height:19px}
-:is(.ttray,.mxbox,.sebox)>.say.no{flex-direction:row;gap:12px;text-align:left}:is(.ttray,.mxbox,.sebox)>.say.no>b{flex:none;gap:7px;font-size:16px;line-height:22px;font-variation-settings:"wdth" 108}
+:is(.ttray,.mxbox,.sebox)>.say.no{flex-direction:row;gap:12px;text-align:left}html :is(.ttray,.mxbox,.sebox)>.say.no>b{flex:none;gap:5px;font-size:13px;line-height:20px;font-variation-settings:"wdth" 104}:is(.ttray,.mxbox,.sebox)>.say.no>b>svg{width:13px;height:13px}
 html[data-scr="game"] .stage .say span{color:inherit!important}
 html .say>b{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-wide);font-variation-settings:"wdth" 118;font-weight:900;font-size:18px;line-height:23px;letter-spacing:-.01em}
 html[data-scr="game"] .stage .say.no>b,html[data-scr="game"] .stage .say.say s{color:#FFF!important}
@@ -37,7 +37,8 @@ html[data-scr="game"] .stage .say:is(.ok,.no) span,html[data-scr="game"] .stage 
 /* on a pale panel: dark words with a light lower edge */
 html:not([data-skin="greek"]) .mbox{--say-ink:var(--mc-ink)}html:not([data-skin="greek"]) :is(.qbox:has(>.fnet),.rtgt){--say-ink:var(--st-ink)}
 html:not([data-skin="greek"]):not([data-theme="dark"]) :is(.ttray,.mbox,.qbox:has(>.fnet),.rtgt){--say-cut:0 1px 0 rgba(255,255,255,.75)}html:not([data-skin="greek"]):not([data-theme="dark"]) :is(.mbox,.qbox:has(>.fnet),.rtgt) .say.ok{--q-ok:#11804B}
-/* the reason beside the plate: three short lines at the most */
-html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:14px;line-height:16px;font-weight:600}
-@media (max-height:740px){html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:13px;line-height:15px}}
-@media (max-width:359px){html :is(.ttray,.mxbox,.sebox)>.say.no.no{gap:8px;padding:0 6px}html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:12px;line-height:13px}html :is(.ttray,.mxbox,.sebox)>.say.no>b{font-size:14px;padding-inline:6px!important}}
+/* the reason is the lesson: it is larger than the plate it stands beside, in two lines at the most */
+html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>b{padding:0 8px 1px 6px;border-radius:6px}
+html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:16px;line-height:19px;font-weight:600}
+@media (max-height:740px){html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:15px;line-height:17px}}
+@media (max-width:359px){html :is(.ttray,.mxbox,.sebox)>.say.no.no{gap:8px;padding:0 6px}html[data-scr="game"]:not(#m) .stage :is(.ttray,.mxbox,.sebox)>.say.no>span{font-size:13px;line-height:14px}}

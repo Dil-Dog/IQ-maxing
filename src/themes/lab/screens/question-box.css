@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The question's display (pages/games/question-box.js): one box with the message strip on top (say-strip.css), the question in the middle.
-   Here is what every display shares. The things standing in the display each have a file: props.css (blocks, Digit Span), number-tiles.css (Series), number-rail.css,
+   Here is what every display shares. The things standing in the display each have a file: props.css (blocks, Digit Span), series-steps.css (Series), number-rail.css,
    ink-word.css, word-plates.css, turntable.css, card-cube.css, code-belt.css and letter-rack.css. Colors come from --q-*: light on dark glass; Greek's are in themes/greek/play-materials.css.
    A part of play.css, which lists it.
 */
@@ -30,5 +30,5 @@ html .qbox{--px:10px;--py:6px}
 }
 @media (prefers-reduced-motion:reduce){.car{animation:none!important}}
 @include themes/lab/screens/say-strip.css
-@include themes/lab/screens/number-tiles.css
+@include themes/lab/screens/series-steps.css
 @include themes/lab/screens/type-tray.css

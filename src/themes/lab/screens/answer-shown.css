@@ -7,7 +7,6 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage :is(.vopts,
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.rvl{z-index:2;box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .vq .w.q.rvl{background:var(--type-bg)!important;color:var(--type-ink)!important;box-shadow:inset 0 0 0 4px var(--shown),var(--type-sh)!important;border:0!important;margin-bottom:0}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .slots i.skp{box-shadow:inset 0 0 0 3px var(--shown),var(--up-sh)}
-html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .nums .n.q.rvl{background:var(--up-bg);box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .nums .n.q.rvl u{color:var(--up-ink)}
-/* Matrix: the same ring lies round the tile in the grid */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .mx.rvl .tile.won{box-shadow:inset 0 0 0 4px var(--shown),0 4px 0 var(--tside,#8E8E9A)!important}html[data-theme="dark"]{--tside:#1D1D22}html[data-skin="greek"]{--tside:#A99F8A}
+/* Matrix: the same ring lies round the socket in the grid */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .mx.rvl .tile.won{box-shadow:0 0 0 3px var(--shown)!important}
 html .stage .mx.rvl .mrule.here{color:var(--q);--c1:#F4F4F6;--c2:#7DA7FF}html .stage .mx.rvl .mrule.here>i{background:#4B4B57}html[data-skin="greek"]:not(#x) .stage .mx.rvl .mrule.here>i{background:#4A2A1D}

@@ -37,7 +37,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .opts>butto
 button.ok{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2311804B' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.500l4.500 4.500L16.500 5.500'/%3E%3C/svg%3E")}
 button.no{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M4.500 4.500l11 11M15.500 4.500l-11 11'/%3E%3C/svg%3E")}
 /* Matrix: the tile that flies into the empty place passes over the answers */
-.mx .tile.won{z-index:4;box-shadow:0 4px 0 #0A5230,0 0 0 3px var(--good)!important}.mxbox:has(.won){z-index:1}
+.mx .tile.won{z-index:4;box-shadow:0 0 0 3px #1FAA69!important}.mxbox:has(.won){z-index:1}
 /* Sudoku: a wrong number has a small cross in its corner too */
 .sd .c.wrong::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;background:linear-gradient(45deg,transparent 40%,currentColor 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,currentColor 40% 60%,transparent 60%)}
 @media (max-height:740px){.opts>button.ok svg{scale:.8}html .opts>button.ok::after{width:22px;height:22px;background-size:13px,auto}}

@@ -1,21 +1,34 @@
 /* ABOUT THIS FILE
-   Unscramble's display: the same dark table as Matrix and Series. On it a slot for each letter, as wide as the word allows, where the letters
-   you tap land as thick white tiles; at its foot the rack: one plain steel rail, a counter at its left. Every solved word stands on it
+   Unscramble's display: a printer's composing stick. In Lab a tray of brushed steel with a dark groove, a slot in it for each letter, where the
+   letters you tap land as thick white tiles; the lip under the groove carries the marks of a ruler. (In Greek it stays the painted vase.)
+   At its foot the rack: a second, low groove, a counter at its left. Every solved word stands on it
    in small green tiles, two words a line. A second rail comes when it is needed (.two; --umax: the most lines, read by unscramble.js).
    A part of play.css, which lists it.
 */
-.lrack{--sl:clamp(88px,13.4dvh,124px);--sp:14px;--rl:38px;--lw:100;--umax:2;--rk-w:58px;display:flex;flex-direction:column;container-type:inline-size;
+.lrack{--sl:clamp(88px,13.4dvh,124px);--sp:14px;--rl:38px;--lw:var(--uw,100);--umax:2;--rk-w:62px;display:flex;flex-direction:column;container-type:inline-size;
 --rk-rail:linear-gradient(#F0F0F4,#A9A9B5 45%,#5E5E69);--rk-side:#0A5230}
 html[data-skin="greek"] .lrack{--rk-rail:linear-gradient(#E6C48B,#B4884C 45%,#74542A);--rk-side:#1D4E14}
 html[data-skin="greek"] .ubox{--hole-sh:inset 0 3px 0 rgba(0,0,0,.45),0 0 0 1.5px #75604F}
+/* a long word takes a narrower cut, all its letters alike, on the keys and in the slots */
+.stage:has(>.tiles span:nth-child(6)){--uw:92}.stage:has(>.tiles span:nth-child(7)){--uw:80}html.lay-d[data-scr="game"]:not([data-x]):not([data-y]) .stage>.tiles span{font-variation-settings:"wdth" var(--uw,100)}
 html[data-scr="game"] .stage>.ubox{min-height:0}.ubox>.lrack.lrack{flex:none}
-html:not([data-skin="greek"]) .ubox{--hole-bg:linear-gradient(#050507,#0E0E12);--hole-sh:inset 0 4px 5px #000,inset 0 0 0 1px #3A3A43,0 1px 0 rgba(255,255,255,.16)}
+html:not([data-skin="greek"]) .ubox{--hole-bg:linear-gradient(#050507,#0E0E12);--hole-sh:inset 0 4px 5px #000,inset 0 0 0 1px #4A4A55}
 html:not([data-skin="greek"]) .ubox{--up-sh:inset 0 1px 0 #FFF,0 7px 0 #8E8E9A,0 8px 0 #5C5C67,0 12px 12px rgba(0,0,0,.55);--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #0A5230,0 8px 0 #063A21,0 12px 12px rgba(0,0,0,.5);--no-sh:inset 0 1px 0 rgba(255,255,255,.35),0 7px 0 #7D1217,0 8px 0 #560B0F,0 12px 12px rgba(0,0,0,.5)}
+/* the steel */
+html:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.10) 0 1px,transparent 1px 3px),linear-gradient(#D6D6DD,#B4B4BF);--disp-sh:inset 0 1.5px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.18),0 5px 0 #7C7C88,0 6px 0 #5C5C67,0 11px 10px -2px rgba(23,23,40,.3);--say-bg:none;--say-sh:none;--say-ink:#17171B;--say-cut:0 1px 0 rgba(255,255,255,.6);--q:#17171B;--q-soft:#34343C;--grv:linear-gradient(#0A0A0C,#1D1D22);--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #08080A,0 1.5px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"]:not([data-skin="greek"]) .ubox{--disp-bg:repeating-linear-gradient(rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(#565662,#3A3A44);--disp-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 5px 0 #1D1D22,0 6px 0 #0A0A0C,0 11px 10px -2px rgba(0,0,0,.6);--say-ink:#F4F4F6;--say-cut:0 -1px 0 rgba(0,0,0,.5);--q:#F4F4F6;--q-soft:#DEDEE4;--grv-sh:inset 0 4px 5px #000,inset 0 0 0 1px #000,0 1.5px 0 rgba(255,255,255,.22)}
+html:not([data-skin="greek"]) .stage>.ubox{margin-bottom:12px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.ubox{--px:14px!important}
+/* the groove, and the ruler on its lip */
+html:not([data-skin="greek"]) .slots{position:relative}
+/* a letter on its way up from its key passes over the keys and the rack */
+.stage>.ubox{z-index:1}.slots i:is(.f,.skp):not(.win){z-index:2}
+html:not([data-skin="greek"]) .slots::before{content:"";position:absolute;z-index:-1;inset:calc(var(--sp) - 7px) -6px calc(var(--sp) - 6px);border-radius:var(--r-in);background:var(--grv);box-shadow:var(--grv-sh)}
+html:not([data-skin="greek"]) .slots::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;opacity:.6;background:repeating-linear-gradient(90deg,var(--q) 0 1px,transparent 1px calc((100% - 1px)/8)) 0 0/100% 7px,repeating-linear-gradient(90deg,var(--q) 0 1px,transparent 1px calc((100% - 1px)/40)) 0 0/100% 4px no-repeat}
 /* a solved word says so itself: no flash round the table */
 .ubox>.fxedge{display:none}
 /* the slots */
 .slots{--sw:min(calc((100cqw - 5px*(var(--n,6) - 1))/var(--n,6)),calc(var(--sl)*.86));flex:none;box-sizing:content-box;height:var(--sl);padding:var(--sp) 0 calc(var(--sp) + 7px);display:grid;grid-auto-flow:column;grid-auto-columns:var(--sw);justify-content:center;align-content:center;gap:5px}
-.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*2.1));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" var(--lw);font-weight:900;font-style:normal;font-size:calc(var(--sw)*.86);line-height:1;text-transform:uppercase;cursor:pointer}
+.slots i{position:relative;box-sizing:border-box;height:min(var(--sl),calc(var(--sw)*2.1));display:flex;align-items:center;justify-content:center;border-radius:var(--r-in);background:var(--hole-bg);box-shadow:var(--hole-sh);font-family:var(--f-wide);font-variation-settings:"wdth" var(--lw);font-weight:900;font-style:normal;font-size:calc(var(--sw)*.81);line-height:1;text-transform:uppercase;cursor:pointer}
 /* the whole height is there to tap */
 .slots i::after{content:"";position:absolute;inset:-6px -3px}
 .slots i.cur{box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)}
@@ -32,6 +45,8 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .slots i.bad{background:va
 .uset::before,.urack.two .uset::after{content:"";position:absolute;left:0;right:0;top:calc(var(--rl) - 6px);height:5px;border-radius:3px;background:var(--rk-rail);box-shadow:0 1px 0 #000,0 4px 4px rgba(0,0,0,.6)}.urack.two .uset::after{top:calc(var(--rl)*2 - 6px)}
 .uset b{position:relative;z-index:1;flex:none;display:flex;height:var(--rl);align-items:flex-end;padding-bottom:7px;box-sizing:border-box}
 .uset i{width:calc(var(--u) - 1px);margin-right:1px;height:23px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--ok-bg);color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 var(--rk-side);font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 100;font-style:normal;text-transform:uppercase}
+/* Lab: the words stand in a low groove, on its floor */
+html:not([data-skin="greek"]) .uset{border-radius:4px;background:var(--grv);box-shadow:0 0 0 6px #0A0A0C,0 7.5px 0 rgba(255,255,255,.5)}html:not([data-skin="greek"]) .urack{margin-top:14px;padding:0 0 10px}html[data-theme="dark"]:not([data-skin="greek"]) .uset{box-shadow:0 0 0 6px #0A0A0C,0 7.5px 0 rgba(255,255,255,.2)}
 /* the letter keys: thick white caps with a side you can see, and they go all the way down. They take all the height that is left */
 .stage>.tiles{padding-bottom:7px}
 html:not([data-skin="greek"]) .tiles{--dug-bg:linear-gradient(#CDCDD6,#DADAE0);--dug-sh:inset 0 4px 5px rgba(23,23,40,.24),0 1px 0 #FFF}
@@ -44,7 +59,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) s
 }
 @media (max-width:699px) and (max-height:740px){.lrack{--umax:1;--sp:12px;--sl:clamp(80px,13.4dvh,96px)}.ucount b{font-size:20px;line-height:20px}.ucount{gap:0;line-height:13px}}
 @media (max-width:699px) and (max-height:620px){
-.lrack{--sl:78px;--sp:8px;--rk-w:50px}
+.lrack{--sl:78px;--sp:8px;--rk-w:58px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles span{font-size:36px}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.tiles:has(span:nth-child(7)) span{font-size:28px}
 }

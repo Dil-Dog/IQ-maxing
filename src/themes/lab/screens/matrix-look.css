@@ -2,6 +2,7 @@
    Matrix: the nine tiles stand in the question's display, under its message strip. After an answer they move over a little and
    every row stands on a strip that ends in a tag with the row's rule (pages/games/matrix-rule.js); the last row's is green. A part of play.css, which lists it.
 */
+html:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#24242A,#17171B);--say-bg:none;--say-sh:none}html[data-theme="dark"]:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#0E0E12,#060608)}
 /* the same 11px between the tiles and the frame on every side */
 html .qbox.mxbox,html[data-scr="game"] .stage>.qbox.mxbox{--px:16px;--py:16px}html .qbox.mxbox>.say{margin-top:calc(var(--sy) - var(--py))}
 /* shapes are graphite, so the one accent is the missing tile. Where color is the rule: graphite, blue, amber, the same in the grid and the answers */
@@ -14,12 +15,14 @@ html .stage .mxbox .tile svg{width:100%;height:96%}
 /* grid and answers are the same tile: one cap, one 4px side */
 html:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 #FFF,0 4px 0 #8E8E9A}html:not([data-skin="greek"]) .stage:has(>.mxbox)>.opts{padding-bottom:6px;box-sizing:border-box}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 0 #1D1D22}
-.stage>.opts svg{width:100%;height:88%}.mxbox .told .tile svg{width:94%!important}
+.stage>.opts svg{width:100%;height:88%}.mxbox .told .tile svg{width:94%!important}.mxbox .told .tile.won.won svg{width:84%!important}html[data-scr="game"]:not(#m):not(#n) .stage .mxbox>.say.no>span{line-height:17px}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .mxbox .tile:not(.q){background:#3A3A44!important}
 html[data-scr="game"]:not([data-skin="greek"]) .stage .mxbox .tile.q{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:36px;color:var(--q-now);border:0;background:var(--mx-floor);box-shadow:var(--mx-cut)}
 /* the empty place: cut into the table in the shape of a tile, as deep as a tile is thick */
 html:not([data-skin="greek"]) .mxbox{--mx-floor:linear-gradient(#050507,#17171C);--mx-cut:inset 0 0 0 2px var(--q-now),inset 0 -8px 0 #41414C,inset 0 -9px 0 #08080A,inset 0 13px 9px -3px #000,0 1.5px 0 rgba(255,255,255,.3)}
 .mxbox .tile.won{animation:none!important}
+/* the tile in its socket: sunk between the walls, no side of its own any more; the walls close round it as it lands */
+.mxbox .tile.won::before{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 5px var(--mx-wall,#08080A),inset 0 11px 7px -4px rgba(0,0,0,.55);animation:mxsit .1s .19s backwards}@keyframes mxsit{from{opacity:0}}
 /* the rule */
 html[data-scr="game"] .stage .mxbox>.mx.told{grid-template-columns:repeat(3,minmax(0,1fr)) clamp(66px,21vw,84px)}
 .mrule{position:relative;grid-column:4;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 3px;border-radius:8px;color:var(--q);--c1:#F4F4F6;--c2:#7DA7FF;--c3:#F0AE3C}
