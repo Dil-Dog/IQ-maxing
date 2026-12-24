@@ -8,7 +8,7 @@ html:not([data-skin="greek"]) .pdavg::before{content:"";position:absolute;z-inde
 html[data-theme="dark"]:not([data-skin="greek"]) .pdavg::before{background:radial-gradient(48% 15% at 51% 92%,#000,transparent),radial-gradient(50% 58% at 50% 46%,rgba(150,160,190,.26),transparent)}
 /* the race in one line under the headline, and once what the numbers are */
 html:root .lblead p>span{display:block;margin-top:1px;font-size:13px;line-height:18px;color:var(--muted)}
-html:root .lblead p:has(>b:first-child){font-size:15px;line-height:20px;color:var(--ink)}
+html:root .lblead p:has(>b){font-size:15px;line-height:20px;color:var(--ink)}
 /* everyone after the podium: slim lines, so that more of them stand on the first screen */
 html:not([data-skin="greek"]) .podbox~.tdrows{margin-top:0}html:root:not([data-skin="greek"]):not(#x) .podbox~.tdrows .tdp{min-height:54px}html:root:not([data-skin="greek"]) .podbox~.tdrows .lbdc.pwn{width:31px;height:40px;justify-self:center}
 html:root:not([data-skin="greek"]) .podbox~.tdrows .nm{gap:1px}html:root:not([data-skin="greek"]) .podbox~.tdrows .av{gap:1px}html:root:not([data-skin="greek"]) .podbox~.tdrows .av b{font-size:20px}

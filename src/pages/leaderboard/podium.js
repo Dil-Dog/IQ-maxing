@@ -3,8 +3,8 @@
    where you stand. Today's Six and every single game use it. A part of leaderboard.js, which lists it. The steps are drawn by podium-art.js.
      podium(three, on)  three = [{ rank, name, me, val, unit, avg }], best first; avg = val is an average place, said only to screen readers here, the line above the podium names it once; on = the name whose scores lie open under it (Today's Six only)
      lead(h, sub)       the line above
-     dayGap(list)       how close the race is, in words: "0.5 places behind Alex"
-     DAY_MEAN           what the numbers over the pawns are, said once
+     dayGap(list)       the race and what the numbers over the pawns are, in one line: "Alex averages place 1.3, you 1.8"; "" when there is no such pair
+     DAY_MEAN           what those numbers are, when dayGap has nothing to say
 */
 @include pages/leaderboard/podium-art.js
 @include pages/leaderboard/pawn-art.js
@@ -18,10 +18,10 @@
     return `<div class="pod${bare ? " bare" : ""}${three.some(p => p.avg) ? " pdavg" : ""}${three.some(p => p.unit) ? " units" : ""}">${art.svg}<ol>${three.map(li).join("")}</ol></div>`;
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
-  // the line under the headline while you stand on the podium: how far the next player up is, or the one behind you when you lead
+  // the line under the headline while you stand on the podium: the next player up and you, or the one behind you when you lead
   function dayGap(list) {
     const up = list.filter(p => p.done), i = up.findIndex(p => p.me), p = up[i]; if (i < 0 || i > 2 || up.length < 2 || up.some(x => x !== p && x.rank === p.rank)) return "";
-    const o = up[i ? i - 1 : 1]; return `<b>${Math.abs(p.apS - o.apS).toFixed(1)}</b> places ${i ? "behind" : "ahead of"} ${esc(o.name)}`;
+    const o = up[i ? i - 1 : 1]; return `${esc(o.name)} averages place <b>${o.apS}</b>, you <b>${p.apS}</b>`;
   }
   const DAY_MEAN = "<span>Average place, lower is better</span>";
   // your place in today's six, from the numbers on the page. Below the podium also how far the next player is
