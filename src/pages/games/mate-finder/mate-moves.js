@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Mate Finder, what lies in the case under the board. mateMoves(): a row of squares, light for your moves and dark for the answers; the piece that was played
    stands on its square with the name of the square it went to. An empty one says only "Move 2" or whose answer comes there, so it never tells more than "mate in 2" does.
-   mateRun(): the row of Puzzle Rush, which grows by one with every puzzle of this run. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
+   mateRun(): the row of Puzzle Rush, three large places: the last two puzzles of this run and the next one. mateLife(): one of the three lives. Listed by mate-finder.js. Looks: themes/lab/screens/mate-moves.css and mate-rush.css.
 */
 // puts the line at the top of the rail. show(played, n, now, bad): played = the moves so far as chess.js gives them, n = mate in how many,
 // now = the place that is waited for (or -1), bad = the place with a move that did not work (or -1), side = your color ("w" or "b")
@@ -17,14 +17,14 @@ function mateMoves(rail) {
     });
   };
 }
-// the row: show([true, false, ...]) = every puzzle of the run, solved or missed. A solved one is the mated king lying on green, a missed one a red place with an X. The newest are kept in view
+// the row: show([true, false, ...]) = every puzzle of the run, solved or missed. A solved one is the mated king lying on green, a missed one a red place with an X. When all three are full the oldest leaves
 function mateRun(rail) {
-  const el = document.createElement("div"); el.className = "mtrun"; el.setAttribute("role", "img"); rail.prepend(el); let was = 0;
-  el.innerHTML = "<u></u>".repeat(9); // the empty places of the row
+  const el = document.createElement("div"), king = `<svg viewBox="7 3 31 39" aria-hidden="true">${PSVG.wk}</svg>`, place = `<u>${king}</u>`; el.className = "mtrun"; el.setAttribute("role", "img"); rail.prepend(el); let was = 0;
+  el.innerHTML = place.repeat(3); // the empty places: a pale king lies where the next one will
   return log => {
     el.setAttribute("aria-label", `${log.filter(Boolean).length} solved, ${log.filter(x => !x).length} missed`);
     $$(".new", el).forEach(x => x.classList.remove("new"));
-    for (; was < log.length; was++) { const u = $("u", el); (u || el).insertAdjacentHTML(u ? "beforebegin" : "beforeend", `<i class="${log[was] ? "on" : "no"} new"><svg viewBox="7 3 31 39" aria-hidden="true">${PSVG.wk}</svg></i>`); (u || el.firstChild).remove(); }
+    for (; was < log.length; was++) { const u = $("u", el); u.insertAdjacentHTML("beforebegin", `<i class="${log[was] ? "on" : "no"} new">${king}</i>`); u.remove(); if (!$("u", el)) { el.firstChild.remove(); el.insertAdjacentHTML("beforeend", place); } }
   };
 }
 // a life: your king, white on the dark case and black on the pale page; lost, he lies down
