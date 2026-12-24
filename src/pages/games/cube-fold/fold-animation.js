@@ -85,10 +85,10 @@ function foldAnim(svg, cells, model, views, { pace = 1, marks = [], apart = fals
     const faces = P.map((f, i) => { const c = pr(f.ctr), u = pr(f.u), v = pr(f.v), n = pr(f.nrm); return { i, c, u, v, front: n[2] - c[2] < 0, dark: ((x, y) => Math.max(0, x) * 0.42 + Math.max(0, -x) * 0.2 + Math.max(0, y) * 0.06)((n[0] - c[0]) / sc, (n[1] - c[1]) / sc), depth: c[2], cs: f.cs.map(pr) }; }).sort((a, b) => b.depth - a.depth);
     layer.innerHTML = faces.map(f => {
       const poly = `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="cf ${f.front ? "n" : away && marks.includes(f.i) ? "bk out" : "bk"}"/>`;
-      if (!f.front && !(away && marks.includes(f.i))) return poly;
+      const seen = f.front || (away && marks.includes(f.i)) ? 1 : 1 - easeIO(Math.max(0, Math.min(1, tf * 2.5 - 1.5))); if (!seen) return poly;
       const m = [(f.u[0] - f.c[0]) / 50, (f.u[1] - f.c[1]) / 50, (f.v[0] - f.c[0]) / 50, (f.v[1] - f.c[1]) / 50, f.c[0], f.c[1]];
-      // the mark lies over the shade, so it keeps its own color on every side, as on the cubes below
-      return poly + `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/><g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})">${model[f.i].g.s}</g>` + (f.front ? "" : edge(f));
+      // a side seen from behind carries its mark too, so none swings past blank; it is gone when the cube closes, for the inside has no marks. The mark lies over the shade, so it keeps its own color on every side, as on the cubes below
+      return poly + `<path d="M${f.cs.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")}Z" class="shade" style="opacity:${f.front ? f.dark.toFixed(3) : 0}"/><g transform="matrix(${m.map(x => x.toFixed(3)).join(" ")})"${seen < 1 ? ` opacity="${seen.toFixed(2)}"` : ""}>${model[f.i].g.s}</g>` + (f.front ? "" : edge(f));
     }).join("") + faces.filter(f => f.front).map(edge).join(""); // the outlines last, whole, over every face
     if (el < TOTAL) requestAnimationFrame(frame);
   }
