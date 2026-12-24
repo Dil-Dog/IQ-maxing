@@ -1,10 +1,10 @@
 /* ABOUT THIS FILE
-   Settings > Color, Lab: the small picture of Today's red tile beside the dial (colorTile() in faceplates.js), in the color the knob points at (--dcol).
-   It has no arrow, so it doesn't look like a key. Listed by faceplates.css.
+   Settings > Color, Lab: the three pawns beside the dial (colorTile() in faceplates.js): you in front, in the color the knob points at (--dcol), two others in graphite behind.
+   No box round them, so they don't look like a key; the Lab theme picture under them turns its color at the same moment. Listed by faceplates.css.
 */
 .fp .crow .cn{flex:1}
-.fp .cn .ctile{--hero-acc:var(--dcol,var(--red));position:relative;box-sizing:border-box;display:grid;align-content:end;height:76px;margin-top:4px;padding:10px 12px;overflow:hidden;border-radius:var(--r);background:linear-gradient(transparent,rgba(0,0,0,.07)),var(--dcol,var(--red));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 color-mix(in srgb,var(--dcol,var(--red)) 70%,#000);color:#fff;transition:background-color .2s}
-.fp .cn .ctile i{position:absolute;left:12px;top:10px;font:600 13px/1 var(--f-body)}
-.fp .cn .ctile em{position:relative;z-index:1;font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase}
-.fp .cn .ctile .hart{position:absolute;right:-6px;top:-7px;width:104px;height:88px;overflow:visible}
-@media (max-width:359px){.fp .cn .ctile .hart{right:-30px}}
+.fp .cn .cpwn{--hero-acc:var(--dcol,var(--red));position:relative;display:block;width:158px;height:88px;margin-top:2px}
+.fp .cn .cpwn svg{position:absolute;bottom:0;left:41px;width:70px;height:88px;overflow:visible}
+.fp .cn .cpwn svg:nth-child(-n+2){left:0;bottom:10px;width:52px;height:66px}.fp .cn .cpwn svg:nth-child(2){left:102px}
+@media (max-width:359px){.fp .cn .cpwn{scale:.8;transform-origin:0 100%}}
+html[data-theme=dark] .fp .cn .cpwn svg{filter:drop-shadow(-.5px -.8px 0 rgba(214,224,250,.6))}

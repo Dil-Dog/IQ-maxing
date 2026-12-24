@@ -36,7 +36,7 @@
     seg.after(d);
     const ind = d.querySelector(".ind"), knob = d.querySelector(".knob"), ticks = [...d.querySelectorAll(".tick")];
     // where the knob points, the lit color and its name beside the dial
-    const show = i => { turn = near(i, turn); ind.style.transform = `rotate(${turn}deg)`; ticks.forEach((t, k) => t.setAttribute("aria-checked", String(k === i))); const b = document.querySelector("#sheet .cn b"); if (b) { b.textContent = AC[i][1]; b.style.color = i === saved() ? "" : AC[i][2]; b.parentNode.style.setProperty("--dcol", i === saved() ? "var(--red)" : AC[i][2]); } };
+    const show = i => { turn = near(i, turn); ind.style.transform = `rotate(${turn}deg)`; ticks.forEach((t, k) => t.setAttribute("aria-checked", String(k === i))); const b = document.querySelector("#sheet .cn b"); if (b) { b.textContent = AC[i][1]; b.style.color = i === saved() ? "" : AC[i][2]; b.closest(".fplate").style.setProperty("--dcol", i === saved() ? "var(--red)" : AC[i][2]); } };
     const was = mem.dial; if (was !== undefined && was !== cur && !RM.matches) settle(ind, "transform", `rotate(${near(was, turn)}deg)`, `rotate(${turn}deg)`); else ind.style.transform = `rotate(${turn}deg)`;
     mem.dial = cur;
     const pick = i => { show(i); cur = i; mem.dial = i; clearTimeout(mem.ft); if (i === saved()) return;

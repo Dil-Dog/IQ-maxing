@@ -28,8 +28,8 @@
 
   // evening reminder: the switch, with its one-line note under the label
   const remRow = rem => { const r = frow("Reminder", rem.querySelector(".hsw")), n = rem.querySelector(".remn"); if (n) r.firstElementChild.appendChild(n); r.classList.add("remf"); return r; };
-  // beside the dial: the red tile of Today as it looks right now, in the color the knob points at (hardware.js sets --dcol while it turns). Only a picture. The look: color-tile.css
-  const colorTile = () => { const { next, doneN, picks } = dayInfo(); return `<span class="ctile" aria-hidden="true"><i>${doneN < picks.length ? "Up next" : "Today"}</i><em>${next.name.replace(/ (?=\S+$)/, "<br>")}</em>${heroArt(next.id)}</span>`; };
+  // beside the dial: you among the others, as on the Leaderboard, in the color the knob points at (hardware.js sets --dcol while it turns). Only a picture; the Lab theme picture below shows Today in the same color. The look: color-tile.css
+  const colorTile = () => window.PawnArt ? `<span class="cpwn" aria-hidden="true">${PawnArt("", false)}${PawnArt("", false)}${PawnArt("", true)}</span>` : "";
   function build(sh) {
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;

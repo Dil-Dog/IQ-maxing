@@ -31,10 +31,10 @@ html[data-theme=dark]:not([data-skin=greek]) #sheet .fp .vol input{--slot:#0E0E1
 /* the seven colors: round caps with a side, a little lighter where the light falls; the chosen one stands in a dark ring */
 html:not([data-skin=greek]) .fp .hdial .tick i{width:26px;height:26px;background:linear-gradient(color-mix(in srgb,var(--c) 80%,#FFF),var(--c) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 color-mix(in srgb,var(--c) 58%,#000),0 4px 5px rgba(23,23,40,.28)}
 html:not([data-skin=greek]) .fp .hdial .tick[aria-checked=true] i{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2.500px var(--panel2),0 0 0 5px var(--ink)}
-/* the theme pictures: small screens in a thin frame; the one that is not made yet is a bay with the shape of a screen in it */
+/* the theme pictures: small screens in a thin frame; the one that is not made yet is a dark room with a covered thing in it */
 html:not([data-skin=greek]) .fp .pv:not(.soon){box-shadow:0 2px 0 #B9B9C4,0 6px 9px -2px rgba(23,23,40,.26)}
 html[data-theme=dark]:not([data-skin=greek]) .fp .pv:not(.soon){box-shadow:0 2px 0 #050507,0 6px 9px -2px rgba(0,0,0,.5)}
-html:not([data-skin=greek]) .fp .pv.soon{background:var(--well-bg);box-shadow:var(--well-sh)}
+html:not([data-skin=greek]) .fp .pv.soon{background:radial-gradient(75% 60% at 42% 36%,#565664,#2B2B33 70%,#1E1E24);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1.5px 0 var(--panel)}
 html:not([data-skin=greek]) .fp .pv.soon::after{display:none}
 html:not([data-skin=greek]) .fp .trow{padding-bottom:18px}
 /* backup and reset: gray keys */

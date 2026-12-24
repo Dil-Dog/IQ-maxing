@@ -1,9 +1,10 @@
 /* ABOUT THIS FILE
    A player on the Leaderboard: a solid game pawn with their first letter on its head, drawn with the podium's camera, lamp and materials (components/hero-art/solids.js),
    graphite for the others and the accent for you. It stands on the podium's steps and at the head of every row. Greek has its own flat one (pawn-flat.js). A part of podium.js.
-     pawn(letter, me)  the drawing
+     pawn(letter, me)  the drawing; Settings shows it beside the color dial (window.PawnArt)
 */
 @include pages/leaderboard/pawn-flat.js
+  window.PawnArt = (letter, me) => pawn(letter, me);
   const PAWNS = {}; // the body is the same for everyone, so each of the two is drawn once
   function pawn(letter, me) {
     const m = (me ? "a" : "g") + (heroFlat ? "s" : ""), mat = m[0];

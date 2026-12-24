@@ -5,14 +5,13 @@
 span.tp{display:block;background:var(--tpp) 50% 0/cover no-repeat}
 .tp.lab{--tpp:url("data:image/webp;base64,{{base64 assets/themes/lab-light.webp}}");--tpa:url("data:image/webp;base64,{{base64 assets/themes/lab-light-accent.webp}}")}
 html[data-theme=dark] .tp.lab{--tpp:url("data:image/webp;base64,{{base64 assets/themes/lab-dark.webp}}");--tpa:url("data:image/webp;base64,{{base64 assets/themes/lab-dark-accent.webp}}")}
-.tp.lab::before{content:"";display:block;width:100%;height:100%;background:var(--red);-webkit-mask:var(--tpa) 50% 0/cover no-repeat;mask:var(--tpa) 50% 0/cover no-repeat}
+.tp.lab::before{content:"";display:block;width:100%;height:100%;background:var(--dcol,var(--red));transition:background-color .2s;-webkit-mask:var(--tpa) 50% 0/cover no-repeat;mask:var(--tpa) 50% 0/cover no-repeat}
 html[data-skin=greek] .tp.lab::before{background:#E5242C}
 .tp.greek{--tpp:url("data:image/webp;base64,{{base64 assets/themes/greek-light.webp}}")}
 html[data-theme=dark] .tp.greek{--tpp:url("data:image/webp;base64,{{base64 assets/themes/greek-dark.webp}}")}
 /* not made yet: something under a cloth, lit from the upper left */
-.tp.soon{--c0:#B9B9C5;--c1:#8E8E9B;--c2:#6E6E7B;--f0:#3E3E4A;--f1:#7C7C89;--rim:#F2F2F6}
-html[data-theme=dark] .tp.soon{--c0:#7E7E8C;--c1:#565662;--c2:#3C3C46;--f0:#17171C;--f1:#4A4A55;--rim:#C9C9D3}
+.tp.soon{--c0:#C9CAD6;--c1:#8B8B98;--c2:#4E4E5A;--f0:#2C2C35;--f1:#73737F;--rim:#FFF}
 .tp.soon .c0{stop-color:var(--c0)}.tp.soon .c1{stop-color:var(--c1)}.tp.soon .c2{stop-color:var(--c2)}.tp.soon .f0{stop-color:var(--f0)}.tp.soon .f1{stop-color:var(--f1)}
-.tp.soon .cs{fill:#17171B;opacity:.2}.tp.soon .ch{fill:var(--c0);opacity:.8}.tp.soon .rim{fill:none;stroke:var(--rim);stroke-width:1.600;stroke-linecap:round}
-.tp.soon .pe{fill:#4B4B57}.tp.soon .pt{fill:#6B6B78}.tp.soon .fs{fill:#17171B;opacity:.16}
-html[data-theme=dark] .tp.soon .pe{fill:#26262D}html[data-theme=dark] .tp.soon .pt{fill:#3A3A44}html[data-theme=dark] .tp.soon .fs{fill:#000;opacity:.6}
+.tp.soon .cs{fill:#17171B;opacity:.2}.tp.soon .ch{fill:var(--c0);opacity:.8}.tp.soon .rim{fill:none;stroke:var(--rim);stroke-width:2;stroke-linecap:round}
+.tp.soon .pe{fill:#2F2F38}.tp.soon .pt{fill:#777784}.tp.soon .fs{fill:#000;opacity:.5}
+.tp.soon .rim2{fill:none;stroke:#AEB6CC;stroke-width:1.2;stroke-linecap:round}
