@@ -1,29 +1,18 @@
 /* ABOUT THIS FILE
-   Colors and lettering of the small theme pictures in Settings (theme-pictures.js). Listed by faceplates.css.
+   The small theme pictures in Settings (theme-pictures.js): which picture, in light and dark, and Lab's accent laid over its own. Listed by faceplates.css.
 */
 .fp .pv .tp{position:static;display:block;width:100%;height:100%;transform:none}
-.tp .t1{font-size:10px}.tp .t2{font-size:22px;letter-spacing:-1px}.tp .t3{font-size:6px}
-.tp :is(.wd,.ky,.ob){fill:none;stroke-width:1.8;stroke-linecap:round}
-.tp .wd{stroke:#fff;opacity:.62}
-.tp .cu{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
-.tp .hi{fill:#fff}
-/* not made yet: something under a cloth, its folds lit from above */
-.tp.soon .cl{fill:#8E8E9B}.tp.soon .cs{fill:#6B6B78}.tp.soon .ch{fill:#ACACB8}.tp.soon .pe{fill:#4B4B57}.tp.soon .pt{fill:#6B6B78}.tp.soon .fs{fill:#17171B;opacity:.16}
-html[data-theme=dark] .tp.soon .cl{fill:#565662}html[data-theme=dark] .tp.soon .cs{fill:#3A3A44}html[data-theme=dark] .tp.soon .ch{fill:#757583}html[data-theme=dark] .tp.soon .pe{fill:#26262D}html[data-theme=dark] .tp.soon .pt{fill:#3A3A44}html[data-theme=dark] .tp.soon .fs{fill:#000;opacity:.6}
-/* Lab */
-.tp.lab{--b:#F1F1F3;--i:#111114;--t:#17171B;--w:#FFF;--d:#8A8A93}
-html[data-theme=dark] .tp.lab{--b:#0E0E11;--i:#F4F4F6;--t:#2C2C33;--w:#1C1C21;--d:#8A8A93}
-.tp.lab text{font-family:var(--lab-wide,"Archivo",sans-serif);font-variation-settings:"wdth" 125;font-weight:900;fill:var(--i)}
-.tp.lab .bg{fill:var(--b)}.tp.lab .ti{fill:var(--t)}.tp.lab .ac{fill:var(--red)}.tp.lab .br{fill:var(--w)}
-.tp.lab .tb{fill:var(--d)}.tp.lab .pl{fill:var(--i)}.tp.lab .ob{stroke:var(--d);stroke-width:.6}.tp.lab .mo{fill:var(--b);stroke:var(--d);stroke-width:.7}
-.tp.lab .hk{fill:var(--i);stroke:var(--w);stroke-width:1.5}.tp.lab .hi{fill:var(--w)}
-html[data-skin=greek] .tp.lab .ac{fill:#E5242C}
-/* Greek: ruins under a blue sky, and six bright green tiles */
-.tp.greek{--b:#EEF3F7;--i:#1E2A36;--w:#FFF;--d:#55636F}
-html[data-theme=dark] .tp.greek{--b:#101A28;--i:#EEF3F7;--w:#1A2635;--d:#9DB0C2}
-.tp.greek text{font-family:"Cinzel",Georgia,serif;font-weight:800;fill:var(--i)}
-.tp.greek .t2{font-size:16px;letter-spacing:0;fill:#fff}
-.tp.greek .bg{fill:var(--b)}.tp.greek .br{fill:var(--w)}.tp.greek .tb{fill:var(--d)}
-.tp .sk{fill:#5E9CC8}.tp .m1{fill:#47789E}.tp .gr{fill:#7FA043}.tp .mb{fill:#F4EEDD}.tp .ms{fill:#D3C7A8}
-.tp .dn{fill:#DDD5C5}html[data-theme="dark"] .tp .dn{fill:#25364A}.tp .lr{fill:none;stroke:#4FA83A;stroke-width:1.800;stroke-linecap:round}.tp .mg{fill:#3C9A2E}.tp .mh{fill:#4FA93C}.tp .mf{fill:#2B6E20}.tp .bk{fill:#1F5FBF}
-.tp .ky{stroke:#fff;stroke-width:1.2;stroke-dasharray:1.4 1.4;stroke-linecap:butt;opacity:.55}
+span.tp{display:block;background:var(--tpp) 50% 0/cover no-repeat}
+.tp.lab{--tpp:url("data:image/webp;base64,{{base64 assets/themes/lab-light.webp}}");--tpa:url("data:image/webp;base64,{{base64 assets/themes/lab-light-accent.webp}}")}
+html[data-theme=dark] .tp.lab{--tpp:url("data:image/webp;base64,{{base64 assets/themes/lab-dark.webp}}");--tpa:url("data:image/webp;base64,{{base64 assets/themes/lab-dark-accent.webp}}")}
+.tp.lab::before{content:"";display:block;width:100%;height:100%;background:var(--red);-webkit-mask:var(--tpa) 50% 0/cover no-repeat;mask:var(--tpa) 50% 0/cover no-repeat}
+html[data-skin=greek] .tp.lab::before{background:#E5242C}
+.tp.greek{--tpp:url("data:image/webp;base64,{{base64 assets/themes/greek-light.webp}}")}
+html[data-theme=dark] .tp.greek{--tpp:url("data:image/webp;base64,{{base64 assets/themes/greek-dark.webp}}")}
+/* not made yet: something under a cloth, lit from the upper left */
+.tp.soon{--c0:#B9B9C5;--c1:#8E8E9B;--c2:#6E6E7B;--f0:#3E3E4A;--f1:#7C7C89;--rim:#F2F2F6}
+html[data-theme=dark] .tp.soon{--c0:#7E7E8C;--c1:#565662;--c2:#3C3C46;--f0:#17171C;--f1:#4A4A55;--rim:#C9C9D3}
+.tp.soon .c0{stop-color:var(--c0)}.tp.soon .c1{stop-color:var(--c1)}.tp.soon .c2{stop-color:var(--c2)}.tp.soon .f0{stop-color:var(--f0)}.tp.soon .f1{stop-color:var(--f1)}
+.tp.soon .cs{fill:#17171B;opacity:.2}.tp.soon .ch{fill:var(--c0);opacity:.8}.tp.soon .rim{fill:none;stroke:var(--rim);stroke-width:1.600;stroke-linecap:round}
+.tp.soon .pe{fill:#4B4B57}.tp.soon .pt{fill:#6B6B78}.tp.soon .fs{fill:#17171B;opacity:.16}
+html[data-theme=dark] .tp.soon .pe{fill:#26262D}html[data-theme=dark] .tp.soon .pt{fill:#3A3A44}html[data-theme=dark] .tp.soon .fs{fill:#000;opacity:.6}
