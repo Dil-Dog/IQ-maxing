@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link hangs open
-   until your answer drops into its socket. Odd one out: the five words hang from hooks and are the keys themselves; the odd one drops off, the four that belong link up.
+   Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
+   until your answer drops into its socket. Odd one out: the five words hang from hooks and are the keys themselves; the odd one falls off its hook, the four that belong stay up.
    Looks: themes/lab/screens/word-plates.css and word-rail.css. The link and the closing up: word-joins.js.
 */
 @include pages/games/word-logic/word-joins.js
@@ -45,16 +45,16 @@ G({
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); if (!ok) { good.classList.add("rvl"); if (odd) answerTab(good); answerTab(b, "Not quite", "bad"); } if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, "Not quite", "bad"); } if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
-      } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); if (!odd) FX.shake(b); }
-      if (odd) wlClose(vo, good); // the four close up on the rail, the odd one drops off
-      else { // the right cap leaves its key, drops into the socket, the link shuts over it, and a right pair rises as one
-        const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); FX.flyFrom(bl, good, 230);
-        const pair = vq.lastElementChild, shut = () => { $(".wlk.open", vq).classList.remove("open"); if (ok) pair.classList.add("up"); }; if (FX.ok()) ctx.t(shut, 180); else shut();
+      } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
+      if (odd) wlDrop(vo, good, ok ? null : b);
+      else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t); };
+        if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", cur.why + ".");
