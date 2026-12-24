@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
    Digit Span: remember the digits. While they show the keys are away (.spdeal) and the digit has the whole room; on your turn the keys come up.
+   After a wrong answer the wrong flaps turn to the right digit where they are, and what you typed hangs under each (themes/lab/screens/digit-told.css).
 */
 /* ---------- Digit Span ---------- */
 G({
@@ -13,7 +14,7 @@ G({
     stage.innerHTML = `<div class="status" id="ds"></div><div class="plate qbox"><div class="say" id="de"></div><div class="dig" id="dd"></div><div class="sppips" id="dn" aria-hidden="true"></div></div><form id="df" class="kform" autocomplete="off" hidden><input class="ans" id="da" inputmode="numeric" aria-label="Digits"><div class="kpad" id="dkp"></div><button class="btn pri">Check</button></form>`;
     const dd = $("#dd", stage), df = $("#df", stage), da = $("#da", stage), ds = $("#ds", stage), de = $("#de", stage), dn = $("#dn", stage); keypad(da, $("#dkp", stage), { max: 24 });
     // a cell for each digit asked for; what you type fills them
-    const cells = (s, cls = () => "") => `<div class="dcells" style="--n:${Math.max(len, s.length)}">${Array.from({ length: Math.max(len, s.length) }, (_, k) => `<i class="${(s[k] || " ") !== " " ? cls(k) || "f" : k === s.length ? "cur" : ""}">${s[k] || ""}</i>`).join("")}</div>`;
+    const cells = (s, cls = () => "", tag = () => "") => `<div class="dcells" style="--n:${Math.max(len, s.length)}">${Array.from({ length: Math.max(len, s.length) }, (_, k) => `<i class="${(s[k] || " ") !== " " ? cls(k) || "f" : k === s.length ? "cur" : ""}">${s[k] || ""}${k === s.length ? '<b class="spcar"></b>' : ""}${tag(k)}</i>`).join("")}</div>`;
     // the digit stands on a counter's flap: the top half of the plate falls and shows the new one. "" = a blank plate
     const flap = d => {
       const half = (c, x) => `<span class="${c}"><b>${x}</b></span>`; dd.innerHTML = `<div class="flap">${half("t", d)}${half("u", d)}${d && FX.ok() ? half("t leaf", "") + half("u leaf", "") : ""}<i class="spfloor"></i></div>`;
@@ -24,9 +25,9 @@ G({
     };
     // how many digits have shown, a lamp for each: the same row as Echo Grid's
     const pips = on => { dn.innerHTML = Array.from({ length: len }, (_, k) => `<i${k < on ? ' class="on"' : ""}></i>`).join(""); };
-    // a flap you fill turns like the big one: the dark half above falls out of the way, then the white one lies down over the dark half below
-    const turn = el => { if (!el || !FX.ok()) return; [0, 1].forEach(k => { const u = document.createElement("u"); el.appendChild(u); FX.a(u, [{ transform: "none" }, { transform: "scaleY(0)" }], { duration: 80, delay: k * 80, easing: k ? "ease-out" : "ease-in", fill: "both" }); }); ctx.t(() => $$("u", el).forEach(u => u.remove()), 175); };
-    let typed = 0; const show = typedInto(da, v => { if (playing || df.hidden) return; const t = v.replace(/\D/g, ""), more = t.length > typed; typed = t.length; dd.innerHTML = cells(t); if (more) turn($$(".dcells i", dd)[t.length - 1]); });
+    // a flap turns like the big one: the old half above falls out of the way, then the new one lies down over the old half below. cls: what it was (w: white, else dark)
+    const turn = (el, cls = "", wait = 0) => { if (!el || !FX.ok()) return; [0, 1].forEach(k => { const u = document.createElement("u"); u.className = cls; el.appendChild(u); FX.a(u, [{ transform: "none" }, { transform: "scaleY(0)" }], { duration: 80, delay: wait + k * 80, easing: k ? "ease-out" : "ease-in", fill: "both" }); }); ctx.t(() => $$("u", el).forEach(u => u.remove()), wait + 175); };
+    let typed = 0; const show = typedInto(da, v => { if (playing || df.hidden) return; const t = v.replace(/\D/g, ""), more = t.length > typed; typed = t.length; dd.innerHTML = cells(t); if (more) { const f = $$(".dcells i", dd); turn(f[t.length - 1], "w"); turn(f[t.length]); } });
     function round() {
       const me = ++run, at = (f, ms) => ctx.t(() => { if (me === run) f(); }, ms); playing = true; unseen = document.hidden; flap(""); sayAsk(de, "Remember the digits"); pips(0); // a restarted try drops the old timers
       cur = ""; for (let k = 0; k < len; k++) { let d; do d = rnd(0, 9); while (cur && +cur[cur.length - 1] === d); cur += d; }
@@ -40,11 +41,15 @@ G({
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
       SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : "Not quite", ok ? `Next: ${len + 1} digits` : lives > 1 ? `One more try at ${len} digits` : `That was the second try at ${len} digits`);
-      if (ok) { dd.innerHTML = cells(want, () => "y"); best = len; len++; lives = 2; } else lives--;
+      if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2; } else lives--;
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
-        dd.innerHTML = `<div class="twice${n > 5 ? " two" : ""}" style="--c:${n > 5 ? Math.ceil(n / 2) : n}"><small class="ok">It was</small>${cells(want.padEnd(n), () => "y")}<small class="no">You typed</small>${cells(you.padEnd(n, "·"), k => you[k] === want[k] ? "f" : "n")}</div>`;
-        const rows = $$(".dcells", dd); rows.forEach((row, ri) => $$("i", row).forEach((el, k) => FX.a(el, [{ transform: "perspective(300px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: ri * 120 + k * st, fill: "backwards" })));
+        const miss = k => you[k] !== want[k];
+        dd.innerHTML = cells(want.padEnd(n), k => miss(k) ? "y" : "f", k => `<b class="sptag${miss(k) ? " n" : ""}">${you[k] || "–"}</b>`); $(".dcells", dd).classList.add("sptold");
+        const f = $$(".dcells i", dd), low = f.find(el => el.offsetTop === f[n - 1].offsetTop); // the first flap of the last row
+        f[0].insertAdjacentHTML("beforeend", "<small>It was</small>"); low.insertAdjacentHTML("beforeend", '<small class="u">You typed</small>');
+        // one after the other: the tag comes down out of the flap and, where it was wrong, the flap turns to the right digit
+        f.forEach((el, k) => { if (miss(k)) turn(el, "w", k * st); FX.a($(".sptag", el), [{ transform: "translateY(-60%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: k * st, easing: "cubic-bezier(.3,.7,.3,1.2)", fill: "backwards" }); });
         extra = n * st + 1500; }
       if (lives <= 0) { ctx.t(() => ctx.done(best, `Missed both tries at ${len} digits`), 1200 + extra); return; }
       ctx.t(round, 1300 + extra);

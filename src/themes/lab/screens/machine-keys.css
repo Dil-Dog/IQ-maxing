@@ -1,13 +1,13 @@
 /* ABOUT THIS FILE
-   The lower half of the three machines: the keys of Quick Math, Symbol Code and Number Hunt seated in the tray of key-tray.css, in the
+   The lower half of the machines: the keys of Symbol Code and Number Hunt seated in the tray of key-tray.css, in the
    metal of the display above it (aluminium, graphite). The caps stand close together, a thin line of tray between them. Lab look, phones.
-   Listed by machine-body.css, which has the upper halves.
+   Quick Math: math-machine.css. Listed by machine-body.css, which has the upper halves.
 */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.keytray:is(.kform,.cpad,.sch):not(:has(input)){margin-top:-12px;border-radius:0 0 var(--r) var(--r);--kg:6px}
 /* the metal of the body goes round the keys too */
-html:not([data-skin="greek"]) .stage>.keytray.sch,html:not([data-skin="greek"]) .stage:has(>.mbox)>.keytray{--tray-bg:linear-gradient(#A6A6B2,#B4B4BF 26px);--tray-sh:inset 0 0 0 4px #CBCBD4,inset 0 0 0 5px #8E8E9A,inset 0 9px 6px -3px rgba(23,23,40,.34),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 14px 14px -6px rgba(23,23,40,.34)}
-html[data-theme="dark"]:not([data-skin="greek"]) .stage>.keytray.sch,html[data-theme="dark"]:not([data-skin="greek"]) .stage:has(>.mbox)>.keytray{--tray-bg:linear-gradient(#08080A,#121216 26px);--tray-sh:inset 0 0 0 4px #3A3A43,inset 0 0 0 5px #000,inset 0 9px 6px -3px #000,0 5px 0 #1D1D22,0 6px 0 #000}
+html:not([data-skin="greek"]) .stage>.keytray.sch{--tray-bg:linear-gradient(#A6A6B2,#B4B4BF 26px);--tray-sh:inset 0 0 0 4px #CBCBD4,inset 0 0 0 5px #8E8E9A,inset 0 9px 6px -3px rgba(23,23,40,.34),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 14px 14px -6px rgba(23,23,40,.34)}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage>.keytray.sch{--tray-bg:linear-gradient(#08080A,#121216 26px);--tray-sh:inset 0 0 0 4px #3A3A43,inset 0 0 0 5px #000,inset 0 9px 6px -3px #000,0 5px 0 #1D1D22,0 6px 0 #000}
 html:not([data-skin="greek"]) .stage>.keytray.cpad{--tray-bg:linear-gradient(#09090B,#141418 26px);--tray-sh:inset 0 0 0 4px #27272D,inset 0 0 0 5px #000,inset 0 9px 6px -3px #000,0 5px 0 #0E0E11,0 6px 0 #000,0 14px 14px -6px rgba(23,23,40,.4)}
 /* sizes: the tray takes the room below the keys, so they stay as large as they were */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.cpad.keytray{gap:10px 6px!important;width:auto!important;margin:-12px -8px -10px!important;max-height:none}

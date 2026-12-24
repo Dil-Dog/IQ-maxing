@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Quick Math.
+   Quick Math: a calculating machine with two drums. The upper one shows the sum, the lower one what you type. A right answer turns both on,
+   like a counter. Greek: a wax tablet, the solved sums on clay cards. Lab's looks: themes/lab/screens/math-drum.css and math-machine.css.
 */
 /* ---------- Quick Math ---------- */
 G({
@@ -9,11 +10,18 @@ G({
   fmt: s => s + " pts", statLabel: "Best score",
   mount(stage, ctx) {
     let got = 0, left = 60, cur, solved = 0, mWait = false;
-    stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox ontray"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp"></div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div></div><div class="mtrail" id="mr" aria-hidden="true"></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kform keytray"><div class="kpad" id="mkp"></div><div class="row"><button class="btn" id="mk">Skip</button></div></div>`;
+    const greek = document.documentElement.dataset.skin === "greek", GRIPS = greek ? "" : `<i class="qmgrip"><u></u></i><i class="qmgrip r"><u></u></i>`;
+    stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox ontray"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp">${GRIPS}</div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div>${GRIPS}</div><div class="mtrail" id="mr" aria-hidden="true"></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kform keytray"><div class="kpad" id="mkp"></div><div class="row"><button class="btn" id="mk">Skip</button></div></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage)), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // on a low phone the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
+    // Lab: a face leaves the answer drum over the top (green: your right answer; red: a wrong one), the empty one is already behind it. Typing takes it away at once
+    const turn = (v, cls) => {
+      if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface " + cls; lock.innerHTML = `<u>${v}</u>`; mv.parentNode.appendChild(lock);
+      const l = lock, off = () => l.remove(), ok = cls === "ok", o = { duration: ok ? 290 : 170, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: ok ? .42 : 0 }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
+      $$(".qmgrip>u", mv.parentNode).forEach(g => FX.a(g, [{ transform: "none" }, { transform: "none", offset: ok ? .42 : 0 }, { transform: "translateY(-30px)" }], o));
+    };
+    // Greek, on a low phone: the sum you got right, whole and true, stands in the window for a blink, while the next sum is already up
     let lock; const locked = v => { if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot lock"; lock.textContent = v; mv.parentNode.appendChild(lock); const l = lock, off = () => l.remove(); l.animate([{ transform: "translateY(-6px)", opacity: 1 }, { transform: "none", opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 0 }], { duration: 290 }).finished.then(off, off); };
-    // on a tall phone the solved sum leaves the window as one green card, drops into the slot at the foot of the panel, sinks with a click and
+    // Greek, on a tall phone: the solved sum leaves the window as one green card, drops into the slot at the foot of the panel, sinks with a click and
     // pushes the older ones along; the window lights green for that moment
     const mr = $("#mr", stage), trail = v => {
       const c = document.createElement("i"); c.innerHTML = QMARK.ok + v; mr.prepend(c); if (!mr.offsetHeight) return false;
@@ -23,10 +31,11 @@ G({
     // the sum stands on one drum of three rings. It turns to the next sum: the old one goes over the top, the new one comes up from below, ring after ring.
     // You can type at once: the turn never holds anything up
     const roll = (...v) => {
-      const old = [...mp.children].filter(el => !el.classList.contains("mpast"));
-      mp.innerHTML = v.map((x, k) => k === 1 ? `<em>${x}</em>` : `<span>${x}</span>`).join(""); if (!FX.ok() || !old.length) return;
+      const old = [...mp.children].filter(el => !el.matches(".mpast,.qmgrip")), grips = $$(".qmgrip", mp);
+      mp.innerHTML = v.map((x, k) => k === 1 ? `<em>${x}</em>` : `<span>${x}</span>`).join(""); mp.append(...grips); if (!FX.ok() || !old.length) return;
       const t = k => ({ duration: 150, delay: k * 15, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
-      [...mp.children].forEach((el, k) => {
+      grips.forEach(g => FX.a(g.firstChild, [{ transform: "none" }, { transform: "translateY(-30px)" }], t(0)));
+      [...mp.children].slice(0, 3).forEach((el, k) => {
         FX.a(el, [{ transform: "translateY(104%)" }, { transform: "none" }], t(k)); if (!old[k]) return;
         const o = old[k]; o.classList.add("mpast"); o.setAttribute("aria-hidden", "true"); o.getAnimations().forEach(x => x.cancel()); mp.append(o); const off = () => o.remove(), a = FX.a(o, [{ transform: "none" }, { transform: "translateY(-104%)" }], t(k)); a && a.finished ? a.finished.then(off, off) : off();
       });
@@ -41,9 +50,10 @@ G({
       cur = { t: `${a} ${op} ${b}`, ans }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
-      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
+      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans, "ok"); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} pts</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
-        mv.className = "aslot shown"; mv.innerHTML = `<b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */ sayVerdict(mq, false, `It is ${cur.ans}, not ${ma.value.replace(/\D/g, "")}`); FX.a($(".mans", mv), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
+        mv.className = "aslot shown"; mv.innerHTML = `<b class="mans">${cur.ans}</b>`; /* told, not earned: a green outline, no tick */ const said = ma.value.replace(/\D/g, ""); sayVerdict(mq, false, `It is ${cur.ans}, not ${said}`);
+        if (!greek) { turn(said, "no"); FX.a($(".mans", mv), [{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 170, easing: "cubic-bezier(.4,0,.3,1)" }); } else FX.a($(".mans", mv), [{ transform: "translateX(-10px) scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" });
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
     };
     $("#mk", stage).onclick = () => { if (mWait) return; SFX.p("math.skip"); combo.miss(); make(); };

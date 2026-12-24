@@ -31,4 +31,4 @@ html[data-skin="greek"]:not(#x):not(#y) .combo.m1 u{background:#33302F}html[data
 html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z):not(#w) .gwrap .gbar :is(.back,.ghelp){background:#3A3632!important}
 html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z):not(#w) .gwrap .modes{--c-tile:#4A4640}
 html[data-skin="greek"]:not(#x) .mtrail i:not(:first-child){background:#4A2A1D}
-html[data-skin="greek"]:not(#x) .dcells i:not(.f,.y,.n){background:linear-gradient(#4A2C20 49.5%,#3C2219 50%)}
+html[data-skin="greek"]:not(#x) .dcells i:not(.f,.y,.n,.cur){background:linear-gradient(#4A2C20 49.5%,#3C2219 50%)}

@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Speed games in the Lab look: each is a small machine. Everything that moves stays inside its body.
-   Quick Math: an aluminium body. Symbol Code: a graphite body, a belt running in it.
+   Quick Math: math-drum.css and math-machine.css. Symbol Code: a graphite body, a belt running in it.
    Number Hunt: a tally counter, its drum behind a window, the axle ending in a knob on either side. Ink's glass is in ink-word.css.
    Greek has its own materials (themes/greek/play-vase.css). Listed by number-rail.css.
 */
@@ -8,18 +8,16 @@ html:not([data-skin="greek"]){--mc-alu:linear-gradient(#E9E9ED,#CDCDD5 60%,#C0C0
 --mc-gra:linear-gradient(#3C3C45,#27272D 60%,#212126);--mc-gra-sh:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #0E0E11,0 6px 0 #000,0 12px 14px rgba(23,23,40,.3);--mc-cut:#111114;--mc-cut-sh:inset 0 4px 5px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.75)}
 html[data-theme="dark"]:not([data-skin="greek"]){--mc-alu:linear-gradient(#55555F,#3B3B44 60%,#33333B);--mc-alu-sh:inset 0 1px 0 rgba(255,255,255,.42),0 5px 0 #1D1D22,0 6px 0 #000,0 12px 14px rgba(0,0,0,.6);--mc-ink:#F4F4F6;--mc-soft:#C9C9D2;
 --mc-gra:linear-gradient(#2F2F37,#1F1F25 60%,#1A1A1F);--mc-gra-sh:inset 0 1px 0 rgba(255,255,255,.34),0 5px 0 #08080A,0 6px 0 #000,0 12px 14px rgba(0,0,0,.6);--mc-cut:#050507;--mc-cut-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.2)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .mbox{background:var(--mc-alu)!important;box-shadow:var(--mc-alu-sh)!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .cboard{background:var(--mc-gra)!important;box-shadow:var(--mc-gra-sh)!important}
 /* ---- Quick Math: words engraved in the metal ---- */
 html:not([data-skin="greek"]) .mbox{--sx:0px;--sy:0px;margin-bottom:6px!important}
 html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}html:not([data-skin="greek"]) .mbox>.say{background:none;box-shadow:none;color:var(--mc-ink)!important}
 html:not([data-skin="greek"]) .mbox>.sum>em{color:var(--mc-ink)}
-/* where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
+/* Greek: where the solved sums go: a slot at the foot of the panel. It opens with the first right answer, together with the next sum; until then
    its room belongs to the numbers. The newest lands on the right, in green; older ones move left, and one that does not fit whole is not shown */
 .mtrail{display:none}
 @media (max-width:699px) and (min-height:741px){
-html .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:14px 6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:var(--mc-cut);box-shadow:var(--mc-cut-sh)}
-html[data-skin="greek"] .mbox>.mtrail:not(:empty){background:rgba(255,255,255,.1);box-shadow:none}
+html[data-skin="greek"] .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-reverse wrap;align-content:flex-start;flex:0 0 42px;box-sizing:border-box;gap:14px 6px;overflow:hidden;padding:5px;border-radius:var(--r-in);background:rgba(255,255,255,.1)}
 .mtrail i{flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;background:linear-gradient(#46464F,#383841);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 0 #1F1F24;color:#E4E4EA;font:700 15px/28px var(--f-body);font-variation-settings:normal;letter-spacing:0;white-space:nowrap}
 .mtrail i svg{width:11px;height:11px;color:#4AD494}.mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230;color:#FFF}.mtrail i:first-child svg{color:#FFF}
 html[data-skin="greek"] .mtrail i{background:#4A5C6E;box-shadow:0 4px 0 #2E1910;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}

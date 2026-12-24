@@ -18,9 +18,10 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.le
 /* Digit Span: the flap turns on a bronze axle with two turned knobs */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap::before{left:-16px;right:-16px;border-radius:5px;background:linear-gradient(90deg,#74542A 0 3px,transparent 3px calc(100% - 3px),#74542A calc(100% - 3px)),linear-gradient(#E6C48B 0 3px,#B4884C 3px 62%,#8C6634 62%);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .flap>.u{box-shadow:0 5px 0 #A99F8A,0 8px 0 rgba(0,0,0,.22)}
-/* the digits it was: marble flaps in the green line of a shown answer; the ones you typed are red clay */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .twice small.ok+.dcells i.y{background:linear-gradient(#F6F2E9 49.5%,#EAE3D4 50%);box-shadow:inset 0 2px 0 #FFFEFA,0 0 0 3px #4FA83A,0 6px 0 #2C7322}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .twice small.ok+.dcells i.y::after{background:#9C917B}
+/* the digits it was: marble flaps in the green line of a shown answer; under each a tile of dark clay with the digit you typed */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .sptold i.y{background:linear-gradient(#F6F2E9 49.5%,#EAE3D4 50%);box-shadow:inset 0 2px 0 #FFFEFA,0 0 0 3px #4FA83A,0 6px 0 #2C7322}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .sptold i.y::after{background:#9C917B}
+html[data-skin="greek"] .sptold small.u{padding:1px 8px;margin-left:-2px;border-radius:6px;background:#2A1840;color:#FFF}html[data-skin="greek"] .sptag.sptag{background:linear-gradient(#4A2C20 49.5%,#3C2219 50%);box-shadow:0 4px 0 #22120C;color:#F1E6D6}html[data-skin="greek"] .sptag.sptag.n{color:#FFA693;box-shadow:inset 0 0 0 2px #FF8A72,0 4px 0 #22120C}html[data-skin="greek"] .sptag.sptag::before{background:linear-gradient(90deg,#D9B277 5px,transparent 5px calc(100% - 5px),#D9B277 0)}
 /* N-Back: the bronze rim goes on round the instruction when that stands under the squares as a strip of its own (one housing, .nbx, needs no help) */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay~.pgrid{box-shadow:inset 2px 0 0 var(--brz),inset -2px 0 0 var(--brz)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.gsay{box-shadow:var(--disp-low)!important}
