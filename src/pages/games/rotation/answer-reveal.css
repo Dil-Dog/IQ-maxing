@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Rotation: how the right answer is revealed. And the name plate (.rtag) on an answer key: "Answer" on the right one when you did not find it, in Rotation
-   also what was wrong with your pick. Put there by answerTab() (question-box.js). Here it hangs on the key's lower edge, as in Word Logic, whose keys are low;
-   on the picture keys of Matrix, Rotation and Cube Fold it lies inside the key, along its foot (themes/lab/screens/answer-keys.css).
+   also what was wrong with your pick. Put there by answerTab() (question-box.js). It lies inside the key,
+   along its foot: themes/lab/screens/answer-keys.css for the picture keys, answer-plate.css for Word Logic.
 */
 /* ===== Rotation: answer reveal ===== */
 .rtgt{position:relative}

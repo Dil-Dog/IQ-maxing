@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
-   Unscramble's letters and their light. On the bench: solid black letters with a side you can see (pale ones by night); a letter that went up leaves its
+   Unscramble's letters. On the bench: solid black letters with a side you can see (pale ones by night); a letter that went up leaves its
    print. On the sign: the same letter lit white; the whole word green when it is right, red when it is not. A letter that Hint gave, and a word you
    skipped, are outlines: shown, not earned. pages/games/unscramble.js sets data-is on .sign (win, bad, skip); --w and --x (the cut) come from
-   sign-letters.js. Light changes by opacity only. Both looks. A part of sign.css, which lists it.
+   sign-letters.js. Both looks. A part of sign.css, which lists it.
 */
 .sign{--l1:#5E5E6A;--l2:#2E2E36;--l3:#1B1B20;--ls:#0A0A0C;--ls2:#000;--lt:#777784;--cast:rgba(23,23,40,.36);--print:#DBDBE1;--print-lo:#B4B4C0;--print-hi:#FFF;
 --on1:#FFF;--on2:#B9B9C6;--on3:#7C7C8A;--on4:#3C3C46;--halo:rgba(255,255,255,.42);--bl:.166em}
@@ -21,21 +21,13 @@ text-shadow:0 -1px 0 var(--lt),calc(var(--s)*1px) 1px 0 var(--ls),calc(var(--s)*
 .sign[data-is="win"]{--on1:#58EBA5;--on2:#2BAE70;--on3:#17784A;--on4:#0B4A2D;--halo:rgba(47,235,145,.55)}
 .sign[data-is="bad"]{--on1:#FF5B60;--on2:#A51A20;--on3:#7A1015;--on4:#4A090C;--halo:rgba(255,74,79,.42)}
 .sign[data-is="skip"]{--on1:#2FBF7A}
-/* the light on the wall: white as far as the word has come; green over the whole sign, and down on the bench */
-.sign-glow,.sign-wall::before,.sign-bench::after{pointer-events:none;transition:opacity .16s}
-.sign-glow,.sign-wall::before{content:"";position:absolute;z-index:-1;inset:auto -10% calc(var(--lg) + var(--bm) + var(--F)*.35 - var(--gh)/2);--gh:calc(var(--F) + 90px);height:var(--gh);background:radial-gradient(closest-side,rgba(var(--glow-c),.24),rgba(var(--glow-c),.1) 55%,rgba(var(--glow-c),0))}
-.sign-glow{opacity:var(--on,0);transform:scaleX(var(--lit,0));transform-origin:9% 50%;transition:opacity .16s,transform .16s}
-.sign-wall::before{--gh:calc(var(--F)*2.6);--glow-c:var(--win-c,47,215,130);opacity:0;background:radial-gradient(closest-side,rgba(var(--glow-c),.5),rgba(var(--glow-c),.2) 55%,rgba(var(--glow-c),0))}
-.sign-bench::after{content:"";position:absolute;inset:0 0 auto;height:min(60%,190px);opacity:0;background:linear-gradient(rgba(var(--spill,31,170,105),.5),rgba(var(--spill,31,170,105),.16) 45%,rgba(var(--spill,31,170,105),0))}
-.sign[data-is="win"] .sign-wall::before,.sign[data-is="win"] .sign-bench::after{opacity:1}
-.sign:is([data-is="win"],[data-is="bad"],[data-is="skip"]) .sign-glow{opacity:0}
 /* the commit key agrees */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .sign[data-is="win"] #un{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='white' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l7 7L23 4'/%3E%3C/svg%3E") center/26px no-repeat,linear-gradient(#1F9E61,#0E7143)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #0A5230!important;color:transparent!important}
 /* a wrong word: there is nothing to enter until a letter comes down */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .sign[data-is="bad"] #un{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:var(--rest-ink)!important}
 /* a full word: Enter is the one thing to do now */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage .sign-keys>.btn.pri:not(:disabled){--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
-@media (prefers-reduced-motion:reduce){.sign-glow,.sign-wall::before,.sign-bench::after,.sign-loose b{transition:none}}
+@media (prefers-reduced-motion:reduce){.sign-loose b{transition:none}}
 /* the how-to picture: the same scene, small (components/manual/examples-words.js) */
-.mex .hsign{--b1:#EDEDF1;--f1:#2A2A31;--f2:#000;--n1:#58EBA5;--n2:#17784A;--p1:#33333C;--p2:#5C5C68}
+.mex .hsign{--b1:#EDEDF1;--f1:#2A2A31;--f2:#000;--n1:#58EBA5;--n2:#17784A;--p1:#0C0C0F;--p2:#4B4B56}
 .mex .hsign text{font-variation-settings:"wdth" 88}.mex .hsign .b{fill:var(--b1)}.mex .hsign .p{fill:none;stroke:var(--p1);stroke-width:4}.mex .hsign .m{fill:var(--p2)}.mex .hsign .f1{fill:var(--f1)}.mex .hsign .f2{fill:var(--f2)}.mex .hsign .n1{fill:var(--n1)}.mex .hsign .n2{fill:var(--n2)}
