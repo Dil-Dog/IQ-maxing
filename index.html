@@ -15180,19 +15180,20 @@ html body .stage .cpad{flex:none}
   }
   // each player stands on their step as a pawn with their first letter
   const first = name => esc((Array.from(name)[0] || "?").toUpperCase());
-  const PD_H = { 1: 90, 2: 63, 3: 41 }; // players who tie stand on steps of the same height; a step nobody has reached yet stays low
+  const PD_H = n => (heroFlat ? [90, 63, 41] : [104, 60, 38])[Math.min(3, n) - 1]; // players who tie stand on steps of the same height; a step nobody has reached yet stays low
   function podium(three, on) {
-    const bare = !three.length, art = podiumArt([0, 1, 2].map(i => { const p = three[i]; return { h: bare ? PD_H[i + 1] : p ? PD_H[Math.min(3, p.rank)] : 24, n: p ? p.rank : i + 1, me: p && p.me, low: !p && !bare, bare }; }));
+    const bare = !three.length, art = podiumArt([0, 1, 2].map(i => { const p = three[i]; return { h: bare ? PD_H(i + 1) : p ? PD_H(p.rank) : 24, n: p ? p.rank : i + 1, me: p && p.me, low: !p && !bare, bare }; }));
     const li = (p, i) => { const a = art.at[i]; return `<li class="ph${p.rank} pc${i}${p.me ? " me" : ""}" data-rk="${p.rank}" style="--i:${i};left:${a.x}%;bottom:${a.y}%;--fx:${a.fx};--fy:${a.fy};--ph:${a.h};--m:matrix(${a.m},0,0)">${`<${on == null ? "div" : `button type="button" aria-pressed="${p.name === on}" data-step="${esc(p.name)}"`} class="pds" aria-label="${ord(p.rank)}, ${esc(p.name)}${p.me ? ", you" : ""}, ${p.avg ? "average place " : ""}${esc(p.val)}${p.unit ? " " + esc(p.unit) : ""}">
         <span class="pdn">${p.me ? "You" : esc(p.name)}</span><span class="pdv">${esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span><span class="pdc pwn" aria-hidden="true">${pawn(first(p.name), p.me)}</span><span class="pdb"><b class="rk">${p.rank}</b></span></${on == null ? "div" : "button"}>`}</li>`; };
     return `<div class="pod${bare ? " bare" : ""}${three.some(p => p.avg) ? " pdavg" : ""}${three.some(p => p.unit) ? " units" : ""}">${art.svg}<ol>${three.map(li).join("")}${podiumGap(three, art.at)}</ol></div>`;
   }
-  // average places only (Lab): a thin bracket from a player's name up to the first one's, with how far apart their averages are: yours, or the second's when you lead
+  // average places only (Lab): how far the first is, measured on the podium itself: a line from the top of a player's pawn to the top of the first one's, with "0.5 behind" beside it in the
+  // free place between the two pawns: yours, or the second's when you lead. An average of two digits before the point (10.3) needs that place, then the headline alone says it
   function podiumGap(three, at) {
-    const p = three.find(x => x.me && x.rank > 1) || three[1]; if (heroFlat || !p || !p.avg || p.rank < 2) return "";
+    const p = three.find(x => x.me && x.rank > 1) || three[1]; if (heroFlat || !p || !p.avg || p.rank < 2 || p.val >= 10) return "";
     const gap = (p.val - three[0].val).toFixed(1); if (!(gap > 0)) return "";
-    const a = at[0], b = at[three.indexOf(p)], name = three[0].me ? "You" : three[0].name, half = Math.min(60, name.length * 4.6) + 8; // half the first name's width, so the line ends beside it
-    return `<li class="pdgap${b.x > a.x ? " r" : ""}${half > 44 ? " long" : ""}" aria-hidden="true" style="left:calc(${Math.min(a.x, b.x)}% + ${b.x > a.x ? half : 0}px);width:calc(${Math.abs(a.x - b.x).toFixed(1)}% - ${half}px);bottom:calc(${b.y}% + 119px);height:calc(${(a.y - b.y).toFixed(1)}% - 13px)"><b>${gap}</b></li>`;
+    const a = at[0], b = at[three.indexOf(p)];
+    return `<li class="pdgap${b.x > a.x ? " r" : ""}" aria-hidden="true" style="left:${Math.min(a.x, b.x)}%;width:${Math.abs(a.x - b.x).toFixed(1)}%;bottom:calc(${b.y}% + 63px);height:${(a.y - b.y).toFixed(1)}%"><span><b>${gap}</b>behind</span></li>`;
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
   // what the numbers under the names are, in the same words as for a single game
@@ -18724,17 +18725,20 @@ html:root .pod+.lbrows{margin-top:12px}
 /* the podium comes up from the floor, then the players land on it: third, second, first */
 @keyframes podup{from{transform:translateY(20px);opacity:0}}@keyframes podon{from{transform:translateY(-14px);opacity:0}}
 @media (prefers-reduced-motion:no-preference){html:root .podart{animation:podup .24s cubic-bezier(.2,.8,.3,1) backwards}html:root .pod li{animation:podon .2s cubic-bezier(.3,.7,.4,1) calc(.12s + (2 - var(--i))*70ms) backwards}}
-html:not([data-skin="greek"]) .podbox .pod.pdavg{--room:109px}html[data-skin="greek"]:not(#x):not(#y) .pod.pdavg.pdavg{--room:98px}
+html:not([data-skin="greek"]) .podbox .pod.pdavg{--room:104px}html[data-skin="greek"]:not(#x):not(#y) .pod.pdavg.pdavg{--room:98px}
 /* light and floor (Lab) */
 html:not([data-skin="greek"]) .pdavg::before{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;top:-8px;bottom:-6px;background:radial-gradient(46% 14% at 51% 93%,rgba(23,23,40,.34),transparent),radial-gradient(50% 58% at 50% 46%,#FFF 10%,rgba(255,255,255,0));pointer-events:none}
 html[data-theme="dark"]:not([data-skin="greek"]) .pdavg::before{background:radial-gradient(48% 15% at 51% 92%,#000,transparent),radial-gradient(50% 58% at 50% 46%,rgba(150,160,190,.26),transparent)}
-/* how far the first is: a bracket from your name up to theirs, the difference on it */
-html:root .pod li.pdgap{margin:0;box-sizing:border-box;border:solid var(--ink);border-width:1.5px 0 0 1.5px;border-top-left-radius:4px}html:root .pod li.pdgap.r{border-width:1.5px 1.5px 0 0;border-radius:0 4px 0 0}
-html:root .pdgap b{position:absolute;left:0;right:0;bottom:calc(100% + 4px);text-align:center;font:700 13px/14px var(--f-body);font-feature-settings:"tnum";color:var(--ink)}
+/* how far the first is: from the top of your pawn a level line, up beside the first one's head, and over to its top; the difference stands in the corner. To the third step on the right it goes over first and then down, clear of the high step */
+html:root .pod li.pdgap{margin:0}html:root .pdgap::before,html:root .pdgap::after{content:"";position:absolute;border:solid var(--ink);border-width:0}
+html:root .pdgap::before{inset:0 25px -1px 0;border-width:0 1.5px 1.5px 0;border-bottom-right-radius:4px}html:root .pdgap::after{right:0;top:0;width:25px;border-top-width:1.5px}
+html:root .pdgap.r::before{inset:0 28px -1px 0;border-width:1.5px 1.5px 0 0;border-radius:0 4px 0 0}html:root .pdgap.r::after{top:auto;bottom:-1px;width:28px}
+html:root .pdgap span{position:absolute;right:31px;bottom:4px;text-align:right;font:400 13px/14px var(--f-body);color:var(--ink)}html:root .pdgap.r span{right:34px;bottom:auto;top:4px}
+html:root .pdgap b{display:block;font-size:15px;line-height:16px;font-weight:700;font-feature-settings:"tnum"}
 /* in the list the average stands under its number */
 html:root .tdp .av{display:grid;justify-items:end;gap:3px}
-/* the six places: read after the key; a first place is the largest */
-html:root .podbox .tds b{font-size:19px;line-height:20px}html:root .podbox .tds b small{font-size:13px;line-height:13px;vertical-align:4px}html:root .podbox .tds b.win{font-size:23px}
+/* the six places: all six as easy to read */
+html:root .podbox .tds b{font-size:21px;line-height:22px}html:root .podbox .tds b small{font-size:13px;line-height:13px;vertical-align:5px}
 /* the key and the tab of the game it is about: one white cap */
 html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep{--ink:#17171B;--muted:#4B4B56;background:linear-gradient(#FFF,#F1F1F4);box-shadow:0 3px 0 #A9A9B5}
 html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep:active{box-shadow:0 1px 0 #A9A9B5}
@@ -18743,7 +18747,7 @@ html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch{--ink:
 html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch::after{background:#FFF}
 html:root:not([data-skin="greek"]) .podbox .tds .catch .gart::before{content:none}html:root:not([data-skin="greek"]) .podbox .tds .catch .gart .hart{filter:none}
 /* a short phone: a smaller podium, so the key under it is not pushed behind the tab bar */
-@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox .pod.pdavg{width:72%;margin-top:4px}html:root .pod li.pdgap.long{display:none}}
+@media (max-height:700px){html:root:not([data-skin="greek"]) .podbox .pod.pdavg{width:72%;margin-top:4px}html:root .pod li.pdgap{display:none}}
 /* today's six: the podium and its base, then a row for everyone else, which folds that player's six out */
 html:root .tdline{--pm:var(--muted);position:relative;padding:0 16px}
 html:root .tdline+.tdline::before,html:root .lbrows li:not(.me)+li:not(.me)::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--line)}
