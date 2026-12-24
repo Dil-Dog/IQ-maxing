@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   The bold look: a finished tile on Today is a small lit case. The game's thing stands on a shelf that runs from edge to edge, with light on the wall behind it, so a black king is seen;
+   the score is on the front, under it. The same shelf holds all six when the day is done (results-shelf.css). A part of today.css, which lists it.
+*/
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{--lit:176,185,214;margin:-12px -12px 11px;border-bottom:2px solid #8C8C99;box-shadow:0 1px 0 #000;
+  background:radial-gradient(50% 92% at 62% 100%,rgba(var(--lit),.5),rgba(var(--lit),.2) 52%,transparent),linear-gradient(transparent,rgba(var(--lit),.2)) 0 100%/100% 12px no-repeat}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart::before{content:"";position:absolute;right:4px;bottom:-1px;width:calc(var(--tw)*var(--ta) + 12px);height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,transparent)}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart .hart{inset:auto 10px 2px auto;height:min(calc(var(--th)*var(--ta)),100% - 10px)}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{margin:-10px -11px 8px}html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart .hart{height:min(calc(var(--th)*var(--ta)),100% - 7px)}}
+@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{margin-bottom:6px}html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart .hart{height:min(calc(var(--th)*var(--ta)),100% - 4px)}}

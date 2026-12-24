@@ -20,7 +20,7 @@ function laneScore(g, s, v, whole) {
 }
 function skillLane({ c, r }) {
   const col = (cls, top, sub) => `<span class="${cls}"><b>${top}</b><small>${sub}</small></span>`;
-  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${catIco(c.k)}<span class="lnn"><b>${c.name}</b></span><span class="lnr" aria-hidden="true"><span class="lnt"><i class="us"></i></span></span></a></div>`;
+  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${catIco(c.k)}<span class="lnn"><b>${c.name}</b></span><span class="lnr" aria-hidden="true"><span class="lnt"><i class="us" style="left:${railMid - RAIL_BAND}%;width:${2 * RAIL_BAND}%"></i></span></span></a></div>`;
   const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), moved = band && (r.v === "up" || r.v === "down"), nb = g.id === "nback";
   const level = nb && s.fmt(now).split(" · ")[0], other = nb && band && Math.floor(r.before) !== Math.floor(now), word = band ? laneWord(r) : r.need ? plural(r.need, "more round") : "Rating";
   const to = laneScore(g, s, now, nb && (other || !band)), from = band ? laneScore(g, s, r.before, other)[0] : "", what = g.name + (nb ? `, ${level}` : "");
@@ -35,6 +35,7 @@ const laneKey = `<p class="lnkey"><span><i class="us"></i>normal ups and downs</
 const laneFirst = `<p class="lnkey"><span><i class="us"></i>Your usual shows here after ${VD_NEED} rounds of a game</span></p>`;
 function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 9 + x.r.at : v(x) === "down" ? -9 + x.r.at : v(x) !== "level" ? -99 : x.r.at;
+  railSide(all.map(x => x.r));
   return (all.some(x => x.r) ? laneKey : laneFirst) + `<div class="lanes">${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
 }
 // one lane is open at a time

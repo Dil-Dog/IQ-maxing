@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Today's Browse row: all games, and the dice key (labelled "Random" since v169).
+   Today's Browse row: all games, with three things from them (threeArt() in tile-art.js), and the dice key (labelled "Random" since v169).
 */
 .brx{display:flex;gap:8px;align-items:stretch}
 html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:56px}
@@ -7,6 +7,14 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .brx .bt b{font-weight:600;font-size:14px;color:var(--ink)}
 .brx .bt span{color:var(--muted);font-weight:400;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brx .ar{color:var(--muted);font-size:14px}
+/* three things from other games, their feet on one line */
+html .brx .browse:has(.brthree){gap:8px;padding-inline:14px 12px}
+.brthree{flex:none;display:flex;align-items:flex-end;gap:7px;pointer-events:none}
+html:root .brthree .gart{flex:none;width:calc(var(--tw)*1px);height:calc(var(--th)*1px)}html:root .brthree .hart{display:block;width:100%;height:100%;overflow:visible}
+html[data-theme="dark"]:not([data-skin="greek"]) .brthree .hart{filter:drop-shadow(0 -1px 0 rgba(226,232,250,.7))}
+@media (max-width:385px){.brthree .gart:last-child{display:none}}
+@media (max-width:345px){.brthree{display:none}}
+@media (max-height:700px){html:root .brthree .gart{width:calc(var(--tw)*.85px);height:calc(var(--th)*.85px)}}
 /* the arrow in a disc, like the one on Up next */
 html:root .brx .browse:not(.more) .ar{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17171B;color:#fff}html:root .brx .browse:not(.more) .ar .arw{width:16px;height:16px}
 html[data-theme="dark"]:not([data-skin="greek"]) .brx .browse:not(.more) .ar{background:#F4F4F6;color:#17171B}html[data-skin="greek"] .brx .browse:not(.more) .ar{background:#1F5FB8}html[data-skin="greek"] .brx .browse:not(.more) .ar .arw{stroke:#fff}

@@ -31,14 +31,14 @@ html:not([data-skin="greek"]) .prog.lab .lnr small{text-align:center}
 /* clearly up or down: the same row, told louder */
 html:not([data-skin="greek"]) .prog.lab .lane.moved{--sure:var(--gain)}
 html:not([data-skin="greek"]) .prog.lab .lane.down{--sure:var(--loss)}
-html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:26px;letter-spacing:-.03em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:26px;letter-spacing:-.03em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{top:-5px;height:24px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .moved .lnr small{font-weight:600;color:var(--sure)}
 /* the rail: your normal ups and downs a band on it, notched in the middle, and the last five rounds one bold mark; a bar runs from the band's end to a mark past it */
 html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;align-self:center;height:14px}
 html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
 html:not([data-skin="greek"]) .prog.lab .lnt i{position:absolute}
-html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #474753}
-html:not([data-skin="greek"]) .prog.lab .lnt .far{top:5px;height:4px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #50505D}
+html:not([data-skin="greek"]) .prog.lab .lnt .far{top:3px;height:8px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:#F4F4F6;box-shadow:0 0 0 1.5px #17171B}
 /* the legend over the list: the band and the mark as they lie on the rails */
 html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
@@ -48,7 +48,6 @@ html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border
 /* a skill never played: its name and a rail with an empty place for its band */
 html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:24px 88px minmax(0,1fr) 0}
 html:not([data-skin="greek"]) .prog.lab .none :is(.lnn,.lnr){grid-template-rows:24px}
-html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us{left:23%;width:54%}
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us,html:not([data-skin="greek"]) .prog.lab.fresh .lnkey .us{box-sizing:border-box;background:#17171B;border:1.5px solid #6E6E7A}
 html:not([data-skin="greek"]) .prog.lab.fresh .lnkey{height:30px;margin-top:8px}
 /* an open lane: the line, its dates, the way to the skill's games */
@@ -64,9 +63,9 @@ html:not([data-skin="greek"]) .prog.lab .lnx a svg{width:7px;height:12px;fill:no
 /* before any round */
 html:not([data-skin="greek"]) .prog.lab.fresh .lanes{--lh:39px}
 /* small phones: a smaller statue and the headline alone, so the lanes are whole over the tab bar */
-@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:76vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:66vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lanes{--lh:46px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
 /* the shortest phones */
-@media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:74vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
+@media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:64vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
 /* the red in the stone ends in a curve, as a line around a ball does when you look a little down on it; it dips as far below its level in the middle as it rises above it at the sides; when the stone is full the curve is gone.
    --cut (sisyphus.js) says how far down the red begins */
 @property --redtop{syntax:"<percentage>";inherits:true;initial-value:100%}

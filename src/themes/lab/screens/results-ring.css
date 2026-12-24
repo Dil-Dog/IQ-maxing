@@ -19,9 +19,5 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dbd{stroke:va
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:500 5.2px var(--f-body);fill:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .sring .dial{display:none}
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{display:none}}
-/* your usual range on the rim, in the gray of the band on the strip below, and this round's needle across it */
-.sring .ndl,.sring .dwp{fill:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dus{stroke:#A2A2AE;stroke-width:2.4;opacity:1}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dwp{stroke:none}
-html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dus{stroke:#8A8A98}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .ndl{stroke:var(--red);stroke-width:2.4;animation:up .3s 1.2s var(--ease) backwards}
 /* with more to say below, or dots flying off, the dial is a little smaller */
 @media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .scorewrap{--rb:min(304px,35dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .scorewrap:has(~.rnorm){--rb:min(236px,28dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage.isbest .scorewrap{--rb:min(256px,30dvh)}}

@@ -1,5 +1,5 @@
 """ABOUT THIS FILE
-Renders the Trials picture of the Lab look: the stair with the small temple on its landing, blocks of the fresco's own plaster (smooth, soft at the edges, a fine grain and faint clouds of tone; a trace of ../rock.webp keeps it hand-made),
+Renders the Trials picture of the Lab look: the stair with the small temple on its landing, cut stone in the color of the fresco's plaster (sharp edges, a fine grain and faint clouds of tone; a trace of ../rock.webp keeps it hand-made),
 in the warm light that falls from the painting above. Written once into ../stair.webp, with nothing behind it (transparent).
 Six blank medals of the same stone stand on the treads, each with its shadow at its foot; their pictures are cut into them by the page. A light burns inside the temple and runs down the steps.
 Last the whole picture is lightly painted over (brush()), so it belongs to the fresco above it. The camera is the one of components/hero-art/solids.js, so the medallions stand where pages/trials/path.js puts them: one unit here is one unit of stairSvg().
@@ -49,11 +49,12 @@ def coins(p):                                   # with a raised rim round a fiel
 
 def scene(p, parts=False):
     d = np.full(len(p), 1e3, T)
-    for x0, x1, h in STEP: d = np.minimum(d, box(p, (x0, 0, -80), (x1, 59, h), 3.2))
+    # every step is dressed stone like the temple's own: a slab with a sharp edge for its tread, and the front under it set back, so the slab draws a line of shade
+    for x0, x1, h in STEP: d = np.minimum(d, np.minimum(box(p, (x0, 0, h - 7), (x1 - .3, 59, h), .8), box(p, (x0, 2.4, -80), (x1 - .5, 59, h - 5), .5)))
     d = np.minimum(d, box(p, (-90, -9, -700), (700, 90, 0), 1.9))                                                  # the block they stand on
     near = (p[:, 0] > 350) & (p[:, 2] > TOP - 8)
     if near.any(): d[near] = np.minimum(d[near], temple(p[near]))
-    d = d + (noise(p, 21.) * .5 + noise(p, 6.) * .16) * np.where(p[:, 2] > TOP + 6, .5, 1); c = coins(p)  # the stone is worn, not machined
+    d = d + np.where(p[:, 2] < -6, 1, .22) * (noise(p, 21.) * .5 + noise(p, 6.) * .16); c = coins(p)  # a hair of wear on what is cut; the block below is rougher
     return (d, c) if parts else np.minimum(d, c)
 
 def march(o, d, far, steps, soft=0):
@@ -76,7 +77,7 @@ w, h = int(W * SS), int((H + B) * SS); X, Y = np.meshgrid((np.arange(w) + .5) / 
 D = np.array([-SLANT, 1, -SP / CP], T); L = np.linalg.norm(D); D /= L; y0 = -60.; o = np.stack([X - y0 * SLANT, np.full_like(X, y0), (Y - y0 * SP) / CP], 1).astype(T); d = np.broadcast_to(D, o.shape)
 t, hit = march(o, d, 460, 260); P = (o + d * t[:, None])[hit]; e = .35; print("seen", hit.mean())
 N = np.stack([scene(P + np.eye(3, dtype=T)[i] * e) - scene(P - np.eye(3, dtype=T)[i] * e) for i in range(3)], 1); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
-g = grain(P, N); fine = grain(P, N, 2.3); plain = .5 * noise(P, 34.) + .3 * noise(P, 13.) + .2 * noise(P, 2.2); speck = noise(P, .8); b = .8; bump = np.stack([grain(P + np.eye(3, dtype=T)[i] * b, N, 1.4) - grain(P - np.eye(3, dtype=T)[i] * b, N, 1.4) for i in range(3)], 1); M = N - bump * .16; M /= np.linalg.norm(M, axis=1, keepdims=True)
+g = grain(P, N); fine = grain(P, N, 2.3); plain = .5 * noise(P, 34.) + .3 * noise(P, 13.) + .2 * noise(P, 2.2); speck = noise(P, .8); b = .8; bump = np.stack([grain(P + np.eye(3, dtype=T)[i] * b, N, 1.4) - grain(P - np.eye(3, dtype=T)[i] * b, N, 1.4) for i in range(3)], 1); M = N - bump * np.where(P[:, 2] < -6, .16, .045)[:, None]; M /= np.linalg.norm(M, axis=1, keepdims=True)
 occ = np.zeros(len(P), T)
 for k, r in enumerate((2, 5, 11, 22)): occ += np.clip(r - scene(P + N * r), 0, r) / r * .5 ** (k * .5)
 occ = np.clip(1 - occ * .42, 0, 1) ** 1.3
@@ -84,7 +85,7 @@ occ = np.clip(1 - occ * .42, 0, 1) ** 1.3
 lamp = np.array([385., -125., 600.], T); v = lamp - P; far = np.linalg.norm(v, axis=1); v /= far[:, None]
 sh = march(P + N * .6, v, 300, 80, soft=7.); lit = np.clip((M * v).sum(1), 0, 1) * sh * np.clip(330 / far, 0, 1.4) ** .8
 up = np.clip(M[:, 2] * .5 + .5, 0, 1); isT = P[:, 2] > TOP + 1.2
-stone = (.36 + .05 * plain + .022 * speck + .07 * (g - g.mean()) + .05 * (fine - fine.mean())) * np.where(isT, 1.05, .74); warm, cool, sky = np.array([1., .8, .58], T), np.array([.62, .66, .78], T), np.array([1., .86, .7], T)
+stone = (.36 + .05 * plain + .022 * speck + np.where(P[:, 2] < -6, 1, .55) * (.07 * (g - g.mean()) + .05 * (fine - fine.mean()))) * np.where(isT, 1.05, .74); warm, cool, sky = np.array([1., .8, .58], T), np.array([.62, .66, .78], T), np.array([1., .86, .7], T)
 half = v - D; half /= np.linalg.norm(half, axis=1, keepdims=True); shine = np.clip((M * half).sum(1), 0, 1) ** 18 * sh * .16
 foot = np.clip((P[:, 2] + 330) / 420, 0, 1)                                                                          # the foot of the block lies in the shade
 C = stone[:, None] * (lit[:, None] * warm * np.where(isT, 6.4, np.where(N[:, 2] > .6, 6.6, 9.))[:, None] + (occ * (.30 + .75 * up) * (.12 + .88 * foot ** 1.4))[:, None] * sky) + (shine * np.clip(300 / far, 0, 1.3))[:, None] * warm

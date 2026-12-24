@@ -21,7 +21,9 @@ html:not([data-skin="greek"]) .trc .pv{z-index:3;border-top:0;box-shadow:inset 0
 html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(34,28,22,.92),rgba(34,28,22,.92)),var(--block) 0 0/100% auto}
 /* the first round of the next attempt: its name on the plaster, a line down to its medal */
 html:not([data-skin="greek"]) .tpath.summit li.first small{left:0;bottom:calc(100% + 58*var(--u));font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 98;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
-html:root .tpath li.first small i{display:block;font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none}
+/* a name of two words stands on two lines, clear of the medals up the stair */
+html:root .tpath.summit li.first small{width:min-content;white-space:normal}
+html:root .tpath li.first small i{display:block;white-space:nowrap;font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none}
 html:not([data-skin="greek"]) .tpath.summit li.first::before{content:"";position:absolute;left:calc(50% - 1px);bottom:calc(100% + 3*var(--u));width:2px;height:calc(51*var(--u));border-radius:1px;background:var(--acc)}
 @media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap.closed img{top:-12px}}
 /* the meter between the fingers stands at the fingertips, however low the picture is cut (a margin in % counts the picture's width) */

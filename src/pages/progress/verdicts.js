@@ -45,10 +45,6 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %, the same one for all six skills. In the middle lies a band: your normal ups and downs, what five rounds can do by luck. `at` (vdOf) says where the mark goes:
-// inside the band while it is between -1 and 1, past its end once the game has clearly moved, farther out the more of the earlier rounds were beaten. The gap at the ends only keeps the mark off the band
-const LANE_L = 23, LANE_R = 77;
-const lanePlace = at => { const far = Math.min(1, (Math.abs(at) - 1) / .7), s = Math.sign(at); return 50 + s * (far >= 0 ? LANE_R - 50 + 8 + 11 * far : (LANE_R - 50 - 3) * Math.abs(at)); };
 // which side of your usual the last five rounds lean to: 1 better, -1 worse, 0 when it is less than halfway to a clear move
 const vdLean = r => Math.abs(r.at) < .5 ? 0 : Math.sign(r.at);
 // the numbers a score is compared by, bigger = better: scores as printed, or N-Back's own order when more than one level is in play

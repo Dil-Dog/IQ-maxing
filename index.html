@@ -2461,6 +2461,14 @@ html .brx .browse{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding
 .brx .bt b{font-weight:600;font-size:14px;color:var(--ink)}
 .brx .bt span{color:var(--muted);font-weight:400;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brx .ar{color:var(--muted);font-size:14px}
+/* three things from other games, their feet on one line */
+html .brx .browse:has(.brthree){gap:8px;padding-inline:14px 12px}
+.brthree{flex:none;display:flex;align-items:flex-end;gap:7px;pointer-events:none}
+html:root .brthree .gart{flex:none;width:calc(var(--tw)*1px);height:calc(var(--th)*1px)}html:root .brthree .hart{display:block;width:100%;height:100%;overflow:visible}
+html[data-theme="dark"]:not([data-skin="greek"]) .brthree .hart{filter:drop-shadow(0 -1px 0 rgba(226,232,250,.7))}
+@media (max-width:385px){.brthree .gart:last-child{display:none}}
+@media (max-width:345px){.brthree{display:none}}
+@media (max-height:700px){html:root .brthree .gart{width:calc(var(--tw)*.85px);height:calc(var(--th)*.85px)}}
 /* the arrow in a disc, like the one on Up next */
 html:root .brx .browse:not(.more) .ar{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17171B;color:#fff}html:root .brx .browse:not(.more) .ar .arw{width:16px;height:16px}
 html[data-theme="dark"]:not([data-skin="greek"]) .brx .browse:not(.more) .ar{background:#F4F4F6;color:#17171B}html[data-skin="greek"] .brx .browse:not(.more) .ar{background:#1F5FB8}html[data-skin="greek"] .brx .browse:not(.more) .ar .arw{stroke:#fff}
@@ -10741,10 +10749,6 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %, the same one for all six skills. In the middle lies a band: your normal ups and downs, what five rounds can do by luck. `at` (vdOf) says where the mark goes:
-// inside the band while it is between -1 and 1, past its end once the game has clearly moved, farther out the more of the earlier rounds were beaten. The gap at the ends only keeps the mark off the band
-const LANE_L = 23, LANE_R = 77;
-const lanePlace = at => { const far = Math.min(1, (Math.abs(at) - 1) / .7), s = Math.sign(at); return 50 + s * (far >= 0 ? LANE_R - 50 + 8 + 11 * far : (LANE_R - 50 - 3) * Math.abs(at)); };
 // which side of your usual the last five rounds lean to: 1 better, -1 worse, 0 when it is less than halfway to a clear move
 const vdLean = r => Math.abs(r.at) < .5 ? 0 : Math.sign(r.at);
 // the numbers a score is compared by, bigger = better: scores as printed, or N-Back's own order when more than one level is in play
@@ -10784,9 +10788,20 @@ function skillLead(mine) {
   const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length, l = mine.filter(r => r.s).sort((a, b) => n(b) - n(a) || vdLast(b.s) - vdLast(a.s));
   return l.find(r => r.v === "up") || l.find(r => r.v === "down") || l.find(r => r.v === "level") || l[0];
 }
+// All in % of the rail. The band is RAIL_BAND to each side of its notch: what five rounds can do by luck. When nothing is clearly down it lies to the left, so a gain has room to run; else in the middle
+const RAIL_BAND = 20; let railMid = 50;
+const railSide = rs => { railMid = rs.some(r => r && r.v === "up") && !rs.some(r => r && r.v === "down") ? 28 : 50; };
+// how far the middle of the last five moved, counted in your normal spread (half the width of the middle half of your usual rounds)
+function railGain(r) { const [lo, hi, mid] = vdBand(r.g, r.test || r.s), d = Math.abs(r.now - mid), w = (hi - lo) / 2; return w ? d / w : d ? 2 : 0; }
+/* inside the band the mark goes by `at` (vdOf): between -1 and 1 it is always short of the band's end. Past it, once the game has clearly moved, it runs on: a step for being clear of the band, and then as far as the scores really moved */
+function railPlace(r) {
+  if (r.v === "level") return railMid + (RAIL_BAND - 3) * r.at;
+  const s = r.v === "up" ? 1 : -1, end = (s > 0 ? 100 : 0) - s * 2.5, room = Math.abs(end - railMid) - RAIL_BAND;
+  return railMid + s * (RAIL_BAND + room * (.3 + .7 * Math.min(1, railGain(r) / 2.5)));
+}
 function railMarks(r) {
-  const x = lanePlace(r.at), bar = (a, b, c) => `<i class="${c}" style="left:${a.toFixed(2)}%;width:${(b - a).toFixed(2)}%"></i>`;
-  return bar(LANE_L, LANE_R, "us") + (r.v === "up" ? bar(LANE_R, x, "far") : r.v === "down" ? bar(x, LANE_L, "far") : "") + `<i class="ndl" style="left:${x.toFixed(2)}%"></i>`;
+  const x = railPlace(r), l = railMid - RAIL_BAND, h = railMid + RAIL_BAND, bar = (a, b, c) => `<i class="${c}" style="left:${a.toFixed(2)}%;width:${(b - a).toFixed(2)}%"></i>`;
+  return bar(l, h, "us") + (r.v === "up" ? bar(h, x, "far") : r.v === "down" ? bar(x, l, "far") : "") + `<i class="ndl" style="left:${x.toFixed(2)}%"></i>`;
 }
 /* ---------- in-game effects (all skipped with reduced motion) ---------- */
 const FX = {
@@ -12628,9 +12643,16 @@ function tileStat(g, next, all, top) {
   }
   return `<span class="pst new">${next ? "Not played yet" : "New"}</span>`;
 }
-const TILE_CUT = { king: [80, 7, 107, 190], trail: [8, 8, 283, 196], crowns: [1, 30, 266, 181], sudoku: [18, 19, 248, 184], matrix: [10, 24, 256, 185], series: [39, 9, 175, 180], anagram: [18, 10, 239, 152], nback: [43, -11, 180, 194],
+const TILE_CUT = { mate: [21, 7, 217, 191], trail: [8, 8, 283, 196], crowns: [1, 30, 266, 181], sudoku: [18, 19, 248, 184], matrix: [10, 24, 256, 185], series: [39, 9, 175, 180], anagram: [18, 10, 239, 152], nback: [43, -11, 180, 194],
   sequence: [6, 12, 256, 195], span: [1, 40, 270, 166], pairs: [37, 22, 216, 168], math: [22, 11, 248, 193], stroop: [68, 11, 148, 176], schulte: [7, -18, 286, 218], verbal: [5, 14, 254, 170], rotate: [59, -16, 160, 197], fold: [41, -30, 225, 234], coding: [-3, 22, 294, 171] };
-const tileArt = id => { const a = id === "mate" ? "king" : id; return `<span class="gart" data-art="${a}" data-cut="${(TILE_CUT[a] || [0, 0, 240, 200]).join(" ")}"${S().skin === "greek" ? "" : ` data-on="xMaxYMin"`} aria-hidden="true"></span>`; };
+// on: where it stands in its place, "" for a Greek tile, which has its own way (themes/greek/today-tiles.css). side: the thing takes side x side points; wide: never wider than this. Its size goes to the style sheet as --tw and --th
+const artSpot = (id, side, wide, on) => {
+  const cut = TILE_CUT[id] || [0, 0, 240, 200], [, , w, h] = cut, z = Math.min(side / Math.sqrt(w * h), wide / w);
+  return `<span class="gart" data-art="${id}" data-cut="${cut.join(" ")}"${on ? ` data-on="${on}" style="--tw:${(w * z).toFixed(1)};--th:${(h * z).toFixed(1)}"` : ""} aria-hidden="true"></span>`;
+};
+const tileArt = (id, done) => artSpot(id, 75, 88, S().skin === "greek" ? "" : done ? "xMidYMax" : "xMaxYMin");
+// three things from games that are not in Today's Six, standing on one line: the row invites, like the tiles
+const threeArt = six => `<span class="brthree" aria-hidden="true">${["rotate", "crowns", "stroop", "series", "nback", "pairs"].filter(id => !six.some(g => g.id === id)).slice(0, 3).map(id => artSpot(id, 34, 42, "xMidYMax")).join("")}</span>`;
 /* ===== layout D (the only layout) ===== */
 const LICO = {
   home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`,
@@ -12695,9 +12717,9 @@ function hero2() {
       <div class="cta"><button class="btnC" data-g="${next.id}">${cta} <i aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></i></button><div class="stat"><b>${sk}</b><span>days played</span></div><div class="stat"><b>${Math.round(S().chess.rating).toLocaleString()}</b><span>puzzle rating</span></div><button class="stat seeprog" data-prog="1"><b><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></b><span>your progress</span></button></div>
       ${meters()}
       <div class="h2sub"><h3>${all ? "All six done" : "Today's six"}</h3><span>${all ? up ? `${UP_MARK}${plural(up, "game")} above usual` : "Today's scores" : sk ? `${doneN} of ${picks.length} done` : "One for each skill"}</span></div>
-      <div class="picks${top ? " led" : ""}">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId, tp = top && top.id === g.id ? top : null; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}${tp ? " dbest" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}${all && lab && beatsUsual(g) ? ", above your usual" : ""}">${tp ? bestDots() : ""}${nx || tp ? heroSpot(g.id) : tileArt(g.id)}${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg></span>` : ""}${all && lab && beatsUsual(g) ? UP_MARK : ""}<span class="pcat">${nx ? "Up next<i> · " : ""}${tp ? "Today's best round" : c.name}${nx ? "</i>" : ""}</span><b>${g.name}</b>${tileStat(g, nx, all, tp)}</button>`; }).join("")}</div>
+      <div class="picks${top ? " led" : ""}">${picks.map(g => { const c = catOf(g.cat); const d = playedToday(g.id); const nx = g.id === nxId, tp = top && top.id === g.id ? top : null; return `<button class="pk${d ? " done" : ""}${nx ? " nx" : ""}${tp ? " dbest" : ""}" data-g="${g.id}" aria-label="${nx ? "Up next: " : ""}${g.name}, ${c.name}${d ? ", done today" : ""}${all && lab && beatsUsual(g) ? ", above your usual" : ""}">${tp ? bestDots() : ""}${nx || tp ? heroSpot(g.id) : tileArt(g.id, d)}${gameIco(g.id, "gico ic")}${d ? `<span class="ok" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.4 5 8.8l4.5-5.4"/></svg></span>` : ""}${all && lab && beatsUsual(g) ? UP_MARK : ""}<span class="pcat">${nx ? "Up next<i> · " : ""}${tp ? "Today's best round" : c.name}${nx ? "</i>" : ""}</span><b>${g.name}</b>${tileStat(g, nx, all, tp)}</button>`; }).join("")}</div>
       <div id="savewarn">${saveWarn()}</div>
-      <div class="brx">${more ? `<button class="browse more" ${more.g ? `data-g="${more.g}"` : `data-tab="${more.tab}"`}>${more.g ? gameIco(more.g, "gico") : ""}<span class="bt"><b>${more.title}</b><small>${more.why}</small></span>` : `<button class="browse" data-tab="games"><span class="bt"><b>All ${GAMES.length} games</b></span>`}<span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
+      <div class="brx">${more ? `<button class="browse more" ${more.g ? `data-g="${more.g}"` : `data-tab="${more.tab}"`}>${more.g ? gameIco(more.g, "gico") : ""}<span class="bt"><b>${more.title}</b><small>${more.why}</small></span>` : `<button class="browse" data-tab="games"><span class="bt"><b>All ${GAMES.length} games</b></span>${threeArt(picks)}`}<span class="ar" aria-hidden="true"><svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg></span></button><button class="dkey" data-dice aria-label="Play a random game" title="Random game">${dieHtml()}<span class="dlab">Random</span></button></div>
     </div></section>`;
 }
 const catIco = k => ICON[k].replace(/stroke="#EDEDED"/g, 'stroke="currentColor"').replace("<svg ", '<svg class="cico" aria-hidden="true" ');
@@ -14217,7 +14239,7 @@ function laneScore(g, s, v, whole) {
 }
 function skillLane({ c, r }) {
   const col = (cls, top, sub) => `<span class="${cls}"><b>${top}</b><small>${sub}</small></span>`;
-  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${catIco(c.k)}<span class="lnn"><b>${c.name}</b></span><span class="lnr" aria-hidden="true"><span class="lnt"><i class="us"></i></span></span></a></div>`;
+  if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${catIco(c.k)}<span class="lnn"><b>${c.name}</b></span><span class="lnr" aria-hidden="true"><span class="lnt"><i class="us" style="left:${railMid - RAIL_BAND}%;width:${2 * RAIL_BAND}%"></i></span></span></a></div>`;
   const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), moved = band && (r.v === "up" || r.v === "down"), nb = g.id === "nback";
   const level = nb && s.fmt(now).split(" · ")[0], other = nb && band && Math.floor(r.before) !== Math.floor(now), word = band ? laneWord(r) : r.need ? plural(r.need, "more round") : "Rating";
   const to = laneScore(g, s, now, nb && (other || !band)), from = band ? laneScore(g, s, r.before, other)[0] : "", what = g.name + (nb ? `, ${level}` : "");
@@ -14232,6 +14254,7 @@ const laneKey = `<p class="lnkey"><span><i class="us"></i>normal ups and downs</
 const laneFirst = `<p class="lnkey"><span><i class="us"></i>Your usual shows here after ${VD_NEED} rounds of a game</span></p>`;
 function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 9 + x.r.at : v(x) === "down" ? -9 + x.r.at : v(x) !== "level" ? -99 : x.r.at;
+  railSide(all.map(x => x.r));
   return (all.some(x => x.r) ? laneKey : laneFirst) + `<div class="lanes">${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
 }
 // one lane is open at a time
@@ -17727,14 +17750,13 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk.nx{--hero-acc:var(--red);background
 /* dark: a key still to play stands up from the page, lighter than it; a finished tile is let into it, the darkest thing on the screen */
 html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done){--tile-ink:#F4F4F6;--tile-muted:#B9B9C3;--ink:#F4F4F6;--panel:#26262C;background:linear-gradient(#484853,#373740)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),0 2px 0 #000,0 5px 7px -2px rgba(0,0,0,.6)!important}
 html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.dbest){background:linear-gradient(#0A0A0C,#17171B)!important;box-shadow:inset 0 2px 4px #000,inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.16)!important}
-/* a tile holds the game's drawing (pages/today/tile-art.js): one height for all, its top and right edge 10px from the tile's, whether the game is played or not. Only the big Up next picture runs off its tile */
-html.lay-d:not([data-skin="greek"]) .h2x{--ta:62px}
-html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{flex:1 1 0;min-height:0;position:relative;width:auto;height:auto;margin:-2px -2px 0 0;pointer-events:none}
-html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart .hart{position:absolute;inset:0 0 auto auto;transform:none;width:calc(var(--ta)*1.28);height:var(--ta);overflow:visible}
+/* a tile holds the game's drawing (pages/today/tile-art.js), its top and right edge 10px from the tile's. A finished game's stands on a shelf instead: today-shelf.css. Only the big Up next picture runs off its tile */
+html.lay-d:not([data-skin="greek"]) .h2x{--ta:1px}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{flex:1 1 0;min-height:0;position:relative;width:auto;height:auto;margin:-2px -2px 6px 0;pointer-events:none}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart .hart{position:absolute;inset:0 0 auto auto;transform:none;width:calc(var(--tw)*var(--ta));height:min(calc(var(--th)*var(--ta)),100%);overflow:visible}
 html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart+.gico{display:none}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>.gart)>b{margin-top:0;position:relative}
-/* on a dark tile a thin edge of light from above draws the top of the dark things; a finished game's is a little quieter */html:not([data-skin="greek"]) .h2x .pk:is(.done,html[data-theme="dark"] *):not(.nx,.dbest)>.gart .hart{filter:drop-shadow(0 -1px 0 rgba(226,232,250,.7))}
-html:not([data-skin="greek"]) .h2x:not(.six) .pk.done>.gart{opacity:.86}
+/* dark: a thin edge of light from above draws the top of the dark things */html:not([data-skin="greek"]) .h2x .pk:is(.done,html[data-theme="dark"] *):not(.nx,.dbest)>.gart .hart{filter:drop-shadow(0 -1px 0 rgba(226,232,250,.7))}
 /* pressed: two pixels down, like every key */
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk:active{transform:translateY(2px)!important;transition-duration:.03s!important}html:not([data-skin="greek"]) .h2x .browse,html:not([data-skin="greek"]) .h2x .dkey{background:var(--key-bg)!important;box-shadow:var(--key-sh)!important}html:not([data-skin="greek"]) .h2x .browse:active,html:not([data-skin="greek"]) .h2x .dkey:active{transform:translateY(2px)!important;box-shadow:var(--key-dn-sh)!important}
 /* the big picture takes all the room above the name */
@@ -17743,10 +17765,15 @@ html:not([data-skin="greek"]) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}
 /* pictures that would run under the words "Up next" step to the side */html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart:is(.ha-schulte,.ha-nback,.ha-coding){translate:9% 7%}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-schulte{translate:12% 9%}
 html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-anagram{translate:3% 5%}
-@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:39px}html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{margin:-3px -2px 0 0}}
-@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:33px}}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.68px}html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{margin:-3px -2px 3px 0}}
+@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.56px}}
 /* the die: one solid thing in the light of the game pictures (HERO_SCENES.die); while it tumbles its six faces take over (pages/today/browse-row.css) */
 html:not([data-skin="greek"]) .h2x .dkey .hart.ha-die{width:40px;height:33px;margin-top:-2px}html:not([data-skin="greek"]) .h2x .dkey.dkey{gap:3px}html:not([data-skin="greek"]) .h2x .dkey .die{top:4px}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{--lit:176,185,214;margin:-12px -12px 11px;border-bottom:2px solid #8C8C99;box-shadow:0 1px 0 #000;
+  background:radial-gradient(50% 92% at 62% 100%,rgba(var(--lit),.5),rgba(var(--lit),.2) 52%,transparent),linear-gradient(transparent,rgba(var(--lit),.2)) 0 100%/100% 12px no-repeat}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart::before{content:"";position:absolute;right:4px;bottom:-1px;width:calc(var(--tw)*var(--ta) + 12px);height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,transparent)}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart .hart{inset:auto 10px 2px auto;height:min(calc(var(--th)*var(--ta)),100% - 10px)}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{margin:-10px -11px 8px}html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart .hart{height:min(calc(var(--th)*var(--ta)),100% - 7px)}}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk{background:var(--tile)!important}
 html.lay-d:not([data-skin="greek"]) .h2x.six .pk b{color:var(--tile-ink)!important}
 html:not([data-skin="greek"]) .h2x.six .pbest{display:block;order:4;margin-top:4px;font:400 13px/1.2 var(--f-body,inherit);color:var(--tile-muted)}
@@ -17849,14 +17876,14 @@ html:not([data-skin="greek"]) .prog.lab .lnr small{text-align:center}
 /* clearly up or down: the same row, told louder */
 html:not([data-skin="greek"]) .prog.lab .lane.moved{--sure:var(--gain)}
 html:not([data-skin="greek"]) .prog.lab .lane.down{--sure:var(--loss)}
-html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:26px;letter-spacing:-.03em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:26px;letter-spacing:-.03em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{top:-5px;height:24px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .moved .lnr small{font-weight:600;color:var(--sure)}
 /* the rail: your normal ups and downs a band on it, notched in the middle, and the last five rounds one bold mark; a bar runs from the band's end to a mark past it */
 html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;align-self:center;height:14px}
 html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
 html:not([data-skin="greek"]) .prog.lab .lnt i{position:absolute}
-html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #474753}
-html:not([data-skin="greek"]) .prog.lab .lnt .far{top:5px;height:4px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #50505D}
+html:not([data-skin="greek"]) .prog.lab .lnt .far{top:3px;height:8px;background:var(--sure)}
 html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:#F4F4F6;box-shadow:0 0 0 1.5px #17171B}
 /* the legend over the list: the band and the mark as they lie on the rails */
 html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
@@ -17865,7 +17892,6 @@ html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border
 html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}
 /* a skill never played: its name and a rail with an empty place for its band */
 html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:24px 88px minmax(0,1fr) 0}html:not([data-skin="greek"]) .prog.lab .none .lnn,html:not([data-skin="greek"]) .prog.lab .none .lnr{grid-template-rows:24px}
-html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us{left:23%;width:54%}
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us,html:not([data-skin="greek"]) .prog.lab.fresh .lnkey .us{box-sizing:border-box;background:#17171B;border:1.5px solid #6E6E7A}
 html:not([data-skin="greek"]) .prog.lab.fresh .lnkey{height:30px;margin-top:8px}
 /* an open lane: the line, its dates, the way to the skill's games */
@@ -17881,9 +17907,9 @@ html:not([data-skin="greek"]) .prog.lab .lnx a svg{width:7px;height:12px;fill:no
 /* before any round */
 html:not([data-skin="greek"]) .prog.lab.fresh .lanes{--lh:39px}
 /* small phones: a smaller statue and the headline alone, so the lanes are whole over the tab bar */
-@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:76vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:66vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lanes{--lh:46px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
 /* the shortest phones */
-@media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:74vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
+@media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:64vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
 /* the red in the stone ends in a curve, as a line around a ball does when you look a little down on it; it dips as far below its level in the middle as it rises above it at the sides; when the stone is full the curve is gone.
    --cut (sisyphus.js) says how far down the red begins */
 @property --redtop{syntax:"<percentage>";inherits:true;initial-value:100%}

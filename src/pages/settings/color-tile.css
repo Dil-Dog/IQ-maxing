@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   Settings > Color, Lab: the small picture of Today's red tile beside the dial (colorTile() in faceplates.js), in the color the knob points at (--dcol).
+   It has no arrow, so it doesn't look like a key. Listed by faceplates.css.
+*/
+.fp .crow .cn{flex:1}
+.fp .cn .ctile{--hero-acc:var(--dcol,var(--red));position:relative;box-sizing:border-box;display:grid;align-content:end;height:76px;margin-top:4px;padding:10px 12px;overflow:hidden;border-radius:var(--r);background:linear-gradient(transparent,rgba(0,0,0,.07)),var(--dcol,var(--red));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 color-mix(in srgb,var(--dcol,var(--red)) 70%,#000);color:#fff;transition:background-color .2s}
+.fp .cn .ctile i{position:absolute;left:12px;top:10px;font:600 13px/1 var(--f-body)}
+.fp .cn .ctile em{position:relative;z-index:1;font:900 14px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase}
+.fp .cn .ctile .hart{position:absolute;right:-6px;top:-7px;width:104px;height:88px;overflow:visible}
+@media (max-width:359px){.fp .cn .ctile .hart{right:-30px}}

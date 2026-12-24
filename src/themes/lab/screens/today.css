@@ -98,4 +98,5 @@ html.lay-d:not([data-skin="greek"]) .h2x .picks{height:clamp(270px,calc(100dvh -
 /* very narrow phones: the title needs the date's room */
 @media (max-width:359px){html:not([data-skin="greek"]) .hdate{display:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst{font-size:11px!important}}
 @include themes/lab/screens/today-surface.css
+@include themes/lab/screens/today-shelf.css
 @include themes/lab/screens/today-done.css
