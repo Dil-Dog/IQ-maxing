@@ -64,7 +64,7 @@ html:root .tsheet .tpath{margin:4px 0;padding:0;border-radius:var(--r);overflow:
 /* Greek: a cleared stop is gold */
 html[data-skin]:not(#x) .tpath{--coin:linear-gradient(#5E7082,#3E4C5A);--rim:#A3B1BF;--low:#2B3642;--cut:#FFF;--mark:#8BE06C}
 html[data-skin]:not(#x) .tpath li.ok .coin{--coin:linear-gradient(#F3D27A,#C8921C);--rim:#FBE7AE;--low:#94680F;--cut:#3A2A05;--red:#3A2A05;--lit:rgba(255,240,200,.8)}
-html[data-skin]:not(#x) .trc .pv{height:73px;padding-bottom:5px}html[data-skin]:not(#x) .trc .pv:has(.tp){height:97px!important}
+html[data-skin]:not(#x) .trc .pv{height:73px;padding-bottom:5px}html[data-skin]:not(#x) .trc .pv:not(.tn):has(.tp){height:97px!important}
 html[data-skin]:not(#x):not(#y) .trghost{background:var(--c-edge);color:#D5DEE6;box-shadow:none!important}
 html[data-skin]:not(#x) .trghost b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
 /* a very short phone: Start stays clear of the home key */

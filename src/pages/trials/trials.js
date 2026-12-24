@@ -146,7 +146,7 @@
         <ul class="need">${bar("Days played", P.st, GOAL.days)}${bar("Rounds", P.total, GOAL.rounds)}<li><span>Skills with ${GOAL.per * GOAL.lvl} rounds</span><b>${P.done}<em> of 6</em></b></li></ul>${six}
         ${step.note ? `<p class="tsay last">${step.note}</p>` : ""}${step.id ? `<button class="start step" data-id="${step.id}">${step.label}</button>` : ""}`;
     const card = `<article class="grc trc ${done ? "done" : open ? "open" : "sealed"}">${art}<div class="tin"><h3>Greatness</h3>${body}</div>
-        <button class="pv">${wins ? themePicture("greek") : ""}<span>Reward${done ? ", unlocked" : ""}<b>Greek theme</b></span><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
+        <button class="pv${wins ? "" : " tn"}">${themePicture("greek")}<span>Reward${done ? ", unlocked" : ""}<b>Greek theme</b></span><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>`;
     $("#app").innerHTML = App.header() + `<div class="gbar lhd"><h2>Trials</h2><span class="hfact">Trial 01${done ? " cleared" : open ? ", open" : ""}</span>${gearKey()}</div><section class="trp">${card}
       <div class="trghost">${LOCK}<b>Trial 02</b><span>Coming later</span></div></section>`;
     applyTheme(); try { enter(); } catch (e) {}
