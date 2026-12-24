@@ -20,7 +20,7 @@ html[data-skin]:not(#x):not(#y) .skt.on:nth-child(n){background:var(--c-edge)!im
 html[data-skin]:not(#x):not(#y) .skt.on b{color:#fff;font-weight:700!important}
 html[data-skin]:not(#x):not(#y) .skt:active{background:var(--c-lo)!important}
 html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one is stone (today-tiles.css) */
+/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one lies flat (today-tiles.css) */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-edge:#2F6E20}
 /* on a tile the accent of a game's icon is pale gold, as dark blue is lost on green */

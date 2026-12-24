@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: Today's five small tiles. One still to play is a raised green slab with the game's object standing on it (heroArt() in clay, marble,
-   blue and gold); a finished one is pale stone let into the page, with today's score in a laurel.
+   blue and gold); a finished one is the same bright green, pressed flat, with today's score in a gold laurel and no object.
    With all six done they are green again. Placing of the slab itself: frieze.css, which lists this file.
 */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
@@ -17,19 +17,18 @@ html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:not(.nx):is([data-g="n
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
-/* finished: the tile is stone now, let into the page, and carries one thing, today's score in a laurel. No picture, no tick, no frame, so what is still to play stays the bright one */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#1F2A36;padding:9px 6px 11px!important;align-items:center;text-align:center;color:#1F2A36!important;background:#DFD8C9!important;box-shadow:inset 0 4px 0 #B9AE98,inset 2px 0 0 #CFC6B3,inset -2px 0 0 #CFC6B3,0 2px 0 #FFFDF6!important}
-html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#F2EDE2;color:#F2EDE2!important;background:#1B2938!important;box-shadow:inset 0 4px 0 #070D15,inset 2px 0 0 #111C28,inset -2px 0 0 #111C28,0 1.500px 0 #35485B!important}
+/* finished: the same bright green (Dylan's choice), but pressed flat: no front, no shadow, no object. It carries one thing, today's score in a gold laurel */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#fff;padding:9px 6px 9px!important;align-items:center;text-align:center;color:#fff!important;background:#4FA93A!important;box-shadow:inset 0 3px 0 #3A8A28!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.gart,.ok,.pcat){display:none!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{color:var(--c-tile-ink)!important;margin:0!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:1 1 0;min-height:0;align-self:stretch;display:flex!important;flex-direction:column-reverse;align-items:center;justify-content:center;gap:1px;margin:0 0 5px!important;padding:0 0 3px;color:var(--c-tile-ink)!important;background:var(--gk-laurel) center/contain no-repeat}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile.svg}}")}
-html[data-skin][data-theme="dark"][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile-d.svg}}")}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:var(--c-tile-ink)!important;font:800 30px/27px "Cinzel",Georgia,serif!important;letter-spacing:-.03em}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst i{line-height:13px!important;color:var(--c-tile-ink)!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:var(--c-tile-ink)!important;font:800 34px/34px "Cinzel",Georgia,serif!important;letter-spacing:-.03em}
+/* a wreath already says "done today", so the word is kept for screen readers only */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a longer score is set smaller, so it stays inside the leaves (tile-score.js counts its signs) */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:20px!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em[data-len="6"]{font-size:16px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:23px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em[data-len="6"]{font-size:18px!important}
 /* the longest name keeps clear of the edges */
 html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done[data-g="anagram"] b{font-size:13.700px!important}
 /* all six done: the tiles rise again, green, each with its object and today's score. The heading says they are done, so there is no tick on each */
@@ -40,8 +39,8 @@ html.lay-d[data-skin]:not(#x):not(#y) .h2x.six .pk.done .pst{line-height:22px;ma
 html[data-skin]:not(#x):not(#y) .h2x.six .pk.done .pst em{font:800 23px/22px "Cinzel",Georgia,serif;color:#fff}
 html[data-skin]:not(#x):not(#y) .h2x.six .pk.done .pst em:is([data-len="4"],[data-len="5"]){font-size:19px}
 html[data-skin]:not(#x):not(#y) .h2x.six .pk.done[data-g="nback"] .pst em{font-size:17px;text-transform:lowercase;font-family:var(--f-body)}
-/* a narrow phone: the number alone fills the laurel, the heading says it is today's */
-@media (max-width:385px){html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{font-size:28px!important;line-height:26px!important}html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:18px!important}html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst i{display:none}}
+/* a narrow phone */
+@media (max-width:385px){html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{font-size:31px!important;line-height:32px!important}html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:21px!important}}
 @media (max-width:385px){html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done[data-g="anagram"] b{font-size:13px!important;letter-spacing:-.01em!important}}
 /* nothing to read under 13px */
 html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x .pk :is(.pcat,.pcat i,.pst,.pst i){font-size:13px!important}
