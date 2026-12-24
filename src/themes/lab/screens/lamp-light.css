@@ -8,8 +8,8 @@ html.lay-d:not([data-x]) #stage#stage#stage .pgrid{isolation:isolate;--lrgb:var(
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage .pgrid{--lrgb:96,214,64}
 .pgrid:has(>button:nth-child(3n+1).lit){--lx:-1}.pgrid:has(>button:nth-child(3n+2).lit){--lx:0}.pgrid:has(>button:nth-child(3n).lit){--lx:1}
 .pgrid:has(>button:nth-child(-n+3).lit){--ly:-1}.pgrid:has(>button:nth-child(n+4):nth-child(-n+6).lit){--ly:0}.pgrid:has(>button:nth-child(n+7):nth-child(-n+9).lit){--ly:1}
-html.lay-d:not([data-x]) #stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{content:"";position:absolute;z-index:2;width:150%;height:150%;left:calc(-25% + var(--lx)*(100% + 11px)/3);top:calc(-25% + var(--ly)*(100% + 11px)/3);pointer-events:none;mix-blend-mode:color-dodge;
-background:radial-gradient(closest-side,rgba(var(--lrgb),.85) 18%,rgba(var(--lrgb),.68) 30%,rgba(var(--lrgb),.46) 44%,rgba(var(--lrgb),.27) 58%,rgba(var(--lrgb),.13) 72%,rgba(var(--lrgb),.04) 87%,transparent)}
+html.lay-d:not([data-x]) #stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{content:"";position:absolute;z-index:2;width:118%;height:118%;left:calc(-9% + var(--lx)*(100% + 11px)/3);top:calc(-9% + var(--ly)*(100% + 11px)/3);pointer-events:none;mix-blend-mode:color-dodge;
+background:radial-gradient(closest-side,rgba(var(--lrgb),.7) 20%,rgba(var(--lrgb),.52) 34%,rgba(var(--lrgb),.34) 48%,rgba(var(--lrgb),.19) 62%,rgba(var(--lrgb),.09) 76%,rgba(var(--lrgb),.04) 87%,transparent)}
 html.lay-d:not([data-x]) #stage#stage#stage#stage .pgrid button.lit{z-index:3!important}
 /* on clay and on the pale pads of your turn color-dodge washes out: there the light tints */
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid.yours:has(>.lit:not(.bad))::after{mix-blend-mode:hard-light}
