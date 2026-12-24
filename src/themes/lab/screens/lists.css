@@ -37,15 +37,16 @@ html:root button.cathead:focus-visible{outline:2px solid var(--red);border-radiu
 html:root button.cathead h3{margin:0;font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-transform:uppercase}
 html:root button.cathead .more{display:flex;align-items:center;gap:8px;min-height:0;padding:0;font-size:13px;color:var(--muted)}
 html:root button.cathead .more svg{width:7px;height:12px}
-html:root .grow{position:relative;height:58px;min-height:0;padding:0 16px 0 8px;gap:12px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html:root .grow+.grow::before{content:"";position:absolute;top:0;left:100px;right:0;height:1px;background:var(--line)}
+html:root .grow{position:relative;height:74px;min-height:0;padding:0 16px 0 8px;gap:12px;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html:root .grow+.grow::before{content:"";position:absolute;top:0;left:124px;right:0;height:1px;background:var(--line)}
 html:root .grow:active{background:var(--panel2)!important;transform:none}
 html:root .grow:focus-visible{outline-offset:-3px}
 html:root .grow .gn{gap:1px}
+html:root .grow:not(.big) .gn b{white-space:normal;overflow:visible;line-height:18px;text-wrap:balance}html:root .grow:not(.big) .tdm{margin-left:0}
 html:root .grow .gn b{font-size:15px;line-height:20px;font-variation-settings:"wdth" 112}
 html:root .grow small{font-size:13px;line-height:1.2;color:var(--muted)}
 html:root .grow .gv{flex:none;display:grid;gap:3px;justify-items:end;text-align:right}
-html:root .grow .gv b{font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}
+html:root .grow .gv b{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}
 html:root .grow .gv.new b{font-size:14px;letter-spacing:0;color:var(--muted)}
 @include themes/lab/screens/skill-rows.css
 @include themes/lab/screens/move-trace.css

@@ -32,13 +32,13 @@ const gamesTxt = n => `${n} game${n === 1 ? "" : "s"}`;
 const todayMark = g => dailyPicks().includes(g) && !playedToday(g.id) ? `<em class="tdm">Today</em>` : "";
 function gameRow(g) {
   const f = rowFacts(g);
-  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b><small>${roundsTxt(f.plays)}${todayMark(g)}</small></span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
+  return `<button class="grow" data-g="${g.id}">${rowArt(g.id)}<span class="gn"><b>${g.name}</b>${todayMark(g) && `<small>${todayMark(g)}</small>`}</span>${f.val ? `<span class="gv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</button>`;
 }
 // the picture is the big drawing of the game (components/hero-art) if there is one, else its icon
 const featArt = id => { const a = typeof heroArt === "function" ? heroArt(id) : ""; return a ? `<span class="fart">${a}</span>` : `<span class="fart ico">${gameIco(id)}</span>`; };
 function featTile(g, most) {
   const f = rowFacts(g);
-  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays ? (most ? "Most played, " : "") + roundsTxt(f.plays) : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
+  return `<button class="gfeat gf-${g.cat}${f.plays ? "" : " first"}" data-g="${g.id}">${featArt(g.id)}<b class="fn">${g.name}</b><small>${f.plays && most ? "Most played" : ""}${todayMark(g)}</small>${f.val ? `<span class="fv"><b>${f.val}</b><small>${f.cap}</small></span>` : `<span class="fv new"><b>New</b></span>`}</button>`;
 }
 // the game with the most rounds leads its skill; before any round it is the one in Today's Six
 function skillBlock(gs) {

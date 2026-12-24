@@ -1,17 +1,23 @@
 /* ABOUT THIS FILE
-   The two drawings of a trial's path, both made with the camera and lamp of the big game pictures (components/hero-art/solids.js), so the steps and what stands on them
-   are one object: fronts level, seen a little from the left and above, lit from straight above. In Lab the steps are carved from one block of the
-   dark rock Sisyphus climbs on Progress (assets/trials/rock.webp, cut from that photo), and the painting's warm light falls down them from the top. Greek cuts them in marble. A part of path.js.
+   A trial's path under its medallions. In Lab the Trials page shows one picture: the stair and the small temple on its landing in one block of the dark rock Sisyphus climbs on Progress,
+   in the painting's warm light (assets/trials/stair.webp, made once by assets/trials/make/stair.py). The rest is drawn with the camera and lamp of the big game pictures
+   (components/hero-art/solids.js), which that picture shares: Greek's marble stair and temple, and the plain stair on the card after a round (the same rock, assets/trials/rock.webp). A part of path.js.
      stairSvg(land, first)  six steps, and a wide landing after them when land is true; first = the first step is where an open trial starts, in the accent.
-     templeSvg()            the reward, the Greek look, as a small marble temple for that landing
+     templeSvg()            the reward, the Greek look, as a small temple for that landing; in Lab only its place, because the picture has it
 */
 const STAIR = { in: 22, w: 56, rise: 26, foot: 40, deep: 59 }; // in the drawing's units: where the first step begins, a step's width and rise, the first step's height, how deep a tread is
 const stairCam = (cx, cy) => heroKit({ pitch: 24, slant: -.22, cx, cy }), STAIR_UP = Math.cos(24 * Math.PI / 180); // one unit up is this much on the page
 let stairN = 0;
+const STAIR_PIC = "data:image/webp;base64,{{base64 assets/trials/stair.webp}}";
 const ROCK = "data:image/webp;base64,{{base64 assets/trials/rock.webp}}";
 // drawn in the stone of the look that is on now, also when the page opens before the theme has switched the drawing set
 function inStone(draw) { const was = heroFlat; heroFlat = document.documentElement.dataset.skin === "greek"; try { return draw(); } finally { heroFlat = was; } }
-const stairSvg = (land, first) => inStone(() => stairDraw(land, first)), templeSvg = () => inStone(templeDraw);
+const stairSvg = (land, first) => inStone(() => land && !heroFlat ? stairPhoto(first) : stairDraw(land, first)), templeSvg = () => inStone(() => heroFlat ? templeDraw() : `<i class="temple"></i>`);
+// the picture; the first step of an open trial is tinted with the accent, the grain of the rock stays
+function stairPhoto(first) {
+  const { in: at, w, foot, deep } = STAIR, x = at + w, y = 346 - foot, dx = deep * .22, dy = deep * Math.sin(24 * Math.PI / 180), step = `M0 ${y - dy}H${x - dx}L${x} ${y}V346H0Z`;
+  return `<svg class="hart stair" viewBox="0 0 520 346" aria-hidden="true"><defs><linearGradient id="stgp" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="346"><stop class="g0" offset="0"/><stop class="g1" offset="1"/></linearGradient></defs><image href="${STAIR_PIC}" width="520" height="346"/>${first ? `<g class="stfirst"><path d="${step}"/><path class="lip" d="M0 ${y}H${x}"/></g>` : ""}<path d="M0 230H520V346H0Z" fill="url(#stgp)" stroke="none"/></svg>`;
+}
 // the photo stands once in the drawing (id + "r"); every face shows its own part of it
 const rock = (id, cut, o, soft) => `<g clip-path="url(#${cut})"><use href="#${id}r" opacity="${o}"${soft ? ' style="mix-blend-mode:soft-light"' : ""}/></g>`;
 function stairDraw(land, first) {

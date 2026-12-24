@@ -1,21 +1,30 @@
 /* ABOUT THIS FILE
-   The bold look, results: your last 20 rounds under the verdict, one slim bar each (usualStrip() in pages/games/results-strip.js), your usual range as a band behind them,
-   this round last, in the accent. No dots: what you read is the row of heights. After a new best the bar of the old best is black. A part of results.css, which lists it.
+   The bold look, results: this round against your usual and your best (usualStrip() in pages/games/results-strip.js): a thin pale line of rounds over your usual range,
+   your best a level line, this round the red mark at the end; after a new best the ground won is green, its gain the biggest thing there. The words stand right of the plot (--gut). A part of results.css, which lists it.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:64px;display:flex;flex-direction:column;flex:1 1 auto;max-height:clamp(150px,29dvh,264px);width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;line-height:18px;color:var(--muted);margin-bottom:6px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;display:flex;align-items:flex-end;gap:6px;flex:1 1 auto;min-height:var(--sh);border-bottom:2px solid var(--line)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr{position:relative;flex:1;border-radius:3px 3px 0 0;background:#8C8C98}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.was{background:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.now{background:var(--red);transform-origin:50% 100%;animation:rsnow .28s 1.05s cubic-bezier(.2,.8,.3,1) backwards}
-@keyframes rsnow{from{transform:scaleY(0)}}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{position:absolute;left:0;right:0;border-radius:3px;background:#DADAE1}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{background:#33333C}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr:not(.now,.was){background:#787884}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;line-height:18px;color:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{display:inline-block;width:16px;height:10px;margin-right:8px;border-radius:3px;background:#D0D0D8}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{background:#454550}
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px;max-height:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) :is(.urh,.rsl){font-size:13px;line-height:16px}}
-@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:30px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}}
-/* your best: a hair line over the bars, its name on the line of words above */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbl{position:absolute;left:0;right:0;height:2px;margin-bottom:-1px;border-radius:1px;background:var(--ink)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbn{font-weight:600;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:80px;--gut:112px;--rsband:#DADAE1;--rspale:#8C8C98;--rsgain:#11804B;display:flex;flex-direction:column;flex:1 1 auto;max-height:clamp(150px,26dvh,240px);width:100%;margin:auto 0 0;padding-top:20px;text-align:left;animation:up .5s .75s var(--ease) backwards}
+html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--rsband:#33333C;--rspale:#8A8A96;--rsgain:#2FBF7A}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;flex:1 1 auto;min-height:var(--sh)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp{position:absolute;inset:0 calc(var(--gut) + 10px) 0 0}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp>*{position:absolute}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp svg{inset:0;width:100%;height:100%;overflow:visible}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsp path{fill:none;stroke:var(--rspale);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{left:0;right:-10px;border-radius:4px;background:var(--rsband)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbl{left:0;right:-10px;height:2px;margin-top:-1px;border-radius:1px;background:var(--ink)}
+/* this round */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsnow{left:100%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--bg);animation:rsnow .28s 1.05s cubic-bezier(.2,.8,.3,1.3) backwards}
+@keyframes rsnow{from{opacity:0;transform:scale(.3)}}
+/* a new best: the ground won, from the old one up to here */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspo{left:0;right:-10px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--rsgain) 26%,var(--bg));transform-origin:50% 100%;animation:rspo .28s .95s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes rspo{from{transform:scaleY(0)}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng .urg{position:absolute;left:calc(100% - var(--gut) + 16px);margin:0;translate:0 -50%;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:min(56px,calc((var(--gut) - 16px)/(var(--n)*.8)));line-height:.8;letter-spacing:-.03em;color:var(--rsgain)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng .urg small{display:block;margin-top:5px;font:600 15px/16px var(--f-body);letter-spacing:0}
+/* the words, at the height of what they name */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw{position:absolute;left:calc(100% - var(--gut) + 16px);translate:0 -50%;white-space:nowrap;font-size:15px;line-height:18px;font-weight:600;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw b{display:block;font-size:13px;line-height:16px;font-weight:400;color:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin:8px calc(var(--gut) - 6px) 0 0;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl span:last-child{color:var(--ink);font-weight:600}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:64px;max-height:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) :is(.rsw,.rsw b){display:block;font-size:13px;line-height:16px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsw b{display:inline}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsnow{width:16px;height:16px;margin:-8px}}
+@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng .urg{font-size:min(30px,calc((var(--gut) - 16px)/(var(--n)*.8)))}}
 /* a round that is no best leaves the accent to the ring: Up next is graphite, its white arrow is the key */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix){background:linear-gradient(#2C2C33,#1B1B20);box-shadow:var(--low-sh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix)>*{--red:var(--red-hi);--panel:var(--tile)}

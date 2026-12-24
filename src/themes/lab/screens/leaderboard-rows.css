@@ -15,6 +15,11 @@ html:root:not([data-skin="greek"]) .podbox+.lbstep{--ink:var(--tile-ink);--muted
 html:root:not([data-skin="greek"]) .podbox+.lbstep:active{box-shadow:none}
 html:not([data-skin="greek"]) .tds li{padding:8px 0 6px;border-radius:var(--r-in)}
 html:not([data-skin="greek"]) .tds .catch{--pm:var(--ink);background:linear-gradient(#3E3E48,#2E2E36);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 var(--red-hi)}
+/* how to pass the next player: the lit game above is this key's own tab, so the game is there once, and the gap is what you read */
+html:not([data-skin="greek"]) .podbox:has(+.lbgap) .catch{position:relative;border-radius:var(--r-in) var(--r-in) 0 0;background:#3E3E48;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+html:not([data-skin="greek"]) .podbox:has(+.lbgap) .catch::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;background:#3E3E48}
+html:root:not([data-skin="greek"]) .podbox+.lbgap{padding-left:16px;box-shadow:0 2px 0 #050507}html:not([data-skin="greek"]) .lbgap .gart{display:none}
+html:root .lbgap b+small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}html:root:not([data-skin="greek"]) .lbgap b{font-size:22px;line-height:26px}
 /* fourth and on: one white list */
 html:not([data-skin="greek"]) :is(.tdrows,.lbrows){display:grid;border-radius:var(--r);background:var(--panel);overflow:hidden}
 html:not([data-skin="greek"]) :is(.tdline.me,.lbrows li.me){border-radius:0}

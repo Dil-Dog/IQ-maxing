@@ -1,12 +1,10 @@
 /* ABOUT THIS FILE
-   Progress, the six skills on one instrument, set into the hill under the statue: one lane for each skill, all built the same.
-   A lane whose game is clearly up or down says everything: skill and game, a rail with the marker on it, your usual score under its tick, the score, the verdict on a badge.
-   The others (.brief) say only the skill, the marker on its rail, the score with its unit and the verdict; their game and usual score stand in the lane when it is opened.
-   The marker and the score are the same thing, the middle of the last five rounds (the heading says so); the tick and the number under it are the middle
-   of the rounds before. The tick is the middle of every rail, so the way from it to the marker is how far you moved; the faint segment is where half of the rounds before fell.
-   All are placed from the numbers as printed (lanePlace() in verdicts.js).
+   Progress, the six skills on one instrument, set into the hill under the statue: one lane for each skill, all six built the same.
+   The skill and the game it speaks of, a rail, the score, the verdict. On the rail lies your usual range as a band, and the marker: the middle of your last five rounds.
+   Inside the band is "Usual"; past it a bar runs from the band's end to the marker, so what you see is how far you left your usual behind. Better is to the right.
+   All are placed from the numbers as printed (lanePlace() in verdicts.js); the numbers of the usual range are said when a lane is opened.
    Three verdicts: up, usual, down (laneWord()). Clearly up or down is a solid badge with a solid bar: the gain told in the headline. A marker past
-   the usual range without that could still be luck: "Up so far", a pale word. Inside it: "Usual". The best stands first, the worst last. A tap opens a lane and says what its word means.
+   the usual range without that could still be luck: "Up so far", a pale word and a pale bar. The best stands first, the worst last. A tap opens a lane and says what its word means.
    A part of answer.js; the look is in themes/lab/screens/progress-skills.css.
 */
 // the game a lane is about: one that clearly moved, else the one with the most rounds this month
@@ -30,16 +28,17 @@ function skillLane({ c, r }) {
   const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback", big = nb && band ? unit : val;
   const at = band && lanePlace(g, now, band), x = at && at.x, mode = nb && band ? val : s.label === "All rounds" ? "" : s.label;
   const usual = band ? rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now)) : "", side = band ? laneSide(g, now, band) : 0, word = band ? laneWord(r, side) : r.need ? plural(r.need, "more round") : "Rating", cls = r.v === "up" || r.v === "down" ? r.v : side ? side > 0 ? "hi" : "lo" : "", f = v => v.toFixed(2);
-  const unitS = nb && band ? val : unit === "points" ? "pts" : unit, full = r.v === "up" || r.v === "down", what = g.name + (nb && mode ? `, ${mode}` : "");
+  const unitS = nb && band ? val : unit === "points" ? "pts" : unit, what = g.name + (nb && mode ? `, ${mode}` : "");
   const said = band ? `${word}, now ${s.fmt(now)}, usually ${usual}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`;
-  return `<div class="lane ${cls}${full ? "" : " brief"}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(what)}
-    <span class="lnt" aria-hidden="true">${band ? `<i class="us" style="left:${f(at.l)}%;width:${f(at.r - at.l)}%"></i><i class="far" style="left:${f(Math.min(x, 50))}%;width:${f(Math.abs(x - 50))}%"></i><i class="mid"></i><i class="ndl" style="left:${f(x)}%"></i>` : ""}</span><b class="lnv">${big}${unitS && !full ? `<small>${unitS}</small>` : ""}</b>
-    <small class="lnr" aria-hidden="true">${usual}</small><em class="lnw">${word}</em></button>
+  const past = side > 0 ? [at.r, x] : side < 0 ? [x, at.l] : null; // the way from the band's end to the marker
+  return `<div class="lane ${cls}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${name(what)}
+    <span class="lnt" aria-hidden="true">${band ? `<i class="us" style="left:${f(at.l)}%;width:${f(at.r - at.l)}%"></i>${past ? `<i class="far" style="left:${f(past[0])}%;width:${f(past[1] - past[0])}%"></i>` : ""}<i class="ndl" style="left:${f(x)}%"></i>` : ""}</span><b class="lnv">${big}${unitS && !(nb && band) ? `<small>${unitS}</small>` : ""}</b>
+    <em class="lnw">${word}</em></button>
     <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r, side) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${big}`, usual: `usual ${usual}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
 }
 function skillTiles(rs, total) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 3 : v(x) === "down" ? -3 : v(x) !== "level" ? -9 : laneAt(x.r);
-  return `<div class="lanes">${total ? `<p class="lnh"><span><i class="ndl"></i>last five rounds</span><span aria-hidden="true"><i class="mid"></i>usual</span><span aria-hidden="true">better<svg viewBox="0 0 12 10"><path d="M1 5h9M6.500 1.500 10 5 6.500 8.500"/></svg></span></p>` : ""}${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
+  return `<div class="lanes">${total ? `<p class="lnh"><span><i class="ndl"></i>last five rounds</span><span aria-hidden="true"><i class="us"></i>your usual</span><span aria-hidden="true">better<svg viewBox="0 0 12 10"><path d="M1 5h9M6.500 1.500 10 5 6.500 8.500"/></svg></span></p>` : ""}${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
 }
 // one lane is open at a time
 function laneTap(b) {

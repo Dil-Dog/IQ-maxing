@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The bold look (v180): the Today screen. One red tile (Up Next), graphite tiles for the rest, a big planet beside the days played.
+   The bold look (v180): the Today screen. One red tile (Up Next), white keys for the games still to play, graphite for the ones played, a big planet beside the days played.
    --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen. All six done: today-done.css.
 */
 @media (max-width:999px){
@@ -36,7 +36,6 @@ html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;pad
 }
 /* every tile: icon at the top, words on the bottom edge */
 html.lay-d:not([data-skin="greek"]) .h2x .pk{background:var(--tile)!important;color:var(--tile-ink);padding:12px!important;min-height:0;gap:0;box-shadow:inset 0 0 0 1px var(--tile-line)!important}
-html.lay-d:not([data-skin="greek"]) .h2x .pk.done{background:var(--tile-done)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:40px!important;height:40px!important;margin:-2px 0 auto -2px!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 118;line-height:1.12;letter-spacing:0;order:2}
 html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-family:var(--f-body,inherit)!important;font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
@@ -51,8 +50,8 @@ html:not([data-skin="greek"]) .h2x .pk .pst em{display:block;font-family:var(--f
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done .pst{display:flex;align-items:baseline;gap:3px;min-width:0}
 html:not([data-skin="greek"]) .h2x .pk.done .pst em{min-width:0;white-space:nowrap}
 html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 13px/1 var(--f-body,inherit);color:var(--tile-muted)}
-html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#17171B;color:#FFF}html[data-theme="dark"]:not([data-skin="greek"]) .h2x .pk .ok{background:#A9A9B4;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-ink)}
+html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#F4F4F6;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
 html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:12px;height:12px}
 html.lay-d:not([data-skin="greek"]) .h2x:has(.swarn) .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x:has(.swarn) .pk .pst em{font-size:22px}
