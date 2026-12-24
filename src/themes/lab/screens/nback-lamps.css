@@ -1,14 +1,16 @@
 /* ABOUT THIS FILE
-   N-Back: the nine lamps, lenses of smoked glass with a thin copper wire inside (assets/nback/lamp.svg), and behind their deck one dark board for each step you think back: 1-back has one,
-   3-back three. The boards are the same always and never show where a square was. Lit, a lamp burns white and fills its
-   well with light. Greek has tiles of clay for lamps (themes/greek/play-pads.css) and glazed plates with a terracotta edge. Listed by nback.css.
+   N-Back: the nine lamps, lenses of dead gray glass with a thin wire inside (assets/nback/lamp.svg), and behind their deck one dark board for each step you think back: 1-back has one,
+   3-back three. The boards are the same always and never show where a square was. Lit, it is the same lamp with its wire white hot and its glass and
+   well full of light (lamp-lit.svg over the accent color; what falls on the others: lamp-light.css). Greek has tiles of clay for lamps (themes/greek/play-pads.css) and glazed plates with a terracotta edge. Listed by nback.css.
 */
 .nbback{display:none}
 .nbx>.pgrid{isolation:isolate}
 @media (max-width:699px){
-html:not([data-skin="greek"]){--nblamp:url("data:image/svg+xml,{{svg-url assets/nback/lamp.svg}}")}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.lit,.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;background:var(--nblamp) 50%/100% no-repeat}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;border-radius:50%;background:var(--lit-core);box-shadow:none}
+html:not([data-skin="greek"]){--nblamp:url("data:image/svg+xml,{{svg-url assets/nback/lamp.svg}}");--nblamplit:url("data:image/svg+xml,{{svg-url assets/nback/lamp-lit.svg}}")}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad)::after{inset:0;margin:auto;height:76%;aspect-ratio:1;border-radius:50%;background:var(--nblamp) 50%/100% no-repeat;box-shadow:none}
+/* the same lamp, burning: the wire is white, the accent fills the glass, the rim shines and the well is full of light */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:var(--nblamplit) 50%/100% no-repeat,radial-gradient(circle closest-side,color-mix(in srgb,var(--red) 40%,#FFF) 24%,color-mix(in srgb,var(--red) 86%,#FFF) 62%,var(--red) 80%,color-mix(in srgb,var(--red) 74%,#000))}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit:not(.bad){background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--red) 88%,#FFF) 50%,var(--red) 62%,color-mix(in srgb,var(--red) 58%,#000) 100%)!important;box-shadow:inset 0 3px 4px -1px rgba(0,0,0,.55),inset 0 -1.5px 0 rgba(255,255,255,.4),0 0 0 1.5px color-mix(in srgb,var(--red) 55%,#FFF)!important}
 /* the light of the room falls on the top of the machine */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:radial-gradient(75% 48% at 50% 0,rgba(255,255,255,.2),transparent),var(--deck);box-shadow:inset 0 2px 0 rgba(255,255,255,.46),inset 1.5px 0 0 rgba(255,255,255,.1),inset -1.5px 0 0 rgba(255,255,255,.1),0 10px 0 #1C1C22,0 11px 0 #000,0 26px 24px -6px rgba(0,0,0,.7)}
 }

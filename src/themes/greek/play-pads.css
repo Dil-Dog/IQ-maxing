@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the nine squares of N-Back and Echo Grid. Thick tiles of fired clay, lit from above, a painted rosette on every one
-   (all nine alike, so nothing marks a place). Lit, the same rosette (dim until then) burns pale in green and light falls on the tiles beside it. On your turn in
+   (all nine alike, so nothing marks a place). Lit, the same rosette (dim until then) burns pale in glowing green; the light on the tiles around it: themes/lab/screens/lamp-light.css. On your turn in
    Echo Grid the tiles stand higher and their clay turns bright. Also the lamps that count a pattern, and the Match key. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--pad:#9A4F2F;--pad-hi:#DB9068;--pad-lo:#5A2912;--pad-foot:#1E0C05;--pad-line:#D08A62;--pad-ros:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette.svg}}");--pad-roslit:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-lit.svg}}");--pad-rosup:url("data:image/svg+xml,{{svg-url assets/greek/pad-rosette-up.svg}}");--padin:6px}
@@ -11,7 +11,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:not(.lit,.bad,.miss){background:var(--pad-rosup) center/56% auto no-repeat,#C86A3B!important;box-shadow:inset 0 2px 0 #F0A47B,0 6px 0 #6E3218,0 9px 7px -2px rgba(0,0,0,.5)!important;transform:translateY(-2px)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:active{transform:translateY(2px)!important;box-shadow:inset 0 2px 0 #C97A52,0 2px 0 #5E2A14!important}
 /* lit */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:not(.bad){background:var(--pad-roslit) center/62% auto no-repeat,radial-gradient(circle closest-side,#A6EE86 0 78%,transparent 78.6%),#5FC23F!important;box-shadow:inset 0 0 0 2px #D8F9C8,0 4px 0 #2F7A22,0 0 0 5px rgba(126,217,87,.34),0 0 0 12px rgba(126,217,87,.15)!important;z-index:1}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:not(.bad){background:var(--pad-roslit) center/62% auto no-repeat,radial-gradient(circle,#8FE56B 18%,#62C843 52%,#3E9E2A 96%)!important;box-shadow:inset 0 0 0 2px #D8F9C8,inset 0 0 0 3.5px rgba(26,84,14,.35),0 5px 0 #2C7220,0 6px 0 var(--pad-foot)!important}
 /* wrong: the tile you tapped is red with a cross. In the replay the order is written where the rosette was, and the one you missed has a green edge */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.bad{background:#C33A33!important;color:#fff!important;box-shadow:inset 0 0 0 2px #FFC9C4,0 4px 0 #6E1B17!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:has(.eno):not(.lit,.bad){background:var(--pad)!important;color:#fff!important}
@@ -27,3 +27,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage 
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:disabled:not(.ok,.no){background:#3A3733!important;color:#C9C1B2!important;text-shadow:0 -2px 0 #141210!important;box-shadow:inset 0 5px 0 #1E1C19,inset 0 -2px 0 #5A554D,0 0 0 4px #03050C!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}
+/* Echo Grid stands a little lower, its foot on the hill */
+@media (max-width:699px) and (min-height:780px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) #stage:has(>.pgrid)>.cue{padding-top:22px!important}}
