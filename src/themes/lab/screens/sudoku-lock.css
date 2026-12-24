@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Sudoku, two things. A finished box is locked: a thin green edge of light stays round it for the rest of the game (--bx and --by: a cell's place in its box, 0 to 2, so every cell draws only its outer sides).
-   And the strip between the board and the keys (.sdsay): it comes only with something to say, why a number is wrong or what a hint did. While it is there (.pad.told) the two rows of
-   keys are a little lower and closer, so it covers none of them, and the middle of every key stays on that key: a finger on its way still hits (they glide, sdMakeRoom() in sudoku-say.js).
+   And the strip between the board and the keys (.sdsay): it comes only with something to say, why a number is wrong or what a hint did. Its place there is always kept, so the keys
+   never move and none is covered.
    On a wide screen it is a line under the keys that takes no room. Both looks. Listed by sudoku-plates.css.
 */
 .sd{--lock:#12935A}html[data-theme="dark"] .sd{--lock:#35C982}html[data-skin="greek"] .sd{--lock:#2E8A1F}html[data-skin="greek"][data-theme="dark"] .sd{--lock:#7FD562}
@@ -14,11 +14,11 @@ html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){position:relative;--say:25px;
 .sdsay.bad{background:#F6D3D6;color:#A3101A}
 .sdsay.bad::before{content:"";flex:none;width:17px;height:17px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#B3131C}
 html[data-theme="dark"] .sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:inset 0 0 0 1.5px #C8303A}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){padding-top:33px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){padding-top:33px}
 }
 @keyframes sdsay{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sdsay.on{animation:none}}
 /* lower phones: a lower strip, and only the keys give height, so the board and the helpers stay where they are */
-@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:21px;--say-y:2px}.sdsay.on{font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){padding-top:28px}}
-@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){--lay:1.5px;padding-top:26px;padding-bottom:9px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad)>button[data-left]{height:49px!important;min-height:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad) .tools button.tl#nb{height:44px!important}}
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad.told:not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:21px;--say-y:2px}.sdsay.on{font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){padding-top:28px}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1.5px;padding-top:26px;padding-bottom:9px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:49px!important;min-height:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad) .tools button.tl#nb{height:44px!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}

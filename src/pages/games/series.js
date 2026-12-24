@@ -118,8 +118,9 @@ G({
       // the lock answers at once, and nothing else says it again (the key only rests); then the steps run along the row and down to the answer, all within half a second
       SFX.p(ok ? "series.ok" : "series.no"); lamps.set(qi, ok);
       if (ok) { lock.open(cur.ans); floatPts(lock.face, hint ? "+½" : "+1"); } else { lock.refuse(ea.value.trim()); ctx.t(() => lock.show(cur.ans, ea.value.trim()), FX.ok() ? 260 : 700); }
-      if (split) lock.split();
-      const tell = k => { if (!split) lock.hop(k, step(sq[k], sq[k + 1], ratio), ok ? "ok" : "", k === last); lock.pop(k + 1); };
+      const two = /last two numbers/.test(cur.e); // made from the last two: those two are underlined and one arc leads on, a step over every gap would tell another rule
+      if (split) lock.split(); else if (two) lock.pair();
+      const tell = k => { if (!split && (!two || k === last)) lock.hop(k, step(sq[k], sq[k + 1], ratio), ok ? "ok" : "", k === last); lock.pop(k + 1); };
       for (let k = 0; k < last; k++) ctx.t(() => tell(k), k * st);
       ctx.t(() => tell(last), last * st);
       qi++; ctx.t(next, tq + (ok ? 1300 : 2900));

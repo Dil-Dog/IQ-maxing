@@ -5,7 +5,7 @@
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules{--rm:54px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 0;width:auto;height:92px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.i,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i{display:grid;grid-template:66px 26px/100%;gap:0;place-items:center;height:92px;box-shadow:none}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i>small{font-size:min(17px,4.3vw);line-height:24px;letter-spacing:-.02em}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.now::after{left:calc(50% + 15px);top:-1px;width:18px;height:19px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .rules.rules.rules i.bad::after{left:calc(50% + 15px);top:-1px;width:18px;height:19px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:8px;min-height:0;max-height:none;padding:6px 10px 10px 6px;align-items:center}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row.row{display:block;flex:none;width:auto;height:auto;margin:0;padding:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:82px;display:flex;align-items:center;justify-content:center;gap:3px;width:66px;height:var(--kh);flex-direction:column;min-height:0;max-height:none;margin:0;padding:0;font-size:15px!important;line-height:20px}

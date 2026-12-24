@@ -24,7 +24,7 @@ G({
       // the letters, and drips that can grow; when they have, .iall lies over both: the whole word as one piece, with no seam
       return `<span class="isr">${w}</span><svg class="iword" viewBox="0 0 300 ${h}" aria-hidden="true"><defs><filter id="ibl" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="1.9"/></filter></defs>${drips.map((d, k) => `<g class="idrip" data-y="${W.d[k][3]}">${lit("idc" + k, d)}</g>`).join("")}${lit("iwl", W.w)}<g class="iall">${lit("iwa", W.w + drips.join(""))}${W.d.map(glint).join("")}</g><g clip-path="url(#iwl)">${inkGloss(W.w, h)}</g><path class="irun" data-x="${x}" data-y="${end}"/></svg><svg class="ipool" viewBox="-150 -14 300 28" style="--x:${(x / 3).toFixed(1)}%" aria-hidden="true">${INK_POOL(greek)}</svg>`;
     };
-    const FLASH = 110, MARKS = 220; let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
+    const FLASH = 110, MARKS = 170; let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
     stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="plate inkbox" data-ask="Tap the ink color, not the word"><div class="inkword" id="iw"></div></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}<svg class="inkmark" viewBox="0 0 24 24" aria-hidden="true"><path class="imk-y" d="M4 13l5.500 5.500L20 6"/><path class="imk-n" d="M5 5l14 14M19 5L5 19"/></svg></button>`).join("")}</div>`;
     const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
     // a thread of ink still joins the longest drip to the pool, however far below it lies on this phone
@@ -36,7 +36,7 @@ G({
       FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: Math.max(330, ...late.map(t => t + 270)), fill: "backwards" });
       FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: Math.max(250, wait - 40, ...late.map(t => t && t + 210)), fill: "backwards" }); if (wait) FX.a($(".ipool", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: wait, fill: "backwards" }); shownAt = performance.now(); }
     // after a miss the key you pressed has a red edge and a cross and the right one a graphite edge and a check (never a whole key in red or green: those are answers here). The marks stand for
-    // MARKS ms, until the next word stands there whole (170 ms) and no longer, or they would seem to belong to it; the next tap takes them away at once
+    // MARKS ms, until the next word stands there whole and no longer, or they would seem to belong to it; the next tap takes them away at once
     const clean = () => $$(".inkno,.inkyes,.gotit", stage).forEach(x => x.classList.remove("inkno", "inkyes", "gotit")); let dry = 0;
     $("#ib", stage).onclick = e => {
       const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word

@@ -92,7 +92,7 @@ G({
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       step(n - crowns.length);
       if (crownStand.matches) cue.foot("", 0); else cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]);
-      // one broken rule at a time is drawn on the board, and only its picture has the cross; the others follow, a second each, and the last one stays
+      // one broken rule at a time is drawn on the board (every broken one has its cross under the board); the others follow, a second each, and the last one stays
       const show = m => {
         ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", !!m && (i === m[2] || i === m[3])));
         (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]);

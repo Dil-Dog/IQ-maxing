@@ -88,6 +88,8 @@ function seriesLock(stage) {
       FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 160 });
     },
     split() { $$(".n", row).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga")); },
+    // the two numbers the answer is made from
+    pair() { $$(".n", row).slice(-2).forEach(el => el.classList.add("ga")); $$(".hop:not(.last)", row).forEach(el => { el.textContent = ""; $(".slk-arc", el.parentNode).style.display = "none"; }); },
     pop(k) { const el = $$(".n u", row)[k]; if (el) FX.pop(el, 1.08, 220); },
     open(ans) {
       turn(face(slkNum(ans), "ok")); lock.classList.add("open");
