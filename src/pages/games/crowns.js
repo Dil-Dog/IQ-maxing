@@ -81,15 +81,15 @@ G({
         if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
           bad.add(a); bad.add(b); if (why) continue;
           // the first clash is explained: a red strip goes round the row, column or region the two crowns share
-          const [w, same, r] = ra === rb ? ["Two crowns in one row", i => Math.floor(i / n) === ra, 0] : ca === cb2 ? ["Two crowns in one column", i => i % n === ca, 1] : reg[a] === reg[b] ? ["Two crowns in one region", i => reg[i] === reg[a], 2] : ["Two crowns touch", i => i === a || i === b, 3];
+          const [w, same, r] = ra === rb ? ["Two in one row", i => Math.floor(i / n) === ra, 0] : ca === cb2 ? ["Two in one column", i => i % n === ca, 1] : reg[a] === reg[b] ? ["Two in one region", i => reg[i] === reg[a], 2] : ["Two crowns touch", i => i === a || i === b, 3];
           why = w; clash = same; rule = r;
         }
       }
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b> crowns${bad.size ? ". Some clash." : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
+      if (!done) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? "" : " crowns"}${bad.size ? `. ${why}` : " placed."}</span>`; cue("One per", "", bad.size ? "bad" : ""); }
       cs.style.setProperty("--qp", crowns.length / n); ring.innerHTML = bad.size ? clashRing(n, clash) : "";
-      // the four rules on the line over the board: a broken one stands there alone with its reason. A crown waits on each region's color in the rail and leaves it once placed
-      cue.foot("rules", 4, k => [k === rule ? "bad" : done ? "on" : "", k === rule ? CROWN_RULES[k].replace(/<small>.*/, `<small>${why}</small>`) : CROWN_RULES[k]]);
+      // the four rules on the top lip of the tray: a broken one lights up. A crown waits on each region's color in the rail and leaves it once placed
+      cue.foot("rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]);
       cue.rack("sockets", n, k => { const own = crowns.filter(i => reg[i] === order[k]); return [(own.length ? "out" : "") + (own.some(i => bad.has(i)) ? " bad" : ""), CROWN, `--rc:var(--rg${rgp[order[k] % 8]})`]; });
       if (crowns.length === n && !bad.size && !done) {
         done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
