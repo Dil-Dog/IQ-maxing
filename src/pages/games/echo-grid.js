@@ -15,10 +15,10 @@ G({
     let seq = [], len = 2, tries = 0, best = 0, pos = 0, input = false, run = 0, playing = false, unseen = false;
     stage.innerHTML = `<div class="status" id="qs">Watch closely</div><div class="pgrid" id="qg" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, (_, k) => `<button data-k="${k}" aria-label="square ${k + 1}"></button>`).join("")}<i class="egbed" aria-hidden="true"></i><i class="egfloor" aria-hidden="true"></i></div>`;
     const qg = $("#qg", stage), qs = $("#qs", stage), cue = makeCue(qs), cells = $$("button", qg);
-    // the stage, with nine places for lamps (the longest pattern) and one numbered lamp in use for each step of this one: on = how many have shown or been tapped. It never says which squares
+    // the stage, with nine places for panes (the longest pattern) and one numbered pane in use for each step of this one: on = how many have shown or been tapped. It never says which squares
     const say = (small, big, on, cls = "") => { cue(small, big, cls); cue.foot("lamps", 9, j => j >= seq.length ? "off" : cls === "bad" && j === on ? "miss" : [j < on ? "on" : "", String(j + 1)]); };
-    // the replay after a miss: the lamps go dark (the one where the order broke stays red) and come on again one by one with the squares
-    const replay = n => $$(".lamps i:not(.off)", stage).forEach((l, j) => l.classList.toggle("on", j < n));
+    // the replay after a miss: the panes go dark, the red one too, and light again one by one with the squares
+    const replay = n => cue.foot("lamps", 9, j => j >= seq.length ? "off" : [j < n ? "on" : "", String(j + 1)]);
     // on your turn the squares rise and turn into keys
     const turn = on => { input = on; qg.classList.toggle("yours", on); };
     function round() {

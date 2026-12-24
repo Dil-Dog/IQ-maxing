@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: what the thing on the table does after an answer, in Greek materials, flat and without glow. N-Back: the slab from N steps ago is a sheet of black glaze with a clay
-   edge; its shield is marble in a bronze ring, the one from now green in the same ring. Echo Grid: the steps are beads on a bronze rod, so nobody takes them for keys. Digit Span: the lengths
+   edge; its shield is marble in a bronze ring, the one from now green in the same ring. Digit Span: the lengths
    are a flight of marble steps, the ones you have in the light. Trail: the rope ends in a bronze cap. How they move: the Lab files of the same games. Listed by play.css.
 */
 /* ---- N-Back ---- */
@@ -13,14 +13,6 @@ html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now{--face:#A4F07F}
 html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbsq.old{--face:#2F7A22;--ring:#8FE46B;--cut:#1D4E14;--low:#1D4E14}
 /* ---- Echo Grid: a bronze rod right across, a bead for each step ---- */
 @media (max-width:699px){
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{gap:0;background:linear-gradient(#E9C98E 0 1.500px,#B4884C 1.500px 4px,#5B4020 4px) 50%/100% 6px no-repeat}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i:nth-child(n){--bd:#3A231A;--bdr:#8A5238;border-radius:0;box-shadow:none;color:#D9C6B4;font-size:24px;background:radial-gradient(circle closest-side,var(--bd) 0 calc(100% - 3.500px),var(--bdr) calc(100% - 3px) calc(100% - .5px),transparent)}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps:has(i:nth-child(6):not(.off)) i:nth-child(n){font-size:18px}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on:nth-child(n){--bd:#A4502D;--bdr:#CE8059;color:#FFF6EA}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue:not(.egshow) .cin .lamps i.on:nth-child(n){--bd:#F3EDE0;--bdr:#C9BB9D;color:#1F2A36}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on:nth-child(n){--bd:#2F7A22;--bdr:#8FE46B;color:#FFF}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss:nth-child(n){--bd:#B8322D;--bdr:#F0988F}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss:nth-child(n)::after{width:20px}
 /* a lit tile colors the clay beside it, faintly */
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{opacity:.45}
 /* ---- Digit Span: marble steps ---- */
@@ -30,7 +22,5 @@ html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladde
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.won{background:#2F7A22;box-shadow:inset 0 4px 0 #8FE46B}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.won b{color:#FFF}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder u{border-radius:3px;background:#FFFDF6;box-shadow:0 4px 0 #C99C5C,0 5px 0 #5B4020}
 }
-@media (max-width:699px) and (max-height:779px){html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i:nth-child(n){font-size:18px}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps:has(i:nth-child(6):not(.off)) i:nth-child(n){font-size:15px}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss:nth-child(n)::after{width:15px}}
-@media (max-width:699px) and (max-height:620px){html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{margin-left:14px}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps:has(i:not(.off)) i:nth-child(n){font-size:13px}}
 /* ---- Trail ---- */
 html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tside{stroke:#5B4020}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tbody{stroke:#C99C5C}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tshine{stroke:#F0D7A2}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tband{stroke:#5B4020}
