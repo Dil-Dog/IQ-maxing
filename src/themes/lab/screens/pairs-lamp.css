@@ -1,0 +1,12 @@
+/* ABOUT THIS FILE
+   Pairs: the small lamp over every door. Off until something is known: a found pair lights both in the color of its object, two doors that are no pair turn red for a
+   moment. --lp-*: its glass, unlit and lit; Greek has its own. Listed by pairs-look.css.
+*/
+.pairs{--lp-off:#2E2E36;--lp-rim:rgba(255,255,255,.2);--lp-no:#FF4A4F}
+html[data-skin="greek"] .pairs{--lp-off:#A5987E;--lp-rim:#FFFDF6;--lp-no:#E0252B}html[data-skin="greek"][data-theme="dark"] .pairs{--lp-off:#1C1815;--lp-rim:#6F675C}
+#stage#stage#stage .pairs button .in{top:var(--prl,0px)}
+#stage#stage#stage .pairs button::after{content:"";position:absolute;left:50%;top:1px;width:46%;height:calc(var(--prl,12px) - 5px);transform:translateX(-50%);border-radius:4px;background:var(--lp,var(--lp-off));box-shadow:0 1px 0 var(--lp-rim)}
+.pairs button.got:has(.c0){--lp:#FFF}.pairs button.got:has(.c1){--lp:#4D8BFF}.pairs button.got:has(.c2){--lp:#FFB21F}
+html[data-skin="greek"] .pairs button.got:has(.c0){--lp:#1F2A36}html[data-skin="greek"] .pairs button.got:has(.c1){--lp:#2F6FB3}html[data-skin="greek"] .pairs button.got:has(.c2){--lp:#D9860B}
+html[data-skin="greek"][data-theme="dark"] .pairs button.got:has(.c0){--lp:#F2EDE2}html[data-skin="greek"][data-theme="dark"] .pairs button.got:has(.c1){--lp:#5F9BDD}
+#stage .pairs button.prno.prno{--lp:var(--lp-no)}

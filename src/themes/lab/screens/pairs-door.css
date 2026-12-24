@@ -1,10 +1,10 @@
 /* ABOUT THIS FILE
    Pairs: one door of the cabinet, and the lit niche behind it with its object (pages/games/card-faces.js). The door is graphite enamel, hinged on the left, with three air slots and a steel knob,
-   the same on every door. Behind it is a deep box with a lamp under its ceiling and the object standing on its floor. While you have a door open its box and its edge are
-   lined in the accent color; a pair you found stays open, lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
+   the same on every door. Behind it is a deep box with a lamp under its ceiling and the object standing on its floor. While you have a door open its box is
+   plain white; a pair you found stays open, lit in the color of its object, so the cabinet gets brighter and more colorful as you win. Both looks use the doors; the material is Lab's.
    How they swing: pairs-motion.css. Greek doors: themes/greek/play-pairs.css. Listed by pairs-look.css.
 */
-html:not([data-skin="greek"]) .pairs{--c1:#2A2A31;--c2:#2F6FE8;--c3:#EC9A12;--prwall:radial-gradient(130% 78% at 50% 0,#FFF 24%,#EFEFF4 62%,#CDCDD7);--prs1:#A4A4B1;--prs2:#C3C3CE;--prs3:#8C8C99;--prs4:#E4E4EA;--prnow1:color-mix(in srgb,var(--red) 74%,#000);--prnow2:var(--red);--prnow3:color-mix(in srgb,var(--red) 52%,#000)}
+html:not([data-skin="greek"]) .pairs{--c1:#2A2A31;--c2:#2F6FE8;--c3:#EC9A12;--prwall:radial-gradient(130% 78% at 50% 0,#FFF 24%,#EFEFF4 62%,#CDCDD7);--prs1:#A4A4B1;--prs2:#C3C3CE;--prs3:#8C8C99;--prs4:#E4E4EA;--prnow1:#C4C4CE;--prnow2:#E9E9EE;--prnow3:#A4A4B0}
 .pairs{--prstand:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 52' preserveAspectRatio='none'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23A9A9B6'/%3E%3Cstop offset='.3' stop-color='%23F4F4F8'/%3E%3Cstop offset='.62' stop-color='%23D3D3DC'/%3E%3Cstop offset='1' stop-color='%237F7F8D'/%3E%3C/linearGradient%3E%3Cpath d='M0 10V42C0 55 80 55 80 42V10Z' fill='url(%23g)'/%3E%3Cellipse cx='40' cy='10' rx='40' ry='10' fill='%23FFF'/%3E%3Cellipse cx='40' cy='10.8' rx='37' ry='8.4' fill='%23ECECF1'/%3E%3C/svg%3E")}
 .cface{--hero-acc:var(--c2)}.cface.c2{--hero-acc:var(--c3)}
 html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
@@ -16,7 +16,7 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 /* ---- the niche: a deep box seen from the front. Its four borders are ceiling, walls and floor, what they leave open is the back wall, lit from above ---- */
 #stage#stage#stage .pairs .fr{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;overflow:hidden;box-sizing:border-box;padding:0;border:0;opacity:1;border-radius:4px!important;background:var(--prs4)!important;box-shadow:none!important;align-items:flex-end}
 #stage#stage#stage .pairs .fr::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:solid;border-width:calc(var(--ch,82px)*.055) calc(var(--cw,82px)*.12) calc(var(--ch,82px)*.17);border-color:var(--prs3) var(--prs2) var(--prs4) var(--prs1);background:var(--prwall) padding-box}
-/* a door you have open right now is lined in the accent color */
+/* a door you have open right now: plain white, no color that could mean right or wrong */
 #stage#stage#stage .pairs button.up:not(.got) .fr::before{border-color:var(--prnow3) var(--prnow2) var(--prs4) var(--prnow1)}
 /* the lamp under the ceiling, and the walls darker toward the back */
 #stage#stage#stage .pairs .fr::after{content:"";position:absolute;inset:0;border-radius:4px;background:var(--prstand) 50% calc(100% - var(--ch,82px)*.03)/76% calc(var(--prpl) + var(--cw,82px)*.2) no-repeat,linear-gradient(#FFF,#FFF) 50% calc(var(--ch,82px)*.055)/52% 2px no-repeat,linear-gradient(90deg,rgba(0,0,20,0),rgba(0,0,20,.2) calc(var(--cw,82px)*.12),transparent calc(var(--cw,82px)*.12 + .5px) calc(var(--cw,82px)*.88 - .5px),rgba(0,0,20,.2) calc(var(--cw,82px)*.88),rgba(0,0,20,0)) 50% 0/100% calc(var(--ch,82px)*.83) no-repeat}
@@ -24,7 +24,7 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 /* the object stands on a white drum (--prstand), higher where the niche is taller (--prpl), so it is in the middle of the light */
 #stage#stage#stage .pairs .fr{--prpl:max(0px,(var(--ch,82px) - var(--cw,82px)*1.12)*.46)}
 /* found: the niche fills with the color of its object, brightest behind it, and stays lit */
-.pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 18%,#E3E3EC 58%,#A9A9B8);--prs1:#8A8A98;--prs2:#B4B4C0;--prs3:#6E6E7B;--prs4:#F4F4F7}
+.pairs button.got:has(.c0){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 18%,#D3D3DC 56%,#81818E);--prs1:#4E4E5A;--prs2:#73737F;--prs3:#3A3A43;--prs4:#D9D9E0}
 .pairs button.got:has(.c1){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#B9D3FF 52%,#5E97F7);--prs1:#2F62C4;--prs2:#5A8DEB;--prs3:#234C9C;--prs4:#CFE0FF}
 .pairs button.got:has(.c2){--prwall:radial-gradient(90% 62% at 50% 46%,#FFF 14%,#FFE3A6 52%,#FFB938);--prs1:#C47A0A;--prs2:#EFA326;--prs3:#9A5E05;--prs4:#FFEBC2}
 /* its light falls on the doors round it */
@@ -43,10 +43,10 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{border:0;border-radi
 #stage#stage#stage .pairs button:is(.up,.got) .bk::after{opacity:1}
 html:not([data-skin="greek"]) #stage#stage#stage .prpan{position:absolute;inset:11px;border-radius:3px;background:repeating-linear-gradient(#121216 0 3px,#B4B4C1 3px 4.5px,transparent 4.5px 11px) 50% 14px/54% 26.5px no-repeat,linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.05) 46%,rgba(255,255,255,0));box-shadow:0 0 0 1.5px rgba(0,0,0,.34),inset 0 1.5px 0 rgba(255,255,255,.4),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1.5px 0 rgba(0,0,0,.3),0 3px 0 rgba(255,255,255,.12)}
 .prknob{position:absolute;right:14px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 28%,#FFF 0 8%,#DDDDE5 30%,#9696A3 62%,#5C5C68 88%,#A9A9B5);box-shadow:0 4px 4px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.4)}
-.pairs:has(button:nth-child(17)) .prknob{right:9px;top:calc(50% - 6px);width:12px;height:12px}
-html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan{inset:6px;background-size:58% 15.5px,auto;background-position:50% 9px,0 0}
+.pairs:has(button:nth-child(17)) .prknob{right:9px;top:calc(50% - 8px);width:16px;height:16px}
+html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan{inset:6px;background-size:58% 4.5px,auto;background-position:50% 11px,0 0}
 /* lower phones, and wide screens, have lower doors: two slots, and the knob clear of them */
 @media (max-height:700px),(min-width:700px){html:not([data-skin="greek"]) #stage#stage#stage .pairs .prpan.prpan{background-size:58% 15.5px,auto;background-position:50% 11px,0 0}html:not([data-skin="greek"]) .pairs.pairs .prknob{top:58%}
 @media (max-height:620px){html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan.prpan{background-position:50% 6px,0 0}}}
 /* the doors on the how-to card (components/manual/examples-shapes.js) */
-.prhd{fill:#565662}.prhd.now{fill:var(--red)}html[data-skin="greek"] .prhd{fill:#9A4B2A}html[data-skin="greek"] .prhv{display:none}
+.prhd{fill:#565662}.prhd.now{fill:#E9E9EE}html[data-skin="greek"] .prhd{fill:#9A4B2A}html[data-skin="greek"] .prhd.now{fill:#DDD3BF}html[data-skin="greek"] .prhv{display:none}

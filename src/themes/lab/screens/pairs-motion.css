@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Pairs: how a door moves, both looks. Under your finger it comes ajar; then it swings open to the left, and shut again the same way. When a pair is found the
-   red of its lining gives way to the color of its object. Off with reduced motion. Listed by pairs-look.css.
+   box takes the color of its object, which turns once on its drum (cardTurn in card-faces.js). When it is not a pair both doors jerk, then slam. Off with reduced motion. Listed by pairs-look.css.
 */
 @media (prefers-reduced-motion:no-preference){
 #stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
@@ -10,4 +10,8 @@
 #stage#stage#stage .pairs button:active:not(.up,.got) .bk{transform:rotateY(-16deg)}
 #stage#stage#stage .pairs .fr::before{transition:border-color .28s}
 #stage#stage#stage .pairs button::before{transition:opacity .2s}
+#stage#stage#stage .pairs button.prno:not(.slam) .bk{animation:prjerk .3s ease-out}
+#stage#stage#stage .pairs button.slam .bk{transition:transform .13s cubic-bezier(.55,0,1,.7)}
+#stage#stage#stage .pairs button.slam .bk::after{transition:opacity .03s .02s}
 }
+@keyframes prjerk{0%,100%{transform:rotateY(-93deg)}28%{transform:rotateY(-58deg)}55%{transform:rotateY(-93deg)}76%{transform:rotateY(-74deg)}}

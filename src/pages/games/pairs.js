@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open.
+   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open. Over every door is a small lamp: it lights in the color of the object, or red when the two are not a pair.
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
@@ -23,7 +23,7 @@ G({
     const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); tell();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="door ${i + 1}"><span class="in">${prDoor}<span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg), things = $$(".fr svg", pg); // what stands behind each door
-    const hop = [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }];
+    const lift = [{ transform: "none" }, { transform: "translateY(-7%) scale(1.1)", offset: 0.4 }, { transform: "none" }], hop = [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }];
     pg.onclick = e => {
       const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i;
       // two doors that don't match stay open for a moment: a double tap must not shut them or pick one of them again
@@ -35,11 +35,19 @@ G({
         const [a, c] = open;
         if (deck[a] === deck[c]) {
           state[a] = state[c] = 1; found++; open = []; ps.innerHTML = count(); ctx.t(tell, 300);
-          ctx.t(() => { SFX.p("pairs.match"); [a, c].forEach(k => { els[k].classList.add("got"); FX.solo(things[k], hop, { duration: 260 }); FX.a(els[k].querySelector(".fr"), FX.tint(FX.GOOD, 0.34), { duration: 280 }); }); }, 300);
+          ctx.t(() => { SFX.p("pairs.match"); [a, c].forEach(k => { els[k].classList.add("got"); FX.solo(things[k], lift, { duration: 460 }); cardTurn(things[k], kinds[deck[k]].s, kinds[deck[k]].c); }); }, 300);
           // the last pair: every lamp in the cabinet comes on, and the objects hop, from the last door outward
           if (found === N / 2) { ctx.t(() => { SFX.p("pairs.win"); pg.classList.add("prall"); }, 380); ctx.t(() => FX.wave(things, things[c], 30, hop, { duration: 260 }), 480); ctx.t(() => ctx.done(moves), 1000); }
         }
-        else { lock = true; lockAt = performance.now(); ctx.t(() => { SFX.p("pairs.miss"); FX.shake(things[a]); FX.shake(things[c]); }, 520); const fb = flipBack = () => { if (flipBack !== fb) return; SFX.p("pairs.flipback"); [a, c].forEach(k => els[k].classList.remove("up")); open = []; lock = false; flipBack = null; }; ctx.t(fb, 1000); }
+        else { lock = true; lockAt = performance.now(); 
+          // no pair: both doors jerk and their lamps turn red; then they slam, and the whole cabinet shakes
+          const two = [els[a], els[c]], fb = flipBack = () => {
+            if (flipBack !== fb) return; SFX.p("pairs.flipback"); open = []; lock = false; flipBack = null;
+            two.forEach(d => { d.classList.remove("up"); d.classList.add("slam"); ctx.t(() => d.classList.remove("slam", "prno"), 240); });
+            FX.solo(pg, [0, 2, -2, 1.5, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 200, delay: 100 });
+          };
+          ctx.t(() => { if (flipBack !== fb) return; SFX.p("pairs.miss"); two.forEach(d => d.classList.add("prno")); FX.shake(things[a]); FX.shake(things[c]); }, 320); ctx.t(fb, 1000);
+        }
       }
     };
   }
