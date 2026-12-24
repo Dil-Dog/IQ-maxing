@@ -1,16 +1,28 @@
 /* ABOUT THIS FILE
-   Crowns on a tall phone. The board is the hero and takes the height it can use. Behind it (board-scene.css) are only the words and one step covered in velvet, a dark
-   shade of the accent, with the crowns still to place side by side. A placed one flies to its cell (crownFlies(), pages/games/crown-piece.js) and leaves its dent in the
-   velvet. The foot of the case holds the four rules, two by two (crowns-rules.css), and Clear beside them. Both looks. Listed by board-scene.css.
+   Crowns on a tall phone. One place to look, right over the board (board-scene.css): what to do or what is wrong, the four rules at a size you can read (each lights
+   up red when it is broken, green when it is kept), and under them one step covered in velvet, a dark shade of the accent, with the crowns still to place side by side.
+   A placed one flies to its cell (crownFlies(), pages/games/crown-piece.js) and leaves its dent in the velvet; when the board is solved the step sinks away.
+   The foot of the case holds only how to tap, and Clear. The rules on lower phones: crowns-rules.css. Both looks. Listed by board-scene.css.
 */
+.crstand{display:none}
 @media (max-width:699px) and (min-height:780px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:142px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:color-mix(in srgb,var(--red) 44%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 58%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 32%,#120810);--vv-lo:color-mix(in srgb,var(--red) 17%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);min-height:178px}
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding-left:12px;font-size:min(33px,8.3vw);line-height:36px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding:2px 0 0 12px;font-size:min(33px,8.3vw);line-height:36px}
 /* the words for a mistake are longer: "Two in one column" has to fit beside the edges of the room */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>:is(b,b:not(#v)){font-size:min(31px,7.8cqw)}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;padding:2px 0 0 13px;font-size:clamp(14px,3.9vw,16px);line-height:20px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small.small,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{display:none}
+/* ---- the four rules, two by two, each one line you can read at arm's length ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>.rules.rules.rules{--rm:26px;grid-area:3/1;justify-self:stretch;width:auto;height:auto;margin:6px 0 0;padding:0 8px 0 13px;grid-template:30px 30px/minmax(0,1fr) minmax(0,1.06fr);gap:2px 8px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules i{justify-content:flex-start;gap:10px;height:30px;box-shadow:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules small{font-size:16px;line-height:20px;letter-spacing:-.015em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules small u{display:inline;color:color-mix(in srgb,var(--rc) 84%,#26262C)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules i.bad::after{left:-7px;top:-4px}
+/* where there is height to spare the rules take it */
+@container (min-height:204px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>.rules.rules.rules:not(#w){--rm:30px;grid-template-rows:35px 35px;margin-top:8px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .rules.rules.rules:not(#w) i{height:35px}}
+/* solved: the empty step sinks away behind the board and the words come down to the middle: the crowns on the board are the picture */
+.crstand{transition:transform .28s cubic-bezier(.5,0,.6,1),opacity .28s}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.good .crstand.crstand{transform:translateY(105%);opacity:0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin>:is(b,.rules){transition:transform .3s cubic-bezier(.3,.7,.3,1) .1s}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.good .cin>:is(b,.rules){transform:translateY(calc((100cqw - 20px)*.07 + 2px))}
 /* ---- the step: the top you look along, its rounded edge that catches the light, the front below ---- */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{--cw:calc((100cqw - 20px)/6);grid-area:5/1;position:relative;display:grid;grid-template:100%/repeat(var(--cn,6),minmax(0,1fr));width:100%;height:calc(var(--cw)*.91 + 14px);box-sizing:border-box;margin:0;padding:0 4px;gap:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="7"]{--cn:7;--cw:calc((100cqw - 20px)/7)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand[data-n="8"]{--cn:8;--cw:calc((100cqw - 20px)/8)}
@@ -20,17 +32,15 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i{positio
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i::before{content:"";position:absolute;left:10%;right:10%;bottom:11px;height:13px;border-radius:50%;background:radial-gradient(closest-side,var(--dent) 55%,color-mix(in srgb,var(--dent) 70%,transparent) 78%,transparent)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i .cast.cast{position:absolute;left:3%;bottom:14px;width:94%;height:auto;aspect-ratio:240/218;animation:none;transition:transform .2s,opacity .12s}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les)) .crstand>i.out .cast.cast{opacity:0;transform:translateY(-14px);transition:none}
-/* ---- the foot: the rules two by two, and Clear ---- */
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:12px;min-height:0;max-height:none;padding:8px 10px 14px 12px;align-items:center}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.rules.rules.rules{--rm:30px;flex:1 1 0;width:auto;min-width:0;height:auto;grid-template:34px 34px/minmax(0,1fr) minmax(0,1fr);gap:4px 0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.rules.rules.rules i{justify-content:flex-start;gap:9px;box-shadow:none}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.rules.rules.rules small{font-size:14px;line-height:17px}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.rules.rules.rules i.bad::after{left:-7px;top:-6px}
+/* ---- the foot: how to tap, and Clear ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{flex:none;display:flex;gap:12px;min-height:0;max-height:none;padding:8px 10px 12px 14px;align-items:center}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crtip.crtip{display:block;flex:1 1 0;height:auto;margin:0;padding:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crtip.crtip i{display:block;width:auto;height:auto;margin:0;background:none;box-shadow:none;font:500 15px/20px var(--f-body);color:#C6C6D0;text-align:left}
+.crtip{transition:opacity .2s}.crwon~.lgrail .crtip{opacity:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row.row{display:block;flex:none;width:auto;height:auto;margin:0;padding:0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:52px;display:flex;align-items:center;justify-content:center;gap:7px;width:104px;height:52px;min-height:0;max-height:none;margin:0;padding:0 6px 0 0;font-size:16px!important;line-height:20px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:48px;display:flex;align-items:center;justify-content:center;gap:7px;width:132px;height:48px;min-height:0;max-height:none;margin:0;padding:0 6px 0 0;font-size:16px!important;line-height:20px}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe .ki{width:20px;height:20px}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .lgrail .crwipe{--tool-bg:linear-gradient(#585864,#42424D);--t-hi:rgba(255,255,255,.3);--t-lip:#393942;--t-side:#24242A}
 /* ---- the board: a little taller than wide, where the phone has the height ---- */
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:calc(var(--bw)*1.1)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:calc(var(--bw)*1.13)}
 }
-@media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i .cast.cast.cast{transition:none}}
+@media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .crstand>i .cast.cast.cast,.crstand,html .stage>.lgline .cin>:is(b,.rules){transition:none!important}}

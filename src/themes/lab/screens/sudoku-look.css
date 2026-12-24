@@ -21,10 +21,8 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.noting .c.sel.
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .notes{inset:2px 3px 3px 2px;font-size:clamp(8px,2.9cqw,14px);font-weight:600;color:color-mix(in srgb,var(--pen) 78%,var(--ink))}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong{color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 16%,var(--sq))!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong>b{display:grid;place-items:center;position:absolute;inset:0}
-/* a wrong number: a red cell with an X in its corner */
-.sd .c.wrong::after{content:"";position:absolute;z-index:3;right:-6px;top:-6px;bottom:auto;left:auto;width:14px;height:14px;transform:none;border-radius:50%;background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50%/60% 60% no-repeat,linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50%/60% 60% no-repeat,#B3131C}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:#B3131C!important}.sd .c.wrong.sel::after{box-shadow:0 0 0 1px #FFF}
-html[data-theme="dark"] .sd .c.wrong::after{background-color:#D8262D;box-shadow:0 0 0 1px #15151A}
+/* a wrong number: a red cell with a white digit */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.wrong.sel{color:#FFF!important;background:#B3131C!important}
 /* ---- the keys: under each number how many are still to place. The frame they lie in: sudoku-keys.css ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(#m) .stage>.pad:not(.cpad)>button[data-left]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}

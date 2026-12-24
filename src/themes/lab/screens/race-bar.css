@@ -9,6 +9,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:rela
 .racebar.past i{background:var(--good)}
 /* played for time: the bar under it already shows how far you are */
 .racebar.bytime>div{visibility:hidden}
+/* the board games: your best time running out, and nothing under it */
+.racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.drain)>.status:not(.gsay)::after{opacity:0}
 html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 /* the mark: as wide as the bar and moved along it, so it glides */
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}

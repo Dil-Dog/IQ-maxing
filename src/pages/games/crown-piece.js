@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
-   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on a velvet step behind the board (tall phones)
-   or in the tray under it. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns and their regions sink into place. CROWN_RULES: the four rules in words, each with a small
+   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on a velvet step behind the board (crownStep(), tall phones)
+   or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns and their regions sink into place. CROWN_RULES: the four rules in words, each with a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
 */
@@ -12,6 +12,11 @@ const crownCasts = () => `;--crown-s:url("${CROWN_PICS.silver}");--crown-gold:ur
 const crownArt = () => `<svg viewBox="0 0 240 218"><image href="${CROWN_PICS[document.documentElement.dataset.skin === "greek" ? "marble" : "silver"]}" width="240" height="218"/></svg>`;
 // a tall phone has room for the stand
 const crownStand = matchMedia("(max-width:699px) and (min-height:780px)");
+// the velvet step with n crowns; the function it gives back says how many still stand there
+function crownStep(line, n) {
+  const el = document.createElement("div"); el.className = "crstand"; el.dataset.n = n; el.setAttribute("aria-hidden", "true"); el.innerHTML = `<i>${CROWN}</i>`.repeat(n); line.append(el);
+  return left => [...el.children].forEach((i, k) => i.className = k < left ? "" : "out");
+}
 // the crown in this cell comes from the step it stood on
 function crownFlies(cell, step) {
   const cast = $(".cast", cell); if (!cast || !step || !FX.ok()) return;

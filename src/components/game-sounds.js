@@ -65,6 +65,7 @@ const SFX = {
     "sudoku.wrong": s => { s.click(0, 0.05, 1800); s.O(196, 0.01, 0.2, { type: "triangle", vol: 0.05, to: 150 }); },
     "sudoku.hint": s => { s.click(0, 0.05, 1800); s.bell(1320, 0.02, 0.5, 0.03); },
     "sudoku.unit": s => { s.click(0, 0.05, 1800); s.arp([784, 988, 1175], 0.07, (f, t) => s.marimba(f, t + 0.03, 0.05)); },
+    "sudoku.box": s => { s.click(0, 0.05, 1800); s.O(150, 0.19, 0.2, { vol: 0.13, to: 52, att: 0.003 }); s.N(0.19, 0.06, { type: "lowpass", f: 520, vol: 0.09 }); s.arp([784, 988, 1175], 0.07, (f, t) => s.marimba(f, t + 0.27, 0.045)); },
     "sudoku.digit": s => s.bell(2349, 0.12, 0.5, 0.02),
     "sudoku.solve": s => { s.arp([523, 659, 784, 1047, 1319, 1568], 0.06, (f, t) => s.marimba(f, t, 0.05)); s.bell(1047, 0.4, 1.2, 0.03); },
     // Matrix: glass
