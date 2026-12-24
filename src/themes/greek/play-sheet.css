@@ -27,7 +27,7 @@ html[data-skin="greek"] .hsheet button:not(.done):active::before{transform:trans
 /* the number shown after three wrong taps; and at the end every shard is glazed green */
 html[data-skin="greek"] .hsheet button.want:not(.done)>span{background:#4FC230}html[data-skin="greek"] .hsheet button.want:not(.done)::before{inset:6px 6px 9px}
 html[data-skin="greek"] .hsheet.full button.done::before{box-shadow:none;inset:2px 2px 6px;background:linear-gradient(#62B64F 0 4px,#2F7A22 4px)}html[data-skin="greek"] .hsheet.full button>span{color:transparent;background:linear-gradient(#8FE46B,#1D5214)}
-html[data-skin="greek"] .hcount{--hr-rail:var(--band),linear-gradient(var(--terra) 0 0);--hr-edge:none;--hr-face:linear-gradient(#FBF6EA 0 0);--hr-ink:#1F2A36;--hr-rib:linear-gradient(90deg,#CE8059 0 2px,#A4502D 2px 7px,#4E2210 7px 9px);--hr-tooth:#6E2E16;--hr-lit:#A6EE86;--hr-now:#2F7A22;--hr-ok:#2F7A22;border-radius:8px 8px 0 0}
+html[data-skin="greek"] .hcount{--hr-rail:var(--band),linear-gradient(var(--terra) 0 0);--hr-edge:none;--hr-face:linear-gradient(#FBF6EA 0 0);--hr-ink:#1F2A36;--hr-rib:linear-gradient(90deg,#CE8059 0 2px,#A4502D 2px 7px,#4E2210 7px 9px);--hr-now:#2F7A22;--hr-ok:#2F7A22;border-radius:8px 8px 0 0}
 html[data-skin="greek"][data-theme="dark"] .hcount{--hr-face:linear-gradient(#EAE2D2 0 0)}
 html[data-skin="greek"] .hroll :is(i,b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}html[data-skin="greek"] .hwin small{font-weight:800}
 @media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{height:clamp(88px,13.6dvh,118px);padding-top:23px}}
