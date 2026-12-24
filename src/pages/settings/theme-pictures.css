@@ -7,7 +7,9 @@
 .tp .wd{stroke:#fff;opacity:.62}
 .tp .cu{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 .tp .hi{fill:#fff}
-.tp.soon{fill:var(--ink);opacity:.085}
+/* not made yet: something under a cloth, its folds lit from above */
+.tp.soon .cl{fill:#8E8E9B}.tp.soon .cs{fill:#6B6B78}.tp.soon .ch{fill:#ACACB8}.tp.soon .pe{fill:#4B4B57}.tp.soon .pt{fill:#6B6B78}.tp.soon .fs{fill:#17171B;opacity:.16}
+html[data-theme=dark] .tp.soon .cl{fill:#565662}html[data-theme=dark] .tp.soon .cs{fill:#3A3A44}html[data-theme=dark] .tp.soon .ch{fill:#757583}html[data-theme=dark] .tp.soon .pe{fill:#26262D}html[data-theme=dark] .tp.soon .pt{fill:#3A3A44}html[data-theme=dark] .tp.soon .fs{fill:#000;opacity:.6}
 /* Lab */
 .tp.lab{--b:#F1F1F3;--i:#111114;--t:#17171B;--w:#FFF;--d:#8A8A93}
 html[data-theme=dark] .tp.lab{--b:#0E0E11;--i:#F4F4F6;--t:#2C2C33;--w:#1C1C21;--d:#8A8A93}

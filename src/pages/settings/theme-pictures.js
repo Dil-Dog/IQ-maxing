@@ -25,7 +25,10 @@ const themePicture = (() => {
     <path class="mb" d="M38 57l8-1.500 1.500 8.500-8 1.500zM50 64.500l7.500-3 2 8-7 3zM32.500 68l7-2.500 3 7.500-8 1zM43.500 75l8-2.500 3 6-8.500 2z"/><path class="bk" d="M39.500 65.500l9.500-2 3.500 9-9 2.500z"/><circle class="bk" cx="54" cy="82" r="4"/><path class="wd" d="M52.500 83.500l3-3m-2.500 0h2.500v2.500" style="stroke-width:1;opacity:1"/>
     <path class="wd" d="M11.5 79.500h20M11.5 84h13"/>${words}${done}
     ${bar("mg", `<path class="hi" d="M44.5 114.8 48 112.500l3.5 2.300zM45.3 115.800h1.200v3h-1.200zM47.4 115.800h1.200v3h-1.200zM49.5 115.800h1.200v3h-1.200zM44.5 119.400h7v.9h-7z"/>`)}`;
-  // a theme that is not made yet: where things stand on every Today screen, and nothing about how it will look
-  const soon = () => `<path d="M7 7h34v7H7zM7 21h24v17H7zM7 43h42v5H7zM0 114.500h40a8 8 0 0 0 16 0h40V128H0z"/><circle cx="73" cy="30" r="12"/>${tiles(Array(6).fill(""))}`;
+  // a theme that is not made yet: a thing on a plinth under a cloth. That there is one to come, and nothing about how it will look
+  const soon = () => `<ellipse class="fs" cx="48" cy="117" rx="40" ry="5"/><path class="pt" d="M22 96h52l5 5H17z"/><path class="pe" d="M17 101h62v5H17zM21 106h54v11H21z"/>
+    <path class="cl" d="M47 14C58 13 64 21 64 31c0 6-2 9-1 13 2 6 11 8 14 18 3 11 2 24 5 37-4 4-7 1-10-1-4 5-8 4-11 0-4 5-9 5-13 1-4 4-9 4-13-1-4 4-8 4-11 0-3 3-6 4-10 1 3-13 2-26 5-37 3-10 12-12 14-18 1-4-1-7-1-13 0-10 5-17 15-17z"/>
+    <path class="cs" d="M57 17c5 3 7 8 7 14 0 6-2 9-1 13 2 6 11 8 14 18 3 11 2 24 5 37-4 4-7 1-10-1-2-15-3-31-10-41-5-8-6-12-4-20 1-7 1-13-1-20zM52 50c4 14 5 31 4 51-2 1-5 0-8-2 3-16 4-33 4-49zM31 58c-2 13-3 27-7 40-3 3-6 4-9 1 5-12 7-29 16-41z"/>
+    <path class="ch" d="M40 18c-4 6-5 13-3 20 1 5-1 9-4 12 0-6 0-7-1-12-1-9 2-16 8-20zM43 52c1 15 0 31-4 47-2 1-3 0-5-2 5-14 7-29 9-45z"/>`;
   return k => `<svg class="tp ${k}" viewBox="0 0 96 128" aria-hidden="true">${(k === "greek" ? greek : k === "soon" ? soon : lab)()}</svg>`;
 })();

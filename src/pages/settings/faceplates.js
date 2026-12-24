@@ -28,6 +28,8 @@
 
   // evening reminder: the switch, with its one-line note under the label
   const remRow = rem => { const r = frow("Reminder", rem.querySelector(".hsw")), n = rem.querySelector(".remn"); if (n) r.firstElementChild.appendChild(n); r.classList.add("remf"); return r; };
+  // beside the dial: the red tile of Today as it looks right now, in the color the knob points at (hardware.js sets --dcol while it turns). Only a picture. The look: color-tile.css
+  const colorTile = () => { const { next, doneN, picks } = dayInfo(); return `<span class="ctile" aria-hidden="true"><i>${doneN < picks.length ? "Up next" : "Today"}</i><em>${next.name.replace(/ (?=\S+$)/, "<br>")}</em>${heroArt(next.id)}</span>`; };
   function build(sh) {
     const shp = sh.querySelector(".shp"); if (!shp || shp.classList.contains("fp")) return;
     const top = shp.scrollTop;
@@ -47,7 +49,7 @@
       vce ? mark(frow("Coach voice", vce.querySelector(".hsw")), CC_FACE) : null, rem ? mark(remRow(rem), stroke('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 5V3.500"/>')) : null);
     // Look
     const cur = skin(), dial = col.querySelector(".hdial");
-    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b></span>`); }
+    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b>${colorTile()}</span>`); }
     const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
     const trow = frow("Theme", tl); trow.classList.add("trow");

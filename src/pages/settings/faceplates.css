@@ -53,10 +53,9 @@ html[data-skin=greek][data-theme=dark] .fp .dplate #bk>.bkrow button{background:
 .fp .pv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
 .fp .pv>.lk{position:absolute;right:6px;bottom:6px;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel)}
 .fp .pv>.lk svg{width:14px;height:14px}
-.fp .pv.soon>.lk{left:35.4%;top:55%;translate:-50% -50%;background:none;color:var(--muted)}
-.fp .pv.soon>.lk svg{width:20px;height:20px}
 @include pages/settings/theme-pictures.css
 @include pages/settings/console.css
+@include pages/settings/color-tile.css
 /* Greek: same layout on papyrus */
 html[data-skin=greek] .fp .fplate{background:rgba(74,58,34,.07)}
 html[data-skin=greek][data-theme=dark] .fp .fplate{background:rgba(255,240,210,.06)}
