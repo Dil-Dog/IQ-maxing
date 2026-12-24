@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The bold look, results of a round that is no best: the headline on two lines, your usual range set into the dial with its name on it (pages/games/results-dial.js),
-   and your last rounds as a line right under the words (pages/games/results-strip.js). A new best has more of everything: results-best.css. A part of results.css, which lists it.
+   and your last rounds as level marks right under the words (pages/games/results-strip.js). A new best has more of everything: results-best.css. A part of results.css, which lists it.
 */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage{--rrband:#D3D3DB}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage{--rrband:#56565F}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay.two{line-height:1.08}
@@ -14,11 +14,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rsord) .rsay{ma
 @media (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage:has(.rsord) .scorewrap.scorewrap{--rb:min(196px,30dvh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage:has(.rsord) .scorewrap.scorewrap:has(~.rnorm){--rb:140px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--sh:48px}}
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--sh:40px}}
 /* this round, smaller than after a new best */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsnow{width:16px;height:16px;margin:-8px}
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rslv{display:none}}
-/* the line of rounds is quiet; its end, this round, is the strong mark. The best and the usual range have their numbers at the right edge, as after a new best */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsnow{width:22px;height:8px;margin:-4px -11px}
+/* the marks of the rounds are quiet; the last, this round, is the strong one */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#6E6E7A}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord{--rspale:#A6A6AF}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsp path{stroke-width:1.75}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--gut:74px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.rswide{--gut:106px}
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsw{font-size:15px;line-height:18px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord .rsw b{display:block;font-size:13px;line-height:16px}}
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.urng{--gut:88px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsord.rswide{--gut:150px}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rstrip.rswide{--gut:128px}

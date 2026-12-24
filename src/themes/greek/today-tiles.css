@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: Today's five small tiles. One still to play is a raised green slab with the game's object standing on it (heroArt() in clay, marble,
-   blue and gold); a finished one is the same bright green, pressed into the page in a fine gold rim, with today's score in a gold laurel and no object.
+   blue and gold); a finished one is the same bright green, pressed into the page in a fine gold rim, with today's score in a gold laurel and its object as a small gold crest on top.
    With all six done they are green again. Placing of the slab itself: frieze.css, which lists this file.
 */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk{isolation:isolate}
@@ -11,27 +11,28 @@ html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x.six .pk:nth-child(n){box-s
 /* the object takes all the room above the words, in front of the key band, and is cut off by the slab's edges */
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart{flex:1 1 0;position:relative;box-sizing:border-box;width:calc(100% + 24px);min-height:0;height:auto;margin:-12px -12px 3px;overflow:hidden;pointer-events:none}
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart{position:absolute;inset:5px 12px 0 8px!important;transform:none!important;width:calc(100% - 20px)!important;height:calc(100% - 5px)!important;overflow:visible;-webkit-mask:none;mask:none}
-/* a chessboard is wider than the slab: it runs from edge to edge */
-html[data-skin]:not(#x):not(#y) .h2x .pk>.gart .hart:is(.ha-mate,.ha-coach){scale:1.12;translate:0 -1%}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x .pk:not(.nx):is([data-g="nback"],[data-g="sequence"])>.gart{--hero-acc:#E9B843}
 html[data-skin]:not(#x):not(#y) .h2x .pk>.gart+.gico{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>.pcat{display:none}
 html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:has(>.gart)>b{margin-top:auto}
-/* finished: the same bright green (Dylan's choice), but pressed in: a gold rim, the shade of its upper edge, no front, no object. It carries one thing, today's score in a gold laurel */
+/* finished: the same bright green (Dylan's choice), but pressed in: a gold rim, the shade of its upper edge, no front. The object stays, small and in gold, as the crest in the opening of the laurel that holds today's score */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n){--c-tile-ink:#fff;padding:9px 6px 9px!important;align-items:center;text-align:center;color:#fff!important;background:#4FAB3A!important;box-shadow:inset 0 0 0 2px #E3AE38,inset 0 3px 0 #A97416,inset 0 9px 0 #35801F,0 2px 0 var(--gk-lip,#FFFDF6)!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.gart,.ok,.pcat){display:none!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>:is(.ok,.pcat){display:none!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart{order:-2;flex:none!important;width:48px!important;height:34px!important;margin:3px 0 -10px!important;z-index:1;overflow:visible!important;filter:grayscale(1) contrast(.75) brightness(1.12) sepia(1) saturate(3.6) hue-rotate(-6deg) drop-shadow(0 1px 0 rgba(20,60,10,.55))}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done>.gart .hart{inset:0!important;width:100%!important;height:100%!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{color:var(--c-tile-ink)!important;margin:0!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst{order:-1;flex:1 1 0;min-height:0;align-self:stretch;display:flex!important;flex-direction:column-reverse;align-items:center;justify-content:center;gap:1px;margin:0 0 5px!important;padding:0 0 3px;color:var(--c-tile-ink)!important;background:var(--gk-laurel) center/contain no-repeat}
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done{--gk-laurel:url("data:image/svg+xml,{{svg-url assets/greek/laurel-tile.svg}}")}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:var(--c-tile-ink)!important;font:800 34px/34px "Cinzel",Georgia,serif!important;letter-spacing:-.03em}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{color:var(--c-tile-ink)!important;font:800 30px/30px "Cinzel",Georgia,serif!important;letter-spacing:-.03em}
 html[data-skin="greek"][data-theme="dark"][data-scr="home"] .h2x{--gk-lip:transparent}
 /* a wreath already says "done today", so the word is kept for screen readers only */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* a longer score is set smaller, so it stays inside the leaves (tile-score.js counts its signs) */
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:23px!important}
-html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em[data-len="6"]{font-size:18px!important}
-/* the longest name keeps clear of the edges */
-html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done[data-g="anagram"] b{font-size:13px!important;letter-spacing:-.02em!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:20px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em[data-len="6"]{font-size:16px!important}
+/* the name on one line, so every wreath has the same room */
+html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{white-space:nowrap;font-size:13px!important;line-height:16px!important;letter-spacing:-.03em!important}
+html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b br{display:none}
 /* all six done: the tiles rise again, green, each with its object and today's score. The heading says they are done, so there is no tick on each */
 html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x.six .pk>.ok{display:none!important}
 /* the band of Greek keys marks one tile only, the one to play now */
@@ -41,8 +42,8 @@ html[data-skin]:not(#x):not(#y) .h2x.six .pk.done .pst em{font:800 23px/22px "Ci
 html[data-skin]:not(#x):not(#y) .h2x.six .pk.done .pst em:is([data-len="4"],[data-len="5"]){font-size:19px}
 html[data-skin]:not(#x):not(#y) .h2x.six .pk.done[data-g="nback"] .pst em{font-size:17px;text-transform:lowercase;font-family:var(--f-body)}
 /* a narrow phone */
-@media (max-width:385px){html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{font-size:31px!important;line-height:32px!important}html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:21px!important}}
-@media (max-width:385px){html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done[data-g="anagram"] b{font-size:13px!important;letter-spacing:-.01em!important}}
+@media (max-width:385px){html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em{font-size:25px!important;line-height:26px!important}html[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) .pst em:is([data-len="4"],[data-len="5"]){font-size:18px!important}}
+@media (max-width:360px){html.lay-d[data-skin][data-scr="home"]:not(#x):not(#y) .h2x:not(.six) .pk.done:nth-child(n) b{white-space:normal}}
 /* nothing to read under 13px */
 html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x .pk :is(.pcat,.pcat i,.pst,.pst i){font-size:13px!important}
 html[data-skin][data-scr="home"]:not(#x):not(#y):not(#z) .h2x .pk.nx .pst{font-size:15px!important}

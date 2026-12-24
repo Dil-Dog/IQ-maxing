@@ -1,32 +1,10 @@
 /* ABOUT THIS FILE
-   The Games list's six big tiles: every skill has the room its games are played in, so dark and pale take turns down the page (Lab only; .gf-<skill> on featTile()).
-   Logic: a lamp over the chess table. Reasoning: the bright steel of the padlock in Series. Verbal: the letter shelf of Unscramble against its dark wall. Spatial: the pale studio of Rotation.
-   Memory: a dark room, one light on the floor. Speed: the gray body of the machines. Listed by games-feature.css.
+   The Games list's six big tiles stand on one stage (Lab only): a dark room, one lamp from above that lights the wall behind the thing and the floor it stands on.
+   Every thing is shown whole, in the same place, with the same cool rim along its upper edges; only the thing itself differs. Listed by games-feature.css.
 */
-html:root:not([data-skin="greek"]) .gfeat{background:linear-gradient(#24242A,#131316);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-html:root:not([data-skin="greek"]) .gfeat{height:132px;padding:14px 16px}
-html:root:not([data-skin="greek"]) .gfeat .fart{transform-origin:100% 100%;scale:.84}
+html:root:not([data-skin="greek"]) .gfeat{height:140px;padding:14px 16px;
+background:radial-gradient(150px 26px at calc(100% - 100px) 116px,rgba(214,219,236,.5),rgba(214,219,236,.2) 55%,transparent),radial-gradient(230px 150px at calc(100% - 100px) 52px,rgba(168,173,194,.8),rgba(140,145,164,.44) 34%,rgba(116,120,136,.14) 68%,transparent),linear-gradient(#26262C,#141417 104px,#1D1D22 105px,#17171B);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html:root:not([data-skin="greek"]) .gfeat .fart{right:12px;bottom:12px;width:160px;height:120px;filter:drop-shadow(-.8px -1px 0 rgba(226,233,250,.6))}
 html:root:not([data-skin="greek"]) .gfeat .fv b{font-size:38px}html:root:not([data-skin="greek"]) .gfeat>small{margin-top:1px}
-html:root:not([data-skin="greek"]) .gf-logic{height:148px;background:radial-gradient(290px 230px at 79% 34%,rgba(152,155,171,.86),rgba(134,137,152,.62) 16%,rgba(120,123,138,.36) 34%,rgba(112,115,130,.17) 54%,rgba(108,111,126,.06) 76%,rgba(106,109,124,0)),linear-gradient(#24242A,#121215)}
-html:root:not([data-skin="greek"]) .gf-logic .fart{right:-30px;bottom:-34px;width:270px;height:236px;scale:.74;filter:drop-shadow(-1px -1px 0 rgba(222,230,250,.85)) drop-shadow(1px 0 0 rgba(222,230,250,.4))}
-html:root:not([data-skin="greek"]) .gf-logic .fart svg:is(.ha-mate,.ha-coach,.ha-crowns){-webkit-mask:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.25) 32%,#000 60%);mask:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.25) 32%,#000 60%)}
-html:root:not([data-skin="greek"]) .gf-reasoning .fart{right:-22px;bottom:-14px;width:228px;height:204px}
-html:root:not([data-skin="greek"]) .gf-reasoning{background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.75) 52%,transparent 66%),repeating-linear-gradient(0deg,rgba(23,23,40,.028) 0 1px,transparent 1px 3px),linear-gradient(#E9E9EE,#C6C6CF 62%,#B4B4BF);box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.1),0 2px 0 #9C9CA8}
-html:root:not([data-skin="greek"]) .gf-reasoning .fart{filter:drop-shadow(0 6px 5px rgba(23,23,40,.32))}
-/* pale ones: dark words, a real shadow under the thing */
-html:root:not([data-skin="greek"]) :is(.gf-reasoning,.gf-spatial){--tile-ink:#17171B;--tile-muted:#474751;color:var(--tile-ink)}
-/* the shelf: its front edge at 119px, under the words, the letters stand on it */
-html:root:not([data-skin="greek"]) .gf-verbal{background:linear-gradient(transparent 119px,#7A7A86 119px 120.5px,#3E3E48 121px,#1C1C21),radial-gradient(210px 130px at 78% 0,rgba(255,255,255,.26),transparent),linear-gradient(#2B2B32,#141417 119px)}
-html:root:not([data-skin="greek"]) .gf-verbal .fart{right:-28px;bottom:-34px;width:230px;height:204px}
-html:root:not([data-skin="greek"]) .gf-spatial{background:radial-gradient(90% 60% at 76% 104%,rgba(23,23,40,.26),transparent 70%),linear-gradient(#FFF 0 36%,#D3D3DA 56%,#E2E2E8);box-shadow:inset 0 0 0 1px rgba(23,23,40,.07),0 2px 0 #C3C3CC}
-html:root:not([data-skin="greek"]) .gf-spatial .fart{right:4px;bottom:-4px;width:188px;height:176px}
-html[data-theme="dark"]:root:not([data-skin="greek"]) :is(.gf-reasoning,.gf-spatial){--tile-ink:#F4F4F6;--tile-muted:#C9C9D2}
-html[data-theme="dark"]:root:not([data-skin="greek"]) .gf-reasoning{background:linear-gradient(104deg,transparent 40%,rgba(255,255,255,.2) 52%,transparent 66%),repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),linear-gradient(#676773,#44444F 62%,#3A3A44);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 2px 0 #000}
-html[data-theme="dark"]:root:not([data-skin="greek"]) .gf-spatial{background:radial-gradient(90% 60% at 76% 104%,rgba(0,0,0,.45),transparent 70%),linear-gradient(#5A5A66 0 36%,#3A3A44 56%,#44444F);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-html:root:not([data-skin="greek"]) .gf-memory{background:radial-gradient(190px 150px at 76% 52%,#3A3A44,rgba(10,10,12,0)),#0A0A0C}
-html:root:not([data-skin="greek"]) .gf-memory .fart{right:-46px;bottom:-26px;width:246px;height:210px}
-html:root:not([data-skin="greek"]) .gf-speed{background:linear-gradient(103deg,transparent 30%,rgba(255,255,255,.16) 46%,transparent 62%),linear-gradient(#5C5C68,#3A3A43);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.4);--tile-muted:#E2E2E8}
-html:root:not([data-skin="greek"]) .gf-speed .fart{right:-40px;bottom:-62px;width:262px;height:244px}
-/* the keys of Symbol Code stand high in their picture: down and aside, clear of the name */
-html:root:not([data-skin="greek"]) .gf-speed[data-g="coding"] .fart{right:-52px;bottom:-86px}
-@media (max-width:345px){html:root:not([data-skin="greek"]) .gfeat[class*="gf-"] .fart{scale:.66}}
+@media (max-width:345px){html:root:not([data-skin="greek"]) .gfeat .fart{right:4px;width:132px}}

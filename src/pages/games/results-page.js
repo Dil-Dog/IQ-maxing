@@ -4,7 +4,7 @@
      earlyLine()   the headline of a round played before there is a usual range: a plain fact about this round
      usualRange()  the band picture: the middle half of your last 20 rounds, a small column for every score you got (taller = more often), and this round as the dot that lands on top of them; a game with only a few possible scores gets one solid
                    bar for each score instead (usualBars)
-                   Lab draws the rounds as a line instead (results-strip.js), and marks the range on the dial too
+                   Lab draws the rounds as level marks instead (results-strip.js), and marks the range on the dial too
      placeLine()   the headline of an ordinary round: the most telling true thing about it
      resultPage()  the whole screen as HTML; wireResult() makes its keys work
 */

@@ -1,0 +1,13 @@
+/* ABOUT THIS FILE
+   The last rounds of a game as slim upright bars (roundBars() in pages/games-list/round-bars.js), on a skill's page and in an open Progress lane, both themes.
+   The last five in --tr5 (else --red), the earlier ones quiet, "usual" one thin line of ink across. Listed by move-trace.css.
+*/
+html:root .mvt.bars .mtp{display:flex;align-items:flex-end;justify-content:space-between}
+html:root .mvt.bars .mtp i{flex:none;width:5px;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--ink) var(--barq,27%),var(--panel))}
+html[data-theme="dark"] .mvt.bars,.prog.lab .mvt.bars{--barq:42%}
+html:root .mvt.bars:has(>em) .mtp i{width:6px}
+html:root .mvt.bars .mtp i.l5{background:var(--tr5,var(--red))}
+html:root .mvt.bars .mtp i:not([class]){height:2px;border-radius:0;background:var(--line)}
+/* your usual, on top of the bars */
+html:root .mvt u{position:absolute;left:0;right:-6px;height:1px;background:var(--ink)}
+html:root .mvt.bars>em:nth-last-of-type(-n+2):not(:first-of-type):not(.bst).l5{right:var(--gut);color:var(--ink);font-weight:600}
