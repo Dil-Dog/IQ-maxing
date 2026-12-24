@@ -15,13 +15,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{--lit:17
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart::before{background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,transparent)}
 @media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart{--pd:10px;--un:47px;margin:-10px -11px 8px}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart .hart{height:min(calc(var(--th)*var(--ta)),100% - 7px)}}
 @media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart{--un:45px;margin-bottom:6px}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart .hart{height:min(calc(var(--th)*var(--ta)),100% - 4px)}}
-/* before the first round of the day no score needs room, so the things stand larger */
-@media (max-width:999px) and (min-height:701px){html.lay-d:not([data-skin="greek"]) .h2x .picks:not(:has(.done)) .pk:not(.nx)>.gart{--un:46px}}
-/* what is still to play is the brightest, what is done is calm: a played tile keeps its thing in low light and its score a step smaller. An open one has the same lines, its best in gray where the score will stand */
-html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done:not(.nx)>.gart{--lit:120,128,152;border-color:#55555F}
-html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done:not(.nx)>.gart .hart{opacity:.8}
-html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done .pst em{color:#D2D2DA}
-html.lay-d:not([data-skin="greek"]) .h2x .pk .pst.open{order:1;margin:0 0 6px;display:flex;align-items:baseline;gap:4px;min-width:0;overflow:visible}
-html.lay-d:not([data-skin="greek"]) .h2x .pk .pst.open em{min-width:0;white-space:nowrap;color:#777783}html.lay-d:not([data-skin="greek"]) .h2x .pk[data-g="nback"] .pst.open{gap:0}
-html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x .pk .pst.open em{color:#B4B4BE}
-@media (min-height:701px){html.lay-d:not([data-skin="greek"]) .h2x:not(.six,.warns) .pk .pst em{font-size:25px;line-height:24px}}
+/* a game still to play says its name and its best under it: two short lines, so its shelf hangs lower and the thing stands larger; no blank strip */
+@media (max-width:999px) and (min-height:701px){html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done)>.gart{--un:47px;margin-bottom:9px}html.lay-d:not([data-skin="greek"]) .h2x:not(.six,.warns){--open:1.1px}html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done)>.gart{--ta:min(var(--open,1px),98px/var(--tw))}}
+/* what is done is a little quieter than what is open: only its thing, never its score */
+html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk.done:not(.nx)>.gart .hart{opacity:.78}

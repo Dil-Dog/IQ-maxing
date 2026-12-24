@@ -62,8 +62,6 @@ function tileStat(g, next, all, top) {
   // Mate Finder opens Puzzle Rush from Today, so its best is the best rush
   const st = S().stats[g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g))];
   if (st && st.best != null) {
-    // Lab: the best stands where a played tile has its score, as large, in gray
-    if (S().skin !== "greek" && !next) { const [t, w] = tileParts(g, st.best); return `<span class="pst open"><em data-len="${t.length}">${t}</em><small>${w === "back" ? "-back " : ""}best</small></span>`; }
     const u = S().skin === "greek" ? "" : tileUnit(g, st.best); // a small tile has no room for "correct"
     return `<span class="pst">Best ${tileFmt(g, st.best)}${u && (next || u.length < 7) ? " " + u : ""}</span>`;
   }
