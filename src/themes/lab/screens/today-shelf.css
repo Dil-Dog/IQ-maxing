@@ -9,7 +9,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .picks:not(.led):has(.done:nth-child(6)
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart .hart{inset:auto 10px 2px auto;height:min(calc(var(--th)*var(--ta)),100% - 10px)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx,.dbest)>.gart::before{content:"";position:absolute;right:4px;bottom:-1px;width:calc(var(--tw)*var(--ta) + 12px);height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(23,23,40,.34),rgba(23,23,40,.16) 55%,transparent)}
 html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done)>.gart{background:linear-gradient(transparent 45%,rgba(120,120,150,.13))}
-html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done)>.gart{border-color:#8C8C99;background:radial-gradient(56% 100% at 58% 100%,rgba(206,212,232,.62),rgba(190,198,224,.3) 55%,transparent)}
+html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done)>.gart{border-color:#8C8C99;background:radial-gradient(62% 104% at 56% 78%,rgba(214,221,242,.74),rgba(190,198,224,.34) 48%,transparent)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart{--lit:176,185,214;border-color:#8C8C99;box-shadow:0 1px 0 #000;
   background:radial-gradient(50% 92% at 62% 100%,rgba(var(--lit),.5),rgba(var(--lit),.2) 52%,transparent),linear-gradient(transparent,rgba(var(--lit),.2)) 0 100%/100% 12px no-repeat}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx,.dbest)>.gart::before{background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.45) 55%,transparent)}
