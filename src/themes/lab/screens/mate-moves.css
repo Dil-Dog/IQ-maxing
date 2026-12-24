@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
    Mate Finder on a phone, the low rail under the board, one row: a strip that holds a square of the board for each move
    (pages/games/mate-finder/mate-moves.js), light for yours ("Move 1") and dark for the answers ("Black"), and Hint beside it. The one to play now has the accent round it; a played piece stands on its
-   square with the name of the square it went to. The mate is green, a move that did not work red. The row keeps its height, so nothing jumps when
-   the three keys of a puzzle that went wrong take the place of strip and Hint. Both looks. Listed by mate-board.css.
+   square with the name of the square it went to. The mate is green, a move that did not work red. The row keeps its height when
+   a puzzle went wrong and its three keys come in (mate-again.css). Both looks. Listed by mate-board.css.
 */
 .mtplies,.mtrun{display:none}
 @media (max-width:699px){
@@ -33,9 +33,7 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage .mtplies[data-n="3"] .mtrow .re:not(.in)::before{content:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg.who{width:calc(var(--ps)*.8);height:calc(var(--ps)*.8);margin:0;opacity:.62;animation:none}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="3"] b{font-size:16px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies .mtrow .long b{font-size:15px;letter-spacing:-.03em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="3"] .mtrow .long b{font-size:13px;letter-spacing:-.05em}
 }
-/* a puzzle that went wrong: its three keys take the whole row */
 @media (max-width:699px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .row.row:has(.btn+.btn){flex:1 1 100%;gap:6px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .mtplies:has(~.row .btn+.btn){display:none}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .btn.btn:only-child{width:112px;padding:0 4px!important}
 /* one move to find: its place is small and the key takes the rest */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .mtplies[data-n="1"]:not(:has(~.row .btn+.btn)){flex:0 0 112px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .mtplies[data-n="1"]~.row.row{flex:1 1 0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .mtplies[data-n="1"]~.row .btn.btn:only-child{width:auto}

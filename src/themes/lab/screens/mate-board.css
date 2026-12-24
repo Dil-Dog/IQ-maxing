@@ -32,4 +32,5 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board,html.lay-d[data
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline{--kw:27px;--ks:8px;flex-basis:48px;min-height:48px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline .cin{--kw:27px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline .cin>small{font-size:13px;line-height:16px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline .cin>b,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline.good .cin>b{font-size:19px;line-height:22px}
 }
 @include themes/lab/screens/mate-moves.css
+@include themes/lab/screens/mate-again.css
 @include themes/lab/screens/mate-reply.css

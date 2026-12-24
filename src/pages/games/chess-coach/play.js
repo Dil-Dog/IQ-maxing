@@ -30,9 +30,10 @@
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
       const say = (h, buttons = "", alert = false) => { txt.innerHTML = ccNamedWords(h); act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); hush(!h && !txt.dataset.quiet); co.classList.toggle("short", txt.textContent.length <= 90); $$(".ccring", bd).forEach(x => x.remove()); ccNamedRings(bd, named = ccNamedIn(txt.textContent), true); }; // the squares he names are ringed on the board while his words stand
-      // nothing to say: his dark box steps away and the last move stands there in plain words (last-move-line.js)
-      const hush = on => { const box = $(".ccpanel", stage), was = box.classList.contains("hush"); box.classList.toggle("hush", on); if (was && !on) FX.a(box, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); lastLine(); };
-      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check()), el = $("#cclst", stage); if (el._s !== s) el.innerHTML = el._s = s; };
+      // his case always stands there. Nothing to say: his helmet goes dim and the last move stands beside it in plain words (last-move-line.js)
+      const hush = on => { const box = $(".ccpanel", stage), was = box.classList.contains("hush"); box.classList.toggle("hush", on); if (was && !on) rise($(".ctxt", box)); lastLine(); };
+      const rise = el => FX.a(el, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" });
+      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check()), el = $("#cclst", stage); if (el._s === s) return; el.innerHTML = el._s = s; rise(el); };
       const hist = () => fens.slice(0, -1);
       // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
       const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
@@ -56,7 +57,7 @@
           const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
         }
-        bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game), flip); ccNamedRings(bd, named); caps();
+        bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game, turn() !== you), flip); ccNamedRings(bd, named); caps();
         if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game, last.color === you); }
         moveList(); lastLine(); clocks(); turnTag();
       }
@@ -65,8 +66,8 @@
         for (const row of game.board()) for (const p of row) if (p && p.type !== "k") have[p.color][p.type]++;
         const lostBy = (c, kinds) => [...kinds].flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
         const m = ccMat(game), diff = m.w - m.b;
-        const show = (c, el) => { // the pieces this player took, in one row while they are few, then in two: the big ones, then the pawns. None yet: which side this is
-          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, few = lostBy(o, "qrbnp"), rows = (few.length < 6 ? [few] : ["qrbn", "p"].map(k => lostBy(o, k))).filter(r => r.length);
+        const show = (c, el) => { // the pieces this player took, in one row, closer together the more they are. None yet: which side this is
+          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, took = lostBy(o, "qrbnp"), rows = took.length ? [took] : [];
           $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i data-p="${o + t}"${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
         };
         show(you, "#capM"); show(them, "#capT");

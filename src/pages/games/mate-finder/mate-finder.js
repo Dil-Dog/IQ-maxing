@@ -5,6 +5,7 @@
 @include pages/games/mate-finder/mate-king.js
 @include pages/games/mate-finder/mate-moves.js
 @include pages/games/mate-finder/mate-reply.js
+@include pages/games/mate-finder/mate-end.js
 G({
   id: "mate", name: "Mate Finder", cat: "logic", dir: "hi",
   blurb: "Spot the forced checkmate. Mate in 1, 2 or 3, rated so puzzles get harder as you improve. Or race the clock in Puzzle Rush.",
@@ -58,7 +59,7 @@ G({
     }
     function reset() { game = new Chess(P.f); answered = null; notes = []; tried = null; sel = null; step = 0; last = null; locked = false; hintSq = null; onLine = true; status(sideTxt()); buttons(["hint"]); draw(); }
     // the line in words, and the stage: who moves and the mate wanted, or what just happened (small, big)
-    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn(), game.in_checkmate()); slots(); }
+    function status(t, cls = "", small = "", big = "") { ms.textContent = t; ms.className = "status " + cls; big ? cue(small, big, cls) : cue(mover(), `Mate in ${P.n - step}`); if (cls !== "bad") king(game.turn()); slots(); }
     const mover = (tail = "to move") => `${game.turn() === "w" ? "White" : "Black"} ${tail}`;
     // one pip for each of your moves; a mate in one needs none
     const slots = () => {
@@ -108,6 +109,7 @@ G({
     function mvFx(m) {
       const a = sqEl(m.from), b = sqEl(m.to), pc = b && b.querySelector(".pc"); if (!a || !pc) return;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); SFX.p(m.captured ? "mate.capture" : "mate.move");
+      if (!rush && game.in_checkmate()) return mateLand(bd, m);
       FX.a(pc, [{ transform: `translate(${ra.left - rb.left}px,${ra.top - rb.top}px)` }, { transform: "none" }], { duration: 230, easing: "cubic-bezier(.3,.9,.3,1)" });
       if (m.captured) { ctx.t(() => { FX.ring(b, "var(--red)", 1.5, 480); FX.sparks(b, 8); }, 180); }
       if (game.in_check() && !game.in_checkmate()) { const k = kingSq(); if (k) SFX.p("mate.check"); if (k) FX.a(k, FX.tint(FX.RED, 0.5), { duration: 700, delay: 200 }); }
@@ -115,7 +117,8 @@ G({
     function mateFx() {
       const k = kingSq(); if (!k) return; SFX.p("mate.mate");
       // the losing king tips over and stays down (themes/lab/screens/mate-look.css)
-      king(game.turn(), true); ctx.t(() => { k.querySelector(".pc").classList.add("mtip"); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
+      const land = rush || !FX.ok() ? 150 : 300; if (land > 150) ctx.t(() => { if (k.isConnected) mateFall(bd, game, k); }, land);
+      ctx.t(() => { king(game.turn(), true); k.querySelector(".pc").classList.add("mtip"); if (rush) FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, land > 150 ? 480 : 150);
     }
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;
@@ -185,7 +188,7 @@ G({
         ctx.t(() => {
           if (game !== g0) return;
           answered = r ? { from: r.from, to: r.to, color: opp, plies: 2, took: r.captured && !(r.flags || "").includes("e") ? m.color + r.captured : "" } : { plies: 1 }; if (r) { last = game.move(r); } tried = null;
-          draw(); locked = false; buttons(["retry", "sol", "next"]);
+          draw(); locked = false; buttons(["retry", "sol", "next"]); slots();
         }, 320);
       }, 380);
     }

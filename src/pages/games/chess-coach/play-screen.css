@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    A Chess Coach game on a phone, in both themes: it takes exactly the screen. Top to bottom: the bot, the board, you, the coach's
-   words with the list of moves under them, and four named keys (Hint, Undo, Draw, Resign) on the bottom edge in thumb reach.
+   case with the list of moves along its upper edge and his words under them, and four named keys (Hint, Undo, Draw, Resign) on the bottom edge in thumb reach.
    The board has one size per screen (--bw); the words make themselves fit the room that is left (coach-words.js).
 */
 .ccbtns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
@@ -15,7 +15,7 @@
 /* while the coach waits for an answer the four keys can't be used */
 .ccbtns{transition:opacity .2s}
 .ccbtns[inert]{opacity:.42}
-/* the coach speaks on the page itself, with no box around the words */
+/* the coach speaks in one case (chess-keys.css, themes/greek/chess-game.css): no second box around his words */
 html .cc-play .ccpanel{display:flex;flex-direction:column;min-width:0;box-sizing:border-box}
 html .cc-play .ccoach{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 0;gap:12px;min-height:0;align-items:flex-start}
 html .cc-play .ccoach .ctxt{padding:0;align-self:flex-start}
@@ -25,8 +25,8 @@ html .cc-play .ccpanel.t2 .ccoach p{font-size:15px;line-height:1.35}
 html .cc-play .vtgl{width:44px;height:44px;top:4px;right:-10px}
 /* the words run around the speaker key instead of leaving its whole column empty */
 :is(.cc-play .ccoach,.les .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:"";float:right;width:32px;height:24px}
-html .cc-play .ccpanel:not(.nomv):not(:has(.ccmoves.none)) .ccoach{border-bottom:1px solid var(--line)!important}
-html .cc-play .ccmoves{flex:none;margin:0;padding:8px 0;min-height:24px;line-height:24px}
+html .cc-play .ccpanel:not(.nomv):not(:has(.ccmoves.none)) .ccmoves{border-bottom:1px solid var(--line)}
+html .cc-play .ccmoves{order:-1;flex:none;margin:0;padding:8px 0;min-height:24px;line-height:24px}
 html .cc-play .ccmoves.none,html .cc-play .ccpanel.nomv .ccmoves{display:none}
 /* words that still don't fit end at a whole line, with a More key that opens them over the keys below */
 .ccclip{overflow:hidden;overflow:clip}
@@ -76,13 +76,13 @@ html .cc-play .ccpanel.t2 .ccoach{display:block}html .cc-play .ccpanel.t2 .ccoac
 html .cc-play .vtgl{top:0}
 html .cc-play .ccoach:not(.alert){align-items:safe center}html .cc-play .ccoach:not(.alert) .ctxt{align-self:safe center}
 html .cc-play .ccoach .row:not(:empty){margin-top:8px}
-html .cc-play .ccmoves{padding:4px 0}
+html .cc-play .ccmoves{padding:5px 0 3px}
 html .cc-play .ccbtns[inert]{display:none}
 .ccmore{font-size:13px;line-height:18px}
 }
 /* very short screens: the list of moves gives its lines to the board and the words */
 @media (max-height:620px){
-.cc-play{--rest:304px}html .cc-play{gap:4px}html .cc-play .ccpanel .ccmoves{display:none}html .cc-play .ccpanel .ccoach{border-bottom:0!important}
+.cc-play{--rest:304px}html .cc-play{gap:4px}html .cc-play .ccpanel .ccmoves{display:none}
 html .cc-play .ccoach{padding:4px 0}html .cc-play .ccoach.alert{padding:7px 0 6px}html .cc-play .ccoach.alert .row:not(:empty){margin-top:4px}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}
 }
 /* choosing a piece for a pawn that got through: the squares go dim (not the bar or the page), the four keys stand in their middle */

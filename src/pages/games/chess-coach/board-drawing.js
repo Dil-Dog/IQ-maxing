@@ -22,13 +22,13 @@ function ccBoard(bd, game, flip, last, arrows, badge, selq) {
   }
   bd.innerHTML = html; ccArrows(bd, (arrows || []).concat(ccCheckArrows(game)), flip);
 }
-// thin arrows from beside the moving piece to the edge of the square it goes to, so no piece is hidden
+// thin arrows from beside the moving piece to the edge of the square it goes to, so no piece is hidden; between two neighbours a short one that lies in the gap
 function ccArrows(bd, arrows, flip) {
   if (!arrows.length) return;
   const xy = s => { let f = "abcdefgh".indexOf(s[0]), r = 8 - +s[1]; if (flip) { f = 7 - f; r = 7 - r; } return [f * 12.5 + 6.25, r * 12.5 + 6.25]; };
   const body = arrows.map(a => {
     const [x1, y1] = xy(a.f), [x2, y2] = xy(a.t), L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
-    const tip = L - 6 / Math.max(Math.abs(ux), Math.abs(uy)), from = Math.max(0, Math.min(4.6, tip - 6)), at = (d, w) => `${(x1 + ux * d - uy * w).toFixed(2)} ${(y1 + uy * d + ux * w).toFixed(2)}`;
+    const near = L < 18, tip = near ? L * .74 : L - 6 / Math.max(Math.abs(ux), Math.abs(uy)), from = near ? L * .36 : Math.max(0, Math.min(4.6, tip - 6)), at = (d, w) => `${(x1 + ux * d - uy * w).toFixed(2)} ${(y1 + uy * d + ux * w).toFixed(2)}`;
     return `<path d="M${at(from, .6)}L${at(tip - 3, .6)}L${at(tip - 3, 1.9)}L${at(tip, 0)}L${at(tip - 3, -1.9)}L${at(tip - 3, -.6)}L${at(from, -.6)}z" fill="${a.c}" stroke="${a.c}" stroke-width=".5" stroke-linejoin="round"/>`;
   }).join("");
   bd.insertAdjacentHTML("beforeend", `<svg class="mvarrow ccarrow" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`);

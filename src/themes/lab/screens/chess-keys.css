@@ -26,7 +26,7 @@ html[data-theme="dark"]:not([data-skin="greek"]) .cc-step .ccseg button[aria-pre
 html:not([data-skin="greek"]) .cc .ccgraph svg{background:var(--well-bg);border-radius:var(--r-in)}
 html:not([data-skin="greek"]) .cc .ccgraph .plot::after{content:"";position:absolute;inset:0;border-radius:var(--r-in);box-shadow:var(--well-sh);pointer-events:none}
 /* ---- the display: one plain dark plate in both modes, so what is on it takes the light colors ---- */
-html:not([data-skin="greek"]) :is(.cc-play .ccpanel:where(:not(.hush)),.les:has(.lesseg)>.coachcard,.cc-step .ccoach.rv,.cc-sum .coachcard,.cc-first .coachcard,.cshero,.lesnext,.rk .rkpick,.ccover .panel){--ink:#F4F4F6;--muted:#A9A9B4;--line:rgba(255,255,255,.13);--panel:#1D1D22;--panel2:#2A2A31;--good:#3CCB87;--bad:#FF5A5F;--red:var(--red-hi,#FF4A4F);
+html:not([data-skin="greek"]) :is(.cc-play .ccpanel,.les:has(.lesseg)>.coachcard,.cc-step .ccoach.rv,.cc-sum .coachcard,.cc-first .coachcard,.cshero,.lesnext,.rk .rkpick,.ccover .panel){--ink:#F4F4F6;--muted:#A9A9B4;--line:rgba(255,255,255,.13);--panel:#1D1D22;--panel2:#2A2A31;--good:#3CCB87;--bad:#FF5A5F;--red:var(--red-hi,#FF4A4F);
 --plate-sh:inset 0 1px 0 rgba(255,255,255,.17),0 3px 0 #0B0B0E,0 6px 8px -3px rgba(23,23,40,.3);--key-bg:linear-gradient(#3A3A43,#2F2F37);--key-sh:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507;--key-dn-sh:inset 0 1px 3px rgba(0,0,0,.5);
 color:var(--ink);background:linear-gradient(#2A2A31,#17171B)!important;box-shadow:var(--plate-sh)!important;border:0!important;border-radius:var(--r)!important}
 html:not([data-skin="greek"]) .ccopenw:is(.ccpanel,.coachcard){box-shadow:0 0 0 8px var(--bg)!important}
