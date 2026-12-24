@@ -28,7 +28,7 @@ html .trail .trslack :is(.fall,.side,.body){stroke-linecap:butt}html .trail .trt
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .tip .num.trpin.trpin,html:not(#m):not(#n) .stage>.trail .on .num.trpin{padding:0 0 3px;color:#2E1B00!important;text-shadow:0 1px 0 rgba(255,244,204,.7);background:radial-gradient(circle at 38% 24%,#FFF6D8 0,#F6D487 26%,#DDA544 62%,#B57B22)!important;box-shadow:inset 0 0 0 2px #8A5A12,inset 0 3.5px 0 #FFEDB8,inset 0 -5px 0 #8A5A12,0 0 0 2.5px #1B0F02,0 6px 5px rgba(0,0,0,.5)!important}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.lgline.good .chain i.on:last-child b{color:#2E1B00;background:linear-gradient(#F9DC98,#CE9334);box-shadow:inset 0 0 0 1.5px #8A5A12,0 0 0 2px var(--seat)}
 /* and the keys go quiet: there is nothing left to undo (Crowns' Clear too) */
-.stage>.lgline.good~.lgrail .btn{opacity:.4;transition:opacity .25s}
+.stage:has(>:is(.trail,.crowns))>.lgline.good~.lgrail .btn{opacity:.4;transition:opacity .25s}
 /* ---- the steel tip; on the coil round the 1 it bends with the rope ---- */
 html .trail .trcoil .tfall{stroke:none!important}html .trail .trcoil .tshine{transform:translate(0,11px)!important}
 html .trail .trtip path{stroke-width:34}html .trail .trtip .tfall{stroke:rgba(0,0,0,.45);stroke-width:42;transform:translateY(9px)}html .trail .trtip .tside{stroke:#3B3B45;stroke-width:46}html .trail .trtip .tbody{stroke:#C9C9D3;stroke-width:40;transform:translateY(-1px)}html .trail .trtip .tshine{stroke:#FFF;stroke-width:14;transform:translate(-3px,-9px)}html .trail .trtip .tband{stroke:#17171B;stroke-width:49;stroke-linecap:butt}

@@ -48,9 +48,9 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail{padding:8
 }
 /* a lower phone: no room behind the board, but the spool stands behind the row of numbers, whose raised edge throws its shadow on it, beside the words */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{position:relative;padding:6px 10px 0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin{position:relative;grid-template-rows:40px 48px;gap:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin>b{align-self:center}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool{display:block;position:absolute;right:6px;top:0;width:98px;height:60px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool svg{display:block;width:100%;height:auto;clip-path:inset(-4px -8px 34px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{position:relative;align-items:stretch;padding:6px 10px 0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin{position:relative;grid-template-rows:minmax(40px,1fr) 48px;gap:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin>b{align-self:center}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool{display:block;position:absolute;right:6px;top:auto;bottom:28px;width:98px;height:60px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool svg{display:block;width:100%;height:auto;clip-path:inset(-4px -8px 34px)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .chain.chain{position:relative;z-index:1;box-sizing:border-box;width:calc(100% + 20px);height:48px;margin:0 -10px;padding:7px 12px 9px;background:var(--lipbg,var(--slab));box-shadow:0 -1px 0 var(--slab-hi),0 -7px 7px -2px rgba(0,0,0,.6)}
 }
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:44px;height:44px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail{padding-top:0}}
