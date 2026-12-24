@@ -54,7 +54,6 @@ G({
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
     sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div>`;
-    const say = sdSay(sp);
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
@@ -74,10 +73,10 @@ G({
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat; say(at, sv, at >= 0 && sv === sol[at], noteMode, clashWhere(at, clash)); sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
+      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); // all right: the nine plates close to one
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
-      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
+      ss.style.setProperty("--qp", 1 - left / toFill); ss.classList.toggle("sdno", !!sv && sv !== sol[at]); if (!done) ss.innerHTML = sv && sv !== sol[at] ? `<b>${sdWhy(sv, at, clash)}</b>` : `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
@@ -107,20 +106,21 @@ G({
       el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 4 - x}px;height:${b.offsetTop + b.offsetHeight + 6 - y}px`;
       const c0 = +a.dataset.i, lr = Math.floor((last - c0) / 9), lc = (last - c0) % 9;
       [...el.children].slice(0, 9).forEach((g, k) => {
-        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 75; cell.style.setProperty("--sd", t + "ms");
+        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55; cell.style.setProperty("--sd", t + "ms");
         g.style.cssText = `left:${cell.offsetLeft - x}px;top:${cell.offsetTop - y}px;width:${cell.offsetWidth}px;height:${cell.offsetHeight}px`;
-        FX.a(g, [{ opacity: 0 }, { opacity: 1, offset: .16 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 760 - t * .5, delay: t, fill: "both", easing: "ease-out" });
+        FX.a(g, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], { duration: 1150 - t, delay: t, fill: "both", easing: "ease-out" });
       });
       sg.append(el);
-      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 760, delay: 300, fill: "both", easing: "ease-out" });
-      ctx.t(() => el.remove(), 1100);
+      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200, fill: "both", easing: "ease-out" });
+      ctx.t(() => el.remove(), 1250);
     }
-    // a finished row or column (at the end the whole board): a band of light runs over it once, from its first cell to its last
+    // a finished row or column (at the end the whole board): a band of light runs over it, from its first cell to its last, and it stays green for a moment
     function sweep(a, b, k) {
       const x = a.offsetLeft, y = a.offsetTop, w = b.offsetLeft + b.offsetWidth - x, h = b.offsetTop + b.offsetHeight - y, down = h > w * 2;
-      const el = document.createElement("div"); el.className = "sdsweep" + (down ? " down" : ""); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; el.innerHTML = "<i></i>"; sg.append(el);
-      const ax = down ? "Y" : "X"; FX.a(el.firstChild, [{ transform: `translate${ax}(-100%)` }, { transform: `translate${ax}(100%)` }], { duration: 290, delay: k * 90, fill: "both", easing: "cubic-bezier(.4,.1,.5,1)" });
-      ctx.t(() => el.remove(), 300 + k * 90);
+      const el = document.createElement("div"); el.className = "sdsweep" + (down ? " down" : ""); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; el.innerHTML = "<s></s><i></i>"; sg.append(el);
+      FX.a(el.firstChild, [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 900, delay: k * 90, fill: "both" });
+      const ax = down ? "Y" : "X"; FX.a(el.lastChild, [{ transform: `translate${ax}(-100%)` }, { transform: `translate${ax}(100%)` }], { duration: 420, delay: k * 90, fill: "both", easing: "cubic-bezier(.4,.1,.5,1)" });
+      ctx.t(() => el.remove(), 950 + k * 90);
     }
     function complete() {
       if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.32), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }

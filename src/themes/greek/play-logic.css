@@ -41,8 +41,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>
 /* Mate Finder by night: the king's banner is the warm dark stone of the keys */
 html.lay-d[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t):not(#u) .stage:has(>.board)>.lgline.lgline{--wall:linear-gradient(#37322D,#5A5248)}
 /* Sudoku: printed numbers black, yours painted in terracotta, the picked cell raised marble in a green ring */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#FFF;--peer:#EFE6D5;--same:#E9BFA2;--pen:#9A4319;--hair:#DDD4C2;--thick:#1B1C21}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#2C3036;--peer:#26282C;--same:#7A3F22;--pen:#F0A67E;--hair:#34363C;--thick:#B25C33;--board:#191B1F}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#FFF;--peer:#E6D8BC;--same:#E9BFA2;--pen:#9A4319;--hair:#DDD4C2;--thick:#1B1C21}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#2C3036;--peer:#35383F;--same:#7A3F22;--pen:#F0A67E;--hair:#34363C;--thick:#B25C33;--board:#191B1F}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c{border-color:var(--hair)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.br{border-right-color:var(--thick)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.bb{border-bottom-color:var(--thick)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.peer:not(.flat){background:var(--peer)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.user:not(.wrong){color:var(--pen)!important}
