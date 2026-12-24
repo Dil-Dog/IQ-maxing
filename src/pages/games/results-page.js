@@ -10,11 +10,11 @@
 */
 const UR_NEED = 8, UR_WIN = 20;
 // "41 pts" becomes a big 41 with a small pts under it; "9/12" becomes 9, of 12
-function bigScore(g, v) {
+function ringScore(g, v) {
   const s = String(g.fmt(v)), m = s.match(/^([\d.:]+(?:-back)?)(\/| · |\s+|(?=s$))(.+)$/);
   return m ? [m[1], m[2] === "/" ? "of " + m[3] : m[3] === "s" ? "seconds" : m[3] === "pts" ? "points" : m[3]] : [s, ""];
 }
-const urNum = (g, v) => g.id === "nback" ? String(g.fmt(v)).replace(" · ", " ") : bigScore(g, g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2)[0];
+const urNum = (g, v) => g.id === "nback" ? String(g.fmt(v)).replace(" · ", " ") : ringScore(g, g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2)[0];
 const urCut = (a, p) => { const s = a.slice().sort((x, y) => x - y), i = (s.length - 1) * p, f = Math.floor(i); return s[f] + (s[Math.ceil(i)] - s[f]) * (i - f); };
 // better is always to the right, also in games where less is better
 // a new best: how much better than the old one, short enough for the range line (N-Back's level and accuracy don't subtract)
@@ -59,7 +59,7 @@ function usualBars(g, prev, now, cols, a, b, old) {
 }
 // old = the best before this round, given only when this round beat it: the dots at that score turn black, with the gain in red after them
 // counted = the line above already says how many rounds, so the picture's own words leave the number out
-function usualRange(g, past, now, old, counted) {
+function usualRange(g, past, now, old, counted, best) {
   const prev = past.filter(e => !e[2]).map(e => e[1]).slice(-UR_WIN), lo = g.dir === "lo";
   if (prev.length < UR_NEED) return { n: prev.length, html: "" }; // no picture before there is a range to show
   let mn = Math.min(...prev, now, old ?? now), mx = Math.max(...prev, now, old ?? now); if (mn === mx) { mn -= 1; mx += 1; }
@@ -74,7 +74,7 @@ function usualRange(g, past, now, old, counted) {
   const end = t => t.length > 4 ? pc(t) - 4.8 : pc(t) / 2, fit1 = e1 !== same && end(e1) + 3 < at - half, fit2 = e2 !== same && 100 - end(e2) - 3 > at + half;
   const x = X(now), verdict = x > r + .01 ? 1 : x < l - .01 ? -1 : 0;
   const short = verdict < 0 ? shortOf(g, lo ? b : a, now) : "", gain = old != null && bestGain(g, old, now);
-  if (S().skin !== "greek") return { n: prev.length, ready: true, a, b, verdict, short, html: usualStrip(g, prev, now, { a, b, mid, old, gain, counted, na, nb }) };
+  if (S().skin !== "greek") return { n: prev.length, ready: true, a, b, verdict, short, html: usualStrip(g, prev, now, { a, b, mid, old, gain, best, counted, na, nb }) };
   const piles = urPiles(prev.map(X)), under = Math.max(0, ...piles.filter(p => Math.abs(p[0] - x) < 5.6).map(p => p[1])) /* the big dot is wider than a pile: it stands clear of the ones beside it */, most = Math.max(...piles.map(p => p[1]), under);
   const atOld = old != null ? X(old) : null;
   return { n: prev.length, ready: true, a, b, verdict, short, html: `<div class="urng" role="img" aria-label="Your usual range is ${na} to ${nb}. This round: ${g.fmt(now)}.">
@@ -115,7 +115,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
   // how many of the last rounds reached this same best
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
-  const ur = usualRange(g, past, score, best ? old : null, often), [num, unit] = bigScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
+  const ur = usualRange(g, past, score, best ? old : null, often, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const say = r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
@@ -142,7 +142,7 @@ function wireResult(stage, g, score) {
   const six = $("#rsix", stage);
   if (six) { six.onclick = () => go("", six); const h = $("#home", stage); h.textContent = "All games"; h.onclick = () => { location.hash = "games"; }; }
   (nx || six).focus({ preventScroll: true });
-  countUp($("#scoreN", stage), score, v => bigScore(g, v)[0]);
+  countUp($("#scoreN", stage), score, v => ringScore(g, v)[0]);
 }
 // the focus outline on results is only for people using a real keyboard
 addEventListener("keydown", e => { if (e.key === "Tab") document.documentElement.classList.add("kb"); });

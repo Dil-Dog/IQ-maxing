@@ -28,8 +28,8 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell .bc{stroke-wid
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm b{display:block;font-size:15px;line-height:1.3}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm span{display:block;text-wrap:balance;font-size:13px;line-height:1.3;color:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm a{font-size:13px;color:var(--ink);text-underline-offset:3px;padding:14px 0}
-/* leaderboard line: its place is kept, because it arrives late */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:empty{display:block;width:100%;height:32px;margin-top:auto;flex:none}
+/* leaderboard line: it may arrive a moment late, while the rounds above it are still out of sight; they give it its room */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb{display:block;width:100%;height:32px;margin-top:4px;flex:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:empty{height:0}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline{min-height:32px;height:32px;padding:0;border:0;background:none;justify-content:center;gap:8px;font-size:13px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline>b:last-child{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* Up Next: the one red area */
@@ -79,7 +79,7 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage .scorewrap:h
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rnorm) .scorewrap{--rb:104px!important}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.rnorm) .rscore em{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm{padding-top:0}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm .bell{height:32px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm span{display:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnorm a{padding:8px 0}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .scorewrap{--rb:132px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext.rpage .scorewrap{--rb:132px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsay{margin-top:8px;font-size:min(22px,6.35vw)}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb,html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:empty{height:24px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline{min-height:24px;height:24px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olb:not(:empty){height:24px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .olline{min-height:24px;height:24px}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rnext{min-height:72px}
 }
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage *{animation:none!important}}

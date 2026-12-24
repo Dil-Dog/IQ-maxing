@@ -50,9 +50,9 @@ html:not([data-skin="greek"]) .h2x .pk .pst em{display:block;font-family:var(--f
 /* with its unit after it; the number gives way first when the two don't fit (tile-title-fit.js) */
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done .pst{display:flex;align-items:baseline;gap:3px;min-width:0}
 html:not([data-skin="greek"]) .h2x .pk.done .pst em{min-width:0;white-space:nowrap}
-html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 11px/1 var(--f-body,inherit);color:var(--tile-muted)}
+html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 13px/1 var(--f-body,inherit);color:var(--tile-muted)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#17171B;color:#FFF}html[data-theme="dark"]:not([data-skin="greek"]) .h2x .pk .ok{background:#E4E4EA;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
+html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;left:12px;right:auto;background:#17171B;color:#FFF}html[data-theme="dark"]:not([data-skin="greek"]) .h2x .pk .ok{background:#A9A9B4;color:#17171B} /* the drawing runs off the top right, so its left corner is free */
 html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:12px;height:12px}
 html.lay-d:not([data-skin="greek"]) .h2x:has(.swarn) .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x:has(.swarn) .pk .pst em{font-size:22px}
@@ -68,7 +68,7 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk.nx .pst{color:#fff;font-size:15px!i
 html:not([data-skin="greek"]) .h2x .browse,html:not([data-skin="greek"]) .h2x .dkey{border:0;border-radius:var(--r)!important}
 html:not([data-skin="greek"]) .h2x .brx .bt b{font-size:15px;white-space:nowrap}
 html:not([data-skin="greek"]) .h2x .dkey{gap:6px}
-html:not([data-skin="greek"]) .h2x .dkey .dlab{font-size:11px}
+html:not([data-skin="greek"]) .h2x .dkey .dlab{font-size:12px}
 /* small phones */
 @media (max-width:999px) and (max-height:700px){
 html:not([data-skin="greek"]) .h2x{--strip:76px;--fix:328px}
@@ -86,6 +86,16 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk .pst,html.lay-d:not([data-skin="gre
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:8px;height:44px}
 html:not([data-skin="greek"]) .h2x .dkey .dlab{display:none}
+}
+/* the shortest ones: days and planet share one low line, and the row under the tiles gives way (all games are one tap away in the tab bar), so the six are whole on the screen */
+@media (max-width:999px) and (max-height:600px){
+html:not([data-skin="greek"]) .h2x{--strip:48px;--fix:244px}
+html:not([data-skin="greek"]) .h2x .brx{display:none}
+html:not([data-skin="greek"]) .h2x .pk .ok{top:7px;left:10px}
+html:not([data-skin="greek"]) .h2inst .bigst{display:flex;align-items:baseline;gap:10px}
+html:not([data-skin="greek"]) .h2inst .bigst b,html:not([data-skin="greek"]) .h2inst .bigst[data-d="3"] b{font-size:44px!important}
+html.lay-d:not([data-skin="greek"]) .h2x .h2inst .rg{--sz:104px!important;width:104px;height:104px}
+html.lay-d:not([data-skin="greek"]) .h2x .picks{height:clamp(270px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
 }
 /* very narrow phones: the title needs the date's room */
 @media (max-width:359px){html:not([data-skin="greek"]) .hdate{display:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst{font-size:11px!important}}
