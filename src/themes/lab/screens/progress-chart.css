@@ -28,8 +28,8 @@ html:not([data-skin="greek"]) .prog.lab .bct .ln{stroke:var(--ink);stroke-width:
 html:not([data-skin="greek"]) .prog.lab .bct svg{color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .mk{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 html:not([data-skin="greek"]) .prog.lab .bct .usb{fill:rgba(255,255,255,.13)}
-html:not([data-skin="greek"]) .prog.lab .bct .ledge{stroke:#8F8F9A;stroke-width:12;opacity:.45}
-html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red);stroke:var(--bg);stroke-width:3}html:not([data-skin="greek"]) .prog.lab .bct .shine{fill:#fff;opacity:.55}
+html:not([data-skin="greek"]) .prog.lab .bct image{opacity:.7}
+html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red)}html:not([data-skin="greek"]) .prog.lab .bct .shine{fill:#fff;opacity:.55}
 html:not([data-skin="greek"]) .prog.lab .bct text{font:400 13px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted);stroke:none}
 html:not([data-skin="greek"]) .prog.lab .bct .wt{font-size:13px;fill:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .nw{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}

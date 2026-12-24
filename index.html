@@ -11010,8 +11010,8 @@ function skillLead(mine) {
   const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length, l = mine.filter(r => r.s).sort((a, b) => n(b) - n(a) || vdLast(b.s) - vdLast(a.s));
   return l.find(r => r.v === "up") || l.find(r => r.v === "down") || l.find(r => r.v === "level") || l[0];
 }
-// All in % of the rail. The band lies in its middle, RAIL_BAND to each side of its notch, on every rail and on the first day too: a gain has as much room to run as a fall
-const RAIL_BAND = 14, railMid = 50;
+// All in % of the rail. The band lies in its middle, RAIL_BAND to each side of its notch, on every rail and on the first day too: a gain has as much room to run as a fall. It takes half the rail, so two quiet games are told apart
+const RAIL_BAND = 24, railMid = 50;
 // how far the middle of the last five moved, counted in your normal spread (half the width of the middle half of your usual rounds)
 function railGain(r) { const [lo, hi, mid] = vdBand(r.g, r.test || r.s), d = Math.abs(r.now - mid), w = (hi - lo) / 2; return w ? d / w : d ? 2 : 0; }
 /* inside the band the mark goes by `at` (vdOf): between -1 and 1 it is always short of the band's end. Past it, once the game has clearly moved, it runs on: a step for being clear of the band, and then as far as the scores really moved */
@@ -14474,7 +14474,7 @@ function laneScore(g, s, v, whole) {
   if (s.rating) return [String(Math.round(v)), "rating"];
   return [bigScore(s, v)[0], tileUnit(g, v)];
 }
-function skillLane({ c, r }) {
+function skillLane({ c, r }, first) {
   const col = (cls, top, sub) => `<span class="${cls}"><b>${top}</b><small>${sub}</small></span>`;
   if (!r) return `<div class="lane none"><a class="lnk" href="#skill-${c.k}" aria-label="${c.name}: not played yet">${catIco(c.k)}<span class="lnn"><b>${c.name}</b></span><span class="lnr" aria-hidden="true"><span class="lnt"><i class="us" style="left:${railMid - RAIL_BAND}%;width:${2 * RAIL_BAND}%"></i></span></span></a></div>`;
   const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), moved = band && (r.v === "up" || r.v === "down"), nb = g.id === "nback";
@@ -14482,7 +14482,7 @@ function skillLane({ c, r }) {
   const to = laneScore(g, s, now, nb && (other || !band)), from = band ? laneScore(g, s, r.before, other)[0] : "", what = g.name + (nb ? `, ${level}` : "");
   const said = band ? `${word}, last five rounds ${s.fmt(now)}, usually ${s.fmt(r.before)}` : r.need ? `${word} to see a trend` : `rating ${s.fmt(now)}`;
   return `<div class="lane${moved ? " moved " + r.v : ""}"><button class="lnk" aria-expanded="false" aria-label="${c.name}, ${g.name}: ${said}">${catIco(c.k)}${col("lnn", c.name, what)}
-    <span class="lnr${band && !moved ? " still" : ""}" aria-hidden="true"><span class="lnt">${band ? railMarks(r) : ""}</span>${band && !moved ? "" : `<small>${word}</small>`}</span>${col("lnv", to[0], band ? `usual ${from}` : to[1])}</button>
+    <span class="lnr${band && !moved ? first ? " named" : " still" : ""}" aria-hidden="true"><span class="lnt">${band ? railMarks(r) : ""}</span>${band && !moved && !first ? "" : `<small>${first ? "Usual" : word}</small>`}</span>${col("lnv", to[0], band ? `usual ${from}` : to[1])}</button>
     <div class="lnx" hidden><p><b>${what}</b>${band ? vdMeans(r) : r.need ? `${word} to see a trend.` : "This is a rating."}</p>${moveTrace(g, s, { now: `last five ${to[0]}`, usual: `usual ${from}`, dates: true })}<a href="#skill-${c.k}">All ${c.name} games<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></a></div></div>`;
 }
 // the legend: what the band and the mark are, and which way is better
@@ -14491,7 +14491,8 @@ const laneKey = `<p class="lnkey"><span><i class="us"></i>normal ups and downs</
 const laneFirst = `<p class="lnkey"><span><i class="us"></i>Your usual shows here after ${VD_NEED} rounds of a game</span></p>`;
 function skillTiles(rs) {
   const all = CATS.map(c => ({ c, r: skillLead(rs.filter(r => r.g.cat === c.k)) })), v = x => x.r && x.r.v, rank = x => v(x) === "up" ? 9 + x.r.at : v(x) === "down" ? -9 + x.r.at : v(x) !== "level" ? -99 : x.r.at;
-  return (all.some(x => x.r) ? laneKey : laneFirst) + `<div class="lanes">${all.sort((a, b) => rank(b) - rank(a)).map(skillLane).join("")}</div>`;
+  const quiet = x => x.r && v(x) !== "up" && v(x) !== "down" && vdBand(x.r.g, x.r.test || x.r.s), l = all.sort((a, b) => rank(b) - rank(a)), one = l.find(quiet);
+  return (all.some(x => x.r) ? laneKey : laneFirst) + `<div class="lanes">${l.map(x => skillLane(x, x === one)).join("")}</div>`;
 }
 // one lane is open at a time
 function laneTap(b) {
@@ -14611,8 +14612,8 @@ function bigTrace(el, g, s, f) {
   // a rating: its scale, and a ring at the highest point (unless that is now)
   const peak = v.lastIndexOf(Math.max(...v)), top = s.rating && peak === n - 1 && n > 1;
   const scale = s.rating ? scaleSteps(lo, hi).map(x => `<path class="gl" d="M${A} ${Y(x).toFixed(1)}H${E}"/><text x="0" y="${(Y(x) + 4).toFixed(1)}">${x}</text>`).join("") : "";
-  // the ground under the line is the hill of the statue above: the same stone, with a lit ledge along its top, and the ball at "now"
-  const foot = H - B + 6, x0 = pts[0][0].toFixed(1), area = pts.length > 1 ? `<defs><clipPath id="rtcut"><path d="${line}V${foot}H${x0}Z"/></clipPath><linearGradient id="rtdeep" x2="0" y2="1"><stop stop-color="#17171B" stop-opacity="0"/><stop offset="1" stop-color="#17171B" stop-opacity=".9"/></linearGradient></defs><g clip-path="url(#rtcut)"><image href="${ROCK}" x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" preserveAspectRatio="xMidYMid slice"/><rect x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" fill="url(#rtdeep)"/><path class="ledge" d="${line}"/></g>` : "";
+  // the ground under the line is the hill of the statue above: the same stone, calm enough to read the line on, and the ball at "now" sits on the line's end
+  const foot = H - B + 6, x0 = pts[0][0].toFixed(1), area = pts.length > 1 ? `<defs><clipPath id="rtcut"><path d="${line}V${foot}H${x0}Z"/></clipPath><linearGradient id="rtdeep" x2="0" y2="1"><stop stop-color="#17171B" stop-opacity="0"/><stop offset="1" stop-color="#17171B" stop-opacity=".9"/></linearGradient></defs><g clip-path="url(#rtcut)"><image href="${ROCK}" x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" preserveAspectRatio="xMidYMid slice"/><rect x="${x0}" y="${T}" width="${(E - A).toFixed(1)}" height="${foot - T}" fill="url(#rtdeep)"/></g>` : "";
   el.innerHTML = `<svg class="draw" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.label}: ${plural(s.plays, "round")}, from ${s.fmt(v[0])} to ${s.fmt(v[n - 1])}">
     ${scale}${area}${by ? `<rect class="usb" x="0" y="${by[0].toFixed(1)}" width="${W}" height="${(by[1] - by[0]).toFixed(1)}" rx="4"/>` : ""}
     <path class="gl" d="M0 ${H - B + 6}H${W}"/>${pts.length > 1 ? `<path class="ln${soft ? "" : " rt"}" d="${line}"/>` : ""}${lab ? `<text class="wt" x="${lab[0]}" y="${lab[1].toFixed(1)}">${name}</text>` : ""}
@@ -18167,7 +18168,7 @@ html:not([data-skin="greek"]) .prog.lab .slab .answer p{font-size:15px;line-heig
 html:not([data-skin="greek"]) .prog.lab .slab.short{padding-top:calc(var(--aw)*.284)}
 html:not([data-skin="greek"]) .prog.lab .slab .answer .ansg{font-weight:600;color:var(--gain)}
 /* the lanes: six rows on one grid. The icon, then three columns of two lines each: skill and game, rail and verdict, now and usual */
-html:not([data-skin="greek"]) .prog.lab .lanes{--lh:clamp(49px,calc(57px + (100vh - 852px)*.12),62px);--cols:24px 88px minmax(0,1fr) 88px;--gap:12px;margin-top:0}
+html:not([data-skin="greek"]) .prog.lab .lanes{--lh:clamp(49px,calc(57px + (100vh - 852px)*.12),62px);--cols:22px 82px minmax(0,1fr) 77px;--gap:9px;margin-top:0}
 html:not([data-skin="greek"]) .prog.lab .lnk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:var(--cols);align-items:center;column-gap:var(--gap);width:100%;height:var(--lh);-webkit-tap-highlight-color:transparent}
 html:not([data-skin="greek"]) .prog.lab .lane.lane{position:relative;color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .lane+.lane{border-top:1px solid var(--line)}
@@ -18182,8 +18183,9 @@ html:not([data-skin="greek"]) .prog.lab .lnr.still{grid-template-rows:40px}
 /* clearly up or down: the same row, told louder */
 html:not([data-skin="greek"]) .prog.lab .lane.moved{--sure:var(--gain)}
 html:not([data-skin="greek"]) .prog.lab .lane.down{--sure:var(--loss)}
-html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:26px;letter-spacing:-.03em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{top:-5px;height:24px;background:var(--sure)}
-html:not([data-skin="greek"]) .prog.lab .moved .lnr small{font-weight:600;color:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:24px;letter-spacing:-.04em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{top:-5px;height:24px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnr small{font-weight:600;color:var(--sure);text-align:right}
+html:not([data-skin="greek"]) .prog.lab .down .lnr small{text-align:left}
 /* the rail: your normal ups and downs a band on it, notched in the middle, and the last five rounds one bold mark; a bar runs from the band's end to a mark past it */
 html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;align-self:center;height:14px}
 html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
@@ -18197,7 +18199,7 @@ html:not([data-skin="greek"]) .prog.lab .lnkey span{display:flex;align-items:cen
 html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border-radius:4px;background:#474753}
 html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}
 /* a skill never played: its name and a rail with an empty place for its band */
-html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:24px 88px minmax(0,1fr) 0}html:not([data-skin="greek"]) .prog.lab .none .lnn,html:not([data-skin="greek"]) .prog.lab .none .lnr{grid-template-rows:24px}
+html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:22px 82px minmax(0,1fr) 0}html:not([data-skin="greek"]) .prog.lab .none .lnn,html:not([data-skin="greek"]) .prog.lab .none .lnr{grid-template-rows:24px}
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us,html:not([data-skin="greek"]) .prog.lab.fresh .lnkey .us{box-sizing:border-box;background:#17171B;border:1.5px solid #6E6E7A}
 html:not([data-skin="greek"]) .prog.lab.fresh .lnkey{height:30px;margin-top:8px}
 /* an open lane: the line, its dates, the way to the skill's games */
@@ -18285,8 +18287,8 @@ html:not([data-skin="greek"]) .prog.lab .bct .ln{stroke:var(--ink);stroke-width:
 html:not([data-skin="greek"]) .prog.lab .bct svg{color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .mk{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 html:not([data-skin="greek"]) .prog.lab .bct .usb{fill:rgba(255,255,255,.13)}
-html:not([data-skin="greek"]) .prog.lab .bct .ledge{stroke:#8F8F9A;stroke-width:12;opacity:.45}
-html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red);stroke:var(--bg);stroke-width:3}html:not([data-skin="greek"]) .prog.lab .bct .shine{fill:#fff;opacity:.55}
+html:not([data-skin="greek"]) .prog.lab .bct image{opacity:.7}
+html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red)}html:not([data-skin="greek"]) .prog.lab .bct .shine{fill:#fff;opacity:.55}
 html:not([data-skin="greek"]) .prog.lab .bct text{font:400 13px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted);stroke:none}
 html:not([data-skin="greek"]) .prog.lab .bct .wt{font-size:13px;fill:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .nw{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
@@ -18448,7 +18450,7 @@ html:root .rows.sk:not(.n2) .skrow.moved .grow.big{height:104px}html:root .rows.
 html:not([data-skin="greek"]) .skrow{--band:#D9D9E0}html[data-theme="dark"]:not([data-skin="greek"]) .skrow{--band:#4F4F5B;--tr5:var(--red-hi)}
 /* the tall card has room for a fact on two lines */
 html:root .skrow.moved .grow.big .gn small{white-space:normal;line-height:18px;text-wrap:balance}
-@media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}html:root .rows.sk .sktr.small{margin-left:131px}}
+@media (max-width:380px){html:root .rows.sk:not(.n2) .skrow.traced .gart{width:100px;margin-left:-6px}html:root .rows.sk .sktr.small{margin-left:118px}}
 html:root .skrow.moved{padding-bottom:10px}
 @media (min-width:346px) and (min-height:760px){html:root .rows.sk:not(.n2) .skrow:not(.moved,.traced) .grow.big{height:112px}}
 html:root:not([data-skin="greek"]) .skrow{background:var(--key-bg);box-shadow:var(--key-sh)}
