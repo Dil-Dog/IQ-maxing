@@ -45,7 +45,7 @@ G({
     function answer(i) {
       if (locked || i < 0 || i >= opts.length) return; locked = true;
       const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); if (!ok) { good.classList.add("rvl"); answerTab(good); } if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (!ok) { good.classList.add("rvl"); if (odd) answerTab(good); } if (!odd) vo.classList.add("lock");
       if (ok) {
         const tier0 = tier; right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }

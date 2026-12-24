@@ -14,8 +14,8 @@ input.ans.typed{position:absolute!important;opacity:0;pointer-events:none;width:
 @keyframes qcar{50%{opacity:0}}
 /* the word and reasoning games have one short line to say, under the small plate when it is a wrong answer: a lower strip */
 @media (min-height:621px){html .qbox.ttray{--voice:48px}html .qbox.mxbox{--voice:42px}}
-@media (max-width:699px) and (min-height:741px){html .qbox:is(.ttray,.mxbox){--voice:56px}}
-@media (max-width:699px) and (min-height:621px) and (max-height:740px){html .qbox:is(.ttray,.mxbox){--voice:52px}}
+@media (max-width:699px) and (min-height:741px){html .qbox.ttray{--voice:56px}html .qbox.mxbox{--voice:68px}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html .qbox.ttray{--voice:52px}html .qbox.mxbox{--voice:58px}}
 /* the Greek tablet has a carved band along its top and bottom: everything stays clear of them */
 @media (min-height:601px){html[data-skin][data-scr="game"]:not(#m) .stage>.qbox{--py:26px;padding-block:26px 30px!important}}
 /* the keys stay in place, switched off, while you watch the digits (their off look: materials.css) */

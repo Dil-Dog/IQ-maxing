@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
    Series: the padlock. The question stands inside the shackle, the series is written on the body, your answer turns on the roller.
    seriesLock() draws it and moves it; series.js decides what it shows. The shackle is a bent steel tube: many thin lines side by side, each with the
-   color of --bow at its place (outer edge first), drawn to the size there is. The numbers get as large as fits: first the letters
-   go narrower, then smaller. Looks: themes/lab/screens/series-lock.css; Greek: themes/greek/play-lock.css.
+   color of --bow at its place (outer edge first), drawn to the size there is. The numbers keep one letter and one size;
+   only a long row is a little smaller. Looks: themes/lab/screens/series-lock.css; Greek: themes/greek/play-lock.css.
 */
 const SLK_KEY = `<form id="ef" class="kform slk-form" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
 const SLK_HTML = `<div class="slock"><div class="slk-bow"><svg aria-hidden="true"></svg><div class="say" id="ee" aria-live="polite"></div></div>
@@ -26,18 +26,15 @@ function slkBow(lock) {
     <g class="slk-arm"><g clip-path="url(#slkc)"><g fill="none" stroke-width="1.7">${tube}</g>${[l - s, a].map(v => `<rect x="${v - 1}" y="${h - 11}" width="${sw + 2}" height="${low ? 17 : 22}" fill="url(#slkg)"/>`).join("")}<rect x="${l - s - 1}" y="${h + (low ? 6 : 11)}" width="${sw + 2}" height="50" opacity=".34"/></g></g>`;
   lock.style.setProperty("--stop", top + "px"); lock.style.setProperty("--slx", x + "px"); lock.style.setProperty("--slw", sw + "px"); lock.style.setProperty("--sup", -up + "px");
 }
-// font width first (--wd), then size (--k), until the text is no wider than room
-function slkFit(el, room, wide = 116, thin = 72) {
-  const put = (wd, k) => { el.style.setProperty("--wd", wd); el.style.setProperty("--k", k); return el.scrollWidth; };
-  let a = thin, b = wide; if (put(b, 1) <= room) return;
-  if (put(a, 1) > room) { put(a, Math.floor(room / el.scrollWidth * 1000) / 1000); return; }
-  while (b - a > 1) { const m = (a + b) / 2; if (put(m, 1) <= room) a = m; else b = m; }
-  put(a, 1);
+// one cut of the letter (--wd) in every question; only a text too long for its room gets smaller (--k)
+function slkFit(el, room) {
+  el.style.setProperty("--k", 1); const w = el.scrollWidth;
+  if (w > room) el.style.setProperty("--k", Math.floor(room / w * 1000) / 1000);
 }
 function seriesLock(stage) {
   const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
   const fitRow = () => { const cs = getComputedStyle(row); slkFit($(".slk-row", row) || row, row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
-  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const hop = $(".hop", f), side = hop && hop.textContent ? hop.offsetWidth + 14 : 16; slkFit($("span", f), win.clientWidth - 2 * side, 118, 70); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const hop = $(".hop", f), side = hop && hop.textContent ? hop.offsetWidth + 14 : 16; slkFit($("span", f), win.clientWidth - 2 * side); };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
   const face = (text, cls, hop = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop">${hop}</em><span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : ""}</span>`; return f; };
   // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it

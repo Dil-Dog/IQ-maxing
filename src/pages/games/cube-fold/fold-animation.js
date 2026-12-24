@@ -41,7 +41,7 @@ function foldAnim(svg, cells, model, R, { pace = 1, marks = [], out = -1 } = {})
   const S = 40, ox = W * 20, oy = H * 20; // net svg units: 40 per cell, origin at the net's top-left
   const layer = document.createElementNS("http://www.w3.org/2000/svg", "g"); layer.setAttribute("class", "fold3d"); svg.appendChild(layer); svg.classList.add("folding");
   // the folded cube fills the display: its outline (and the face behind it) measured in edges, then the biggest edge that fits
-  const box = svg.getBoundingClientRect(), k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.62;
+  const box = { width: svg.clientWidth, height: svg.clientHeight }, k = Math.max((W * S + 4) / box.width, (H * S + 7) / box.height) || 1, GAP = 0.62;
   let x0 = -0.707, x1 = 0.707, y0 = -0.816, y1 = 0.816;
   if (out >= 0) { const n = R(model[out].n), sx = (n[0] - n[2]) * 0.707, sy = (n[0] + n[2]) * 0.408 - n[1] * 0.816, g = 0.5 + GAP, w = n[1] ? 0.707 : 0.354, h = n[1] ? 0.408 : 0.612; x0 = Math.min(x0, sx * g - w); x1 = Math.max(x1, sx * g + w); y0 = Math.min(y0, sy * g - h); y1 = Math.max(y1, sy * g + h); }
   const big = Math.min(box.width * k * 0.92 / (x1 - x0), (box.height * k * 0.96 || 60) / (y1 - y0)), midX = -(x0 + x1) / 2 * big, midY = -(y0 + y1) / 2 * big;
