@@ -46,7 +46,7 @@ html:not([data-skin="greek"]) .prog.lab .lnkey span{display:flex;align-items:cen
 html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border-radius:4px;background:#474753}
 html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}
 /* a skill never played: its name and a rail with an empty place for its band */
-html:not([data-skin="greek"]) .prog.lab .lane.none .lnk{--cols:24px 88px minmax(0,1fr) 0}
+html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:24px 88px minmax(0,1fr) 0}
 html:not([data-skin="greek"]) .prog.lab .none :is(.lnn,.lnr){grid-template-rows:24px}
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us{left:23%;width:54%}
 html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us,html:not([data-skin="greek"]) .prog.lab.fresh .lnkey .us{box-sizing:border-box;background:#17171B;border:1.5px solid #6E6E7A}
