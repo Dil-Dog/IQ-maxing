@@ -2,7 +2,8 @@
    "Am I getting better?" worked out honestly. Each game is compared only with the player's own earlier rounds,
    in one mode (the one played most in the last 30 days): the last 5 rounds against up to 20 before them.
    Up or down is only said when the difference is too big to be luck (Mann-Whitney test, two-sided 5%).
-   Used by Progress and the skill pages.
+   `at` says how far a game is on the way there, from the same count: 0 = your last five rounds beat half of the earlier ones, 1 = clearly up, -1 = clearly down.
+   So the place of a mark on Progress and the word beside it are always one and the same fact. Used by Progress and the skill pages.
 */
 const VD_RECENT = 5, VD_USUAL = 20, VD_MIN = 5, VD_SKIP = 3; // 5 recent rounds, 5 to 20 usual ones, and the first 3 rounds never count
 const VD_NEED = VD_RECENT + VD_MIN + VD_SKIP; // 13 rounds before a game gets a verdict
@@ -15,8 +16,8 @@ function vdOf(g, s) {
   const now = rounds.slice(-VD_RECENT), usual = rounds.slice(-VD_RECENT - VD_USUAL, -VD_RECENT), lo = PROG_DIR(g) === "lo";
   let win = 0, lose = 0;
   now.forEach(a => usual.forEach(b => { if (a === b) { win += .5; lose += .5; } else if (lo ? a < b : a > b) win++; else lose++; }));
-  const c = VD_LIMIT[usual.length];
-  return { v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)), n: usual.length };
+  const c = VD_LIMIT[usual.length], half = now.length * usual.length / 2;
+  return { at: (win - half) / (half - c), v: lose <= c ? "up" : win <= c ? "down" : "level", now: vdMiddle(g, kept.slice(-VD_RECENT)), before: vdMiddle(g, kept.slice(-VD_RECENT - VD_USUAL, -VD_RECENT)), n: usual.length };
 }
 // where a line of moving middles starts: at its first full five, and past the first 3 rounds ever as long as enough line is left
 const vdStart = n => n >= VD_NEED ? VD_SKIP + VD_RECENT - 1 : Math.min(n - 1, VD_RECENT - 1);
@@ -44,29 +45,26 @@ function vdGap(g, r) {
 }
 // a score as it is printed: whole numbers, tenths of a second in Number Hunt. What is drawn stands where its printed number says
 const vdShown = (g, v) => g.id === "nback" ? v : g.id === "schulte" ? Math.round(v * 10) / 10 : Math.round(v);
-// a lane's rail, in %: your usual range is the same band on all six, so the six can be compared at a glance; better is to the right. A marker inside the band stands where
-// the score lies between the range's two ends. Past an end the way is measured in widths of the range, slowly longer farther out, so nothing runs off
-const LANE_L = 31, LANE_R = 69, LANE_IN = 6, LANE_GAP = 7;
-// the numbers a lane compares, bigger = better: scores as printed, or N-Back's own order when more than one level is in play
-// more = other scores drawn beside v, which must stand on the same scale
-function laneNums(g, v, band, more = []) {
-  const all = [v, ...band], levels = new Set([...all, ...more].map(Math.floor)).size > 1, hi = PROG_DIR(g) === "lo" ? -1 : 1;
-  const [x, a, b, m] = all.map(n => hi * (g.rank && levels ? g.rank(n) : vdShown(g, n))); return { x, m, lo: Math.min(a, b), hi: Math.max(a, b) };
-}
-// where the band and the marker of score v stand: { x, l, r }
-function lanePlace(g, v, band, more) {
-  const n = laneNums(g, v, band, more), w = Math.max(n.hi - n.lo, Math.abs(n.m) * .06, .1), out = d => LANE_GAP + (LANE_L - LANE_GAP - 2) * d / (d + w), l = LANE_L, r = LANE_R;
-  return { l, r, x: n.x > n.hi ? r + out(n.x - n.hi) : n.x < n.lo ? l - out(n.lo - n.x) : n.hi === n.lo ? 50 : l + LANE_IN + (r - l - 2 * LANE_IN) * (n.x - n.lo) / (n.hi - n.lo) };
+// a lane's rail, in %, the same one for all six skills. In the middle lies a band: your normal ups and downs, what five rounds can do by luck. `at` (vdOf) says where the mark goes:
+// inside the band while it is between -1 and 1, past its end once the game has clearly moved, farther out the more of the earlier rounds were beaten. The gap at the ends only keeps the mark off the band
+const LANE_L = 23, LANE_R = 77;
+const lanePlace = at => { const far = Math.min(1, (Math.abs(at) - 1) / .7), s = Math.sign(at); return 50 + s * (far >= 0 ? LANE_R - 50 + 8 + 11 * far : (LANE_R - 50 - 3) * Math.abs(at)); };
+// which side of your usual the last five rounds lean to: 1 better, -1 worse, 0 when it is less than halfway to a clear move
+const vdLean = r => Math.abs(r.at) < .5 ? 0 : Math.sign(r.at);
+// the numbers a score is compared by, bigger = better: scores as printed, or N-Back's own order when more than one level is in play
+function laneNums(g, v, band) {
+  const all = [v, ...band], levels = new Set(all.map(Math.floor)).size > 1, hi = PROG_DIR(g) === "lo" ? -1 : 1;
+  const [x, a, b] = all.map(n => hi * (g.rank && levels ? g.rank(n) : vdShown(g, n))); return { x, lo: Math.min(a, b), hi: Math.max(a, b) };
 }
 // where score v is: 1 past your usual range on the better side, -1 on the worse side, 0 inside it
 const laneSide = (g, v, band) => { const n = laneNums(g, v, band); return n.x > n.hi ? 1 : n.x < n.lo ? -1 : 0; };
-// a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; past the range without it is "a bit", because five rounds can do that by luck
-const laneWord = (r, side) => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["A bit below usual", "Usual", "A bit above usual"][side + 1];
+// a verdict in words. There are three: up, usual, down. "Clearly" is said only when the test above says so; leaning that way without it is "a bit", because five rounds can do that by luck
+const laneWord = r => r.v === "up" ? "Clearly up" : r.v === "down" ? "Clearly down" : ["A bit below usual", "Usual", "A bit above usual"][vdLean(r) + 1];
 // what that means, in one sentence: said when a lane is opened. r = vdOf()
-function vdMeans(r, side) {
+function vdMeans(r) {
   if (r.v === "up") return `Clearly up: your last five rounds beat the ${r.n} before them by more than luck would explain.`;
   if (r.v === "down") return `Clearly down: your last five rounds fell below the ${r.n} before them by more than bad luck would explain.`;
-  return side ? `A bit ${side > 0 ? "above" : "below"} usual. Five rounds can still do that by luck, so more rounds will tell.` : "Usual: your last five rounds are inside your normal ups and downs.";
+  const side = vdLean(r); return side ? `A bit ${side > 0 ? "above" : "below"} usual. Five rounds can still do that by luck, so more rounds will tell.` : "Usual: your last five rounds are inside your normal ups and downs.";
 }
 const vdLast = s => s.hist[s.hist.length - 1][0];
 // everything Progress says about one game

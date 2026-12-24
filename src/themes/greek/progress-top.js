@@ -10,15 +10,15 @@
   // under a column: the middle of the last five rounds of the game its skill is judged by, and the verdict, all worked out as in
   // Lab's lanes (pages/progress/skill-lanes.js). The game and the middle of the rounds before come on a tap (plaque)
   const told = {}, high = {}; // high = how tall a column is, 0 to 1; .5 is your usual score; null = no usual score yet
-  // inside your usual range a column ends near the line; past it, it stands clearly above or below, farther the farther your score is. Not yet proven, it stands a little above or below
-  const tall = ({ x, l, r }, side, sure) => side > 0 ? (sure ? .8 + .2 * (x - r) / (96 - r) : .66) : side < 0 ? (sure ? .2 - .16 * (l - x) / (l - 4) : .34) : .5 + .07 * (x - 50) / (x < 50 ? 50 - l : r - 50);
+  // while a score is your usual one its column ends near the line; leaning up or down it stands a little off it; clearly moved, it stands far above or below (r.at and vdLean() in pages/progress/verdicts.js)
+  const tall = r => { const s = Math.sign(r.at), far = Math.abs(r.at); return .5 + s * (far >= 1 ? .3 + .2 * Math.min(1, (far - 1) / .7) : vdLean(r) ? .16 : .14 * far); };
   function underColumn(a, rs) {
     const k = a.getAttribute("href").replace("#prog-", ""), r = skillLead(rs.filter(r => r.g.cat === k)), em = a.querySelector("em"), skill = CATS.find(c => c.k === k).name; if (!em) return;
     if (!r) { em.className = "nil"; em.textContent = "No rounds"; high[k] = null; told[k] = `<b>${skill}</b><span>Not played yet</span>`; return; }
-    const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val, side = band ? laneSide(g, now, band) : 0;
+    const g = r.g, s = r.test || r.s, band = vdBand(g, s), now = r.now ?? vdUsual(g, s), [val, unit] = bigScore(s, now), nb = g.id === "nback" && band, score = nb ? unit : val, side = band ? vdLean(r) : 0;
     const word = r.v === "up" ? trArw(true) + "Up" : r.v === "down" ? trArw(false) + "Down" : band ? ["Below", "Usual", "Above"][side + 1] : r.need ? plural(r.need, "more round") : "Rating";
     em.className = r.v === "up" || r.v === "down" ? r.v : "nil"; em.innerHTML = word;
-    high[k] = band ? tall(lanePlace(g, now, band), side, r.v === "up" || r.v === "down") : null; a.dataset.score = score;
+    high[k] = band ? tall(r) : null; a.dataset.score = score;
     told[k] = `<b>${g.name}${nb ? ", " + val : ""}</b><span>${band ? `Last five rounds ${score}, usually ${rtNum(g, r.before, nb && Math.floor(r.before) !== Math.floor(now))}` : r.need ? `${plural(r.need, "more round")} to learn your usual` : `Rating ${score}`}</span>`;
   }
   // the plaque under the step: it tells one skill's game and usual score and leads to its games

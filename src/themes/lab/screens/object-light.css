@@ -1,8 +1,7 @@
 /* ABOUT THIS FILE
    The light behind the small drawings (.gart, pages/games-list/row-art.js) where they stand on something dark: a soft pool behind the thing and a cool rim along its upper edges,
-   so a black king, the padlock and N-Back's plates stand clear of the tile. All of dark mode, and the Leaderboard's dark panel. Lab only. Listed by lists.css.
+   so a black king, the padlock and N-Back's plates stand clear of the tile. All of dark mode, and the Leaderboard's dark panel; Today's tiles have a rim alone (today-surface.css). Lab only. Listed by lists.css.
 */
-html[data-theme="dark"]:not([data-skin="greek"]) :is(.pk:not(.nx),.grow,.lbstep)>.gart::before,html:not([data-skin="greek"]) .tds .gart::before{content:"";position:absolute;inset:-4% 0;background:radial-gradient(closest-side,rgba(186,195,224,.36),rgba(186,195,224,.2) 50%,transparent)}
-html[data-theme="dark"]:not([data-skin="greek"]) .pk:not(.nx)>.gart::before{inset:-16% -8% -10%;background:radial-gradient(closest-side,rgba(186,195,224,.6),rgba(186,195,224,.3) 55%,transparent)}
+html[data-theme="dark"]:not([data-skin="greek"]) :is(.grow,.lbstep)>.gart::before,html:not([data-skin="greek"]) .tds .gart::before{content:"";position:absolute;inset:-4% 0;background:radial-gradient(closest-side,rgba(186,195,224,.36),rgba(186,195,224,.2) 50%,transparent)}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.grow,.lbstep)>.gart{position:relative}html:not([data-skin="greek"]) .tds .gart{position:relative}
 html[data-theme="dark"]:not([data-skin="greek"]) :is(.grow,.lbstep)>.gart .hart,html:not([data-skin="greek"]) :is(.tds,.rday) .gart .hart{position:relative;filter:drop-shadow(-.5px -.8px 0 rgba(214,224,250,.62))}

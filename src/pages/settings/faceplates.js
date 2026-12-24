@@ -10,8 +10,8 @@
   const won = () => { try { const t = S().trials; return !!(t && t.g1 && t.g1.done); } catch (e) { return false; } };
   const skin = () => document.documentElement.dataset.skin === "greek" ? "greek" : "lab";
   const open = t => t.k === "lab" || (t.k === "greek" && won());
-  // a theme you can still earn shows its picture with a small lock; one that is not made yet only the lock
-  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${t.soon ? "" : themePicture(t.k)}${lk ? `<span class="lk">${LOCK}</span>` : ""}</span>`;
+  // a theme you can still earn shows its picture with a small lock; one that is not made yet the bare shape of a screen
+  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${themePicture(t.soon ? "soon" : t.k)}${lk ? `<span class="lk">${LOCK}</span>` : ""}</span>`;
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   // put the theme on directly: Settings may have been closed by then
   const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); };
@@ -47,7 +47,7 @@
       vce ? mark(frow("Coach voice", vce.querySelector(".hsw")), CC_FACE) : null, rem ? mark(remRow(rem), stroke('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 5V3.500"/>')) : null);
     // Look
     const cur = skin(), dial = col.querySelector(".hdial");
-    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("afterbegin", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b></span>`); }
+    const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b></span>`); }
     const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
     tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
     const trow = frow("Theme", tl); trow.classList.add("trow");

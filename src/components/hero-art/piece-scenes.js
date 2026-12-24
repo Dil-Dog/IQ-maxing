@@ -11,14 +11,16 @@ const hFloor = (k, s) => { // a small chessboard, four squares and whole; the pi
   k.shade(hBox(s * 2, s * 2, 4), { x: -s / 2, y: s / 2, z: -24 }, { lay: 0, soft: 8, dark: .4 });
   for (let r = 1; r >= 0; r--) for (let c = -1; c <= 0; c++) k.block(hBox(s, s, 1), 20, !r && !c ? "a" : (r + c) & 1 ? "w" : "g", { x: c * s, y: r * s, z: -20 }, { lay: 1, bevel: 1.2 });
 };
-HERO_SCENES.mate = () => {
-  const k = heroKit({ yaw: 40, pitch: 19, cx: 134, cy: 162, zoom: .92 });
-  hFloor(k, 84);
+HERO_SCENES.mate = alone => {
+  const k = heroKit({ yaw: 40, pitch: 19, cx: 134, cy: 162, zoom: .92 }), s = 84;
+  if (alone) { k.shade(hBox(s, s, 4), { x: 4, y: -5, z: -24 }, { lay: 0, soft: 7, dark: .5 }); k.block(hBox(s, s, 2), 20, "a", { z: -20 }, { lay: 1, bevel: 1.6 }); } else hFloor(k, s);
   k.shade(hDisc(38), { x: 6, y: -4, z: .1 }, { soft: 5, dark: .6 });
   k.turned(hSmooth([[31, 0], [33, 3], [33, 9], [30, 12], [27, 14], [28.5, 18], [27, 23], [21, 28], [15.5, 36], [12.5, 48], [11, 62], [11, 74], [12.5, 84], [15, 88], [20, 90], [20.5, 93.5], [18, 96.5], [14, 98], [17, 100.5], [17, 104], [13, 106], [14, 112], [18.5, 126], [22, 137], [22, 140], [19, 143], [11, 147], [5, 150], [6.5, 153], [5, 156], [0, 157]], 5), "g");
   k.block([[-3, 0], [3, 0], [3, 8], [10, 8], [10, 14], [3, 14], [3, 22], [-3, 22], [-3, 14], [-10, 14], [-10, 8], [-3, 8]], 6, "g", { z: 155, y: 3, rx: 90, rz: 0 }, { bevel: 1.2, bias: 300, top: .15 });
   return k;
 };
+// the king on one square, for a small tile (pages/today/tile-art.js)
+HERO_SCENES.king = () => HERO_SCENES.mate(true);
 HERO_SCENES.coach = () => {
   const k = heroKit({ yaw: 36, pitch: 19, cx: 126, cy: 164, zoom: .94 });
   hFloor(k, 88);

@@ -7,6 +7,7 @@
 .tp .wd{stroke:#fff;opacity:.62}
 .tp .cu{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
 .tp .hi{fill:#fff}
+.tp.soon{fill:var(--ink);opacity:.085}
 /* Lab */
 .tp.lab{--b:#F1F1F3;--i:#111114;--t:#17171B;--w:#FFF;--d:#8A8A93}
 html[data-theme=dark] .tp.lab{--b:#0E0E11;--i:#F4F4F6;--t:#2C2C33;--w:#1C1C21;--d:#8A8A93}

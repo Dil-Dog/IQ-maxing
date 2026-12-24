@@ -63,3 +63,4 @@ function tileStat(g, next, all, top) {
   }
   return `<span class="pst new">${next ? "Not played yet" : "New"}</span>`;
 }
+@include pages/today/tile-art.js

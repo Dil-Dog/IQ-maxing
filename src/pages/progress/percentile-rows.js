@@ -23,13 +23,13 @@ function normCurve(btn) {
 function percentilesHtml() {
   const rows = Object.entries(NORMS).map(normRow); if (!rows.some(r => r.html)) return "";
   const all = rows.filter(r => r.html).sort((a, b) => (b.p ?? -1) - (a.p ?? -1)).concat(rows.filter(r => r.nil)), cut = all.length > PCT_SHOWN + 2;
-  // the headings: what the two marks are, the scale over the lines, and "Now" over the numbers
-  const heads = `<li class="nhd" aria-hidden="true"><span><i class="pt5"></i>now<i class="ring"></i>best</span><span class="nax"><i style="left:0">1</i><i style="left:50%">50</i><i style="left:100%">99</i></span><b>Now</b></li>`;
+  // the headings: what the two marks are, the scale over the lines
+  const heads = `<li class="nhd" aria-hidden="true"><span><i class="pt5"></i>now<i class="ring"></i>best</span><span class="nax"><i style="left:0">1</i><i style="left:50%">50</i><i style="left:100%">99</i></span></li>`;
   const list = all.map((r, i) => { const h = r.html || r.nil; return cut && i >= PCT_SHOWN ? h.replace('class="nrow', 'class="hid nrow') : h; }).join("") + (cut ? `<li class="nall"><button>Show ${all.length - PCT_SHOWN} more<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>` : "");
   // the method text, norms list and sources are the ones the app already wrote
   const t = document.createElement("div"); t.innerHTML = normsSection().replace("drawn below", "drawn when you tap a test");
   const about = [...t.querySelector("#norms").children].filter(x => !x.matches(".ph,.ncurves")).map(x => x.outerHTML).join("");
-  return `<section class="pcts" id="norms"><h3>Percentiles</h3><p class="cap">Out of 100 adults (Lichess players for chess). 50 is the middle. <b>Now</b> is your last five rounds.</p>
+  return `<section class="pcts" id="norms"><h3>Percentiles</h3><p class="cap">Out of 100 adults (Lichess players for chess). 50 is the middle. The number is where your last five rounds stand.</p>
     <ul${cut ? ' class="cut"' : ""}>${heads}${list}</ul>
     <button class="nmore" aria-expanded="false">How percentiles work, and sources</button><div class="nbody" hidden>${about}</div></section>`;
 }

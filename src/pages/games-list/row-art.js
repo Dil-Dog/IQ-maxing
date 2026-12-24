@@ -18,7 +18,7 @@ const RowArt = {
     let svg = box;
     if (!this.spot(box)) {
       box.innerHTML = heroFrame(box.dataset.art); svg = box.firstChild;
-      svg.setAttribute("viewBox", (ROW_CUT[box.dataset.art] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.setAttribute("viewBox", box.dataset.cut || (ROW_CUT[box.dataset.art] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", box.dataset.cut && S().skin !== "greek" ? "xMaxYMin meet" : "xMidYMid meet"); // data-cut: a Today tile (pages/today/tile-art.js)
     }
     svg.replaceChildren(...parts); svg._key = key;
   },
