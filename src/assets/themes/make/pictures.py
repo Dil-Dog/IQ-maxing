@@ -1,7 +1,8 @@
 # ABOUT THIS FILE
 # Makes the small theme pictures of Settings (pages/settings/theme-pictures.js) from pictures of the real Today screen.
-#   python3 pictures.py <folder>   the folder holds lab-light.png, lab-dark.png, greek-light.png, greek-dark.png: Today at 393 x 640 (Greek 462 x 640, so its six fit),
-#                                  twice as large, red accent, without the tab bar and the row under the tiles
+#   python3 pictures.py <folder>   the folder holds lab-light.png, lab-dark.png, greek-light.png, greek-dark.png: the upper left of Today with all six done, 252 x 336 points,
+#                                  four times as large, red accent, at noon. Only the top, so its words can still be read when it is 96 wide. To bring the planet into it, Lab is taken on a page
+#                                  252 wide with .rg at right:-70px and .picks 342px wide; Greek on one 393 wide with .h2inst 136px high, its scene 92% wide at 14px 96%
 # Each is cut to 3:4 from the top and made 288 wide. Lab's is split in two, because the accent can be another color: the picture without its red, and where
 # the red lies (its alpha), which the page fills with the accent. Run it again when Today looks different.
 import sys, os

@@ -38,7 +38,7 @@ html:not([data-skin=greek]) .fp .hdial .tick[aria-checked=true] i{box-shadow:ins
 /* the theme pictures: small screens in a thin frame; the one that is not made yet is a bay with the shape of a screen in it */
 html:not([data-skin=greek]) .fp .pv:not(.soon){box-shadow:0 2px 0 #B9B9C4,0 6px 9px -2px rgba(23,23,40,.26)}
 html[data-theme=dark]:not([data-skin=greek]) .fp .pv:not(.soon){box-shadow:0 2px 0 #050507,0 6px 9px -2px rgba(0,0,0,.5)}
-html:not([data-skin=greek]) .fp .pv.soon>.lk{background:#17171B;color:#fff}html:not([data-skin=greek]) .fp .pv.soon{background:var(--well-bg);box-shadow:var(--well-sh)}
+html:not([data-skin=greek]) .fp .pv.soon{background:var(--well-bg);box-shadow:var(--well-sh)}
 html:not([data-skin=greek]) .fp .pv.soon::after{display:none}
 html:not([data-skin=greek]) .fp .trow{padding-bottom:18px}
 /* backup and reset: gray keys */

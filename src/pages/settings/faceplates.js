@@ -10,8 +10,8 @@
   const won = () => { try { const t = S().trials; return !!(t && t.g1 && t.g1.done); } catch (e) { return false; } };
   const skin = () => document.documentElement.dataset.skin === "greek" ? "greek" : "lab";
   const open = t => t.k === "lab" || (t.k === "greek" && won());
-  // a theme you can still earn shows its picture with a small lock; one that is not made yet the bare shape of a screen
-  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${themePicture(t.soon ? "soon" : t.k)}${lk ? `<span class="lk">${LOCK}</span>` : ""}</span>`;
+  // a theme you can still earn shows its picture, with a small lock beside its name; one that is not made yet the bare shape of a screen
+  const pv = (t, lk) => `<span class="pv${lk ? " locked" : ""}${t.soon ? " soon" : ""}" data-t="${t.k}">${themePicture(t.soon ? "soon" : t.k)}</span>`;
   const fade = fn => { if (document.startViewTransition && !RM.matches) { try { document.documentElement.classList.add("acfade"); const vt = document.startViewTransition(fn); vt.finished.finally(() => document.documentElement.classList.remove("acfade")); return; } catch (e) {} } fn(); };
   // put the theme on directly: Settings may have been closed by then
   const wear = k => { Greek.set(k); try { SFX.p("ui.pick"); } catch (e) {} Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); };
@@ -51,7 +51,7 @@
     const cur = skin(), dial = col.querySelector(".hdial");
     const crow = cur === "lab" && dial ? frow(null, dial) : null; if (crow) { crow.classList.add("crow"); crow.insertAdjacentHTML("beforeend", `<span class="cn">Color<b aria-live="polite">${dial.dataset.name}</b>${colorTile()}</span>`); }
     const tl = document.createElement("div"); tl.className = "tl"; tl.setAttribute("role", "radiogroup"); tl.setAttribute("aria-label", "Theme");
-    tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
+    tl.innerHTML = THEMES.map(t => { const ok = open(t), on = t.k === cur; return `<button class="tc" role="radio" data-k="${t.k}" aria-checked="${on}"${ok ? "" : ' aria-disabled="true"'}>${pv(t, !ok)}<b>${ok ? "" : LOCK}${t.n}</b><small>${on ? "In use" : ok ? "Ready" : t.req}</small></button>`; }).join("");
     const trow = frow("Theme", tl); trow.classList.add("trow");
     const look = plate("", frow("Appearance", app.querySelector(".hsw")), crow, trow);
     // Data

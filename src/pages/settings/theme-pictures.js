@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Settings > Theme: a small picture of each theme, 96 by 128. Lab and Greek are the real Today screen, scaled down (assets/themes/, made by make/pictures.py there);
+   Settings > Theme: a small picture of each theme, 96 by 128. Lab and Greek are the top of the real Today screen with all six done (assets/themes/, made by make/pictures.py there);
    Lab's red is a layer of its own, so it follows the accent. A theme still to come is a statue under a cloth. The look: theme-pictures.css. faceplates.js puts them on the theme keys.
 */
 const themePicture = (() => {
