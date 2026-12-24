@@ -22,7 +22,7 @@ function wlBlock(vo, oddKey, badKey, group) {
   const y0 = sign.offsetTop + sign.offsetHeight + 1, end = y0 + 2 * h + 2 * gap + 2, shut = 300, left = keys[0].offsetLeft;
   vo.classList.add("shut"); if (!badKey) vo.classList.add("won");
   // the name comes on the sign; the sign grows down into a case behind the four
-  sign.innerHTML = `<b>${group}</b>`; FX.a(sign.firstElementChild, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 160, delay: 60, fill: "backwards" });
+  sign.innerHTML = `<b>${group}</b>`; FX.a(sign.firstElementChild, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 140, fill: "backwards" });
   const box = document.createElement("div"); box.className = "wlcase"; box.style.cssText = `top:${sign.offsetTop}px;height:${end - sign.offsetTop}px`; vo.append(box);
   FX.a(box, [{ transform: `scaleY(${sign.offsetHeight / (end - sign.offsetTop)})` }, { transform: "none" }], { duration: 230, delay: 60, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
   four.forEach((key, k) => {
@@ -33,9 +33,9 @@ function wlBlock(vo, oddKey, badKey, group) {
     if (key === badKey) go.splice(1, 0, { transform: `translate(${x * .1}px,${y * .1 + 26}px) rotate(5deg) scale(1.03)`, offset: .3, easing: "cubic-bezier(.5,0,.2,1)" });
     FX.a(key, go, { duration: shut + 60, delay: key === badKey ? 60 : 30, fill: "backwards" });
   });
-  // rails and hooks have done their work; only the hook that loses its plate stays a moment
+  // rails and hooks have done their work; only the hook that loses its plate stays a moment, if the case does not come over it
   const io = keys.indexOf(oddKey), own = hooks[io], ownRail = rails[io < 2 ? 0 : io < 3 ? 1 : 2];
-  [...hooks, ...rails].forEach(el => { const late = io > 1 && (el === own || el === ownRail); el.style.opacity = 0; FX.a(el, [{ opacity: 1 }, { opacity: 0 }], { duration: late ? 160 : 90, delay: late ? 330 : 0, fill: "backwards" }); });
+  [...hooks, ...rails].forEach(el => { const late = io > 2 && (el === own || el === ownRail); el.style.opacity = 0; FX.a(el, [{ opacity: 1 }, { opacity: 0 }], { duration: late ? 160 : 90, delay: late ? 330 : 0, fill: "backwards" }); });
   // the odd one: it swings out on its hook, jumps off it, falls and tips over once
   const x = (vo.clientWidth - w) / 2 - oddKey.offsetLeft, y = end + Math.max(8, (vo.clientHeight - end - h) / 2) - oddKey.offsetTop, out = oddKey.offsetLeft + w / 2 < vo.clientWidth / 2 ? 1 : -1, tilt = -4 * out, pin = own.offsetTop + 14 - oddKey.offsetTop, at = (dy, r) => `translate(${x}px,${y + dy}px) rotate(${r}deg)`;
   // a swing about the rail, written as a turn about the card's own middle, so that swing and fall are one motion
