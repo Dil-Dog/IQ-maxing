@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Symbol Code's key: nine engraved plates standing in one rail, a heavy symbol cut into each and its digit on the plate's foot. A card you have
+   answered (.cpv in code-belt.css) is built the same way: symbol above, digit on the foot.
+   --kc-n: the height of the foot against the symbol. Greek's colors: themes/greek/play-crafts.css. Listed by code-belt.css.
+*/
+html .cboard>.ckey{flex:0 0 var(--kh,49%);width:100%;max-width:none;box-sizing:border-box;gap:2px;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
+html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:92%;max-width:56px;max-height:92%;overflow:visible;stroke-width:4.4;color:var(--up-ink)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:30px;line-height:1;color:var(--up-ink)!important;background:none}
+html .ckey .kc.flash{animation:none}
+/* Lab: the rail is a slot in the body; each plate has a lit upper edge, its symbol is cut in (light on the lower edge of the cut), its foot is graphite */
+html:not([data-skin="greek"]) .cboard>.ckey{padding:4px 4px 6px;background:#4A4A54!important;box-shadow:inset 0 3px 4px rgba(0,0,0,.5),0 1.5px 0 var(--sc-hi)!important}
+html:not([data-skin="greek"]) .cboard .ckey .kc{border-radius:4px;background:linear-gradient(#FFF,#EDEDF1 64%);color:#17171B;box-shadow:0 2px 0 #17171B}
+html:not([data-skin="greek"]) .cboard .ckey .kc svg{color:#17171B;filter:drop-shadow(0 1.5px 0 #FFF)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{background:#2C2C33;color:#FFF!important}
