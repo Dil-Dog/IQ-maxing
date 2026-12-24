@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Ink's four answers in the Lab look: the app's plain white key with a large word on it, nothing else. Everything is black and white: no color may help.
-   After a miss, for a third of a second (both looks): the key you pressed is red with a cross (.inkno), the right one has a green outline (.inkans).
+   After a miss, for a quarter of a second (both looks): the key you pressed is red with a cross (.inkno), the right one has a green outline (.inkans).
    Set by pages/games/ink.js. Listed by ink-word.css.
 */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:not(:has(.cc,.les))>.inkbtns>button.inkno.inkno{position:relative;background:var(--ak-no)!important;color:#FFF!important;text-shadow:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #6A1015!important;transform:translateY(var(--ksink,3px))!important;transition:none!important}
