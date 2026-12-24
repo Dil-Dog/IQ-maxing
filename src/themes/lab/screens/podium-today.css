@@ -1,0 +1,24 @@
+/* ABOUT THIS FILE
+   Leaderboard > Today's Six: what leads. The steps' own numbers and the names on them come first (.pdavg: averages are said in the panel and the list, not here), under a
+   soft light from above and with a shadow on the floor; the six places are quiet; the key that says how to move up is the one white thing in the dark panel. Listed by podium.css.
+*/
+/* the name takes the number's place over the pawn */
+html:root .pdavg .pdn{margin-bottom:5px;font:900 17px/22px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.01em;color:var(--ink)}
+html[data-skin="greek"] .pdavg.pdavg .pdn{font:800 18px/22px "Cinzel",Georgia,serif;letter-spacing:0}
+html:not([data-skin="greek"]) .podbox .pod.pdavg{--room:92px}html[data-skin="greek"]:not(#x):not(#y) .pod.pdavg.pdavg{--room:82px}
+/* light and floor (Lab) */
+html:not([data-skin="greek"]) .pdavg::before{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;top:-8px;bottom:-6px;background:radial-gradient(46% 14% at 51% 93%,rgba(23,23,40,.34),transparent),radial-gradient(50% 58% at 50% 46%,#FFF 10%,rgba(255,255,255,0));pointer-events:none}
+html[data-theme="dark"]:not([data-skin="greek"]) .pdavg::before{background:radial-gradient(48% 15% at 51% 92%,#000,transparent),radial-gradient(50% 58% at 50% 46%,rgba(150,160,190,.26),transparent)}
+/* the average, once, beside whose six these are; in the list under its number */
+html:root .tdhd span b{display:inline;margin-left:3px;color:var(--ink)}html:root .tdhd button span{display:block}
+html:root .tdp .av{display:grid;justify-items:end;gap:3px}
+/* the six places: read after the key */
+html:root .podbox .tds b{font-size:19px;line-height:20px;color:var(--pm)}html:root .podbox .tds b small{font-size:13px;line-height:13px;vertical-align:4px}html:root .podbox .tds b.win{color:var(--ink)}
+/* the key and the tab of the game it is about: one white cap */
+html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep{--ink:#17171B;--muted:#4B4B56;background:linear-gradient(#FFF,#F1F1F4);box-shadow:0 3px 0 #A9A9B5}
+html:root:not([data-skin="greek"]) .podbox+.lbstep.lbstep:active{box-shadow:0 1px 0 #A9A9B5}
+html:root:not([data-skin="greek"]) .podbox+.lbstep .go{box-shadow:var(--go-sh)}
+html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch{--ink:#17171B;--pm:#17171B;background:#FFF;box-shadow:none}
+html:root:not([data-skin="greek"]) .podbox:has(+.lbgap) .tds .catch.catch::after{background:#FFF}
+html:root:not([data-skin="greek"]) .podbox .tds .catch .gart::before{content:none}html:root:not([data-skin="greek"]) .podbox .tds .catch .gart .hart{filter:none}
+@media (max-width:385px){html:root .pdavg .pdn{font-size:15px}}

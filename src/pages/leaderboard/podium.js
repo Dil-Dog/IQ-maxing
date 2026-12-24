@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The podium on the Leaderboard: the first three players on three steps, first in the middle, and the one line above it that says
    where you stand. Today's Six and every single game use it. A part of leaderboard.js, which lists it. The steps are drawn by podium-art.js.
-     podium(three, on)  three = [{ rank, name, me, val, unit, avg }], best first; avg = val is an average place, said beside your own; on = the name whose scores lie open under it (Today's Six only)
+     podium(three, on)  three = [{ rank, name, me, val, unit, avg }], best first; avg = val is an average place: the steps' numbers lead, and it is said in the panel below, not here; on = the name whose scores lie open under it (Today's Six only)
      lead(h, sub)       the line above
 */
 @include pages/leaderboard/podium-art.js
@@ -11,21 +11,18 @@
   const PD_H = { 1: 90, 2: 63, 3: 41 }; // players who tie stand on steps of the same height; a step nobody has reached yet stays low
   function podium(three, on) {
     const bare = !three.length, art = podiumArt([0, 1, 2].map(i => { const p = three[i]; return { h: bare ? PD_H[i + 1] : p ? PD_H[Math.min(3, p.rank)] : 24, n: p ? p.rank : i + 1, me: p && p.me, low: !p && !bare, bare }; }));
-    const li = (p, i) => { const a = art.at[i]; return `<li class="ph${p.rank} pc${i}${p.me ? " me" : ""}" data-rk="${p.rank}" style="--i:${i};left:${a.x}%;bottom:${a.y}%;--fx:${a.fx};--fy:${a.fy};--ph:${a.h};--m:matrix(${a.m},0,0)">${`<${on == null ? "div" : `button type="button" aria-pressed="${p.name === on}" data-step="${esc(p.name)}"`} class="pds" aria-label="${ord(p.rank)}, ${esc(p.name)}${p.me ? ", you" : ""}, ${esc(p.val)}${p.unit ? " " + esc(p.unit) : ""}">
-        <span class="pdn">${p.me ? "You" : esc(p.name)}</span><span class="pdv">${p.me && p.avg ? `<span class="pda"><small>avg</small>${esc(p.val)}</span>` : esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span><span class="pdc pwn" aria-hidden="true">${pawn(first(p.name), p.me)}</span><span class="pdb"><b class="rk">${p.rank}</b></span></${on == null ? "div" : "button"}>`}</li>`; };
-    return `<div class="pod${bare ? " bare" : ""}${three.some(p => p.unit) ? " units" : ""}">${art.svg}<ol>${three.map(li).join("")}</ol></div>`;
+    const li = (p, i) => { const a = art.at[i]; return `<li class="ph${p.rank} pc${i}${p.me ? " me" : ""}" data-rk="${p.rank}" style="--i:${i};left:${a.x}%;bottom:${a.y}%;--fx:${a.fx};--fy:${a.fy};--ph:${a.h};--m:matrix(${a.m},0,0)">${`<${on == null ? "div" : `button type="button" aria-pressed="${p.name === on}" data-step="${esc(p.name)}"`} class="pds" aria-label="${ord(p.rank)}, ${esc(p.name)}${p.me ? ", you" : ""}, ${p.avg ? "average place " : ""}${esc(p.val)}${p.unit ? " " + esc(p.unit) : ""}">
+        <span class="pdn">${p.me ? "You" : esc(p.name)}</span>${p.avg ? "" : `<span class="pdv">${esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span>`}<span class="pdc pwn" aria-hidden="true">${pawn(first(p.name), p.me)}</span><span class="pdb"><b class="rk">${p.rank}</b></span></${on == null ? "div" : "button"}>`}</li>`; };
+    return `<div class="pod${bare ? " bare" : ""}${three.some(p => p.avg) ? " pdavg" : ""}${three.some(p => p.unit) ? " units" : ""}">${art.svg}<ol>${three.map(li).join("")}</ol></div>`;
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;
   // for the first one, in the line above: how far ahead of the second. How to move up from below is next-step.js
   function dayGap(list) {
     const p = list.find(x => x.me && x.done), up = list.filter(x => x.done); if (!p || p.rank !== 1 || up.length < 2 || up[1].rank === 1) return "";
-    return `${Math.abs(p.apS - up[1].apS).toFixed(1)} ahead of ${esc(up[1].name)}`;
+    return `Your average place is ${Math.abs(p.apS - up[1].apS).toFixed(1)} better than ${esc(up[1].name)}'s`;
   }
-  // what the numbers over the podium are, said with your own number (or the leader's)
-  function dayMean(list) {
-    const p = list.find(x => x.me && x.done) || list.find(x => x.done), gap = dayGap(list);
-    return `${p.apS} is ${p.me ? "your" : esc(p.name) + "'s"} average place ${gap ? "today, " + gap : "over the six games"}`;
-  }
+  // how the order is made; for the first one, how far ahead
+  const dayMean = list => dayGap(list) || "Ranked by average place over the six games";
   // your place in today's six, from the numbers on the page. Below the podium also how far the next player is, from the numbers on the page
   function dayLead(list) {
     const one = x => x.toFixed(1), i = list.findIndex(p => p.me && p.done), up = list.filter(p => p.done);
