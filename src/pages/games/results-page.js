@@ -132,7 +132,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
   // the dial carries the usual range where it shows a share of your best
   const lab = S().skin !== "greek", dial = lab && ur.ready && share < 1 && { from: ringShare(g, g.dir === "lo" ? ur.b : ur.a, r.best), to: ringShare(g, g.dir === "lo" ? ur.a : ur.b, r.best) };
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : dial ? `You usually get ${ur.na === ur.nb ? ur.na : `${ur.na} to ${ur.nb}`}. Your best is ${urNum(g, r.best)}` : early.endsWith("off your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : lab && ur.ready ? "" /* the picture has the numbers */ : early.endsWith("off your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
@@ -150,6 +150,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
     <div class="rkeys"><button class="btn" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
 }
 function wireResult(stage, g, score) {
+  RowArt.scan();
   const nx = $("#rnext", stage);
   if (nx) nx.onclick = () => { if (nx.dataset.next === "mate") S().modes.mate = "rush"; go(nx.dataset.next, nx); }; // a daily Mate Finder is always Puzzle Rush
   const six = $("#rsix", stage);

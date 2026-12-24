@@ -1,16 +1,16 @@
 /* ABOUT THIS FILE
    The small line chart (moveTrace() in pages/games-list/round-trace.js) of the game a skill page tells in full and of an open Progress skill lane, in both themes.
-   Its colors come from the box it stands in: --band, --ink, --red. Listed by lists.css.
+   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds. Listed by lists.css.
 */
 html:root .mvt{--gut:52px;position:relative;display:block;height:100%;min-height:36px}
 html:root .mvt .mtp{position:absolute;inset:0 var(--gut) 0 0}
 html:root .mvt svg{position:absolute;left:0;top:0;width:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-html:root .mvt .ln{stroke:var(--ink);stroke-width:2.75}
-html:root .mvt .lf{fill:var(--ink);opacity:.07}
+html:root .mvt .ln{stroke:color-mix(in srgb,var(--ink) 62%,var(--panel));stroke-width:2}
+html:root .mvt .l5{stroke:var(--tr5,var(--red));stroke-width:3.5}
 /* your usual range runs under the whole line as the reference */
-html:root .mvt .ub{position:absolute;left:0;right:-6px;border-radius:4px;background:var(--band,var(--heat0))}
-/* the last five rounds, their middle: the same upright mark as on the rails */
-html:root .mvt .un{position:absolute;right:-6px;width:8px;height:24px;margin-top:-12px;border-radius:4px;background:var(--red);box-shadow:0 0 0 2px var(--panel)}
+html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0))}
+/* the end of the line: where you are now */
+html:root .mvt .un{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--tr5,var(--red));box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 html:root .mvt>small{color:var(--muted)}
 /* the days of the first and the last point, under the line */

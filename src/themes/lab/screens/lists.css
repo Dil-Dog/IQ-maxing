@@ -59,3 +59,4 @@ html:root .foot{display:none}
 @include components/tab-bar/scroll-header.css
 @include themes/lab/screens/trials.css
 @include themes/lab/screens/leaderboard.css
+@include themes/lab/screens/object-light.css

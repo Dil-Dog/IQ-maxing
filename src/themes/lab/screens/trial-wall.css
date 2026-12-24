@@ -8,7 +8,7 @@ html:not([data-skin="greek"]) .tpath.summit li.trwall{display:block;left:0;right
 html:not([data-skin="greek"]) .trwall img{position:absolute;left:0;top:0;width:auto;height:112%;max-width:none;transform:translateX(-45%);filter:contrast(1.9) brightness(.86)}
 /* before it opens there is more to read, so the wall is taller */
 html:not([data-skin="greek"]) .sealed .tpath.summit li.trwall{height:480px;-webkit-mask:linear-gradient(transparent,#000 18%);mask:linear-gradient(transparent,#000 18%)}
-html:not([data-skin="greek"]) .trwall::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(92% 96% at 50% -12%,#A58A6F,#77624F 34%,#4A3D33 62%,#2A2320 88%,#1C1817)}
+html:not([data-skin="greek"]) .trwall::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(92% 96% at 50% -12%,#A58A6F,#77624F 34%,#544538 62%,#3A2F29 88%,#2A2320)}
 html:not([data-skin="greek"]) .trc .tin>:not(.tpath){position:relative;z-index:3}
 html:not([data-skin="greek"]) .trc:has(.trwall) .gap::after{background:radial-gradient(46% 116% at 41.6% 34%,#FFF 34%,#D8CCBF 52%,#A58F79 74%,#6E5A49 100%)}
 html:not([data-skin="greek"]) .trc:has(.trwall) .gap::before{display:none}

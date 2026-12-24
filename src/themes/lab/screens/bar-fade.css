@@ -1,10 +1,11 @@
 /* ABOUT THIS FILE
-   The bold look: a page that goes on under the tab bar fades out over its last 40px, so no row is cut in half by the bar or its middle key.
+   The bold look: a page that goes on under the tab bar fades out over its last 40px (on the Games pages it is solid halfway, so a row that is hardly in sight is gone), so no row is cut in half by the bar or its middle key.
    The fade sticks to the top of the bar and takes no room; at the end of a page it lies past the last row. The black part of Progress has its own, in its own color; its dark chart panel has none, a pale fade would fog it.
    Listed by base.css.
 */
 @media (max-width:999px){
 html:not([data-skin="greek"]):is([data-scr="games"],[data-scr="boards"]) #app::after,html:not([data-skin="greek"]) .prog.lab>:is(.slab,.pcts)::after{--to:var(--bg);content:"";display:block;position:sticky;z-index:5;bottom:calc(55px + max(10px,env(safe-area-inset-bottom,0px)));height:40px;margin:0 -16px -40px;background:linear-gradient(color-mix(in srgb,var(--to) 0%,transparent),color-mix(in srgb,var(--to) 86%,transparent) 62%,var(--to));pointer-events:none}
+html:not([data-skin="greek"])[data-scr="games"] #app::after{height:46px;margin-bottom:-46px;background:linear-gradient(color-mix(in srgb,var(--to) 0%,transparent),color-mix(in srgb,var(--to) 88%,transparent) 34%,var(--to) 52%)}
 /* each part lies over the end of the fade before it, so no heading is veiled */
 html:not([data-skin="greek"]) .prog.lab>:is(.bigc,.pcts,.acts){position:relative;z-index:1}
 html:not([data-skin="greek"]) .prog.lab>.slab::after{--to:#17171B}
