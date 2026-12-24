@@ -36,7 +36,7 @@ function slkFit(el, room) {
 function seriesLock(stage) {
   const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
   // the row stands in the middle, and always leaves a free lane at its right (LANE): there the last step goes down to the window. A long row moves left for it, or gets smaller
-  const LANE = 25, fitRow = () => {
+  const LANE = 32, fitRow = () => {
     const r = $(".slk-row", row); if (!r) return; r.style.transform = "none"; const B = $(".slk-body", lock).getBoundingClientRect(), end = win.getBoundingClientRect().right - LANE; slkFit(r, end - B.left - 14);
     const over = r.getBoundingClientRect().right - end; if (over > 0) r.style.transform = `translateX(${-over}px)`; $$(".hop:not(.last)", row).forEach(arc); if ($(".hop.last", row)) lead();
   };
@@ -54,7 +54,7 @@ function seriesLock(stage) {
     if (!svg) { n.insertAdjacentHTML("beforeend", '<svg class="slk-arc slk-lead" aria-hidden="true"><path/><path class="tip"/></svg><em class="hop last"></em>'); svg = $(".slk-lead", n); el = $(".hop.last", n); }
     if (text) { el.textContent = text; el.classList.toggle("tight", text.length > 3); el.classList.toggle("tiny", text.length > 4); [el, svg].forEach(e => e.classList.toggle("ok", ok)); }
     const u = $("u", n).getBoundingClientRect(), W = win.getBoundingClientRect(), h = parseFloat(getComputedStyle(el).fontSize) * 1.05, foot = W.top - u.top - 1, w = el.offsetWidth;
-    const a = u.width / 2 + 5, b = Math.min(Math.max(u.width + 14, a + 44), W.right - 11 - u.left), was = $(".hop:not(.last)", n), free = b - w / 2 - 9, near = was && was.textContent ? was.getBoundingClientRect().right + 7 - u.left + w / 2 : 0, over = near > free, mid = over ? near : Math.min((a + b) / 2, free), l = mid - w / 2 - 4, r = mid + w / 2 + 4, [path, tip] = svg.children;
+    const a = u.width / 2 + 5, b = Math.min(Math.max(u.width + 21, a + 44), W.right - 11 - u.left), was = $(".hop:not(.last)", n), free = b - w / 2 - 9, near = was && was.textContent ? was.getBoundingClientRect().right + 7 - u.left + w / 2 : 0, over = near > free, mid = over ? near : Math.min((a + b) / 2, free), l = mid - w / 2 - 4, r = mid + w / 2 + 4, [path, tip] = svg.children;
     el.style.left = mid + "px"; // the label keeps left of the arrow's stem (over: no room for that beside the label before it, so it stands on the stem); there is a near side to the arc only where it has room
     path.setAttribute("d", (l - a > 5 ? `M${a} -5Q${a + 1} ${-h * .8} ${l} ${-h}` : "") + (over ? `M${b} ${-h * .25}V${foot - 2}` : `M${Math.min(r, b - 4)} ${-h}Q${b} ${-h} ${b} ${-h * .3}V${foot - 2}`));
     tip.setAttribute("d", `M${b - 6} ${foot - 8}L${b} ${foot - 1}L${b + 6} ${foot - 8}`); return el;
@@ -86,7 +86,7 @@ function seriesLock(stage) {
     hop(k, text, color, last) {
       const el = last ? lead(text, color === "ok") : $$(".hop", row)[k]; if (!el) return;
       if (!last) { el.textContent = text; el.classList.toggle("tight", text.length > 3); el.classList.toggle("tiny", text.length > 4); el.classList.toggle("ok", color === "ok"); arc(el); }
-      const line = $(last ? ".slk-lead" : ".slk-arc", el.parentNode); line.classList.toggle("ok", color === "ok"); FX.a(line, [{ transform: "scaleX(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 });
+      const line = $(last ? ".slk-lead" : ".slk-arc", el.parentNode); line.classList.toggle("ok", color === "ok"); FX.a(line, [{ transform: last ? "translateY(-6px)" : "scaleX(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 });
       FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 200 });
     },
     split() { $$(".n", row).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga")); },
