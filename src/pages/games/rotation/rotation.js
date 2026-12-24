@@ -101,7 +101,7 @@ G({
     }
     // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end; room: every square that must fit
     function grow(b, cs, a, room = cs) {
-      const t = a * Math.PI / 180, C = Math.cos(t), S = Math.sin(t), [mx, my] = polyMid(cs, a), u = polyScale(cs), sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * u * .92; let h = 0, w = 0;
+      const t = a * Math.PI / 180, C = Math.cos(t), S = Math.sin(t), [mx, my] = polyMid(room, a), u = polyScale(cs), sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * u * .92; let h = 0, w = 0;
       for (const [x, y] of room) for (const [p, q] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) { w = Math.max(w, Math.abs((p - mx) * C - (q - my) * S)); h = Math.max(h, Math.abs((p - mx) * S + (q - my) * C)); }
       b.style.setProperty("--rk", Math.max(room === cs ? 1 : .7, Math.min(1.24, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
     }
@@ -114,8 +114,8 @@ G({
     // a wrong shape turns once, together with the table, to the angle of the answer. There it stands beside the right one, and only the squares that do not match
     // are marked: red where it has one too many, dashed where one is missing
     function oddTurn(b, o, a) {
-      const m = oddSquares(o.cs, cur.cs), end = a + 90 * m.turns, by = ((o.a - end) % 360 + 540) % 360 - 180, sp = $(".spin", b), u = polyScale(o.cs);
-      sp.style.transform = `rotate(${end}deg)`; sp.innerHTML = polySVG(o.cs, u, end, "m") + `<svg class="rodd" viewBox="-60 -60 120 120" aria-hidden="true">${polyMarks(o.cs, u, end, m)}</svg>`; grow(b, o.cs, end, o.cs.concat(m.gone));
+      const m = oddSquares(o.cs, cur.cs), end = a + 90 * m.turns, by = ((o.a - end) % 360 + 540) % 360 - 180, sp = $(".spin", b), u = polyScale(o.cs), all = o.cs.concat(m.gone), [x, y] = polyMid(o.cs, end), [X, Y] = polyMid(all, end), view = `viewBox="${((X - x) * u - 60).toFixed(2)} ${((Y - y) * u - 60).toFixed(2)} 120 120"`; // in the middle: the shape and what it lacks
+      sp.style.transform = `rotate(${end}deg)`; sp.innerHTML = polySVG(o.cs, u, end, "m").replace(/viewBox="[^"]*"/, view) + `<svg class="rodd" ${view} aria-hidden="true">${polyMarks(o.cs, u, end, m)}</svg>`; grow(b, o.cs, end, all);
       FX.a(sp, [{ transform: `rotate(${end + by}deg)` }, { transform: `rotate(${end}deg)` }], { duration: TURN_MS, delay: TURN_WAIT, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
       FX.a($(".rodd", sp), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: TURN_WAIT + TURN_MS + 20, fill: "backwards" });
     }
