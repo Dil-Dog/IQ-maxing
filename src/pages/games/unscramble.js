@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Unscramble: anagrams. Heavy letters lie loose on a bench; the ones you tap go up, lit, into the sockets of a big sign. A right word lights the whole
-   sign green, then goes up on the wall as a small sign of its own, and the room gets a little brighter. After a wrong word the letters drop back to the bench. A letter Hint gave you, and a word you skipped, are outlines only.
+   sign green, then goes up on the wall as a small sign of its own, and the room gets a little brighter. After a wrong word the letters drop back to the bench. A letter Hint gave you is an outline, a word you skipped is white with a green edge.
    Its parts: sign-letters.js (cuts each letter to its place), sign-fall.js (the way down after a wrong word). Looks: themes/lab/screens/sign.css, Greek: themes/greek/play-architrave.css.
 */
 /* ---------- Unscramble (anagrams) ---------- */
