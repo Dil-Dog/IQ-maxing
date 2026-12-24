@@ -12,8 +12,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
    The figures are white as long as the glaze is there. The rim is closed() in sudoku.js ---- */
 html[data-skin="greek"] .sdshut i{display:none}
 @media (prefers-reduced-motion:no-preference){
-html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks::after{content:"";position:absolute;z-index:-1;inset:-1px;background:#2F7A22;transform:scaleY(0);animation:gwglaze .9s linear calc(var(--by)*45ms) both}
-html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks>b{animation:gwfig .9s step-end calc(var(--by)*45ms)}
+html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks::after{content:"";position:absolute;z-index:-1;inset:-1px;background:#2F7A22;transform:scaleY(0);animation:gwglaze .9s linear var(--sd,0s) both}
+html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks>b{animation:gwfig .9s step-end var(--sd,0s)}
 }
 @keyframes gwglaze{0%{transform:scaleY(0);transform-origin:50% 0}7%{transform:none;transform-origin:50% 0}7.1%,74%{transform:none;transform-origin:50% 100%}84%,100%{transform:scaleY(0);transform-origin:50% 100%}}
 @keyframes gwfig{0%{color:inherit}4%{color:#FFF;text-shadow:none}79%{color:inherit}}

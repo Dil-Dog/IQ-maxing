@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Sudoku's display between the board and the keys (pages/games/sudoku-say.js): a dark window cut into the case. The picked cell's number lies in it as
-   the tile it is on the board, then the words, and for an empty cell how many are open near it. Only where there is height for it. Both looks. Listed by sudoku-pad.css.
+   the tile it is on the board, then the tiles of it still to place, or what is wrong in words. Only where there is height for it. Both looks. Listed by sudoku-pad.css.
 */
 .sdsay{display:none}
 @media (max-width:699px) and (min-height:800px){
@@ -8,8 +8,8 @@
 .sdsay i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:linear-gradient(#FFF,#F4F4F8);box-shadow:0 2px 0 #7B7B88;font:800 23px/1 var(--f-body);color:#0B0B0F}
 .sdsay b{font:700 18px/24px var(--f-body);color:#FFF}
 .sdsay span{margin-left:auto;font:500 15px/24px var(--f-body);color:#B9B9C3}
-/* the tiles of this number still to place, right after the words; with seven or eight of them each gives a little */
-.sdsay.in span{flex:1 1 0;min-width:0;margin:0;display:flex;gap:5px}.sdsay.in b{flex:none}
+/* the tiles of this number still to place, after a thin line; with seven or eight of them each gives a little */
+.sdsay.in span{flex:1 1 0;min-width:0;margin:0;display:flex;gap:5px}.sdsay.in b{flex:none}.sdsay.in b:empty{width:2px;height:24px;border-radius:1px;background:rgba(255,255,255,.28)}.sdsay.in span:empty{display:none}.sdsay small{align-self:center;margin-left:4px;font:600 16px/24px var(--f-body);color:#D2D2DB}
 .sdsay em{display:grid;place-items:center;flex:0 1 31px;min-width:0;height:34px;border-radius:6px;background:linear-gradient(#FFF,#ECECF1);box-shadow:0 2px 0 #7B7B88;font:800 21px/1 var(--f-body);color:#0B0B0F}
 html[data-theme="dark"]:not([data-skin="greek"]) .sdsay em{background:linear-gradient(#7C7C89,#6A6A77);box-shadow:inset 0 1px 0 #ACACB8,0 2px 0 #2C2C34;color:#FFF}
 html[data-skin="greek"] .sdsay em{background:#2B2C33;color:#F6BE97;box-shadow:inset 0 1px 0 #5B5C66,0 0 0 1px #A9552F;font-weight:700;font-variant-numeric:lining-nums}
