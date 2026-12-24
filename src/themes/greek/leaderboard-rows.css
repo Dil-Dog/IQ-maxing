@@ -28,11 +28,15 @@ html:root[data-skin="greek"] .pdc.pwn{width:52px;height:66px;margin-bottom:-5px}
 html[data-skin]:not(#x) .pdb{display:block;position:absolute;left:50%;bottom:5px;width:0;height:0;transform:translate(calc(var(--fx)*1cqw),calc(var(--fy)*1cqw)) var(--m)}
 html[data-skin]:not(#x):not(#y) .pdb .rk{position:absolute!important;left:0;top:0;transform:translate(-50%,-50%)}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:52px;height:52px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:84px;height:84px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk{width:79px;height:79px}
 html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk{width:42px;height:42px}
-html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:32px;line-height:1;color:var(--pn)}
+html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk b{font-size:27px;line-height:1;color:var(--pn)}
 html[data-skin]:not(#x):not(#y) .pod li.gkp1 .rk b{font-size:33px}
-html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:26px}
+html[data-skin]:not(#x):not(#y) .pod li.gkp3 .rk b{font-size:21px}
+/* how far the first is: Lab's bracket, in the ink of the names, its line in clay */
+html[data-skin]:not(#x):not(#y) .pod li.pdgap{border-color:#A4502D}html[data-skin][data-theme="dark"]:not(#x):not(#y) .pod li.pdgap{border-color:#CE8059}html[data-skin]:not(#x):not(#y) .pdgap b{color:var(--ink)}
+/* the six places: one size, one white; only a game you have not played is quiet */
+html[data-skin]:not(#x):not(#y) .podbox .tds b:nth-child(n){font-size:21px;line-height:22px}html[data-skin]:not(#x):not(#y) .podbox .tds li:not(.catch,.no) b{color:#FFF}
 
 html[data-skin]:not(#x) :is(.pdc,.tds b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}
 /* a short phone: what to play next comes straight under the podium, whole above the tab bar; the six scores follow it */
@@ -41,11 +45,11 @@ html[data-skin]:not(#x) :has(>.podbox){display:flex;flex-direction:column}html[d
 html[data-skin]:not(#x) .podbox>.tdplate{order:2;margin-top:12px}html[data-skin]:not(#x) .podbox~.tdrows{order:3}html:root[data-skin="greek"]:not(#x) .podbox~.lbstep{margin-top:4px;min-height:72px}
 html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-bottom:6px}html[data-skin]:not(#x) .gkban{aspect-ratio:400/90}html[data-skin]:not(#x) .pod:not(.bare){margin-top:0;--room:95px}html[data-skin]:not(#x) .pod:not(.podbox .pod){margin-top:8px}
 }
-/* what to play next is part of Your six, as in Lab: the game's column is marble and runs down into the marble key, so the game is there once */
+/* what to play next is part of Your six, as in Lab: the game's column is marble and runs down into the marble key, which is the panel's own lower half from edge to edge, so the game is there once */
 @media (max-width:699px) and (min-height:741px){
-html[data-skin]:not(#x):not(#y) .podbox:has(+.lbstep) .tdplate{padding-bottom:88px}
-html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep{--ink:#1F2A36;--muted:#4D4636;position:relative;z-index:1;width:calc(100% - 20px);min-height:0;height:68px;margin:-78px 10px 34px;padding:4px 12px 8px 16px;border-radius:8px;background:#EFE9DC;box-shadow:inset 0 -4px 0 #B3A78F}
-html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep:active{transform:none;box-shadow:inset 0 3px 0 #B3A78F}
+html[data-skin]:not(#x):not(#y) .podbox:has(+.lbstep) .tdplate{padding-bottom:84px}
+html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep{--ink:#1F2A36;--muted:#4D4636;position:relative;z-index:1;width:100%;min-height:0;height:72px;margin:-72px 0 22px;padding:2px 16px 4px 18px;border-radius:0 0 12px 12px;background:#EFE9DC;box-shadow:0 4px 0 #B3A78F}
+html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep:active{transform:translateY(3px);box-shadow:0 1px 0 #B3A78F}
 html:root[data-skin="greek"]:not(#x):not(#y) .podbox+.lbstep .gart{display:none}html:root[data-skin="greek"]:not(#x) .podbox+.lbstep small{line-height:16px}html:root[data-skin="greek"]:not(#x) .podbox+.lbgap b{font-size:21px;line-height:25px}
 html[data-skin]:not(#x) .podbox:has(+.lbgap) .tds .catch{--ink:#1F2A36;--pm:#1F2A36;position:relative;border-radius:8px 8px 0 0;background:#EFE9DC;color:#1F2A36;box-shadow:none}
 html[data-skin]:not(#x) .podbox:has(+.lbgap) .tds .catch::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:#EFE9DC}
