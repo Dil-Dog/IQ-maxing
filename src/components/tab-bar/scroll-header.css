@@ -12,3 +12,10 @@
 #minibar .mjump .on::after{transform:none}
 #minibar button:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:8px}
 @media (max-width:360px){#minibar:has(.mjump) .mtop{display:none}#minibar .mjump{flex:1;justify-content:space-between}}
+/* Lab: the tray of six skill keys stays with you, without its words; the skill you are looking at is the black key, pressed in */
+html:not([data-skin="greek"]) #minibar .mjump{padding:2px;margin:-2px -4px -2px 0;border-radius:var(--r);background:var(--well-bg);box-shadow:var(--well-sh)}
+html:not([data-skin="greek"]) #minibar .mjump button::after{content:none}
+html:not([data-skin="greek"]) #minibar .mjump button::before{content:"";position:absolute;inset:1px;border-radius:var(--r-in);background:var(--tile);box-shadow:var(--low-sh);opacity:0;transition:opacity .15s}
+html:not([data-skin="greek"]) #minibar .mjump .on::before{opacity:1}html:not([data-skin="greek"]) #minibar .mjump .on{color:var(--tile-ink);--red:var(--red-hi)}
+html:not([data-skin="greek"]) #minibar .mjump .cico{position:relative;opacity:1}
+html[data-theme="dark"]:not([data-skin="greek"]) #minibar .mjump button::before{background:linear-gradient(#F4F4F6,#DCDCE2)}html[data-theme="dark"]:not([data-skin="greek"]) #minibar .mjump .on{color:#17171B;--red:#D3202A}

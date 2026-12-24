@@ -5,7 +5,7 @@
 */
 @media (max-width:999px){
 html:not([data-skin="greek"]):is([data-scr="games"],[data-scr="boards"]) #app::after,html:not([data-skin="greek"]) .prog.lab>:is(.slab,.pcts)::after{--to:var(--bg);content:"";display:block;position:sticky;z-index:5;bottom:calc(55px + max(10px,env(safe-area-inset-bottom,0px)));height:40px;margin:0 -16px -40px;background:linear-gradient(color-mix(in srgb,var(--to) 0%,transparent),color-mix(in srgb,var(--to) 86%,transparent) 62%,var(--to));pointer-events:none}
-html:not([data-skin="greek"])[data-scr="games"] #app::after{height:46px;margin-bottom:-46px;background:linear-gradient(color-mix(in srgb,var(--to) 0%,transparent),color-mix(in srgb,var(--to) 88%,transparent) 34%,var(--to) 52%)}
+html:not([data-skin="greek"])[data-scr="games"] #app::after{height:30px;margin-bottom:-30px;background:linear-gradient(color-mix(in srgb,var(--to) 0%,transparent),color-mix(in srgb,var(--to) 88%,transparent) 34%,var(--to) 52%)}
 /* each part lies over the end of the fade before it, so no heading is veiled */
 html:not([data-skin="greek"]) .prog.lab>:is(.bigc,.pcts,.plab,.ples,.acts){position:relative;z-index:1}
 html:not([data-skin="greek"]) .prog.lab>:is(.slab,.pcts)::after{--to:#17171B}
