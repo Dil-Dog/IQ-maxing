@@ -8,7 +8,7 @@ html:not([data-skin="greek"]) .ttray{--disp-bg:linear-gradient(#D9D9E0,#CBCBD4);
 --q:#17171B;--q-soft:#4A4A55;--q-line:#8E8E9A;--q-ok:#11804B;--q-no:#C4232A;--q-now:var(--red);
 --type-bg:linear-gradient(#3A3A43,#1D1D22);--type-ink:#FFF;--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A0A0C,0 9px 9px rgba(23,23,40,.35);
 --up-sh:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 9px 9px rgba(23,23,40,.3);--ok-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0A5230,0 9px 9px rgba(23,23,40,.3);--no-sh:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #7D1217,0 9px 9px rgba(23,23,40,.3);
---hole-bg:linear-gradient(#B4B4BF,#C6C6D0);--hole-sh:inset 0 5px 6px rgba(23,23,40,.42),0 1px 0 rgba(255,255,255,.75)}
+--hole-bg:linear-gradient(#B9B9C4,#DADAE1 70%);--hole-sh:inset 0 11px 9px -2px rgba(23,23,40,.5),inset 6px 0 6px -3px rgba(23,23,40,.24),inset -6px 0 6px -3px rgba(23,23,40,.24),0 1px 0 rgba(255,255,255,.75)}
 html[data-theme="dark"]:not([data-skin="greek"]) .ttray{--disp-bg:linear-gradient(#41414B,#33333C);--disp-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 5px 0 #1D1D22,0 6px 0 #0A0A0C,0 12px 12px -4px rgba(0,0,0,.6);
 --say-bg:none;--say-sh:none;
 --q:#F4F4F6;--q-soft:#C3C3CC;--q-line:#7D7D89;--q-ok:#4AD494;--q-no:#FF8E92;--q-now:var(--red-hi);

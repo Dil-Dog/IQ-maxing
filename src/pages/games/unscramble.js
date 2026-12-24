@@ -28,7 +28,7 @@ G({
       $("#un", stage).disabled = v.length < cur.length; is("");
       if (sl.children.length !== cur.length) { sl.innerHTML = "<i></i>".repeat(cur.length); sg.style.setProperty("--n", cur.length); }
       sg.style.setProperty("--lit", Math.min(1, v.length / cur.length)); sg.style.setProperty("--on", v ? 1 : 0);
-      const size = parseFloat(getComputedStyle(sl).fontSize), room = sl.clientWidth / cur.length - 6;
+      const size = parseFloat(getComputedStyle(sl).fontSize), room = sl.clientWidth / cur.length - 8;
       [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el._c !== ch || el._z !== size + room) { el._c = ch; el._z = size + room; el.innerHTML = ch ? signLetter(ch, size, room) : ""; } el.className = ch ? "up" + (k === told && ch === cur[k] ? " told" : "") : k === v.length ? "now" : ""; });
     }
     const lay = () => { ul.innerHTML = signBench(ul, [...sc]); mark(); };

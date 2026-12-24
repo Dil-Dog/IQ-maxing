@@ -10,7 +10,7 @@ Object.assign(HOW_ART, {
   // the game's own scene: the word lit on its sign, the loose letters on the bench below
   anagram: () => {
     const solid = (x, y, c, sz, k, d) => `<text x="${x + d}" y="${y + 5}" text-anchor="middle" font-size="${sz}" class="${k}2">${c}</text><text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" class="${k}1">${c}</text>`;
-    return `<g class="hsign"><path d="M8 34H312M8 72H312${[0, 1, 2, 3, 4, 5].map(i => `M${10 + i * 60} 34V112`).join("")}" class="p"/><path d="M50 118V154M270 118V154" class="p" style="stroke-width:9"/><rect x="2" y="110" width="316" height="13" rx="2" class="m"/>`
+    return `<g class="hsign">${[0, 1, 2, 3, 4].map(i => `<rect x="${12 + i * 60}" y="36" width="56" height="76" rx="6" class="p" style="fill:var(--p1);stroke:none"/>`).join("")}<path d="M50 118V154M270 118V154" class="p" style="stroke-width:9"/><rect x="2" y="110" width="316" height="13" rx="2" class="m"/>`
       + ["B", "R", "A", "I", "N"].map((c, i) => solid(40 + i * 60, 110, c, 84, "n", 4)).join("")
       + `<rect x="0" y="154" width="320" height="156" rx="12" class="b"/>` + ["N", "I", "B", "A", "R"].map((c, i) => `<g transform="rotate(${[-8, 6, -5, 8, -6][i]} ${40 + i * 60} 258)">${solid(40 + i * 60, 286, c, 76, "f", 0)}</g>`).join("") + "</g>"
       + hxArrow(160, 212, 160, 166, 6);
