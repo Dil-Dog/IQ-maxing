@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the three number and word speed games each have a craft of their own. Number Hunt: a wall of marble blocks, the numbers cut into them.
-   Symbol Code: a painted clay frieze, black on red like the pots; only the symbol you decode is marble. Ink: a dyer's workshop, the word drips into
+   Symbol Code: a painted frieze in the fired clay of the Pairs cards, its signs in cream slip; only the symbol you decode is marble. Ink: a dyer's workshop, the word drips into
    a clay bowl and the four answers are swatches of undyed linen (never a hint of a color). Listed by play.css.
 */
 /* ---- Number Hunt: one wall. The lintel holds the scroll; under it five courses of blocks with worked edges ---- */
@@ -21,8 +21,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cue.drum .ticks i.on{background:#4A4333}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cue.drum .ticks i.on{background:#D3CCBE}
 /* ---- Symbol Code: a frieze in red clay. The key is nine painted fields over their digits, the keys are the same fields to press ---- */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#D47743;--fz-hi:#F0A67C;--fz-lo:#8E4524;--fz-lo2:#4F2411;--fz-ink:#17181C}
-html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#B9622F;--fz-hi:#D98B5B;--fz-lo:#6B3218;--fz-lo2:#2E140A}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#A4502D;--fz-hi:#CE8059;--fz-lo:#642F17;--fz-lo2:#3A180A;--fz-ink:#FBF1DE}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#833D20;--fz-hi:#AE6440;--fz-lo:#3A180A;--fz-lo2:#1C0B04}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey{gap:2px}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc{border-radius:0;background:var(--fz);color:var(--fz-ink);--up-ink:var(--fz-ink);box-shadow:inset 0 2px 0 var(--fz-hi)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:first-child{border-radius:7px 0 0 7px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:last-child{border-radius:0 7px 7px 0}

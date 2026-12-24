@@ -21,8 +21,12 @@
       const s = steps[i], x = PD_X[i] * PD_W, w = PD_W / 2, d = PD_D / 2, h = s.h, b = 2.5, lay = 3 + lane, mat = s.me ? "a" : pale ? "w" : "g", y = -d - .05;
       k.block(hBox(PD_W - .8, PD_D, 2, 2), h, mat, { x }, { lay, bevel: b, top: mat === "g" ? .1 : s.bare && !heroFlat ? -.14 : 0, side: mat === "a" ? .09 : 0 });
       // a face is never one even tone: light falls off toward the foot, and the metal of a top (Greek) lies inside its rim
+      // (Greek: flat, like the hill on Progress: one slanting plane on the front, the side in plain shade, and a shadow line under the lid)
+      if (heroFlat) { const c = "#000"; face([[x - w * .1, y, 0], [x + w * .5, y, h * .62], [x + w - 1, y, h * .8], [x + w - 1, y, 0]], c + `" fill-opacity=".09`, lay, 2e4); face([[x - w + 1, y, h - b - 3], [x + w - 1, y, h - b - 3], [x + w - 1, y, h - b], [x - w + 1, y, h - b]], c + `" fill-opacity=".16`, lay, 2e4); }
+      else {
       face([[x - w + 1, y, 0], [x + w - 1, y, 0], [x + w - 1, y, h - b], [x - w + 1, y, h - b]], `url(#${id}f)`, lay, 2e4);
       face([[x + w, -d + 1, 0], [x + w, d - 1, 0], [x + w, d - 1, h - b], [x + w, -d + 1, h - b]], `url(#${id}s)`, lay, 2e4);
+      }
       k.add(`<path class="pdt pdt${s.low || s.bare ? 0 : s.n}" d="M${[[-w + b, -d + b], [w - b, -d + b], [w - b, d - b], [-w + b, d - b]].map(([u, v]) => k.to([x + u, v, h]).join(" ")).join("L")}Z" stroke="none"/>`, lay, 2e4);
       // the taller neighbor's shade on a lower top
       const up = PD_X[i] === 1 ? steps[0] : null; if (up && up.h > h) face([[x - w, -d, h], [x - w, d, h], [x - w + 34, d, h], [x - w + 22, -d, h]], `url(#${id}c)`, lay, 3e4);
@@ -33,7 +37,7 @@
     const P = [], see = p => P.push(k.to(p)), ends = [-W / 2 - lip, W / 2 + lip], deep = [-PD_D / 2 - lip, PD_D / 2 + lip];
     ends.forEach(x => deep.forEach(y => see([x, y, -base]))); steps.forEach((s, i) => [-.5, .5].forEach(u => see([(PD_X[i] + u) * PD_W, PD_D / 2, s.h])));
     const X = P.map(p => p[0]), Y = P.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y) - 1, y1 = Math.max(...Y) + 9, vw = x1 - x0, vh = y1 - y0;
-    const defs = `<linearGradient id="${id}f" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient><linearGradient id="${id}s" x2="1"><stop stop-opacity=".1"/><stop offset="1" stop-opacity=".34"/></linearGradient><linearGradient id="${id}c"><stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+    const defs = heroFlat ? `<linearGradient id="${id}c"><stop stop-opacity=".22"/><stop offset="1" stop-opacity=".22"/></linearGradient>` : `<linearGradient id="${id}f" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient><linearGradient id="${id}s" x2="1"><stop stop-opacity=".1"/><stop offset="1" stop-opacity=".34"/></linearGradient><linearGradient id="${id}c"><stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
     const at = steps.map((s, i) => { const x = PD_X[i] * PD_W, [px, py] = k.to([x, 0, s.h]), o = k.to([x, -PD_D / 2, s.h / 2]), a = k.to([x + 10, -PD_D / 2, s.h / 2]), b = k.to([x, -PD_D / 2, s.h / 2 - 10]);
       return { x: f1((px - x0) / vw * 100), y: f1((y1 - py) / vh * 100), fx: f1((o[0] - px) / vw * 100), fy: f1((o[1] - py) / vw * 100), h: f1(s.h / vw * 100), m: [a[0] - o[0], a[1] - o[1], b[0] - o[0], b[1] - o[1]].map(v => (v / 10).toFixed(3)).join() }; });
     return { at, svg: k.svg("podart").replace(/viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `viewBox="${f1(x0)} ${f1(y0)} ${f1(vw)} ${f1(vh)}"`).replace("<defs>", "<defs>" + defs) };

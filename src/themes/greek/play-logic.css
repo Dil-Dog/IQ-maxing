@@ -8,11 +8,17 @@
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--slab-lo:var(--terra-lo)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.crowns,.crowns+.lgrail,.board,.board+.lgrail){--slab:var(--glaze)}
 /* Trail: black glaze with channels cut into it, posts of red clay between them, marble discs, bronze gates; the green line is the only bright thing */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail,.lgline:has(~.trail)){--slab:var(--tplate);--tplate:#2A2B32;--floor:#101115;--deep:#000;--lip:rgba(255,255,255,.16);--tc:#8C4527;--tc-hi:#BE724B;--tc-lo:#3A180A;--tube:#4DB336;--bar:#E3B96F;--bar-hi:#F6DFB2;--bar-lo:#74542A;--seat:rgba(0,0,0,.6);--piece-bg:linear-gradient(#F6F2E9,#F6F2E9);--piece-ink:#1B1C21;--piece-sh:inset 0 2px 0 #FFFEFA,inset 0 -4px 0 #BDB097,0 0 0 2px rgba(0,0,0,.6)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail,.lgline:has(~.trail)){--slab:var(--tplate);--tplate:var(--glaze);--floor:#101115;--deep:#000;--lip:rgba(255,255,255,.16);--tc:#8C4527;--tc-hi:#BE724B;--tc-lo:#3A180A;--tube:#4DB336;--bar:#E3B96F;--bar-hi:#F6DFB2;--bar-lo:#74542A;--seat:rgba(0,0,0,.6);--piece-bg:linear-gradient(#F6F2E9,#F6F2E9);--piece-ink:#1B1C21;--piece-sh:inset 0 2px 0 #FFFEFA,inset 0 -4px 0 #BDB097,0 0 0 2px rgba(0,0,0,.6)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail,.lgline:has(~.trail)){--tplate:#1C1D22;--floor:#08090B;--tc:#743519;--tc-hi:#A05A38;--tc-lo:#2C1106;--piece-bg:linear-gradient(#E4DCCB,#E4DCCB);--piece-sh:inset 0 2px 0 #F6F1E6,inset 0 -4px 0 #9C917B,0 0 0 2px rgba(0,0,0,.7)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#CF7443;--rg1:#EFC25A;--rg2:#C3D08A;--rg3:#47806E;--rg4:#D5ECEA;--rg5:#6C94CC;--rg6:#BFA4D0;--rg7:#E39A9C}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#A85428;--rg1:#B99232;--rg2:#7E9445;--rg3:#24594A;--rg4:#86B0B0;--rg5:#3B62A0;--rg6:#8C74B0;--rg7:#C07A78}
 @media (max-width:699px){
+/* the rope and its end in flat tones, like the columns: one lit stripe, one shaded side, no shine */
+html[data-skin="greek"] .trail .cord.shine.shine{display:none}html[data-skin="greek"] .trail .cord.sheen.sheen{stroke:color-mix(in srgb,var(--tube) 74%,#FFF);stroke-width:9;transform:translate(-5px,-9px)}
+html[data-skin="greek"] .trball :is(.b0,.b1,.b2,.b3){stop-color:color-mix(in srgb,var(--tube) 82%,#000)}html[data-skin="greek"] .trball .bspot{fill:color-mix(in srgb,var(--tube) 60%,#FFF);opacity:1}
+/* Puzzle Rush: three flat lamps, and the clock in the carved digits */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.rushbar .lives i:not(.x){background:linear-gradient(115deg,#5FC23F 58%,#338527 58%);box-shadow:0 2px 0 #1D4E14}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.rushbar #rs#rs[data-clock]::before{font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
 /* Trail's numbers are marble pucks: a lit top edge, a stone side */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les))>.trail .cell:not(.on) .num{box-shadow:inset 0 2px 0 #FFFEFA,inset 0 calc(-1*var(--th,4px)) 0 #BDB097,0 0 0 2px var(--seat)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .chain:not([data-n="8"],[data-n="10"]) b{width:46px;height:46px}

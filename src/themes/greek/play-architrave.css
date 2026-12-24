@@ -29,7 +29,10 @@ html[data-skin="greek"] .sign-frame::before{content:"";position:absolute;inset:-
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#x) .stage>.sign{margin-top:-6px}
 html[data-skin="greek"] .sign-frame::after{box-shadow:0 1.5px 0 var(--ma-lo)}
 html[data-skin="greek"] .sign-wall::after{height:var(--lg);background:repeating-linear-gradient(90deg,var(--ma) 0 11px,var(--ma-hi) 11px 12px,var(--ma-dk,#8C8069) 12px 18px) 0 0/100% 12px no-repeat,linear-gradient(var(--ma-lo),var(--ma-lo))}
-html[data-skin="greek"] .sign-frame>i{border-radius:0}html[data-skin="greek"] .sign-frame>i.now::after{opacity:.55}
+html[data-skin="greek"] .sign-frame>i{border-radius:0}
+/* the next place: a flat green tint under a green edge; the words so far are cut, they do not shine */
+html[data-skin="greek"] .sign-frame>i.now::after{background:linear-gradient(var(--now-c),var(--now-c)) 0 0/100% 4px no-repeat,color-mix(in srgb,var(--now-c) 34%,transparent)}
+html[data-skin="greek"] .sign-done b{text-shadow:0 1px 0 var(--dn2)}
 /* a run, and the words so far: small inscriptions */
 html[data-skin="greek"] .sign-wall>.combo i:not(.on){background:var(--ma-lo)}
 html[data-skin="greek"] .sign-done b{letter-spacing:.03em;margin-bottom:-1px}html[data-skin="greek"] .sign-done::after{box-shadow:none}

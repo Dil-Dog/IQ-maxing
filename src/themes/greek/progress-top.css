@@ -16,23 +16,23 @@ html[data-skin]:not(#x) .gkdays i{font-style:normal;font-weight:500;margin:0 .04
 html[data-skin]:not(#x) .gkdays span{opacity:.8}
 html[data-skin]:not(#x) .gkdays small{display:block;margin-top:2px;font:600 16px/20px var(--f-body)}
 /* the hill stands on a course of marble that runs from edge to edge, with the answer cut into it */
-html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M-2 9H13V1.500H4.500V6H9V4M13 9H18' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:0 -16px;padding:30px 16px 13px;background:var(--mb) 0 11px/16px 10px round no-repeat,linear-gradient(#FFFDF8 0 4px,#DDD4C2 4px 6px,transparent 6px),#F6F2E9;color:#1F2A36;box-shadow:0 5px 0 #BFB49E,0 9px 0 rgba(31,42,54,.12)}
+html[data-skin]:not(#x) .gktablet{--mb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M-2 9H13V1.500H4.500V6H9V4M13 9H18' fill='none' stroke='%23B3A78F' stroke-width='1.5'/%3E%3C/svg%3E");position:relative;margin:0 -16px;padding:28px 16px 10px;background:var(--mb) 0 11px/16px 10px round no-repeat,linear-gradient(#FFFDF8 0 4px,#DDD4C2 4px 6px,transparent 6px),#F6F2E9;color:#1F2A36;box-shadow:0 5px 0 #BFB49E,0 9px 0 rgba(31,42,54,.12)}
 html[data-skin][data-theme="dark"]:not(#x) .gktablet{background-color:#E4DCCB;box-shadow:0 5px 0 #978B73,0 9px 0 rgba(0,0,0,.3)}
 html[data-skin]:not(#x):not(#y) .gktablet h3{margin:0;font-size:min(28px,7.1vw);line-height:31px;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 0 #fff}html[data-skin]:not(#x):not(#y) .gktablet h3 br{display:none}
 html[data-skin]:not(#x) .gktablet p{margin:8px 0 0;font-size:17px;line-height:23px;color:#4D4636;text-wrap:pretty}
 html[data-skin]:not(#x) .gktablet p b{color:#1F2A36}
 /* six skills: one colonnade on one step. A column is as tall as its score is good; the usual score of every skill lies on one line behind them */
-html[data-skin]:not(#x):not(#y) .gktop .plab{margin:20px 0 0}
-/* a little of the bare hill is cut off, so all six skills are on the first screen */
-html[data-skin]:not(#x):not(#y) .gktop .sisy{overflow:hidden}html[data-skin]:not(#x):not(#y) .gktop .sisy .art{margin-bottom:-14px}
+html[data-skin]:not(#x):not(#y) .gktop .plab{margin:14px 0 0}
+/* a little sky and a little of the bare hill are cut off, so all six skills and the plaque under them stand clear of the home key */
+html[data-skin]:not(#x):not(#y) .gktop .sisy{overflow:hidden}html[data-skin]:not(#x):not(#y) .gktop .sisy .art{margin:-10px 0 -14px}
 html[data-skin]:not(#x):not(#y) .gktop .pskills{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:4px 0 0;isolation:isolate}
 /* the step: a lit top the columns stand on, a front, a dark under edge and its shadow on the page */
-html[data-skin]:not(#x) .gktop .pskills::before{content:"";position:absolute;top:140px;left:-6px;right:-6px;height:32px;border-radius:2px;background:linear-gradient(#FFFEFA 0 6px,#DDD5C4 6px 28px,#A99D84 28px);box-shadow:0 5px 4px -2px rgba(31,42,54,.32)}
+html[data-skin]:not(#x) .gktop .pskills::before{content:"";position:absolute;top:122px;left:-6px;right:-6px;height:32px;border-radius:2px;background:linear-gradient(#FFFEFA 0 6px,#DDD5C4 6px 28px,#A99D84 28px);box-shadow:0 5px 4px -2px rgba(31,42,54,.32)}
 html[data-skin]:not(#x):not(#y) .gktop .psk{display:flex;flex-direction:column;align-items:center;gap:0;min-height:0;padding:0!important;border:0!important;border-radius:8px;background:none!important;box-shadow:none!important;text-align:center}
 html[data-skin]:not(#x) .gktop .psk :is(.cico,.cico~span){display:none}
-html[data-skin]:not(#x) .gktop .psk .gkcol{position:relative;right:auto;top:auto;bottom:auto;order:-1;width:44px;height:144px;margin-bottom:36px}
+html[data-skin]:not(#x) .gktop .psk .gkcol{position:relative;right:auto;top:auto;bottom:auto;order:-1;width:44px;height:126px;margin-bottom:36px}
 /* what the height means is cut into the front of the step */
-html[data-skin]:not(#x):not(#y) .gktop .gkstep{position:absolute;top:146px;left:0;right:0;margin:0;text-align:center;font:600 13.500px/22px var(--f-body);color:#3F3828;text-shadow:0 1px 0 #F6F1E6;white-space:nowrap;pointer-events:none}
+html[data-skin]:not(#x):not(#y) .gktop .gkstep{position:absolute;top:128px;left:0;right:0;margin:0;text-align:center;font:600 13.500px/22px var(--f-body);color:#3F3828;text-shadow:0 1px 0 #F6F1E6;white-space:nowrap;pointer-events:none}
 /* each stands in its own shadow, and the capital throws one on the shaft */
 html[data-skin]:not(#x) .gktop .psk .gkcol::after{content:"";position:absolute;z-index:-1;left:-1px;right:-5px;bottom:-1.5px;height:5px;border-radius:1px;background:rgba(74,60,34,.38)}
 html[data-skin]:not(#x) .gktop .gkcol .shaft{position:relative}
@@ -43,7 +43,7 @@ html[data-skin]:not(#x) .gktop .gkcol .base{height:10px;flex:none}
 html[data-skin]:not(#x) .gktop .gkcol .shaft{width:32px;flex:none;height:calc((100% - 52px)*var(--f));min-height:2px;overflow:hidden}
 html[data-skin]:not(#x):not(#y) .gktop .gkcol small{order:-1;margin:0 -8px 4px;font:800 18px/22px "Cinzel",Georgia,serif;color:var(--ink);white-space:nowrap}
 /* the line of your usual score: behind the columns, at the height a usual column ends */
-html[data-skin]:not(#x) .gktop .gkline{position:absolute;z-index:-1;left:-6px;right:-6px;top:72px;height:0;border-top:2px dashed #A08F6B}
+html[data-skin]:not(#x) .gktop .gkline{position:absolute;z-index:-1;left:-6px;right:-6px;top:63px;height:0;border-top:2px dashed #A08F6B}
 html[data-skin][data-theme="dark"]:not(#x) .gktop .gkline{border-color:#8B9AA8}
 html[data-skin]:not(#x) .gktop .gkcol small{position:relative}html[data-skin]:not(#x) .gktop .gkcol small::before{content:"";position:absolute;z-index:-1;inset:0 2px;background:var(--bg)}
 /* no usual score yet: only the foot of the column stands */
