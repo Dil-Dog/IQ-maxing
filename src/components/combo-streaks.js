@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Points for a right answer: "+4" comes up beside the score, in the line above the game, in the same place in every game; and the run counter in the
-   message strip's right corner: five notches, one for each right answer in a row. When they are full the drum over them comes: ×2 pts, then ×3, ×4. Looks: themes/lab/screens/success.css.
+   message strip's right corner: five notches, one for each right answer in a row. When they are full a plate comes down over them like a stamp: ×2 pts, then ×3, ×4. Looks: themes/lab/screens/success.css.
 */
 /* ---------- combo streaks ---------- */
 // "+4" stands right after the words on the line, never over the board: the score beside it rolls to its new number at the same moment
@@ -28,9 +28,10 @@ function makeCombo(after) {
   const mult = () => n >= 15 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : 1;
   const draw = up => {
     const m = mult(), on = m === 4 ? 5 : n % 5; el.className = "combo m" + m + (n ? " on" : "");
-    // the drum rolls down to the next number, or back up to ×1
+    // a higher number is stamped on: the plate falls from close by, hits the notches and settles. Back to ×1 it rolls up
     if (eb._m !== m) { const old = eb.lastElementChild, u = document.createElement("u"), d = m > (eb._m || 0) ? -100 : 100; eb._m = m; u.innerHTML = `×${m}<small>pts</small>`; eb.appendChild(u);
-      if (old && FX.ok()) { FX.a(u, [{ transform: `translateY(${d}%)` }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" }); setTimeout(() => old.remove(), 230); } else if (old) old.remove(); }
+      if (old && FX.ok() && up) { old.remove(); FX.a(eb, [{ transform: "scale(2.2) rotate(5deg)", opacity: 0 }, { transform: "scale(1.85) rotate(4deg)", opacity: 1, offset: .25 }, { transform: "scale(.9)", opacity: 1, offset: .6 }, { transform: "scale(1.06)", opacity: 1, offset: .8 }, { transform: "none", opacity: 1 }], { duration: 290, easing: "ease-in" }); FX.a(es, [{ translate: "0 0" }, { translate: "0 0", offset: .58 }, { translate: "0 4px", offset: .68 }, { translate: "0 0" }], { duration: 290 }); }
+      else if (old && FX.ok()) { FX.a(u, [{ transform: `translateY(${d}%)` }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.3,1.3,.5,1)" }); setTimeout(() => old.remove(), 230); } else if (old) old.remove(); }
     [...es.children].forEach((i, k) => i.className = k < on ? "on" : "");
   };
   draw();

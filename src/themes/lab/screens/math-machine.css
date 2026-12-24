@@ -20,6 +20,8 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stag
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip.qmskip{display:flex;justify-content:center}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{position:relative;flex:none;width:104px;height:34px;min-height:34px!important;margin:3px 0 0;padding:0;border:0;border-radius:8px!important;background:var(--sk-bg,rgba(0,0,0,.16))!important;box-shadow:var(--sk-sh,inset 0 0 0 1px rgba(255,255,255,.2))!important;font-size:15px;font-weight:600}
 html:not([data-skin="greek"]) .qmskip{--sk-bg:linear-gradient(#3A3A44,#31313A);--sk-sh:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #0A0A0C}
+/* the keys are pale from the wrong answer to the next sum */
+html .stage:has(>.mbox>.say.no) .kform .kpad{opacity:.58}
 /* what a finger can hit is larger than the key */
 .qmskip>.btn::after{content:"";position:absolute;inset:-5px -16px}
 html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#C9C9D2!important}
