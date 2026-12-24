@@ -9,7 +9,10 @@
 .qbox.mbox>.sum>:is(span,em){grid-row:1}.qbox.mbox>.sum>span:nth-of-type(odd){grid-column:1}.qbox.mbox>.sum>em{grid-column:2}.qbox.mbox>.sum>span:nth-of-type(even){grid-column:3}
 html:not([data-skin="greek"]) .mbox{--kn:19px;--sign:58px;--ring:#F4F4F7;--rsh:linear-gradient(rgba(10,10,20,.74),rgba(10,10,20,.26) 11%,rgba(10,10,20,.05) 25%,rgba(10,10,20,0) 38% 58%,rgba(10,10,20,.12) 76%,rgba(10,10,20,.4) 91%,rgba(10,10,20,.8))}
 html[data-theme="dark"]:not([data-skin="greek"]) .mbox{--ring:#E6E6EB}
-html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){overflow:hidden;gap:0 3px;margin:0 calc(-6px - var(--px));padding:0 calc(var(--kn) + 3px);border-radius:7px;background:#08080A;box-shadow:0 0 0 1px #08080A,0 2px 0 1px #000,0 9px 9px -2px rgba(0,0,0,.6)}
+html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){overflow:hidden;gap:0 3px;margin:0 calc(-6px - var(--px));padding:0 calc(var(--kn) + 3px);border-radius:7px;background:#08080A}
+/* the two drums run on one axle, one right under the other: one opening in the body, not two */
+html:not([data-skin="greek"]) .qbox.mbox>.sum{border-radius:7px 7px 0 0}html:not([data-skin="greek"]) .qbox.mbox>.ansl{border-radius:0 0 7px 7px;box-shadow:0 -3px 0 #08080A,0 7px 7px -3px rgba(0,0,0,.6)}
+html:not([data-skin="greek"]) .qbox.mbox.mbox{gap:3px}
 html:not([data-skin="greek"]) .qbox.mbox>.sum{grid-template:minmax(0,1fr)/minmax(0,1fr) var(--sign) minmax(0,1fr)}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl{grid-template:minmax(0,1fr)/var(--sign) minmax(0,1fr)}
 /* the rings: white, graphite, white */
@@ -32,6 +35,6 @@ html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA4
 html:not([data-skin="greek"]) .stage .qbox.mbox>.ansl>.aslot.shown.shown{box-shadow:inset 0 0 0 5px #1FA465}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
 /* no empty band over it: the words stand right on the drum */
-@media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:54px;gap:18px;padding-bottom:22px}html:not([data-skin="greek"]) .qbox.mbox>.say{margin-bottom:-10px}}
+@media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:52px;padding-bottom:20px}}
 @media (min-width:700px){html:not([data-skin="greek"]) .qbox.mbox>:is(.sum,.ansl){margin:0 -5px}}
 @include themes/lab/screens/math-machine.css

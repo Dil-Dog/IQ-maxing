@@ -1,51 +1,50 @@
 /* ABOUT THIS FILE
-   Symbol Code. On top the key: nine printed cards, a heavy symbol with its digit right under it. Under it, cut into the body, a dark belt.
-   The belt reads done, now, next. On the left a tray, cut to the shape of a coded card and marked with a tick and "Done", takes the cards you have done: a small pile, your digit stamped
-   on each in green (right) or red with a cross (wrong). Beside it the tile you are on; after that wait the next three, all one size and a little dimmer.
-   --cb-t, --cb-u: a tile in the light, and one that waits. A part of play.css, which lists it.
+   Symbol Code. On top the key: one printed plate with nine columns, a heavy symbol with its digit right under it. Under it runs a flat dark belt.
+   The belt reads done, now, next: on the left a slim slot; the card you just did stops at it, your digit stamped on it in green (right) or red with a cross (wrong),
+   and slides away into the slot when the next one comes. Then the tile you are on, large; then the next three, all one size and a little dimmer.
+   --cb-t, --cb-u: a tile in the light, and one that waits. A part of play.css, which lists it. Lab's metal: code-press.css.
 */
-html .cboard{--cb-t:#FFF;--cb-u:#D6D6DE;--cb-side:#8E8E9A;--cb-ok:#11804B;--nw:min(47px,11.8vw);--cv:min(54px,13.6vw);--cvh:88px;--cb-no:#B0222A;gap:12px;align-items:stretch}
-html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-u:#DDD3BF;--cb-side:#8F8269;--cb-ok:#2F7A22;--kc-n:min(40px,42%);--nw:min(42px,10.7vw);--cb-no:#A32C28}
+html .cboard{--cb-t:#FFF;--cb-u:#D6D6DE;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(50px,12.6vw);--cv:48px;--cvh:84px;--slot:#08080A;gap:14px;align-items:stretch}
+html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-u:#E6DDCB;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--nw:min(42px,10.7vw);--cv:42px;--kc-n:min(40px,42%);--slot:#5B4A33}
+html[data-skin="greek"][data-theme="dark"] .cboard{--slot:#0E0B07}html[data-skin="greek"] .cboard>.cstrip::after{margin-left:-6px}
 /* ---- the key ---- */
-html .cboard>.ckey{flex:0 0 41%;width:100%;max-width:none;box-sizing:border-box;gap:2px;padding:0;background:none!important;box-shadow:none!important;border-radius:0}
-html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.12fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:7px;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 3px 0 #8E8E9A}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:73%;max-width:38px;max-height:84%;overflow:visible;stroke-width:3.7;color:var(--up-ink)}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;box-shadow:0 -1.500px 0 -.25px var(--kc-line,#C3C3CC);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:28px;line-height:1;color:var(--up-ink)!important;background:none}
-html[data-skin="greek"] .cboard .ckey .kc{box-shadow:inset 0 2px 0 #FFFDF8,0 3px 0 #A99F8A}
+html .cboard>.ckey{flex:0 0 45%;width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
+html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.2fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:84%;max-width:46px;max-height:88%;overflow:visible;stroke-width:3.4;color:var(--up-ink)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;box-shadow:0 -1.5px 0 -.25px var(--kc-line,#C3C3CC);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:28px;line-height:1;color:var(--up-ink)!important;background:none}
 html .ckey .kc.flash{animation:none}
 /* ---- the belt ---- */
-html .cboard>.cstrip{position:relative;display:grid;--cb-w:min(120px,30.4vw);grid-template-columns:calc(var(--cv) + 8px) var(--cb-w) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:0 8px;padding:0 6px;box-sizing:border-box;height:auto}
-.cboard>.cstrip::before{content:"";position:absolute;inset:0;border-radius:var(--r-in);background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px) 50% 0,linear-gradient(#1C1C21,#19191D)}
+html .cboard>.cstrip{position:relative;display:grid;--cb-w:min(128px,32vw);grid-template-columns:calc(var(--cv) + 5px) var(--cb-w) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:0 9px;padding:0;box-sizing:border-box;height:auto}
+.cboard>.cstrip::before{content:"";position:absolute;inset:0;background:#2B2B31}
 html .cboard .cs{grid-row:1;position:relative}
-html .cboard .cs:not(.nx){grid-column:2;z-index:1;justify-self:center;width:min(100%,var(--cb-h,136px));height:auto;min-height:0;aspect-ratio:var(--cb-ar,1);border:0;border-radius:var(--r);background:var(--cb-t);color:#17171B;box-shadow:0 0 0 3px var(--q-now),0 8px 0 0 var(--cb-side),0 12px 12px rgba(0,0,0,.5)!important;margin-bottom:6px}
-html .cboard .cs:not(.nx) svg{width:84%;stroke-width:2.5}
+html .cboard .cs:not(.nx){grid-column:2;z-index:1;justify-self:center;width:min(100%,var(--cb-h,136px));height:auto;min-height:0;aspect-ratio:var(--cb-ar,1);border:0;border-radius:var(--r);background:var(--cb-t);color:#17171B;box-shadow:0 0 0 3px var(--q-now),0 7px 0 0 var(--cb-side)!important;margin-bottom:4px}
+html .cboard .cs:not(.nx) svg{width:86%;max-height:92%;stroke-width:2.5}
 /* waiting: three equal tiles, a little dimmer than the one you are on */
-html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;width:var(--nw);height:calc(var(--nw) + var(--nh,12px));border:0;border-radius:var(--r-in);opacity:1;background:var(--cb-u);color:#17171B;box-shadow:0 4px 0 var(--cb-side),0 6px 6px rgba(0,0,0,.45)!important}
+html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;width:var(--nw);height:calc(var(--nw) + var(--nh,12px));border:0;border-radius:var(--r-in);opacity:1;background:var(--cb-u);color:#17171B;box-shadow:0 3px 0 var(--cb-side)!important}
 html .cboard .cs.nx~.cs.nx{margin-left:calc(var(--nw) + 4px)}
 html .cboard .cs.nx~.cs.nx~.cs.nx{margin-left:calc(2*var(--nw) + 8px)}
 html .cboard .cs.nx svg{width:84%;stroke-width:2.9}
-/* done: the tray and its pile, the newest card on top, the two before it peep out behind */
-.cboard>.cstrip::after{content:"";grid-area:1/1;position:relative;align-self:center;width:calc(var(--cv) + 8px);height:calc(var(--cvh) + 28px);box-sizing:border-box;border-radius:var(--r-in);background:var(--cvmark,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 80' preserveAspectRatio='xMidYMax meet'%3E%3Cg fill='none' stroke='%23FFF' stroke-opacity='.3' stroke-width='1.500'%3E%3Crect x='1' y='1' width='52' height='78' rx='7'/%3E%3Cpath d='M1 55h52'/%3E%3Cpath d='M16 29l8 8 14-17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E")) 50% calc(100% - 8px)/var(--cv) var(--cvh) no-repeat,var(--cvbed,#0E0E11);box-shadow:var(--cvbed-sh,inset 0 3px 4px #000,0 1px 0 rgba(255,255,255,.2))}
-html[data-skin="greek"] .cboard{--cv-ink:#4A3A1C;--cvbed:rgba(60,40,10,.16);--cvbed-sh:inset 0 3px 0 rgba(60,40,10,.28);--cvmark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 80' preserveAspectRatio='xMidYMax meet'%3E%3Cg fill='none' stroke='%234A3417' stroke-opacity='.5' stroke-width='1.500'%3E%3Crect x='1' y='1' width='52' height='78' rx='7'/%3E%3Cpath d='M1 55h52'/%3E%3Cpath d='M16 29l8 8 14-17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E")}html[data-skin="greek"][data-theme="dark"] .cboard{--cv-ink:#E6D6B4;--cvbed:rgba(0,0,0,.3);--cvmark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 80' preserveAspectRatio='xMidYMax meet'%3E%3Cg fill='none' stroke='%23F6DDB0' stroke-opacity='.4' stroke-width='1.500'%3E%3Crect x='1' y='1' width='52' height='78' rx='7'/%3E%3Cpath d='M1 55h52'/%3E%3Cpath d='M16 29l8 8 14-17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E")}
-.ctrail{grid-area:1/1;z-index:1;align-self:center;justify-self:center;display:grid;margin-top:12px}.ctrail:empty::before{content:"Done";content:"Done"/"";box-sizing:border-box;width:var(--cv);height:var(--cvh);display:flex;align-items:flex-end;justify-content:center;font:600 14px/26px var(--f-body);color:var(--cv-ink,#A8A8B4)}
-.cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--cv);height:var(--cvh);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) 25px;border-radius:7px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2),0 -1px 0 rgba(0,0,0,.5)}
-.cpv:nth-last-child(2){translate:0 calc(-1*var(--cvp,8px));scale:.93}.cpv:nth-last-child(3){translate:0 calc(-2*var(--cvp,8px));scale:.86}
+/* done: the slot, and the one card that stops at it. What is left of the slot is out of sight */
+.cboard>.cstrip::after{content:"";grid-area:1/1;position:relative;align-self:center;justify-self:start;width:6px;height:calc(var(--cvh) + 16px);border-radius:0 3px 3px 0;background:var(--slot)}
+.ctrail{grid-area:1/1;align-self:center;justify-self:start;margin-left:5px;width:var(--cv);height:calc(var(--cvh) + 3px);display:grid;clip-path:inset(-99px -400px -99px 1px)}
+.cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--cv);height:var(--cvh);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) 28px;border-radius:7px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
+.cpv.out{transform:translateX(-110%)}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:var(--cb-no);--cb-c2:#6A1015}
-.cpv>svg{place-self:center;width:82%;fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
-html .cpv>b{display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:18px;line-height:25px}
-.cpv>b svg{width:10px;height:10px;stroke-width:4}
+.cpv>svg{place-self:center;width:84%;fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
+html .cpv>b{display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:20px;line-height:28px}
+.cpv>b svg{width:11px;height:11px;stroke-width:4}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:8px;border-radius:var(--r)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.8 1 0;max-height:320px;min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 }
-@media (max-width:699px) and (min-height:741px){html .cboard{--cb-ar:.86;--nh:22px;--cvh:98px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
+@media (max-width:699px) and (min-height:741px){html .cboard{--cb-ar:.92;--nh:20px;--cvh:92px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
-html .cboard{gap:8px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:8px}
+html .cboard{gap:10px;--cvh:72px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:8px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-size:24px}
-html .cboard>.cstrip{--cb-h:106px;--cb-w:112px}html .cboard{--cvh:74px;--cvp:5px}
+html .cboard>.cstrip{--cb-h:104px;--cb-w:112px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard>.cstrip{--cb-h:104px;--cb-w:110px}html .cboard{--cb-ar:1.28;--cvh:58px;--cv:46px;--cvp:3px}.cboard>.cstrip::after{height:calc(var(--cvh) + 12px);background-position:50% calc(100% - 5px),0 0}.ctrail{margin-top:2px}.ctrail:empty::before{font-size:13px;line-height:20px}.cpv{grid-template-rows:minmax(0,1fr) 20px}html .cpv>b{font-size:15px;line-height:20px}}
+@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cb-ar:1.28;--cvh:58px}html .cboard>.ckey{flex-basis:49%}html .cboard>.cstrip{--cb-h:100px;--cb-w:110px}.cpv{grid-template-rows:minmax(0,1fr) 21px}html .cpv>b{font-size:16px;line-height:21px}}
 @include themes/lab/screens/code-press.css
-@media (min-width:700px){html .cboard>.cstrip.cstrip{--cb-w:100px;--cb-h:76px;grid-template-columns:calc(var(--cv) + 8px) var(--cb-w) auto;justify-content:center}}
+@media (min-width:700px){html .cboard{--cvh:66px}html .cboard>.cstrip.cstrip{min-height:104px;--cb-w:96px;--cb-h:76px;grid-template-columns:minmax(0,1fr) var(--cb-w) minmax(0,1fr)}}

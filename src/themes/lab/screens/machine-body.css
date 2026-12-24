@@ -1,14 +1,13 @@
 /* ABOUT THIS FILE
    Speed games in the Lab look: each is a small machine. Everything that moves stays inside its body.
-   Quick Math: math-drum.css and math-machine.css. Symbol Code: a graphite body, a belt running in it.
+   Quick Math: math-drum.css and math-machine.css. Symbol Code: code-press.css.
    Number Hunt: a tally counter, its drum behind a window, the axle ending in a knob on either side. Ink's glass is in ink-word.css.
    Greek has its own materials (themes/greek/play-vase.css). Listed by number-rail.css.
 */
 html:not([data-skin="greek"]){--mc-alu:linear-gradient(#E9E9ED,#CDCDD5 60%,#C0C0CA);--mc-alu-sh:inset 0 1px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.08),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 12px 14px rgba(23,23,40,.24);--mc-ink:#17171B;--mc-soft:#4E4E58;
---mc-gra:linear-gradient(#3C3C45,#27272D 60%,#212126);--mc-gra-sh:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #0E0E11,0 6px 0 #000,0 12px 14px rgba(23,23,40,.3);--mc-cut:#111114;--mc-cut-sh:inset 0 4px 5px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.75)}
+--mc-cut:#111114;--mc-cut-sh:inset 0 4px 5px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.75)}
 html[data-theme="dark"]:not([data-skin="greek"]){--mc-alu:linear-gradient(#55555F,#3B3B44 60%,#33333B);--mc-alu-sh:inset 0 1px 0 rgba(255,255,255,.42),0 5px 0 #1D1D22,0 6px 0 #000,0 12px 14px rgba(0,0,0,.6);--mc-ink:#F4F4F6;--mc-soft:#C9C9D2;
---mc-gra:linear-gradient(#2F2F37,#1F1F25 60%,#1A1A1F);--mc-gra-sh:inset 0 1px 0 rgba(255,255,255,.34),0 5px 0 #08080A,0 6px 0 #000,0 12px 14px rgba(0,0,0,.6);--mc-cut:#050507;--mc-cut-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.2)}
-html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) .cboard{background:var(--mc-gra)!important;box-shadow:var(--mc-gra-sh)!important}
+--mc-cut:#050507;--mc-cut-sh:inset 0 4px 5px #000,0 1px 0 rgba(255,255,255,.2)}
 /* ---- Quick Math: words engraved in the metal ---- */
 html:not([data-skin="greek"]) .mbox{--sx:0px;--sy:0px;margin-bottom:6px!important}
 html:not([data-skin="greek"]) .mbox>.say{border-radius:var(--r) var(--r) 0 0}html:not([data-skin="greek"]) .mbox>.say{background:none;box-shadow:none;color:var(--mc-ink)!important}
@@ -23,9 +22,6 @@ html[data-skin="greek"] .mbox>.mtrail:not(:empty){display:flex;flex-flow:row-rev
 html[data-skin="greek"] .mtrail i{background:#4A5C6E;box-shadow:0 4px 0 #2E1910;color:#F6F1E6}html[data-skin="greek"] .mtrail i svg{color:#A6EE86}html[data-skin="greek"] .mtrail i:first-child{background:var(--ok-bg);box-shadow:inset 0 2px 0 #62B64F,0 4px 0 #1D4E14}html[data-skin="greek"] .mtrail i:first-child svg{color:#FFF}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.mbox)>.kform .kpad button{height:clamp(44px,calc((100dvh - 500px)/5.4),66px)!important}
 }
-/* ---- Symbol Code: the belt runs in a slot in the body, dark at both ends, so the cards on it stand out ---- */
-html:not([data-skin="greek"]) .cboard{margin-bottom:6px!important}
-html:not([data-skin="greek"]) .cboard>.cstrip::before{box-shadow:inset 0 4px 5px rgba(0,0,0,.75),inset 14px 0 14px -8px #000,inset -14px 0 14px -8px #000,0 1px 0 rgba(255,255,255,.2)}
 /* ---- Number Hunt: the tally counter ---- */
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.cue:has(~.sch){position:relative;margin:0 0 6px;background:var(--mc-alu);box-shadow:var(--mc-alu-sh)}
