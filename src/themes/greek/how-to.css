@@ -5,3 +5,6 @@
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{padding-top:24px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}
 html[data-skin="greek"]:not(#x):not(#y) .msteps li::before{font:800 16px/1.35 "Cinzel",Georgia,serif;color:var(--ink)}
 html[data-skin="greek"]:not(#x):not(#y) .gwrap .manual .btn.mgo{border-radius:12px!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;margin-bottom:5px}
+/* Symbol Code and Number Hunt: the colors of the frieze and of the wall (play-crafts.css) */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .manual[aria-label$="Symbol Code"] .mex{--d1:#4A2A1D;--d2:#4A2A1D;--w1:#D47743;--w2:#D47743;--ws:#8E4524;--wi:#17181C}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .manual[aria-label$="Number Hunt"] .mex{--w1:#EFE9DC;--w2:#EFE9DC;--ws:#8F836D}

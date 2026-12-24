@@ -23,6 +23,8 @@ html[data-skin]:not(#x) .pod{--hero-acc:var(--c-btn);--pn:#22303F;--pd:linear-gr
 html[data-skin]:not(#x) .podart .pdt1{fill:#D9A21E}html[data-skin]:not(#x) .podart .pdt2{fill:#A7B1BC}html[data-skin]:not(#x) .podart .pdt3{fill:#B8733A}
 html[data-skin]:not(#x) .podart .pdnum:not(.bare){display:none}
 html[data-skin]:not(#x) .pod .me{--pn:#fff}
+/* the pawns: a little smaller than Lab's, as the Colosseum takes room above */
+html:root[data-skin="greek"] .pdc.pwn{width:52px;height:66px;margin-bottom:-5px}html[data-skin][data-theme="dark"]:not(#x) .pwn .pawn{filter:none}html[data-skin]:not(#x) .pod:not(.bare){--room:98px}html[data-skin]:not(#x) .pod.units{--room:104px}
 html[data-skin]:not(#x) .pdb{display:block;position:absolute;left:50%;bottom:5px;width:0;height:0;transform:translate(calc(var(--fx)*1cqw),calc(var(--fy)*1cqw)) var(--m)}
 html[data-skin]:not(#x):not(#y) .pdb .rk{position:absolute!important;left:0;top:0;transform:translate(-50%,-50%)}
 html[data-skin]:not(#x):not(#y) .pod li.gkpod .rk{width:52px;height:52px}
@@ -37,7 +39,7 @@ html[data-skin]:not(#x) :is(.pdc,.tds b){font-family:"Cinzel",Georgia,serif;font
 @media (max-width:699px) and (max-height:740px){
 html[data-skin]:not(#x) :has(>.podbox){display:flex;flex-direction:column}html[data-skin]:not(#x) .podbox{display:contents}
 html[data-skin]:not(#x) .podbox>.tdplate{order:2;margin-top:12px}html[data-skin]:not(#x) .podbox~.tdrows{order:3}html:root[data-skin="greek"]:not(#x) .podbox~.lbstep{margin-top:4px;min-height:72px}
-html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-bottom:6px}html[data-skin]:not(#x) .gkban{aspect-ratio:400/90}html[data-skin]:not(#x) .pod{margin-top:0;--room:72px}html[data-skin]:not(#x) .pod:not(.podbox .pod){margin-top:8px}
+html[data-skin]:not(#x) .lbp{gap:8px}html[data-skin]:not(#x) .lbtop{margin-bottom:6px}html[data-skin]:not(#x) .gkban{aspect-ratio:400/90}html[data-skin]:not(#x) .pod:not(.bare){margin-top:0;--room:95px}html[data-skin]:not(#x) .pod:not(.podbox .pod){margin-top:8px}
 }
 /* the picture on the key never makes it taller, so the key stays clear of the tab bar's middle button */
 html:root[data-skin="greek"]:not(#x) .lbstep .gart{width:88px;height:72px;margin:-4px 0}

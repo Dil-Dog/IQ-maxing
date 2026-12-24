@@ -25,7 +25,6 @@ html[data-skin]:not(#x) .fresh .rsh{animation:rsixup .6s 2s var(--ease) backward
 /* a computer window: the title and side card leave less height */
 @media (min-width:900px) and (max-height:980px){html[data-skin]:not(#x):not(#y) .rpage .scorewrap{--rb:min(18dvh,calc(38dvh - 180px))}}
 @media (max-height:740px){
-html[data-skin]:not(#x) .urx.tall .urt{background:linear-gradient(var(--dot),var(--dot)) bottom/3px 100% no-repeat}
 html[data-skin]:not(#x):not(#y) .rsay{margin-top:12px}
 html[data-skin]:not(#x) .rsub{margin-top:4px;font-size:14px}
 html[data-skin]:not(#x) .urng{padding-top:8px}
