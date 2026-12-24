@@ -1,0 +1,16 @@
+/* ABOUT THIS FILE
+   Crowns on a lower phone: there is no room behind the board, so the crowns still to place stand in the foot of the case, beside Clear, on a slice of the same velvet
+   step as on a tall phone (crowns-stand.css): a dark niche, the red velvet with its bright edge, a dent where a crown has left. Both looks. Listed by crowns-room.css.
+*/
+@media (max-width:699px) and (max-height:779px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{--vv:color-mix(in srgb,var(--red) 50%,#170A12);--vv-hi:color-mix(in srgb,var(--red) 66%,#5A3A48);--vv-fr:color-mix(in srgb,var(--red) 36%,#120810);--vv-lo:color-mix(in srgb,var(--red) 22%,#0F080C);--dent:color-mix(in srgb,var(--red) 13%,#060305);flex:1 1 60px;max-height:78px;align-items:center;gap:10px;padding:6px 6px 12px}
+html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock{position:relative;align-self:center;height:52px;box-sizing:border-box;padding:0 4px;border-radius:8px;overflow:hidden;align-items:stretch!important;background:linear-gradient(#3A3A44,#1B1B21 60%);box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock::before{content:"";position:absolute;inset:auto 0 0;height:22px;visibility:visible;background:linear-gradient(var(--vv-lo),var(--vv) 13px,var(--vv-hi) 15px,var(--vv-hi) 16px,var(--vv-fr) 19px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock.crstock i{position:relative;width:auto;max-width:none;height:auto;aspect-ratio:auto;margin:0;border-radius:0;background:none;box-shadow:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock.crstock i::before{left:8%;right:8%;top:auto!important;bottom:7px;height:9px;opacity:1!important;background:radial-gradient(closest-side,var(--dent) 55%,color-mix(in srgb,var(--dent) 70%,transparent) 78%,transparent)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock.crstock .cast.cast.cast.cast{left:2%;bottom:9px;width:96%!important;aspect-ratio:240/218!important;max-height:none}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail>.row.row{align-self:center;height:auto}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:46px;height:46px;min-height:0}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail{padding:4px 6px 8px;flex:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crstock.crstock{height:48px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail .crwipe.crwipe{--kh:44px;height:44px}}
+@media (max-width:699px) and (min-height:700px) and (max-height:779px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.crowns~.lgrail.lgrail.lgrail.lgrail{max-height:112px}}
