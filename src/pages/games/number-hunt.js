@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. A board of 25 raised keys under a counter whose roller turns to the next number.
-   A found key turns green and sinks straight into its well, where its number stays, pale. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
+   A found key turns green, drops into its well with a click and stays there, pale. After the 25th all keys
+   spring up again in one wave, 1 to 25, while the roller spins up to your time (spin). Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -25,6 +26,13 @@ G({
       FX.solo(roller, [{ transform: "translateY(33.33%)", easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "translateY(-2.5%)", offset: .62 }, { transform: "translateY(1%)", offset: .84 }, { transform: "none" }], { duration: 190 });
       play(count, "clack", 200);
     };
+    // the end: the roller runs up through the seconds and stops at your time
+    const spin = t => {
+      const N = 8, rows = [25, ...[...Array(N)].map((_, k) => (t * (k + 1) / N).toFixed(1))], strip = document.createElement("div");
+      strip.className = t < 100 ? "hspin" : "hspin long"; strip.innerHTML = rows.map((r, k) => `<b>${r}${k ? "<small>sec</small>" : ""}</b>`).join(""); count.classList.add("all"); $("small", count).textContent = "Time"; roller.after(strip); roller.remove();
+      const end = `translateY(-${N * 100}%)`; strip.style.transform = end;
+      FX.a(strip, [{ transform: "none", easing: "cubic-bezier(.45,.1,.3,1)" }, { transform: `translateY(-${N * 100 + 9}%)`, offset: .84, easing: "ease-out" }, { transform: end }], { duration: 620 });
+    };
     roll(); say();
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
@@ -35,9 +43,9 @@ G({
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); next++; roll();
-      if (next > 25) { // every key comes back, from 1 to 25, and the board is whole again
-        const t = (performance.now() - start) / 1000; hs.textContent = "Done"; SFX.p("schulte.done");
-        count.classList.add("all"); hg.classList.add("full"); ctx.t(() => ctx.done(Math.round(t * 10) / 10), FX.ok() ? 520 : 0);
+      if (next > 25) { // the time is taken now; the wave and the roller only play it out
+        const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1); SFX.p("schulte.done");
+        spin(t); hg.classList.add("full"); ctx.t(() => ctx.done(t), FX.ok() ? 690 : 0);
       } else say();
     };
   }
