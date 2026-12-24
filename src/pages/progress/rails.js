@@ -10,8 +10,8 @@ function skillLead(mine) {
   const n = r => r.s.hist.filter(e => Date.now() - e[0] < 30 * 864e5).length, l = mine.filter(r => r.s).sort((a, b) => n(b) - n(a) || vdLast(b.s) - vdLast(a.s));
   return l.find(r => r.v === "up") || l.find(r => r.v === "down") || l.find(r => r.v === "level") || l[0];
 }
-// All in % of the rail. The band lies in its middle, RAIL_BAND to each side of its notch, on every rail and on the first day too: a gain has as much room to run as a fall. It takes half the rail, so two quiet games are told apart
-const RAIL_BAND = 24, railMid = 50;
+// All in % of the rail. The band lies in its middle, RAIL_BAND to each side of its notch, on every rail and on the first day too: a gain has as much room to run as a fall. It takes about 60 px, so a clear win or fall has as much room as the band itself is wide
+const RAIL_BAND = 19.5, railMid = 50;
 // how far the middle of the last five moved, counted in your normal spread (half the width of the middle half of your usual rounds)
 function railGain(r) { const [lo, hi, mid] = vdBand(r.g, r.test || r.s), d = Math.abs(r.now - mid), w = (hi - lo) / 2; return w ? d / w : d ? 2 : 0; }
 /* inside the band the mark goes by `at` (vdOf): between -1 and 1 it is always short of the band's end. Past it, once the game has clearly moved, it runs on: a step for being clear of the band, and then as far as the scores really moved */
