@@ -1,11 +1,12 @@
 /* ABOUT THIS FILE
    From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt): the solved board stays whole for a moment, then the results page is drawn
    under it and the board (in a second #stage that lies over the first, so it keeps its looks) flies into the dial, stands there as its face and gives way to the score. handOver() returns false when there is no board, or with
-   reduced motion; then the router changes the page as before. Trail's rope is the reward: its board stops
-   half as wide as the screen, right over the headline, stands there for HO_HOLD, and only then the dial draws itself (holdDial()). The round is already saved when it starts, and the keys of the results work from the first moment.
+   reduced motion; then the router changes the page as before. The board is the reward, so it never lands small on an empty page: it stops at about two thirds of the screen's width, right over the headline, while the
+   headline, the picture and the keys come in around it and the score stands above it (HO_HOLD). Then it goes into the dial, the ring draws itself round it, and the score takes its place there (holdDial() keeps the dial waiting).
+   Where a phone is too low for both, the board goes without the score above it. The round is already saved when it starts, and the keys of the results work from the first moment.
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet"].map(b => ":scope>" + b).join(), HO_STAY = 300, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 620;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {
@@ -17,17 +18,36 @@ function handOver(stage, show) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); return; }
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
-      const hold = holds(stage) ? HO_HOLD : 0, s = hold ? Math.min(innerWidth * .52 / board.offsetWidth, dial.offsetHeight * .98 / board.offsetHeight) : dial.offsetWidth * .62 / Math.hypot(board.offsetWidth, board.offsetHeight), there = `translate(${X - x}px,${Y - y}px) scale(${s})`;
+      const go = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = go(X - x, Y - y, dial.offsetWidth * .62 / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
       [...old.children].forEach(e => e !== board && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
-      FX.a(board, [{ transform: "none" }, { transform: there }], { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" });
-      if (hold) { holdDial(dial, hold + 70); FX.a(board, [{ transform: there }, { transform: `translate(${X - x}px,${Y - y}px) scale(${s * .7})` }], { duration: HO_FADE + 60, delay: HO_FLY + hold, easing: "ease-in", fill: "forwards", composite: "replace" }); }
-      const end = FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY + hold, easing: "ease-in", fill: "forwards" }), off = () => old.remove();
+      if (holds(stage)) {
+        const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
+        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
+        FX.a(board, [{ transform: "none" }, { transform: there }], fly);
+        FX.a(board, [{ transform: there }, { transform: face }], { duration: HO_LAND, delay: last, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+        if (tm) scoreOver(old, $("#scoreN", stage), Y1 - k * h / 2 - 10, last);
+        FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: last + HO_LAND - 60, easing: "ease-in", fill: "forwards" });
+        anims.push(FX.a(old, [{ opacity: 1 }, { opacity: 1 }], { duration: last + HO_LAND + 150 }));
+      } else {
+        FX.a(board, [{ transform: "none" }, { transform: face }], fly);
+        anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }));
+      }
+      const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
       end.finished.then(off, off);
     }));
   }, HO_STAY);
   return true;
 }
+// the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands
+function scoreOver(old, num, foot, last) {
+  num.parentNode.getAnimations({ subtree: true }).forEach(a => a.animationName === "hosay" && a.finish()); // the dial brings it in: measured at rest
+  const q = num.getBoundingClientRect(), c = getComputedStyle(num), e = document.createElement("b"); e.textContent = num.textContent;
+  e.style.cssText = `position:fixed;z-index:1;left:0;width:${2 * q.left + q.width}px;top:${q.top}px;text-align:center;white-space:nowrap;color:${c.color === "rgb(255, 255, 255)" ? "var(--ink)" : c.color};font:${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.fontFamily};font-variation-settings:${c.fontVariationSettings};letter-spacing:${c.letterSpacing}`;
+  num.style.visibility = "hidden"; old.append(e); const s = Math.min(1, 34 / parseFloat(c.fontSize)), up = `translateY(${foot - 13 - q.top - q.height / 2}px) scale(${s})`;
+  FX.a(e, [{ opacity: 0, transform: up + " translateY(14px)" }, { opacity: 1, transform: up }], { duration: 180, delay: 130, easing: "ease-out", fill: "both" });
+  FX.a(e, [{ transform: up }, { transform: "none" }], { duration: 200, delay: last + HO_LAND - 90, easing: "cubic-bezier(.3,0,.2,1)", fill: "forwards" });
+}
 // does the board stand a while before the score? (only over the plain dial, not on the page that ends Today's Six)
-const holds = stage => FX.ok() && !!$(".hoold>.trail") && !!$(".scorewrap", stage);
+const holds = stage => FX.ok() && !!$(".hoold", document) && !!$(".scorewrap", stage);
 // everything the dial does comes later by this much
 const holdDial = (dial, ms) => dial.getAnimations({ subtree: true }).forEach(a => a.effect.updateTiming({ delay: (a.effect.getComputedTiming().delay || 0) + ms, fill: "backwards" }));

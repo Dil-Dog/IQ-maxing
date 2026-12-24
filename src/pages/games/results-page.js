@@ -121,7 +121,7 @@ function wireResult(stage, g, score) {
   const six = $("#rsix", stage);
   if (six) { six.onclick = () => go("", six); const h = $("#home", stage); h.textContent = "All games"; h.onclick = () => { location.hash = "games"; }; }
   (nx || six).focus({ preventScroll: true });
-  setTimeout(countUp, holds(stage) ? HO_HOLD : 0, $("#scoreN", stage), score, v => ringScore(g, v)[0]); // after the board has stood there (results-handover.js)
+  if (!holds(stage)) setTimeout(countUp, 0, $("#scoreN", stage), score, v => ringScore(g, v)[0]); // over a finished board the score has been standing there all along (results-handover.js)
 }
 // the focus outline on results is only for people using a real keyboard
 addEventListener("keydown", e => { if (e.key === "Tab") document.documentElement.classList.add("kb"); });
