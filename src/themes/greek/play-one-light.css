@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: the one rule for every game. The scenery behind is painted flat. Whatever you tap or move is a solid thing in one light from the upper left, with one thin line of
-   ink round it (--ol). Black pottery (play-vase.css) is only for words: a question, a rule, a count. Things lie on stone: the walls of Rotation and Matrix are the
-   marble of Cube Fold (--field), and the bed under the keys and boards is one pale stone (--stone) in the terracotta rim. By night the stone is dark (play-materials.css). Listed by play.css, last.
+   ink round it (--ol). The question of Rotation, Cube Fold, Matrix and Ink stands on black vase glaze (play-vase.css), so its shapes pop; the bed under the answers and the boards
+   is one pale stone (--stone) in the terracotta rim. By night the stone is dark (play-materials.css). Listed by play.css, last.
 */
 html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #1F2A36;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #1F2A36}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #0A0806;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #0A0806}
