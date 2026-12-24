@@ -2,12 +2,15 @@
    How-to pictures for the number games: Series, Quick Math, Digit Span, Number Hunt, Sudoku. Part of manual.js.
 */
 Object.assign(HOW_ART, {
-  // the stair of the game: a higher number is a higher step; the last one is the answer
-  series: () => [3, 6, 12, 24, 48].map((n, i) => {
-    const x = 10 + i * 60, h = 80 + i * 45, y = 292 - h, ok = i === 4;
-    return `<rect x="${x}" y="${y}" width="60" height="${h}" class="${ok ? "hf-o" : "hstep"}"/><rect x="${x}" y="${y}" width="60" height="12" class="${ok ? "hstepk" : "hstept"}"/><path d="M${x + .8} ${y}v${h}" class="hseam"/>` + hxT(x + 30, y + 40, n, 27, ok ? "hw" : "hd")
-      + (i ? hxT(x + 1, y - 15, "×2", 17, ok ? "hgt" : "hi") : "");
-  }).join("") + `<rect x="4" y="292" width="312" height="10" rx="3" class="hf-m"/>` + hxTick(306, 34),
+  // the padlock of the game, just opened: the series on its body, the answer on the roller
+  series: () => {
+    const bend = "M88 128V66a40 40 0 0 1 40-40H192a40 40 0 0 1 40 40V104", xs = [59, 109, 172, 248], gap = [0, 84, 137, 210];
+    return `<g fill="none" class="hsh">${[["hbowe", 27], ["hbow1", 24], ["hbow2", 17], ["hbow3", 9]].map(([c, w]) => `<path d="${bend}" class="${c}" stroke-width="${w}"/>`).join("")}</g>` + hxR(218.5, 98, 27, 7, "hbowe", 3)
+      + hxR(69, 120, 38, 14, "hs-d", 3) + hxR(213, 120, 38, 14, "hs-d", 3) + hxR(216, 119, 32, 4, "hg", 2)
+      + `<rect x="14" y="133" width="292" height="178" rx="22" class="hs-d"/><rect x="14" y="127" width="292" height="178" rx="22" class="hlock"/>`
+      + [3, 6, 12, 24].map((n, i) => hxT(xs[i], 187, n, 38, "hw") + (i ? hxT(gap[i], 156, "×2", 16, "hgt") : "")).join("")
+      + hxR(28, 214, 264, 78, "hbg", 10) + hxR(34, 219, 14, 68, "hf-m", 3) + hxR(272, 219, 14, 68, "hf-m", 3) + hxR(52, 217, 216, 72, "hf-o", 6) + hxR(52, 217, 216, 12, "hpane", 6) + hxT(160, 254, 48, 54, "hw") + hxT(80, 254, "×2", 18, "hw") + hxTick(268, 220);
+  },
   math: () => `<rect x="8" y="126" width="304" height="9" rx="4.500" class="hf-m"/>` + hxB(16, 28, 116, 98, 7, 62, { d: 7, r: 12 }) + hxT(160, 77, "×", 36) + hxB(188, 28, 116, 98, 8, 62, { d: 7, r: 12 })
     + hxB(16, 172, 288, 98, "", 0, { k: "o", d: 7, r: 12 }) + hxT(52, 221, "=", 40, "hw") + hxT(160, 221, 56, 62, "hw") + hxTick(302, 174),
   // three flaps, one after the other, then the digits typed back

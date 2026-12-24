@@ -1,0 +1,78 @@
+/* ABOUT THIS FILE
+   Series: the padlock. The question stands inside the shackle, the series is written on the body, your answer turns on the roller.
+   seriesLock() draws it and moves it; series.js decides what it shows. The shackle is a bent steel tube: many thin lines side by side, each with the
+   color of --bow at its place (outer edge first), drawn to the size there is. The numbers get as large as fits: first the letters
+   go narrower, then smaller. Looks: themes/lab/screens/series-lock.css; Greek: themes/greek/play-lock.css.
+*/
+const SLK_KEY = `<form id="ef" class="kform slk-form" autocomplete="off"><input class="ans" id="ea" inputmode="numeric" aria-label="Next number"><div class="kpad" id="ekp"></div><div class="row"><button class="btn pri">Check</button><button type="button" class="btn" id="eh">Hint</button></div></form>`;
+const SLK_HTML = `<div class="slock"><div class="slk-bow"><svg aria-hidden="true"></svg><div class="say" id="ee" aria-live="polite"></div></div>
+  <div class="slk-body"><i class="slk-seat"></i><i class="slk-seat r"></i><div class="slk-nums" id="eq"></div><div class="slk-roll"><i class="slk-grip"><i></i></i><div class="slk-win"></div><i class="slk-grip"><i></i></i></div>${SLK_KEY}</div></div>`;
+const slkNum = x => String(x).replace("-", "−");
+// "#111 0,#fff .4,..." read as a color for any place between 0 and 1
+function slkRamp(text) {
+  const at = text.split(",").map(s => { const [c, p] = s.trim().split(" "); return { p: +p, c: [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) }; });
+  return t => { const k = Math.max(1, at.findIndex(s => s.p >= t)), a = at[k - 1], b = at[k], f = Math.min(1, Math.max(0, (t - a.p) / (b.p - a.p || 1))); return `rgb(${a.c.map((v, i) => Math.round(v + (b.c[i] - v) * f))})`; };
+}
+// the shackle in a space of w by h; the left leg goes deep into the body, the right one ends just under its edge
+function slkBow(lock) {
+  const zone = $(".slk-bow", lock), svg = $("svg", zone), w = zone.clientWidth, all = zone.clientHeight, h = Math.min(all, 180), top = all - h; if (!w || !all) return;
+  const low = h < 84, sw = low ? Math.max(14, h * .26) : Math.min(34, h * .25), up = low ? 9 : Math.min(26, h * .19), s = sw / 2, x = low ? 22 : 26, foot = h + (low ? 5 : 10);
+  const l = x + s, r = w - x - s, y = up + 4 + s, R = Math.min(low ? 30 : 78, h - y - 4), deep = h + 44, color = slkRamp(getComputedStyle(lock).getPropertyValue("--bow"));
+  let tube = "";
+  for (let d = s - .5; d > -s; d -= 1) tube += `<path d="M${l - d} ${deep}V${y + R}A${R + d} ${R + d} 0 0 1 ${l + R} ${y - d}H${r - R}A${R + d} ${R + d} 0 0 1 ${r + d} ${y + R}V${foot}" stroke="${color((s - d) / sw)}"/>`;
+  const e = foot, a = r - s - .8, b = r + s + .8, c = low ? 3 : 5, n = low ? 2.5 : 4; // the free end: round, with the notch the bolt holds
+  svg.setAttribute("viewBox", `0 0 ${w} ${h + 40}`); svg.style.height = h + 40 + "px"; svg.style.top = top + "px";
+  svg.innerHTML = `<defs><clipPath id="slkc"><path d="M-9 -60H${w + 9}V${e - c}H${b}Q${b} ${e} ${b - c} ${e}H${a + c}Q${a} ${e} ${a} ${e - c}V${e - c - 1}q${n} 0 ${n} -${n}t-${n} -${n}V${y + R}H${a - 9}V${deep}H-9Z"/></clipPath><linearGradient id="slkg" x2="0" y2="1"><stop stop-opacity="0"/><stop offset="1" stop-opacity=".34"/></linearGradient></defs>
+    <g class="slk-arm"><g clip-path="url(#slkc)"><g fill="none" stroke-width="1.7">${tube}</g>${[l - s, a].map(v => `<rect x="${v - 1}" y="${h - 11}" width="${sw + 2}" height="${low ? 17 : 22}" fill="url(#slkg)"/>`).join("")}<rect x="${l - s - 1}" y="${h + (low ? 6 : 11)}" width="${sw + 2}" height="50" opacity=".34"/></g></g>`;
+  lock.style.setProperty("--stop", top + "px"); lock.style.setProperty("--slx", x + "px"); lock.style.setProperty("--slw", sw + "px"); lock.style.setProperty("--sup", -up + "px");
+}
+// font width first (--wd), then size (--k), until the text is no wider than room
+function slkFit(el, room, wide = 116, thin = 72) {
+  const put = (wd, k) => { el.style.setProperty("--wd", wd); el.style.setProperty("--k", k); return el.scrollWidth; };
+  let a = thin, b = wide; if (put(b, 1) <= room) return;
+  if (put(a, 1) > room) { put(a, Math.floor(room / el.scrollWidth * 1000) / 1000); return; }
+  while (b - a > 1) { const m = (a + b) / 2; if (put(m, 1) <= room) a = m; else b = m; }
+  put(a, 1);
+}
+function seriesLock(stage) {
+  const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
+  const fitRow = () => { const cs = getComputedStyle(row); slkFit($(".slk-row", row) || row, row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const hop = $(".hop", f), side = hop && hop.textContent ? hop.offsetWidth + 14 : 16; slkFit($("span", f), win.clientWidth - 2 * side, 118, 70); };
+  const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
+  const face = (text, cls, hop = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop">${hop}</em><span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : ""}</span>`; return f; };
+  // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it
+  function turn(f) {
+    const old = win.lastElementChild; win.appendChild(f); fitFace(); if (!old) return;
+    const o = { duration: 260, easing: "cubic-bezier(.25,.9,.35,1)" }, gone = () => { while (win.children.length > 1) win.firstElementChild.remove(); };
+    if (!FX.a(f, [{ transform: "translateY(100%)" }, { transform: "none" }], o)) { gone(); return; }
+    old.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], Object.assign({ fill: "forwards" }, o)).finished.then(gone, gone);
+    $$(".slk-grip>i", lock).forEach(g => FX.a(g, [{ transform: "translateY(0)" }, { transform: "translateY(-25%)" }], o));
+  }
+  // the space for the shackle also grows when the size switch folds away after the first answer
+  const again = () => requestAnimationFrame(fit), sees = new ResizeObserver(again), off = () => sees.disconnect();
+  sees.observe($(".slk-bow", lock)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+  return {
+    fit,
+    deal(shown) {
+      const wasOpen = lock.classList.contains("open"); lock.classList.remove("open", "shut");
+      row.innerHTML = `<div class="slk-row">${shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? '<em class="hop"></em>' : ""}<u>${slkNum(x)}</u></span>`).join("")}</div>`;
+      fit(); if (wasOpen) FX.a(arm(), [{ transform: `translateY(${lock.style.getPropertyValue("--sup")})` }, { transform: "translateY(2px)", offset: .75 }, { transform: "none" }], { duration: 200, easing: "ease-in" });
+      turn(face("?", "ask"));
+    },
+    typed(v) { win.replaceChildren(v ? face(v, "typed") : face("?", "ask")); fitFace(); },
+    // what was done to each number, over the gap; the last step stands on the roller, for it leads to the answer
+    hop(k, text, color, last) {
+      const el = last ? $(".hop", win.lastElementChild) : $$(".hop", row)[k]; if (!el) return; el.textContent = text; el.classList.toggle("ok", color === "ok"); if (last) fitFace();
+      FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 200 });
+    },
+    split() { $$(".n", row).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga")); },
+    pop(k) { const el = $$(".n u", row)[k]; if (el) FX.pop(el, 1.08, 220); },
+    open(ans) {
+      turn(face(slkNum(ans), "ok")); lock.classList.add("open");
+      const up = lock.style.getPropertyValue("--sup"); FX.a(arm(), [{ transform: "none" }, { transform: `translateY(calc(${up}*1.18))`, offset: .55 }, { transform: `translateY(calc(${up}*.94))`, offset: .8 }, { transform: `translateY(${up})` }], { duration: 280, easing: "ease-out" });
+    },
+    rattle() { lock.classList.add("shut"); FX.a(arm(), [[0, 0], [-1.5, -4], [1.5, 0], [-1.5, -3], [1, 0], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px,${y}px)` })), { duration: 280, easing: "linear" }); },
+    show(ans) { turn(face(slkNum(ans), "rvl")); },
+    get face() { return win; }
+  };
+}

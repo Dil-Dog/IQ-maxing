@@ -12,7 +12,7 @@ const QMARK = {
 function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>${text}</span>` : ""; }
 function sayVerdict(el, ok, big, why = "") {
   // the word and reasoning games say "right" with the thing itself, so the strip has one quiet line: a tick and the reason
-  const own = ok && !!el.closest(".ttray,.mxbox,.sebox"), one = own && why && big === "Correct";
+  const own = ok && !!el.closest(".ttray,.mxbox,.slock"), one = own && why && big === "Correct";
   el.className = "say " + (ok ? "ok" : "no") + (one ? " one" : "");
   el.innerHTML = `<b>${QMARK[ok ? "ok" : "no"]}${one ? `<u>${big}. </u>` : big}</b>${why ? `<span>${why}</span>` : ""}`;
   if (ok && !own) FX.lit(el.closest(".plate"));

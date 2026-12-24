@@ -2,15 +2,22 @@
    Big game pictures about numbers and letters (heroArt() in hero-art.js shows them): one function per game, drawn with heroKit (solids.js).
 */
 const HERO_SCENES = {};
-// each next column is taller; the one to work out is the accent
+// the padlock: the series on its body, the answer still to come on the roller, steel shackle shut
 HERO_SCENES.series = () => {
-  const k = heroKit({ yaw: -34, pitch: 40, cx: 100, cy: 156 }), s = 54;
-  [["2", 12], ["4", 30], ["8", 60], ["?", 104]].forEach(([t, h], i) => {
-    const x = (i - 1.2) * (s + 4), last = i === 3;
-    k.shade(hBox(s + 14, s + 14, 8), { x: x + 3, y: -2 }, { lay: 0, soft: 6, dark: .4 });
-    k.block(hBox(s, s, 7), h, last ? "a" : i === 1 ? "g" : "w", { x }, { bevel: 2.2 });
-    k.mark(hWord(t, 38), { x, z: h + .2 }, last || i === 1 ? "l" : "k", { bias: 1 - h * .6 });
-  });
+  const k = heroKit({ yaw: -24, pitch: 52, cx: 132, cy: 130, zoom: .96 }), W = 148, D = 118, H = 34;
+  // a round bar along a line of points, each with the direction that points sideways from it
+  const bar = (r, pts, n = 18) => pts.slice(1).flatMap((q, i) => Array.from({ length: n }, (_, j) => { const at = ([x, y, u, v], t) => [x + u * r * Math.cos(t), y + v * r * Math.cos(t), r * Math.sin(t)], [a, b] = [j, j + 1].map(v => v * 2 * Math.PI / n); return [at(pts[i], b), at(pts[i], a), at(q, a), at(q, b)]; }));
+  const R = 47, bend = Array.from({ length: 25 }, (_, i) => { const t = Math.PI * (1 - i / 24), c = Math.cos(t), v = Math.sin(t); return [c * R, 98 + v * R * .86, c, v]; });
+  k.shade(hBox(W + 10, D + 10, 24), { x: 4, y: -8 }, { lay: 0, soft: 8, dark: .5 });
+  k.shade(hBox(R * 2 + 30, 74, 34), { x: 5, y: 102 }, { lay: 0, soft: 7, dark: .14 });
+  k.sheet(bar(11.5, [[-R, 52, -1, 0], ...bend, [R, 52, 1, 0]]), "w", { z: H / 2 + 2 }, { solid: true, lay: 1, side: -.2 });
+  k.block(hBox(W, D, 20), H, "g", {}, { bevel: 3.5, top: .04 });
+  ["2", "4", "8"].forEach((t, i) => k.mark(hWord(t, 42, 120), { x: (i - 1) * 44, y: 27, z: H + .2 }, "l", { bias: 60 }));
+  // the roller: the upper part of a drum in its slot
+  k.block(hBox(W - 16, 52, 8), .6, "g", { y: -26, z: H }, { bevel: .2, top: -.3, bias: 70 });
+  const r = 27, n = 22, a0 = .32, arc = (x0, x1) => Array.from({ length: n }, (_, i) => { const [a, b] = [i, i + 1].map(v => a0 + v * (Math.PI - 2 * a0) / n), q = (x, t) => [x, -r * Math.cos(t), r * Math.sin(t) - r * Math.sin(a0)]; return [q(x0, a), q(x1, a), q(x1, b), q(x0, b)]; });
+  [[-W / 2 + 12, -W / 2 + 22, "w"], [W / 2 - 22, W / 2 - 12, "w"], [-W / 2 + 25, W / 2 - 25, "a"]].forEach(([x0, x1, m], i) => k.sheet(arc(x0, x1), m, { y: -26, z: H + .6 }, { solid: true, bias: 90 + i }));
+  k.mark(hWord("?", 44), { y: -29, z: H + 17, rx: 6 }, "l", { bias: 140 });
   return k;
 };
 // four keys of a calculator

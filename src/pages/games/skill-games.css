@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Look of Word Logic, Rotation, Cube Fold, Symbol Code and Series hints, and the Series number row staying on one line.
+   Look of Word Logic, Rotation, Cube Fold, Symbol Code and Series hints.
 */
 /* ---------- new skills: verbal + spatial ---------- */
 :root{--verbal:#C2410C;--spatial:#57575F}
@@ -94,4 +94,3 @@
 .fold3d .cf{stroke-width:1.4}
 .fold3d .cf.bk{fill:var(--line)}
 .fold3d .shade{fill:#000;pointer-events:none}
-/* v165 Series: the number row never wraps onto a second line; series-fit.js shrinks the tiles instead */

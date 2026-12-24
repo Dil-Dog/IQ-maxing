@@ -34,9 +34,10 @@ html[data-skin="greek"] .mex .hframe{fill:#8F8571}html[data-skin="greek"] .mex .
 .mex .hdisc{fill:#DCDCE3}html[data-skin="greek"] .mex .hdisc{fill:#E3DBC9}
 .mex .hring .tk{fill:none;stroke:#8E8E9A;stroke-width:.7}.mex .hring .tk.b{stroke:#4E4E59;stroke-width:.9}.mex .hring .tk.a{stroke:#17171B;stroke-width:1.7}
 html[data-skin="greek"] .mex .hturn .hf-d{fill:var(--w1)}
-/* Series: the stair; Word Logic: the steel link */
-.mex .hstep{fill:url(#hx-s)}.mex .hstept{fill:#FFF}.mex .hstepk{fill:#4FD193}.mex .hseam{fill:none;stroke:#7D7D89;stroke-width:1.6}html[data-skin="greek"] .mex .hstepk{fill:#8BD07A}
-.h1-s{stop-color:#ECECF0}.h2-s{stop-color:#B4B4C0}html[data-skin="greek"] .h1-s{stop-color:#F0EADD}html[data-skin="greek"] .h2-s{stop-color:#D6CDBB}
+/* Series: the padlock; Word Logic: the steel link */
+.mex .hbowe{stroke:#33333C;fill:none}.mex rect.hbowe{fill:#33333C;stroke:none}.mex .hbow1{stroke:#8E8E9A}.mex .hbow2{stroke:#D3D3DB}.mex .hbow3{stroke:#FFF}.mex .hlock{fill:url(#hx-s);stroke:#777783;stroke-width:1.2}
+.h1-s{stop-color:#5A5A66}.h2-s{stop-color:#33333C}
+html[data-skin="greek"] .mex .hbowe{stroke:#4A3216}html[data-skin="greek"] .mex rect.hbowe{fill:#4A3216}html[data-skin="greek"] .mex .hbow1{stroke:#93692F}html[data-skin="greek"] .mex .hbow2{stroke:#C99C5C}html[data-skin="greek"] .mex .hbow3{stroke:#E9C98E}html[data-skin="greek"] .mex .hlock{stroke:#B4884C;stroke-width:2.500}html[data-skin="greek"] :is(.h1-s,.h2-s){stop-color:#46321C}
 .mex .hlink{fill:url(#hx-k);stroke:#4A4A55;stroke-width:1}.h1-k{stop-color:#D6D6DE}.h2-k{stop-color:#7C7C89}.mex .hlpin{fill:#34343C;stroke:#EDEDF1;stroke-width:1}
 html[data-skin="greek"] .mex .hlink{stroke:#6E4C1E}html[data-skin="greek"] .h1-k{stop-color:#E0B878}html[data-skin="greek"] .h2-k{stop-color:#93692F}
 /* Cube Fold */

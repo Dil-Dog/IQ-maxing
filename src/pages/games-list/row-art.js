@@ -5,7 +5,7 @@
      rowArt(id)   the empty place; it fills itself
 */
 // where the thing itself stands in its picture (left, top, width, height), so a row shows all of it. The two chess pieces keep a piece of their board
-const ROW_CUT = { mate: [27, 4, 200, 194], coach: [27, 12, 196, 190], trail: [1, 8, 294, 203], crowns: [-1, 30, 274, 186], sudoku: [14, 19, 261, 191], matrix: [3, 24, 275, 194], series: [2, 18, 232, 191],
+const ROW_CUT = { mate: [27, 4, 200, 194], coach: [27, 12, 196, 190], trail: [1, 8, 294, 203], crowns: [-1, 30, 274, 186], sudoku: [14, 19, 261, 191], matrix: [3, 24, 275, 194], series: [32, 4, 196, 194],
   anagram: [17, 10, 244, 177], nback: [43, -11, 181, 198], sequence: [-3, 12, 269, 202], span: [1, 40, 272, 180], pairs: [12, 14, 288, 193], math: [19, 11, 265, 203], stroop: [54, 11, 184, 190],
   schulte: [-1, -18, 299, 225], verbal: [5, 14, 261, 174], rotate: [38, -16, 193, 214], fold: [41, -30, 225, 234], coding: [-6, 22, 299, 178] };
 const rowArt = id => `<span class="gart" data-art="${id}" aria-hidden="true"></span>`;
