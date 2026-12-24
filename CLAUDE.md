@@ -87,6 +87,14 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `review-graph.js` (who was better), `lessons/lesson-frame.js` (name, step bar and keys around every lesson step).
   Dylan's own picks, keep them: the round color dial, the Colosseum, green Greek Today tiles (the bright green), time-of-day Greek skies,
   green hills on Greek Trials, the coach's old helmet, a Mirror with no face, the chess advantage bar beside the board in both looks, the home key red on Today
+- v183, second round (ten review loops): every skill has its own stage in `themes/lab/screens/` (`dark-room.css` memory, `studio.css` Rotation and Cube Fold,
+  `type-tray.css` words, `machine-body.css` speed, `logic-stage.css` boards; Greek: `play-vase.css`, `play-stages.css`, `play-wax.css`, `play-pads.css`).
+  Shared: `materials.css` and `key-depth.css` (keys and light), `say-strip.css` and `quiet-verdict.css` (what the game says after an answer),
+  `answer-shown.css` and `shape-shown.css` (solid green only when earned, a shown answer is outlined), `round-lamps.js` (one lamp a question).
+  Screens: `skill-lanes.js` (Progress rows), `round-trace.js` (skill page lines), `row-art.js` (a row's drawing, filled in after opening), `results-dial.js` and
+  `results-strip.js` (results), `stair-art.js` (Trials), `podium-art.js` and `next-step.js` (Leaderboard), `trail-board.js`, `region-slabs.js` (Crowns),
+  `series-fit.js` (Series: a higher number is a higher step), `turned-pieces.js` (solid chess pieces, render tool in `src/assets/chess/make/`).
+  **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
