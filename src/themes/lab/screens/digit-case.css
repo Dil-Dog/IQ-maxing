@@ -1,11 +1,9 @@
 /* ABOUT THIS FILE
    Digit Span on a phone, Lab: the body the digits live in, a board like the ones in a station. One graphite case fills the stage: in its top edge what to do and a lamp for each
-   digit that has shown, in the middle a dark window with the flap on its axle, along its foot the stairs of lengths (digit-stairs.css). On your turn the case is only as tall as
-   the row you fill, and the keys lie under it. After an answer the keys leave and the case has the whole stage again. Greek has its painted scene for a body. Listed by digit-flap.css.
+   digit that has shown, in the middle a dark window with the flap on its axle, It is always the same size, so nothing jumps from one digit to the next; under it
+   the keys and the stairs of lengths (digit-stairs.css) take turns. Greek has its painted scene for a body. Listed by digit-flap.css.
 */
 @media (max-width:699px){
-/* the keys have left: the case has the whole stage */
-html.lay-d:not([data-x]) #stage#stage#stage#stage:is(.dstold,.dsup)>.kform[hidden]{display:none!important}
 /* ---- the case ---- */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig){--sph:58px;position:relative;overflow:visible;width:auto;align-self:stretch;margin:2px -8px 10px;border-radius:18px;background:linear-gradient(#4A4A55,#30303A 26px,#26262D)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 1.5px 0 0 rgba(255,255,255,.1),inset -1.5px 0 0 rgba(255,255,255,.1),0 10px 0 #16161B,0 11px 0 #000!important}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.qbox:has(>.dig)>.say{flex:0 0 var(--sph);height:var(--sph);margin:0;padding:0 18px!important}
