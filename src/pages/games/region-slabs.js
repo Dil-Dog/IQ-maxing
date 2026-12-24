@@ -2,7 +2,7 @@
    The board of Crowns: every color region is one raised slab of enamel in a dark tray. regionSlabs() walks round each region, pulls
    its outline in a little (so a groove is left between two slabs), rounds the corners and draws it: its shadow, the lower lip, and in one group (.stop, which
    sinks into the tray when the board is solved) the edge that catches the light, the face, its deeper color and a flash of light for that moment, a soft sheen and the engraved cells. clashRing() draws the
-   same kind of outline, in red, round the cells two clashing crowns share, one for every broken rule. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
+   same kind of outline, white with a red edge, round the cells two clashing crowns share, one for every broken rule, and a shade over all other cells. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
 */
 // the outline of all cells whose reg is g: IX and IY = how far it stays inside them (sideways, up and down), R = its corners
 function cellOutline(n, reg, g, IX, IY, R) {
@@ -23,13 +23,14 @@ function cellOutline(n, reg, g, IX, IY, R) {
   }
 }
 // rings = [rule, shared][]: rule 0 to 3 as in CROWN_RULES, shared(i) = true for the cells to go round. Where two strips cross they run into each other
-// as one: all light edges lie under all red. Two crowns that touch are tied by a short bar, and when nothing else is wrong each stands in a ring
+// as one: all red edges lie under all white. Two crowns that touch are tied by a short bar, and when nothing else is wrong each stands in a ring
 function clashRing(n, rings) {
   const d = rings.map(([k, shared]) => {
     const on = Array.from({ length: n * n }, (_, i) => shared(i) ? 1 : 0), tie = k === 3 ? on.flatMap((v, i) => v ? [`${i % n * 100 + 50} ${Math.floor(i / n) * 100 + 62}`] : []) : [];
     return (tie.length && rings.length > 1 ? "" : cellOutline(n, on, 1, 2, 2, 16)) + (tie.length ? `M${tie.join("L")}` : "");
   }).join("");
-  return d && ["halo", "strip"].map(c => `<path class="${c}" d="${d}"/>`).join("");
+  const rest = Array.from({ length: n * n }, (_, i) => rings.some(([, shared]) => shared(i)) ? 1 : 0);
+  return d && `<path class="shade" d="${cellOutline(n, rest, 0, 0, 0, 0)}"/>` + ["halo", "strip"].map(c => `<path class="${c}" d="${d}"/>`).join("");
 }
 // n = cells per side, reg = the region of every cell, color(g) = its css color, var(--rg0) to 7
 function regionSlabs(n, reg, color) {

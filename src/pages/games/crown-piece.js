@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
-   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on three velvet steps beside the words (crownStep(), tall phones)
+   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on two velvet steps under the words (crownStep(), tall phones)
    or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns turn to gold and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each with a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
@@ -12,12 +12,14 @@ const crownCasts = () => `;--crown-s:url("${CROWN_PICS.silver}");--crown-gold:ur
 const crownArt = () => `<svg viewBox="0 0 240 218"><image href="${CROWN_PICS[document.documentElement.dataset.skin === "greek" ? "marble" : "silver"]}" width="240" height="218"/></svg>`;
 // a tall phone has room for the stand
 const crownStand = matchMedia("(max-width:699px) and (min-height:780px)");
-// the velvet stand with n crowns on three steps, the smallest row at the top (it is emptied first); the function it gives back says how many still stand there.
+// the velvet stand with n crowns on two steps, the back row is emptied first; the function it gives back says how many still stand there. .crprize: the gold crown that
+// stands there alone once the board is solved.
 // --t: the step (0 = the front one), --x: how many places from the middle, --w: how many crowns wide a step is
-const CROWN_STEPS = { 6: [1, 2, 3], 7: [1, 2, 4], 8: [1, 3, 4] };
+// back row, front row; the crowns of the back row look out between those in front
+const CROWN_STEPS = { 6: [2, 4], 7: [3, 4], 8: [2, 6] };
 function crownStep(line, n) {
-  const el = document.createElement("div"), rows = CROWN_STEPS[n]; el.className = "crstand"; el.dataset.n = n; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = rows.map((w, r) => `<s style="--t:${2 - r};--w:${w}"></s>`).join("") + rows.map((w, r) => Array.from({ length: w }, (_, k) => `<i style="--t:${2 - r};--x:${k - (w - 1) / 2}">${CROWN}</i>`).join("")).join(""); line.append(el);
+  const el = document.createElement("div"), rows = CROWN_STEPS[n], far = rows[0] === 2 ? [2, 1] : [1, 1]; el.className = "crstand"; el.dataset.n = n; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = rows.map((w, r) => `<s style="--t:${1 - r};--w:${(w - 1) * far[r] + 1}"></s>`).join("") + rows.map((w, r) => Array.from({ length: w }, (_, k) => `<i style="--t:${1 - r};--x:${(k - (w - 1) / 2) * far[r]}">${CROWN}</i>`).join("")).join("") + `<u class="crprize"></u>`; line.append(el);
   const all = $$("i", el); return left => all.forEach((i, k) => i.className = k < n - left ? "out" : "");
 }
 // the crown in this cell comes from the step it stood on
@@ -38,13 +40,14 @@ function crownsSink(cb, n, reg) {
     run(c, [{ transform: "none" }, { transform: "translateY(-20%) scale(1.22)", offset: .4 }, { transform: "translateY(9%) scale(.98)", offset: .78 }, { transform: "translateY(5.5%)" }], t, 240);
     run(slab, [{ transform: "none" }, { transform: "none", offset: .4 }, { transform: "translateY(9px)", offset: .78 }, { transform: "translateY(6px)" }], t, 240);
     run($(".sdeep", slab), [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], t, 240);
-    run($(".sflash", slab), [{ opacity: 0 }, { opacity: .85, offset: .3 }, { opacity: 0 }], t, 300);
+    run($(".sflash", slab), [{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 0 }], t, 300);
     run($(".crgold", c), [{ opacity: 0 }, { opacity: 0, offset: .15 }, { opacity: 1, offset: .45 }, { opacity: 1 }], t, 240);
     const g = document.createElement("span"); g.className = "crglint"; g.innerHTML = "<i></i>"; $(".cast", c).append(g);
     run(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], t, 240).finished.then(() => g.remove(), () => g.remove());
   });
 }
-// k = the broken rules, 0 to 3 as in CROWN_RULES: one is told in full, two are both named, each on its own line
-const crownWhy = k => k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : k.length > 2 ? `${k.length} rules broken` : k.map((x, i) => `<span>${[["Same row", "Same column", "Same region"], ["", "same column", "same region", "touching"]][i][x]}${i ? "" : ","}</span>`).join(" ");
+// k = the broken rules, 0 to 3 as in CROWN_RULES: always one short line, two rules are both named
+const crownWhy = k => k.length < 2 ? ["Two in one row", "Two in one column", "Two in one region", "Two crowns touch"][k[0]] || "" : k.length > 2 ? `${k.length} rules broken`
+  : k.includes(3) ? `${["Row", "Column", "Region"][k[0]]}, touching` : `${["Row", "Column"][k[0]]} and ${["", "column", "region"][k[1]]}`;
 const CROWN_RULES = [["row", "", "000111000"], ["column", "One crown per", "010010010"], ["region", "", "110010011"], ["apart", "Keep", "222212222"]].map(([t, lead, map]) =>
   `<svg class="crmap" viewBox="0 0 34 34" aria-hidden="true">${[...map].map((v, i) => `<rect class="${["", "is", "un"][v]}" x="${i % 3 * 12}" y="${Math.floor(i / 3) * 12}" width="10" height="10" rx="2.5"/>`).join("")}</svg><u>${lead}</u><small>${t}</small>`);
