@@ -17,7 +17,7 @@
       if (held) { G0.moves.pop(); G0.takebacks++; if (G0.clock && G0.moves.length) G0.clock[you] = Math.max(1000, G0.clock[you] - G0.clock.inc); }
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
-      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
+      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, named = [], fell = null, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
@@ -29,7 +29,7 @@
         <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); };
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = ccNamedWords(h); act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); co.classList.toggle("short", txt.textContent.length <= 90); $$(".ccring", bd).forEach(x => x.remove()); ccNamedRings(bd, named = ccNamedIn(txt.textContent), true); }; // the squares he names are ringed on the board while his words stand
       const hist = () => fens.slice(0, -1);
       // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
       const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
@@ -42,8 +42,9 @@
         // on the bot's turn a selected piece shows its pre-move squares instead
         const targets = !sel ? [] : turn() === you ? game.moves({ square: sel, verbose: true }) : ccPreDests(game, sel).map(to => ({ to }));
         const chk = game.in_check() ? kingSq(turn()) : null;
+        // the king who lost lies down: mated, resigned or out of time (fell: his color)
         let mated = null, mDelay = null;
-        if (chk && game.in_checkmate()) { mated = chk; const fen = game.fen(); if (bd.dataset.mated !== fen) { bd.dataset.mated = fen; bd.dataset.matedAt = Date.now(); } const el = Date.now() - +bd.dataset.matedAt; if (el < 940) mDelay = 240 - el; }
+        if (fell || chk && game.in_checkmate()) { mated = fell ? kingSq(fell) : chk; const fen = game.fen(); if (bd.dataset.mated !== fen) { bd.dataset.mated = fen; bd.dataset.matedAt = Date.now(); } const el = Date.now() - +bd.dataset.matedAt; if (el < 940) mDelay = 240 - el; }
         for (let ri = 0; ri < 8; ri++) for (let fi = 0; fi < 8; fi++) {
           const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi, sq = "abcdefgh"[f] + (8 - r), p = b[r][f];
           const t = targets.find(m => m.to === sq);
@@ -52,9 +53,9 @@
           const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
         }
-        bd.innerHTML = html; ccArrows(bd, arrows, flip);
+        bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game), flip); ccNamedRings(bd, named); caps();
         if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game); }
-        caps(); moveList(); clocks(); turnTag();
+        moveList(); clocks(); turnTag();
       }
       function caps() {
         const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, have = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
@@ -63,7 +64,7 @@
         const m = ccMat(game), diff = m.w - m.b;
         const show = (c, el) => { // the pieces this player took, in two rows: the big ones, then the pawns. None yet: which side this is
           const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, rows = ["qrbn", "p"].map(k => lostBy(o, k)).filter(r => r.length);
-          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
+          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i data-p="${o + t}"${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
         };
         show(you, "#capM"); show(them, "#capT");
       }
@@ -73,7 +74,7 @@
         const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !h.length); el.scrollLeft = el.scrollWidth; el.scrollTop = el.scrollHeight;
       }
       // whose move it is, said beside that player (with a clock, the running clock says it)
-      function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? "Your move" : ""; $("#trT", stage).textContent = t === them ? "Thinking" : ""; }
+      function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? game.in_check() ? "You're in check" : "Your move" : ""; $("#trM", stage).classList.toggle("chk", t === you && game.in_check()); $("#trT", stage).textContent = t === them ? "Thinking" : ""; }
       function clocks() {
         if (!live() || !$("#clkT", stage) || window.__ccPlay !== G0) return;
         if (!clockOn) { $("#clkT", stage).hidden = $("#clkM", stage).hidden = true; return; }
@@ -135,7 +136,7 @@
       bd.onclick = e => {
         if (over) return;
         const el = e.target.closest("[data-sq]"); if (!el) return;
-        if (turn() !== you) { if (!holding) preTap(el.dataset.sq); return; }
+        if (turn() !== you) { if (holding) ccPlayOut(bd, arrows[0].f, arrows[0].t); else preTap(el.dataset.sq); return; }
         if (locked) return;
         const sq = ccCastle(game, sel, el.dataset.sq), p = game.get(sq);
         if (sel) {
@@ -184,7 +185,7 @@
                 if (moved()) return;
                 pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
-                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
+                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true); ccPlayOut(bd, arrows[0].f, arrows[0].t);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];

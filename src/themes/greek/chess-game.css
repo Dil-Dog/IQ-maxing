@@ -1,13 +1,13 @@
 /* ABOUT THIS FILE
-   Greek theme: a Chess Coach game. Hint and Undo are marble keys, Draw and Resign the same keys in gray stone, and the game ends on a
+   Greek theme: a Chess Coach game. The four keys are marble, and the game ends on a
    slate slab under the board. The materials are play-materials.css's, the layout is themes/lab/screens/chess-over.css. Listed by chess.css.
 */
 html[data-skin]:not(#x) .cc-play .ccbtns{padding-bottom:5px;box-sizing:border-box}
-html[data-skin]:not(#x) .cc-play .ccib:is([data-a="hint"],[data-a="back"]){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--key-ink)!important;border:0!important}
-html[data-skin]:not(#x) .cc-play .ccib:is([data-a="draw"],[data-a="resign"]):not(.arm){background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;border:0!important;color:var(--key-ink)!important}
+html[data-skin]:not(#x) .cc-play .ccib:not(.arm){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--key-ink)!important;border:0!important}
 html[data-skin]:not(#x) .cc-play .ccib[data-a]:active{transform:translateY(3px)}
 html[data-skin]:not(#x) .ccover .panel.result{--ink:var(--tile-ink);--muted:var(--tile-muted);--bad:#FF9A98;--good:#7BE0A6;color:var(--ink);border:0!important;border-radius:12px!important;background:var(--disp-bg)!important;box-shadow:var(--disp-sh),0 0 0 8px var(--bg)!important}
 html[data-skin]:not(#x) .ccover :is(.ccbig,.ccdelta b){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal;font-weight:800;letter-spacing:0;color:var(--ink)}
 html[data-skin]:not(#x) .ccover .row .btn{border:0!important;border-radius:12px!important;background:var(--tool-bg)!important;box-shadow:var(--tool-sh)!important;color:var(--stone-ink)!important;font-size:16px}
 html[data-skin][data-theme="dark"]:not(#x) .ccover .row .btn{color:#F2EDE2!important}
 html[data-skin]:not(#x) .ccover .row .btn.pri{background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;color:#fff!important}
+html[data-skin]:not(#x) .cc-play .ccmoves .now{color:var(--ink);font-weight:800;border-bottom:2px solid var(--red)}
