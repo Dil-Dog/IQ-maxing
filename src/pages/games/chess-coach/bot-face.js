@@ -88,7 +88,7 @@ function ccBotFace(b, big) {
   const L = ccFaceLook(b), G = ccFaceShape(L), grad = (k, stops, x = "0", y = "1") => `<linearGradient id="${id}${k}" x1="0" y1="0" x2="${x}" y2="${y}">${stops.map(([o, c]) => `<stop offset="${o}" style="stop-color:var(--${c})"/>`).join("")}</linearGradient>`;
   const hair = ccFaceHair(L, G, id), dark = { "#25252B": 1, "#402E24": 1 }[L.hairC] ? " hd" : L.age === 2 ? " hg" : "";
   const turn = s => `<g transform="rotate(${L.tilt} 32 ${G.B})">${s}</g>`;
-  const near = big ? "<g>" : `<g transform="translate(${L.at} 0) translate(32 58) scale(${L.near}) translate(-32 -58)">`; // closer portraits grow upward from the chest
+  const near = big ? "<g>" : `<g transform="translate(${L.at} ${+(Math.max(0, L.near - 1) * 24).toFixed(1)}) translate(32 58) scale(${L.near}) translate(-32 -58)">`; // closer portraits grow from the chest, set lower so the crown stays in the disc
   return `<svg class="bface${dark} d${L.disc}" viewBox="3 2 58 58" style="${ccFaceTones(L)}"><defs><clipPath id="${id}"><circle cx="32" cy="31" r="29"/></clipPath><clipPath id="${id}k"><path d="${G.head}"/></clipPath>`
     + ccFaceDisc(id) + grad("f", [[0, "c0"], [.45, "c0"], [1, "c1"]], ".7")
     + `<radialGradient id="${id}o" cx=".36" cy=".24" r=".8"><stop offset="0" style="stop-color:var(--h0)"/><stop offset=".38" style="stop-color:var(--h1)"/><stop offset=".95" style="stop-color:var(--h2)"/></radialGradient><linearGradient id="${id}b"><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>`
