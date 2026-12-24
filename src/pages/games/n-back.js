@@ -31,8 +31,6 @@ G({
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
     // the last moment of a turn: the board in front goes into the stack behind and every board there steps back one place. They are all dark and all alike: they show that
     // time passes, never where a square was
-    const back = $$(".nbback", stage), slide = () => back.forEach((p, k) => { if (!p.offsetWidth) return; const own = N - k, w = p.offsetWidth, st = (-12 - p.offsetTop) / own;
-      FX.a(p, [{ transform: `translateY(${st}px) scaleX(${((w + 26) / w).toFixed(4)})` }, { transform: `translateY(${own === 1 ? -9 : -4}px)`, offset: 0.62 }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.3,.7,.4,1)" }); });
     function score() {
       missedLast = false;
       if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) fa++; else cr++; }
@@ -47,7 +45,6 @@ G({
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> · level ${N}`;
       cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
       ctx.t(() => cells.forEach(c => c.classList.remove("lit")), 500);
-      if (i < T - 1) ctx.t(slide, 2680);
       ctx.t(trial, 3000);
     }
     // the app went to the background: squares went by unseen, so this round starts over
