@@ -1,51 +1,51 @@
 /* ABOUT THIS FILE
-   Number Hunt: a board with 25 raised keys, bright and with a side wall you can see: they are what you search. The number you find turns green and
-   sinks straight down until it is level with the floor of its well, with a click, and goes gray there: its number can still be read, quieter than any key. A wrong key turns red and springs back.
-   At the end all keys spring up again in green, in one wave from 1 to 25.
-   button = the well; button::before = the key (--tk-*); button::after = the shade of the well's rim on a key that is sinking. Both looks; Greek's colors: themes/greek/play-sheet.css. The counter: number-roller.css.
+   Number Hunt: a board with 25 raised keys, bright and with a side wall you can see: they are what you search. The number you find turns green and drops
+   through its slot; what is left is a quiet opening with the floor below, a shade darker than the board, so the white keys that remain stand out more with every tap. A wrong key turns red and springs back.
+   At the end the floor closes: a green slab comes up in every slot, in one wave from the last key outward, until all of it is one level floor.
+   button = the slot; button::before = the key (--tk-*), at the end the slab; button::after = the shade of the slot's rim on the key that falls. Both looks; Greek's colors: themes/greek/play-sheet.css. The counter: number-roller.css.
 */
-.hsheet{--sh-bg:linear-gradient(#ABABB7,#B4B4BF);--sh-sh:inset 0 5px 5px -3px rgba(23,23,40,.4),0 5px 0 #7E7E8B,0 6px 0 #5E5E69,0 14px 16px -4px rgba(23,23,40,.32);--sh-well:linear-gradient(#C4C4CE,#D3D3DB);--sh-in:inset 0 3px 5px rgba(23,23,40,.36),inset 0 0 0 1px rgba(23,23,40,.1),0 1px 0 rgba(255,255,255,.45);--sh-num:#62626E;
+.hsheet{--sh-bg:linear-gradient(#ABABB7,#B4B4BF);--sh-sh:inset 0 5px 5px -3px rgba(23,23,40,.4),0 5px 0 #7E7E8B,0 6px 0 #5E5E69,0 14px 16px -4px rgba(23,23,40,.32);--sh-well:linear-gradient(#8A8A96,#9999A5 60%);--sh-in:inset 0 9px 7px -4px rgba(23,23,40,.5),inset 0 0 0 1px rgba(23,23,40,.12),0 1px 0 rgba(255,255,255,.5);
 --tk-face:linear-gradient(#FFF,#F6F6F9);--tk-hi:#FFF;--tk-side:#7C7C89;--tk-foot:#4E4E59;--tk-cast:rgba(23,23,40,.34);--tk-ink:#17171B;--tk-ok:#11804B;--tk-oks:#0A5230;--sg0:7px;--tk-h:4px;
 box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:var(--sg0);padding:10px 10px 12px;border-radius:0 0 14px 14px;background:var(--sh-bg);box-shadow:var(--sh-sh)}
-html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--sh-bg:linear-gradient(#32323A,#383841);--sh-sh:inset 0 5px 5px -3px rgba(0,0,0,.7),0 5px 0 #3B3B44,0 6px 0 #000;--sh-well:linear-gradient(#1D1D22,#26262D);--sh-in:inset 0 3px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12);--sh-num:#8A8A96;--tk-face:linear-gradient(#8A8A97,#7A7A87);--tk-hi:rgba(255,255,255,.75);--tk-side:#4A4A55;--tk-foot:#050507;--tk-cast:rgba(0,0,0,.55);--tk-ink:#FFF}
-/* the well */
+html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--sh-bg:linear-gradient(#32323A,#383841);--sh-sh:inset 0 5px 5px -3px rgba(0,0,0,.7),0 5px 0 #3B3B44,0 6px 0 #000;--sh-well:linear-gradient(#141418,#1C1C21);--sh-in:inset 0 9px 7px -4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.14);--tk-face:linear-gradient(#8A8A97,#7A7A87);--tk-hi:rgba(255,255,255,.75);--tk-side:#4A4A55;--tk-foot:#050507;--tk-cast:rgba(0,0,0,.55);--tk-ink:#FFF}
+/* the slot */
 .hsheet button{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;cursor:pointer;border-radius:9px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-font:800 min(34px,8.7vw)/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;color:var(--sh-num)}
+font:800 min(34px,8.7vw)/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}
 .hsheet button.done{cursor:default;overflow:hidden;background:var(--sh-well);box-shadow:var(--sh-in)}.hsheet button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.hsheet button:not(.done)>span{opacity:0}
+.hsheet button>span{opacity:0}
 /* the key: a closed cap, its side wall, and the shadow where it stands */
 .hsheet button::before{content:attr(data-n);content:attr(data-n)/"";position:absolute;inset:0 0 var(--tk-h);z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:9px;color:var(--tk-ink);background:var(--tk-face);
 box-shadow:inset 0 1.5px 0 var(--tk-hi),0 calc(var(--tk-h) - 1px) 0 var(--tk-side),0 var(--tk-h) 0 var(--tk-foot),0 calc(var(--tk-h) + 2px) 4px var(--tk-cast)}
 .hsheet button:not(.done):active::before{transform:translateY(3px);box-shadow:inset 0 1.5px 0 var(--tk-hi),0 1px 0 var(--tk-foot)}
-/* found: the key is down, and gray like the floor. On its way it is green, and the rim throws its shade on it */
+/* found: the key falls, green, and the rim throws its shade on it */
 .hsheet button.done::before{opacity:0;color:#FFF;--tk-hi:rgba(255,255,255,.35);--tk-side:var(--tk-oks);--tk-foot:var(--tk-oks);--tk-cast:transparent;inset:0;background:var(--tk-ok)}
 .hsheet button.done::after{content:"";position:absolute;inset:0;border-radius:9px;z-index:2;box-shadow:inset 0 5px 6px rgba(4,30,18,.6),inset 0 0 0 1.5px rgba(4,30,18,.35);opacity:0}
 /* the wrong one: it stays on the board, red, with a cross */
 .hsheet button.bad::before{--tk-hi:rgba(255,255,255,.35);--tk-side:#7A1015;--tk-foot:#4F080C;color:#FFF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") 50% 8px/12px no-repeat,linear-gradient(#C4232A 0 0)}
 /* the number shown after three wrong taps */
 .hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 calc(var(--tk-h) - 1px) 0 var(--tk-side),0 var(--tk-h) 0 var(--tk-foot)}
-/* all found */
-.hsheet.full button::before{opacity:1;inset:0 0 var(--tk-h)}
+/* all found: the slabs of the floor, level and side by side. They fill the gaps between the slots too */
+.hsheet.full button.done{overflow:visible}.hsheet.full button.done::before{opacity:1;inset:calc(var(--sg0)/-2);border-radius:0;box-shadow:inset 0 0 0 .5px rgba(4,30,18,.55),inset 0 1.5px 0 rgba(255,255,255,.22)}
 @media (max-width:699px){.hsheet{flex:1 1 0;min-height:0;align-self:stretch;margin:0 -4px -6px}}
 @media (max-width:699px) and (max-height:740px){.hsheet{--sg0:6px;padding:8px 8px 9px}.hsheet button{font-size:30px}}
 @media (max-width:699px) and (max-height:620px){.hsheet{margin-bottom:0;--tk-h:3px}}
 @media (min-width:700px){.hsheet{align-self:center;width:min(100%,420px);aspect-ratio:1;max-height:calc(100dvh - 330px);margin:0 auto}}
 @media (prefers-reduced-motion:no-preference){
-.hsheet button.done::before{animation:hs-sink .36s linear}
-.hsheet button.done::after{animation:hs-rim .36s linear}
+.hsheet button.done::before{animation:hs-drop .3s linear}
+.hsheet:not(.full) button.done::after{animation:hs-rim .3s linear}
 .hsheet button.bad::before{animation:hs-stay .36s ease-out}
 .hsheet button.want::before{animation:hs-want .8s ease-out}
-.hsheet.full button::before{animation:hs-back .27s calc(var(--k)*16ms) linear both}.hsheet.full button{overflow:visible}
-.hsheet.full button[data-n="25"]::before{animation:hs-hold .4s linear,hs-back .27s .4s linear forwards}
+.hsheet.full button.done::before{animation:hs-rise .26s calc(170ms + var(--w)*40ms) linear both}
+.hsheet.full button.done::after{inset:calc(var(--sg0)/-2);border-radius:0;box-shadow:none;background:#7CF0B5;animation:hs-crest .26s calc(170ms + var(--w)*40ms) linear}
 }
+/* the crest of the wave is a light over the slab (hs-crest) */
 /* on its way into the result (results-handover.js) the board stays as it is: moving it to another parent would play all this again */
 .hoold .hsheet.full button.done[data-n]::before{animation:none;opacity:1}.hoold .hsheet button.done::after{animation:none}
-/* down in 90 ms, below the rim: smaller, so you see the well around it; it hits the floor, comes back a hair (the click) and is green until 230, then the gray of the floor */
-@keyframes hs-sink{0%{opacity:1;transform:translateY(-4px)}25%{opacity:1;transform:translateY(2px) scale(.86)}36%{transform:scale(.92)}46%{transform:scale(.89)}64%{opacity:1;transform:scale(.89)}100%{opacity:0;transform:scale(.89)}}
-@keyframes hs-rim{0%,10%{opacity:0}28%,64%{opacity:1}100%{opacity:0}}
+/* bright and in full size for 60 ms, then it falls away from you: smaller and smaller, into the dark under the rim */
+@keyframes hs-drop{0%{opacity:1;transform:translateY(-3px)}20%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}78%{opacity:1;transform:scale(.62)}100%{opacity:0;transform:scale(.5)}}
+@keyframes hs-rim{0%,22%{opacity:0}50%{opacity:1}100%{opacity:1}}
 @keyframes hs-stay{0%{transform:scale(.93)}30%{transform:scale(1.03) rotate(-3deg)}55%{transform:rotate(2.5deg)}78%{transform:rotate(-1.2deg)}100%{transform:none}}
 @keyframes hs-want{0%,45%{transform:scale(1.02)}100%{transform:none}}
-/* 25 goes down like the others and waits there, green, for its turn */
-@keyframes hs-hold{0%{transform:translateY(-4px)}22%{transform:translateY(2px) scale(.86)}32%{transform:scale(.92)}42%,100%{transform:scale(.89)}}
-/* the wave: out of the well, over the edge of the board, and down on it */
-@keyframes hs-back{0%{opacity:0;transform:scale(.86)}16%{opacity:1;transform:scale(.9)}48%{opacity:1;transform:translateY(-9px) scale(1.12);animation-timing-function:ease-in}78%{transform:translateY(1px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes hs-crest{0%,30%{opacity:0;transform:scale(.8)}58%{opacity:.42;transform:scale(1.13)}100%{opacity:0;transform:none}}
+/* a slab comes up from below, a little over the board, bright, and settles level with its neighbours */
+@keyframes hs-rise{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(.7)}58%{opacity:1;transform:scale(1.13);animation-timing-function:ease-in}82%{transform:scale(.97)}100%{opacity:1;transform:none}}
