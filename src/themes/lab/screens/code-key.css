@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Symbol Code's key: one rail of nine columns, a heavy symbol cut into each and its digit on the column's foot. A card you have
+   Symbol Code's key: one rail of nine columns with a hairline between them, a heavy symbol in each, a good four fifths of its column wide so that no two touch, and its digit on the column's foot. A card you have
    answered (.cpv in code-belt.css) is built the same way: symbol above, digit on the foot.
    --kc-n: the height of the foot against the symbol. Greek's colors: themes/greek/play-crafts.css. Listed by code-belt.css.
 */
@@ -14,9 +14,10 @@ html .cboard .ckey .kc:nth-child(even){--up-bg:var(--kc-even,#E3E3E9)}
 html .cboard .ckey .kc{position:relative}html .cboard .ckey .kc:not(:last-child){margin-right:-1px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .cboard .ckey .kc.told b{background:var(--cb-ok)!important;color:#FFF!important}
 html .cboard .ckey .kc.told::after{content:"";position:absolute;inset:0;border:3px solid var(--told,var(--cb-ok));border-radius:inherit}html[data-skin="greek"] .cboard{--told:#8CDB78}
-/* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air on both sides; under each its digit, white on the case itself */
+/* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air and a hairline on both sides; under each its digit, white on the case itself */
 html:not([data-skin="greek"]) .cboard>.ckey{border-radius:11px 11px 0 0!important}html:not([data-skin="greek"]) .cboard .ckey .kc.kc{border-radius:0}
-html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#E9E9EE,#DFDFE5 64%)}
-html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,87%);max-height:none;color:#17171B;stroke-width:4.6}
+html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#F1F1F4,#EBEBEF 64%)}
+html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,76%);max-height:none;color:#17171B;stroke-width:4.6}
+html:not([data-skin="greek"]) .cboard .ckey .kc:not(.told,:last-child)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#B9B9C4}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{background:#2C2C33;color:#FFF!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc:nth-child(even) b{background:#3E3E48}

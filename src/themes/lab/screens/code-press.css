@@ -6,13 +6,13 @@
 html:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4C4C57;--sc-b:#26262C;--sc-hi:#A9A9B5;--sc-side:#0E0E11;--sc-cast:rgba(23,23,40,.34)}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4A4A55;--sc-b:#2B2B32;--sc-hi:#8E8E9A;--sc-side:#000;--sc-cast:#000}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les)) .cboard{margin-bottom:14px!important;background:linear-gradient(var(--sc-a),var(--sc-b))!important;box-shadow:inset 0 1.5px 0 var(--sc-hi),0 6px 0 var(--sc-side),0 14px 14px -4px var(--sc-cast)!important}
-html:not([data-skin="greek"]) .cboard{--belt:#17171B;--win:inset 0 5px 6px rgba(0,0,0,.8);gap:0}
+html:not([data-skin="greek"]) .cboard{--belt:linear-gradient(#34343C,#43434D 50%,#34343C);--win:inset 0 5px 6px rgba(0,0,0,.8);gap:0}
 html:not([data-skin="greek"]) .cboard>.cstrip{border-radius:0 0 11px 11px}
 @media (min-height:741px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.cpad.cpad button{font-size:34px}}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cboard.plate{margin-inline:-8px;width:calc(100% + 16px);max-width:none;padding:4px;border-radius:16px!important}
 html:not([data-skin="greek"]):not(#x) .stage>.keytray.cpad{--tray-bg:none;--tray-sh:none}
-html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cpad.keytray{flex-grow:.68;padding:0!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cpad.keytray{flex-grow:.86;padding:0!important}
 }
 /* a cap has one side and one shadow, no lines between */
 html:not([data-skin="greek"]):not(#x) .stage>.cpad{--k-lip:transparent;--k-side:#A5A5B1;--k-foot:var(--k-side)}
