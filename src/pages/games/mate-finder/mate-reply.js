@@ -22,7 +22,7 @@ function mateReply(game, m, left) {
     return pool.find(r => mateUci(r) === best) || pool[0];
   } catch (e) { return all.find(r => r.to === m.to) || all[0]; }
 }
-// [small line, big line]. m: your move, r: the answer (null: there is none), check: your move gave check, after: the position after the answer, stops: the answer ended a threat of mate
+// [small line, big line]. m: your move, r: the answer (null: there is none), check: your move gave check, after: the position after the answer, stops: the answer ended a threat of mate. A quiet answer to a quiet move: the reason is said (no check, or no threat), the arrow shows the answer
 const mateMiss = (m, left) => { const san = m.san.replace("+", ""); return left > 1 ? `${san} misses the mate` : `${san} is ${san !== m.san ? "check, not mate" : "not mate"}`; };
 function mateSays(m, r, left, check, after, stops) {
   const NAME = { q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }, who = m.color === "w" ? "Black" : "White", king = r && r.piece === "k";
@@ -34,7 +34,7 @@ function mateSays(m, r, left, check, after, stops) {
   if (after.in_check()) return [small, `${who} gives check`];
   if (r.captured) return [small, `${king ? "The king" : who} takes the ${NAME[r.captured]}`];
   if (/^O-O/.test(r.san)) return [small, `${who} castles`];
-  return [small, stops ? king ? `The king steps to ${r.to}` : `${who} stops it with ${r.san}` : `${who} plays ${r.san}`];
+  return [small, left === 1 ? "The king is not in check" : stops ? king ? `The king steps to ${r.to}` : `${r.san} stops the mate` : left === 2 ? "It threatens no mate" : `${who} plays ${r.san}`];
 }
 // did your move threaten mate? (the same position, with the move handed back to you)
 function mateThreat(fen) {
