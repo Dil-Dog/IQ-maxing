@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   N-Back: the nine lamps, square panes of dark glass that fill their wells, all nine lit alike from below along their lower edge. The stack of glass plates they are part of: nback-glass.css.
+   N-Back: the nine lamps, panes of dark glass that fill their wells, all nine lit alike from below along their lower edge. The slab they are part of: nback-glass.css.
    Lit, it is the same pane full of light: a small white core, the accent color to its edge, a touch larger (what falls on the others: lamp-light.css).
    Greek has bronze shields for lamps (themes/greek/play-shields.css). Listed by nback.css.
 */
@@ -7,10 +7,10 @@
 .nbx>.pgrid{isolation:isolate;position:relative}
 @media (max-width:699px){
 /* asleep: clean gray glass with a cut edge, the same on all nine */
-html:not([data-skin="greek"]){--nbglass:radial-gradient(90% 60% at 50% 112%,rgba(222,229,250,.3),transparent),linear-gradient(#34343D,#2B2B33)}
-html[data-theme="dark"]:not([data-skin="greek"]){--nbglass:radial-gradient(90% 60% at 50% 112%,rgba(206,214,240,.2),transparent),linear-gradient(#2A2A32,#212128)}
+html:not([data-skin="greek"]){--nbglass:radial-gradient(86% 58% at 50% 108%,rgba(226,233,252,.62),rgba(200,210,238,.2) 55%,transparent),linear-gradient(#3A3B45,#292A32 60%,#31323B)}
+html[data-theme="dark"]:not([data-skin="greek"]){--nbglass:radial-gradient(86% 58% at 50% 108%,rgba(206,214,240,.44),rgba(180,190,220,.14) 55%,transparent),linear-gradient(#2C2D35,#1F2026 60%,#26272E)}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad)::after{inset:4px;margin:0;width:auto;height:auto;aspect-ratio:auto;border-radius:9px;background:var(--nbglass);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 0 0 1.5px rgba(226,231,246,.16),inset 0 -2px 0 rgba(236,241,255,.5)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:linear-gradient(rgba(255,255,255,.4),transparent 34%),radial-gradient(75% 75% at 50% 50%,#FFF 8%,color-mix(in srgb,var(--red) 34%,#FFF) 26%,color-mix(in srgb,var(--red) 92%,#FFF) 56%,var(--red));box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,#FFF)}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:linear-gradient(rgba(255,255,255,.4),transparent 34%),radial-gradient(circle farthest-side,#FFF 8%,color-mix(in srgb,var(--red) 34%,#FFF) 32%,color-mix(in srgb,var(--red) 92%,#FFF) 72%,var(--red));box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,#FFF)}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit:not(.bad){background:color-mix(in srgb,var(--red) 70%,#000)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 60%,#FFF),0 0 24px 6px rgba(var(--red-rgb),.85)!important;transform:scale(1.05)}
 }
 @include themes/lab/screens/nback-glass.css

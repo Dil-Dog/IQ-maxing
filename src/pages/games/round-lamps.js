@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The round's lamps: twelve in the place of the ruler, one for each question. A right answer lights its lamp green as the answer lands in the
-   question's gap, a wrong one leaves a thin dark line, the question you are on has a dark lamp. For games of twelve questions (Word Logic, Matrix, Series).
+   question's gap, a wrong one leaves a thin dark line, the question you are on has a dark lamp. For games of twelve questions (Word Logic, Matrix, Series), and N-Back, where they only count its squares.
    rollCount() moves the count on the readout line ("3 correct", "12 pts") on at the same moment. Listed by question-box.js. Looks: themes/lab/screens/round-lamps.css.
 */
 function rollCount(line, n, unit) {
@@ -13,6 +13,7 @@ function roundLamps(stage, n = 12) {
   $(".status", stage).after(box);
   return {
     at(k) { if (box.children[k]) box.children[k].className = "now"; },
+    past(k) { if (box.children[k]) box.children[k].className = "past"; }, // over, and nothing is said about it (N-Back)
     set(k, ok) { const i = box.children[k]; if (!i) return; i.className = ok ? "ok" : "no"; if (ok) FX.a(i, [{ transform: "scaleY(1)" }, { transform: "scaleY(2.6)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); }
   };
 }

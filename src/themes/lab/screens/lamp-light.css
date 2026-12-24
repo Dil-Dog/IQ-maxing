@@ -11,7 +11,9 @@ html[data-skin="greek"]:not([data-x]) #stage#stage#stage .pgrid{--lrgb:96,214,64
 html.lay-d:not([data-x]) #stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{content:"";position:absolute;z-index:2;width:118%;height:118%;left:calc(-9% + var(--lx)*(100% + 11px)/3);top:calc(-9% + var(--ly)*(100% + 11px)/3);pointer-events:none;mix-blend-mode:color-dodge;
 background:radial-gradient(closest-side,rgba(var(--lrgb),.7) 20%,rgba(var(--lrgb),.52) 34%,rgba(var(--lrgb),.34) 48%,rgba(var(--lrgb),.19) 62%,rgba(var(--lrgb),.09) 76%,rgba(var(--lrgb),.04) 87%,transparent)}
 html.lay-d:not([data-x]) #stage#stage#stage#stage .pgrid button.lit{z-index:3!important}
+/* in Lab the lamps are closed glass: the light falls on the case and in the gaps between them, never on another lamp, so nothing but the lit one looks lit */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{z-index:-1;mix-blend-mode:normal;opacity:.9}
 /* on clay and on the pale pads of your turn color-dodge washes out: there the light tints */
-html.lay-d:not([data-x]) #stage#stage#stage .pgrid.yours:has(>.lit:not(.bad))::after{mix-blend-mode:hard-light}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage .pgrid.yours:has(>.lit:not(.bad))::after{mix-blend-mode:hard-light}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{mix-blend-mode:hard-light;opacity:.8}
 }
