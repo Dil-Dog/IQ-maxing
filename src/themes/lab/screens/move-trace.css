@@ -1,14 +1,14 @@
 /* ABOUT THIS FILE
-   The small line chart (moveTrace() in pages/games-list/round-trace.js) of the game a skill page tells in full and of an open Progress skill lane, in both themes.
-   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds. Listed by lists.css.
+   The line of your rounds over your usual range (moveTrace() in pages/games-list/round-trace.js), on a skill's page and in an open Progress lane, in both themes.
+   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds. The results screen has the same line (results-range.css). Listed by lists.css.
 */
 html:root .mvt{--gut:52px;position:relative;display:block;height:100%;min-height:36px}
 html:root .mvt .mtp{position:absolute;inset:0 var(--gut) 0 0}
-html:root .mvt svg{position:absolute;left:0;top:0;width:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-html:root .mvt .ln{stroke:color-mix(in srgb,var(--ink) 62%,var(--panel));stroke-width:2}
+html:root .mvt svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html:root .mvt .ln{stroke-width:2.5}html:root .mvt stop{stop-color:color-mix(in srgb,var(--ink) 62%,var(--panel))}
 html:root .mvt .l5{stroke:var(--tr5,var(--red));stroke-width:3.5}
 /* your usual range runs under the whole line as the reference */
-html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0));opacity:.6}
+html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0))}
 /* the end of the line: where you are now */
 html:root .mvt .un{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--tr5,var(--red));box-shadow:0 0 0 2px var(--panel)}
 html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
@@ -18,4 +18,3 @@ html:root .mvt:has(>em){margin-bottom:18px}
 html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 13px/16px var(--f-body,inherit);color:var(--muted)}
 html:root .mvt>em:nth-last-of-type(-n+2):not(:first-of-type):not(.bst){left:auto;right:calc(var(--gut) - 6px)}html:root .mvt>em.bst{left:calc(100% - var(--gut) + 12px);white-space:nowrap}
 html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
-@include themes/lab/screens/round-bars.css

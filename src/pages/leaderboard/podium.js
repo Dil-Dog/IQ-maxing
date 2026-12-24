@@ -21,6 +21,11 @@
     const p = list.find(x => x.me && x.done), up = list.filter(x => x.done); if (!p || p.rank !== 1 || up.length < 2 || up[1].rank === 1) return "";
     return `${Math.abs(p.apS - up[1].apS).toFixed(1)} ahead of ${esc(up[1].name)}`;
   }
+  // what the numbers over the podium are, said with your own number (or the leader's)
+  function dayMean(list) {
+    const p = list.find(x => x.me && x.done) || list.find(x => x.done), gap = dayGap(list);
+    return `${p.apS} is ${p.me ? "your" : esc(p.name) + "'s"} average place ${gap ? "today, " + gap : "over the six games"}`;
+  }
   // your place in today's six, from the numbers on the page. Below the podium also how far the next player is, from the numbers on the page
   function dayLead(list) {
     const one = x => x.toFixed(1), i = list.findIndex(p => p.me && p.done), up = list.filter(p => p.done);
