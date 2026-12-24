@@ -1,0 +1,12 @@
+/* ABOUT THIS FILE
+   Greek theme: Number Hunt. The sheet is a slab of pale marble with 25 stones cut in it; behind a stone you pushed out is the dark clay of the wall. Over it a painted lintel
+   with an ivory roller between bronze ends. Shapes and motion: themes/lab/screens/number-sheet.css and number-roller.css. Listed by play-crafts.css.
+*/
+html[data-skin="greek"] .hsheet{--sh-bg:linear-gradient(#E9E1D1,#DDD3C0);--sh-sh:inset 0 -2px 0 #C4B9A2,0 5px 0 #A89C84,0 6px 0 #776C57;--sh-wall:#A89C84;--sh-hole:linear-gradient(#2A1710,#4A2A1C);--sh-num:#D2B9A0;--sh-lip:#FFFDF6;--tk-face:linear-gradient(#F3EDE0,#FBF7EE 60%);--tk-ink:#1F2A36;--tk-cut:#8F846D;--tk-joint:#E3DAC9;--tk-foot:#D8CDB9;--tk-ok:#2F7A22;--tk-lit:#58B846}
+html[data-skin="greek"][data-theme="dark"] .hsheet{--sh-bg:linear-gradient(#4A443D,#3E3831);--sh-sh:inset 0 -2px 0 #2F2B26,0 5px 0 #1C1815,0 6px 0 #050403;--sh-wall:#2B2621;--sh-hole:linear-gradient(#0E0806,#24140D);--sh-num:#A8937F;--sh-lip:#6F675C;--tk-face:linear-gradient(#534C44,#5B544B 60%);--tk-ink:#F2EDE2;--tk-cut:#1C1815;--tk-joint:#48423B;--tk-foot:#3A342E}
+html[data-skin="greek"] .hsheet button{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;letter-spacing:0;border-radius:6px}html[data-skin="greek"] .hsheet button:is(*,.done)::before,html[data-skin="greek"] .hsheet button.done::after{border-radius:6px}
+html[data-skin="greek"] .hcount{--hr-rail:var(--band),linear-gradient(var(--terra) 0 0);--hr-edge:none;--hr-face:linear-gradient(#FBF6EA 0 0);--hr-ink:#1F2A36;--hr-rib:repeating-linear-gradient(#74542A 0 2px,#E0B87C 2px 4px,#B4884C 4px 6px);--hr-now:#2F7A22;--hr-ok:#2F7A22;border-radius:8px 8px 0 0}
+html[data-skin="greek"][data-theme="dark"] .hcount{--hr-face:linear-gradient(#EAE2D2 0 0)}
+html[data-skin="greek"] .hroll :is(i,b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800}html[data-skin="greek"] .hwin small{font-weight:800}
+@media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{height:clamp(68px,10.4dvh,90px);padding-top:24px}}
+html[data-skin="greek"] .hcount.clack .hpin{background:#6CCB58}

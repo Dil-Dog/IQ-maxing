@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Number Hunt: the Schulte table. The number to find is on a counter drum that rolls on to the next one.
+   Number Hunt: the Schulte table. A sheet of 25 tokens, like the cardboard sheets that come with a board game,
+   under a counter whose roller turns to the next number. A found token is pushed out through the sheet and leaves its hole. Looks: number-sheet.css, number-roller.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -9,20 +10,35 @@ G({
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0;
-    stage.innerHTML = `<div class="status" id="hs">Find 1</div><div class="sch keytray" id="hg">${nums.map(x => `<button data-n="${x}">${x}</button>`).join("")}</div>`;
-    const hs = $("#hs", stage), cue = makeCue(hs), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
-    const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; }, ticks = () => cue.foot("ticks", 25, k => k < next - 1 ? "on" : k === next - 1 ? "now" : "");
-    // the drum: the number you want in the window, its neighbours just showing at the edges
-    // two pins on the frame point at it; they light up green for a moment as it clacks on to the next number
-    const DRUM = `<span class="hpin"></span><span class="hdrum"><span class="hroll"><i></i><u></u><i></i></span></span><span class="hpin r"></span>`;
-    const roll = () => { const r = $(".hroll", stage); if (!r) return; [next - 1 || "", next, next < 25 ? next + 1 : ""].forEach((n, k) => r.children[k].textContent = n); if (next > 1) { FX.a(r, [{ transform: "translateY(33.33%)", easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "translateY(-3.5%)", offset: .62 }, { transform: "translateY(1%)", offset: .84 }, { transform: "none" }], { duration: 190 }); const c = r.closest(".cue"); c.style.setProperty("--turn", next % 2 * 3 + "px"); c.classList.add("clack"); clearTimeout(c.off); c.off = setTimeout(() => c.classList.remove("clack"), 200); } };
-    cue("Find", DRUM, "drum"); roll(); say(); ticks();
-    $("#hg", stage).onclick = e => {
+    // the counter: the number you want on a roller as wide as its window, two pins pointing at it. Under it the sheet: every number is a
+    // token (drawn by CSS from data-n) that lies over a hole; the button's own text is what you read in the hole once the token is out
+    stage.innerHTML = `<div class="status" id="hs"></div>
+<div class="hcount"><div class="hwin"><div class="hroll"><i></i><b></b><i></i></div><small>Find</small><u class="hpin"></u><u class="hpin r"></u></div></div>
+<div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" style="--k:${x}"><span>${x}</span></button>`).join("")}</div>`;
+    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), roller = $(".hroll", stage), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
+    const say = () => { hs.dataset.clock = secs(); hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
+    // a class that plays an animation once: taken off, and put on again even when it was still there
+    const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
+    const roll = () => {
+      [next - 1 || "", next > 25 ? "All 25 found" : next, next < 25 ? next + 1 : ""].forEach((n, k) => roller.children[k].textContent = n);
+      if (next === 1) return;
+      FX.solo(roller, [{ transform: "translateY(33.33%)", easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: "translateY(-2.5%)", offset: .62 }, { transform: "translateY(1%)", offset: .84 }, { transform: "none" }], { duration: 190 });
+      play(count, "clack", 200);
+    };
+    roll(); say();
+    hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
-      if (v !== next) { wrong++; SFX.p("schulte.no"); FX.shake(b); b.classList.add("bad"); ctx.t(() => b.classList.remove("bad"), 250); const nb = $(`[data-n="${next}"]`, $("#hg", stage)); if (nb && wrong >= 3) { wrong = 0; nb.classList.remove("want"); void nb.offsetWidth; nb.classList.add("want"); FX.ring(nb, "#1FAA69", 1.5, 520); } return; }
+      if (v !== next) { // the token does not come out, and the roller jams
+        wrong++; SFX.p("schulte.no"); play(b, "bad", 420);
+        FX.solo(roller, [0, -7, 5, -4, 2, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 260, easing: "ease-out" });
+        const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
+      }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
-      wrong = 0; SFX.p("schulte.hit", next); FX.pop(b, 0.86, 200); b.classList.add("done"); FX.yes(b); next++; ticks();
-      if (next > 25) { const t = (performance.now() - start) / 1000; hs.textContent = "Done"; cue("", "All 25 found", "good"); SFX.p("schulte.done"); FX.wave($$("button", $("#hg", stage)), b, 25, FX.tint(FX.GOOD, 0.4)); ctx.t(() => ctx.done(Math.round(t * 10) / 10), FX.ok() ? 520 : 0); } else { say(); roll(); }
+      wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); next++; roll();
+      if (next > 25) { // every token comes back, from 1 to 25, and the sheet is whole again
+        const t = (performance.now() - start) / 1000; hs.textContent = "Done"; SFX.p("schulte.done");
+        count.classList.add("all"); hg.classList.add("full"); ctx.t(() => ctx.done(Math.round(t * 10) / 10), FX.ok() ? 520 : 0);
+      } else say();
     };
   }
 });

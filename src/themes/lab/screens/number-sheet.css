@@ -1,0 +1,47 @@
+/* ABOUT THIS FILE
+   Number Hunt: a sheet of 25 tokens, cut out all round but for four small bridges, like the sheets that come with a board game. The number you find is
+   pushed out: its token turns green, tips over and drops into the dark, and its hole stays, with the number still to be read at the bottom. A wrong token turns red and
+   springs back. At the end all tokens come back green, 1 to 25, and the sheet is whole.
+   button = the hole; button::before = the token (--tk-*); button::after = the green light on the edge of a new hole. Both looks; Greek's colors: themes/greek/play-sheet.css. The counter: number-roller.css.
+*/
+.hsheet{--sh-bg:linear-gradient(#EAEAEF,#DDDDE4);--sh-sh:inset 0 -1px 0 #C9C9D2,0 5px 0 #A9A9B5,0 6px 0 #7C7C88,0 14px 16px -4px rgba(23,23,40,.32);--sh-wall:#9A9AA6;--sh-hole:linear-gradient(#0E0E12,#25252C);--sh-num:#A9A9B5;--sh-lip:#FFF;
+--tk-face:linear-gradient(#FFF,#F7F7F9);--tk-foot:#D3D3DC;--tk-ink:#17171B;--tk-cut:#9A9AA7;--tk-joint:#E3E3E9;--tk-ok:#11804B;--sg0:7px;
+box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:var(--sg0);padding:10px;border-radius:0 0 14px 14px;background:var(--sh-bg);box-shadow:var(--sh-sh)}
+html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--sh-bg:linear-gradient(#5E5E6A,#54545F);--sh-sh:inset 0 -1px 0 #45454F,0 5px 0 #26262C,0 6px 0 #000;--sh-wall:#3A3A43;--sh-hole:linear-gradient(#08080A,#1C1C22);--sh-num:#8E8E9A;--sh-lip:#7C7C89;--tk-face:linear-gradient(#6E6E7B,#656571);--tk-ink:#FFF;--tk-cut:#2A2A31;--tk-joint:#595965;--tk-foot:#4C4C57}
+/* the hole: you see the thickness of the sheet at its upper edge */
+.hsheet button{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;cursor:pointer;overflow:hidden;border-radius:10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--sh-hole);box-shadow:inset 0 7px 0 var(--sh-wall),inset 0 12px 7px -3px rgba(0,0,0,.8),0 1px 0 var(--sh-lip);
+font:800 28px/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em;color:var(--sh-num)}
+.hsheet button.done{cursor:default}.hsheet button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hsheet button>span{transform:translateY(3px)}
+/* the token: the cut round it is a groove, and four bridges of the sheet's own stuff cross the groove */
+.hsheet button::before{content:attr(data-n);content:attr(data-n)/"";position:absolute;inset:0;z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid transparent;border-radius:10px;color:var(--tk-ink);box-shadow:inset 0 -3px 0 var(--tk-foot);
+background:linear-gradient(var(--tk-joint) 0 0) 50% 0/14px 2px no-repeat border-box,linear-gradient(var(--tk-joint) 0 0) 50% 100%/14px 2px no-repeat border-box,linear-gradient(var(--tk-joint) 0 0) 0 50%/2px 14px no-repeat border-box,linear-gradient(var(--tk-joint) 0 0) 100% 50%/2px 14px no-repeat border-box,var(--tk-face) padding-box,linear-gradient(var(--tk-cut) 0 0) border-box}
+.hsheet button:not(.done):active::before{transform:scale(.95);background:var(--tk-face) padding-box,linear-gradient(#000 0 0) border-box}
+/* pushed out */
+.hsheet button.done::before{opacity:0;color:#FFF;--tk-foot:#0A5230;background:linear-gradient(var(--tk-ok) 0 0)}
+.hsheet button.done::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 4px var(--tk-lit,#1FAA69);opacity:0}
+/* the wrong one: it stays in the sheet, red, with a cross */
+.hsheet button.bad::before{--tk-foot:#7A1015;color:#FFF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") 50% 8px/12px no-repeat,linear-gradient(#C4232A 0 0)}
+/* the number shown after three wrong taps */
+.hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69}
+/* all found */
+.hsheet.full button::before{opacity:1}
+@media (max-width:699px){.hsheet{flex:1 1 0;min-height:0;align-self:stretch;margin:0 -4px -6px}}
+@media (max-width:699px) and (max-height:740px){.hsheet{--sg0:6px;padding:8px}.hsheet button{font-size:25px}}
+@media (max-width:699px) and (max-height:620px){.hsheet{margin-bottom:0}.hsheet button{box-shadow:inset 0 5px 0 var(--sh-wall),0 1px 0 var(--sh-lip)}}
+@media (min-width:700px){.hsheet{align-self:center;width:min(100%,420px);aspect-ratio:1;max-height:calc(100dvh - 330px);margin:0 auto}}
+@media (prefers-reduced-motion:no-preference){
+.hsheet button.done::before{animation:hs-fall .36s linear}
+.hsheet button.done::after{animation:hs-lit .5s ease-out}
+.hsheet button.bad::before{animation:hs-stay .36s ease-out}
+.hsheet button.want::before{animation:hs-want .8s ease-out}
+.hsheet.full button::before{animation:hs-back .24s calc(var(--k)*13ms) cubic-bezier(.2,.9,.3,1.25) both}
+.hsheet.full button[data-n="25"]::before{animation:hs-fall .3s linear,hs-back .24s 340ms cubic-bezier(.2,.9,.3,1.25) forwards;opacity:0}
+}
+/* on its way into the result (results-handover.js) the sheet stays as it is: moving it to another parent would play all this again */
+.hoold .hsheet.full button.done[data-n]::before{animation:none;opacity:1}.hoold .hsheet button.done::after{animation:none}
+@keyframes hs-fall{0%{opacity:1;transform:none}16%{opacity:1;transform:perspective(240px) translate3d(0,3px,-14px)}50%{opacity:1;transform:perspective(240px) translate3d(0,4px,-130px) rotateX(-34deg) rotateZ(5deg)}100%{opacity:0;transform:perspective(240px) translate3d(0,26px,-520px) rotateX(-82deg) rotateZ(14deg)}}
+@keyframes hs-lit{0%,45%{opacity:1}100%{opacity:0}}
+@keyframes hs-stay{0%{transform:scale(.93)}30%{transform:scale(1.03) rotate(-3deg)}55%{transform:rotate(2.5deg)}78%{transform:rotate(-1.2deg)}100%{transform:none}}
+@keyframes hs-want{0%,45%{transform:scale(1.02)}100%{transform:none}}
+@keyframes hs-back{0%{opacity:0;transform:perspective(240px) translate3d(0,10px,-220px) rotateX(-50deg)}40%{opacity:1}100%{opacity:1;transform:none}}

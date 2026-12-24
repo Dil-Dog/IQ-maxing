@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Quick Math and Number Hunt. Quick Math: the sum stands on a slim rail (Greek; Lab has a drum, math-drum.css); under it one window as wide as the sum, let into
-   the panel, holds "=" and what you type. Number Hunt: the number to find, on a counter drum.
+   Quick Math: the sum stands on a slim rail (Greek; Lab has a drum, math-drum.css); under it one window as wide as the sum, let into
+   the panel, holds "=" and what you type.
    The blocks' materials (--up-*, --ok-*, --hole-*) are in props.css. A part of play.css, which lists it.
 */
 .mbox{--rail:linear-gradient(#A3A3AE,#5E5E69 38%,#2C2C33);--s:min(clamp(38px,9.8dvh,92px),calc((min(100vw,520px) - 118px)/(var(--m,2)*1.52 + .3)));justify-content:center;gap:clamp(8px,1.9dvh,16px);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:var(--s);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -25,28 +25,9 @@ html .stage .mbox .ansl>.aslot.hit.hit{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 
 /* a low phone has no room for solved sums: the whole sum stands in the window for a blink */
 .ansl:has(.lock) em{opacity:0}.aslot.lock{justify-content:flex-start;padding-left:18px;z-index:2;position:absolute;grid-area:auto;inset:0;font-size:min(.7em,40px);word-spacing:-.08em}
 .aslot>svg{position:absolute;right:12px;top:12px;width:20px;height:20px}
-/* ---- Number Hunt: the drum ---- */
-@media (max-width:699px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin{grid-template-rows:20px minmax(0,1fr) 20px;row-gap:6px;padding:12px 16px}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin b{position:relative;height:100%;display:flex;align-items:center}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .hdrum{position:relative;box-sizing:border-box;height:calc(100cqh - var(--dh,84px));min-height:46px;aspect-ratio:1.42;container-type:size;font-size:calc(100cqh - var(--dh,84px))}
-/* the axle, then the drum itself: white, darker where it turns away from the light */
-.drum .cin b::before{content:"";position:absolute;left:-13px;right:-13px;top:calc(50% - 10px);height:20px;border-radius:4px;background:linear-gradient(#8E8E9A,#4A4A54 40%,#26262C)}
-html[data-skin="greek"] .drum .cin b::before{background:linear-gradient(#D9B277,#B4884C 40%,#74542A)}
-.hdrum::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(rgba(23,23,27,.62),rgba(23,23,27,.2) 13%,rgba(23,23,27,0) 30%,rgba(23,23,27,0) 68%,rgba(23,23,27,.24) 87%,rgba(23,23,27,.7));box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
-.hdrum>.hroll{position:absolute;left:0;right:0;top:-46%;height:192%;display:grid;grid-template-rows:repeat(3,1fr);background:linear-gradient(#FFF,#ECECF0)}
-.hdrum{border-radius:10px;overflow:hidden}
-.hroll :is(i,u){display:flex;align-items:center;justify-content:center;font-style:normal;text-decoration:none;font-size:66cqh;line-height:1;letter-spacing:-.04em;color:#17171B}
-html[data-skin="greek"] .hroll{background:#F6F2E9}html[data-skin="greek"] .hroll :is(i,u){color:#1F2A36}
-}
-@include themes/lab/screens/drum-pins.css
-/* a low display: words, drum and ticks side by side */
-@container (max-height:139px){
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .hdrum{height:calc(100cqh - 22px)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage .cue.drum .cin{gap:28px;padding:0 16px}
-}
 @media (max-width:699px) and (max-height:620px){.mbox{gap:8px}html .mbox{--voice:40px;--s:min(44px,calc((min(100vw,520px) - 130px)/(var(--m,2)*1.52 + .3)))}}
-@media (min-height:741px){html[data-skin="greek"] .cue.drum{--dh:96px}}
 /* a computer: the pad and Skip must fit under it */
 @media (min-width:700px){.mbox{--s:min(7.2dvh,78px);gap:12px;min-height:300px}}
+@include themes/lab/screens/number-roller.css
+@include themes/lab/screens/number-sheet.css
 @include themes/lab/screens/machine-body.css

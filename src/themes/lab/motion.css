@@ -125,5 +125,5 @@ body{overflow-x:clip}
 .tgl svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.board.pop,.sd .c.cmp{animation:none}}
 /* no iOS text selection / callout on game boards */
-.trail,.trail *,.board,.board *,.crowns,.crowns *,.sd,.sd *,.pgrid,.pgrid *,.pairs,.pairs *,.sch,.sch *,.mx,.mx *,.pad,.pad *,.tiles,.tiles *,.opts,.opts *,.inkbtns,.inkbtns *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.trail,.trail *,.board,.board *,.crowns,.crowns *,.sd,.sd *,.pgrid,.pgrid *,.pairs,.pairs *,.hsheet,.hsheet *,.mx,.mx *,.pad,.pad *,.tiles,.tiles *,.opts,.opts *,.inkbtns,.inkbtns *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .trail{touch-action:none}

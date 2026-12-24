@@ -4,7 +4,7 @@
    reduced motion; then the router changes the page as before. The round is already saved when it starts, and the keys of the results work from the first moment.
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".sch"].map(b => ":scope>" + b).join(), HO_STAY = 300, HO_FLY = 280, HO_FADE = 150;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet"].map(b => ":scope>" + b).join(), HO_STAY = 300, HO_FLY = 280, HO_FADE = 150;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {
