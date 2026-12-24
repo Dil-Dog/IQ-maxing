@@ -19,9 +19,8 @@ html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbsq.old{--face:#2F
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{opacity:.45}
 /* ---- Digit Span: marble steps ---- */
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i{border-radius:3px 3px 0 0;background:#5A5348;box-shadow:inset 0 4px 0 #857B6A}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder b{color:#E9E1D1}
-html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.got{background:#D6CCB8;box-shadow:inset 0 4px 0 #FFFDF6}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.got b{color:#1F2A36}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.now{background:#D6CCB8;box-shadow:none}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.now b{color:#1F2A36}
-html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.won{background:#2F7A22;box-shadow:inset 0 4px 0 #8FE46B}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.won b{color:#FFF}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i:is(.got,.won){background:#2F7A22;box-shadow:inset 0 4px 0 #8FE46B}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i:is(.got,.won) b{color:#FFF}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder u{border-radius:3px;background:#FFFDF6;box-shadow:0 4px 0 #C99C5C,0 5px 0 #5B4020}
 }
 /* ---- Trail ---- */

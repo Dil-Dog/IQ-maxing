@@ -47,7 +47,7 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs .bk{border:0;border-radi
 #stage#stage#stage .pairs button:is(.up,.got) .bk::after{opacity:1}
 html:not([data-skin="greek"]) #stage#stage#stage .prpan{position:absolute;inset:11px;border-radius:3px;background:repeating-linear-gradient(#121216 0 3px,#B4B4C1 3px 4.5px,transparent 4.5px 11px) 50% 14px/54% 26.5px no-repeat,linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.05) 46%,rgba(255,255,255,0));box-shadow:0 0 0 1.5px rgba(0,0,0,.34),inset 0 1.5px 0 rgba(255,255,255,.4),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1.5px 0 rgba(0,0,0,.3),0 3px 0 rgba(255,255,255,.12)}
 .prknob{position:absolute;right:14px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 28%,#FFF 0 8%,#DDDDE5 30%,#9696A3 62%,#5C5C68 88%,#A9A9B5);box-shadow:0 4px 4px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.4)}
-.pairs:has(button:nth-child(17)) .prknob{right:9px;top:calc(50% - 8px);width:16px;height:16px}
+.pairs:has(button:nth-child(17)) .prknob{right:9px;top:calc(50% - 8px);width:16px;height:16px;filter:brightness(.78)}
 html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)) .prpan{inset:6px;background-size:58% 4.5px,auto;background-position:50% 11px,0 0}
 /* lower phones, and wide screens, have lower doors: two slots, and the knob clear of them */
 @media (max-height:700px),(min-width:700px){html:not([data-skin="greek"]) #stage#stage#stage .pairs .prpan.prpan{background-size:58% 15.5px,auto;background-position:50% 11px,0 0}html:not([data-skin="greek"]) .pairs.pairs .prknob{top:58%}

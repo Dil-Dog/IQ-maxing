@@ -1,9 +1,16 @@
 /* ABOUT THIS FILE
    Pairs: the small lamp over a door. Nothing is to be seen of it until something is known: a found pair lights both in the color of its object, two doors that are no pair turn red for a
-   moment. --lp-*: its glass; Greek has its own red. Listed by pairs-look.css.
+   moment.
+   About a second after a pair is found its two lockers are dimmed (.calm): what is still closed is the brightest thing in the cabinet. With the last pair all of them light up again (.prall). --lp-*: its glass; Greek has its own red. Listed by pairs-look.css.
 */
 .pairs{--lp-no:#FF4A4F}html[data-skin="greek"] .pairs{--lp-no:#E0252B}
 #stage#stage#stage .pairs button .in{top:var(--prl,0px)}
 #stage#stage#stage .pairs button::after{content:"";position:absolute;left:50%;top:1px;width:46%;height:calc(var(--prl,12px) - 5px);transform:translateX(-50%);border-radius:4px;background:var(--lp,transparent)}
 .pairs button.got{--lp:var(--prglow)}
 #stage .pairs button.prno.prno{--lp:var(--lp-no)}
+/* found, and calm: a shade over the niche, the thing in it can still be read */
+.pairs{--prdim:rgba(8,8,11,.62)}html[data-theme="dark"] .pairs{--prdim:rgba(4,4,6,.68)}html[data-skin="greek"] .pairs{--prdim:rgba(46,28,18,.56)}
+#stage#stage#stage .pairs button.got .in::after{content:"";position:absolute;z-index:3;inset:-2px;border-radius:6px;background:var(--prdim);opacity:0;pointer-events:none;transition:opacity .28s}
+#stage#stage#stage .pairs:not(.prall) button.calm .in::after{opacity:1}
+#stage#stage#stage .pairs button.got .in,#stage#stage#stage .pairs button.got::after{transition:box-shadow .28s,opacity .28s}
+#stage#stage#stage .pairs:not(.prall) button.calm .in{box-shadow:none}#stage#stage#stage .pairs:not(.prall) button.calm::after{opacity:.35}

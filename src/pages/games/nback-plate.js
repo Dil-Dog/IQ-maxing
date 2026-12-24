@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   N-Back's answer: the glass plate from N steps ago comes forward and is laid over the front one, so you see where its square was. On a match the two squares
+   N-Back's answer: the glass plate from N steps ago is drawn up out of the stack and laid over the front one, so you see where its square was. On a match the two squares
    are one square and turn green; on a false Match the plate does not seat: two squares, "2 ago" and "Now". Only ever shown after Match was pressed, and only
    for 0.7 s: then the squares go out and the bare plate goes back, so nobody gets a longer look at a square than the test gives. The looks: themes/lab/screens/nback-plate.css. Used by n-back.js.
 */
@@ -18,7 +18,7 @@ const NbPlate = {
     plate.style.transform = rest;
     if (!FX.ok()) el.classList.add("met");
     else {
-      FX.a(plate, [{ transform: far }, { transform: rest }], { duration: go, easing: "cubic-bezier(.45,0,.25,1)" });
+      FX.a(plate, [{ transform: far, opacity: .3 }, { transform: "translateY(-44px) scale(.97)", opacity: 1, offset: .42 }, { transform: rest, opacity: 1 }], { duration: go, easing: "cubic-bezier(.45,0,.25,1)" });
       ctx.t(() => {
         if (!el.isConnected) return; el.classList.add("met");
         if (hit) { FX.a(sq, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: .35 }, { transform: "scale(1)" }], { duration: 260 }); FX.ring(sq, "#1FAA69", 1.6, 460); }
