@@ -10,7 +10,7 @@ html{--bow:#3A3A44 0,#9A9AA6 .07,#FFFFFF .2,#FFFFFF .34,#D3D3DB .45,#A9A9B5 .52,
 --seat-bg:linear-gradient(#8E8E9A 0 1.5px,#2C2C34 2px,#121215);--well-lk:#08080A;--well-lk-sh:inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.2),0 -1px 0 #000;
 --rf:#F4F4F7;--rf-ink:#111114;--rf-ok:#1FA465;--rf-shade:linear-gradient(rgba(17,17,30,.66),rgba(17,17,30,.16) 17%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 56%,rgba(17,17,30,.16) 80%,rgba(17,17,30,.62));--rf-shade-ok:linear-gradient(rgba(5,30,18,.62),rgba(5,30,18,.18) 18%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 56%,rgba(5,30,18,.16) 80%,rgba(5,30,18,.6));--grip:repeating-linear-gradient(#5E5E69 0 1.5px,#33333C 1.5px 3px,#0A0A0C 3px 5px)}
 html[data-theme="dark"]:not([data-skin="greek"]){--bow:#26262D 0,#8E8E9A .07,#FFFFFF .2,#F4F4F7 .32,#B9B9C4 .45,#8E8E9A .52,#121216 .57,#33333C .64,#777783 .74,#C9C9D2 .86,#9A9AA6 .93,#33333C 1;
---lb-bg:linear-gradient(#3E3E47,#2E2E36 90px,#212127);--lb-sh:inset 0 1.5px 0 #8E8E9A,inset 0 0 0 1px rgba(255,255,255,.08),0 5px 0 #0E0E11,0 6px 0 #000;--lb-dim:#C3C3CD;--lb-ok:#74E6AE;--seat-bg:linear-gradient(#B4B4BF 0 1.5px,#4B4B56 2px,#2A2A31);--rf:#E3E3E8}
+--lb-bg:linear-gradient(#3E3E47,#2E2E36 90px,#212127);--lb-sh:inset 0 1.5px 0 #8E8E9A,inset 0 0 0 1px rgba(255,255,255,.08),0 5px 0 #0E0E11,0 6px 0 #000;--lb-dim:#C3C3CD;--lb-ok:#74E6AE;--seat-bg:linear-gradient(#B4B4BF 0 1.5px,#4B4B56 2px,#2A2A31);--rf:#C8C8CD}html[data-theme="dark"]:not([data-skin="greek"]) .slk-face{--bad:#C4161E}
 .slock{display:flex;flex-direction:column;box-sizing:border-box;width:min(420px,100%);--fs:52px;--hop:20px;--rh:104px}
 /* the shackle and the words in it */
 .slk-bow{position:relative;flex:none;height:140px}
