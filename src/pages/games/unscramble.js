@@ -53,7 +53,8 @@ G({
     const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); if (!$(".hot", ul) && sg.dataset.is === "" && ue.classList.contains("no")) ask(); };
     // first the whole sign stands bright red; then it flickers like a tube that fails, two short dips, and the letters come off
     const drop = () => { const w = ua.value, still = () => sg.dataset.is === "bad" && ua.value === w, dips = [{ opacity: 1 }, { opacity: .25, offset: .2 }, { opacity: 1, offset: .42 }, { opacity: .12, offset: .7 }, { opacity: .8, offset: .85 }, { opacity: .5 }];
-      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach(el => FX.a(el, dips, { duration: 120, easing: "linear" })); }, SIGN_RED);
+      const loose = k => [0, 5, -4, 9].map(r => ({ rotate: (k % 2 ? r : -r) + "deg" })), stone = document.documentElement.dataset.skin === "greek"; // Greek: no lamps, the bronze letters work loose on their pins
+      if (FX.ok()) ctx.t(() => { if (still()) [...$$("b", sl), $(".sign-glow", sg)].forEach((el, k) => FX.a(el, stone && el.matches("b") ? loose(k) : dips, { duration: 120, easing: "linear" })); }, SIGN_RED);
       ctx.t(() => { if (!still()) return; clear(); if (!FX.ok()) ctx.t(() => { if (sg.dataset.is === "") ask(); }, 500); }, FX.ok() ? SIGN_RED + 120 : 700); };
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
