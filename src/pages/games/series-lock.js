@@ -35,7 +35,14 @@ function slkFit(el, room) {
 }
 function seriesLock(stage) {
   const lock = $(".slock", stage), row = $(".slk-nums", lock), win = $(".slk-win", lock), arm = () => $(".slk-arm", lock);
-  const fitRow = () => { const cs = getComputedStyle(row); slkFit($(".slk-row", row) || row, row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); };
+  const fitRow = () => { const cs = getComputedStyle(row); slkFit($(".slk-row", row) || row, row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)); $$(".hop", row).forEach(arc); };
+  // a step told: an arc from the middle of one number to the middle of the next, with what was done in a gap at its top
+  function arc(el) {
+    const n = el.parentNode, was = $("u", n.previousElementSibling), svg = $(".slk-arc", n); if (!el.textContent || !was) return;
+    const x = n.getBoundingClientRect().left, mid = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2 - x; }, a = mid(was) + 5, b = mid($("u", n)) - 5, w = b - a, h = parseFloat(getComputedStyle(el).fontSize) * 1.05, path = svg.firstElementChild;
+    el.style.left = (a + b) / 2 + "px"; path.setAttribute("d", `M${a} -5C${a + w * .12} ${-h * 1.12} ${a + w * .3} ${-h - 1} ${(a + b) / 2} ${-h}S${b - w * .12} ${-h * 1.12} ${b} -5`);
+    const all = path.getTotalLength(), gap = el.offsetWidth + 8, leg = Math.max(0, (all - gap) / 2); path.setAttribute("stroke-dasharray", `${leg} ${gap} ${leg} 99`); svg.style.display = leg < 7 ? "none" : "";
+  }
   const fitFace = () => { const f = win.lastElementChild; if (!f) return; const side = Math.max(16, ...$$(".hop,.was", f).map(e => e.textContent ? e.offsetWidth + 18 : 0)); slkFit($("span", f), win.clientWidth - 2 * side); };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
   const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `<em class="hop"></em>${was ? `<s class="was">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
@@ -54,14 +61,14 @@ function seriesLock(stage) {
     fit,
     deal(shown) {
       const wasOpen = lock.classList.contains("open"); lock.classList.remove("open", "shut");
-      row.innerHTML = `<div class="slk-row">${shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? '<em class="hop"></em>' : ""}<u>${slkNum(x)}</u></span>`).join("")}</div>`;
+      row.innerHTML = `<div class="slk-row">${shown.map((x, i) => `<span class="n" style="--i:${i}">${i ? '<svg class="slk-arc" aria-hidden="true"><path/></svg><em class="hop"></em>' : ""}<u>${slkNum(x)}</u></span>`).join("")}</div>`;
       fit(); if (wasOpen) FX.a(arm(), [{ transform: "translateY(var(--sup)) rotate(var(--tilt))" }, { transform: "translateY(2px)", offset: .75 }, { transform: "none" }], { duration: 200, easing: "ease-in" });
       turn(face("?", "ask"));
     },
     typed(v) { win.replaceChildren(v ? face(v, "typed") : face("?", "ask")); fitFace(); },
-    // what was done to each number, over the gap; the last step stands on the roller, for it leads to the answer
+    // what was done to each number, on an arc over the gap; the last step stands on the roller, for it leads to the answer
     hop(k, text, color, last) {
-      const el = last ? $(".hop", win.lastElementChild) : $$(".hop", row)[k]; if (!el) return; el.textContent = text; el.classList.toggle("ok", color === "ok"); if (last) fitFace();
+      const el = last ? $(".hop", win.lastElementChild) : $$(".hop", row)[k]; if (!el) return; el.textContent = text; el.classList.toggle("ok", color === "ok"); if (last) fitFace(); else { arc(el); const line = $(".slk-arc", el.parentNode); line.classList.toggle("ok", color === "ok"); FX.a(line, [{ transform: "scaleX(.2)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 }); }
       FX.a(el, [{ transform: "translate(var(--hx),6px)", opacity: 0 }, { transform: "translate(var(--hx),0)", opacity: 1 }], { duration: 200 });
     },
     split() { $$(".n", row).forEach((el, i) => el.classList.add(i % 2 ? "gb" : "ga")); },

@@ -1,5 +1,6 @@
 /* ABOUT THIS FILE
-   Symbol Code (the SDMT, 90 seconds). Your answer is stamped: a press comes down on the card in the gate, prints your digit on it, and the belt takes it away.
+   Symbol Code (the SDMT, 90 seconds). Your answer is stamped: a press comes up from under the belt, prints your digit on the card's foot, and the belt
+   takes it away. The symbol is never covered. After a miss the symbol's own column in the key lights up for a moment.
 */
 /* ---------- Symbol Code (coding) ---------- */
 const CODE_GL = [
@@ -28,23 +29,25 @@ G({
       if (slide) stamp();
       shownAt = performance.now();
     };
-    // the press is down after 40 ms and up again at 130. Then the belt moves: the next symbol stands in the gate after 170 ms, as it did before there was a press
+    // the press is up after 40 ms and down again at 130. Then the belt moves: the next symbol stands in the gate after 170 ms, as it did before there was a press
     const stamp = () => {
       const cur = $(".cs", cq).getBoundingClientRect(), Q = $$(".cs", cq), box = e => e.getBoundingClientRect(), mid = r => r.left + r.width / 2, opt = { duration: 130, delay: 40, easing: FX.E, fill: "backwards" }, R = Q.map(box);
-      const up = getComputedStyle($(".cram", cq)).transform, low = cur.bottom - box(cq).bottom - 2;
-      FX.a($(".cram", cq), [{ transform: up, easing: "ease-in" }, { transform: `translateY(${low}px)`, offset: .31 }, { transform: `translateY(${low}px)`, offset: .42, easing: "ease-out" }, { transform: up }], { duration: 130, easing: "linear" });
+      const card = $(".cpv:not(.old,.out)", cq), foot = $("b", card).offsetHeight * cur.height / card.offsetHeight, ram = $(".cram", cq), rest = getComputedStyle(ram).transform, hit = cur.bottom - foot + 3 - box(cq).top - ram.offsetTop;
+      FX.a(ram, [{ transform: rest, easing: "ease-in" }, { transform: `translateY(${hit}px)`, offset: .31 }, { transform: `translateY(${hit}px)`, offset: .4, easing: "ease-out" }, { transform: rest }], { duration: 130, easing: "linear" });
       $$(".cpv", cq).forEach(el => {
         const out = el.matches(".out");
         if (out || el.matches(".old")) { FX.a(el, [{ transform: `translateX(${el.offsetWidth * (out ? .4 : 1) + 4}px)`, opacity: 1 }, { opacity: 1, offset: .7 }, { transform: out ? "translateX(-60%)" : "none", opacity: out ? 0 : 1 }], opt); return; }
-        // the card you answered: held under the press, printed, then off to the left with the rest of the belt
+        // the card you answered: jumped by the press, printed, then off to the left with the rest of the belt
         const to = box(el), at = `translateX(${mid(cur) - mid(to)}px) scale(${cur.height / to.height})`;
-        FX.a(el, [{ transform: at }, { transform: "none" }], opt);
+        FX.a(el, [{ transform: `translateY(-5px) ${at}` }, { transform: "none" }], opt);
         FX.a($("b", el), [{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], { duration: 40, easing: "linear" });
       });
       Q.forEach((q, k) => { const from = R[k + 1] || { left: R[k].left + 34, width: R[k].width * .8 }; FX.a(q, [{ transform: `translateX(${mid(from) - mid(R[k])}px) scale(${from.width / R[k].width})` }, { transform: "none" }], opt); });
     };
     // the symbol you just answered goes left as a card, your digit stamped on it, struck through if it was wrong; the two before it move on, the oldest under the roller
     const done = (ok, d) => gone = [...gone.slice(-2).map(c => c.replace("cpv old ", "cpv out ").replace(/cpv (?=[yn])/, "cpv old ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${d}</s>`}</b></div>`];
+    // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
+    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -59,7 +62,7 @@ G({
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        done(false, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        told(want); done(false, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }

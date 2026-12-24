@@ -32,27 +32,32 @@ G({
       [...sl.children].forEach((el, k) => { const ch = v[k] || ""; if (el._c !== ch || el._z !== size + room) { el._c = ch; el._z = size + room; el.innerHTML = ch ? signLetter(ch, size, room) : ""; } el.className = ch ? "up" + (k === told && ch === cur[k] ? " told" : "") : k === v.length ? "now" : ""; });
     }
     const lay = () => { ul.innerHTML = signBench(ul, [...sc]); mark(); };
-    const ask = () => sayAsk(ue, "Make one word");
+    const ask = () => { const was = ue.classList.contains("no"); sayAsk(ue, "Make one word"); if (was) FX.a(ue.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); };
     // a letter goes up from the bench to its place
     const rise = (k, o = {}) => { const el = sl.children[k] && sl.children[k].firstElementChild, key = ul.children[from[k]]; if (!el || !key || !FX.ok()) return;
       const a = key.getBoundingClientRect(), b = sl.children[k].getBoundingClientRect(), x = parseFloat(el.style.getPropertyValue("--x")) || 1, s = parseFloat(getComputedStyle(ul).getPropertyValue("--l")) / parseFloat(getComputedStyle(sl).fontSize);
       FX.a(el, [{ transform: `translate(${(a.left + a.width / 2 - b.left - b.width / 2) / x}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})` }, { transform: "none" }], Object.assign({ duration: 170, easing: "cubic-bezier(.3,.9,.4,1)" }, o)); };
-    // a wrong word: the tubes flicker out and its letters drop back to their places on the bench (what Hint gave you stays up). Nothing waits for it: a letter you tap or
+    // a wrong word: its letters come off the sign one after the other, still red, cool down as they fall and land each in its own place on the bench (what Hint gave you stays up). Nothing waits for it: a letter you tap or
     // type meanwhile starts the next try, and a letter you take off yourself keeps the rest standing
     const clear = () => {
       const w = ua.value, keep = told >= 0 && w.toLowerCase().startsWith(cur.slice(0, told + 1)) ? told + 1 : 0, at = [...sl.children].map(el => el.getBoundingClientRect()), was = from.slice();
       missed = w; ua.value = w.slice(0, keep); mark(); if (!FX.ok()) return;
       const s = parseFloat(getComputedStyle(sl).fontSize) / parseFloat(getComputedStyle(ul).getPropertyValue("--l"));
       was.slice(keep).forEach((i, k) => { const key = ul.children[i], a = at[k + keep]; if (!key || !a) return; const b = key.getBoundingClientRect();
-        FX.a(key, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${s})` }, { transform: "translateY(4px)", offset: .8 }, { transform: "none" }], { duration: 190, easing: "cubic-bezier(.5,0,.7,1)", delay: k * 8, fill: "backwards" }); });
+        const x = a.left + a.width / 2 - b.left - b.width / 2, y = a.top + a.height / 2 - b.top - b.height / 2, wait = k * 38, l = key.firstElementChild.cloneNode(true);
+        key.classList.add("land"); l.className = "hot"; l.style.setProperty("--hot", wait + "ms"); key.append(l); // its print lies on the bench until it is there
+        ctx.t(() => landed(key, l), wait + 230);
+        // straight down out of its socket first, then over to its place
+        FX.a(l, [{ translate: `${x}px ${y}px`, scale: `${Math.min(s, (a.width - 2) / key.firstElementChild.getBoundingClientRect().width)} ${s}`, easing: "cubic-bezier(.5,0,.9,.7)" }, { translate: `${x * .8}px ${y * .4}px`, scale: s + (1 - s) * .35, offset: .5, easing: "cubic-bezier(.2,.4,.5,1)" }, { translate: "0 4px", scale: 1, offset: .84 }, { translate: "0 0", scale: 1 }], { duration: 230, easing: "linear", delay: wait, fill: "backwards" }); });
     };
-    const drop = () => { const w = ua.value; if (FX.ok()) ctx.t(() => { if (sg.dataset.is === "bad") FX.a(sl.firstElementChild && sl, [{ opacity: 1 }, { opacity: .3, offset: .3 }, { opacity: .9, offset: .5 }, { opacity: .15 }], { duration: 110, easing: "linear" }); }, 220);
-      ctx.t(() => { if (sg.dataset.is === "bad" && ua.value === w) clear(); }, FX.ok() ? 330 : 700); };
+    const landed = (key, l) => { l.remove(); if (!$(".hot", key)) key.classList.remove("land"); };
+    const drop = () => { const w = ua.value; if (FX.ok()) ctx.t(() => { if (sg.dataset.is === "bad") FX.a(sl.firstElementChild && sl, [{ opacity: 1 }, { opacity: .6, offset: .4 }, { opacity: 1 }], { duration: 110, easing: "linear" }); }, 90);
+      ctx.t(() => { if (sg.dataset.is === "bad" && ua.value === w) clear(); }, FX.ok() ? 200 : 700); };
     ua.addEventListener("input", e => { if (uSkip) { ua.value = ""; return; } if (sg.dataset.is === "bad" && e.data && ua.value.length > cur.length) { ua.value = ua.value.slice(0, cur.length); clear(); ua.value += e.data; } ask(); mark(); if (e.inputType && e.inputType.startsWith("delete")) SFX.p("anagram.back"); else SFX.p("anagram.tile", ua.value.length); });
     const uFocus = () => { if (!matchMedia("(pointer:coarse)").matches) ua.focus({ preventScroll: true }); }; 
     // a tap on a letter on the sign takes it down again
     sl.onclick = e => { const k = [...sl.children].indexOf(e.target.closest("i")); if (!uSkip && k >= 0 && k < ua.value.length) { SFX.p("anagram.back"); ua.value = ua.value.slice(0, k) + ua.value.slice(k + 1); from.splice(k, 1); ask(); mark(); } uFocus(); };
-    ul.onclick = e => { const t = e.target.closest("button"); if (uSkip || !t) return; if (sg.dataset.is === "bad") { clear(); if (t.classList.contains("used")) return; t.getAnimations().forEach(a => a.cancel()); } if (t.classList.contains("used") || ua.value.length >= cur.length) return; const i = [...ul.children].indexOf(t); from[ua.value.length] = i; ua.value += sc[i]; SFX.p("anagram.tile", ua.value.length); ask(); mark(); rise(ua.value.length - 1); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
+    ul.onclick = e => { const t = e.target.closest("button"); if (uSkip || !t) return; if (sg.dataset.is === "bad") { clear(); if (t.classList.contains("used")) return; } $$(".hot", t).forEach(l => landed(t, l)); if (t.classList.contains("used") || ua.value.length >= cur.length) return; const i = [...ul.children].indexOf(t); from[ua.value.length] = i; ua.value += sc[i]; SFX.p("anagram.tile", ua.value.length); ask(); mark(); rise(ua.value.length - 1); uFocus(); if (ua.value.length === cur.length) $("#uf", stage).requestSubmit(); };
     $("#ub", stage).onclick = () => { if (uSkip) return; ask(); SFX.p("anagram.back"); ua.value = ua.value.slice(0, -1); mark(); uFocus(); };
     $("#uh", stage).onclick = () => {
       if (uSkip) return; ask(); if (missed && ua.value.length <= told + 1) ua.value = missed; let p = 0; while (p < ua.value.length && ua.value[p].toLowerCase() === cur[p]) p++; // letters already right stay

@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion:reduce){.combo>:is(b,span){transition:none}}
 .combo b{position:relative;display:block;height:34px;overflow:hidden;border-radius:7px;background:#0A0A0C;box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(255,255,255,.18);font:900 21px/34px var(--f-wide)!important;font-variation-settings:"wdth" 112!important;letter-spacing:-.02em;text-align:center}
 .combo b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(23,23,27,.5),rgba(23,23,27,.08) 22%,rgba(23,23,27,0) 40%,rgba(23,23,27,0) 66%,rgba(23,23,27,.12) 80%,rgba(23,23,27,.52))}
-.combo u{position:absolute;inset:0;text-decoration:none;background:linear-gradient(#FFF,#ECECF0);color:#17171B}
+.combo u{position:absolute;inset:0;text-decoration:none;background:linear-gradient(#FFF,#ECECF0);color:#17171B}.combo u small{margin-left:3px;font:600 13px/1 var(--f-body);letter-spacing:0}
 .combo span{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.combo i{height:6px;border-radius:2px;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.combo i.on{background:var(--q-ok);box-shadow:none}
 /* on the stage's own ground */
 html:not([data-skin="greek"]) .stage :is(.mbox,.rot)>.combo.combo i.on{background:#1FAA69}
