@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: Quick Math is a schoolchild's writing tablet: two leaves joined by two bronze hinges, in the clay frame of the other games. The upper leaf holds beeswax, the lower one the marble keys. The sum is cut into the wax, a stylus of bone lies
-   under it, and your answer goes into a part pressed deeper. The last solved sum is a clay tag. Layout: themes/lab/screens/number-rail.css. Listed by play.css.
+   under it, and your answer goes into a part pressed deeper. A right sum is sealed in green glaze for a moment. Layout: themes/lab/screens/number-rail.css. Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.mbox,.manual[aria-label$="Quick Math"] .mex){--wx:#E2BF82;--wx-lo:#CDA25F;--wx-cut:#9C7136;--wx-hi:#F5DFB3;--wd:#A4502D;--wd-hi:#CE8059;--wd-lo:#642F17;--wf:6px;--sx:var(--wf);--sy:24px;--px:24px;--q:#2B1A0C;--q-soft:#4E3416;--q-ok:#1F5E14;--q-now:#1F6614;--say-ink:#2B1A0C;--say-bg:none;--say-sh:none;--up-bg:none;--up-ink:var(--q);--up-sh:none}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.mbox,.manual[aria-label$="Quick Math"] .mex){--wx:#C0924D;--wx-lo:#A97A37;--wx-cut:#744D1B;--wx-hi:#DDB677;--wd:#833D20;--wd-hi:#AE6440;--wd-lo:#3A180A;--q:#1C1006;--q-soft:#2B1A0C;--say-ink:#1C1006;--q-ok:#0F3D08;--q-now:#0F3D08}
@@ -23,14 +23,26 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .aslot:not(.ok,.lock){background:var(--wx-lo);box-shadow:inset 0 4px 0 var(--wx-cut),0 2px 0 var(--wx-hi)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .aslot:not(.ok,.lock) .mans{color:var(--q)!important}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .ansl>.aslot:is(.shown,.hit):not(.ok,.lock){box-shadow:inset 0 0 0 4px #2F7A22,0 2px 0 var(--wx-hi)}
-/* the sum you just solved: one clay tag in a groove, large enough to read in passing. The ones before it are gone */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.mtrail:not(:empty){flex-basis:50px;justify-content:center;padding:5px 0;background:var(--wx-lo);box-shadow:inset 0 3px 0 var(--wx-cut)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .mtrail i{height:36px;padding:0 16px;gap:9px;font-size:27px;line-height:36px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .mtrail i svg{width:18px;height:18px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .mtrail i:not(:first-child){display:none}
+/* right: the whole sum is sealed. A plate of green glaze is pressed into the place you wrote in, white letters, a rim cut round it; then the wax is free again */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.mtrail{display:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .aslot.lock{justify-content:center;padding:.08em 0 0;font-size:min(.86em,54px);background:#2F7A22;box-shadow:inset 0 2px 0 #62B64F,inset 0 0 0 5px #2F7A22,inset 0 0 0 7px #8FD07B,0 3px 0 #1D4E14}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox .aslot.shown{--qm-no:#A81A10}
 @media (min-height:601px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox.qbox{padding-block:24px calc(var(--wf) + 11px)!important}}
 /* the how-to picture: the numbers cut into the wax, the stylus under them */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .manual[aria-label$="Quick Math"] .mex .hsh:has(>.hs-w){display:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .manual[aria-label$="Quick Math"] .mex .hi{fill:var(--q)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .manual[aria-label$="Quick Math"] .mex{--wi:var(--q)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .manual[aria-label$="Quick Math"] .mex .hf-m{fill:#F6EFDF}
-/* the run counter: a clay peg board */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo b{box-shadow:0 0 0 2px var(--wd-lo)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo i:not(.on){background:var(--wx-cut);box-shadow:none}
+/* the run: pegs in the wax, and from x2 on a struck bronze coin */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo{--cd:58px;--cbu:-49px;top:calc(var(--sy) + var(--voice)/2 - 25px);right:calc(var(--sx) + 6px);justify-items:center;gap:6px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo>span{width:100%}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo b{width:var(--cd);height:var(--cd);border-radius:50%;background:#C99C5C;box-shadow:inset 0 0 0 3px #EFD29A,inset 0 0 0 4.5px #74542A,0 0 0 1.5px #5B4020,0 4px 0 #5B4020}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo b::after{content:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u{display:grid;place-content:center;justify-items:center;background:none;color:#241505;font:800 30px/27px "Cinzel",Georgia,serif;letter-spacing:-.02em;text-shadow:0 1.5px 0 #EFD29A}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u small{margin:-1px 0 0;font:700 13px/13px var(--f-body);text-shadow:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo i:not(.on){background:var(--wx-cut);box-shadow:none}
+@media (max-height:620px){
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo{--cd:40px;--cbu:-24px;top:calc(var(--sy) + var(--voice)/2 - 22px);gap:3px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u{font-size:19px;line-height:18px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.combo u small{font-size:11px;line-height:10px}
+}
 /* no band on the lowest phones: the wax goes up to the rim */
 @media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .mbox.mbox.mbox{background:linear-gradient(112deg,transparent 54%,rgba(255,250,230,.17) 54% 80%,transparent 80%),var(--wx)!important;box-shadow:inset 0 0 0 2px var(--terra),0 4px 0 var(--terra-lo)!important}}
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.mbox,.manual[aria-label$="Quick Math"] .mex){--wf:5px;--sy:21px;--px:17px}}@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.mbox,.manual[aria-label$="Quick Math"] .mex){--wf:4px;--sy:9px;--px:14px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .mbox>.sum::before{filter:none}}
