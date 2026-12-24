@@ -1,0 +1,25 @@
+/* ABOUT THIS FILE
+   Sudoku in Lab, the idea of the board: nine enamel plates lie on the graphite case. The given numbers are printed on the plate; every cell still to fill is a hole
+   cut through it, down to the case. A number you place is a cap, the same as its key, set into the hole: a dark seam runs round it, so your numbers and the
+   printed ones never look alike. A box that is right closes to one whole plate. A finished row, column or box answers with a band of light (sweep(), sudoku.js).
+   Base of the board and its states: sudoku-look.css. Greek has its own marble board. Listed by board-fill.css.
+*/
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#F4F4F7;--peer:#DADAE3;--same:#A9A9B7;--hole:#2B2B32;--hole-peer:#50505C;--hole-sh:inset 0 2.5px 3px rgba(0,0,0,.6),0 1px 0 #FFF;--cap:linear-gradient(#FFF,#F1F1F4);--cap-side:#B2B2BF;--seam:#26262C;--pen:#17171B;--note:#F4F4F6}
+html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#3E3E49;--peer:#565663;--same:#83838F;--hole:#0B0B0E;--hole-peer:#25252D;--hole-sh:inset 0 2.5px 3px #000,0 1px 0 rgba(255,255,255,.13);--cap:linear-gradient(#DEDEE5,#C2C2CC);--cap-side:#7C7C88;--seam:#050507;--pen:#17171B;--note:#F4F4F6}
+/* a hole */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c:not(.given,.sel,.flat)::before{content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:5px;background:var(--hole);box-shadow:var(--hole-sh)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.peer:not(.given,.sel,.flat,.user)::before{background:var(--hole-peer)}
+/* your number: a cap in the hole */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user:not(.sel,.wrong,.flat)::before{inset:3px 3px 5px;border-radius:5px;background:var(--cap);box-shadow:inset 0 1px 0 #FFF,0 2px 0 var(--cap-side),0 0 0 1.5px var(--seam),0 3.5px 0 1.5px var(--seam)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user:not(.wrong){font-weight:800;color:var(--pen)}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user:not(.sel,.wrong,.flat)>b{top:-1px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user.same:not(.sel,.wrong,.flat)::before{background:var(--same)}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user.peer:not(.sel,.wrong,.flat)::before{background:linear-gradient(#EFEFF3,#E2E2E9)}
+html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user.peer:not(.sel,.wrong,.flat)::before{background:linear-gradient(#F0F0F4,#D6D6DE)}html.lay-d[data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user:is(.sel,.flat):not(.wrong){color:#F4F4F6}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.user.same:not(.flat,.sel){background:var(--sq)}
+/* a wrong one: its cap is red (its X: sudoku-look.css) */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.wrong{z-index:3}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.wrong:not(.sel){background:var(--sq)!important;color:#FFF!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.wrong:not(.sel)::before{inset:3px 3px 5px;background:linear-gradient(#C8252E,#A9121B);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #6E0A10,0 0 0 1.5px var(--seam),0 3.5px 0 1.5px var(--seam)}
+/* the printed plate: no lines between the cells, the holes make them; a thin one where two printed cells meet */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.given>b{text-shadow:none}
+/* pencil marks are chalk on the dark floor of the hole */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c .notes{inset:2px 4px 3px;color:var(--note);font-weight:600;font-size:clamp(10px,3.4cqw,13px)}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.sd.sd .c.sel .notes{color:var(--ink)}
+/* the band of light */
+.sd.sd{position:relative}.sdsweep{position:absolute;z-index:4;overflow:hidden;border-radius:6px;pointer-events:none}.sdsweep i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,rgba(23,150,92,.5) 41%,rgba(255,255,255,.9) 50%,rgba(23,150,92,.5) 59%,transparent 80%)}.sdsweep.down i{background:linear-gradient(transparent 20%,rgba(23,150,92,.5) 41%,rgba(255,255,255,.9) 50%,rgba(23,150,92,.5) 59%,transparent 80%)}

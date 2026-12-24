@@ -64,7 +64,7 @@ G({
       justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
       // a finished 3×3 plate settles into the frame; only one finished by this very move is seen to move
       const flat = new Set([...Array(9).keys()].filter(b => val.every((v, i) => boxOf(i) !== b || v === sol[i]))), sinks = b => boxPrev && !boxPrev.has(b);
-      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - val.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
+      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - val.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
       const isPeer = sel >= 0 ? peers(sel) : () => false, sv = sel >= 0 ? val[sel] : 0;
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
@@ -94,9 +94,16 @@ G({
       FX.pop(cell, 1.22, 280); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
-      const fin = new Set(); units.forEach(u => { if (u.every(j => val[j] === sol[j])) u.forEach(j => fin.add(j)); });
-      SFX.p(fin.size ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
-      if (fin.size) FX.wave([...fin].map(j => sg.children[j]), cell, 34, FX.tint(FX.GOOD, 0.32));
+      const fin = units.filter(u => u.every(j => val[j] === sol[j]));
+      SFX.p(fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
+      if (FX.ok()) fin.forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[8]], k));
+    }
+    // a finished row, column or box: a band of light runs over it once, from its first cell to its last
+    function sweep(a, b, k) {
+      const x = a.offsetLeft, y = a.offsetTop, w = b.offsetLeft + b.offsetWidth - x, h = b.offsetTop + b.offsetHeight - y, down = h > w * 2;
+      const el = document.createElement("div"); el.className = "sdsweep" + (down ? " down" : ""); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; el.innerHTML = "<i></i>"; sg.append(el);
+      const ax = down ? "Y" : "X"; FX.a(el.firstChild, [{ transform: `translate${ax}(-100%)` }, { transform: `translate${ax}(100%)` }], { duration: 290, delay: k * 90, fill: "both", easing: "cubic-bezier(.4,.1,.5,1)" });
+      ctx.t(() => el.remove(), 300 + k * 90);
     }
     function complete() {
       if (val.every((v, i) => v === sol[i])) { done = true; ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.42), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(secs(), (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }

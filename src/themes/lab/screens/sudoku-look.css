@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Sudoku. Lab: nine metal plates standing in the graphite slab (logic-stage.css), a gutter between them. Given numbers are printed, black and heavy;
-   yours lie in the cell as small white tiles, written in blue pen. The picked cell is a white key with a ring in the accent color and, while it is empty, a blinking caret. A finished plate settles flush and shines. k1 to k4 are a plate's corners, kb its bottom row, flat a finished
+   yours are caps set into holes in the plate (sudoku-plates.css). The picked cell is a white key with a ring in the accent color and, while it is empty, a blinking caret. A finished plate settles flush and shines. k1 to k4 are a plate's corners, kb its bottom row, flat a finished
    plate, --bx and --by a cell's place in it (pages/games/sudoku.js). Greek has its own marble board (themes/greek/). Listed by play.css.
 */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd{--u:calc((100% - 10px)/9);--g:calc(var(--u) + 5px);--sq:#F3F3F6;--peer:#DCDCE4;--same:#ABABB8;--hair:#D3D3DC;--side:#9A9AA8;--pen:#1F5BD0;--lip:#FFF;--tilebg:linear-gradient(#FFF,#FAFAFC);--tileside:#B4B4C2;--pick:linear-gradient(#FFF,#FBFBFD);--pick-side:#83838F;grid-template-columns:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));grid-template-rows:var(--u) var(--u) var(--g) var(--u) var(--u) var(--g) repeat(3,var(--u));box-sizing:border-box;border:0;padding:9px;overflow:visible;border-radius:var(--r)!important;background:var(--slab)}
