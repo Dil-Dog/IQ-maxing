@@ -9,10 +9,6 @@ html:not([data-skin=greek]) .fp .fplate{--panel2:#FAFAFB;border-radius:12px;padd
 html[data-theme=dark]:not([data-skin=greek]) .fp .fplate{--panel2:#2B2B32;background:linear-gradient(#303038,#27272E);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507,0 6px 10px -3px rgba(0,0,0,.5)}
 html:not([data-skin=greek]) .fp .frow{min-height:56px}
 html:not([data-skin=greek]) .fp .frow>.fl,html:not([data-skin=greek]) .fp .cn{font-size:16px}
-/* the volume belongs to Sound: no line between the two */
-html:not([data-skin=greek]) .fp .frow.vrow{min-height:44px;margin:-6px 0 6px;box-shadow:none}
-/* the slot begins where the row begins: the cap may hang over its ends by half its width */
-html:not([data-skin=greek]) #sheet .fp .vol input{width:calc(100% + 13.5px);margin-left:-13.5px}
 /* a switch: a slot cut into the plate. Off is the empty gray slot, on is filled with ink */
 html:not([data-skin=greek]) .fp .hsw button:not(.two){width:56px;height:34px;background:linear-gradient(#C6C6CF,#D3D3DB);box-shadow:inset 0 2px 3px rgba(23,23,40,.3),0 1px 0 #FFF}
 html:not([data-skin=greek]) .fp .hsw button:not(.two)[aria-checked=true]{background:linear-gradient(#0E0E11,#2A2A31);box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 #FFF}

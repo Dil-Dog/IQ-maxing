@@ -43,8 +43,10 @@
     const hd = document.createElement("div"); hd.className = "fph"; hd.appendChild(h3);
     hd.insertAdjacentHTML("beforeend", `<button class="donek" data-close aria-label="Done">${CHK}</button>`);
     // Sound
-    const vol = snd.querySelector("label.vol"); const vr = vol ? frow(null, vol) : null; if (vr) vr.classList.add("vrow");
-    const sound = plate("", mark(frow("Sound", snd.querySelector(".hsw")), vol && vol.querySelector(".vi")), vr,
+    // the slider lies in the Sound row, between its name and its switch; a tap on it is no tap on the switch
+    const vol = snd.querySelector("label.vol"), srow = mark(frow("Sound", snd.querySelector(".hsw")), vol && vol.querySelector(".vi"));
+    if (vol) { srow.classList.add("vrow"); srow.querySelector(".fl").after(vol); vol.addEventListener("click", e => e.stopPropagation()); }
+    const sound = plate("", srow,
       hap ? mark(frow("Haptics", hap.querySelector(".hsw")), stroke('<rect x="7.500" y="3.500" width="9" height="17" rx="2.200"/><path d="M11 17.500h2M4 8.500v7M1.500 10.500v3M20 8.500v7M22.500 10.500v3"/>')) : null,
       vce ? mark(frow("Coach voice", vce.querySelector(".hsw")), CC_FACE) : null, rem ? mark(remRow(rem), stroke('<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4M12 5V3.500"/>')) : null);
     // Look

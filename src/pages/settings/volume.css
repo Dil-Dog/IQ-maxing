@@ -2,11 +2,12 @@
    Look of the volume slider.
 */
 /* ===== v73: volume slider ===== */
-#sheet .vol{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:52px}
+#sheet .vol{display:block;transition:opacity .2s}
 /* the speaker stands before "Sound" (faceplates.js); its waves show how loud */
 #sheet .fplate:has(.vol:is(.off,[data-waves="0"])) .vi :is(.w1,.w2),#sheet .fplate:has(.vol[data-waves="1"]) .vi .w2{display:none}
-#sheet .vol b{font:900 17px/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:var(--ink);text-align:right}
-#sheet .vol.off{opacity:.45}
+/* the number is for a screen reader and for the drawing; the speaker shows how loud */
+#sheet .vol b{display:none}
+#sheet .vol.off{opacity:.3}#sheet .vol.off input{cursor:default}
 #sheet .vol input{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:none}
 #sheet .vol input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--v,100%),var(--line) var(--v,100%))}
 #sheet .vol input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--v,100%),var(--line) var(--v,100%))}

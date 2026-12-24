@@ -25,25 +25,25 @@
       // set the look directly after the switch has slid: another tap may have redrawn or closed Settings by then
       fade(() => { S().theme = (on ? left : right)[0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }, 240); };
   }
-  // the accent dial: seven colors around a knob. Tap a color, or turn the knob: it clicks to the nearest one and the whole app fades to it
-  const SWEEP = 270, A0 = -135, STEP = SWEEP / (AC.length - 1), ang = i => A0 + i * STEP;
+  // the accent dial: seven colors evenly round a knob, red at the top. Tap a color, or turn the knob: it clicks to the nearest one and the whole app fades to it
+  const STEP = 360 / AC.length, near = (i, a) => a + ((i * STEP - a) % 360 + 540) % 360 - 180; // the angle of color i that is the shortest turn away from a
   function dial(row) {
     const seg = row.querySelector(".seg2"); if (!seg) return; seg.classList.add("hwhide");
     const saved = () => Math.max(0, AC.findIndex(a => a[0] === (S().accent || "red")));
-    let cur = saved(), drag = null;
+    let cur = saved(), drag = null, turn = cur * STEP;
     const d = document.createElement("div"); d.className = "hdial"; d.dataset.name = AC[cur][1]; d.setAttribute("role", "radiogroup"); d.setAttribute("aria-label", "Accent color");
-    d.innerHTML = AC.map(([k, n, c], i) => { const a = ang(i) * Math.PI / 180; return `<button type="button" class="tick" role="radio" aria-checked="${i === cur}" aria-label="${n}" style="--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--c:${c}"><i></i></button>`; }).join("") + `<div class="knob" aria-hidden="true"><span class="ind"></span></div>`;
+    d.innerHTML = AC.map(([k, n, c], i) => { const a = i * STEP * Math.PI / 180; return `<button type="button" class="tick" role="radio" aria-checked="${i === cur}" aria-label="${n}" style="--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--c:${c}"><i></i></button>`; }).join("") + `<div class="knob" aria-hidden="true"><span class="ind"></span></div>`;
     seg.after(d);
     const ind = d.querySelector(".ind"), knob = d.querySelector(".knob"), ticks = [...d.querySelectorAll(".tick")];
     // where the knob points, the lit color and its name beside the dial
-    const show = i => { ind.style.transform = `rotate(${ang(i)}deg)`; ticks.forEach((t, k) => t.setAttribute("aria-checked", String(k === i))); const b = document.querySelector("#sheet .cn b"); if (b) { b.textContent = AC[i][1]; b.style.color = i === saved() ? "" : AC[i][2]; b.parentNode.style.setProperty("--dcol", i === saved() ? "var(--red)" : AC[i][2]); } };
-    const was = mem.dial; if (was !== undefined && was !== cur && !RM.matches) settle(ind, "transform", `rotate(${ang(was)}deg)`, `rotate(${ang(cur)}deg)`); else ind.style.transform = `rotate(${ang(cur)}deg)`;
+    const show = i => { turn = near(i, turn); ind.style.transform = `rotate(${turn}deg)`; ticks.forEach((t, k) => t.setAttribute("aria-checked", String(k === i))); const b = document.querySelector("#sheet .cn b"); if (b) { b.textContent = AC[i][1]; b.style.color = i === saved() ? "" : AC[i][2]; b.parentNode.style.setProperty("--dcol", i === saved() ? "var(--red)" : AC[i][2]); } };
+    const was = mem.dial; if (was !== undefined && was !== cur && !RM.matches) settle(ind, "transform", `rotate(${near(was, turn)}deg)`, `rotate(${turn}deg)`); else ind.style.transform = `rotate(${turn}deg)`;
     mem.dial = cur;
     const pick = i => { show(i); cur = i; mem.dial = i; clearTimeout(mem.ft); if (i === saved()) return;
       try { SFX.p("ui.pick"); } catch (e) {}
       mem.ft = setTimeout(() => fade(() => { S().accent = AC[i][0]; Store.commit(); applyTheme(); Chrome.paint(); if (Chrome.sheetOpen()) Chrome.openSheet(); }), 320); };
     ticks.forEach((t, i) => t.onclick = () => pick(i));
-    const at = e => { const r = knob.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; return Math.round((Math.max(A0, Math.min(A0 + SWEEP, a)) - A0) / STEP); };
+    const at = e => { const r = knob.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; return Math.round((a + 360) / STEP) % AC.length; };
     knob.onpointerdown = e => { clearTimeout(mem.ft); drag = { i: cur, moved: false, x: e.clientX, y: e.clientY }; try { knob.setPointerCapture(e.pointerId); } catch (er) {} d.classList.add("drag"); };
     knob.onpointermove = e => { if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.moved = true; if (!drag.moved) return; const i = at(e); if (i !== drag.i) { drag.i = i; show(i); try { SFX.p("ui.tab"); } catch (er) {} } };
     // a plain tap on the knob steps to the next color

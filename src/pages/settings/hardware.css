@@ -30,18 +30,18 @@ html[data-skin=greek] .hsw button[aria-checked=true]{background:var(--red)}
 .hsw .two i.on{color:var(--ink)}
 .hsw .two .k{--go:100%;width:69px;height:30px;border-radius:999px;background:var(--panel);transition-timing-function:cubic-bezier(.2,.8,.2,1)}
 /* the accent dial (its middle lies a little under the row's, because its lowest colors stand higher than its top one): 26px colors in 44px keys around a flat knob; its line points at the chosen one */
-.hdial{--o:56px;position:relative;width:142px;height:130px;flex:none}
-.hdial .tick{all:unset;cursor:pointer;position:absolute;left:calc(50% + var(--x)*var(--o));top:calc(71px + var(--y)*var(--o));width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.hdial{--o:55px;position:relative;width:142px;height:144px;flex:none}
+.hdial .tick{all:unset;cursor:pointer;position:absolute;left:calc(50% + var(--x)*var(--o));top:calc(74px + var(--y)*var(--o));width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .hdial .tick i{width:28px;height:28px;border-radius:50%;background:var(--c);transition:box-shadow .2s}
 .hdial .tick[aria-checked=true] i{box-shadow:0 0 0 3px var(--panel2),0 0 0 5px var(--ink)}
 .hdial .tick:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.hdial .knob{position:absolute;left:50%;top:71px;margin:-32px;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.hdial .knob{position:absolute;left:50%;top:74px;margin:-32px;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .hdial .ind{position:absolute;inset:0;transition:transform .34s cubic-bezier(.3,1.25,.5,1)}
 .hdial .ind::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 .hdial.drag .knob{cursor:grabbing}.hdial.drag .ind{transition-duration:.12s}
 html[data-theme=dark] .hdial .knob{background:#33333B;box-shadow:none}
 /* Lab: the knob is turned metal like Rotation's table, with a ring of ticks; every switch is a slot with a white cap in it */
-html:not([data-skin=greek]) .hdial::before{content:"";position:absolute;left:50%;top:71px;width:80px;height:80px;margin:-40px;border-radius:50%;background:repeating-conic-gradient(from -.7deg,var(--muted) 0 1.400deg,transparent 0 7.500deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.500px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.500px));opacity:.75}
+html:not([data-skin=greek]) .hdial::before{content:"";position:absolute;left:50%;top:74px;width:80px;height:80px;margin:-40px;border-radius:50%;background:repeating-conic-gradient(from -.7deg,var(--muted) 0 1.400deg,transparent 0 7.500deg);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.500px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.500px));opacity:.75}
 html:not([data-skin=greek]) .hdial .knob{background:repeating-radial-gradient(circle,rgba(23,23,40,.05) 0 .8px,transparent .8px 3px),conic-gradient(from 20deg,#E2E2E7,#FFF 12%,#DCDCE2 25%,#F6F6F8 38%,#D9D9DF 50%,#FFF 62%,#DEDEE4 75%,#F6F6F8 88%,#E2E2E7);box-shadow:inset 0 1px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.12),0 3px 0 #B4B4BE,0 8px 10px -2px rgba(23,23,40,.32)}
 html[data-theme=dark]:not([data-skin=greek]) .hdial .knob{background:repeating-radial-gradient(circle,rgba(255,255,255,.04) 0 .8px,transparent .8px 3px),conic-gradient(from 20deg,#3A3A43,#5A5A66 12%,#383840 25%,#4E4E59 38%,#363640 50%,#5A5A66 62%,#383840 75%,#4E4E59 88%,#3A3A43);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #050507,0 8px 10px -2px rgba(0,0,0,.6)}
 html:not([data-skin=greek]) .hdial .ind::after{top:6px;width:5px;height:18px;margin-left:-2.500px}
