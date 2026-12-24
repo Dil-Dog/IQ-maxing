@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
-   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on a velvet step behind the board (crownStep(), tall phones)
+   gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on three velvet steps beside the words (crownStep(), tall phones)
    or on the velvet in the foot of the case. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns turn to gold and their regions sink into place. crownWhy(): what is wrong, in words. CROWN_RULES: the four rules, each with a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
@@ -12,10 +12,13 @@ const crownCasts = () => `;--crown-s:url("${CROWN_PICS.silver}");--crown-gold:ur
 const crownArt = () => `<svg viewBox="0 0 240 218"><image href="${CROWN_PICS[document.documentElement.dataset.skin === "greek" ? "marble" : "silver"]}" width="240" height="218"/></svg>`;
 // a tall phone has room for the stand
 const crownStand = matchMedia("(max-width:699px) and (min-height:780px)");
-// the velvet step with n crowns; the function it gives back says how many still stand there
+// the velvet stand with n crowns on three steps, the smallest row at the top (it is emptied first); the function it gives back says how many still stand there.
+// --t: the step (0 = the front one), --x: how many places from the middle, --w: how many crowns wide a step is
+const CROWN_STEPS = { 6: [1, 2, 3], 7: [1, 2, 4], 8: [1, 3, 4] };
 function crownStep(line, n) {
-  const el = document.createElement("div"); el.className = "crstand"; el.dataset.n = n; el.setAttribute("aria-hidden", "true"); el.innerHTML = `<i>${CROWN}</i>`.repeat(n); line.append(el);
-  return left => [...el.children].forEach((i, k) => i.className = k < n - left ? "out" : "");
+  const el = document.createElement("div"), rows = CROWN_STEPS[n]; el.className = "crstand"; el.dataset.n = n; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = rows.map((w, r) => `<s style="--t:${2 - r};--w:${w}"></s>`).join("") + rows.map((w, r) => Array.from({ length: w }, (_, k) => `<i style="--t:${2 - r};--x:${k - (w - 1) / 2}">${CROWN}</i>`).join("")).join(""); line.append(el);
+  const all = $$("i", el); return left => all.forEach((i, k) => i.className = k < n - left ? "out" : "");
 }
 // the crown in this cell comes from the step it stood on
 function crownFlies(cell, step) {

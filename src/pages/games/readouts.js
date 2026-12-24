@@ -29,7 +29,7 @@ function makeCue(status, board) {
     big = String(big); el.className = name + " " + cls; if (sm._t !== small) sm.innerHTML = sm._t = small;
     if (b._t === big) return;
     const first = b._t === undefined; b.innerHTML = b._t = big; b.className = /^\d+$/.test(big) ? "num" : "";
-    if (!first) FX.a(b, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 140 });
+    if (!first && !(board && cls === "good")) FX.a(b, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 140 });
   };
   const row = foot => (kind, n, at) => {
     if (foot.children.length !== n || foot._k !== kind) { foot._k = kind; foot.className = "cfoot " + kind; foot.dataset.n = n; foot.innerHTML = "<i></i>".repeat(n); }
