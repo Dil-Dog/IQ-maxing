@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The board of Crowns: every color region is one raised slab of enamel in a dark tray. regionSlabs() walks round each region, pulls
-   its outline in a little (so a groove is left between two slabs), rounds the corners and draws it five times: its shadow, the lower lip, the edge
-   that catches the light, the face and a soft sheen. Cells inside a slab are only engraved. clashRing() draws the
+   its outline in a little (so a groove is left between two slabs), rounds the corners and draws it: its shadow, the lower lip, and in one group (.stop, which
+   sinks into the tray when the board is solved) the edge that catches the light, the face, its deeper color and a flash of light for that moment, a soft sheen and the engraved cells. clashRing() draws the
    same kind of outline, in red, round the cells two clashing crowns share. Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css.
 */
 // the outline of all cells whose reg is g: IX and IY = how far it stays inside them (sideways, up and down), R = its corners
@@ -27,17 +27,16 @@ function clashRing(n, shared) {
   const d = cellOutline(n, Array.from({ length: n * n }, (_, i) => shared(i) ? 1 : 0), 1, 2, 2, 16);
   return ["halo", "strip"].map(c => `<path class="${c}" d="${d}"/>`).join("");
 }
-// n = cells per side, reg = the region of every cell, color(g) = its css color
+// n = cells per side, reg = the region of every cell, color(g) = its css color, var(--rg0) to 7
 function regionSlabs(n, reg, color) {
   const at = (r, c) => r < 0 || c < 0 || r >= n || c >= n ? -1 : reg[r * n + c];
   // the lines between cells of one slab stop short of its edge
-  let cut = ""; const whole = (r, c, g) => at(r - 1, c - 1) === g && at(r - 1, c) === g && at(r, c - 1) === g && at(r, c) === g;
+  const cut = {}; const whole = (r, c, g) => at(r - 1, c - 1) === g && at(r - 1, c) === g && at(r, c - 1) === g && at(r, c) === g;
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-    const g = at(r, c), a = whole(r, c, g) ? 0 : 14;
-    if (at(r, c - 1) === g) cut += `M${c * 100} ${r * 100 + a}V${r * 100 + 100 - (whole(r + 1, c, g) ? 0 : 14)}`;
-    if (at(r - 1, c) === g) cut += `M${c * 100 + a} ${r * 100}H${c * 100 + 100 - (whole(r, c + 1, g) ? 0 : 14)}`;
+    const g = at(r, c), a = whole(r, c, g) ? 0 : 14; cut[g] = cut[g] || "";
+    if (at(r, c - 1) === g) cut[g] += `M${c * 100} ${r * 100 + a}V${r * 100 + 100 - (whole(r + 1, c, g) ? 0 : 14)}`;
+    if (at(r - 1, c) === g) cut[g] += `M${c * 100 + a} ${r * 100}H${c * 100 + 100 - (whole(r, c + 1, g) ? 0 : 14)}`;
   }
   return `<svg class="slabs" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="slabsheen" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".15"/><stop offset=".5" stop-color="#FFF" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".07"/></linearGradient></defs>`
-    + [...new Set(reg)].map(g => { const d = cellOutline(n, reg, g, 5, 9, 17); return `<g style="--rc:${color(g)}"><path class="sfall" d="${d}"/><path class="slip" d="${d}"/><path class="sedge" d="${d}"/><path class="sface" d="${d}"/><path class="ssheen" d="${d}"/></g>`; }).join("")
-    + `<path class="cut hi" d="${cut}"/><path class="cut" d="${cut}"/></svg>`;
+    + [...new Set(reg)].map(g => { const d = cellOutline(n, reg, g, 5, 9, 17); return `<g style="--rc:${color(g)};--rd:${color(g).replace("rg", "rd")}"><path class="sfall" d="${d}"/><path class="slip" d="${d}"/><g class="stop" data-r="${g}">${["sedge", "sface", "sdeep", "ssheen", "sflash"].map(c => `<path class="${c}" d="${d}"/>`).join("")}<path class="cut hi" d="${cut[g]}"/><path class="cut" d="${cut[g]}"/></g></g>`; }).join("") + "</svg>";
 }
