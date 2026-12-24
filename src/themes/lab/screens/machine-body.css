@@ -44,9 +44,10 @@ html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="gre
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cue:has(~.sch) .ticks.ticks i.on{background:var(--mc-ink)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cue:has(~.sch) .ticks.ticks i.now{background:var(--red)}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cue.good:has(~.sch) .ticks.ticks i{background:#1FAA69}
-/* numbers you have found: gone flat, still easy to read */
+/* numbers you have found: the key has dropped into the plate, its number hardly shows; by night the keys still up are lighter for it */
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#6A6A75}
-html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#9A9AA6}
+html.lay-d[data-scr="game"][data-theme="dark"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.sch button.done{color:#44444E;background:#0A0A0D!important;box-shadow:inset 0 5px 5px -2px #000,0 1px 0 rgba(255,255,255,.1)!important}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) .sch.sch{--key-edge:#24242B;--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.07)),linear-gradient(#4A4A56,#585865)}
 }
 /* a low counter has no dark window behind the last words */
 @container (max-height:139px){html[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not([data-theme="dark"]):not(#m) .stage>.cue.good:has(~.sch) .cin>b{color:#0E6B40!important}}
