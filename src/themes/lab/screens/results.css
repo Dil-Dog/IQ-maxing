@@ -58,7 +58,8 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .rnext>*{--red:var(
 /* your best again: a second, thin ring */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .islevel .scorewrap::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--red);animation:rlevel .5s .95s var(--spring) backwards}
 @keyframes rlevel{from{opacity:0;transform:scale(.9)}}
-/* the keys */
+/* the keys: white caps, for both can be pressed */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .rpage .rkeys .btn:not(#y):not(:active){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;flex:none;animation:up .5s .9s var(--ease) backwards}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rkeys .btn{min-height:56px;padding:0 12px;font-size:15px;font-weight:600;border:0;border-radius:var(--r)!important;background:var(--panel)!important;color:var(--ink)!important}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .hasnext .rkeys .btn{min-height:48px}

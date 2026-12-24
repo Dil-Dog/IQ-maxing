@@ -10,9 +10,9 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .grv{stroke:u
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop{stop-color:var(--g1)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring stop+stop{stop-color:var(--g2)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .arc{stroke:var(--red);stroke-width:4.6;stroke-linecap:butt;stroke-dasharray:calc(var(--sh)*329.9px) 400px;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.35));animation-name:rarc}
 @keyframes rarc{from{stroke-dasharray:0 400px}}
-/* a round under your best: the end is round, it runs a hair past its place and settles there; never past the best. It begins beside the tick (3.3), and its two round ends count as part of its length */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring.part{--arcn:rarcb;--al:max(.1px,calc(var(--sh)*329.9px - 5.6px))}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring.part .arc{stroke-linecap:round;stroke-dasharray:var(--al) 400px;stroke-dashoffset:-3.3px;animation-name:rarcb}
+/* a round under your best: the end is round, it runs a hair past its place and settles there; never past the best. It begins flat, hidden under the tick (the clip cuts its round start off), and the round end counts as part of its length */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring.part{--arcn:rarcb;--al:max(.1px,calc(var(--sh)*329.9px - 2.3px))}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring.part .arc{stroke-linecap:round;stroke-dasharray:var(--al) 400px;animation-name:rarcb}
 @keyframes rarcb{from{stroke-dasharray:.1px 400px}78%{stroke-dasharray:calc(var(--al) + min(7px,(1 - var(--sh))*165px)) 400px;animation-timing-function:ease-in-out}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage .sring .tk{stroke:var(--ink);stroke-width:2}
 /* the stopwatch marks inside the groove. */
@@ -21,8 +21,6 @@ html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial{display:block;
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial path{fill:none;stroke:var(--muted);stroke-width:.5;opacity:.55}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dial .dbd{stroke:var(--ink);stroke-width:.8;opacity:.8}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{font:500 5.2px var(--f-body);fill:var(--muted)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut tspan{font-weight:700;fill:var(--ink)}
-/* the dial says what your best is, so the picture under it doesn't say it again */
-@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:has(.dut) .rsw{display:none}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .isbest .sring .dial{display:none}
 @media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sring .dut{display:none}}
 /* with more to say below, or dots flying off, the dial is a little smaller */

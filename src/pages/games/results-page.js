@@ -44,8 +44,8 @@ function placeLine(g, prev, score, verdict) {
   return verdict ? null : ["In your", "usual range"];
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
-function usualRange(g, past, now, old, best) { // gap = "−8": this round against your best, for the picture
-  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now), off = old == null && gapOf(g, best, now), gap = off && (lo ? "+" : "−") + off;
+function usualRange(g, past, now, old, best) { // gap = "8": how far this round is from your best, for the picture
+  const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now), off = old == null && gapOf(g, best, now), gap = off;
   if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, gap: earlyLine(g, prev, now, best).endsWith("from your best") ? "" : gap, best }) : "" }; // before there is a range: the rounds alone
   // a range of whole scores where a game has only a few (Digit Span's 5, 6, 7), else to the half
   const fine = g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
