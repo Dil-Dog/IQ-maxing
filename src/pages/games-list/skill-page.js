@@ -8,6 +8,14 @@
 @include pages/games-list/round-trace.js
 // the best score under a name; the word says it where a lower score is the better one
 const bestWord = g => PROG_DIR(g) !== "lo" ? "Best" : g.id === "pairs" ? "Fewest" : "Fastest";
+// one true thing about a game that is at its usual: how far that is from your best, with the better way said in words. "" for N-Back, whose score is two numbers
+const SK_NUM = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+function skillFact(g, s, now) {
+  if (g.id === "nback") return "";
+  const d = Math.round(Math.abs(vdShown(g, now) - vdShown(g, s.best)) * 10) / 10, unit = bigScore(s, now)[1]; if (!d) return "Level with your best";
+  if (PROG_DIR(g) === "lo") return g.id === "pairs" ? `Best is ${plural(d, "move")} fewer` : `Best is ${d < 60 ? d + " sec" : g.fmt(d)} faster`;
+  return `${SK_NUM[d] || d}${/^[a-z]{1,6}s$/.test(unit) && unit !== "squares" ? " " + (d === 1 ? unit.slice(0, -1) : unit) : ""} from your best`;
+}
 function skillRow(g, lead) {
   const f = rowFacts(g), r = gameReport(g), s = r.rating || !f.st ? r.s : r.all.find(x => x.hist === f.st.hist) || r.s; // a game with a rating shows the rating, not one mode's rounds
   const v = !s || r.rating ? null : vdOf(g, s), known = v && v.v !== "wait", moved = known && v.v !== "level";
@@ -17,9 +25,9 @@ function skillRow(g, lead) {
   const full = lead && s && s.hist.length > 2, [num, cap] = known ? [one ? rtNum(g, v.now) : level || bigScore(s, v.now)[0], one ? level : top.toLowerCase()] : [f.val, f.cap];
   const sec = full && /^\d+\.\ds$/.test(num), val = sec ? num.slice(0, -1) : num; // "25.0" over "seconds", so a long name keeps its room
   const band = known && vdBand(g, s), side = band ? laneSide(g, v.now, band) : 0, word = known && laneWord(v, side);
-  const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? `<span class="skw">${upIs(g) && !full ? `${word.replace(" usual", "")}, ${upIs(g).toLowerCase()}` : word}</span>` : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
+  const say = !s ? "Not played yet" : moved ? `<em class="sure${v.v === "up" ? "" : " dn"}">${word}</em>` : r.rating && r.gain ? `<em${r.gain > 0 ? "" : ' class="dn"'}>${trArw(r.gain > 0)}${Math.abs(r.gain)} in 30 days</em>` : known ? `<span class="skw">${!side && skillFact(g, s, v.now) || word}</span>` : v && v.need ? `${plural(v.need, "round")} to a trend` : roundsTxt(f.plays);
   const more = full ? `<span class="sktr">${moveTrace(g, s, { now: s.rating ? "now" : "last five", usual: known ? "usual " + rtNum(g, v.before, lv) : "", dates: true, best: top })}</span>`
-    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { usual: known ? "usual " + rtNum(g, v.before, lv) : "" })}</span>` : "";
+    : s && s.hist.length > 2 ? `<span class="sktr small" aria-hidden="true">${moveTrace(g, s, { low: 1, usual: known ? "usual " + rtNum(g, v.before, lv) : "" })}</span>` : "";
   return `<button class="skrow${s ? "" : " empty"}${full ? " moved" : more ? " traced" : ""}" data-g="${g.id}"><span class="grow big">${rowArt(g.id)}<span class="gn"><b>${g.name}</b><small>${say}${top && !full && !more ? `<span class="skb">${top}</span>` : ""}</small></span>${val ? `<span class="gv${g.name.length + val.length > 13 ? " long" : ""}"><b>${val}</b><small>${full && known ? level && one ? level : sec ? "seconds" : bigScore(s, v.now)[1] : cap}</small></span>` : `<span class="gv new"><b>New</b></span>`}</span>${more}</button>`;
 }
 // the game told in full: the one Progress speaks of when it clearly moved, else the one with the most rounds

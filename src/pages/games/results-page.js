@@ -30,18 +30,18 @@ function gapOf(g, a, b) {
 const shortOf = (g, edge, now) => { const d = gapOf(g, edge, now); return d && d + (g.dir === "lo" ? " over usual" : " short of usual"); };
 // too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds
 function earlyLine(g, prev, score, best) {
-  const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " off your best";
+  const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " from your best";
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
   const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
 }
-// an ordinary round, said by the best true thing about it, on two lines: it beat most of your last rounds, or every one of the latest few, or the last one; else how far it is from your best.
-// null when none of these fits (verdict: 1 above your usual range, 0 in it)
-function placeLine(g, prev, score, verdict, best) {
+// an ordinary round, said by the best true thing about it, on two lines: it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
+// how far your best is then goes under it, small (resultPage)
+function placeLine(g, prev, score, verdict) {
   const last = prev.slice(-UR_WIN), n = last.length, won = v => betterScore(g.id, score, v, g.dir), beat = last.filter(won).length, back = last.slice().reverse(), run = back.findIndex(v => !won(v));
   if (beat > n / 2) return [`Better than ${beat}`, `of your last ${n}`];
   if (run > 2) return ["Your best", `in ${run + 1} rounds`];
   if (run > 0) { const d = gapOf(g, back[0], score); return [d ? `${d} ${g.id === "pairs" ? "fewer" : g.dir === "lo" ? "faster" : "more"}` : "Better", "than last time"]; }
-  const off = gapOf(g, best, score); return off ? [off + " off", "your best"] : verdict ? null : ["Right on", "your usual"];
+  return verdict ? null : ["In your", "usual range"];
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
 function usualRange(g, past, now, old, best) {
@@ -89,12 +89,11 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
   const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
-  const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict, r.best);
+  const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
-  // the dial carries the usual range where it shows a share of your best
-  const lab = S().skin !== "greek", dial = lab && ur.ready && share < 1 && { from: ringShare(g, g.dir === "lo" ? ur.b : ur.a, r.best), to: ringShare(g, g.dir === "lo" ? ur.a : ur.b, r.best) };
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.ready ? "" /* the picture has the numbers */ : early.endsWith("off your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const lab = S().skin !== "greek";
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.ready ? place && place[0] === "In your" && toBest ? `${toBest} from your best` : "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
@@ -102,8 +101,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
-  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}${dial ? " rpdial" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1, dial)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
+    <div class="scorewrap">${ringSvg(share, share < 1)}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? " two" : ""}" style="--n:${say.length}">${place ? place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
