@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link hangs open
-   until your answer drops into its socket. Odd one out: the five words hang on a rail and are the keys themselves; the four that belong close up.
+   until your answer drops into its socket. Odd one out: the five words hang from hooks and are the keys themselves; the odd one drops off, the four that belong link up.
    Looks: themes/lab/screens/word-plates.css and word-rail.css. The link and the closing up: word-joins.js.
 */
 @include pages/games/word-logic/word-joins.js
@@ -36,7 +36,7 @@ G({
       if (odd) vo.classList.remove("shut");
       else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
         vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><b class="eq">as</b><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
-      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("");
+      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("") + (odd ? wlHang : "");
       vbFitRoot = stage; vbFit(stage);
       SFX.p("verbal.deal", qi);
       if (vq) $$(".vp", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));

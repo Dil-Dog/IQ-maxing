@@ -1,0 +1,5 @@
+/* ABOUT THIS FILE
+   Word Logic, odd one out: the empty hook sways once when its plate has dropped off. Off with reduced motion. Listed by word-rail.css.
+*/
+@media (prefers-reduced-motion:no-preference){.wlhook.bare{animation:wlsway .29s ease-out}}
+@keyframes wlsway{0%{transform:none}35%{transform:rotate(14deg)}70%{transform:rotate(-7deg)}100%{transform:none}}
