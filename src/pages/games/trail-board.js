@@ -39,14 +39,13 @@ function trailLine(P, R = 40) {
   const at = s => { let k = parts.length - 1; while (k > 0 && parts[k][0] > s) k--; return parts.length ? parts[k][2](s - parts[k][0]) : [x, y, 1, 0]; };
   return { L, at, d };
 }
-// a length of rope from s0 to s1 along the line: shadow, body, the grooves between its strands, a light on every strand, and the light from above
-function trailRope(ln, PITCH = 18.5, LEAD = 28) {
-  if (ln.L < 1) return "";
-  const w = 21; let cut = "", hi = "";
+// a length of rope along the line, w = half its width (a part of a line, trail-finish.js, has from and to): shadow, body, the grooves between its strands, a light on every strand, and the light from above
+function trailRope(ln, PITCH = 18.5, LEAD = 28, w = 21) {
+  if (ln.L < 1) return ""; let cut = "", hi = "";
   const pt = (s, o) => { const [x, y, u, v] = ln.at(ln.loop ? s : Math.max(0, Math.min(ln.L, s))); return `${(x - v * o).toFixed(1)} ${(y + u * o).toFixed(1)}`; };
   // a strand runs over the rope from one side to the other, slowest at the sides, as on a round thing
   const strand = (s, a, b, N) => { let d = ""; for (let k = 0; k <= N; k++) { const t = a + (b - a) * k / N; d += (k ? "L" : "M") + pt(s + LEAD * t, -w * Math.cos(Math.PI * t)); } return d; };
-  for (let s = 0; s < ln.L; s += PITCH) { cut += strand(s, 0.04, 0.96, 6); hi += strand(s + PITCH / 2, 0.3, 0.66, 3); }
+  for (let s = ln.from ? Math.ceil(ln.from / PITCH) * PITCH : 0, end = ln.to || ln.L; s < end; s += PITCH) { cut += strand(s, 0.04, 0.96, 6); hi += strand(s + PITCH / 2, 0.3, 0.66, 3); }
   return ["fall", "side", "body"].map(c => `<path class="cord ${c}" d="${ln.d}"/>`).join("") + `<path class="cord twist" d="${cut}"/><path class="cord glint" d="${hi}"/><path class="cord sheen" d="${ln.d}"/>`;
 }
 // the steel tip the finger pulls: it lies the way the rope runs

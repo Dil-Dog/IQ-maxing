@@ -81,6 +81,7 @@ function bestDots() {
 const lessIsBetter = g => g.dir === "lo" && S().skin !== "greek";
 const ringShare = (g, score, best) => lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
 @include pages/games/results-dial.js
+@include pages/games/results-handover.js
 @include pages/games/results-day.js
 function resultPage(g, m, score, note, extra, past, r, sig) {
   const best = r.isBest && !r.first, old = past.map(histBest).reduce((a, b) => a == null || betterScore(g.id, b, a, g.dir) ? b : a, null);

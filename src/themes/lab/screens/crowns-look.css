@@ -10,6 +10,8 @@ html .crowns.crowns{background:var(--slab)}html[data-skin="greek"][data-scr="gam
 .crowns{position:relative}.crowns>.slabs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}html .crowns .cell{border:0;background:none;min-width:0;min-height:0}html .crowns{grid-auto-rows:minmax(0,1fr)}
 /* a slab is thick: its shadow in the groove, its dark side, the edge that catches the lamp, the face, and one light from above over all slabs together */
 .slabs .sfall{fill:rgba(0,0,0,.6);transform:translateY(14px)}.slabs .slip{fill:color-mix(in srgb,var(--rc) 52%,#101016);transform:translateY(8px)}.slabs .sedge{fill:color-mix(in srgb,var(--rc) 42%,#FFF);transform:translateY(-6px)}.slabs .sface{fill:var(--rc);transform:translateY(-2.5px)}.slabs .ssheen{fill:url(#slabsheen);transform:translateY(-2.5px)}
+/* solved: the slabs lie flush in the tray, a shade deeper, and the crowns stand in them (crownsSink(), crown-piece.js) */
+.slabs .sdeep{fill:var(--rd);transform:translateY(-2.5px);opacity:0}.slabs .sflash{fill:#FFF;transform:translateY(-2.5px);opacity:0}.crwon .slabs .stop{transform:translateY(6px)}.crwon .slabs .sdeep{opacity:1}.crwon>.cell{transform:translateY(5.5%)}
 .slabs .cut{fill:none;stroke:rgba(12,12,28,.44);stroke-width:3;stroke-linecap:round}.slabs .cut.hi{stroke:rgba(255,255,255,.46);transform:translate(2.5px,2.5px)}
 html[data-theme="dark"] .slabs .sedge{fill:color-mix(in srgb,var(--rc) 74%,#FFF)}html[data-theme="dark"] .slabs .cut{stroke:rgba(0,0,0,.5)}html[data-theme="dark"] .slabs .cut.hi{stroke:rgba(255,255,255,.2)}
 /* a computer shows the same silver crown */
@@ -54,3 +56,4 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.crowns)>.lgline{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.crowns{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}}
 @media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline.bad~.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.status .cq{display:inline}}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline{display:none}}
+@media (max-width:699px) and (min-height:700px){html .stage:has(>.crowns)>.status .cqn{display:none}}

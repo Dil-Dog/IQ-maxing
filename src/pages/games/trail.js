@@ -16,6 +16,7 @@ function hamPath(n) {
 }
 @include pages/games/trail-board.js
 @include pages/games/trail-spool.js
+@include pages/games/trail-finish.js
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
@@ -73,7 +74,7 @@ G({
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
       const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
-      if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · +${hints * 10}s` : `<span class="cqn">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`}`;
+      if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · hint +${hints * 10}s` : `<span class="cqn">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`}`;
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // the upper lip of the board: the numbers in order, joined as far as the line has got, a ring round the one to go to now
       const got = nextNum() - 1; if (!done) cue(`Fill every cell, finish on ${K}`, !path.length ? "Start on <em>1</em>" : got === K - 1 ? `Finish on <em>${K}</em>` : `Go to <em>${Math.min(got + 1, K)}</em>`); spool(n * n - path.length); cue.foot("chain", K, k => [k < got ? "on" : k === got ? "now" : "", `<b>${k + 1}</b>`]);
@@ -162,10 +163,8 @@ G({
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good"; cue("", "Complete", "good");
-        draw(); cancelAnimationFrame(pull); svg.innerHTML = trailCord(n, path, false, H); // a light runs along the rope from 1 to the last number, and the numbers hop as it passes
-        if (FX.ok()) { svg.insertAdjacentHTML("beforeend", `<path class="cord run" pathLength="100" d="${trailLine(path.map(i => trailCtr(n, i, H))).d}"/>`); FX.a(svg.lastChild, [{ strokeDashoffset: 14 }, { strokeDashoffset: -100 }], { duration: 440, easing: "linear", fill: "both" }); }
-        path.forEach((c, k) => { const delay = k * 360 / (n * n); if (num[c]) FX.a(cellEls[c].querySelector(".num"), [{ transform: "none" }, { transform: "translateY(-7px) scale(1.08)", offset: 0.45 }, { transform: "none" }], { duration: 240, delay }); });
+        done = true; SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", "Complete", "good");
+        draw(); cancelAnimationFrame(pull); trailPull(tb, svg, stage, trailLine(path.map(i => trailCtr(n, i, H))), path, num);
         ctx.t(() => ctx.done(secs(), hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
       }
     }

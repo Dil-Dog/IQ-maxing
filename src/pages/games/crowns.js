@@ -94,16 +94,16 @@ G({
       const tall = crownStand.matches, rules = ["rules", 4, k => [k === rule ? "bad" : done || crowns.length === n && !bad.size ? "on" : "", CROWN_RULES[k]]], stock = [tall ? "crstand" : "crstock", n, k => [k < n - crowns.length ? "" : "out", CROWN]];
       cue.foot(...tall ? stock : rules); cue.rack(...tall ? rules : stock);
       if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cue("", "Solved", "good"); cs.className = "status good";
+        done = true; cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("", "Solved", "good"); cs.className = "status good";
         ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
       }
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
-      if (done) { FX.wave(els, el, 22, FX.tint("255,255,255", 0.22), { duration: 260 }); FX.wave($$(".cell .cast,.cell svg", cb), el, 22, [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); crownsGlint($$(".cell.seated", cb), el); return; }
       if (st[i] !== 2) return;
       crownFlies(el, $$(".crstand i", stage)[n - st.filter(v => v === 2).length]);
-      if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
+      if (done) crownsSink(cb, n, reg);
+      else if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });
     };
     cb.onclick = e => { if (done) return; const el = e.target.closest("[data-i]"); if (!el) return; if (!start) start = performance.now(); const i = +el.dataset.i; st[i] = (st[i] + 1) % 3; draw(); crFx(i, el); };

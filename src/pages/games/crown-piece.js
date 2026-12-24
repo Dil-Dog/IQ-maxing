@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The crown you place in Crowns: a solid cast crown, two pictures made by the tool in assets/crown/make/ (polished silver for Lab, marble and
    gold for Greek), used as --crown-s and --crown-gold. Until they are placed the crowns stand on a velvet step behind the board (tall phones)
-   or in the tray under it. crownFlies() lets a crown travel from the step to its cell, crownsGlint() lets one light run over all crowns when the board is solved. CROWN_RULES: the four rules in words, each with a small
+   or in the tray under it. crownFlies() lets a crown travel from the step to its cell, crownsSink() is the solved board: row by row the crowns and their regions sink into place. CROWN_RULES: the four rules in words, each with a small
    drawing of nine cells: the row, the column, the region that takes one crown, and one cell with nothing round it.
    Listed by crowns.js. Looks: themes/lab/screens/crowns-look.css, crowns-stand.css.
 */
@@ -20,13 +20,19 @@ function crownFlies(cell, step) {
   cast.style.animation = "none";
   FX.a(cast, [{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: `translate(${x * .12}px,${y * .12 - 16}px) scale(${1 + (s - 1) * .3})`, offset: .68, easing: "cubic-bezier(.6,0,.9,.6)" }, { transform: "none" }], { duration: 270, easing: "cubic-bezier(.3,.2,.5,1)" });
 }
-// solved: a band of light passes over every crown, starting at the last one; done before the results come (500 ms)
-function crownsGlint(cells, from) {
-  if (!FX.ok()) return; const mid = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width]; }, [x, y, w] = mid(from);
-  cells.map(c => [c, mid(c)]).forEach(([c, [a, b]]) => {
+// solved: from the first row to the last each crown lights up and sinks into place, and its region goes down flush into the tray with it, in a deeper color
+// (class crwon has the end state, so it also stands there with reduced motion). It is over 750 ms after the last crown, before the results come
+function crownsSink(cb, n, reg) {
+  cb.classList.add("crwon"); if (!FX.ok()) return;
+  const step = Math.min(90, 450 / (n - 1)), run = (el, frames, delay, duration) => FX.a(el, frames, { delay, duration, fill: "backwards", easing: "ease-out" });
+  $$(".cell.seated", cb).forEach((c, row) => {
+    const t = 60 + row * step, slab = $(`.stop[data-r="${reg[+c.dataset.i]}"]`, cb);
+    run(c, [{ transform: "none" }, { transform: "translateY(-11%) scale(1.1)", offset: .4 }, { transform: "translateY(9%) scale(.98)", offset: .78 }, { transform: "translateY(5.5%)" }], t, 240);
+    run(slab, [{ transform: "none" }, { transform: "none", offset: .4 }, { transform: "translateY(9px)", offset: .78 }, { transform: "translateY(6px)" }], t, 240);
+    run($(".sdeep", slab), [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], t, 240);
+    run($(".sflash", slab), [{ opacity: 0 }, { opacity: .5, offset: .35 }, { opacity: 0 }], t, 240);
     const g = document.createElement("span"); g.className = "crglint"; g.innerHTML = "<i></i>"; $(".cast", c).append(g);
-    const an = FX.a(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], { duration: 280, delay: Math.min(180, Math.hypot(a - x, b - y) / w * 24), fill: "both", easing: "ease-in-out" });
-    an ? an.finished.then(() => g.remove(), () => g.remove()) : g.remove();
+    run(g.firstChild, [{ transform: "translateX(-130%) skewX(-18deg)" }, { transform: "translateX(230%) skewX(-18deg)" }], t, 240).finished.then(() => g.remove(), () => g.remove());
   });
 }
 const CROWN_RULES = [["row", "One per ", "000111000"], ["column", "One per ", "010010010"], ["region", "One per ", "110010011"], ["touching", "No ", "222212222"]].map(([t, lead, map]) =>

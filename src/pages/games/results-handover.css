@@ -1,0 +1,14 @@
+/* ABOUT THIS FILE
+   The finished board on its way into the results dial (results-handover.js): .hoold is the old screen, lying over the results until the board has landed.
+   The results come in a little sooner behind it (.handed), and the score appears when the board gives way. Listed by results-fit.css.
+*/
+.hoold{position:fixed!important;z-index:5;margin:0!important;pointer-events:none;background:none!important}.hoold::before,.hoold::after{content:none!important}.hoold *{animation:none!important}
+.hoold>:is(.crowns,.trail,.sd,.pairs,.sch){will-change:transform,opacity}
+/* these three lie in a case, which stays behind: they take its frame with them */
+html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}
+html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation:none}
+html[data-scr="game"][data-scr="game"] .stage .handed.rpage .sring .dial{animation:none}
+html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed .rscore,html[data-skin="greek"] .stage .handed .rscore>*{animation:hosay .2s .4s ease-out backwards!important}
+html[data-skin="greek"]:not(#x):not(#y) .stage .handed .scorewrap::before{animation:none}/* the laurel is there to receive the board */
+@keyframes hosay{from{opacity:0;transform:scale(.8)}}
+html .stage .handed.handed.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.18s!important}html .stage .handed.handed.rpage>:is(.rnext,.rkeys){animation-delay:.26s!important}

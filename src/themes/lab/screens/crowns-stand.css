@@ -8,6 +8,8 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgl
 html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline{--vv:#B4582F;--vv-hi:#DB8A5F;--vv-fr:#8E431F;--vv-lo:#6A2F13;--dent:#54240F}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:0}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){grid-area:2/1;padding-left:12px;font-size:min(33px,8.3vw);line-height:36px}
+/* the words for a mistake are longer: "Two in one column" has to fit beside the edges of the room */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline.bad .cin.cin.cin>:is(b,b:not(#v)){font-size:min(31px,7.8cqw)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.crowns)>.lgline.lgline .cin.cin.cin>small{grid-area:3/1;padding:2px 0 0 13px;font-size:clamp(14px,3.9vw,16px);line-height:20px}
 /* ---- the step: the top you look along, its rounded edge that catches the light, the front below ---- */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage .lgline .crstand.crstand{--cw:calc((100cqw - 20px)/6);grid-area:5/1;position:relative;display:grid;grid-template:100%/repeat(var(--cn,6),minmax(0,1fr));width:100%;height:calc(var(--cw)*.91 + 14px);box-sizing:border-box;margin:0;padding:0 4px;gap:0}
