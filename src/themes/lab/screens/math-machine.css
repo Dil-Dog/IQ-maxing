@@ -16,12 +16,15 @@ html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform.keytray.keytray{--tray-b
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:10px;margin-inline:-8px;padding-top:4px;padding-bottom:14px;border-radius:0 0 26px 26px}
 html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--kg:8px}
 }
-/* Skip: a quiet word on the machine's foot, not a key as heavy as the numbers. The numbers take the room it leaves */
+/* Skip: a small, low key in the machine's own metal, not as heavy as the numbers. The numbers take the room it leaves */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip.qmskip{display:flex;justify-content:center}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{flex:none;width:132px;height:44px;min-height:44px!important;margin:-2px 0 -8px;padding:0;border:0;background:none!important;box-shadow:none!important;font-size:15px;font-weight:600}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{position:relative;flex:none;width:104px;height:34px;min-height:34px!important;margin:3px 0 0;padding:0;border:0;border-radius:8px!important;background:var(--sk-bg,rgba(0,0,0,.16))!important;box-shadow:var(--sk-sh,inset 0 0 0 1px rgba(255,255,255,.2))!important;font-size:15px;font-weight:600}
+html:not([data-skin="greek"]) .qmskip{--sk-bg:linear-gradient(#3A3A44,#31313A);--sk-sh:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #0A0A0C}
+/* what a finger can hit is larger than the key */
+.qmskip>.btn::after{content:"";position:absolute;inset:-5px -16px}
 html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#C9C9D2!important}
-@media (min-width:700px){html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:var(--muted)!important}}
+@media (min-width:700px){html:not([data-skin="greek"]) .qmskip.qmskip{--sk-bg:var(--key-bg);--sk-sh:var(--key-sh)}html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:var(--ink)!important}}
 html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .kform>.qmskip>.btn{color:#E4DCCB!important;text-shadow:none!important}
-html[data-scr="game"]:not(#m) .stage .kform>.qmskip>.btn:active{opacity:.6}
+html[data-scr="game"]:not(#m) .stage .kform>.qmskip>.btn:active{transform:translateY(2px)}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage:has(>.mbox)>.kform.keytray{--tp:8px;--kg:5px;padding-bottom:9px;margin-inline:-6px;border-radius:0 0 20px 20px}html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stage>.mbox{border-radius:20px 20px 0 0!important}}
 @media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les))>.mbox{box-shadow:var(--lb-sh)!important}html:not([data-skin="greek"]) .stage:has(>.mbox)>.kform{--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26)}}
