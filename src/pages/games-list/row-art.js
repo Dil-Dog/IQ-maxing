@@ -2,13 +2,13 @@
    The small drawing in a game's row (Games list and skill pages): the same drawn thing as the game's big picture (components/hero-art/),
    the whole thing, without its scene. The drawings are detailed, so they are put in one by one
    after the page has opened (RowArt), and kept for the next visit. The big tiles further down the Games list are filled the same way. A part of games-list.js.
-     rowArt(id)   the empty place; it fills itself (any empty element with data-art does)
+     rowArt(id, cut)   the empty place; it fills itself (any empty element with data-art does). cut = "left top width height": show just this part and stand it on the bottom of its place
 */
 // where the thing itself stands in its picture (left, top, width, height), so a row or a big tile shows all of it
 const ROW_CUT = { mate: [18, 4, 224, 200], coach: [-1, 27, 236, 180], trail: [1, 8, 294, 203], crowns: [-1, 30, 274, 186], sudoku: [14, 19, 261, 191], matrix: [3, 24, 275, 194], series: [32, 4, 196, 194],
   anagram: [17, 10, 244, 177], nback: [43, -11, 181, 198], sequence: [-3, 12, 269, 202], span: [1, 40, 272, 180], pairs: [32, 16, 226, 180], math: [19, 11, 265, 203], stroop: [54, 11, 184, 190],
   schulte: [-1, -18, 299, 225], verbal: [5, 14, 261, 174], rotate: [38, -16, 193, 214], fold: [41, -30, 225, 234], coding: [-6, 22, 299, 178] };
-const rowArt = id => `<span class="gart" data-art="${id}" aria-hidden="true"></span>`;
+const rowArt = (id, cut) => `<span class="gart" data-art="${id}"${cut ? ` data-cut="${cut}"` : ""} aria-hidden="true"></span>`;
 const RowArt = {
   made: {}, busy: false, // made: finished pictures (lists of parts), by game, look and accent color
   key: box => [box.dataset.art, heroFlat, getComputedStyle(box).getPropertyValue("--hero-acc").trim()].join("|"),
@@ -18,7 +18,7 @@ const RowArt = {
     let svg = box;
     if (!this.spot(box)) {
       box.innerHTML = heroFrame(box.dataset.art); svg = box.firstChild;
-      svg.setAttribute("viewBox", (ROW_CUT[box.dataset.art] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.setAttribute("viewBox", box.dataset.cut || (ROW_CUT[box.dataset.art] || [0, 0, 240, 200]).join(" ")); svg.setAttribute("preserveAspectRatio", box.dataset.cut ? "xMidYMax meet" : "xMidYMid meet");
     }
     svg.replaceChildren(...parts); svg._key = key;
   },
