@@ -25,3 +25,7 @@ html[data-skin="greek"] #tabbar .startk.tap b{animation:tbPress .36s cubic-bezie
 @media (max-width:899px){html[data-skin="greek"][data-scr="home"]:not(#x){--fade:14px}html[data-skin="greek"][data-scr="trials"]:not(#x){--fade:20px}}
 /* what scrolls under the bar and its round key fades into the page first, so nothing is ever cut in half */
 @media (max-width:899px){html[data-skin="greek"]:not(#x) #tabbar::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:100%;height:var(--fade,40px);background:linear-gradient(color-mix(in srgb,var(--c-bg) 0%,transparent),var(--c-bg) 92%);pointer-events:none}}
+/* the home key is green on Today only; on every other tab it is a disc of the same stone as the plaques, so the green wreath alone says where you are */
+html[data-skin="greek"]:not(#x) #tabbar .startk.homek:not(.on) b svg{color:#46535F!important}html[data-skin="greek"][data-theme="dark"]:not(#x) #tabbar .startk.homek:not(.on) b svg{color:#DDE6EF!important}
+html[data-skin="greek"]:not(#x) #tabbar .startk.homek:not(.on) b{background:#E4DDCF!important;color:#3B4856!important;box-shadow:inset 0 2px 0 #FBF8F1,inset 0 -4px 0 #B9AE98,0 0 0 5px var(--panel)!important}
+html[data-skin="greek"][data-theme="dark"]:not(#x) #tabbar .startk.homek:not(.on) b{background:#2B3C4E!important;color:#E8F0F8!important;box-shadow:inset 0 2px 0 #4A6076,inset 0 -4px 0 #1A2735,0 0 0 5px var(--panel)!important}

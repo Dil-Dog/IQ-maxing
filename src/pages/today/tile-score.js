@@ -51,7 +51,7 @@ function oneMore() {
 /* the lines of one tile; `all` = all six are done, so there is room for the best score too; `top` = the day's best round */
 function tileStat(g, next, all, top) {
   const r = playedToday(g.id) ? todayRound(g) : null;
-  if (r) return `<span class="pst"><i>Today </i><em>${tileFmt(g, r.v)}</em>${S().skin !== "greek" && tileUnit(g, r.v) ? `<small>${tileUnit(g, r.v)}</small>` : ""}</span>` + (all ? `<span class="pbest${r.best ? " nb" : ""}">${top ? top.line : r.best ? "New best" : `Best ${tileFmt(g, r.top)}`}</span>${top ? beatTicks(top) : ""}` : "");
+  if (r) return `<span class="pst"><i>Today </i><em data-len="${tileFmt(g, r.v).length}">${tileFmt(g, r.v)}</em>${S().skin !== "greek" && tileUnit(g, r.v) ? `<small>${tileUnit(g, r.v)}</small>` : ""}</span>` + (all ? `<span class="pbest${r.best ? " nb" : ""}">${top ? top.line : r.best ? "New best" : `Best ${tileFmt(g, r.top)}`}</span>${top ? beatTicks(top) : ""}` : "");
   // Mate Finder opens Puzzle Rush from Today, so its best is the best rush
   const st = S().stats[g.id === "mate" ? "mate.rush" : statKey(g.id, modeOf(g))];
   if (st && st.best != null) {
