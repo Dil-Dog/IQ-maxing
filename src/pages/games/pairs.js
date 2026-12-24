@@ -17,8 +17,8 @@ G({
     const kinds = shuffle(SH.flatMap(s => [0, 1, 2].map(c => ({ s, c })))).slice(0, N / 2);
     const deck = shuffle(kinds.flatMap((k, i) => [i, i]));
     const state = deck.map(() => 0); let open = [], moves = 0, found = 0, lock = false, flipBack = null, lockAt = 0;
-    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b><span class="rdk"> · ${found} of ${N / 2} pairs</span>`;
-    stage.innerHTML = `<div class="status" id="ps"><b>0 moves</b><span class="rdk"> · 0 of ${N / 2} pairs</span></div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
+    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · ${found} of ${N / 2} pairs`;
+    stage.innerHTML = `<div class="status" id="ps">${count()}</div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     const pg = $("#pg", stage), ps = $("#ps", stage);
     const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); tell();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="door ${i + 1}"><span class="in">${prDoor}<span class="fr">${face(i)}</span></span></button>`).join("");

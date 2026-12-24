@@ -3,7 +3,7 @@
    the key that changes the size or difficulty at its right end (mode-key.css).
    Units are 15px. At most two values, and the mode key. Both looks, phones only. Listed by play.css.
 */
-.status .rdr{margin-left:12px;white-space:nowrap}.status .rdr:empty{display:none}.status .rdr.rdu{margin-left:4px}
+.gmeta u{text-decoration:none!important}.status .rdr{margin-left:12px;white-space:nowrap}.status .rdr:empty{display:none}.status .rdr.rdu{margin-left:4px}
 .status b~:is(.cq,.rdk,.cqn){margin-left:12px}
 @media (max-width:699px){
 /* ---- one place: 56px under the top of the header, in every game ---- */
@@ -26,11 +26,14 @@ html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip:first-child b{order:-1;font-family:var(--f-wide)!important;font-variation-settings:"wdth" 118;font-weight:900!important;font-size:22px!important;letter-spacing:-.025em}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip{display:flex;gap:5px;margin-top:-2px;align-items:baseline;font-size:15px!important;font-weight:600!important;color:var(--ink);text-transform:lowercase!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip+.chip{display:none}
-/* your best: there until your first answer. With a mode key, the key's choices have it */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .gwrap .gmeta:has(.chip+.chip) .chip.mtbest{display:block;margin-left:auto;font-size:13px!important;font-weight:500!important;color:var(--muted);text-transform:none!important}
+/* your best: there until your first answer. Left of a mode key it stays, a size smaller, as long as there is room (LiveLine.room()): bst1 = without its unit, bst0 = not at all */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:15px!important;font-weight:500!important}
 html.lay-d[data-scr="game"] .gwrap .gmeta:not(:has(.chip+.chip)){transition:opacity .16s}
-html.lay-d[data-scr="game"] .gwrap.rdgo .gmeta:not(:has(.chip+.chip)){opacity:0}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap:has(.modes) .gmeta:not(:has(.chip+.chip)){display:none}
+html.lay-d[data-scr="game"] .gwrap.rdgo:not(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)){opacity:0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap:is(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:13px!important;font-variant-numeric:tabular-nums}
+.bst1 .gmeta u,.bst0 .gmeta .chip:only-child{display:none!important}
 .status .rdk{display:none}.status .cqn{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
 }
+@media (min-width:700px){.gmeta .mtbest{display:none!important}}
 @include themes/lab/screens/race-bar.css

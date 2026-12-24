@@ -51,7 +51,7 @@ const App = {
     document.documentElement.dataset.play = g.id; // the game on screen, then "results": Greek puts a landscape behind some (themes/greek/play-landscape.css)
     ModeKey.put(); const stage = $("#stage"); stage.innerHTML = ""; stage.classList.remove("out", "stage-in"); void stage.offsetWidth; stage.classList.add("stage-in"); let alive = true; this.cleanups.push(() => alive = false);
     const key = statKey(g.id, m);
-    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">Best <b>${g.fmt(st.best)}</b></span>` : ""; };
+    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">Best <b>${g.fmt(st.best).replace(/ (moves|pts|correct|digits)$/, "<u> $1</u>")}</b></span>` : ""; };
     bestChip();
     const ctx = {
       mode: m,
