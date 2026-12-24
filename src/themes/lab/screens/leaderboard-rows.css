@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Leaderboard: the key under the podium that says what to play next (pages/leaderboard/next-step.js), and the look of everyone from
-   fourth place on: a surface and a disc like the players on the podium. Listed by leaderboard.css. Both themes.
+   fourth place on: one white list, each with the same pawn as the players on the podium (a disc in Greek). Listed by leaderboard.css. Both themes.
 */
 html:root .lbstep{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:84px;margin-top:16px;padding:8px 16px 8px 12px;border-radius:var(--r);background:var(--key-bg);box-shadow:var(--key-sh);color:var(--ink);-webkit-tap-highlight-color:transparent}
 html:root .lbstep:active{transform:translateY(2px);box-shadow:none}
@@ -9,18 +9,31 @@ html:root .lbstep>span:not(.gart){flex:1;min-width:0;display:grid}
 html:root .lbstep small{font-size:13px;line-height:18px;color:var(--muted)}
 html:root .lbstep b{font:900 17px/22px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase}
 html:root .lbstep .go{flex:none;box-sizing:border-box;width:44px;height:44px;padding:13px;border-radius:50%;background:var(--red);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-/* fourth and on */
-html:not([data-skin="greek"]) :is(.tdrows,.lbrows){display:grid;gap:4px}
-html:not([data-skin="greek"]) :is(.tdline:not(.me),.lbrows li:not(.me)){border-radius:var(--r);background:var(--panel)}
-html:not([data-skin="greek"]) :is(.tdline,.lbrows li)::before{content:none!important}
+/* Lab: the key lies in the panel with your six, whose lit game it is */
+html:not([data-skin="greek"]) .podbox:has(+.lbstep) .tdplate{padding-bottom:106px}
+html:root:not([data-skin="greek"]) .podbox+.lbstep{--ink:var(--tile-ink);--muted:#C9C9D2;position:relative;z-index:1;width:calc(100% - 16px);height:84px;margin:-92px 8px 24px;border-radius:var(--r-in);background:linear-gradient(#3E3E48,#2E2E36);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #050507}
+html:root:not([data-skin="greek"]) .podbox+.lbstep:active{box-shadow:none}
+html:not([data-skin="greek"]) .tds li{padding:8px 0 6px;border-radius:var(--r-in)}
+html:not([data-skin="greek"]) .tds .catch{--pm:var(--ink);background:linear-gradient(#3E3E48,#2E2E36);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 var(--red-hi)}
+/* fourth and on: one white list */
+html:not([data-skin="greek"]) :is(.tdrows,.lbrows){display:grid;border-radius:var(--r);background:var(--panel);overflow:hidden}
+html:not([data-skin="greek"]) :is(.tdline.me,.lbrows li.me){border-radius:0}
+/* the pawns */
+html:root .pwn.pwn{display:block;border-radius:0;background:none;box-shadow:none}html:root .pwn::after{content:none!important}
+html:root .pwn .pawn{--hero-acc:var(--red);display:block;width:100%;height:100%;overflow:visible}
+html:not([data-skin="greek"]) .pod.pod{--room:106px}html:not([data-skin="greek"]) .pod.pod.units{--room:118px}html:not([data-skin="greek"]) .pod.pod.bare{--room:12px}
+@media (max-height:700px){html:not([data-skin="greek"]) .pod.pod{width:86%;margin:8px auto 0}html:not([data-skin="greek"]) .lblead{margin-top:0}}
+html:root .pdc.pwn{width:60px;height:77px;margin-bottom:-6px}html:root .lbdc.pwn{width:40px;height:52px}
+html[data-theme="dark"] .pwn .pawn{filter:brightness(1.3)}
 html:root .podbox~.tdrows{margin-top:8px}
 html:root .lbdc{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--piece-bg);color:var(--piece-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25);font:900 15px/1 var(--f-wide);font-variation-settings:"wdth" 112}
 html:root .me .lbdc{background:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--red) 80%,#fff),var(--red) 72%);color:#fff}
-html:root:not(#x) .tdp{grid-template-columns:24px 36px minmax(0,1fr) auto 16px;gap:0 12px}
-html:root:not(#x) .lbrows li{grid-template-columns:24px 36px minmax(0,1fr) auto;gap:0 12px}
+html:root:not(#x) .tdp{grid-template-columns:24px 40px minmax(0,1fr) auto 16px;gap:0 12px}
+html:root:not(#x) .lbrows li{grid-template-columns:24px 40px minmax(0,1fr) auto;gap:0 12px}
 html:root[data-skin="greek"]:not(#x):not(#y) :is(.tdp,.lbrows li){grid-template-columns:36px 36px minmax(0,1fr) auto 16px;gap:0 10px}
 html:root[data-skin="greek"]:not(#x):not(#y) .lbrows li{grid-template-columns:36px 36px minmax(0,1fr) auto}
 /* Greek: slate discs, and the key is a slab of marble */
 html[data-skin="greek"] .lbdc{background:linear-gradient(#5F6F80,#3C4957);color:#F6F8FA;font-family:"Cinzel",Georgia,serif}
 html:root[data-skin="greek"]:not(#x) .lbstep{margin-top:12px;border-radius:10px;background:var(--panel);box-shadow:inset 0 -4px 0 var(--c-line)}
 html:root[data-skin="greek"]:not(#x) .lbstep b{font-family:"Cinzel",Georgia,serif;font-weight:800;letter-spacing:0}
+html:root:not([data-skin="greek"]) .lbnote .lbbtn{border-radius:var(--r)!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important}

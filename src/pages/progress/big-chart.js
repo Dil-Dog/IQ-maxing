@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Progress, "Game by game": one big chart on the page itself, any game. The name is a picker (games that clearly moved come first); under it the middle
    of your last five rounds and how that compares with the rounds before, then the chart, the modes, and best, last and rounds.
-     bigChartHtml(rs)  the empty panel; drawBig() fills it for the game in BIG
+     bigChartHtml(rs)  the dark panel, still empty; drawBig() fills it for the game in BIG
    In the chart one bold line is the middle of five rounds moving along, ending in "now"; the band behind it, "usual 30 to 38%", runs through the
    whole chart and holds the middle half of the rounds before the last five. When the game is clearly up, the gain over it is a soft green.
    Single rounds have no marks: a finger on the chart reads them. A rating is its own line on a light
@@ -9,11 +9,6 @@
    A part of progress-lab.js.
 */
 const BIG = { id: null, i: null };
-// a score in two sizes: "3-back" and "54%", "46" and "points"
-function bigScore(s, v) {
-  const [a, b] = s.fmt(v).split(" · "), m = a.match(/^(\S*\d\S*) ([a-z]+)$/i);
-  return m ? [m[1], m[2] === "pts" ? "points" : m[2]] : [a, b || ""];
-}
 // what the panel says about one kind of round: the number, and up, down, usual or how many rounds are still needed
 function bigFacts(g, s, r) {
   if (s.rating) {
@@ -70,11 +65,11 @@ function bigTrace(el, g, s, f) {
   const from = !soft || h[0][2] || n < VD_RECENT + 2 ? 0 : vdStart(n), day = t => PROG_DAY.format(t), old = vdBand(g, s);
   const seen = mid.slice(from).concat(old || []); let lo = Math.min(...seen), hi = Math.max(...seen); if (lo === hi) { lo -= 1; hi += 1; }
   // the end of the line has its name beside it, so nothing it could cross
-  const [na, nb] = bigScore(s, f.v), now = s.rating ? "now" : g.id === "nback" ? nb : na, E = W - Math.max(62, 20 + now.length * 10);
-  const A = s.rating ? 40 : 3, P = histPos(h), p0 = P[from], end = P[n - 1] - p0 || 1, X = i => n - 1 === from ? E : A + (P[i] - p0) / end * (E - A), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B - 24);
+  const [na, nb] = bigScore(s, f.v), now = s.rating ? "now" : g.id === "nback" ? nb : na, E = W - Math.max(74, 20 + now.length * 10);
+  const A = s.rating ? 44 : 3, P = histPos(h), p0 = P[from], end = P[n - 1] - p0 || 1, X = i => n - 1 === from ? E : A + (P[i] - p0) / end * (E - A), Y = x => T + (lo0 ? x - lo : hi - x) / (hi - lo) * (H - T - B - 24);
   const pts = mid.map((x, i) => [X(i), Y(x)]).slice(from), last = pts[pts.length - 1], line = bigPath(pts);
   const by = old ? old.map(Y).sort((a, b) => a - b) : null; if (by && by[1] - by[0] < 6) { const c = (by[0] + by[1]) / 2; by[0] = c - 3; by[1] = c + 3; } // a range of one score still shows
-  const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 5.8), gain = by && f.cls === "up" && pts.length > 1 && last[1] < by[0];
+  const name = old && "usual " + rtBand(g, old).replace("–", " to "), lab = by && bandLabel(by, pts, E, H, name.length * 6.8), gain = by && f.cls === "up" && pts.length > 1 && last[1] < by[0];
   // a rating: its scale, and rings at the start and at the highest point (unless that is now)
   const peak = v.lastIndexOf(Math.max(...v)), top = s.rating && peak === n - 1 && n > 1, ring = (i, w) => `<circle class="mk" cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="5"/><text class="wt" x="${pts[i][0].toFixed(1)}" y="${(pts[i][1] + (w === "start" ? 24 : -12)).toFixed(1)}" text-anchor="${w === "start" ? "start" : "middle"}">${w}</text>`;
   const scale = s.rating ? scaleSteps(lo, hi).map(x => `<path class="gl" d="M${A} ${Y(x).toFixed(1)}H${E}"/><text x="0" y="${(Y(x) + 4).toFixed(1)}">${x}</text>`).join("") : "";

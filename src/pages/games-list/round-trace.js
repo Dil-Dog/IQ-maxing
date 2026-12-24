@@ -9,12 +9,19 @@
 const RT_TEN = 10, RT_MAX = VD_RECENT + VD_USUAL; // rounds looked at: the ones the verdict is made of
 // a score without its unit: 15.4 moves reads 15; N-Back keeps its accuracy only when asked for all of it
 const rtNum = (g, v, all) => g.id === "nback" ? all ? g.fmt(v).replace(" · ", " ") : g.fmt(v).split(" · ")[1] : String(g.fmt(g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v))).replace(/ [a-z]+$/, "").replace(/\/\d+$/, "");
+// a score in two sizes, for Progress and a skill's page: "3-back" and "54%", "46" and "points"
+function bigScore(s, v) {
+  const [a, b] = s.fmt(v).split(" · "), m = a.match(/^(\S*\d\S*) ([a-z]+)$/i);
+  return m ? [m[1], m[2] === "pts" ? "points" : m[2]] : [a, b || ""];
+}
 // how the band reads: "5–6", "3-back 15–53%"
 function rtBand(g, band) {
   const [a, b] = band.map(v => rtNum(g, v, true)); if (a === b) return a;
   if (g.id === "nback") { const [x, p] = a.split(" "), [y, q] = b.split(" "); return x === y ? `${x} ${p.slice(0, -1)}–${q}` : `${a} to ${b}`; }
   return `${a.replace(/s$/, "")}–${b}`;
 }
+// the same beside a small line, where the row already says the level: "15–53%"
+const rtTen = (g, band) => { const t = rtBand(g, band); return t.length > 9 ? t.replace(/^\S+-back /, "") : t; };
 function moveTrace(g, s, { now, usual = "", dates }) {
   const lo = PROG_DIR(g) === "lo", band = vdBand(g, s), vd = band && vdOf(g, s), kept = band ? vdRounds(s).slice(-RT_MAX) : s.hist.filter(e => s.rating || !e[2]).slice(-RT_MAX), day = e => PROG_DAY.format(e[0]);
   const vals = kept.map(e => e[1]), n = vals.length; if (!n) return `<span class="mvt none"></span>`;
@@ -30,5 +37,6 @@ function lastTen(g, s) {
   const h = s.hist.filter(e => !e[2]).slice(-RT_TEN).map(e => e[1]), band = vdBand(g, s); if (h.length < 3) return "";
   const lo = PROG_DIR(g) === "lo", all = [...h, ...(band || [])], top = Math.max(...all), low = Math.min(...all), room = Math.max(0, Math.max(Math.abs(top) * .05, .1) - (top - low)) / 2, a = low - room, b = top + room;
   const Y = v => 10 + (lo ? v - a : b - v) / (b - a) * 80, pts = h.map((v, i) => [i / (h.length - 1) * 100, Y(v)]), [t, u] = band ? band.map(Y).sort((x, y) => x - y) : [0, 0], f = v => v.toFixed(1);
-  return `<span class="ten" aria-hidden="true"><span class="mvt"><span class="mtp">${band ? `<i class="ub" style="top:${f(t - 5)}%;height:${f(u - t + 10)}%"></i>` : ""}<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none"><path d="${bigPath(pts)}" vector-effect="non-scaling-stroke"/></svg><i class="mte" style="top:${f(pts[pts.length - 1][1])}%"></i></span></span></span>`;
+  const say = band ? "usual " + rtTen(g, band) : "";
+  return `<span class="ten" aria-hidden="true"><span class="mvt"${say.length > 13 ? ' style="--gut:112px"' : ""}><span class="mtp">${band ? `<i class="ub" style="top:${f(t - 5)}%;height:${f(u - t + 10)}%"></i>` : ""}<svg class="ln" viewBox="0 0 100 100" style="height:100%" preserveAspectRatio="none"><path d="${bigPath(pts)}" vector-effect="non-scaling-stroke"/></svg><i class="mte" style="top:${f(pts[pts.length - 1][1])}%"></i></span>${band ? `<small style="top:${f((t + u) / 2)}%">${say}</small>` : ""}</span></span>`;
 }

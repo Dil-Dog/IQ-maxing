@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   Progress, activity: one square a day, Monday to Sunday, as wide as the page, under the days and rounds played in all. One scale for every day, gray to black: the more rounds,
-   the darker. This week is marked over its column; today is outlined.
+   Progress, activity: the foot of the page. One small key a day, Monday to Sunday, under the days and rounds played in all. One scale for every day: a day off is a hole, and the more rounds,
+   the lighter the key. This week is marked over its column; today is outlined.
    It starts at the first week played (never fewer than 10 weeks or more than 14), so there is no empty half.
    A part of progress-lab.js.
 */

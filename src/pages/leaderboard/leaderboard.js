@@ -114,7 +114,7 @@
       box.innerHTML = lead(you ? many ? `${ord(you.rank)} of ${b.players} players` : "You're the first here" : `${esc(top[0].name)} leads`,
           (d ? `${d} to catch ${esc(up.name)}. ` : you && many && b.pct != null ? `You're ahead of ${b.pct}%. ` : "") + (k0 === "mate" || g.statLabel === "Rating" ? "The numbers are ratings." : g.statLabel + ", all time."))
         + podium(top.map(r => ({ rank: r.rank, name: r.name, me: r.me, ...cut(r.best) })), null)
-        + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="lbdc" aria-hidden="true">${first(r.name)}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
+        + (rest.length ? `<ol class="lbrows">${rest.map(r => `<li class="${r.me ? "me" : ""}${r.gap ? " gap" : ""}"><span class="rk">${r.rank}</span><span class="lbdc${heroFlat ? "" : " pwn"}" aria-hidden="true">${pawn(first(r.name), r.me)}</span><span class="nm">${esc(r.name)}${r.me ? " <em>you</em>" : ""}</span><span class="bs">${esc(fmt(k0, r.best))}</span></li>`).join("")}</ol>` : "");
     } catch (e) { if (box.isConnected) box.innerHTML = `<p class="lbmsg">Can't reach the leaderboard right now.</p>`; }
   }
   async function paintFriends() {

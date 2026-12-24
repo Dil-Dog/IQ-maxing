@@ -5,13 +5,14 @@
      lead(h, sub)       the line above
 */
 @include pages/leaderboard/podium-art.js
-  // each player stands on their step as a disc with their first letter
+@include pages/leaderboard/pawn-art.js
+  // each player stands on their step as a pawn with their first letter
   const first = name => esc((Array.from(name)[0] || "?").toUpperCase());
   const PD_H = { 1: 112, 2: 80, 3: 54 }; // players who tie stand on steps of the same height; a step nobody has reached yet stays low
   function podium(three, on) {
     const bare = !three.length, art = podiumArt([0, 1, 2].map(i => { const p = three[i]; return { h: bare ? PD_H[i + 1] : p ? PD_H[Math.min(3, p.rank)] : 24, n: p ? p.rank : i + 1, me: p && p.me, low: !p && !bare, bare }; }));
     const li = (p, i) => { const a = art.at[i]; return `<li class="ph${p.rank} pc${i}${p.me ? " me" : ""}" data-rk="${p.rank}" style="--i:${i};left:${a.x}%;bottom:${a.y}%;--fx:${a.fx};--fy:${a.fy};--ph:${a.h};--m:matrix(${a.m},0,0)">${`<${on == null ? "div" : `button type="button" aria-pressed="${p.name === on}" data-step="${esc(p.name)}"`} class="pds" aria-label="${ord(p.rank)}, ${esc(p.name)}${p.me ? ", you" : ""}, ${esc(p.val)}${p.unit ? " " + esc(p.unit) : ""}">
-        <span class="pdn">${p.me ? "You" : esc(p.name)}</span><span class="pdv">${esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span><span class="pdc" aria-hidden="true">${first(p.name)}</span><span class="pdb"><b class="rk">${p.rank}</b></span></${on == null ? "div" : "button"}>`}</li>`; };
+        <span class="pdn">${p.me ? "You" : esc(p.name)}</span><span class="pdv">${esc(p.val)}${p.unit ? `<small>${esc(p.unit)}</small>` : ""}</span><span class="pdc${heroFlat ? "" : " pwn"}" aria-hidden="true">${pawn(first(p.name), p.me)}</span><span class="pdb"><b class="rk">${p.rank}</b></span></${on == null ? "div" : "button"}>`}</li>`; };
     return `<div class="pod${bare ? " bare" : ""}${three.some(p => p.unit) ? " units" : ""}">${art.svg}<ol>${three.map(li).join("")}</ol></div>`;
   }
   const lead = (h, sub) => `<div class="lblead"><h3>${h}</h3>${sub ? `<p>${sub}</p>` : ""}</div>`;

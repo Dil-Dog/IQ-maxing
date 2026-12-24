@@ -1,19 +1,19 @@
 /* ABOUT THIS FILE
-   Progress, "Game by game": one big chart with its game picker, drawn on the page itself (pages/progress/big-chart.js).
+   Progress, "Game by game": one dark panel, the same graphite as the hill, with the game picker as its head, the big chart in it and one white key (pages/progress/big-chart.js).
    Listed by progress.css. Only used outside the Greek look.
 */
 html:not([data-skin="greek"]) .prog.lab .bigc{margin-bottom:32px}
-html:not([data-skin="greek"]) .prog.lab .bcp{margin-top:4px}
+html:not([data-skin="greek"]) .prog.lab .bcp{--ink:var(--tile-ink);--muted:var(--tile-muted);--bg:#1D1D22;--panel:#4A4A55;--heat0:#33333C;--line:rgba(255,255,255,.12);--good:#3CCB87;--bad:#FF7478;--red:var(--red-hi);margin-top:12px;padding:4px 16px 18px;border-radius:var(--r);background:linear-gradient(#2A2A31,#17171B 240px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #050507,0 12px 20px -10px rgba(23,23,40,.4);color:var(--ink)}
 /* the picker: icon and name, the whole line is the key */
-html:not([data-skin="greek"]) .prog.lab .bcs{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 10px;border-radius:var(--r);background:var(--key-bg);box-shadow:var(--key-sh)}
+html:not([data-skin="greek"]) .prog.lab .bcs{position:relative;display:flex;align-items:center;gap:10px;height:60px;margin:0 -16px;padding:0 16px;border-bottom:1px solid var(--line)}
 html:not([data-skin="greek"]) .prog.lab .bci,html:not([data-skin="greek"]) .prog.lab .bci .gico{flex:none;width:36px;height:36px;color:var(--ink)}
-html:not([data-skin="greek"]) .prog.lab .bcs select{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:52px;margin-left:-56px;padding:0 28px 0 56px;font:900 17px/52px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--ink);-webkit-tap-highlight-color:transparent}
+html:not([data-skin="greek"]) .prog.lab .bcs select{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;height:56px;margin-left:-62px;padding:0 28px 0 62px;font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase;color:var(--ink);-webkit-tap-highlight-color:transparent}
 html:not([data-skin="greek"]) .prog.lab .bcs select option{font:400 16px sans-serif;text-transform:none;color:#17171B;background:#fff}
 html:not([data-skin="greek"]) .prog.lab .bcs>svg{position:absolute;right:16px;width:16px;height:10px;color:var(--ink);pointer-events:none}
 html:not([data-skin="greek"]) .prog.lab .bcs:focus-within{outline:2px solid var(--red);outline-offset:-4px;border-radius:var(--r-in)}
 html:not([data-skin="greek"]) .prog.lab .bcs:has(select:not(:focus-visible)){outline:0}
-html:not([data-skin="greek"]) .prog.lab .bcv{display:flex;align-items:baseline;gap:8px;margin:24px 0 0}
-html:not([data-skin="greek"]) .prog.lab .bcv b{font:900 44px/.8 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;font-feature-settings:"tnum"}
+html:not([data-skin="greek"]) .prog.lab .bcv{display:flex;align-items:baseline;gap:8px;margin:20px 0 0}
+html:not([data-skin="greek"]) .prog.lab .bcv b{font:900 56px/.8 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;font-feature-settings:"tnum"}
 html:not([data-skin="greek"]) .prog.lab .bcv span{font-size:15px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .bcw{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:15px;line-height:20px;color:var(--muted)}
 html:not([data-skin="greek"]) .prog.lab .bcw .trarw{width:11px;height:11px;margin:0}
@@ -31,12 +31,12 @@ html:not([data-skin="greek"]) .prog.lab .bct svg{color:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .mk{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 html:not([data-skin="greek"]) .prog.lab .bct .usb{fill:var(--heat0)}
 html:not([data-skin="greek"]) .prog.lab .bct .end{fill:var(--red);stroke:var(--bg);stroke-width:3}
-html:not([data-skin="greek"]) .prog.lab .bct text{font:400 11px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted);stroke:none}
-html:not([data-skin="greek"]) .prog.lab .bct .wt{font-size:11px;fill:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .bct text{font:400 13px var(--f-body);font-variant-numeric:tabular-nums;fill:var(--muted);stroke:none}
+html:not([data-skin="greek"]) .prog.lab .bct .wt{font-size:13px;fill:var(--ink)}
 html:not([data-skin="greek"]) .prog.lab .bct .nw{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 html:not([data-skin="greek"]) .prog.lab .bct .at path{stroke:var(--muted);stroke-width:1}
 html:not([data-skin="greek"]) .prog.lab .bct .at circle{fill:var(--ink);stroke:var(--panel);stroke-width:2}
-html:not([data-skin="greek"]) .prog.lab .bct .tip{position:absolute;pointer-events:none;display:grid;padding:6px 10px;border-radius:var(--r-in);background:var(--ink);color:var(--bg);font-size:11px;white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .bct .tip{position:absolute;pointer-events:none;display:grid;padding:6px 10px;border-radius:var(--r-in);background:var(--ink);color:var(--bg);font-size:13px;white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .bct .tip b{font-size:15px}
 /* modes, three facts, and the way in */
 html:not([data-skin="greek"]) .prog.lab .bigc .psel{display:flex;flex-wrap:nowrap;gap:0;margin:16px 0 0;padding:3px;border-radius:999px;background:var(--heat0)}
@@ -48,7 +48,7 @@ html:not([data-skin="greek"]) .prog.lab .bigc dt{font-size:13px;line-height:18px
 html:not([data-skin="greek"]) .prog.lab .bigc dd{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;white-space:nowrap}
 html:not([data-skin="greek"]) .prog.lab .bigc dd small{font:400 13px var(--f-body);letter-spacing:0;color:var(--muted)}
 @media (max-width:345px){html:not([data-skin="greek"]) .prog.lab .bigc dl{padding-right:0;gap:6px}html:not([data-skin="greek"]) .prog.lab .bigc dd{font-size:16px}html:not([data-skin="greek"]) .prog.lab .bigc dd small{font-size:11px}}
-html:not([data-skin="greek"]) .prog.lab .bigc .playgame{all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:16px;border-radius:var(--r);background:var(--ink-bg);box-shadow:var(--ink-sh);color:var(--bg);text-align:center;font:900 15px/48px var(--f-wide);font-variation-settings:"wdth" 118;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+html:not([data-skin="greek"]) .prog.lab .bigc .playgame{all:unset;box-sizing:border-box;cursor:pointer;width:100%;margin-top:16px;border-radius:var(--r);background:linear-gradient(#FFF,#ECECF0);box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E98;color:#17171B;text-align:center;font:900 15px/48px var(--f-wide);font-variation-settings:"wdth" 118;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
 html:not([data-skin="greek"]) .prog.lab .bigc .playgame:active{transform:translateY(2px);box-shadow:none}
 html:not([data-skin="greek"]) .prog.lab .bigc :is(.playgame,.psel button):focus-visible{outline:2px solid var(--red);outline-offset:2px}
 html:not([data-skin="greek"]) .prog.lab .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

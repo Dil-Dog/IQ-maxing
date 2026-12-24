@@ -2,17 +2,20 @@
    The bold look, results: your last 20 rounds under the verdict, one slim bar each (usualStrip() in pages/games/results-strip.js), your usual range as a band behind them,
    this round last, in the accent. No dots: what you read is the row of heights. After a new best the bar of the old best is black. A part of results.css, which lists it.
 */
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:clamp(48px,calc(27dvh - 130px),104px);width:100%;margin:auto 0 0;padding-top:16px;animation:up .5s .75s var(--ease) backwards}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;line-height:16px;color:var(--muted);margin-bottom:8px}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;display:flex;align-items:flex-end;gap:6px;height:var(--sh);border-bottom:2px solid var(--line)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:64px;display:flex;flex-direction:column;flex:1 1 auto;max-height:clamp(150px,29dvh,264px);width:100%;margin:auto 0 0;padding-top:20px;animation:up .5s .75s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urh{display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;line-height:18px;color:var(--muted);margin-bottom:6px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsb{position:relative;display:flex;align-items:flex-end;gap:6px;flex:1 1 auto;min-height:var(--sh);border-bottom:2px solid var(--line)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr{position:relative;flex:1;border-radius:3px 3px 0 0;background:#8C8C98}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.was{background:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr.now{background:var(--red);transform-origin:50% 100%;animation:rsnow .28s 1.05s cubic-bezier(.2,.8,.3,1) backwards}
 @keyframes rsnow{from{transform:scaleY(0)}}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{position:absolute;left:0;right:0;border-radius:3px;background:#DADAE1}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsu{background:#33333C}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsr:not(.now,.was){background:#787884}
-html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;line-height:16px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;line-height:18px;color:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{display:inline-block;width:16px;height:10px;margin-right:8px;border-radius:3px;background:#D0D0D8}html[data-theme="dark"].lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl i{background:#454550}
-@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:6px}}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:44px;max-height:none}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) :is(.urh,.rsl){font-size:13px;line-height:16px}}
 @media (max-height:620px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .urng{--sh:30px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsl{margin-top:4px}}
+/* your best: a hair line over the bars, its name on the line of words above */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbl{position:absolute;left:0;right:0;height:2px;margin-bottom:-1px;border-radius:1px;background:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rsbn{font-weight:600;color:var(--ink)}
 /* a round that is no best leaves the accent to the ring: Up next is graphite, its white arrow is the key */
 html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix){background:linear-gradient(#2C2C33,#1B1B20);box-shadow:var(--low-sh)}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rpage:not(.isbest) .rnext:not(.rsix)>*{--red:var(--red-hi);--panel:var(--tile)}
