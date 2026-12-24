@@ -25,10 +25,10 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmsk
 html .stage:has(>.mbox>.say.told) .kform .kpad{opacity:var(--pad-off)}
 /* what a finger can hit is larger than the key */
 .qmskip>.btn::after{content:"";position:absolute;inset:-6px -8px}
-.stage .qmskip{transition:opacity .2s}html .stage:has(>.mbox>.say.told) .qmskip{opacity:var(--pad-off)}
+html .stage:has(>.mbox>.say.told) .qmskip{visibility:hidden}
 /* the run. Left of Skip a round steel stamp with what a right answer counts now (as Greek's coin). The five steps to the next one are the ribbed ends of the drums themselves:
    both wheels light up green from below, a fifth of their height for every right answer in a row */
-html .mbox.qbox>.say{padding-right:92px}html .mbox.qbox:has(>.combo.on)>.say:not(.told){padding-right:92px}html .mbox.qbox:has(>.combo.on:not(.m1))>.say:not(.told){padding-right:152px}
+html .mbox.qbox>.say:not(.told){padding-right:92px}html .mbox.qbox:has(>.combo.on)>.say:not(.told){padding-right:92px}html .mbox.qbox:has(>.combo.on:not(.m1))>.say:not(.told){padding-right:152px}
 html:not([data-skin="greek"]) .mbox>.combo.combo{--cd:46px;display:contents}
 html:not([data-skin="greek"]) .mbox>.combo>b{position:absolute;top:calc((var(--voice) - var(--cd))/2 + 3px);right:96px}
 html:not([data-skin="greek"]) .mbox>.combo.combo>span{position:absolute;z-index:4;left:calc(var(--qm-out,-6px));right:calc(var(--qm-out,-6px));top:calc(var(--voice) + 3px);bottom:var(--py);border-radius:7px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:3px;transform:none}
