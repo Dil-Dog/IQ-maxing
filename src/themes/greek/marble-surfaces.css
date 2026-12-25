@@ -9,6 +9,8 @@ html[data-skin]:not(#x) .scorewrap::before{content:"";position:absolute;inset:-6
   animation:gkWreath 1.1s .25s cubic-bezier(.16,.84,.24,1) backwards}
 @keyframes gkWreath{from{--gka:0deg}to{--gka:180deg}}
 html[data-skin][data-theme="dark"]:not(#x) .scorewrap::before{filter:brightness(1.05)}
+/* a round near nothing, or far under your usual range (results-page.js): bare twigs with a few leaves, no ribbon */
+html[data-skin]:not(#x):not(#y) .rbare .scorewrap::before{background-image:url("data:image/svg+xml,{{svg-url assets/greek/laurel-bare.svg}}")}
 /* the round that finishes today's six: the wreath is gold, its ribbon green */
 html[data-skin]:not(#x):not(#y) .islast .scorewrap::before{background-image:url("data:image/svg+xml,{{svg-url assets/greek/laurel-ring-gold.svg}}")}
 @media (prefers-reduced-motion:reduce){html[data-skin]:not(#x) .scorewrap::before{animation:none}}

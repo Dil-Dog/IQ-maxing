@@ -89,6 +89,8 @@ function bestDots() {
 // how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back names a percentage: that much of it
 const lessIsBetter = g => g.dir === "lo" && (S().skin !== "greek" || g.id === "schulte"); // Greek has its laurel instead of the ring, but Number Hunt shows its own (number-hunt-end.js)
 const ringShare = (g, score, best) => g.id === "nback" ? Math.min(1, score % 1 * 1.01) : lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
+// a round that earns no wreath (Greek: bare twigs): nothing right, N-Back under half, under your usual range by more than the whole width of that range, or (before there is a range) not half as good as your best
+const bareRound = (g, ur, score, best) => g.id === "nback" ? score % 1 * 101 < 49.5 : g.dir !== "lo" && !(score > 0) || !ur.ready && (g.dir === "lo" ? score > best * 2 : score * 2 < best) || ur.ready && ur.verdict < 0 && Math.abs(score - (g.dir === "lo" ? ur.b : ur.a)) > Math.max(ur.b - ur.a, Math.abs(ur.a) * .1);
 @include pages/games/results-dial.js
 @include pages/games/results-handover.js
 @include pages/games/results-day.js
@@ -112,7 +114,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
-  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}" data-game="${g.id}"><span class="rsig">Round complete${sig}</span>
+  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : !best && !top && !up && bareRound(g, ur, score, r.best) ? " rbare" : ""}" data-game="${g.id}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${extra && extra.parts ? nbRing(extra.parts) : ""}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>

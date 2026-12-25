@@ -12,7 +12,7 @@ function nbRoom(front, all, slips) {
   const row = (H - foot) / 2, LW = Math.min(W * .262, (row - H * .05 - word - 4) / 1.24), wide = k => LW * (k & 1 ? 1 : .91), X = k => (k + .5) / n * .84 + .08;
   el.className = "nbroom"; el.style.setProperty("--floor", floor.toFixed(1) + "px");
   el.innerHTML = nbLanternInk() + all.map((m, k) => m.got ? `<u style="left:${X(k) * 100}%;--lw:${LW.toFixed(1)}px"></u>` : "").join("")
-    + all.map((m, k) => `<p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--lw:${wide(k).toFixed(1)}px;--drop:${(NB_CORDS[k % 6] * H + (k & 1) * row).toFixed(1)}px"><s></s>${nbLantern(m.sq, m.got ? "ok" : "gap")}${m.got ? "" : "<b>Missed</b>"}</p>`).join("")
+    + all.map((m, k) => `<p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--lw:${wide(k).toFixed(1)}px;--drop:${(NB_CORDS[k % 6] * H + (k & 1) * row).toFixed(1)}px"><s></s>${nbLantern(m.sq, m.got ? "ok" : "gap")}${m.got || all.filter(m => !m.got).length > 1 ? "" : "<b>Missed</b>" /* more than one: the headline has the count, five times the same word is no news */}</p>`).join("")
     + (full ? `<strong>All ${n} caught</strong>` : fa ? `<div class="nbslips${line ? " line" : ""}" style="--lw:${SM.toFixed(1)}px"><div>${slips.map(f => nbLantern(f.sq, "no")).join("")}</div><em>${fa} false alarm${fa > 1 ? "s" : ""}</em></div>` : "");
   front.classList.add("nbclosed"); front.append(el); FX.a(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
   const pools = $$(":scope>u", el), over = start + n * step; let lit = 0;
