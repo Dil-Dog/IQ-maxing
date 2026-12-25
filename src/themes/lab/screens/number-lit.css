@@ -19,3 +19,6 @@ html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradi
 @media (min-width:700px){.hcount{align-self:center;width:min(100%,420px);margin:0 auto calc(-1*var(--sg,14px))}}
 /* a low phone: the back key stands right over the bar, so the tick for your best hangs under the bar instead of running into the key */
 @media (max-width:699px) and (max-height:740px){.stage:has(>.hcount)>.racebar s{top:0}.stage:has(>.hcount)>.racebar u::after{height:8px}}
+/* the wrong taps so far, as Sudoku shows its mistakes (sudoku-marks.css); on a low phone too they stand beside the count, for your best is on the line above */
+@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.hcount)>.status>.sdmiss{position:static;display:flex;align-items:center;gap:4px;margin-left:10px;font-size:15px;font-weight:700;line-height:20px}
+.stage:has(>.hcount)>.status>.sdmiss i{width:15px;height:15px;background:var(--bdg-no) 50%/contain no-repeat}.stage:has(>.hcount)>.status>.sdmiss s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stage:has(>.hcount)>.status>.sdmiss~.rdr:empty{display:none}}

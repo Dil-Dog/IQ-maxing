@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
-   jams half way down and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
+   jams half way down, a red cross with their number stands beside the count, and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
    stands in place of the big number at once (told): it never counts up, for every number on the way would be a false time. The golden board and the time then stand still 0.7 s (lookBack) before they go to the result (huntEnd, number-hunt-end.js). Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
@@ -21,7 +21,7 @@ G({
     const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
     // Cinzel, the Greek figures, has capitals only: there the unit is a letter it lacks, so a small one of the next font is drawn
     const unit = "\u2009" + (document.documentElement.dataset.skin === "greek" ? "\u0455" : "s");
-    const say = () => { hs.dataset.clock = secs() + unit; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
+    const say = () => { hs.dataset.clock = secs() + unit; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>${slips ? `<span class="sdmiss"><i></i>${slips}<s> wrong tap${slips === 1 ? "" : "s"}</s></span>` : ""}`; };
     // a class that plays an animation once: taken off, and put on again even when it was still there
     const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
     // found: the next number stands there at once, so a quick player never reads an old one; only the key itself is green
@@ -41,7 +41,7 @@ G({
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
       if (v !== next) { // it stays up
-        wrong++; slips++; SFX.p("schulte.no"); play(b, "bad", 620);
+        wrong++; slips++; say(); SFX.p("schulte.no"); play(b, "bad", 620);
         not();
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }

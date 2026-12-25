@@ -13,3 +13,6 @@ html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g="schulte"])>.scorewrap::before{animation:hodial .16s .24s ease-out backwards}
 /* the lowest phones: results-low.css */
 @media (max-height:620px){html[data-scr="game"]:is(*,#h#h#h#h) .rnorm[data-g="schulte"] b{font-size:15px;line-height:1.15}}
+/* low phones: too small for a curve that can be read, so its room goes to the words, the percentile and the test in one line each */
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"][data-scr]:is(*,#h#h#h#h#h#h) .rnorm.rnorm[data-g="schulte"]{grid-template-columns:minmax(0,1fr) auto}html[data-scr="game"]:is(*,#h#h#h#h#h#h) .rnorm.rnorm[data-g="schulte"] .rbell{display:none}
+html[data-scr="game"]:is(*,#h#h#h#h#h#h) .rnorm.rnorm[data-g="schulte"] b{font-size:17px;line-height:22px;white-space:nowrap}html[data-scr="game"]:is(*,#h#h#h#h#h#h) .rnorm.rnorm[data-g="schulte"] .rlike.low{font-size:15px;line-height:20px}}
