@@ -88,7 +88,7 @@ G({
       SFX.p(ok ? "matrix.ok" : "matrix.no");
       if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.add("mxbad"); b.lastChild.classList.toggle("mxtwo", miss.startsWith("<u>")); mxMiss(xm, b, ctx.t, seat); }
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
-      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
+      lamps.set(qi++, ok); // with the card
       ctx.t(next, ok ? 2300 : 3700);
     };
     window.IQ_test = { get cur() { return cur; } };

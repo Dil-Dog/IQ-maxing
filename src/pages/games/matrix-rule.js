@@ -26,10 +26,10 @@ function drawRule(xm, { grid, rule }) {
     if (r === 2 && !xm.classList.contains("rvl")) FX.a($(".mxbed", xm), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: at, fill: "backwards" });
   });
 }
-// a wrong tile: it goes to the empty place, does not fit, tips and drops back to its key; the question mark does not come back. then() brings the right one
+// a wrong tile: it goes to the empty place, does not fit, tips and drops back to its key; the place, calm again, still asks. then() brings the right one
 function mxMiss(xm, key, t, then) {
   if (!FX.ok()) return then();
-  const hole = $(".tile.q", xm); hole.style.color = "transparent"; const no = document.createElement("div"); no.className = "tile mxno"; no.innerHTML = key.firstElementChild.outerHTML; xm.append(no);
+  const hole = $(".tile.q", xm); hole.classList.add("mxcalm"); const no = document.createElement("div"); no.className = "tile mxno"; no.innerHTML = key.firstElementChild.outerHTML; xm.append(no);
   const a = key.getBoundingClientRect(), b = hole.getBoundingClientRect(), from = `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`;
   FX.a(no, [{ transform: from, easing: "cubic-bezier(.3,.8,.4,1)" }, { transform: "translateY(-5px)", offset: .34, easing: "ease-in" }, { transform: "translateY(-1px) rotate(-3deg)", offset: .44 }, { transform: "translateY(-7px) rotate(9deg)", offset: .66, easing: "cubic-bezier(.5,0,.8,.6)" }, { transform: from }], { duration: 500, fill: "forwards" });
   FX.a(key.firstElementChild, [{ opacity: 0 }, { opacity: 0 }], { duration: 490 });

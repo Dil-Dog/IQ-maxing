@@ -34,5 +34,7 @@ html[data-theme="dark"] .mxsh{opacity:.5}html[data-theme="dark"] .mxtp{fill:#000
 html[data-skin="greek"] .mxin stop{stop-opacity:0}html[data-skin="greek"] .mxlip{display:none}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.mxbox{max-width:440px}html[data-scr="game"] .stage .mxbox>.mx{height:min(340px,100dvh - 524px)}}
 @media (max-height:740px){html[data-scr="game"] .stage .mxbox>.mx{--rest:410px}}
+/* after a wrong tile the place is a plain hole again until the right one lands: red there would read as the mistake */
+html[data-scr="game"]:not([data-skin="greek"]) .stage .mxbox .tile.q.mxcalm{color:#B4B4BF;background:linear-gradient(rgba(0,0,0,.62),transparent 46%),#2C2C33;box-shadow:0 0 0 2px #17171B,0 0 0 3.5px #6E6E7A}
 @media (max-height:620px){html .qbox.mxbox{--voice:50px}html[data-scr="game"] .stage .mxbox>.mx{--rest:328px;gap:var(--tg) 5px;padding-top:6px}html[data-scr="game"] .stage .mxbox .tile.q{font-size:26px}}
 @include themes/lab/screens/matrix-told.css
