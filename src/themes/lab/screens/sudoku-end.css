@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
-   Sudoku's result, both looks: a small scene. The solved sheet lies there as a field (.sggrnd, tipped back by --lie), a board of green tiles with a thick front edge (.sgwall), given numbers white, yours gold; on it stands the dial as
+   Sudoku's result, both looks: a small scene. The solved sheet lies there as a field (.sggrnd, tipped back by --lie), a board of green tiles with a thick front edge (.sgwall), given numbers white, yours gold; at its far edge stands the dial, so its last rows stay whole, as
    a medal (.sgmed) with a rim you can see the side of, its shadow (.sgshade) and its glow (.sglight) on the tiles. A new best (.best): red enamel in a gold rim. An ordinary round: white in steel, with the arc up to your best.
    pages/games/sudoku-end.js builds and moves it. .sdkept = the results with it; .sgplain = too small for numbers: dots; .sghole = what the medal rises out of. Listed by sudoku-solved.css.
 */
-.sdsun{--w:min(calc(var(--ring)*1.2),78vw);--m:calc(var(--ring)*.7);--mt:calc(var(--ring)*.03);--lie:56deg;--g1:#1C9A60;--g2:#0F6E42;--hln:#0A5534;--edge:#26262C;--edge2:#101014;--rim1:#FFF;--rim2:#A9A9B6;--rim3:#6E6E7C;--side:#7C7C8A;--face:radial-gradient(circle at 34% 24%,#FFF 20%,#F1F1F5 62%,#DCDCE4);--hgrv:#CFCFD8;--harc:var(--red);--hto:#4A4A55;position:absolute;z-index:0;inset:0;pointer-events:none}
-html[data-theme="dark"] .sdsun{--g1:#1A8A57;--g2:#0E5F3A;--edge:#4A4A55;--edge2:#26262C;--rim1:#9A9AA8;--rim2:#565662;--rim3:#33333C;--side:#3A3A44;--face:radial-gradient(circle at 34% 24%,#3A3A44 10%,#26262D 62%,#1A1A1F);--hgrv:#0C0C0F;--hto:#C4C4CE}
-html[data-skin="greek"] .sdsun{--m:calc(var(--ring)*.61);--mt:calc(var(--ring)*.085);--w:min(calc(var(--ring)*1.12),74vw);--ft:.58;--g1:#3F9A2E;--g2:#28701C;--hln:#1A5411;--edge:var(--terra);--edge2:#7A3A1C;--rim1:#FFFDF4;--rim2:#D6C9AC;--rim3:#A08F6C;--side:#A08F6C;--face:radial-gradient(circle at 34% 24%,#FFFDF6 20%,#F6EFDF 62%,#E2D7BE);--hgrv:#D8CCB2;--harc:#3E9A2C;--hto:#5A5040}
-html[data-skin="greek"][data-theme="dark"] .sdsun{--rim1:#C9BFA8;--rim2:#8C7F66;--rim3:#5E523C;--side:#5E523C;--face:radial-gradient(circle at 34% 24%,#33475C 10%,#22303F 62%,#17222E);--hgrv:#101A24;--harc:#6CC84B;--hto:#C6D2DE}
+.sdsun{--w:min(calc(var(--ring)*1.2),78vw);--m:calc(var(--ring)*.62);--mt:calc(var(--ring)*-.01);--lie:56deg;--g1:#1C9A60;--g2:#0F6E42;--hln:#0A5534;--edge:#26262C;--edge2:#101014;--rim1:#FFF;--rim2:#A9A9B6;--rim3:#6E6E7C;--side:#7C7C8A;--face:radial-gradient(circle at 34% 24%,#FFF 20%,#F1F1F5 62%,#DCDCE4);--hgrv:#CFCFD8;--harc:var(--red);position:absolute;z-index:0;inset:0;pointer-events:none}
+html[data-theme="dark"] .sdsun{--g1:#1A8A57;--g2:#0E5F3A;--edge:#4A4A55;--edge2:#26262C;--rim1:#9A9AA8;--rim2:#565662;--rim3:#33333C;--side:#3A3A44;--face:radial-gradient(circle at 34% 24%,#3A3A44 10%,#26262D 62%,#1A1A1F);--hgrv:#0C0C0F}
+html[data-skin="greek"] .sdsun{--m:calc(var(--ring)*.55);--mt:calc(var(--ring)*.05);--w:min(calc(var(--ring)*1.12),74vw);--ft:.58;--g1:#3F9A2E;--g2:#28701C;--hln:#1A5411;--edge:var(--terra);--edge2:#7A3A1C;--rim1:#FFFDF4;--rim2:#D6C9AC;--rim3:#A08F6C;--side:#A08F6C;--face:radial-gradient(circle at 34% 24%,#FFFDF6 20%,#F6EFDF 62%,#E2D7BE);--hgrv:#D8CCB2;--harc:#3E9A2C}
+html[data-skin="greek"][data-theme="dark"] .sdsun{--rim1:#C9BFA8;--rim2:#8C7F66;--rim3:#5E523C;--side:#5E523C;--face:radial-gradient(circle at 34% 24%,#33475C 10%,#22303F 62%,#17222E);--hgrv:#101A24;--harc:#6CC84B}
 html:is(*,#h) .sdsun.best{--rim1:#FFF3BF;--rim2:#EDBE48;--rim3:#A26A0E;--side:#9A640C;--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.34),transparent 42%),radial-gradient(120% 100% at 50% 116%,rgba(70,0,8,.42),transparent 62%),var(--red)}
 html[data-skin="greek"]:is(*,#h) .sdsun.best{--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.6),transparent 44%),radial-gradient(120% 100% at 50% 116%,rgba(130,70,0,.4),transparent 62%),#F2C14A}
 /* the field */
@@ -27,14 +27,13 @@ html[data-skin="greek"]:is(*,#h) .sdsun.best{--face:radial-gradient(circle at 32
 .sgface{position:absolute;inset:4.6%;border-radius:50%;background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.13) 30.4% 44%,transparent 44.4%),var(--face);box-shadow:inset 0 3px 7px rgba(30,0,4,.42),0 0 0 1.5px var(--rim3)}
 html[data-theme="dark"] .sdsun:not(.best) .sgface{background:var(--face)}
 .sgmed svg{position:absolute;inset:0;width:100%;height:100%}.sggrv{fill:none;stroke:var(--hgrv);stroke-width:4.4}.sgarc{fill:none;stroke:var(--harc);stroke-width:3.4;stroke-dasharray:var(--sh) 100}.sgtk{stroke:var(--ink);stroke-width:1.6}
-.sgto{fill:var(--hto);text-anchor:middle;font:700 5.4px var(--f-body)}@media (max-height:740px){.sgto{display:none}}
 .sgcopy{position:absolute;text-align:center;white-space:nowrap}
 /* the old dial makes room, and the score stands in the middle of the medal */
 html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap .sring{display:none}
 html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::before,html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::after{content:none}
-html:is(*,#h#h#h#h#h) .stage .sdkept .rscore>*{position:relative;left:calc(var(--ring)*-.012);top:calc(var(--ring)*-.12)}.sdkept .burst{translate:0 -12%;scale:.8}
+html:is(*,#h#h#h#h#h) .stage .sdkept .rscore>*{position:relative;left:calc(var(--ring)*-.012);top:calc(var(--ring)*var(--up,-.2))}html[data-skin="greek"] .sdkept{--up:-.175}.sdkept .burst{translate:0 -20%;scale:.72}
 html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore :is(b,em){color:#FFF;text-shadow:0 2px 2px rgba(80,0,8,.4)}html[data-skin="greek"]:is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore :is(b,em){color:#3B2300}
-html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:min(calc(var(--ring)*.26),calc(var(--ring)*.8/var(--n)))}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.9/var(--n)))}html[data-skin="greek"]:is(*,#h) .sdkept .gkolive{display:none}
+html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:min(calc(var(--ring)*.235),calc(var(--ring)*.72/var(--n)))}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:min(calc(var(--ring)*.243),calc(var(--ring)*.81/var(--n)))}html[data-skin="greek"]:is(*,#h) .sdkept .gkolive{display:none}
 /* 3:52, 12:34 and 102:45 all fill the medal, inside its arc when it has one */
-html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:calc(var(--ring)*.7/var(--n))}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:calc(var(--ring)*.77/var(--n))}
+html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:calc(var(--ring)*.62/var(--n))}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:calc(var(--ring)*.68/var(--n))}
 html .stage .handed.handed.sdkept.rpage>:is(.rsay,.rsub,.urng,.rnorm,.rnext,.rkeys),html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore,html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore>*{animation:none!important}
