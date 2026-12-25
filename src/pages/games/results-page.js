@@ -93,11 +93,12 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
   const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
-  const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
-  const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
+  const up = extra && extra.up; if (up && best) note += `Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
+  const place = !up && ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
+  const say = place ? place.join(" ") : best ? "New personal best" : up ? `Up to ${up}-back` : r.first ? "First score" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);
   const lab = S().skin !== "greek";
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : /(from|below) your best$/.test(early) ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top && up ? "Matched your best" : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : /(from|below) your best$/.test(early) ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
@@ -106,7 +107,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${extra && extra.parts ? nbRing(extra.parts) : ""}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}

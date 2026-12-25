@@ -140,6 +140,14 @@ def check_rules():
                 problems.append(f"{path} has no ABOUT THIS FILE note at the top")
             if not path.startswith("home-app/") and path not in used:
                 problems.append(f"{path} is not used: add an @include line for it in src/app.html, or delete it")
+    # a color or size name registered with @property belongs to the whole page: no other screen may use the same name for something else
+    texts = {p: re.sub(r"/\*.*?\*/", "", read(p), flags=re.S) for p in used if p.endswith((".css", ".js"))}
+    for path, text in texts.items():
+        for name in re.findall(r"@property (--[\w-]+)", text):
+            others = [p for p, t in texts.items() if p != path and re.search(rf"@property {name}\b(?!-)", t)]
+            setters = [p for p, t in texts.items() if os.path.dirname(p) != os.path.dirname(path) and re.search(rf"{name}\s*:", t)]
+            if others or setters:
+                problems.append(f"{name} from {path} is also set in {', '.join(others + setters)}: give one of them another name")
     if problems:
         sys.exit("\n".join(problems))
 

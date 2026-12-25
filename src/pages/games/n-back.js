@@ -18,6 +18,7 @@ G({
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, shut = false, t0 = 0; const tale = []; // tale: the matches of the round, in order: their turn and square, and if they were caught
     // t0: when this turn began
+    const wrongs = () => `, ${fa || "no"}\u00a0false\u00a0alarm${fa === 1 ? "" : "s"}`; // the round in words: the same on the board and in the result
     stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="nbs" id="ng" data-n="${N}" aria-hidden="true">${NbObj.html(N)}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const ng = $("#ng", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, obj = NbObj.make(ng, N, ctx);
     // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them the object (.nbs, nback-block.js): it shows the square, keeps the last N turns, always blank, and acts out the answer.
@@ -47,22 +48,22 @@ G({
       shut = true; lamps.set(i, false); SFX.p("nback.no"); nm.disabled = true; words("Missed a match", "bad"); obj.miss(seq[i], 3000 - (performance.now() - t0), told);
     }
     // the results are drawn over the finished round (results-handover.js): first the object shows the round once more; it says how long that takes
-    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} matches caught`); return obj.end(tale, fa); };
+    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught${wrongs()}`); return obj.end(tale, fa); };
     ng.land = obj.land; // and when it has landed in the dial
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
-      score(); if (missedLast) { if (!shut) lamps.set(i, false); }  else if (!resp) lamps.past(i); i++;
+      score(); if (missedLast) { if (!shut) lamps.set(i, false); lamps.gap(i); }  else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx;
-        // the note says how the percentage counts: "4 caught, 2 missed, 1 false alarm: 4 of 7"
-        const how = fa ? `${hits} caught, ${miss} missed, ${fa} false alarm${fa === 1 ? "" : "s"}: ${hits} of ${hits + miss + fa}. ` : `${hits} of ${hits + miss} matches, no false alarms. `;
-        ctx.done(N + acc / 101, how + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); showBest(); return; }
+        // the note repeats the totals of the board and says why the percentage may be lower
+        const how = `${hits}\u00a0of\u00a0${hits + miss}\u00a0caught${wrongs()}${fa && hits ? ` (${acc}%\u00a0counts\u00a0${fa === 1 ? "it" : "them"}\u00a0too)` : ""}. `, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
+        ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `Next round eases to\u00a0${nx}-back` : `Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so it is told by its own lamp in the row, with a word, and its sound:
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so it is told by the layer that leaves the block at that moment (obj.turn), by its own lamp in the row and by its sound:
       // words or a mark on the plates would seem to speak of the new square
-      if (missedLast && NB_ASK >= 3000) { SFX.p("nback.no"); lamps.tell(i - 1, "Missed", ctx); } ask();
+      if (missedLast && NB_ASK >= 3000) { SFX.p("nback.no"); } ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
-      obj.turn(i, seq[i]); SFX.p("nback.ping");
+      obj.turn(i, seq[i], missedLast); SFX.p("nback.ping");
       ctx.t(() => obj.dark(), 500);
       if (NB_ASK < 3000) ctx.t(late, NB_ASK);
       ctx.t(trial, 3000);

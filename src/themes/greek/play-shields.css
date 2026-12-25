@@ -1,24 +1,21 @@
 /* ABOUT THIS FILE
-   Greek theme: the nine lamps of N-Back are round bronze shields on a block of clay, plain at rest and all nine alike, so nothing marks a place. Lit, the
-   shield burns green and a sun with sixteen rays shows on it. The block they hang on: nback-block.css. Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
-   with, then raised marble. Drawings: assets/greek/shield*.svg. Echo Grid keeps its clay tiles (play-pads.css). Listed by play.css.
+   Greek theme: N-Back's board is a wall of pale stone with nine arched niches, in each a small clay oil lamp, all nine alike, so nothing marks a place. The square of now is the niche whose lamp burns: gold, so that green
+   stays for a match and red for a mistake. The layers of stone under the wall are the turns before: nback-block.css. Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
+   with, then raised marble. Drawings: assets/greek/niche-*.svg. Echo Grid keeps its clay tiles (play-pads.css). Listed by play.css.
 */
-html[data-skin="greek"][data-scr="game"]:not(#x){--nbsh:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest.svg}}");--nbshlit:url("data:image/svg+xml,{{svg-url assets/greek/shield-lit.svg}}");--nbrim:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest-dim.svg}}")}
-html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--nbsh:var(--nbrim)}
-/* the block is fired clay in layers, the shields hang on its face; the square of then comes up as a disc of light */
-html[data-skin="greek"]{--bf:linear-gradient(170deg,#D98A5C,#BE683B);--bfl:#F6C9A2;--bfs:#4A2210;--bl1:#A9562C;--bl2:#6E3317;--blt:#FFF3DF;--nbr:6px;--gok:radial-gradient(#4FAE38,#2C7A22);--gfa:linear-gradient(#5FA63F,#3F7E2A);--ged:#B9F29A}
-html[data-skin="greek"][data-theme="dark"]{--bf:linear-gradient(170deg,#A8623B,#8A4524);--bfl:#D09A72;--bl1:#7C3E20;--bl2:#4F2411}
-html[data-skin="greek"][data-scr="game"]:not(#x) .nbg i{--bcr:50%;box-shadow:none;background:var(--nbsh) 50%/contain no-repeat;place-self:center;width:min((100cqw - 16px)/3,(100cqh - 16px)/3);aspect-ratio:1}html[data-skin="greek"] .nbg{container-type:size}html[data-skin="greek"] .nbl>b{font-size:18px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
-html[data-skin="greek"][data-scr="game"]:not(#x) .live i.lit{background:var(--nbshlit) 50%/contain no-repeat,radial-gradient(circle closest-side,#A4F07F 70%,rgba(126,217,87,.34) 100%);box-shadow:0 0 0 4px #E2FFD2,0 0 34px 10px rgba(150,240,110,.75)}
-html[data-skin="greek"] .nbg i u{background:radial-gradient(#FFFDF4 45%,#F1DFB8);box-shadow:0 0 0 2px #FFF6DC,0 0 30px 10px rgba(255,236,190,.65)}
-html[data-skin="greek"][data-scr="game"]:not(#x) .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}
-html[data-skin="greek"][data-scr="game"]:not(#x) .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
-html[data-skin="greek"][data-scr="game"]:not(#x) .live i.same{background:#17290F;box-shadow:0 0 0 4px #7ED957}
-html[data-skin="greek"][data-scr="game"]:not(#x) .met .live i:not(.ok){opacity:.5}
-html[data-skin="greek"][data-scr="game"] .asked:not(.met) .far{background:linear-gradient(#FFF8E6,#F0DFBA)}
-/* the word at a missed lamp reaches over the painted band: it stands on a ground of its own */
-@media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .stage>.rlamps i[data-say]::before{z-index:7;padding:0 5px;border-radius:4px;background:#1B1C20}}
+html[data-skin="greek"]{--nblamp:url("data:image/svg+xml,{{svg-url assets/greek/niche-lamp.svg}}");--nbfire:url("data:image/svg+xml,{{svg-url assets/greek/niche-lit.svg}}");
+--bf:linear-gradient(170deg,#EFE4CB,#D3C19B);--bfl:#FFF9E9;--bfs:#7D6A45;--bl1:#C9B68F;--bl2:#B49E74;--blt:#2B2114;--nbr:5px;--gok:radial-gradient(#4FAE38,#2C7A22);--ged:#8FE36B;--nbglow:#FFD25E;
+--bc:var(--nblamp) 50% calc(100% - 5px)/min(64%,60px) no-repeat,linear-gradient(#1B140D,#4A3623);--bcs:inset 5px 6px 0 rgba(0,0,0,.45),0 0 0 3px #B9A57C,0 3px 0 4px #FFF9E9;
+--lamp:var(--nbfire) 50% calc(100% - 5px)/min(82%,78px,9.5vh) no-repeat,radial-gradient(circle at 50% 60%,#FFF6CF 20%,#FFC94D 75%,#F0A428);--lampsh:0 0 0 4px #FFF3C4,0 0 36px 12px rgba(255,190,70,.75)}
+html[data-skin="greek"][data-theme="dark"]{--bf:linear-gradient(170deg,#A8987A,#86775A);--bfl:#CDBE9D;--bfs:#2F2716;--bl1:#8A7B5C;--bl2:#746649;--blt:#17110A;--bc:var(--nblamp) 50% calc(100% - 5px)/min(64%,60px) no-repeat,linear-gradient(#0D0906,#33251A);--bcs:inset 5px 6px 0 rgba(0,0,0,.45),0 0 0 3px #74664A,0 3px 0 4px #BCAD8B}
+html[data-skin="greek"] .nbg{gap:14px 16px;padding:4px 6px}html[data-skin="greek"] .nbg i{border-radius:50% 50% 4px 4px/min(50%,58px) min(50%,58px) 4px 4px}
+html[data-skin="greek"] .nbl>b{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
+html[data-skin="greek"] .nbg i u{background:rgba(255,246,224,.34);box-shadow:0 0 0 4px #FFFDF4}
+html[data-skin="greek"] .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}html[data-skin="greek"] .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
+html[data-skin="greek"] .live i.tmis{background:rgba(20,12,6,.86);box-shadow:0 0 0 4px #FF9C94}
+html[data-skin="greek"][data-scr="game"] .asked .far{background:linear-gradient(#FFFDF4,#FFF1D0)}
 /* the key while it can't be used */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
-/* the name stands clear of the meander band */
-@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage>.nbx{--pt:9px}}
+/* the words stand clear of the meander band */
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage>.nbx{--pt:10px}}
+@media (max-height:620px){html[data-skin="greek"] .nbg{gap:9px 14px}}

@@ -1,7 +1,7 @@
 /* IQ Maxing offline worker. Every file, the page included, opens from the copy saved on the phone (cache-first),
    so launches are instant and work offline. Installs bypass the HTTP cache so a new worker never saves an old page. */
-const V = "iqm-762233492a-n";
-const CORE = [["chess.js", 47552, "b54900e8fec1"], ["fonts/Archivo-400.woff2", 90096, "510b810080cd"], ["fonts/IBMPlexMono-400.woff2", 10016, "acb0f0a4f777"], ["fonts/IBMPlexMono-500.woff2", 10056, "117e8850f882"], ["fonts/IBMPlexMono-600.woff2", 10108, "8e89c0d5c88e"], ["fonts/IBMPlexMono-700.woff2", 10128, "1888f032996e"], ["fonts/fonts.css", 1775, "08ac0d2a46d6"], ["icon-180.png", 18274, "f6044786b3dc"], ["icon-192.png", 19715, "3b0f6c0f9592"], ["icon-512.png", 47405, "57cd9f4fe1f5"], ["./", 5024280, "363ea32e2e65"], ["manifest.webmanifest", 498, "377a51d12fdf"], ["sf/stockfish.wasm", 558861, "bf279e68a2ea"], ["sf/stockfish.wasm.js", 96597, "0e3773d680ff"]];
+const V = "iqm-6155d486a5-n";
+const CORE = [["chess.js", 47552, "b54900e8fec1"], ["fonts/Archivo-400.woff2", 90096, "510b810080cd"], ["fonts/IBMPlexMono-400.woff2", 10016, "acb0f0a4f777"], ["fonts/IBMPlexMono-500.woff2", 10056, "117e8850f882"], ["fonts/IBMPlexMono-600.woff2", 10108, "8e89c0d5c88e"], ["fonts/IBMPlexMono-700.woff2", 10128, "1888f032996e"], ["fonts/fonts.css", 1775, "08ac0d2a46d6"], ["icon-180.png", 18274, "f6044786b3dc"], ["icon-192.png", 19715, "3b0f6c0f9592"], ["icon-512.png", 47405, "57cd9f4fe1f5"], ["./", 5025466, "876e58b9409a"], ["manifest.webmanifest", 498, "377a51d12fdf"], ["sf/stockfish.wasm", 558861, "bf279e68a2ea"], ["sf/stockfish.wasm.js", 96597, "0e3773d680ff"]];
 /* The coach's voice files: kept across versions (their names change when they change), but only the most recently
    used 5 MB stay on the phone, oldest dropped first, so the app never slowly fills up. */
 const VC = "iqm-voice2", VMAX = 5e6, VIDX = "index-ca31c374df.json", nameOf = r => new URL(r.url).pathname.split("/").pop();

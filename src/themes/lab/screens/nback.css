@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   N-Back in the dark room (dark-room.css), from top to bottom: a thin row with a lamp for each square of the round and your best level at its end; "1-BACK" and what to do now, or if you were right;
+   N-Back in the dark room (dark-room.css), from top to bottom: a thin row with a lamp for each square of the round and your best level at its end; what to do now, or if you were right (the level stands in the question and on the lowest layer);
    the block of glass (nback-block.css), whose face holds the nine squares, as large as the phone allows; and one key, Match, in a slot of its own: dark metal, flush but for its rim, until there is a
    square to compare with, then it comes up white. The words stand clear above the stack: nothing ever moves over them. Both looks. Listed by play.css.
 */
@@ -11,17 +11,17 @@ html.lay-d:not([data-x]) #stage#stage#stage>.nbar{display:none}
 html.lay-d:not([data-x]) #stage#stage#stage#stage#stage:has(>.nbx)>.status:not(.gsay){position:absolute;width:1px;height:1px;min-height:0;padding:0!important;overflow:hidden;opacity:0}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.nbx)>.rlamps.rlamps{gap:3px;height:24px;margin:2px 0 -4px;width:auto;align-self:stretch}html.lay-d:not([data-x]) .gwrap:has(#gmeta .chip) #stage#stage#stage:has(>.nbx)>.rlamps.rlamps{margin-right:108px}
 .nbx~.rlamps i,.stage:has(>.nbx)>.rlamps i{height:8px;border-radius:2.5px;background:#34343D}.stage:has(>.nbx)>.rlamps i.past{background:#8C8C98}.stage:has(>.nbx)>.rlamps i.now{background:#FFF;height:14px}
-/* caught: green and full; a mistake, a wrong Match or a missed one: a thin line */
-.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}
+/* caught: green and full; a wrong Match: a thin line; a missed one: an empty red frame */
+.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}.stage:has(>.nbx)>.rlamps i.no.gap{background:none;height:14px;box-shadow:inset 0 0 0 2px #FF8E92}
 /* your best level stays at the end of the row */
 html.lay-d[data-scr="game"] .gwrap.gwrap.gwrap.gwrap:has(.nbx) .gmeta.gmeta{opacity:1!important}
 /* ---- words (over them --pt, name --nh, words --wh, under them --pb), the plates behind --lp, the front one's rim --over, its lamps --gw by --gh, --rest: the height of all else ---- */
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:4px;--nh:32px;--wh:36px;--pb:12px;--sp:17px;--lp:max(var(--sp)*var(--nbn,1),min(8px + 24px*var(--nbn,1),68px));--over:26px;--rest:calc(392px + var(--lp));--gw:calc(100vw - 40px);--gh:min(var(--gw)*var(--asp,1.24),100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip));
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:6px;--nh:0px;--wh:36px;--pb:12px;--sp:17px;--lp:max(var(--sp)*var(--nbn,1),min(8px + 24px*var(--nbn,1),68px));--over:26px;--rest:calc(392px + var(--lp));--gw:calc(100vw - 40px);--gh:min(var(--gw)*var(--asp,1.24),100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) - var(--room-lip));
 position:relative;flex:1 1 0;min-height:0;align-items:stretch;justify-content:flex-start;gap:0;color:var(--on)}
 html.lay-d:not([data-x]) #stage#stage#stage>.nbx :is(.cue,.cin){display:contents}
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin small{display:none}
-html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{position:relative;z-index:6;order:1;flex:none;height:var(--nh);margin:var(--pt) 4px 0;text-align:left;font-size:28px;line-height:var(--nh);color:var(--on)!important}
-html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{position:relative;z-index:6;order:2;flex:none;height:var(--wh);min-height:0;margin:0 4px;text-align:left;white-space:nowrap;font-size:21px;line-height:var(--wh);color:var(--on)}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay:has(span){font-size:min(18px,4.6vw)}
+html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{display:none}
+html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{position:relative;z-index:6;order:2;flex:none;height:var(--wh);min-height:0;margin:var(--pt) 4px 0;text-align:left;white-space:nowrap;font-weight:700;font-size:22px;line-height:var(--wh);color:var(--on)}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay:has(span){font-size:min(18px,4.6vw)}
 html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-weight:800;font-size:32px;letter-spacing:-.02em}html.lay-d:not([data-x]) #stage#stage#stage #ns.good{color:#4AD494}html.lay-d:not([data-x]) #stage#stage#stage #ns.bad{color:#FF8E92}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:not(.good,.bad,:has(span)){font-size:min(22px,5.6vw)!important;line-height:var(--wh)!important}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:has(span){font-size:min(18px,4.5vw)!important}
 /* the verdict has its check or cross, as in every game */
@@ -42,13 +42,12 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage #nm{position:relative}html.lay
 @media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:104px}}
 /* lower phones: name and words are a size smaller */
 @media (max-width:699px) and (max-height:779px){
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:22px;--wh:26px;--pb:6px;--sp:15px;--lp:max(var(--sp)*var(--nbn,1),min(12px + 18px*var(--nbn,1),48px));--over:22px;--rest:calc(318px + var(--lp))}
-html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{font-size:20px}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:18px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:25px}
+html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:0px;--wh:26px;--pb:6px;--sp:15px;--lp:max(var(--sp)*var(--nbn,1),min(12px + 18px*var(--nbn,1),48px));--over:22px;--rest:calc(318px + var(--lp))}
+html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:18px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:25px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:80px}html.lay-d:not([data-x]) #stage#stage#stage #nm{font-size:32px}
 }
-@media (max-width:699px) and (max-height:620px){
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:18px;--wh:22px;--pb:3px;--sp:16px;--lp:max(var(--sp)*var(--nbn,1),18px);--over:18px;--rest:calc(278px + var(--lp))}
-html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{font-size:16px}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:15px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:20px}
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:0px;--wh:22px;--pb:3px;--sp:16px;--lp:max(var(--sp)*var(--nbn,1),18px);--over:18px;--rest:calc(278px + var(--lp))}
+html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:15px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:20px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:60px}html.lay-d:not([data-x]) #stage#stage#stage #nm{font-size:26px}
 }
 @media (max-width:699px) and (max-height:620px){html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:not(.good,.bad){font-size:16px!important}}
