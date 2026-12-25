@@ -7,6 +7,8 @@ html[data-skin="greek"][data-scr="game"]{--fl:#95482A;--fl-line:rgba(58,22,8,.2)
 --fl-bg:linear-gradient(var(--fl-line) 1px,transparent 1px) 50% 0/12px 12px,linear-gradient(90deg,var(--fl-line) 1px,transparent 1px) 50% 0/12px 12px,var(--fl);--fl-sh:0 0 0 1.5px var(--fl-cut),0 0 0 4px var(--fl-rim),inset 0 3px 0 var(--fl-cut)}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]{--fl:#743620;--fl-line:rgba(28,10,4,.26);--fl-rim:#B9622F;--fl-cut:#33150A;--fl-shade:#40190A}
 /* ---- Matrix ---- */
+/* a rule of two lines stands clear of the board's edge */
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t) .stage .mxbox>.say.say>.ans-why{line-height:calc(var(--wyl) - 2.5px);translate:0 -3px}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t) .stage .mxbox>.say.say>.ans-mark{margin-top:-6px}
 html[data-skin="greek"][data-scr="game"] .stage .mxbox>.mx::before{content:"";position:absolute;z-index:-2;inset:-4px -7px -2px;border-radius:7px;background:var(--fl-bg);box-shadow:var(--fl-sh)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage[class]:has(>.mxbox){--gr-lo:var(--fl-shade)}
 /* the green under a solved row stays inside the floor */
