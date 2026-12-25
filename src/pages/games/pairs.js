@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open. Over every door is a small lamp: it lights in the color of the object, or red when the two are not a pair.
+   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open. Over every door is a small lamp: it lights green for a pair, or red when the two are not a pair.
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
