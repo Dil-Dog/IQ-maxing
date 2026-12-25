@@ -31,3 +31,6 @@ html[data-scr="game"] .stage .mxbox>.mx .tile.mxno{position:absolute;inset:0;gri
 @media (max-height:740px),(min-width:700px){html[data-skin="greek"] .mxtrack{--wt:6px;--wh:27px}}
 @media (max-height:620px){html[data-skin="greek"] .mxtrack{--wt:6px;--wh:18px}html{--tg:26px}.mxtrack.mxtrack{--wx:5px;--wh:19px;--wi:17px;--wt:5px}.mxtrack>b{border-radius:6px;min-width:36px}}
 @include themes/lab/screens/matrix-case.css
+/* the tile you found is solid green, as in every game; its shapes keep their color, for color can be the rule, and a pale edge lifts them off the green (dark mode: a dark one). A tile the game shows stays as it is, in a green outline */
+html[data-scr="game"]:is(*,#h#h#h#h#h#h) .stage .mxbox>.mx:not(.rvl)>.tile.won{background:linear-gradient(#2BB274,#148A53)!important;--mxe:#FFF}html[data-skin="greek"][data-scr="game"]:is(*,#h#h#h#h#h#h) .stage .mxbox>.mx:not(.rvl)>.tile.won{background:#3E9B2F!important;--mxe:#FFFDF6}html[data-theme="dark"][data-scr="game"]:is(*,#h#h#h#h#h#h) .stage .mxbox>.mx:not(.rvl)>.tile.won{--mxe:#101015}
+.mx:not(.rvl)>.tile.won>svg{filter:drop-shadow(1.5px 0 0 var(--mxe)) drop-shadow(-1.5px 0 0 var(--mxe)) drop-shadow(0 1.5px 0 var(--mxe)) drop-shadow(0 -1.5px 0 var(--mxe))}
