@@ -20,7 +20,7 @@ html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).l{backgroun
 html[data-skin][data-theme="dark"]:not(#x) :is(.board .sq,.ccmini i).d{background:#84936A!important}
 /* the last move: gold, since green on green squares can't be seen */
 /* mate: the leaf green of this look, darker than the board's own green (Lab's is a mint) */
-html[data-skin="greek"]:not(#m):not(#n):not(#o):not(#p) .board .sq.mline:not(.lost)::before{background:linear-gradient(#4DB336,#338527)!important}
+html[data-skin="greek"]:not(#m):not(#n):not(#o):not(#p) .board .sq:is(.mline:not(.lost),.mtgood)::before{background:linear-gradient(#4DB336,#338527)!important}
 /* Mate Finder: the fallen king lies whole on the strip above the board */
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.board)>.lgline .mtking.down{transform:translate(82%,12%) rotate(88deg) scale(.7)}
 html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.42!important}

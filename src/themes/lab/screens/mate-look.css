@@ -27,7 +27,7 @@ html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline.good .cin.cin.ci
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .moves[data-say]{position:relative;grid-area:1/2}html.lay-d[data-scr="game"]:not(#m) .stage .moves[data-say]::before{content:attr(data-say);position:absolute;right:0;top:calc(100% + 11px);white-space:nowrap;font:600 13px/16px var(--f-body);color:var(--muted)}html.lay-d[data-scr="game"]:not(#m) .stage>.lgline:is(.good,.bad) .moves[data-say]::before{display:none}
 html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.good .moves i.on{background:#4AD494!important}
 /* mate: the line it runs over stays green, the king tips over and lies there */
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .sq.mline::before{content:"";position:absolute;inset:0;opacity:1!important;background:linear-gradient(#35B277,#1C945B)!important;box-shadow:none!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board .sq:is(.mline,.mtgood)::before{content:"";position:absolute;inset:0;opacity:1!important;background:linear-gradient(#35B277,#1C945B)!important;box-shadow:none!important}
 html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip{transform:translateY(13%) rotate(88deg);animation:mtip .28s cubic-bezier(.5,0,.6,1)}@keyframes mtip{from{transform:none}22%{transform:rotate(-7deg)}}html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip::before{display:none}
 @media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not(#m) .stage>.board .pc.mtip{animation:none}}
 /* ---- the board: the piece you picked stands in a ring, the last move is a quiet tint, the move that did not work stays marked ---- */

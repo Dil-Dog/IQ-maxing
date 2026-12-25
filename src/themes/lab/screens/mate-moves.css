@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Mate Finder on a phone, the low rail under the board, one row: a strip that holds a square of the board for each move
    (pages/games/mate-finder/mate-moves.js), light for yours ("Move 1", in a mate in three only "1") and dark for the answers ("Black", or a dot), and Hint beside it. The one to play now has the accent round it; a played piece stands on its
-   square with the name of the square it went to. The mate is green, a move that did not work red. The row keeps its height when
+   square with the name of the square it went to. The mate is green, a right move before it only until the answer comes (.mtgood), a move that did not work red. The row keeps its height when
    a puzzle went wrong and its three keys come in (mate-again.css). Both looks. Listed by mate-board.css.
 */
 .mtplies,.mtrun{display:none}
@@ -28,7 +28,7 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .now.you{box-sh
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg{display:block;flex:none;width:var(--ps);height:var(--ps);margin-top:-2px;overflow:visible}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow b{font:800 17px/20px var(--f-body);color:var(--word);letter-spacing:-.01em}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .in>*{animation:mtply .22s cubic-bezier(.3,.9,.4,1)}@keyframes mtply{from{transform:translateY(-10px);opacity:0}}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad) b{color:#FFF}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.mtgood){background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad,.mtgood) b{color:#FFF}
 /* the move that did not work has its cross in the corner, as on the board */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#8E0F17}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies .mtrow .long b{font-size:15px;letter-spacing:-.03em}
