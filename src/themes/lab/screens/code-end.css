@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
    Symbol Code's end (pages/games/symbol-code-end.js): the lens as a cipher disc (.cdisc), a ring of metal with the answers of the round in its rim and the count in the middle. Both looks. Listed by code-belt.css.
 */
-.cdisc{--dr:linear-gradient(#F6F6F8,#A9A9B5 55%,#8A8A96);--dl:#111114;--dt:#2C2C33;--dp:#FFF;--di:#17171B;--dy:#11804B;--dm:#FFF;--dn:#17171B;--ds:rgba(23,23,40,.4);position:absolute;z-index:6;border-radius:50%;background:var(--dr);box-shadow:0 0 0 1.5px var(--dl),0 5px 0 var(--dl),0 16px 22px -4px var(--ds)}
-html[data-theme="dark"]:not([data-skin="greek"]) .cdisc{--dt:#0C0C0F;--dp:#E9E9EE;--dm:#1C1C21;--dn:#F4F4F6;--ds:#000}
-html[data-skin="greek"] .cdisc{--dr:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--dl:#4A3010;--dt:#4A3010;--dp:#FBF8F1;--di:#1F1A14;--dy:#2F7A22;--dm:#FBF8F1;--dn:#1F2A36;--ds:rgba(70,48,18,.45)}
-html[data-skin="greek"][data-theme="dark"] .cdisc{--dt:#1A120A;--dp:#EFE6D2;--dm:#22313F;--dn:#F6F1E6}
+.cdisc{--dr:linear-gradient(#F6F6F8,#A9A9B5 55%,#8A8A96);--dl:#111114;--dt:#2C2C33;--du:#D3D3DB;--dp:#FFF;--di:#17171B;--dy:#11804B;--dm:#FFF;--dn:#17171B;--ds:rgba(23,23,40,.4);position:absolute;z-index:6;border-radius:50%;background:var(--dr);box-shadow:0 0 0 1.5px var(--dl),0 5px 0 var(--dl),0 16px 22px -4px var(--ds)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cdisc{--dt:#0C0C0F;--du:#44444E;--dp:#E9E9EE;--dm:#1C1C21;--dn:#F4F4F6;--ds:#000}
+html[data-skin="greek"] .cdisc{--dr:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--dl:#4A3010;--dt:#4A3010;--du:#E2D3B2;--dp:#FBF8F1;--di:#1F1A14;--dy:#2F7A22;--dm:#FBF8F1;--dn:#1F2A36;--ds:rgba(70,48,18,.45)}
+html[data-skin="greek"][data-theme="dark"] .cdisc{--dt:#1A120A;--du:#6A5433;--dp:#EFE6D2;--dm:#22313F;--dn:#F6F1E6}
 .cdisc>svg{position:absolute;inset:0;width:100%;height:100%}
-.cdisc .track{fill:var(--dt)}.cdisc .mid{fill:var(--dm);stroke:var(--dl);stroke-width:1.5}
+.cdisc .track{fill:var(--dt)}.cdisc .rest{fill:var(--du)}/* the part of the rim no answer fills */.cdisc .mid{fill:var(--dm);stroke:var(--dl);stroke-width:1.5}
 .cdisc :is(.y,.n,.mid){transform-origin:180px 180px}.cdisc .cp{fill:var(--dp)}
 .cdisc .cf{fill:var(--dy)}.cdisc .n .cf{fill:var(--dp);stroke:var(--dy);stroke-width:2.4}
 /* a mistake: red on its outer edge */

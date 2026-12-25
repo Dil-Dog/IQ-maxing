@@ -23,6 +23,8 @@ html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:
 html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed.hocalm .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.hocalm .rscore>*{animation-delay:.5s!important}
 /* its disc lands on the dial with the same number on it: the score stands there from that moment */
 html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore{animation:hodial .02s .27s backwards!important}html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore>*{animation:none!important}
+/* a new best: the number is dark until the dial fills under it */
+html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h) .stage .handed.hodisc.isbest.rpage .rscore>*{animation:rbestt .4s .95s ease-out backwards!important}
 @keyframes hosay{from{opacity:0;transform:scale(.8)}}
 html .stage .handed.handed.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.27s!important}/* when the board has gone up past it */html .stage .handed.handed.rpage>:is(.rnext,.rkeys){animation-delay:.33s!important}
 /* a low phone sets the game's name small beside the clock and large over the results: the large one comes when the board has left its place, not over the full board */
