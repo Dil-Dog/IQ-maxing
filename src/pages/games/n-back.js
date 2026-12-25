@@ -52,18 +52,18 @@ G({
     ng.land = obj.land; ng.dusk = obj.dusk; // and when it has landed in the dial; just before the page changes
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
-      score(); if (missedLast) lamps.gap(i);  else if (!resp) lamps.past(i); i++;
+      score(); const waited = i >= N && !resp && !missedLast; if (missedLast) lamps.gap(i); else if (waited) lamps.wait(i); else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx;
         // the note repeats the totals of the board, the matches caught large, each mistake with its mark (.nbkey: the key to the dial's ring); the score in % stands in the dial
         const key = (c, n, t) => `<i class="nbkey ${n ? c : ""}"></i>${n || "No"}\u00a0${t}`, how = `<b class="nbsum">${hits}\u00a0of\u00a0${hits + miss}\u00a0caught</b>${miss ? key("gap", miss, "missed") + " " : ""}${key("no", fa, `false\u00a0alarm${fa === 1 ? "" : "s"}`)}`, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
         ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `<br>Next round eases to\u00a0${nx}-back` : `<br>Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so only its own lamp in the row over the board tells it, red and large for a moment (obj.missed),
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so the key that was not pressed tells it: the case round it is red for half a second, the key itself stays white; and its lamp in the row (obj.missed),
       // and its sound. No words: the new square must be remembered now, so the headline and the board stay still
       if (missedLast && NB_ASK >= 3000) SFX.p("nback.no"); ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares${miss ? ` · ${miss} missed` : ""}`; /* a wide window has no row of lamps: the count says it */ lamps.at(i);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
-      obj.turn(i, seq[i]); if (missedLast) obj.missed(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
+      obj.turn(i, seq[i]); if (missedLast) obj.missed(i - 1); if (waited) obj.waited(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
       ctx.t(() => { obj.dark(); ns.classList.add("nbhush"); }, 500); // the question steps back with the light
       if (NB_ASK < 3000) ctx.t(late, NB_ASK);
       ctx.t(trial, 3000);

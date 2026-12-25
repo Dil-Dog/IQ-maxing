@@ -15,6 +15,7 @@ function roundLamps(stage, n = 12) {
     gap(k) { if (box.children[k]) box.children[k].className = "no gap"; }, // something was there and was not answered (N-Back: a missed match)
     at(k) { if (box.children[k]) box.children[k].className = "now"; },
     past(k) { if (box.children[k]) box.children[k].className = "past"; }, // over, and nothing is said about it (N-Back)
+    wait(k) { if (box.children[k]) box.children[k].className = "wait"; }, // right not to press (N-Back)
     set(k, ok) { const i = box.children[k]; if (!i) return; i.className = ok ? "ok" : "no"; if (ok) FX.a(i, [{ transform: "scaleY(1)" }, { transform: "scaleY(2.6)", offset: 0.4 }, { transform: "none" }], { duration: 260 }); }
   };
 }
