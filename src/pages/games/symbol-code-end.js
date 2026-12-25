@@ -1,9 +1,9 @@
 /* ABOUT THIS FILE
    Symbol Code: the end of a round. The lens says Time, then it leaves the machine, grows, and becomes a cipher disc: one after another every answer of the round clicks into its rim, clockwise from the top, the sign outside and its
-   digit inside: on green when you were right; a wrong one has a red edge and the digit it should have been in a green outline. The number in the middle counts the right ones. The answers fill just as much of the rim as the
+   digit inside: on green when you were right; a wrong one is dark red all over, with the digit you gave struck through. The number in the middle counts the right ones. The answers fill just as much of the rim as the
    red ring of the dial will show, this score's share of your best, and the rest is pale and empty: a full rim is a new best. Only with many mistakes they reach a little further, so the signs can still be read. Then the disc moves up and is the results dial: same middle, same
    number (dialSize and meet, called by results-handover.js, which flies ".cend"). A tap goes on at once. A round without an answer has no disc; with reduced motion the results come directly.
-     codeEnd(stage, tale)   tale = [drawing, digit, right?] for each answer. Looks: themes/lab/screens/code-end.css. Listed by symbol-code.js.
+     codeEnd(stage, tale)   tale = [drawing, the digit you gave, right?] for each answer. Looks: themes/lab/screens/code-end.css. Listed by symbol-code.js.
 */
 const CE_RIM = [168, 116]; // the rim, outside and inside edge, on a disc of 360
 const CE_STEP = .09; // no answer gets less of the rim than this (radians: a sign of 12 pixels), but for a best so high that even its own round would not fit
@@ -18,9 +18,9 @@ function codeEnd(stage, tale) {
   const band = (r, q, t, u) => `M${pt(r, t)}A${r} ${r} 0 ${+(u - t > Math.PI)} 1 ${pt(r, u)}L${pt(q, u)}A${q} ${q} 0 ${+(u - t > Math.PI)} 0 ${pt(q, t)}Z`;
   const from = n * step, half = (from + all360) / 2, rest = band(r + 2, q - 3, from, half) + band(r + 2, q - 3, half - .01, all360); // the part of the rim that stays empty, in two pieces (an arc of more than half a turn)
   const cell = ([g, d, ok], k) => {
-    const t = k * step, gap = .9 / r, in2 = ok ? gap : gap * 2, turn = ((k + .5) * step * 180 / Math.PI).toFixed(2);
+    const t = k * step, gap = .9 / r, turn = ((k + .5) * step * 180 / Math.PI).toFixed(2);
     const z = Math.min((r - m) * .86, r * step * .8), f = Math.min((m - q) * .82, m * step * .78); // the sign's and the digit's size
-    return `<g class="${ok ? "y" : "n"}"><path class="cp" d="${band(r, m, t + gap, t + step - gap)}"/><path class="cf" d="${band(m, q + (ok ? 0 : 1.2), t + in2, t + step - in2)}"/>${ok ? "" : `<path class="cx" d="${band(r, r - 6, t + gap, t + step - gap)}"/>`}<g transform="rotate(${turn} 180 180)"><svg x="${180 - z / 2}" y="${180 - (r + m) / 2 - z / 2}" width="${z}" height="${z}" viewBox="5 5 30 30">${CODE_GL[g]}</svg><text x="180" y="${180 - (m + q) / 2}" font-size="${f.toFixed(1)}" dy=".36em">${d}</text></g></g>`;
+    return `<g class="${ok ? "y" : "n"}"><path class="cp" d="${band(r, m, t + gap, t + step - gap)}"/><path class="cf" d="${band(m, q, t + gap, t + step - gap)}"/><g transform="rotate(${turn} 180 180)"><svg x="${180 - z / 2}" y="${180 - (r + m) / 2 - z / 2}" width="${z}" height="${z}" viewBox="5 5 30 30">${CODE_GL[g]}</svg><text x="180" y="${180 - (m + q) / 2}" font-size="${f.toFixed(1)}" dy=".36em">${d}</text>${ok ? "" : `<path class="cx" d="M${180 - f * .52} ${180 - (m + q) / 2 + f * .16}L${180 + f * .52} ${180 - (m + q) / 2 - f * .16}" stroke-width="${(f * .15).toFixed(1)}"/>`}</g></g>`;
   };
   const el = document.createElement("div"), inner = q - 3; el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
   el.innerHTML = `<svg viewBox="0 0 360 360"><circle class="track" cx="180" cy="180" r="170"/>${all360 - n * step > .05 ? `<path class="rest" d="${rest}"/>` : ""}${tale.map(cell).join("")}<circle class="mid" cx="180" cy="180" r="${inner}"/></svg><div class="cmid"><b>0</b><span>correct</span></div>`;
@@ -41,7 +41,7 @@ function codeEnd(stage, tale) {
   el.dialSize = dial => dial.offsetWidth * (S().skin === "greek" ? .74 : 1);
   // on the way its number takes the size and the place of the score on the dial
   el.meet = (dial, fly) => {
-    const q = $("#scoreN", dial), f = getComputedStyle(q), k = el.dialSize(dial) / D, c = el.getBoundingClientRect(), d = dial.getBoundingClientRect(), r = q.getBoundingClientRect(), at = (o, x, w) => o[x] + o[w] / 2;
+    const q = $("#scoreN", dial); if (!q) return; /* the page that ends Today's Six has its score elsewhere */ const f = getComputedStyle(q), k = el.dialSize(dial) / D, c = el.getBoundingClientRect(), d = dial.getBoundingClientRect(), r = q.getBoundingClientRect(), at = (o, x, w) => o[x] + o[w] / 2;
     num.textContent = q.textContent; num.style.cssText = `font-weight:${f.fontWeight};font-stretch:${f.fontStretch};font-kerning:${f.fontKerning};font-variation-settings:${f.fontVariationSettings};letter-spacing:${parseFloat(f.letterSpacing) / parseFloat(f.fontSize) || 0}em`;
     const m = num.getBoundingClientRect(), dx = (at(r, "left", "width") - at(d, "left", "width")) / k - at(m, "left", "width") + at(c, "left", "width"), dy = (at(r, "top", "height") - at(d, "top", "height")) / k - at(m, "top", "height") + at(c, "top", "height");
     FX.a(num, [{ transform: "none" }, { transform: `translate(${dx}px,${dy}px) scale(${parseFloat(f.fontSize) / parseFloat(getComputedStyle(num).fontSize) / k})` }], fly); FX.a($(".cmid span", el), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
