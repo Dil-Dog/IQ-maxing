@@ -38,7 +38,7 @@ const LiveLine = {
     const x = line.getBoundingClientRect();
     if (keyW && c && x.width) { // Mate Finder's line is not this one
       const at = getComputedStyle(line, "::before"), clock = line.dataset.clock ? Math.max(75, parseFloat(at.width) || 0) + 16 : 0;
-      const words = [...line.children].reduce((a, e) => a + (e.offsetWidth ? e.offsetWidth + parseFloat(getComputedStyle(e).marginLeft) : 0), 0);
+      const words = [...line.children].reduce((a, e) => a + (e.offsetWidth && getComputedStyle(e).position !== "absolute" ? e.offsetWidth + parseFloat(getComputedStyle(e).marginLeft) : 0), 0);
       while (n && clock + words + 16 + c.offsetWidth + keyW > x.width) set(--n);
     }
     line.style.setProperty("--rdx", (c && c.offsetWidth ? c.offsetWidth + 10 : 0) + keyW + "px");

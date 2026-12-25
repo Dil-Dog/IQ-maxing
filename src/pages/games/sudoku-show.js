@@ -24,13 +24,20 @@ function sdClash(sg, i, twins, move) {
   const [r, c] = SD_AT(i), P = sg.children[i];
   twins.forEach(t => {
     const [y, x] = SD_AT(t), T = sg.children[t], el = document.createElement("i"), L = Math.min(P.offsetLeft, T.offsetLeft), U = Math.min(P.offsetTop, T.offsetTop), w = P.offsetWidth, h = P.offsetHeight;
-    let q, side;
-    if (y === r) { q = [L + w / 2, U + h - 4, Math.abs(P.offsetLeft - T.offsetLeft), 4]; side = "h"; }
+    let q, side; const near = Math.abs(y - r) + Math.abs(x - c) === 1;
+    if (near) { q = [L, U, w + Math.abs(P.offsetLeft - T.offsetLeft), h + Math.abs(P.offsetTop - T.offsetTop)]; side = "pair"; } // next door: one frame round the two
+    else if (y === r) { q = [L + w / 2, U + h - 4, Math.abs(P.offsetLeft - T.offsetLeft), 4]; side = "h"; }
     else if (x === c) { q = [L + w - 4, U + h / 2, 4, Math.abs(P.offsetTop - T.offsetTop)]; side = "v"; }
     else { q = [L + w - 2, U + h - 2, Math.abs(P.offsetLeft - T.offsetLeft) - w + 4, Math.abs(P.offsetTop - T.offsetTop) - h + 4]; side = (y < r ? "t" : "b") + (x < c ? "r" : "l"); }
     el.className = "sdlink " + side; el.style.cssText = `left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px;transform-origin:${x < c ? "0" : "100%"} ${y < r ? "0" : "100%"}`; sg.append(el);
-    if (move) FX.a(el, [{ transform: side === "h" ? "scaleX(0)" : side === "v" ? "scaleY(0)" : "scale(0)" }, { transform: "none" }], { duration: 260, delay: SD_FLY, fill: "backwards", easing: "cubic-bezier(.3,.1,.3,1)" });
+    if (move) FX.a(el, [{ transform: side === "pair" ? "scale(.9)" : side === "h" ? "scaleX(0)" : side === "v" ? "scaleY(0)" : "scale(0)" }, { transform: "none" }], { duration: 260, delay: SD_FLY, fill: "backwards", easing: "cubic-bezier(.3,.1,.3,1)" });
   });
+}
+// the hint takes an easier square than the picked one: a frame goes from the one to the other, so the eye goes with it
+function sdMove(sg, a, b) {
+  const A = sg.children[a], B = sg.children[b], el = document.createElement("i"); if (!FX.ok()) return;
+  el.className = "sdmove"; el.style.cssText = `left:${B.offsetLeft}px;top:${B.offsetTop}px;width:${B.offsetWidth}px;height:${B.offsetHeight}px`; sg.append(el); sg.classList.add("going"); const off = () => { el.remove(); sg.classList.remove("going"); };
+  FX.a(el, [{ transform: `translate(${A.offsetLeft - B.offsetLeft}px,${A.offsetTop - B.offsetTop}px)` }, { transform: "none", offset: .8 }, { transform: "none" }], { duration: 420, fill: "both", easing: "cubic-bezier(.4,0,.2,1)" }).finished.then(off, off);
 }
 // a hint's reason. While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
 function sdShow(sg, l) {
