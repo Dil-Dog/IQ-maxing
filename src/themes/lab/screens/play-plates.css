@@ -30,3 +30,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage [data-ask]::before{font-size:15
 }
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts.odd button{height:72px}}
 html:not([data-x]) .stage>.explain{text-wrap:balance}
+/* Quick Math and Ink ask as large as the other games: 18px, and 17 where the phone is low (Greek: play-ask.css) */
+html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox>.say:not(.told,.ok,.no)>span,html[data-scr="game"].lay-d:not([data-skin="greek"]):not([data-x]) .stage>.inkbox[data-ask]::before{font-size:18px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox>.say:not(.told,.ok,.no)>span,html[data-scr="game"].lay-d:not([data-skin="greek"]):not([data-x]) .stage>.inkbox[data-ask]::before{font-size:17px;line-height:20px}}
