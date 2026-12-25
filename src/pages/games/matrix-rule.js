@@ -18,7 +18,7 @@ function drawRule(xm, { grid, rule }) {
   const on = ["shape", "count", "color", "fill"].filter(a => ["latin", "prog", "alt"].includes(rule[a])), E = "cubic-bezier(.2,.8,.2,1)";
   xm.classList.add("told");
   $$(".mxtrack", xm).forEach((way, r) => {
-    const at = 60 + r * 130, line = way.firstElementChild;
+    const at = 60 + r * 130 + (xm.classList.contains("rvl") ? 300 : 0) /* after a miss the right tile is seen first */, line = way.firstElementChild;
     way.classList.add("lit"); if (on.length > 2) way.classList.add(on.length > 3 ? "four" : "three");
     way.insertAdjacentHTML("beforeend", grid[r].map(t => `<b>${on.map(a => `<svg viewBox="0 0 24 24">${RULE_SIGN[a](t[a], 12)}</svg>`).join("")}</b>`).join(""));
     FX.a(line, [{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 150, delay: at, easing: "ease-out", fill: "backwards" });
