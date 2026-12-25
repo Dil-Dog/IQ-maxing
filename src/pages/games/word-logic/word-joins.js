@@ -14,7 +14,7 @@ function wlLatch(vq, ok, t, name) {
 // It never leaves the socket's own column, so it covers no other answer. then() brings the right one
 function wlMiss(vq, key, word, t, then) {
   if (!FX.ok()) return then();
-  const socket = vq.querySelector(".w.q"), cap = document.createElement("span"), ask = socket.querySelector("u"); cap.className = "w wlno"; cap.innerHTML = `<u>${word}</u>`; cap.firstElementChild.style.cssText = key.querySelector(".vw").style.cssText;
+  const socket = vq.querySelector(".w.q"), cap = document.createElement("span"), ask = socket.querySelector("u"); cap.className = "w wlno"; cap.innerHTML = `<u>${word}</u><b class="wlx">${QMARK.no}</b>`; cap.firstElementChild.style.cssText = key.querySelector(".vw").style.cssText;
   socket.before(cap); ask.style.visibility = "hidden"; keyDrop(key);
   FX.a(cap, [{ transform: "translateY(12px) scale(.96)", opacity: 0, easing: "cubic-bezier(.3,.9,.5,1)" }, { transform: "none", opacity: 1, offset: .22 }, { transform: "none", opacity: 1, offset: .74 }, { transform: "translateY(-3px) rotate(2deg)", opacity: 1, offset: .82, easing: "cubic-bezier(.5,0,.8,.7)" }, { transform: "translateY(16px) rotate(4deg)", opacity: 0 }], { duration: 460, fill: "forwards" });
   FX.a(vq.querySelector(".wlk.open>i"), [{ transform: wlSlide(0), easing: "ease-out" }, { transform: wlSlide(.6), offset: .45 }, { transform: wlSlide(.54), offset: .58, easing: "ease-in" }, { transform: wlSlide(0) }], { duration: 330, delay: 60 });

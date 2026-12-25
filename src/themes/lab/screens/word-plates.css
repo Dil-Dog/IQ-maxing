@@ -12,8 +12,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:15px 10px;
 @media (max-width:699px) and (min-height:621px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:clamp(84px,14.6dvh,132px)}}
 /* the question is as large as the reason that takes its place */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .ttray>.say.say:not(.ok,.no)>span{font:600 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em}
-/* --vbx, --vbl, --vbs: the three letter sizes (fit-words.js) */
-html{--vbx:50;--vbl:42;--vbs:31}
+/* --vbx, --vbl, --vbs: the three letter sizes, --vbw: the width of the letters (fit-words.js) */
+html{--vbw:62;--vbx:50;--vbl:42;--vbs:31}
 /* one lettering for caps and keys, so a word looks the same in both places */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-weight:900;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:stretch!important;gap:4px;position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
@@ -67,5 +67,6 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2p
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
 @media (prefers-reduced-motion:reduce){.wlk>i::after{transition:none}}
 @include themes/lab/screens/answer-plate.css
+@include themes/lab/screens/word-marks.css
 @include themes/lab/screens/word-name.css
 @include themes/lab/screens/word-strap.css
