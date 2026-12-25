@@ -38,9 +38,11 @@ html.lay-d[data-scr="game"]:not([data-x]) .rsthin.rsthin{--gut:112px}html.lay-d[
 /* the word over your best */
 html.lay-d[data-scr="game"]:not([data-x]) .rsw{position:absolute;left:10px;translate:0 calc(-100% - 2px);white-space:nowrap;font-size:13px;line-height:16px;font-weight:600;color:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-x]) :is(.rsw,.rsk,.rsus) b{font-weight:400;color:var(--rsword,var(--muted))}
-/* N-Back: each name in the height of its own level, before the line of your best begins */
-html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord{--gut:134px}html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord .rsw.rsw{left:12px;translate:0 -50%}html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord .rsbl{left:-8px}
-html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsup.rsup{--gut:178px}
+/* N-Back: a score is a level and a percentage, so its names are longer */
+html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord{--gut:122px}html.lay-d[data-scr="game"]:not([data-x]) .rslv .rsk strong{font:700 14px/18px var(--f-body);letter-spacing:0}
+html.lay-d[data-scr="game"]:not([data-x]) .rslv .rsus.rsus{top:clamp(var(--un) + 3px,var(--at) - 23px,100% - 47px)}
+@media (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord{--gut:136px}html.lay-d[data-scr="game"]:not([data-x]) .rslv .rsus.rsus{top:clamp(var(--un) + 2px,var(--at) - 15px,100% - 30px)}html.lay-d[data-scr="game"]:not([data-x]) .rslv .rsus strong.two.two{display:inline;margin-left:4px}html[data-scr="game"]:not(#x):not(#y) .rpage:has(.nbring) .rscore>span{font-size:12px}}
+.nbsum{display:block;font-size:20px;line-height:26px;color:var(--ink)}
 /* the row under it: when, your usual range with a piece of the band as its key, now */
 html.lay-d[data-scr="game"]:not([data-x]) .rsl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html.lay-d[data-scr="game"]:not([data-x]) .rsl .rsk{color:var(--ink);font-size:15px;font-weight:600}

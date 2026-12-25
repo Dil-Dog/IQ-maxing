@@ -12,10 +12,6 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 /* a layer: as large as the block, only its lowest part looks out */
 .nbl{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;border-radius:var(--nbr);clip-path:inset(50% -4px -12px);background:color-mix(in srgb,var(--bl2) calc(var(--k)*24%),var(--bl1));box-shadow:inset 0 -1.5px 0 var(--bfl),inset 1px 0 0 var(--bfl),inset -1px 0 0 var(--bfl),0 1.5px 0 var(--bfs);transform:translateY(calc((var(--k) - var(--nbf))*var(--s1) + var(--nbf)*var(--s2) + var(--g)*8px)) scaleX(calc(1 - .018*var(--k)))}
 .nbl>b{position:absolute;left:0;right:0;bottom:0;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);transform:scaleX(calc(1/(1 - .018*var(--n))))}
-/* the layer that leaves was a match and nobody said so: told on the lowest layer beside its name, calm: no red area, no movement */
-.nbtorn{position:absolute;z-index:3;left:0;right:6%;bottom:4px;height:var(--s2);color:var(--blt);font:700 18px/calc(var(--s2) + 1px) var(--f-body);white-space:nowrap;text-align:right}.nbtorn[hidden]{display:none}
-.nbtorn span::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.22em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
-.nbdepth:has(>.nbtorn:not([hidden])) .far>b{text-align:left;padding-left:6%}
 /* a turn that has not been yet: only its outline */
 .nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off>b{color:#C0C0CA}.nbl.gone{visibility:hidden}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}
@@ -32,8 +28,13 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 .live i.same{z-index:2;background:#10231A;box-shadow:0 0 0 4px var(--ged);color:#FFF;text-align:center}.live i.same em{position:relative}
 /* at the end only the lamps that count stay lit */
 .stage:has(>.nbx)>.rlamps i{transition:height .2s,opacity .2s}.stage:has(>.nbx)>.rlamps i.quiet{opacity:.25}.stage:has(>.nbx)>.rlamps i.part{height:18px}.stage:has(>.nbx)>.rlamps i.part.no:not(.gap){background:#E5383B}
+/* a match nobody called: its lamp is red and large for a moment, then the empty frame stays (nback.css). A wide window has no lamps: a few words behind the count */
+.stage:has(>.nbx)>.rlamps i{transition:height .2s,opacity .2s,background .2s,transform .2s}.stage:has(>.nbx)>.rlamps i.no.gap.fresh{position:relative;z-index:1;background:#FF4A50;box-shadow:none;transform:scale(1.7,1.55);transition-duration:0s}
+.stage:has(>.nbx)>.status>.rdr~.rdr{margin-left:14px;color:var(--bad);font-weight:700}
+/* the dark of the room, over the results and under the flying block and the header, which changes its colors as slowly */
+.nbdusk{position:fixed;z-index:4;inset:0;pointer-events:none}.nbleave .gbar{position:relative;z-index:5}.nbleave .gbar :is(h2,button){transition:color .3s,background-color .3s,box-shadow .3s!important}.nbleave .gbar h2 *{transition:color .3s,fill .3s,stroke .3s,background-color .3s!important}
 /* the ring round the score (nback-ring.js) */
-.nbring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.nbring circle{fill:none;stroke-width:7}.nbring .ok{stroke:#1D9A5B}.nbring .gap{stroke:#26262C;stroke-width:2}.nbring .no{stroke:#D3252D}html[data-theme="dark"] .nbring .gap{stroke:#D8D8E0}.scorewrap:has(.nbring) .sring .arc{display:none}
+.nbring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.nbring circle{fill:none;stroke-width:7}.nbring .ok{stroke:#1D9A5B}.nbring .gap{stroke:#26262C;stroke-width:2}.nbring .no{stroke:#D3252D}html[data-theme="dark"] .nbring .gap{stroke:#D8D8E0}.scorewrap:has(.nbring) .sring .arc{display:none}.nbring .bed{display:none;fill:none;stroke:#FFF;stroke-width:12}html:not([data-skin="greek"]) .isbest .nbring .bed{display:block}html:not([data-skin="greek"]) .isbest .nbring .gap.gap{stroke:#26262C}
 html[data-skin="greek"] .nbring circle{stroke-width:5}html[data-skin="greek"] .nbring .gap{stroke-width:1.6}html[data-skin="greek"] .nbring circle.ok{stroke:#3E9A2C}
 .live i svg{fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .asked .far{background:linear-gradient(#FFF,#DCE0EC);box-shadow:none}.asked .far>b{color:#17171B}
@@ -43,7 +44,7 @@ html[data-skin="greek"] .nbring circle{stroke-width:5}html[data-skin="greek"] .n
 html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .nbs){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
 html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
-@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbl>b{font-size:17px}.nbtorn{font-size:16px}}
-@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b,html .nbtorn.nbtorn{font-size:14px}.nbg i{gap:0}}
+@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbl>b{font-size:17px}}
+@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b{font-size:14px}.nbg i{gap:0}}
 @media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:22px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}
 html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}

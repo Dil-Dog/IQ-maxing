@@ -17,6 +17,7 @@ function handOver(stage, show) {
     if (gone) return; gone = true; stage.removeEventListener("click", tap, true);
     if (!stage.isConnected) return; // the player has left
     const name = calm && oldName();
+    if (board.dusk) board.dusk(); // N-Back: the dark fades with the scene
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
     old.style.cssText = stage.style.cssText + `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
     old.append(...stage.childNodes); stage.after(old); show(); $(".rpage", stage).classList.add("handed"); if (name) { old.append(name); $(".gbar h2").style.opacity = 0; } if (calm) $(".rpage", stage).classList.add("hocalm", disc ? "hodisc" : "hocalm");
@@ -42,6 +43,14 @@ function handOver(stage, show) {
       if (disc) board.meet(dial, fly); // Symbol Code: a round thing that lands as the dial itself, number on number
       if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: the ring fills as it lands
       const end = anims.pop(), off = () => { old.remove(); const h = name && $(".gbar h2"); if (h) { h.style.opacity = ""; FX.a(h, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 }); } };
+      end.finished.then(off, off);
+    }));
+  }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); board.getAnimations({ subtree: true }).forEach(a => a.finish()); go(); } };
+  if (board.tapOn) stage.addEventListener("click", tap, true); // Word Logic: a tap goes on (tapOn = after how many ms)
+  setTimeout(go, stay); board.goOn = go; // goOn: Symbol Code's end calls it for a tap
+  return true;
+}
+// the score, standing above the board; as the board leaves for the dial it goes, and comes back in the dial when the board is gone. foot = where it stands
 function scoreOver(old, num, foot, last) {
   const come = num.parentNode.getAnimations({ subtree: true }).filter(a => a.animationName === "hosay" && a.effect.target.contains(num)).map(a => { const t = a.currentTime; a.finish(); return () => { a.play(); a.currentTime = t; }; }); // the dial brings it in: measured at rest
   const q = num.getBoundingClientRect(), c = getComputedStyle(num), e = document.createElement("b"); e.textContent = num.textContent;
