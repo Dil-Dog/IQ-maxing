@@ -9,7 +9,7 @@ const wlGroup = (why, tag) => { const m = why.match(/^Four are ([a-z]+( [a-z]+){
 // the bar with the name, as large as its room allows. from: where it comes from while it lands
 function wlName(box, name, ok, from, o) {
   const bar = document.createElement("div"); bar.className = "wname" + (ok ? " won" : ""); bar.innerHTML = `<b>${name}</b>`; box.append(bar);
-  const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 78 /* the arrow */; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
+  const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 40; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
   FX.a(bar, [{ transform: from, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.3,.9,.4,1.15)", fill: "backwards", ...o });
 }
 // the bars come one after the other, each inside its own place, so the foot of the board cuts none of them
@@ -31,9 +31,10 @@ function wlStrap(vo, oddKey, badKey, group) {
   if (!badKey && FX.ok()) four.forEach((key, k) => { const i = document.createElement("i"); i.className = "wlglow"; key.append(i); FX.a(i, [{ opacity: 0 }, { opacity: .85, offset: .35 }, { opacity: 0 }], { duration: 300, delay: wait + 60 + k * 70, fill: "backwards" }).finished.then(() => i.remove(), () => i.remove()); });
   // your wrong pick: tugged at, but the links hold it
   if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
-  const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translateY(${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
+  const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translate(-22px,${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
   if (aside) FX.a(oddKey /* its opacity is fixed in the styles, so the filter fades it */, [{ transform: "none", filter: "opacity(1)", easing: "cubic-bezier(.4,0,.8,.6)" }, { transform: "scale(.9)", filter: "opacity(0)", offset: .24, easing: "steps(1,end)" }, { transform: `translateY(-12px) ${at}`, filter: "opacity(0)", offset: .7, easing: "cubic-bezier(.3,.7,.4,1)" }, { transform: at, filter: "opacity(1)" }], { duration: 560, delay: 90, easing: "linear", fill: "backwards" });
-  else FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translateY(16px) rotate(1.5deg) scale(.88)", offset: .4, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translateY(${y - 8}px) rotate(1deg) scale(.88)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
+  else FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translate(-8px,16px) rotate(1.5deg) scale(.88)", offset: .4, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translate(-20px,${y - 8}px) rotate(1deg) scale(.88)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
+  wlGoSign(vo, !badKey, end + 5 + (H - end - 5) / 2);
   // a case behind the four, and the name on top of it
   const box = document.createElement("div"); box.className = "wscase"; box.style.height = end + 5 + "px"; vo.append(box); FX.a(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: wait + 200, fill: "backwards" });
   wlName(vo, group, !badKey, "scaleY(.15)", { delay: wait + 190 });

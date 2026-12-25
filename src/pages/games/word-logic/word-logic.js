@@ -65,6 +65,7 @@ G({
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", wlHalves((odd ? wlReason(cur.why) : cur.why) + ".")); wlFitWhy(ve);
+      if (!odd) wlGoSign(ok ? b : good, ok);
       lamps.set(qi++, ok); // with the key
       turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
