@@ -38,6 +38,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .rsthin.rsthin{--gut:112px}html.lay-d[
 /* the word over your best */
 html.lay-d[data-scr="game"]:not([data-x]) .rsw{position:absolute;left:10px;translate:0 calc(-100% - 2px);white-space:nowrap;font-size:13px;line-height:16px;font-weight:600;color:var(--ink)}
 html.lay-d[data-scr="game"]:not([data-x]) :is(.rsw,.rsk,.rsus) b{font-weight:400;color:var(--rsword,var(--muted))}
+/* N-Back: each name in the height of its own level, before the line of your best begins */
+html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord{--gut:134px}html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord .rsw.rsw{left:12px;translate:0 -50%}html.lay-d[data-scr="game"]:not([data-x]) .rslv.rsord .rsbl{left:-8px}
 /* the row under it: when, your usual range with a piece of the band as its key, now */
 html.lay-d[data-scr="game"]:not([data-x]) .rsl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 0;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
 html.lay-d[data-scr="game"]:not([data-x]) .rsl .rsk{color:var(--ink);font-size:15px;font-weight:600}
