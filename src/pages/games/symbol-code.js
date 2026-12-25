@@ -1,8 +1,10 @@
 /* ABOUT THIS FILE
    Symbol Code (the SDMT, 90 seconds). The next symbol moves under the lens the moment you answer. The one you answered is a card on the left, and a press
-   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss your digit is on it first, struck through in red, then the right one in the green outline of a shown answer, and the symbol's own
-   column in the key lights up for a moment. At 0:00 the lens says Time. The plate rides on top of the press, so neither symbol nor digit is ever covered.
+   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss your digit is on it first, struck through in red, then the right one in the green outline of a shown answer. The key stays still: the correction
+   stands on the answered card alone. At 0:00 the lens says Time. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
+@include pages/games/symbol-code-wheel.js
+@include pages/games/symbol-code-dial.js
 @include pages/games/symbol-code-end.js
 /* ---------- Symbol Code (coding) ---------- */
 const CODE_GL = [
@@ -42,8 +44,6 @@ G({
       // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim
       FX.a($(".cs svg", cq), [{ transform: "translateX(58%) scale(.62)" }, { transform: "none" }], opt(100, { easing: FX.E }));
     };
-    // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
-    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     // the symbol you just answered stands on the left with its digit
     const done = (ok, d, yours) => { tale.push([glyphs[queue[0]], yours || d, ok]); gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`]; };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
@@ -60,7 +60,7 @@ G({
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }
@@ -81,8 +81,8 @@ G({
       if (lvl >= 4 && t === 15) { hidden = true; ck.classList.add("hid"); SFX.p("coding.hide"); ce.textContent = "The key is hidden now. A mistake shows it briefly."; ctx.t(() => ce.textContent = "", 2600); }
       if (left <= 0) {
         const mid = rts.sort((a, b) => a - b)[rts.length >> 1]; // the middle one of the times to a right answer: one long pause does not change it
-        codeEnd(stage, tale); // the end, made of these answers (symbol-code-end.js)
-        ctx.done(ok, `${ok} right, ${bad} wrong${rts.length > 4 ? ` · typical answer ${(mid / 1000).toFixed(1)} s` : ""}`, { raw: ok });
+        const still = !FX.ok() && tale.length && codeWheel(tale, map.map(g => glyphs[g])); codeEnd(stage, tale, map.map(g => glyphs[g])); // the end, made of these answers (symbol-code-end.js)
+        ctx.done(ok, `${ok} right, ${bad} wrong${rts.length > 4 ? ` · typical answer ${(mid / 1000).toFixed(1)} s` : ""}`, { raw: ok }); if (still) codeStill(stage, still);
       }
     }, 1000);
     queue = [newSym(), newSym(), newSym(), newSym()]; drawKey(); drawQ(false); stat(); roundClock(stage, left, 90);
