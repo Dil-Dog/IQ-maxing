@@ -3,7 +3,7 @@
 */
 /* ---------- N-Back ---------- */
 // how long a match can be called, in ms from when its square lit: the whole turn, as in the research version. Less than 3000 leaves room to show a missed match (obj.miss) before the next square lights
-const NB_ASK = 3000;
+const NB_ASK = 3000, NB_TELL = 900; // NB_TELL: how long a missed match is told, in the dark after the next square
 G({
   id: "nback", name: "N-Back", cat: "memory", dir: "hi",
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
@@ -41,13 +41,15 @@ G({
       missedLast = false;
       if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt) tale.push({ i, sq: seq[i], got: resp }); if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) { fa++; slips.push({ i, sq: seq[i], was: seq[i - N] }); } else cr++; }
     }
+    // in the dark, where the eye is free: the lowest plate of the stack turns over and says it. Match, pressed meanwhile, goes first: the plate is back at once (obj.answer)
+    function tellMiss() { SFX.p("nback.no"); obj.missed(NB_TELL); }
     // only with a shorter NB_ASK: the match was not called in time, and the object shows it until just before the next square
     function late() {
       if (resp || shut || i < N || seq[i] !== seq[i - N]) return;
       shut = true; lamps.set(i, false); SFX.p("nback.no"); nm.disabled = true; words("Missed a match", "bad"); obj.miss(seq[i], 3000 - (performance.now() - t0), told);
     }
     // the results are drawn over the finished round (results-handover.js): first the object shows the round once more; it says how long that takes
-    ng.lookBack = () => { nm.parentNode.classList.remove("nblost"); nm.parentNode.classList.add("nbgone"); nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught`, miss + fa ? "" : "good"); return obj.end(tale, slips); };
+    ng.lookBack = () => { nm.parentNode.classList.add("nbgone"); nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught`, miss + fa ? "" : "good"); return obj.end(tale, slips); };
     ng.tapOn = 350; // a tap goes on to the result at once
     ng.land = obj.land; ng.dusk = obj.dusk; // and when it has landed in the dial; just before the page changes
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
@@ -59,13 +61,13 @@ G({
           next = nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `Next round eases to\u00a0${nx}-back` : `Next round stays at\u00a0${nx}-back`, how = poor ? big(next) + marks : big(`${hits}\u00a0of\u00a0${hits + miss}\u00a0caught`) + marks + (next && "<br>" + next), parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
         ctx.done(N + acc / 101, how, { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so the key that was not pressed tells it: the case round it has a dark red edge for a third of a second, the key itself stays white; and its lamp in the row (obj.missed),
-      // and its sound. No words: the new square must be remembered now, so the headline and the board stay still
-      if (missedLast && NB_ASK >= 3000) SFX.p("nback.no"); ask();
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit and must be remembered, so nothing speaks but its small lamp in the row.
+      // It is told when that light has gone out (tellMiss)
+      ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares${miss ? ` · ${miss} missed` : ""}`; /* a wide window has no row of lamps: the count says it */ lamps.at(i);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
-      obj.turn(i, seq[i]); if (missedLast) obj.missed(i - 1); if (waited) obj.waited(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
-      ctx.t(() => { obj.dark(); ns.classList.add("nbhush"); }, 500); // the question steps back with the light
+      obj.turn(i, seq[i]); if (waited) obj.waited(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
+      ctx.t(() => { obj.dark(); ns.classList.add("nbhush"); if (missedLast && !resp) tellMiss(); }, 500); // the question steps back with the light
       if (NB_ASK < 3000) ctx.t(late, NB_ASK);
       ctx.t(trial, 3000);
     }
