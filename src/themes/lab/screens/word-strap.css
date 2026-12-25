@@ -13,6 +13,8 @@ html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.off{z-index:4!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
+/* the name grows out of the upper edge of the four: it never crosses the reason above it */
+.wlodd .wname{transform-origin:50% 100%}
 /* a low bar: the word gives way to the plate with the reason */
 @media (max-height:740px),(min-width:700px){html .stage .wlodd>.vopts.odd>button:has(.rtag)>.vw{scale:.8;translate:0 calc(var(--ak-pl)*-.44)}}
 /* a link: the one of the pairs, standing up. Its two pins sit in the bar above and the bar below */

@@ -56,13 +56,13 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .vp.tied>.w:firs
 @media (max-width:699px) and (max-height:740px){
 html{--vbx:42;--vbl:36;--vbs:28}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:2px;padding:4px 0}
-.vq.veq{--lk:1.25;--ly:21px;--wt:27px;--hs:13px}.stage>.vopts{--hx:22px;--hy:15px;--hs:13px}html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 12px}
+.vq.veq{--lk:1.25;--ly:21px;--wt:27px;--hs:13px}.stage>.vopts{--hx:14px;--hy:13px;--hs:11px}html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 12px}
 }
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:13px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:64px}
 html{--vbx:34;--vbl:30;--vbs:25}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
-.vq.veq{--lk:.85;--ly:13px;--wt:16px;--hs:10px}.stage>.vopts{--hx:16px;--hy:11px;--hs:10px}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
+.vq.veq{--lk:.85;--ly:13px;--wt:16px;--hs:10px}.stage>.vopts{--hx:10px;--hy:9px;--hs:8px}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
 @media (prefers-reduced-motion:reduce){.wlk>i::after{transition:none}}
