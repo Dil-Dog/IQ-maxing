@@ -1,15 +1,14 @@
 /* ABOUT THIS FILE
    Number Hunt: the number to find, both looks. The upper part of one black panel of lamps (the lower part: number-sheet.css): "Find", and the number, very big, glowing in the color of "do this now".
-   Found: it flares green and the next one lights up. A wrong key: it flickers, and at its right stands a cross and "Not 20" (.hnot). At the end it runs up to your time, in white.
+   Found: the next one stands there at once. A wrong key: it flickers, and at its right stands a cross and "Not 20" (.hnot). At the end it runs up to your time, in white.
    --hn: the size of the number; --hl-*: its colors; Greek's are in themes/greek/play-sheet.css. Listed by number-rail.css.
 */
-.hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);--hl-ok:#3EE08F;--hl-okg:rgba(62,224,143,.7);
+.hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);
 --hn:clamp(70px,12dvh,104px);box-sizing:border-box;flex:none;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:clamp(76px,12.6dvh,112px);padding:4px 16px 0;border-radius:16px 16px 0 0;background:var(--hl-panel);box-shadow:var(--hl-edge)}
 html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradient(#33333B,#1F1F25 14px,#1B1B20)}
 .hcount>small{font:800 24px/1 var(--f-body);color:var(--hl-word)}
 .hcount>b{display:flex;align-items:center;gap:8px;min-width:2ch;justify-content:center;font:900 var(--hn)/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--hl-now);text-shadow:0 0 22px var(--hl-glow)}
 .hcount>b small{font:800 20px/1 var(--f-body);letter-spacing:0;text-shadow:none}
-.hcount.lit>b{color:var(--hl-ok);text-shadow:0 0 26px var(--hl-okg)}
 /* the wrong key, said beside the number */
 .hnot{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:7px;font:800 19px/1 var(--f-body);color:var(--hl-word);white-space:nowrap;visibility:hidden}
 .hnot.on{visibility:visible}
