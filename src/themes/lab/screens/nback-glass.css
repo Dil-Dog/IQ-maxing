@@ -1,33 +1,38 @@
 /* ABOUT THIS FILE
-   N-Back: a stack of glass plates that stands on a polished floor and is lit from below. The front one holds the nine lamps, "Now" stands on its rim. Behind it stands one more plate for each
-   step you think back, a step higher and narrower each, of pale steel, with its name on its own rim: "1 ago", "2 ago".
-   The light is in the cut edges. When a square goes dark a blank sheet lifts off the front plate and slides one place back, and the plates behind move back with it (n-back.js), the same after every square.
-   --over: the rim, --stp: what shows of one plate behind, --k: how many steps back it is. Greek: glazed slabs with a terracotta edge. Phones. Listed by nback-lamps.css.
+   N-Back's glass plates, one behind the other (pages/games/nback-glass.js). In front nine panes of nearly black glass, so that a lit one is an event; behind it a plate for each step back, smaller and
+   higher (--up: how far up, --sc: how wide), blank, their light in the cut edge. The farthest one has the name, "2 ago", and the brightest edge: it is the one to compare with.
+   --d: the free height above the front plate, --lh: how much of it the farthest plate has for its name. After Match: .met (one green square), .apart (two squares). Lab here, both modes; Greek: themes/greek/play-shields.css. All sizes. Listed by nback.css.
 */
-.nbfront,.nbslip,.nbfloor{display:none}
+html{--ngp:linear-gradient(160deg,#30313B,#1D1E25 45%,#17181E);--nge:#8F94A8;--ngt:#F2F4FC;--ngc:linear-gradient(155deg,#1E1F27 0 34%,#121318 34.5%);--ngl:rgba(214,220,244,.2);--ngr:14px;--ngcr:9px;--ngb:#1D1E25;--gok:linear-gradient(#2FC27C,#15804C);--gedge:#46D996}
+html[data-theme="dark"]{--ngp:linear-gradient(160deg,#23242C,#141519 45%,#0F1014);--nge:#6C7084;--ngt:#D5D9E8;--ngc:linear-gradient(155deg,#17181E 0 34%,#0B0C0F 34.5%);--ngl:rgba(200,206,232,.17);--ngb:#141519}
+.nbs{box-sizing:border-box;position:relative;flex:1 1 0;min-height:0;order:4;width:100%;padding-top:14px}
+.nbdepth{--lh:28px;--d:calc(60px + min(56px,16px*var(--n)));position:relative;height:100%;isolation:isolate}
+.nbp{position:absolute;inset:var(--d) 0 6px;box-sizing:border-box;padding:12px;border-radius:var(--ngr);background:var(--ngp);box-shadow:inset 0 2px 0 var(--nge),inset 0 0 0 1.5px color-mix(in srgb,var(--nge) 55%,transparent),0 -6px 16px rgba(0,0,0,.55);transform-origin:50% 0}
+.nbp:not(.front,.fly){transform:translateY(calc((var(--lh) - var(--d))*var(--up) - var(--lh)*var(--ex))) scale(var(--sc));clip-path:inset(-14px -14px 40%)}
+.nbp>b{position:absolute;left:0;right:0;top:0;height:28px;text-align:center;font:800 16px/29px var(--f-body);color:#FFF;transform:scale(calc(1/var(--sc)));transform-origin:50% 0}
+.nbp.far{box-shadow:inset 0 3px 0 var(--ngt),inset 0 0 0 2px color-mix(in srgb,var(--ngt) 65%,transparent),0 -6px 16px rgba(0,0,0,.55)}
+.nbp:not(.front,.fly)>.nbg i{background:linear-gradient(#0E0F13,#1A1B22);box-shadow:inset 0 0 0 1.5px var(--ngl)}.nbp.far .nbg{padding-top:22px}
+/* a place that has no square yet: only its outline */
+.nbp.off{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}.nbp.off>.nbg{visibility:hidden}.nbp.off>b{color:#B4B4BE}
+.nbp.gone{visibility:hidden}.nbp.gone.same{visibility:visible}.nbp.out{opacity:0}
+.nbp.same{box-shadow:inset 0 0 0 4px var(--gedge),0 -6px 16px rgba(0,0,0,.55)}
+.front{box-shadow:inset 0 2.5px 0 var(--ngt),inset 0 0 0 1.5px var(--nge),0 -10px 22px rgba(0,0,0,.7),0 6px 0 var(--ngb),0 7px 0 var(--nge)}
+.nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:9px}
+.nbg i{position:relative;display:flex;align-items:center;justify-content:center;border-radius:var(--ngcr);font-style:normal;background:var(--ngc);box-shadow:inset 0 0 0 1.5px var(--ngl)}
+.live i.lit{z-index:2;background:linear-gradient(rgba(255,255,255,.35),transparent 34%),radial-gradient(circle farthest-side,#FFF 8%,color-mix(in srgb,var(--red) 34%,#FFF) 32%,color-mix(in srgb,var(--red) 92%,#FFF) 72%,var(--red));box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 55%,#FFF),0 0 34px 8px rgba(var(--red-rgb),.75)}
+/* ---- after Match ---- */
+.fly{z-index:4;background:rgba(150,160,190,.1);box-shadow:inset 0 0 0 3px var(--ngt)}.fly .nbg i{background:none;box-shadow:none}
+.nbg i em{font:800 min(24px,5.8vw)/1.1 var(--f-body);font-style:normal;white-space:nowrap}
+.fly .nbg i.old{background:linear-gradient(#FFF,#DCDEE8);color:#17171B;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.live i.now{z-index:2;background:color-mix(in srgb,var(--red) 88%,#000);box-shadow:inset 0 0 0 4px #FFF;color:#FFF}
+.live i.ok{z-index:5;background:var(--gok);box-shadow:inset 0 0 0 4px #B4F5D2,0 0 40px 10px rgba(55,197,134,.55)}
+.live i svg{width:min(74%,84px);fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.met .fly{box-shadow:inset 0 0 0 5px var(--gedge)}.met .front{background:linear-gradient(#1D4A36,#123324)}.met .live i:not(.ok){background:#12241C}
 @media (max-width:699px){
-/* ---- the slab ---- */
-html:not([data-skin="greek"]){--nbcut:linear-gradient(#FFF,#B9BECF);--nbl1:rgba(240,244,255,.95);--nbl2:rgba(176,184,212,.6);--nbg1:#17171C;--nbg2:#2B2C35;--nbg3:#565966;--nbfoot:#9BA0B4}
-html[data-theme="dark"]:not([data-skin="greek"]){--nbcut:linear-gradient(#D6DBEA,#7D8294);--nbl1:rgba(222,228,246,.72);--nbl2:rgba(150,158,186,.42);--nbg1:#101014;--nbg2:#1E1F26;--nbg3:#40434F;--nbfoot:#6E7387}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:var(--nbcut) 0 0/100% 3px no-repeat,radial-gradient(90% 46% at 50% 101%,var(--nbl1),var(--nbl2) 46%,transparent),linear-gradient(var(--nbg1),var(--nbg2) var(--over),var(--nbg3));
-box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.5),inset 0 -2.5px 0 #FFF,0 -5px 14px rgba(0,0,0,.6),0 9px 0 var(--nbfoot),0 10.5px 0 #EEF1FB}
-/* the rim with its name, and the blank sheet that leaves the front at every step (n-back.js): the pale steel of the plates behind, only to be seen while it moves */
-.nbfront{display:block;position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);overflow:hidden;pointer-events:none}
-.nbslip{display:block;position:absolute;z-index:3;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);opacity:0;pointer-events:none;transform-origin:50% 0;background:var(--nbcut) 0 0/100% 3px no-repeat,linear-gradient(#B4BACB,#8D93A8 50px,#747A8F);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-html[data-theme="dark"] .nbslip{background:var(--nbcut) 0 0/100% 3px no-repeat,linear-gradient(#9AA0B3,#747A8F 50px,#5C6277)}
-html[data-skin="greek"] .nbslip{background:#26272E;box-shadow:inset 0 0 0 3px var(--terra)}
-/* the polished floor: the foot of the slab again, upside down and fading (its edges, its lowest row of lamps), in the pool of its light; a lit lamp colors the pool */
-.nbfloor{--w:calc((100% - 76px)/3);--li:226,232,250;display:block;position:absolute;z-index:-3;left:-30px;right:-30px;top:calc(100% + 24px);height:84px;pointer-events:none;background:linear-gradient(#0B0B0E,#0B0B0E) 30px 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) 50% 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) calc(100% - 30px) 12px/calc((100% - 76px)/3) 90px no-repeat,
-linear-gradient(90deg,#FFF 0 1.5px,transparent 1.5px calc(100% - 1.5px),#FFF calc(100% - 1.5px)) 50% 0/calc(100% - 36px) 100% no-repeat,radial-gradient(56% 100% at 50% 0,rgb(var(--li)),rgba(var(--li),.62) 60%,rgba(var(--li),.4)) 50% 0/calc(100% - 36px) 100% no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%);mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%)}
-.pgrid:has(>.lit) .nbfloor{--li:var(--red-rgb)}
-html[data-skin="greek"] .nbfloor{display:none}
-/* ---- the names on the rims ---- */
-.nbfront>b,.nbback>b{position:absolute;left:0;right:0;top:0;height:var(--over);text-align:center;font:800 16px/calc(var(--over) + 3px) var(--f-body);color:#FFF}
-.nbback>b{height:var(--stp);line-height:calc(var(--stp) + 2px);font-size:min(16px,var(--stp) - 2px)}
-html[data-skin="greek"] .nbfront{display:block;background:none}
-/* ---- the plates behind: pale steel, so that each is clearly one more plate ---- */
-.nbback{--nbst:linear-gradient(#B4BACB,#7F859A 50px);display:block;position:absolute;z-index:-2;box-sizing:border-box;overflow:hidden;inset:calc(-1*var(--over) - var(--stp)*var(--k)) calc(-12px + var(--nar)*var(--k)) 60%;border-radius:var(--r);background:var(--nbcut) 0 0/100% 2.5px no-repeat,var(--nbst);box-shadow:0 -3px 8px rgba(0,0,0,.6);filter:brightness(calc(1.08 - var(--k)*.08))}
-.nbback>b{color:#17171B}
-html[data-theme="dark"] .nbback{--nbst:linear-gradient(#9AA0B3,#666C80 50px)}
-html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}html[data-skin="greek"] .nbback>b{color:#FFF}
+html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .nbs){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
+html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
+@media (max-width:699px) and (max-height:779px){.nbdepth{--lh:25px;--d:calc(42px + min(34px,10px*var(--n)))}.nbs{padding-top:10px}.nbp{padding:10px}.nbg{gap:7px}.nbp>b{height:25px;font-size:15px;line-height:24px}}
+@media (max-width:699px) and (max-height:620px){.nbdepth{--lh:21px;--d:calc(22px + min(28px,8px*var(--n)))}.nbs{padding-top:8px}.nbp{padding:8px}.nbg{gap:6px}.nbp>b{height:21px;font-size:14px;line-height:20px}}
+@media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:520px;padding:26px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}.nbg i em{font-size:22px}
+html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
