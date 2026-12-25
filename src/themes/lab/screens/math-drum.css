@@ -37,6 +37,8 @@ html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA4
 html[data-scr="game"] .stage .mbox>.say.told>span{font:800 min(28px,(min(100vw,520px) - 52px)/(var(--n,20)*.56))/32px var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.mbox>.combo>b{z-index:1}.aslot.shown{overflow:hidden}
 html[data-skin="greek"] .ansl>.aslot.shown{padding-left:64px}
 .aslot.shown{gap:.26em;--qm-no:#C4161E}.qmine{flex:none;position:relative;font-size:.5em;text-decoration:none;color:var(--qm-no)}.aslot:has(.qmine) .mans{font-size:.92em}
+/* and the round badge at its upper corner: red and struck, and a cross */
+.qmine::before{content:"";position:absolute;z-index:1;right:-9px;top:-3px;width:18px;height:18px;background:var(--bdg-no) 50%/contain no-repeat}
 .qmine::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.08em;margin-top:-.04em;border-radius:.04em;background:var(--qm-no);transform:rotate(-14deg);box-shadow:0 0 0 .035em var(--ring,var(--wx-lo))}html[data-skin="greek"] .aslot.shown{--qm-no:#8E1B12}html[data-skin="greek"][data-theme="dark"] .aslot.shown{--qm-no:#6E0F08}
 /* told, not earned: the ring stands in red for as long as only your wrong number is on it; as the right one rolls in, it turns into the green outline of a shown answer (both looks) */
 html[data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .mbox .ansl>.aslot.shown.shown{box-shadow:none}
