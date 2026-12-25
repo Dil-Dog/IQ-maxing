@@ -15,7 +15,7 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.
 @media (max-width:699px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad>.sdsay.sdsay{background:var(--sol);color:#FFF;border-top-color:var(--sol-ln);font-weight:700}}
 @media (prefers-reduced-motion:no-preference){
 html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold)>.sd.sdone.sdone .c.c{animation:sdturned .32s var(--sd,0s) linear backwards!important}
-html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold)>.sd.sdone+.pad>.sdsay.sdsay{animation:sdstrip .3s .5s backwards}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold)>.sd.sdone+.pad>.sdsay.sdsay{animation:sdstrip .3s calc(.5s + var(--sdw,0ms)) backwards}
 }
 @keyframes sdturned{0%{transform:perspective(260px);--sdpaper:var(--wash);--sdink:var(--f0);animation-timing-function:ease-in}45%{transform:perspective(260px) rotateX(-90deg);--sdpaper:var(--wash);--sdink:var(--f0)}45.1%{transform:perspective(260px) rotateX(90deg);--sdpaper:var(--sol);--sdink:var(--f1);animation-timing-function:ease-out}100%{transform:none}}
 @keyframes sdstrip{0%{background:var(--paper);color:var(--pen)}}

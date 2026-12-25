@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Sudoku: how the ruler looks (pages/games/sudoku-show.js): .sdray is a band over a stretch of squares, like a marker on paper, so the digits stay readable: blue for what a number rules. .sdlink: the red line of a mistake.
+   Sudoku: how the ruler looks (pages/games/sudoku-show.js): .sdray is a band over a stretch of squares, like a marker on paper, so the digits stay readable: blue for what a number rules. a mistake uses the same band in a thin red wash, .sdray.sdhit.
    While a hint teaches (.sd.teach) the digits that rule squares out (.by) stand on black, the ruled-out squares (.out) are crossed, the box, row or column it speaks of is framed, and the rest of the picked
    square's lines is left white. .give: the card a hint lays, white, as you did not earn it. Also the cost on the Hint key and in the strip. Listed by sudoku-lock.css.
 */
@@ -11,11 +11,9 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.s
 .sdray{position:absolute;z-index:3;box-sizing:border-box;border-radius:7px;pointer-events:none;mix-blend-mode:multiply;background:var(--ray);box-shadow:inset 0 0 0 2px var(--ray-e)}
 html[data-theme="dark"] .sdray{mix-blend-mode:normal}
 .sdray.reach{box-shadow:none}
-.sdlink{position:absolute;z-index:4;box-sizing:border-box;pointer-events:none;color:var(--ray-ne)}.sdlink.h,.sdlink.v{background:currentColor;border-radius:2px}
-.sdlink.tr{border-top:4px solid;border-right:4px solid}.sdlink.tl{border-top:4px solid;border-left:4px solid}.sdlink.br{border-bottom:4px solid;border-right:4px solid}.sdlink.bl{border-bottom:4px solid;border-left:4px solid}
 .sdray.unit{background:none;border-radius:0;box-shadow:inset 0 0 0 3px var(--ray-e)}
 /* while a hint teaches */
-html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.teach .c.peer.peer:not(.flat){background:var(--sheet)!important}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:is(.teach,.sdhits) .c.peer.peer:not(.flat){background:var(--sheet)!important}
 .sd.teach .c.out::after{content:"";position:absolute;z-index:4;inset:28%;background:linear-gradient(45deg,transparent 45%,var(--off-x) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--off-x) 45% 55%,transparent 55%)}
 .sd.teach .c.out>.notes{opacity:.25}
 html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.teach .c.by.by:not(.sel){color:var(--mark-ink,var(--gt-sm,#FFF))!important}
@@ -24,9 +22,10 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.teach 
 html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.teach:not(.sdone) .c.laid:not(.sel){z-index:2;background:var(--sheet)!important;border-radius:5px!important;box-shadow:inset 0 0 0 3px var(--lock)!important}
 @media (prefers-reduced-motion:no-preference){
 .sd.teach:not(.told) .c.out::after{animation:sdcross .16s var(--sh,0s) ease-out backwards}
-.sd.teach:not(.told) .c.by>b{animation:sdby .24s var(--sh,0s) ease-out backwards}
+.sd.teach:not(.told) .c.by>b{animation:sdby .24s var(--sh,0s) ease-out backwards,sdbyink .06s var(--sh,0s) backwards}
+.sd.teach:not(.told) .c.by.by::before{animation:sdcross .16s var(--sh,0s) ease-out backwards}
 }
-@keyframes sdby{0%{transform:none}45%{transform:scale(1.28)}}
+@keyframes sdbyink{0%{color:var(--byfrom)}}@keyframes sdby{0%{transform:none}45%{transform:scale(1.28)}}
 /* the card a hint lays */
 html .sdcard.give.give{color:#17171D;background:linear-gradient(#FFF,#EDEDF2);box-shadow:inset 0 0 0 2.5px #1A8F59,0 3px 0 #0E5C38,0 10px 14px rgba(10,10,24,.35)}html[data-skin="greek"] .sdcard.give.give{background:linear-gradient(#FFFDF6,#F1E7D0);box-shadow:inset 0 0 0 2.5px #2F7A22,0 3px 0 #1D4E14,0 10px 14px rgba(10,10,24,.35)}
 /* what it costs: on the key, before you tap it, and in the strip */
