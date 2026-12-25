@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open. Over every door is a small lamp: it lights green for a pair, or red when the two are not a pair.
+   Pairs: a cabinet of little doors. Behind every two of them stands the same object: open two at a time, a pair you find stays open. A round badge on the corner of a locker says what the two were: a green check for a pair, a red cross for none. The bar under the line above has a part for every pair (round-lamps.js).
 */
 /* ---------- Pairs ---------- */
 @include pages/games/card-faces.js
@@ -20,7 +20,7 @@ G({
     const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · <span class="rdr"><strong>${seen}</strong> of ${N / 2} pairs</span>`;
     stage.innerHTML = `<div class="status" id="ps">${count()}</div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     const pg = $("#pg", stage), ps = $("#ps", stage);
-    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(seen === N / 2 ? "all found" : "pairs found", `${seen} of ${N / 2}`, seen === N / 2 ? "good" : ""); tell();
+    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), bar = roundLamps(stage, N / 2), tell = () => cue(seen === N / 2 ? "all found" : "pairs found", `${seen} of ${N / 2}`, seen === N / 2 ? "good" : ""); tell();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="door ${i + 1}"><span class="in">${prDoor}<span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg), things = $$(".fr svg", pg); // what stands behind each door
     const lift = [{ transform: "none" }, { transform: "translateY(-7%) scale(1.1)", offset: 0.4 }, { transform: "none" }], hop = [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }];
@@ -34,7 +34,7 @@ G({
         moves++; ps.innerHTML = count();
         const [a, c] = open;
         if (deck[a] === deck[c]) {
-          state[a] = state[c] = 1; found++; open = []; ctx.t(() => { seen++; ps.innerHTML = count(); tell(); }, 300);
+          state[a] = state[c] = 1; found++; open = []; ctx.t(() => { bar.set(seen++, true); ps.innerHTML = count(); tell(); }, 300);
           // the light comes on while the second door is still swinging, so it pours out of it; then both objects bounce and turn
           ctx.t(() => { SFX.p("pairs.match"); [a, c].forEach(k => els[k].classList.add("got")); }, 120);
           ctx.t(() => { [a, c].forEach(k => { FX.solo(things[k], lift, { duration: 460 }); cardTurn(things[k], kinds[deck[k]].s, kinds[deck[k]].c); }); }, 300);
