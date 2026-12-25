@@ -10,7 +10,7 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey{gap:0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc{border-radius:0;background:var(--fz);color:var(--fz-ink);--up-ink:var(--fz-ink);box-shadow:inset 0 2px 0 var(--fz-hi)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even){background:color-mix(in srgb,var(--fz) 86%,#000)}
 /* the symbols as heavy as in Lab */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{--ks:80%;stroke-width:4.8}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{--ks:86%;stroke-width:4.8}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:first-child{border-radius:7px 0 0 7px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:last-child{border-radius:0 7px 7px 0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc b{background:#0C0D10;color:#F6F1E6!important;box-shadow:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even) b{background:#26272C}
 /* ---- Ink: the word drips into a dyer's bowl ---- */
