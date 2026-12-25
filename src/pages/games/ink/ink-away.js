@@ -2,6 +2,7 @@
    Ink: how an answered word leaves the display. inkAway(box, right, flash) copies the word that is up now and lays the copy behind the next one.
    Right: its letters let go one after the other and fall into the pool, which jumps in their color. Wrong: nothing falls, the word is wiped off to the right
    along the floor and takes its pool with it. What stays for a moment is one smear (inkSmear) in the ink's own color, with no word in it: a color word would teach against the game.
+   All of it, pool and smear too, is gone when the next word stands there whole (170 ms): two colors on the display at once would be two answers.
    Which color was right is said by the keys (ink.js), for flash ms, before the next word can be read. Only moves and fades; with reduced motion the old word just stands that long. Returns how long the next pool should wait.
    Used by ink.js, which lists it. Looks: themes/lab/screens/ink-word.css.
 */
@@ -40,20 +41,20 @@ function inkAway(box, right, flash) {
   if (right) {
     $$(".ilet", w).forEach((el, k) => {
       const dx = px - letters[k].x, to = (f, y, s) => `translate(${dx * f}px,${y}px) scale(${s})`;
-      go(el, [{ transform: to(.16, low, ".8,.62"), opacity: .9 }, { transform: to(.4, drop * .8, ".6,.62"), opacity: 1, offset: .35 }, { transform: to(.66, drop, ".5,.3"), opacity: 1, offset: .85 }, { transform: to(.7, drop + 4, ".5,.05"), opacity: 0 }], 130, k * 5, "linear");
+      go(el, [{ transform: to(.16, low, ".8,.62"), opacity: .9 }, { transform: to(.4, drop * .8, ".6,.62"), opacity: 1, offset: .35 }, { transform: to(.66, drop, ".5,.3"), opacity: 1, offset: .85 }, { transform: to(.7, drop + 4, ".5,.05"), opacity: 0 }], 90, k * 4, "linear");
     });
     $$(".ispl", w).forEach((el, k) => {
       const [x, y] = drops[k];
-      go(el, [{ transform: "scale(.4)", opacity: 0 }, { transform: `translate(${x * .6}px,${y}px)`, opacity: 1, offset: .5 }, { transform: `translate(${x}px,0) scale(.6)`, opacity: 0 }], 210, 70, "ease-out");
+      go(el, [{ transform: "scale(.4)", opacity: 0 }, { transform: `translate(${x * .6}px,${y}px)`, opacity: 1, offset: .5 }, { transform: `translate(${x}px,0) scale(.6)`, opacity: 0 }], 110, 50, "ease-out");
     });
-    last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 210, 65, "ease-out"));
+    last(go(pool, [pose(1, 1), { ...pose(2.3, 1), offset: .4 }, { ...pose(.8, 1), offset: .72 }, pose(1, 0)], 110, 50, "ease-out"));
     return 230;
   }
-  const HOLD = 240, t = ms => ms / HOLD;
+  const HOLD = 150, t = ms => ms / HOLD;
   if (!FX.ok()) { setTimeout(() => w.remove(), flash); return 0; }
   // the word stands for a blink, is pressed down to the floor and pushed off to the right, over its own pool; the smear grows behind it, then dries from both sides
-  go($(".iwipe", w), [{ transform: "none" }, { transform: "none", offset: .2 }, { transform: `translate(6px,${low}px) skewX(-8deg) scale(1,.6)`, offset: .36 }, { transform: `translate(60px,${drop * .7}px) skewX(-24deg) scale(1,.4)`, offset: .6 }, { transform: `translate(340px,${drop * .72}px) skewX(-40deg) scale(1.1,.14)` }], 160, 0, "linear");
+  go($(".iwipe", w), [{ transform: "none" }, { transform: "none", offset: .2 }, { transform: `translate(6px,${low}px) skewX(-8deg) scale(1,.6)`, offset: .36 }, { transform: `translate(60px,${drop * .7}px) skewX(-24deg) scale(1,.4)`, offset: .6 }, { transform: `translate(340px,${drop * .72}px) skewX(-40deg) scale(1.1,.14)` }], 112, 0, "linear");
   go(pool, [pose(1, 1), pose(.3, 0)], 60, 40, "linear");
-  last(go($(".ismear", w), [{ transform: "scale(.15,.7)", opacity: 0 }, { transform: "scale(.15,.7)", opacity: 0, offset: t(50) }, { transform: "scale(.2,.7)", opacity: 1, offset: t(58) }, { transform: "none", opacity: 1, offset: t(125) }, { transform: "none", opacity: 1, offset: t(170) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
-  return HOLD;
+  last(go($(".ismear", w), [{ transform: "scale(.15,.7)", opacity: 0 }, { transform: "scale(.15,.7)", opacity: 0, offset: t(32) }, { transform: "scale(.2,.7)", opacity: 1, offset: t(38) }, { transform: "none", opacity: 1, offset: t(78) }, { transform: "none", opacity: 1, offset: t(112) }, { transform: "scale(1,.3)", opacity: 0 }], HOLD, 0, "linear"));
+  return 240;
 }
