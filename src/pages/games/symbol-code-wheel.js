@@ -5,7 +5,7 @@
      CK                     the wheel's measures on a disc of 360: radius of the signs' middle, size of a sign
    Colors: themes/lab/screens/code-end.css. Listed by symbol-code.js.
 */
-const CK = { sign: 141.500, size: 21 };
+const CK = { sign: 141.500, size: 18.500 };
 function codeWheel(tale, key) {
   const right = tale.filter(a => a[2]).length, had = S().stats[statKey("coding", "")], best = had && had.best > 0 ? had.best : 0, share = best ? Math.min(1, right / best) : 1;
   const pt = (r, t) => (180 + r * Math.sin(t)).toFixed(2) + " " + (180 - r * Math.cos(t)).toFixed(2), one = 2 * Math.PI / 9;

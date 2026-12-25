@@ -46,6 +46,8 @@ function huntEnd(old, dial) {
   FX.a(old, [{ clipPath: cut(p.left - 1, p.top, p.right + 1, h.bottom + 6, 16) }, /* first as wide as high, then round: never an egg */ { clipPath: cut(X - R * 1.16, Y - R * 1.1, X + R * 1.16, Y + R * 1.22, R * .6), offset: .68 }, { clipPath: cut(X - R, Y - R, X + R, Y + R, R) }], { duration: HE_CLOSE, delay: shut, easing: "cubic-bezier(.5,0,.15,1)", fill: "both" });
   // the words wait until the ring stands, so the closing case never lies across them (on a computer it is narrower than the results: there everything waits)
   $$(innerWidth > 699 ? ":scope>:not(.scorewrap)" : ":scope>:is(.rsay,.rsub,.urng,.rnorm,.olb)", page).forEach(e => FX.a(e, [{ opacity: 0 }, { opacity: 0, offset: there / (there + 200) }, { opacity: 1 }], { duration: there + 200, easing: "linear" }));
+  // the keys at the foot of the page come when the case is off them
+  if (innerWidth < 700) $$(":scope>:is(.rnext,.rkeys)", page).forEach(e => { const off = shut + HE_CLOSE * .6; FX.a(e, [{ opacity: 0 }, { opacity: 0, offset: off / (off + 160) }, { opacity: 1 }], { duration: off + 160, easing: "linear" }); });
   const time = huntTime(old, $("b", panel), score, shut - 20, HE_CLOSE + 20), glow = { color: getComputedStyle(time).color, textShadow: getComputedStyle(time).textShadow }; FX.a($(".hfind", panel), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: shut - 100, fill: "both" });
   FX.a(time, [glow, { color: getComputedStyle(score).color, textShadow: getComputedStyle(score).textShadow }], { duration: 120, delay: there + 60, fill: "forwards" });
   // the face: red enamel runs out from the time, black glass only gets its shine

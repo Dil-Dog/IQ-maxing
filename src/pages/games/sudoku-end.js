@@ -13,7 +13,7 @@ const sdKeep = sg => $$(".c", sg).map(c => ({ d: c.textContent, own: c.classList
 function sdScene(dial, cells) {
   const el = document.createElement("div"), best = !!dial.closest(".isbest"), own = $(".sring", dial), share = own ? parseFloat(own.style.getPropertyValue("--sh")) : 1, mark = $(".dut", dial);
   el.className = "sdsun" + (best ? " best" : ""); el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<div class="sggrnd"><div class="sgpap">${cells.map((c, i) => `<b class="${[c.own && "own", i % 9 % 3 === 2 && i % 9 < 8 && "r", Math.floor(i / 9) % 3 === 2 && i < 72 && "d"].filter(Boolean).join(" ")}">${c.d}</b>`).join("")}</div><i class="sgshade"></i><i class="sglight"></i><i class="sgwall"></i></div>`
+  el.innerHTML = `<div class="sggrnd"><div class="sgpap">${cells.map((c, i) => `<b class="${[c.own && "own", i % 9 % 3 === 2 && i % 9 < 8 && "r", Math.floor(i / 9) % 3 === 2 && i < 72 && "d"].filter(Boolean).join(" ")}">${c.d}</b>`).join("")}<i class="sgshade"></i><i class="sglight"></i></div><i class="sgwall"></i></div>`
     + `<div class="sghole"><i class="sglaur"></i><div class="sgmed"><i class="sgface"></i>${best ? "" : `<svg viewBox="0 0 100 100"><circle class="sggrv" cx="50" cy="50" r="41"/><circle class="sgarc" cx="50" cy="50" r="41" pathLength="100" transform="rotate(-90 50 50)" style="--sh:${share * 100}"/>${mark ? `<path class="sgtk" d="M50 5.500V13"/>` : ""}</svg>`}</div></div>`;
   return el;
 }
