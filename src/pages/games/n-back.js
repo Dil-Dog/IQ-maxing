@@ -19,13 +19,14 @@ G({
     const ng = $("#ng", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, obj = NbObj.make(ng, N, ctx);
     // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them the object (.nbs, nback-glass.js): it shows the square, keeps the last N turns, always blank, and acts out the answer.
     // Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green, a mistake is a thin line, at the moment the words say so too. At its end your best level. Below, the Match key
-    const lamps = roundLamps(stage, T), had = S().stats[statKey("nback", ctx.mode)];
-    if (had && had.best != null) ctx.meta(`<span class="chip">Best <b>${Math.floor(had.best)}-back</b></span>`);
+    const lamps = roundLamps(stage, T);
+    const showBest = () => { const had = S().stats[statKey("nback", ctx.mode)]; if (had && had.best != null) ctx.meta(`<span class="chip">Best <b>${Math.floor(had.best)}-back</b></span>`); };
+    showBest();
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
     const ask = () => i < 0 ? words(`<span>Same square as <b>${ago}</b>? Tap Match</span>`) : words(i < N ? "Remember this square" : `Same square as ${ago}?`);
     cue("", `${N}-BACK`); ask();
     // the answer goes all at once, right or wrong, with the plate: the words, the color of the key; until the next square there is nothing to press
-    const told = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words("Next square coming"); };
+    const told = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(i < T - 1 ? "Next square coming" : "That was the last square"); };
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
@@ -40,7 +41,10 @@ G({
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
       score(); if (missedLast) lamps.set(i, false); else if (!resp) lamps.past(i); i++;
-      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${hits} of ${hits + miss} matches, ${fa} false alarm${fa === 1 ? "" : "s"}. ` + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
+      if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx;
+        // the note says how the percentage counts: "4 caught, 2 missed, 1 false alarm: 4 of 7"
+        const how = fa ? `${hits} caught, ${miss} missed, ${fa} false alarm${fa === 1 ? "" : "s"}: ${hits} of ${hits + miss + fa}. ` : `${hits} of ${hits + miss} matches, no false alarms. `;
+        ctx.done(N + acc / 101, how + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so it is told by its own lamp in the row and its sound only:
       // words or a mark on the plates would seem to speak of the new square

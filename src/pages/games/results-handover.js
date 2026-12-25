@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
-   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt): the solved board stays whole for a moment, then the results page is drawn
+   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt, N-Back): the solved board stays whole for a moment, then the results page is drawn
    under it and the board (in a second #stage that lies over the first, so it keeps its looks) flies into the dial, stands there as its face and gives way to the score. handOver() returns false when there is no board, or with
    reduced motion; then the router changes the page as before. The board is the reward, so it never lands small on an empty page: it stops at about two thirds of the screen's width, right over the headline, while the
    headline, the picture and the keys come in around it and the score stands above it (HO_HOLD). Then it goes into the dial, the ring draws itself round it, and the score takes its place there (holdDial() keeps the dial waiting).
    Where a phone is too low for both, the board goes without the score above it. The round is already saved when it starts, and the keys of the results work from the first moment.
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".nbx>.nbs"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {
@@ -19,7 +19,7 @@ function handOver(stage, show) {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); return; }
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
       const go = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = go(X - x, Y - y, dial.offsetWidth * .62 / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
-      [...old.children].forEach(e => e !== board && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
+      [...old.children, ...(board.parentNode === old ? [] : board.parentNode.children)].forEach(e => !e.contains(board) && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       if (holds(stage)) {
         const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
         const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
