@@ -22,3 +22,5 @@ html[data-skin="greek"] .cowheel .gkolive{translate:0 calc(var(--ring)*-.065)}/*
 html .cowheel:has(.cdbest):not(:has(.cdplain)) .rscore>*{top:calc(var(--ring)*.03)}
 /* the words come in when the wheel has gone up past them */
 html .stage .handed.handed.cowheel.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.36s!important}
+/* a small wheel (low phones, the page that ends Today's Six): the word under the score fits the face too */
+html:is(*,#h#h#h#h#h#h) .stage .cowheel:has(.cdplain) .rscore span{font-size:max(12px,calc(var(--ring)*.115))}
