@@ -49,14 +49,14 @@ G({
   mount(stage, ctx) {
     const { puzzle, sol } = SD_CACHE[ctx.mode] || genSudoku(SD_CLUES[ctx.mode]); SD_CACHE[ctx.mode] = null; ctx.t(() => sdPrep(ctx.mode), 1500);
     const val = puzzle.slice(), notes = Array.from({ length: 81 }, () => new Set());
-    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, paid = -1 /* the square whose hint is paid for and not used yet */, told = new Set() /* squares a hint has filled */, picked = false /* has the player picked a square yet? */, news = "", done = false;
+    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, paid = -1 /* the square whose hint is paid for and not used yet */, told = new Set() /* squares a hint has filled */, picked = false /* has the player picked a square yet? */, news = "" /* what the last number finished: it stands under the board for a moment (tell) */, done = false;
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
     sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint<i> +30 s</i></span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
-    let fresh = -1; // the square a number was put into just now
+    let said = 0, fresh = -1; // the square a number was put into just now
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
-    const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
+    const undo = () => { if (done || !hist.length) return; news = ""; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
     let fullPrev = new Set(), justDone = new Set(), boxPrev = null; const boxOf = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), toFill = val.filter(v => !v).length;
     const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
@@ -100,13 +100,15 @@ G({
       if (!d && !val[sel] && !notes[sel].size) return;
       snap();
       if (d && d !== sol[sel] && val[sel] !== d) mistakes++;
-      val[sel] = d; notes[sel].clear(); if (d === sol[sel]) { clearNotes(sel, d); news = sdNews(val, sol, sel) || news; }
+      val[sel] = d; notes[sel].clear(); if (d === sol[sel]) { clearNotes(sel, d); } tell(d === sol[sel] ? sel : -1);
       fresh = d ? sel : -1; draw(); sdFx(sel, d); complete();
     }
+    // what the number in square i has finished ("Row 1 done"): gone after a moment, or with the next number
+    function tell(i) { const w = news = i < 0 ? "" : sdNews(val, sol, i), n = ++said; if (w) ctx.t(() => { if (n !== said || done) return; news = ""; if (say.matches(".news")) { say.classList.remove("on", "news"); say.textContent = ""; } }, SD_NEWS); }
     // a hint is paid once (30 s). It shows why a number belongs in a square and stops there: the square stays empty and picked, and the player lays the number. A second tap on the key lays it (lay()).
     // at: the picked square; when it has no simple reason the hint goes to the nearest one that has, and the cursor is seen to go there. Away and back again: the reason is shown once more, free
     function hint(at) {
-      if (hurry()) return; if (lesson && val[lesson.i] !== sol[lesson.i]) { lay(lesson.i); return; }
+      news = ""; if (hurry()) return; if (lesson && val[lesson.i] !== sol[lesson.i]) { lay(lesson.i); return; }
       const wrong = val[at] && val[at] !== sol[at]; if (wrong) { snap(); val[at] = 0; }
       const i = sdEasier(val, sol, at), p = sdProof(val, sol, i), far = i !== at ? at : -1; if (far >= 0) p.say = "Easier square: " + (p.one ? `only ${sol[i] === 8 ? "an" : "a"} ${sol[i]} fits here` : p.say[0].toLowerCase() + p.say.slice(1));
       const free = paid === i; if (!free) hints++; paid = i; if (p.hard) Object.assign(p, sdFewest(val, sol, i)); sel = i; picked = true; noteMode = false; lesson = { i, p, free, wait: FX.ok(), step: FX.ok() && !p.hard ? 0 : 2, ask: sdAsk(p, sol[i], far >= 0) };
@@ -120,7 +122,7 @@ G({
     }
     // a tap on the board or on the Hint key while the hint still asks or proves: its last step at once, as the clock runs
     function hurry() { if (!lesson || lesson.step > 1 || done) return false; lesson.step = 1; step(lesson); return true; }
-    function lay(i) { snap(); told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); news = sdNews(val, sol, i) || news; if (lesson && !lesson.p.hard) lesson = null; draw(true); sdFx(i, sol[i], true); complete(); }
+    function lay(i) { snap(); told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); tell(i); if (lesson && !lesson.p.hard) lesson = null; draw(true); sdFx(i, sol[i], true); complete(); }
     const keyOf = d => $(`[data-d="${d}"]`, sp);
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
