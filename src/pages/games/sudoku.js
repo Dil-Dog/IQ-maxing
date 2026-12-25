@@ -49,7 +49,7 @@ G({
   mount(stage, ctx) {
     const { puzzle, sol } = SD_CACHE[ctx.mode] || genSudoku(SD_CLUES[ctx.mode]); SD_CACHE[ctx.mode] = null; ctx.t(() => sdPrep(ctx.mode), 1500);
     const val = puzzle.slice(), notes = Array.from({ length: 81 }, () => new Set());
-    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, picked = false /* has the player picked a square yet? */, news = "", done = false;
+    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, told = new Set() /* squares a hint has filled */, picked = false /* has the player picked a square yet? */, news = "", done = false;
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
@@ -72,16 +72,16 @@ G({
       const clash = sv && sv !== sol[at] ? seen.map((v, i) => i).filter(i => i !== at && seen[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       sg.innerHTML = seen.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", lesson && lesson.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
+        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", lesson && lesson.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!lesson); sg.classList.toggle("told", !!lesson && !lesson.wait); // all right: the nine plates close to one
+      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!lesson); sg.classList.toggle("told", !!lesson && !lesson.wait); // all right: sudoku-solved.css
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = seen.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
-      const no = sv && sv !== sol[at], told = flat.size > 8 ? "Solved" : no ? sdWhy(sv, at, clash) : lesson ? lesson.p.say : news; // the strip under the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!told); say.textContent = told; if (lesson && flat.size < 9 && !/^E/.test(told)) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
+      const no = sv && sv !== sol[at], say1 = flat.size > 8 ? sdEnd(puzzle.filter((v, i) => !v && !told.has(i)).length) : no ? sdWhy(sv, at, clash) : lesson ? lesson.p.say : news; // the strip under the board speaks only when it has something to say
+      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!say1); say.textContent = say1; if (lesson && flat.size < 9 && !/^E/.test(say1)) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
       if (clash.length) sdClash(sg, at, clash, i_new === at);
       if (lesson) lesson.ms = sdShow(sg, lesson);
     }
@@ -99,7 +99,7 @@ G({
     // a hint: the number counts at once, the board first shows why it goes there, then it lands. Any tap goes on at once.
     // at: the picked square; when it has no simple reason the hint goes to one that has, and undo comes back to at
     function hint(at) {
-      const i = sdEasier(val, sol, at), p = sdProof(val, sol, i); if (i !== at) p.say = "Easier square: " + p.say[0].toLowerCase() + p.say.slice(1).replace(":", ","); snap(); sel = i; val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); hints++;
+      const i = sdEasier(val, sol, at), p = sdProof(val, sol, i); if (i !== at) p.say = "Easier square: " + p.say[0].toLowerCase() + p.say.slice(1).replace(":", ","); snap(); sel = i; told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); hints++;
       const l = lesson = { i, p, wait: FX.ok() && val.some((v, j) => v !== sol[j]) };
       draw(true); if (!l.wait) { sdFx(i, sol[i], true); complete(); return; }
       SFX.p("sudoku.select"); ctx.t(() => { if (lesson !== l) return; l.wait = false; draw(true); sdFx(i, sol[i], true); }, l.ms);
@@ -141,7 +141,7 @@ G({
       ctx.t(() => el.remove(), 950 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 38, FX.tint(FX.GOOD, 0.6), { duration: 520 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); sdTurn(sg, sel); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), FX.ok() ? 800 : 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {

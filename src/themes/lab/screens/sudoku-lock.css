@@ -24,3 +24,4 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}
 @include themes/lab/screens/sudoku-sheet.css
 @include themes/lab/screens/sudoku-hint.css
+@include themes/lab/screens/sudoku-solved.css
