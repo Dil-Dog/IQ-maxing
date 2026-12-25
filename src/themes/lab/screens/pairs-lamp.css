@@ -8,6 +8,8 @@
 #stage#stage#stage .pairs:has(button:nth-child(17)) button::after{--lpd:20px;top:calc(var(--prl,10px) - 7px)}
 .pairs button.got{--lp:var(--bdg-ok)}
 #stage .pairs button.prred.prred{--lp:var(--bdg-no)}
+/* two open lockers side by side: the open door of the right one stands over the corner of the left one, so the left one lies on top, with its cross; its glow ends where the other begins */
+#stage#stage#stage .pairs button.prred:has(+.prred){z-index:3}#stage#stage#stage .pairs button.prred:has(+.prred)::before{clip-path:inset(0 19.5% 0 0)}
 /* the bar with a part for every pair, thin, in the space there was between the line above and the cabinet, so the lockers keep their place and size */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage.stage:has(>.pairs)>.rlamps{position:absolute;left:0;right:0;top:30px;width:auto;height:4px;margin:0!important}
 .stage:has(>.pairs)>.rlamps i{height:4px;border-radius:2px;background:#3E3E48}.stage:has(>.pairs)>.rlamps i.ok{background:#3FD68B}html[data-skin="greek"] .stage:has(>.pairs)>.rlamps i{background:#45434A}html[data-skin="greek"] .stage:has(>.pairs)>.rlamps i.ok{background:#7ED957}
