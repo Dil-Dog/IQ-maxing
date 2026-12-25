@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Sudoku on phones: how many of a number are still to place stands in plain words at the foot of its key ("5 left"), always in the same place. Over it lies the stack of tiles (sudoku-pad.css), thinner than its seat,
+   so it never reaches the words. pages/games/sudoku.js writes the number (.sdcnt). On a wide screen the corner of the key says it. Both looks. Listed by sudoku-tiny.css.
+*/
+.sdcnt{display:none}
+@media (max-width:699px){
+.sdcnt{position:absolute;left:0;right:0;bottom:1px;display:block;font:700 15px/16px var(--f-body);text-shadow:none;letter-spacing:-.01em;text-align:center;color:#FFF;white-space:nowrap;pointer-events:none}.sdcnt::after{content:" left";font-weight:600}
+html[data-skin="greek"] .sdcnt{color:#FFFDF6;text-shadow:none!important;font-variant-numeric:lining-nums}
+.full>.sdcnt.sdcnt{display:none}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:1.75px;--sdseat:33px}
+/* light stone: the words are white, so the seat is a step darker */
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--st-bed:#6B614C}
+}
+@media (max-width:699px) and (max-height:799px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:1px;--sdseat:25px}.sdcnt{font-size:14px;line-height:15px}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:.5px;--sdseat:18px}.sdcnt{bottom:0;font-size:13px;line-height:14px}}

@@ -1,23 +1,23 @@
 /* ABOUT THIS FILE
    Sudoku's keys on a phone: every number is a small stack of tiles. Under the key lie as many edges as there are of that number still to place, so a
    stack gets lower with every tile you lay on the board, and an empty seat is left when all nine are there. Five numbers a row; the tenth place
-   is Notes, and Undo, Hint and Erase are one row of three under them, all in the darker gray of a helper. Both looks. --lay: the thickness of one tile. The frame they lie in: sudoku-keys.css. Listed by board-fill.css.
+   is Notes, and Undo, Hint and Erase are one row of three under them, all in the darker gray of a helper. Both looks. --lay: the thickness of one tile, --sdseat: the height of the seat. The frame they lie in: sudoku-keys.css. Listed by board-fill.css.
 */
 @media (max-width:699px){
-.stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
+.stage>.pad{--lay:3px;--sdseat:calc(9*var(--lay));--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
 html[data-theme="dark"] .stage>.pad{--st-a:#7C7C88;--st-b:#121216;--st-bed:#000}
 html[data-skin="greek"] .stage>.pad{--st-a:#E0D7C3;--st-b:#5E5240;--st-bed:#0B0C0F}
 html[data-skin="greek"][data-theme="dark"] .stage>.pad{--st-a:#6E655A;--st-b:#1C1815}
 /* the seat of a stack; what is left of it shows under the last tiles */
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 calc(9*var(--lay));background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 var(--sdseat);background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
 /* the key itself, on top */
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(9*var(--lay));border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--sdseat);border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
 /* in the dark the tops are clearly the lightest thing in the frame, with one crisp line of light along the upper edge */
 html[data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{background:linear-gradient(#5C5C69,#4A4A56);box-shadow:inset 0 1.5px 0 #C4C4D0,inset 0 -1.5px 0 #3A3A44}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{box-shadow:inset 0 2px 0 #6B645A,inset 0 -2px 0 #37322D}
 /* the tiles under it, one edge each */
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - 9*var(--lay) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}
-html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{text-shadow:none;padding:0 0 calc(9*var(--lay))}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - var(--sdseat) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{text-shadow:none;padding:0 0 var(--sdseat)}
 html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.pad:not(.cpad) .tools button.tl:not(.on){--tool-bg:linear-gradient(#5A5A65,#474752);--t-hi:rgba(255,255,255,.28);--t-lip:#3D3D47;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot);color:#FFF!important}
 /* Notes while it is on: a white key among the dark ones */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.pad.pad:not(.cpad) .tools button.tl.on:not(#y):not(#z):not(#w){background:linear-gradient(#FFF,#ECECF0)!important;color:#17171B!important;box-shadow:inset 0 1.5px 0 #FFF,0 calc(var(--kd) - 1px) 0 #A9A9B6,0 var(--kd) 0 #000!important}
