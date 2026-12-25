@@ -111,8 +111,10 @@ G({
       if (!path.length) { if (num[c] === 1) path = [c]; }
       else if (path.includes(c)) { if (num[c]) path = path.slice(0, path.indexOf(c) + 1); } // tap a number on the line: go back to it
       else moveTo(c);
-      draw();
+      draw(); if (!done && !path.includes(c)) here();
     });
+    // a finger that starts where no line can start: the place it can start from beats once, the 1 or the end of the line
+    const here = () => { const el = cellEls[path.length ? path[path.length - 1] : cellEls.findIndex((_, i) => num[i] === 1)], it = $(".num", el) || el; FX.pop(it, 1.5, 460); FX.ring(el, "#FFF", 1.5, 620); };
     ["touchstart", "touchmove"].forEach(t => tb.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
     tb.addEventListener("contextmenu", e => e.preventDefault()); tb.addEventListener("selectstart", e => e.preventDefault());
     tb.addEventListener("pointermove", e => { if (!drawing) return; const c = cellAt(e); if (c >= 0) moveTo(c); });
