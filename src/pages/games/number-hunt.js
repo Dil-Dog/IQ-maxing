@@ -2,9 +2,10 @@
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
    jams half way down and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
-   stands in place of the big number at once (told): it never counts up, for every number on the way would be a false time. The golden board and the time then stand still 0.7 s (lookBack) before they go to the result. Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
+   stands in place of the big number at once (told): it never counts up, for every number on the way would be a false time. The golden board and the time then stand still 0.7 s (lookBack) before they go to the result (huntEnd, number-hunt-end.js). Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
+@include pages/games/number-hunt-end.js
 G({
   id: "schulte", name: "Number Hunt", cat: "speed", dir: "lo",
   blurb: "Tap 1 to 25 in order as fast as you can. Keep your eyes centered to train peripheral vision.",
@@ -49,7 +50,7 @@ G({
       if (next > 25) { // the time is taken now; the wave only plays it out
         const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + unit; SFX.p("schulte.done");
         const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));
-        told(t); hg.lookBack = () => 720; hg.classList.add("full"); ctx.t(() => ctx.done(t, slips ? `${slips} wrong tap${slips === 1 ? "" : "s"}` : undefined), FX.ok() ? 690 : 0);
+        told(t); hg.lookBack = () => 720; hg.ownWay = huntEnd; hg.classList.add("full"); ctx.t(() => { const w = hg.offsetWidth, h = hg.offsetHeight; ctx.done(t, slips ? `${slips} wrong tap${slips === 1 ? "" : "s"}` : undefined); if (!FX.ok()) huntStill(stage, hg, w, h); }, FX.ok() ? 690 : 0);
       } else say();
     };
   }

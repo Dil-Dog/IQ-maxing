@@ -24,6 +24,7 @@ function handOver(stage, show) {
     // two frames later the results have fitted themselves to the phone (results-fit.js)
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); if (name) $(".gbar h2").style.opacity = ""; return; }
+      if (board.ownWay && $(".scorewrap", stage)) return board.ownWay(old, dial); // Number Hunt goes its own way (number-hunt-end.js), and takes the old screen away itself
       for (let e = board.parentNode; e !== old; e = e.parentNode) e.classList.add("hocase"); // what it lay in fades round it
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
       const at = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = at(X - x, Y - y, disc ? disc(dial) / w : dial.offsetWidth * (calm ? .5 : .62) / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };

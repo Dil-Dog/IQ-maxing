@@ -3,6 +3,7 @@
    a key that goes down lets green light out of its hole (button.done::after). At the end the whole board is gold, and one gleam runs across it (.hsheet.full::after).
    --ks-*: the colors; Greek: veined marble. Listed by number-rail.css.
 */
+@include themes/lab/screens/number-medal.css
 .hsheet{--ks-dish:linear-gradient(155deg,#DADAE5,#F3F3F8 42%,#FFF 78%);--ks-edge:linear-gradient(#FFF,#E2E2EB 22%,#BFBFCD);--ks-okd:linear-gradient(155deg,#0F7A48,#1FA967 60%,#2CC47C);--ks-oke:linear-gradient(#5BE3A4,#1C9C5E 24%,#0F6B40);
 --ks-nod:linear-gradient(155deg,#8E121B,#B81F29 60%,#CF2F38);--ks-noe:linear-gradient(#E4626A,#A51B25 24%,#74101A);--ks-gd:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E);--ks-ge:linear-gradient(#FFF6CF,#E8B83F 24%,#A9720F);--ks-gs:#6E4606;--ks-gi:#3B2300;
 --ks-ts:0 1px 0 rgba(255,255,255,.7);--ks-well:linear-gradient(#0E0E11,#1D1D23 60%);--ks-lit:rgba(46,224,140,.75);position:relative}
