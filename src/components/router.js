@@ -63,7 +63,7 @@ const App = {
       meta: html => { $("#gmeta").innerHTML = html; },
       done: (score, note, extra) => {
         if (!alive) return; this.clean();
-        const r = record(key, score, g.dir); bestChip(); window.__jd = g.id;
+        const r = record(key, score, g.dir); /* the line above keeps the old best: the finished board must not tell what the result says */ window.__jd = g.id;
         const past = S().stats[key].hist.slice(0, -1), prev = past.map(h => h[1]); // past = saved entries, prev = just the scores
         const show = () => { if (!stage.isConnected) return; stage.classList.remove("out"); document.documentElement.removeAttribute("data-room"); document.documentElement.dataset.play = "results";
         const sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";

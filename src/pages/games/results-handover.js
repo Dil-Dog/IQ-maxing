@@ -10,7 +10,7 @@
 const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".nbx>.nbs", ".cend", ".cboard:not(:has(~.cend))", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
-  const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
+  const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes, Number Hunt its golden board
   const calm = board.matches(".cboard,.cend"), disc = calm && board.dialSize; // Symbol Code goes straight into the dial and is gone before the score stands there: no stop under a second number
   let gone = false;
   const go = () => {

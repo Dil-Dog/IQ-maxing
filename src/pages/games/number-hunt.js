@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
-   jams half way down and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while the big number runs up
-   to your time (spin); the small clock on top goes then, so one time stands there and not two. Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
+   jams half way down and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
+   stands in place of the big number at once (told): it never counts up, for every number on the way would be a false time. The golden board and the time then stand still 0.7 s (lookBack) before they go to the result. Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({
@@ -31,10 +31,10 @@ G({
     const not = () => { // the wrong key: the number to find shakes its head: it does not change and does not dim
       FX.solo(big, [0, -6, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 300 });
     };
-    // the end: the number runs up through the seconds and stops at your time
-    const spin = t => {
-      const N = FX.ok() ? 12 : 1; count.classList.add("all"); if (t >= 100) count.classList.add("long"); $("small", count).textContent = "Time";
-      const step = k => { big.innerHTML = `${(t * k / N).toFixed(1)}<small>sec</small>`; if (k < N) ctx.t(() => step(k + 1), 42); }; step(1);
+    // the end: your time, at once; the line above stays as it was
+    const told = t => {
+      count.classList.add("all"); if (t >= 100) count.classList.add("long"); $("small", count).textContent = "Time";
+      big.innerHTML = `${t.toFixed(1)}<small>sec</small>`; FX.solo(big, [{ opacity: .6, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: 160 });
     };
     roll(); say();
     hg.onclick = e => {
@@ -46,10 +46,10 @@ G({
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll();
-      if (next > 25) { // the time is taken now; the wave and the big number only play it out
+      if (next > 25) { // the time is taken now; the wave only plays it out
         const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + unit; SFX.p("schulte.done");
         const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));
-        spin(t); hg.classList.add("full"); ctx.t(() => ctx.done(t, slips ? `${slips} wrong tap${slips === 1 ? "" : "s"}` : undefined), FX.ok() ? 690 : 0);
+        told(t); hg.lookBack = () => 720; hg.classList.add("full"); ctx.t(() => ctx.done(t, slips ? `${slips} wrong tap${slips === 1 ? "" : "s"}` : undefined), FX.ok() ? 690 : 0);
       } else say();
     };
   }

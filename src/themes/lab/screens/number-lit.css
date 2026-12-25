@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Number Hunt: the number to find, both looks. The upper part of one black case of keys (the lower part: number-sheet.css): "Find" and the number, very big, glowing in the color of "do this now", as one group in the middle.
-   Found: the next one stands there at once. A wrong key: it shakes, "Find" stays. At the end it runs up to your time, and the small clock on the top line goes (one time, not two).
+   Found: the next one stands there at once. A wrong key: it shakes, "Find" stays. At the end your time stands there; the line above stays as it is.
    --hn: the size of the number; --hl-*: its colors; Greek's are in themes/greek/play-sheet.css. Listed by number-rail.css.
 */
 .hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);
@@ -12,7 +12,6 @@ html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradi
 /* the end: the time */
 .hcount.all{--hn:clamp(56px,9.8dvh,84px);--hl-now:#FFF;--hl-glow:rgba(255,255,255,.35)}.hcount.all.long{--hn:56px}
 .hcount.all{justify-content:space-between}
-html[data-scr="game"] .stage:has(>.hcount.all)>.status::before{visibility:hidden}
 /* the clock on the live line has a unit and two digits before its point: it gets their room from the start, so nothing beside it moves */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:84px!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:64px!important}}
 @media (max-width:699px){.hcount{margin:0 -4px calc(-1*var(--sg,12px))}}
