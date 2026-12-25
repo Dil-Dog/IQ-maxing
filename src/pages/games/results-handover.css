@@ -3,6 +3,11 @@
    The results come in a little sooner behind it (.handed), and the score appears when the board gives way. Listed by results-fit.css.
 */
 .hoold{position:fixed!important;z-index:5;margin:0!important;pointer-events:none;background:none!important}.hoold::before,.hoold::after{content:none!important}.hoold *{animation:none!important}
+/* Echo Grid: the nine squares in their bed go, the case under them stays behind */
+.hoold>.pgrid::before,.hoold .egbed::before{content:none!important}.hoold .egfloor{display:none!important}
+/* what it lay in */
+.hoold>:is(.status,.racebar,.timerbar){visibility:hidden}/* the live line would jump into the header on a low phone */
+.hoold .hocase{background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible!important}.hoold .hocase:is(*,#h)::before,.hoold .hocase:is(*,#h)::after{content:none!important}
 .hoold>:is(.crowns,.trail,.sd,.pairs,.hsheet){will-change:transform,opacity}
 /* these three lie in a case, which stays behind: they take its frame with them */
 html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}

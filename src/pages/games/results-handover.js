@@ -6,7 +6,8 @@
    Where a phone is too low for both, the board goes without the score above it. The round is already saved when it starts, and the keys of the results work from the first moment.
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".cboard"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+// what flies: a part of the stage, or a part of a part (Rotation's dial without its keys, Unscramble's wall without its bench)
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {
@@ -17,9 +18,10 @@ function handOver(stage, show) {
     // two frames later the results have fitted themselves to the phone (results-fit.js)
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); return; }
+      for (let e = board.parentNode; e !== old; e = e.parentNode) e.classList.add("hocase"); // what it lay in fades round it
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
       const go = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = go(X - x, Y - y, dial.offsetWidth * .62 / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
-      [...old.children].forEach(e => e !== board && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
+      $$(":scope>*,.hocase>*", old).forEach(e => !e.contains(board) && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       if (holds(stage)) {
         const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
         const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
