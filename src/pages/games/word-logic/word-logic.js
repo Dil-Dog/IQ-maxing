@@ -6,6 +6,7 @@
 @include pages/games/word-logic/word-joins.js
 @include pages/games/word-logic/word-strap.js
 @include pages/games/word-logic/word-turn.js
+@include pages/games/word-logic/word-ring.js
 @include pages/games/word-logic/word-end.js
 @include pages/games/word-logic/word-reason.js
 const VB = {};
@@ -22,7 +23,7 @@ G({
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
-    const names = []; // of every question: the pair (or the odd word), its link (or why it is odd), and if you found it
+    const names = []; // of every question: the pair (or the odd word), its link (or why it is odd), if you found it, and the word that goes round the score
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
@@ -32,7 +33,7 @@ G({
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
         if (FX.ok()) wlWall(stage, names);
-        ctx.done(pts, `${right} of 12 correct${pts > right ? ` · level ${peak} counts ${peak > 2 ? "triple" : "double"}` : ""}`); return;
+        ctx.done(pts, `${right} of 12 correct${pts > right ? ` · level ${peak} counts ${peak > 2 ? "triple" : "double"}` : ""}`); if (!FX.ok()) wlRingStill(stage, names); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
@@ -52,7 +53,7 @@ G({
       if (locked || turn.fresh() || i < 0 || i >= opts.length) return; locked = true;
       const was = tier, b = vo.children[i], ok = opts[i] === cur.ans, name = odd ? wlGroup(cur.why + ".", cur.tag) : cur.name, good = vo.children[opts.indexOf(cur.ans)];
       b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) good.classList.add("rvl"); answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
-      names.push(odd ? [cur.ans, cur.off, ok] : [`${cur.q[2]} : ${cur.ans}`, name, ok]); if (!odd) vo.classList.add("lock");
+      names.push(odd ? [cur.ans, cur.off, ok, cur.ans] : [`${cur.q[2]} : ${cur.ans}`, name, ok, cur.ans]); if (!odd) vo.classList.add("lock");
       if (ok) {
         right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
