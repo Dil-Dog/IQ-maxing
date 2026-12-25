@@ -112,7 +112,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `chess-acts.css`, `chess-hush.css`; Greek: `play-wins.css`, `play-one-light.css`, `play-floor.css`. Lesson: put a change beside the old version blind before keeping it; strong screens only get repairs.
 - v183, round five (nine loops, notes in `/mnt/project-files/improved-look-v183/round5/`): the ends are made of the player's own round and stay round the score:
   `number-hunt-end.js` (25 keys fly into a ring, `number-medal.css`), `sudoku-end.js` (the solved sheet lies down, the time stands on it), `word-logic/word-end.js` then `word-ring.js`,
-  `symbol-code-end.js`, `symbol-code-wheel.js` and `symbol-code-dial.js` (the key becomes a wheel), `nback-lantern.js` (which squares were caught or missed) and `nback-ring.js`.
+  `symbol-code-end.js`, `symbol-code-wheel.js` and `symbol-code-dial.js` (the key becomes a wheel), `nback-room.js` (a lamp for every match, caught or missed) and `nback-ring.js`.
   Sudoku: `sudoku-ask.js` (a hint asks first), `sudoku-lift.js` (a finished box lifts), `sudoku-notes.js`, `sudoku-count.css` ("3 left" on every number key), `sudoku-show.js` (the bands).
   N-Back: the bulb itself answers (`nback-answer.css`), a missed match is told once the next light is out (`nback-miss.css`). Odd one out hangs on chains (`word-chain.css`).
   Shared: `badges.css` (check and cross), low phones `small-line.css`, `small-room.css`, `small-words.css`, `small-fit.css`, results there `results-low.css`.

@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   The ring round the score of an N-Back round: one equal part for each match caught (green), missed (an empty red frame) and for each false alarm (full red): the marks of the row of lamps and of the lanterns. 4 green parts of 7 are the 57% under the level. It takes the place of
+   The ring round the score of an N-Back round: one equal part for each match caught (green), missed (an empty red frame) and for each false alarm (full red): the marks of the row of lamps. 4 green parts of 7 are the 57% under the level. It takes the place of
    the dial's own red arc, so the ring says one thing from the first moment on. A part of nback-block.js; drawn by results-page.js. Looks: themes/lab/screens/nback-block.css.
    And the way out of the dark room: header and page fade from dark to the page of the results while the block flies, never in one step.
      nbRing(parts)          the ring as HTML; parts = ["ok", "gap", "no", ...]; under them a white bed, seen on the red dial of a new best

@@ -13,7 +13,7 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 .nbl{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;border-radius:var(--nbr);clip-path:inset(50% -4px -12px);background:color-mix(in srgb,var(--bl2) calc(var(--k)*24%),var(--bl1));box-shadow:inset 0 -1.5px 0 var(--bfl),inset 1px 0 0 var(--bfl),inset -1px 0 0 var(--bfl),0 1.5px 0 var(--bfs);transform:translateY(calc((var(--k) - var(--nbf))*var(--s1) + var(--nbf)*var(--s2) + var(--g)*8px)) scaleX(calc(1 - .018*var(--k)))}
 .nbago{position:absolute;left:0;right:0;bottom:4px;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);--nbk:color-mix(in srgb,var(--bl2) calc(var(--n)*24%),var(--bl1));text-shadow:0 0 2px var(--nbk),0 0 3px var(--nbk),0 0 4px var(--nbk),0 0 5px var(--nbk),0 0 6px var(--nbk)}/* the shadow has the color of the layer: the edge that slides by does not run through the name */
 /* a turn that has not been yet: only its outline */
-.nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off~.nbago{color:#C0C0CA;text-shadow:none}.nbl.gone{visibility:hidden}
+.nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.far.off~.nbago{color:#C0C0CA;text-shadow:none}.nbl.gone{visibility:hidden}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}
 .nbg i{position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border-radius:var(--bcr);font-style:normal;background:var(--bc);box-shadow:var(--bcs)}
 /* the light goes on behind one window */

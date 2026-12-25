@@ -5,12 +5,11 @@
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
    turn(): the lowest layer leaves the block. missed(): it was the same square and nobody said so: once the next light is out, the lowest layer, the one to compare with, turns over like a sign: its red back says it, then it turns back (nback-miss.css). waited(): right not to press, a small white check in the row.
-   end(): the round is over: the layers close, the nine windows become one dark hall with a lantern for each match, whose nine panes are the nine squares (nback-room.js). dusk(): the dark room fades with the scene instead of going white in one step (nback-ring.js). land(): when it goes into the result
+   end(): the round is over: the layers close, the nine windows become one dark room with a lamp for each match (nback-room.js), never a tally on the nine squares, where a mark means a place. dusk(): the dark room fades with the scene instead of going white in one step (nback-ring.js). land(): when it goes into the result
    dial (results-handover.js), the dial's ring of caught, missed and false alarms fills part by part (nback-ring.js). .nbspill: the light of the lamp (or of a match) on the frames round it.
    Looks: themes/lab/screens/nback-block.css. Used by n-back.js.
 */
 @include pages/games/nback-ring.js
-@include pages/games/nback-lantern.js
 @include pages/games/nback-room.js
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
