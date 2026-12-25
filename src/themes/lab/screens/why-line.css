@@ -3,10 +3,10 @@
    question game: same place, size and form (written by sayVerdict() in pages/games/question-box.js). A long reason takes two lines and nothing under it moves.
    A game whose thing is no strip gives the line its own place: Series in the shackle (centered), Unscramble over the letters. Colors: the strip's own ink. Both looks. Listed by play.css.
 */
-html{--wy-ok:#11804B;--wy:21px;--wyl:24px;--wym:26px}html[data-theme="dark"]{--wy-ok:#1B9A5D}html[data-skin="greek"]{--wy-ok:#2F7A22}
+html{--wy-ok:#11804B;--wy-no:#C4232A;--wy:21px;--wyl:24px;--wym:26px}html[data-theme="dark"]{--wy-ok:#1B9A5D;--wy-no:#D93238}html[data-skin="greek"]{--wy-ok:#2F7A22;--wy-no:#B8322D}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say:is(.ok,.no){flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;text-align:left;text-shadow:none}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .qbox:not(:has(>.fnet)) .say.say.no{padding-right:12px}
-.say>.ans-mark{flex:none;align-self:center;display:grid;place-items:center;width:var(--wym);height:var(--wym);border-radius:50%;background:var(--wy-ok);color:#FFF}
+.say>.ans-mark{flex:none;align-self:center;display:grid;place-items:center;width:var(--wym);height:var(--wym);border-radius:50%;background:var(--wy-ok);color:#FFF}.say.no>.ans-mark{background:var(--wy-no)}
 html .say>.ans-mark>svg{width:60%;height:60%;stroke:#FFF;stroke-width:3.8}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .say.say>.ans-why{min-width:0;font:700 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em;text-wrap:balance}
 /* a short reason is one large line */

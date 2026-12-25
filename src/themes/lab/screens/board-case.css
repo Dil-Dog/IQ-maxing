@@ -57,7 +57,7 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.trail)>.lgline{
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline{display:flex;align-items:center;margin:0 -8px calc(-1*var(--sg))!important;padding:4px 10px 0}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline .cin.cin{display:grid;gap:10px;width:100%;padding-left:12px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline .cin.cin>b{display:block;text-align:left;justify-self:start;font-size:28px;line-height:34px;color:#F4F4F6}
-html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.bad .cin.cin>b{color:#F4F4F6}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.good .cin.cin>b{color:#4AD494}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.bad .cin.cin>b{color:#FF8E92}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage:has(>.crowns)>.lgline.good .cin.cin>b{color:#4AD494}
 /* Mate Finder: a thick groove with a word over it, the key beside it */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail{position:relative;gap:14px}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail .btn{--kh:64px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.board~.lgrail::before{left:14px;top:calc(50% - 31px)}
