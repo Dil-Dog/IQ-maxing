@@ -14,5 +14,5 @@ function wlWall(stage, names) {
   b.forEach(x => { if (x.offsetWidth > room + 50) x.style.fontSize = Math.max(13, 15 * (room + 50) / x.offsetWidth) + "px"; });
   // they fall on to the stack from below up, the last one on top
   bars.forEach((x, k) => FX.a(x, [{ transform: "translateY(-34px)", opacity: 0, easing: "ease-in" }, { transform: "translateY(2px)", opacity: 1, offset: .8 }, { transform: "none", opacity: 1 }], { duration: 190, delay: 90 + (bars.length - 1 - k) * 38, fill: "backwards" }));
-  box.lookBack = () => 3100; box.tapOn = 700; // ms, read by results-handover.js: all twelve lie there after 0.7 s, then 2.4 s to read them
+  box.lookBack = () => 3100; box.tapOn = 350; // ms, read by results-handover.js: all twelve lie there after 0.7 s, then 2.4 s to read them; a tap goes on at once, but the second of a quick double tap does not
 }

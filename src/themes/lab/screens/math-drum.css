@@ -30,7 +30,7 @@ html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
 /* the cursor stands there as long as you can type */
 .mbox .aslot .car{animation:none}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
-html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.52))}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.57))}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
 /* after a miss (both looks): what you typed, small and struck through, beside the right answer */
 /* the strip says a way to the answer, as large as it goes on one line. --n: how many letters */

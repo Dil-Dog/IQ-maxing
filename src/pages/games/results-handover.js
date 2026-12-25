@@ -27,7 +27,7 @@ function handOver(stage, show) {
       $$(":scope>*,.hocase>*", old).forEach(e => !e.contains(board) && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       if (holds(stage)) {
         const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
-        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 110);
+        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 170);
         FX.a(board, [{ transform: "none" }, { transform: there }], fly);
         FX.a(board, [{ transform: there }, { transform: face }], { duration: HO_LAND, delay: last, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
         if (tm) scoreOver(old, $("#scoreN", stage), Y1 - k * h / 2 - 10, last);
@@ -41,7 +41,7 @@ function handOver(stage, show) {
       const end = anims.pop(), off = () => old.remove();
       end.finished.then(off, off);
     }));
-  }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); go(); } };
+  }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); board.getAnimations({ subtree: true }).forEach(a => a.finish()); go(); } };
   if (board.tapOn) stage.addEventListener("click", tap, true); // Word Logic: a tap goes on (tapOn = after how many ms)
   setTimeout(go, stay);
   return true;
