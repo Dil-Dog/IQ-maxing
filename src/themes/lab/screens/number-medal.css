@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
-   Number Hunt's result, both looks: a round plate of the black case, on it the 25 gold keys as a ring, in the middle the time on black glass or, after a new best, on red enamel (pages/games/number-hunt-end.js builds and moves it).
-   .hemedal = the results with it; .hering = plate (::before), keys (i) and face (::after), --hr: its width; --hka: a key's angle, --hkr: how far from the middle; .heplain = too small for numbers.
+   Number Hunt's result, both looks: a round plate of the black case, on it your 25 keys as a ring, in the middle the time. A new best (.best): gold keys, the face red enamel. An ordinary round: white keys (Greek: marble) and black glass with an arc, as far round as this round came to your best, the mark on top
+   (pages/games/number-hunt-end.js builds and moves it).
+   .hemedal = the results with it; .hering = plate (::before), keys (i) and face (::after), --hr: its width; --hka: a key's angle, --hkr: how far from the middle; .heplain = too small for numbers (.helow = it will be, on the way: their size on a key stays right).
    .helens = the plain black of the closing case; .hetime = the time on its way. Listed by number-shaped.css.
 */
 .hering{--hr:var(--ring);position:absolute;z-index:0;left:0;top:0;width:var(--hr);height:var(--hr);border-radius:50%;pointer-events:none}
@@ -10,17 +11,25 @@ html[data-skin="greek"] .hering::before{box-shadow:0 0 0 3px var(--terra),0 4px 
 /* a key: wide outside, narrow inside; its sloping edge, on it the dished top */
 .hering>i{--hkr:.428;position:absolute;left:50%;top:50%;width:calc(var(--hr)*.118);height:calc(var(--hr)*.128);margin:calc(var(--hr)*-.064) 0 0 calc(var(--hr)*-.059);display:grid;place-items:center;clip-path:polygon(0% 0%,100% 0%,86% 100%,14% 100%);background:linear-gradient(#FFF6CF,#EDC04A 18%,#B47B12 80%,#6E4606);transform:rotate(var(--hka)) translateY(calc(var(--hr)*-1*var(--hkr)))}
 .hering>i::before{content:"";position:absolute;inset:6% 7% 16%;clip-path:inherit;background:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E)}
-.hering>i>b{position:relative;top:-4%;font:800 max(12px,calc(var(--hr)*.05))/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:-.03em;color:#3B2300;transform:rotate(calc(-1*var(--hka)))}
+/* an ordinary round: plain keys; the gold over them (::after) goes on the way */
+.hering:not(.best)>i{background:linear-gradient(#FFF,#D9D9E0 18%,#9C9CA8 80%,#5C5C68)}.hering:not(.best)>i::before{background:linear-gradient(155deg,#DEDEE5,#F6F6F9 45%,#FFF)}
+html[data-theme="dark"] .hering:not(.best)>i{background:linear-gradient(#E9E9EF,#B4B4C0 18%,#74747F 80%,#3E3E48)}html[data-theme="dark"] .hering:not(.best)>i::before{background:linear-gradient(155deg,#B7B7C2,#D2D2DA 45%,#DEDEE5)}
+html[data-skin="greek"] .hering:not(.best)>i{background:linear-gradient(#FFFDF6,#E4DBC7 18%,#A99F8A 80%,#6B624F)}html[data-skin="greek"] .hering:not(.best)>i::before{background:linear-gradient(155deg,#E3DAC6,#F3EDE0 45%,#FBF7EC)}
+.hering:not(.best)>i::after{content:"";position:absolute;inset:0;clip-path:inherit;background:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E) 50% 28%/86% 78% no-repeat,linear-gradient(#FFF6CF,#EDC04A 18%,#B47B12 80%,#6E4606);opacity:0}
+.hering>svg{position:absolute;z-index:1;inset:0;width:100%;height:100%;fill:none}.hegrv{stroke:#3C3C47;stroke-width:4.2}.hearc{stroke:#FF3B41;stroke-width:3.2;stroke-dasharray:var(--sh) 100}.hering path{stroke:#FFF;stroke-width:1.300}
+html[data-skin="greek"] .hearc{stroke:#6CC84B}
+.hering>em{position:absolute;z-index:1;left:0;right:0;top:23.500%;text-align:center;font:700 12px/14px var(--f-body);color:#E4E4EA}.hering:is(.heplain,.helow)>em{display:none}
+.hering>i>b{position:relative;z-index:1;top:-4%;font:900 max(12px,calc(var(--hr)*.061))/1 var(--f-wide);font-variation-settings:"wdth" 80;letter-spacing:-.03em;color:#3B2300;transform:rotate(calc(-1*var(--hka)))}
 html[data-skin="greek"] .hering>i>b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
-.hering.heplain>i>b{opacity:0}
+.hering:not(.best)>i>b{color:#17171C}.hering.heplain>i>b{opacity:0}.hering.helow>i>b{font-size:calc(var(--hr)*.061)}
 /* the face: glass or enamel, with the light of the case's window on it */
-.hering::after{content:"";position:absolute;inset:14.5%;border-radius:50%;background:linear-gradient(112deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 34%,#0000 34.4%),radial-gradient(circle at 50% 30%,#2A2A32,#131317 70%);box-shadow:inset 0 0 0 1.5px #C08A22,inset 0 6px 12px rgba(0,0,0,.6)}
-:is(.isbest .hering,.hering.best)::after{background:linear-gradient(112deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.28),transparent 60%),var(--red);box-shadow:inset 0 0 0 1.5px #FFD977,inset 0 5px 12px rgba(80,0,8,.45)}
-html[data-skin="greek"] :is(.isbest .hering,.hering.best)::after{background:linear-gradient(112deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.25),transparent 60%),#338527}
+.hering::after{content:"";position:absolute;inset:14.5%;border-radius:50%;background:linear-gradient(112deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 34%,#0000 34.4%),radial-gradient(circle at 50% 30%,#2A2A32,#131317 70%);box-shadow:inset 0 0 0 1.5px #5A5A66,inset 0 6px 12px rgba(0,0,0,.6)}
+.hering.best::after{background:linear-gradient(112deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.28),transparent 60%),var(--red);box-shadow:inset 0 0 0 1.5px #FFD977,inset 0 5px 12px rgba(80,0,8,.45)}
+html[data-skin="greek"] .hering.best::after{background:linear-gradient(112deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.25),transparent 60%),#338527}
 /* the old dial makes room */
 html:is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap .sring{display:none}
 html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap:is(*,#h)::before,html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap:is(*,#h)::after{content:none}
-html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore :is(b,span){color:#FFE48F;text-shadow:0 0 18px rgba(255,186,56,.45)}html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore span{color:#E9E2CF;text-shadow:none}
+html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore :is(b,span){color:#FFF}html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore span{color:#D6D6DE}
 html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal.isbest .rscore :is(b,span){color:#FFF;text-shadow:0 1px 2px rgba(60,0,0,.35)}
 html:is(*,#h#h#h#h#h) .stage .hemedal .rscore b{font-size:min(calc(var(--ring)*.3),calc(var(--ring)*.74/var(--n)))}
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .hemedal .scorewrap::before{inset:-7%}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .hemedal .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.82/var(--n)))}

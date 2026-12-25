@@ -87,7 +87,7 @@ function bestDots() {
   return `<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`;
 }
 // how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back names a percentage: that much of it
-const lessIsBetter = g => g.dir === "lo" && S().skin !== "greek";
+const lessIsBetter = g => g.dir === "lo" && (S().skin !== "greek" || g.id === "schulte"); // Greek has its laurel instead of the ring, but Number Hunt shows its own (number-hunt-end.js)
 const ringShare = (g, score, best) => g.id === "nback" ? Math.min(1, score % 1 * 1.01) : lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
 @include pages/games/results-dial.js
 @include pages/games/results-handover.js
