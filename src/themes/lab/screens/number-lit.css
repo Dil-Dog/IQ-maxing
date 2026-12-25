@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Number Hunt: the number to find, both looks. The upper part of one black case of keys (the lower part: number-sheet.css): "Find" and the number, very big, glowing in the color of "do this now", as one group in the middle.
-   Found: the next one stands there at once. A wrong key: it flickers, and where "Find" stood, right beside it, stands a cross and "Not 20" (.hnot), so nothing moves. At the end it runs up to your time, in white.
+   Found: the next one stands there at once. A wrong key: it flickers, "Find" stays. At the end it runs up to your time, and the small clock on the top line goes (one time, not two).
    --hn: the size of the number; --hl-*: its colors; Greek's are in themes/greek/play-sheet.css. Listed by number-rail.css.
 */
 .hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);
@@ -9,17 +9,14 @@ html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradi
 .hfind{position:relative}.hfind>small{font:800 24px/1 var(--f-body);color:var(--hl-word)}
 .hcount>b{display:flex;align-items:center;gap:8px;font:900 var(--hn)/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--hl-now);text-shadow:0 0 22px var(--hl-glow)}
 .hcount>b small{font:800 20px/1 var(--f-body);letter-spacing:0;text-shadow:none}
-/* the wrong key, said beside the number in the place of "Find" */
-.hnot{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:800 22px/1 var(--f-body);color:var(--hl-word);white-space:nowrap;visibility:hidden}
-.hnot.on{visibility:visible}.hfind:has(>.hnot.on)>small{visibility:hidden}
-.hnot::before{content:"";width:26px;height:26px;background:var(--bdg-no) 50%/contain no-repeat}
 /* the end: the time */
 .hcount.all{--hn:clamp(56px,9.8dvh,84px);--hl-now:#FFF;--hl-glow:rgba(255,255,255,.35)}.hcount.all.long{--hn:56px}
-.hcount.all .hnot{display:none}.hcount.all{justify-content:space-between}
+.hcount.all{justify-content:space-between}
+html[data-scr="game"] .stage:has(>.hcount.all)>.status::before{visibility:hidden}
 /* the clock on the live line has a unit and two digits before its point: it gets their room from the start, so nothing beside it moves */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:84px!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:64px!important}}
 @media (max-width:699px){.hcount{margin:0 -4px calc(-1*var(--sg,12px))}}
-@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}.hnot::before{width:24px;height:24px}}
+@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}}
 @media (min-width:700px){.hcount{align-self:center;width:min(100%,420px);margin:0 auto calc(-1*var(--sg,14px))}}
 /* a low phone: the back key stands right over the bar, so the tick for your best hangs under the bar instead of running into the key */
 @media (max-width:699px) and (max-height:740px){.stage:has(>.hcount)>.racebar s{top:0}.stage:has(>.hcount)>.racebar u::after{height:8px}}
