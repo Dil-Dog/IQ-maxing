@@ -88,7 +88,7 @@ G({
       rg.innerHTML = turntable(polySVG(cs, sc * TURN_FIT)); rg.firstElementChild.append(runLamps);
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       // the four shapes are as large as their keys allow, all by the same amount, so the size tells nothing
-      const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - 10) / (h * u)); });
+      const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - (rotMost() > 1.5 ? 6 : 10)) / (h * u)); });
       ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(rotMost(), ...room)).toFixed(3) : 1);
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
