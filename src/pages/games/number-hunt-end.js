@@ -43,7 +43,7 @@ function huntEnd(old, dial) {
   // the case closes into the plate under them
   const cut = (l, t, r, b, c) => `inset(${t - o.top}px ${o.right - r}px ${o.bottom - b}px ${l - o.left}px round ${c}px)`, lens = document.createElement("i"); lens.className = "helens"; old.append(lens); old.classList.add("heclose");
   FX.a(lens, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 25 * HE_OUT - 20, easing: "linear", fill: "both" });
-  FX.a(old, [{ clipPath: cut(p.left - 1, p.top, p.right + 1, h.bottom + 6, 16) }, { clipPath: cut(X - R, Y - R, X + R, Y + R, R) }], { duration: HE_CLOSE, delay: shut, easing: "cubic-bezier(.5,0,.15,1)", fill: "both" });
+  FX.a(old, [{ clipPath: cut(p.left - 1, p.top, p.right + 1, h.bottom + 6, 16) }, /* first as wide as high, then round: never an egg */ { clipPath: cut(X - R * 1.16, Y - R * 1.1, X + R * 1.16, Y + R * 1.22, R * .6), offset: .68 }, { clipPath: cut(X - R, Y - R, X + R, Y + R, R) }], { duration: HE_CLOSE, delay: shut, easing: "cubic-bezier(.5,0,.15,1)", fill: "both" });
   // the words wait until the ring stands, so the closing case never lies across them (on a computer it is narrower than the results: there everything waits)
   $$(innerWidth > 699 ? ":scope>:not(.scorewrap)" : ":scope>:is(.rsay,.rsub,.urng,.rnorm,.olb)", page).forEach(e => FX.a(e, [{ opacity: 0 }, { opacity: 0, offset: there / (there + 200) }, { opacity: 1 }], { duration: there + 200, easing: "linear" }));
   const time = huntTime(old, $("b", panel), score, shut - 20, HE_CLOSE + 20), glow = { color: getComputedStyle(time).color, textShadow: getComputedStyle(time).textShadow }; FX.a($(".hfind", panel), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: shut - 100, fill: "both" });

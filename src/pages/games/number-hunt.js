@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
-   jams half way down, a red cross with their number stands beside the count, and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
+   jams half way down, a red cross with their number stands beside the count, and the big "Find 4" gives a short knock, as bright as before; it stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while your time
    stands in place of the big number at once (told): it never counts up, for every number on the way would be a false time. The golden board and the time then stand still 0.7 s (lookBack) before they go to the result (huntEnd, number-hunt-end.js). Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
@@ -29,8 +29,8 @@ G({
       if (next > 25) return; big.textContent = next;
       if (next > 1) FX.solo(big, [{ opacity: .7, transform: "scale(1.05)" }, { opacity: 1, transform: "none" }], { duration: 130 });
     };
-    const not = () => { // the wrong key: the number to find shakes its head: it does not change and does not dim
-      FX.solo(big, [0, -6, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 300 });
+    const not = () => { // the wrong key: "Find 5" gives one short knock, as a thing hit from below: it does not change and does not dim
+      count.style.overflow = "hidden"; [big, $(".hfind", count)].forEach(e => FX.solo(e, [{ transform: "none" }, { transform: "translateY(9px)", offset: .3 }, { transform: "translateY(-4px)", offset: .65 }, { transform: "none" }], { duration: 180, easing: "ease-out" }));
     };
     // the end: your time, at once; the line above stays as it was
     const told = t => {
