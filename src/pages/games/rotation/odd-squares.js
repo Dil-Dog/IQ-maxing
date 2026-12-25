@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Rotation, after a wrong answer: the shape you picked is laid over the right one on the table. oddFit() finds how: a mirror image lies as a mirror
    shows it, with the line of the mirror (axis); another shape as well as a turn allows. oddMarks() draws what does not match: red = a square too
-   many, with a small cross, dashed = the place where one belongs, and the mirror line. Looks: themes/lab/screens/turntable.css. Listed by rotation.js.
+   many, with a small cross, dashed green = the place where one belongs, and the mirror line. Looks: themes/lab/screens/turntable.css. Listed by rotation.js.
 */
 // mine and right: lists of squares. turns: quarter turns of mine; at: mine as it then lies among the squares of right; axis: the mirror line ["x" or "y", where]
 function oddFit(mine, right, mirror) {
