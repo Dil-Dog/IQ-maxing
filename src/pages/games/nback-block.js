@@ -4,7 +4,7 @@
    answer(): your square answers at once, in its own place (a check, or a cross and "Now"); the layer of then lights up and its square shines up through the glass into the board. A match: it comes up under your
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
-   turn(): the lowest layer leaves the block. missed(): it was the same square and nobody said so: its lamp in the row over the board is red and large for a moment; nothing at the board speaks of it, where the eye must stay with the new square.
+   turn(): the lowest layer leaves the block. missed(): it was the same square and nobody said so: the case round the Match key is red for half a second and its lamp in the row is large for a moment; nothing at the board speaks of it, where the eye must stay with the new square. waited(): right not to press, a small white check in the row.
    end(): the round is over: the layers close, the nine windows become one dark hall with a lantern for each match, whose nine panes are the nine squares (nback-room.js). dusk(): the dark room fades with the scene instead of going white in one step (nback-ring.js). land(): when it goes into the result
    dial (results-handover.js), the dial's ring of caught, missed and false alarms fills part by part (nback-ring.js). .nbspill: the light of the lamp (or of a match) on the frames round it.
    Looks: themes/lab/screens/nback-block.css. Used by n-back.js.
@@ -35,7 +35,10 @@ const NbObj = {
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
         under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
       },
-      missed(k) { const e = row().children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900); },
+      missed(k) { const e = row().children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900);
+        const key = $(".row", box.closest(".stage")); key.classList.add("nblost"); ctx.t(() => key.classList.remove("nblost"), 520); },
+      // it was no match and the player waited: its lamp turns into a small white check
+      waited(k) { FX.a(row().children[k], [{ transform: "scale(.4)" }, { transform: "scale(1.45)", offset: .5 }, { transform: "none" }], { duration: 260 }); },
       // now, old: the two squares; left: how long this turn still lasts (ms); done: called when they go out
       answer(now, old, left, done) {
         clear(); const me = ++run, hit = now === old, a = cells[now], b = cells[old], up = far.getBoundingClientRect().bottom - front.getBoundingClientRect().bottom;
