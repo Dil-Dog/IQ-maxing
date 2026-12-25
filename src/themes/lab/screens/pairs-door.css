@@ -25,7 +25,7 @@ html[data-skin="greek"] .cface.c1{--hero-acc:#2F6FB3}
 #stage#stage#stage .pairs .fr{--prpl:max(0px,(var(--ch,82px) - var(--cw,82px)*1.12)*.46)}
 /* found: the door is gone, and the whole niche is flooded with the color of its object, white only behind the object itself; the edge round it lights too (--prglow). Graphite things
    have no color of their own: theirs is warm lamplight, day and night, so a found pair is never the plain white of a door you just opened. It holds to the end of the round */
-.pairs button.got:has(.c0){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 26%,#FFF1D2 56%,#FFDDA3);--prs1:#DDBF85;--prs2:#FBE3B4;--prs3:#C4A468;--prs4:#FFF3D9;--prglow:#FFF1D2;--prhalo:0 0 14px 3px rgba(255,236,196,.5)}
+.pairs button.got:has(.c0){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 26%,#EDF0F8 56%,#C3C9DA);--prs1:#A3AABD;--prs2:#CDD3E1;--prs3:#878EA3;--prs4:#F2F4FA;--prglow:#EEF2FC;--prhalo:0 0 14px 3px rgba(226,233,252,.55)}
 .pairs button.got:has(.c1){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 24%,#B2CFFF 56%,#3D7DF3);--prs1:#1F55BD;--prs2:#3F7AE8;--prs3:#183F92;--prs4:#A9C8FF;--prglow:#4D8BFF}
 .pairs button.got:has(.c2){--prwall:radial-gradient(84% 56% at 50% 44%,#FFF 20%,#FFDF94 54%,#FFA50F);--prs1:#C06F00;--prs2:#F29A0C;--prs3:#955400;--prs4:#FFDC93;--prglow:#FFB21F}
 #stage#stage#stage .pairs button.got .bk{visibility:hidden;transition:transform .29s cubic-bezier(.35,.1,.25,1),visibility 0s .2s}
