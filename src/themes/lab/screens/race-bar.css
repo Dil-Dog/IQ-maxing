@@ -12,8 +12,11 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:rela
 /* on it the mark, moving at the pace of your best, with a rim in the color of the page so it shows on the filled bar too; your best itself keeps its place on the line above */
 .racebar.bytime u::after{box-shadow:0 0 0 2px var(--bg)}
 html.lay-d[data-scr="game"] .gwrap.gwrap.rdgo:not(.bst0):has(.racebar.bytime) .gmeta:not(:has(.chip+.chip)){opacity:1}
-/* the board games: your best time running out, and nothing under it */
-.racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.drain)>.status:not(.gsay)::after{opacity:0}
+/* Trail and Crowns: your time fills towards the mark, gray once it is past your best. Sudoku: your best time running out. Nothing under either */
+.racebar.own i{transition:transform 1s linear,background .2s}.racebar.own.over i{background:var(--muted)}
+.racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar:is(.own,.drain))>.status:not(.gsay)::after{opacity:0}
+/* Mate Finder, Rated: there is nothing to fill, so no bar */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.status:not(.gsay)::after{display:none}
 html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 /* the mark: as wide as the bar and moved along it, so it glides */
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
