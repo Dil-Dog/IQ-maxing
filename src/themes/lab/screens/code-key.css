@@ -10,10 +10,9 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{displa
 html .ckey .kc.flash{animation:none}
 /* no lines between the columns: every other one is a tone darker, from the symbol down to its digit */
 html .cboard .ckey .kc:nth-child(even){--up-bg:var(--kc-even,#E3E3E9)}
-/* after a miss: the column that was right, for 300 ms, in green, foot and all */
+/* after a miss: the column that was right, for 300 ms, in a green outline: shown, not earned, so its digit is not filled */
 html .cboard .ckey .kc{position:relative}html .cboard .ckey .kc:not(:last-child){margin-right:-1px}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .cboard .ckey .kc.told b{background:var(--cb-ok)!important;color:#FFF!important}
-html .cboard .ckey .kc.told::after{content:"";position:absolute;inset:0;border:3px solid var(--told,var(--cb-ok));border-radius:inherit}html[data-skin="greek"] .cboard{--told:#8CDB78}
+html .cboard .ckey .kc.told::after{z-index:1;content:"";position:absolute;inset:0;border:3px solid var(--told,var(--cb-ok));border-radius:inherit}html[data-skin="greek"] .cboard{--told:#8CDB78}html:not([data-skin="greek"]) .cboard{--told:#1FAA69}
 /* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air and a hairline on both sides; under each its digit, white on the case itself */
 html:not([data-skin="greek"]) .cboard>.ckey{border-radius:11px 11px 0 0!important}html:not([data-skin="greek"]) .cboard .ckey .kc.kc{border-radius:0}
 html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#F1F1F4,#EBEBEF 64%)}

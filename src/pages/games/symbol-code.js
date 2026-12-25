@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Symbol Code (the SDMT, 90 seconds). The next symbol moves under the lens the moment you answer. The one you answered is a card on the left, and a press
-   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit is on it too, in the green outline of a shown answer (the red key with the cross has said what you pressed), and the symbol's own column in the key lights
+   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss the right digit is on it too, in the green outline of a shown answer with a red cross in the card's corner, and the symbol's own column in the key lights
    up for a moment. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
 /* ---------- Symbol Code (coding) ---------- */
@@ -78,9 +78,8 @@ G({
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
       if (lvl >= 4 && t === 15) { hidden = true; ck.classList.add("hid"); SFX.p("coding.hide"); ce.textContent = "The key is hidden now. A mistake shows it briefly."; ctx.t(() => ce.textContent = "", 2600); }
       if (left <= 0) {
-        const acc = ok / Math.max(1, ok + bad), avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0;
-        
-        ctx.done(ok, `${ok} right, ${bad} wrong${avg ? ` · ${avg} ms each` : ""}`, { raw: ok });
+        const mid = rts.sort((a, b) => a - b)[rts.length >> 1]; // the middle one of the times to a right answer: one long pause does not change it
+        ctx.done(ok, `${ok} right, ${bad} wrong${rts.length > 4 ? ` · typical answer ${(mid / 1000).toFixed(1)} s` : ""}`, { raw: ok });
       }
     }, 1000);
     queue = [newSym(), newSym(), newSym(), newSym()]; drawKey(); drawQ(false); stat(); roundClock(stage, left, 90);

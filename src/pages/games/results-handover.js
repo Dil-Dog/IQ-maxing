@@ -1,12 +1,12 @@
 /* ABOUT THIS FILE
-   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt): the solved board stays whole for a moment, then the results page is drawn
+   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt; and the object of a game against the clock or with a last question): the solved board stays whole for a moment, then the results page is drawn
    under it and the board (in a second #stage that lies over the first, so it keeps its looks) flies into the dial, stands there as its face and gives way to the score. handOver() returns false when there is no board, or with
    reduced motion; then the router changes the page as before. The board is the reward, so it never lands small on an empty page: it stops at about two thirds of the screen's width, right over the headline, while the
    headline, the picture and the keys come in around it and the score stands above it (HO_HOLD). Then it goes into the dial, the ring draws itself round it, and the score takes its place there (holdDial() keeps the dial waiting).
    Where a phone is too low for both, the board goes without the score above it. The round is already saved when it starts, and the keys of the results work from the first moment.
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".cboard"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {

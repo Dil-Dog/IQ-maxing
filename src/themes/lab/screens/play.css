@@ -71,6 +71,7 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .kpad button:active,html.lay-d[
 html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:none;box-sizing:border-box;border-radius:var(--r)!important;background:var(--tile)!important;margin:0;padding:0 12px;min-height:0}
 @keyframes kcur{50%{background-size:0 32px}}
 }
+@include themes/lab/screens/badges.css
 @include themes/lab/screens/play-boards.css
 @include themes/lab/screens/play-cue.css
 @include themes/lab/screens/play-plates.css
