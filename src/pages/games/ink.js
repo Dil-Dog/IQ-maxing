@@ -24,9 +24,9 @@ G({
       // the letters, and drips that can grow; when they have, .iall lies over both: the whole word as one piece, with no seam
       return `<span class="isr">${w}</span><svg class="iword" viewBox="0 0 300 ${h}" aria-hidden="true"><defs><filter id="ibl" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="1.9"/></filter></defs>${drips.map((d, k) => `<g class="idrip" data-y="${W.d[k][3]}">${lit("idc" + k, d)}</g>`).join("")}${lit("iwl", W.w)}<g class="iall">${lit("iwa", W.w + drips.join(""))}${W.d.map(glint).join("")}</g><g clip-path="url(#iwl)">${inkGloss(W.w, h)}</g><path class="irun" data-x="${x}" data-y="${end}"/></svg><svg class="ipool" viewBox="-150 -14 300 28" style="--x:${(x / 3).toFixed(1)}%" aria-hidden="true">${INK_POOL(greek)}</svg>`;
     };
-    const FLASH = 110, MARKS = 170; let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
+    const FLASH = 110, MARKS = 170, PLUS = 300; let ok = 0, bad = 0, left = 45, cur, shownAt = 0, rts = [], pts = 0;
     stage.innerHTML = `<div class="timerbar"><i id="it" style="width:100%"></i></div><div class="status" id="is"><b>0 pts</b></div><div class="plate inkbox" data-ask="Tap the ink color, not the word"><div class="inkword" id="iw"></div></div><div class="inkbtns" id="ib">${C.map(c => `<button data-c="${c[0]}">${c[0]}<svg class="inkmark" viewBox="0 0 24 24" aria-hidden="true"><path class="imk-y" d="M4 13l5.500 5.500L20 6"/><path class="imk-n" d="M5 5l14 14M19 5L5 19"/></svg></button>`).join("")}</div>`;
-    const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is);
+    const iw = $("#iw", stage), is = $("#is", stage), combo = makeCombo(is, PLUS);
     // a thread of ink still joins the longest drip to the pool, however far below it lies on this phone
     const thread = () => { const r = $(".irun", iw), a = $(".iword", iw).getBoundingClientRect(), b = $(".ipool", iw).getBoundingClientRect(); if (!a.width) { ctx.t(thread, 60); return r; } const y = (b.top + b.height / 2 - a.top) * 300 / a.width; const ring = $(".iring", iw), at = ((a.left + r.dataset.x * a.width / 300) - b.left - b.width / 2) * 300 / b.width; if (ring) ring.setAttribute("transform", `translate(${at.toFixed(1)} -1)`); r.dataset.pool = y; if (y > r.dataset.y) r.setAttribute("d", `M${r.dataset.x} ${r.dataset.y - 3}V${y.toFixed(1)}`); return r; };
     function next(wait = 0, miss = false) { const w = pick(C); let ink = Math.random() < 0.25 ? w : pick(C.filter(c => c !== w)); cur = ink[0]; iw.innerHTML = wet(w[0]); iw.style.setProperty("color", ink[2], "important"); const run = thread(); FX.a(iw, [{ transform: "translateY(-12px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { delay: miss ? FLASH - 10 : 0, duration: miss ? 70 : 170, fill: "backwards" });
@@ -42,7 +42,7 @@ G({
       const b = e.target.closest("[data-c]"); if (!b || performance.now() - shownAt < 150) return; // a double tap must not answer the next word
       const right = b.dataset.c === cur; clean(); clearTimeout(dry);
       if (right) { ok++; SFX.p("stroop.ok", { c: ["RED", "BLUE", "GREEN", "YELLOW"].indexOf(cur), n: combo.n + 1 }); pts += combo.hit(b); FX.yes(b, MARKS); rts.push(performance.now() - shownAt); }
-      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); floatPts(b, "\u22121"); b.classList.add("inkno"); $(`[data-c="${cur}"]`, stage).classList.add("inkyes"); dry = setTimeout(clean, MARKS); }
+      else { bad++; pts--; SFX.p("stroop.no"); combo.miss(); floatPts(b, "\u22121", PLUS); b.classList.add("inkno"); $(`[data-c="${cur}"]`, stage).classList.add("inkyes"); dry = setTimeout(clean, MARKS); }
       is.innerHTML = `<b>${String(pts).replace("-", "\u2212")} ${ptsWord(pts)}</b>`; next(inkAway(iw.parentNode, right, FLASH), !right);
     };
     ctx.iv(() => { left--; roundClock(stage, left, 45); if (left <= 0) { const avg = rts.length ? Math.round(rts.reduce((a, b) => a + b) / rts.length) : 0; ctx.done(pts, `${ok} right, ${bad} wrong · best streak ${combo.best} · ${avg} ms average`); } }, 1000);
