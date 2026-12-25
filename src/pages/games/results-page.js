@@ -93,7 +93,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
   const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
-  const up = extra && extra.up; if (up && best) note += `Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
+  const up = extra && extra.up; if (up && best) note += `. Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
   const place = !up && ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
   const say = place ? place.join(" ") : best ? "New personal best" : up ? `Up to ${up}-back` : r.first ? "First score" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);

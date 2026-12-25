@@ -4,12 +4,13 @@
    answer(): your square answers at once, in its own place (a check, or a cross and "Now"); the layer of then lights up and its square shines up through the glass into the board. A match: it comes up under your
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
-   turn(): the lowest layer leaves the block. If it was the same square and nobody said so, it tears off red, "Missed a match", hangs on the edge for a moment and falls (.nbtorn).
-   end(): the round is over: the layers close to one block, and its nine windows count it: green for each match caught, "Missed", and a red one for each false alarm. land(): when the block goes into the result dial (results-handover.js), the dial's ring of caught, missed and false alarms
+   turn(): the lowest layer leaves the block. If it was the same square and nobody said so, its place says "Missed a match" beside the name, without moving and without a red area, so the eye stays with the new square (.nbtorn).
+   end(): the round is over: the layers close to one block, its nine windows close to one dark pane, and on it the round is counted in lines (nback-sum.js): never on the nine squares, where a mark means a place. land(): when the block goes into the result dial (results-handover.js), the dial's ring of caught, missed and false alarms
    fills part by part (nback-ring.js).
    Looks: themes/lab/screens/nback-block.css. Used by n-back.js.
 */
 @include pages/games/nback-ring.js
+@include pages/games/nback-sum.js
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
   html(n) {
@@ -27,8 +28,7 @@ const NbObj = {
       // turn i begins with this square. The layers move under the board: nothing passes over the square
       turn(i, sq, lost) {
         cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
-        if (lost) { const me = run; torn.hidden = false; FX.a(torn, [{ clipPath: "inset(-3px)" }, { clipPath: "inset(-3px)", offset: .4 }, { clipPath: "inset(-3px -3px -3px 44%)" }], { duration: 420, easing: EASE });
-          const drop = () => { if (me === run) torn.hidden = true; }; ctx.t(() => { if (me !== run) return; FX.ok() ? FX.a(torn, [{ transform: "none", opacity: 1 }, { transform: "translateY(64px) rotate(3deg)", opacity: 0 }], { duration: 300, easing: "ease-in", fill: "none" }).finished.then(drop, drop) : drop(); }, 1500); }
+        if (lost) { const me = run; torn.hidden = false; ctx.t(() => { if (me === run) torn.hidden = true; }, 2000); }
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
         under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
       },
@@ -53,10 +53,8 @@ const NbObj = {
       end(all, fa) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...$(".rlamps", box.closest(".stage")).children].forEach((e, i) => { const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
-        // and the windows count it: caught first, then missed, then false alarms, in the same order as the ring of the dial. More than nine: the last one says how many more
-        const got = all.filter(m => m.got).length, tally = [...Array(got).fill("ok"), ...Array(all.length - got).fill("tmis"), ...Array(fa).fill("tfa")], more = tally.length - 9, step = 75;
-        tally.slice(0, 9).forEach((c, k) => setTimeout(() => { const e = cells[k]; e.classList.add(c); e.innerHTML = c === "ok" ? TICK : more > 0 && k === 8 ? `<em>${more + 1} more</em>` : c === "tmis" ? "<em>Missed</em>" : `${CROSS}<em>False<br>alarm</em>`; FX.a(e, [{ transform: "scale(.86)" }, { transform: "scale(1.04)", offset: .6 }, { transform: "none" }], { duration: 200 }); }, 200 + k * step));
-        return 1300 + Math.min(9, tally.length) * step;
+        const got = all.filter(m => m.got).length; front.classList.add("nbclosed"); front.insertAdjacentHTML("beforeend", nbSum(got, all.length - got, fa)); nbSumIn(front);
+        return 2000;
       },
       // dial: the result's ring; when: the block stands in it after so many ms
       land(dial, when) { nbRingIn(dial, when); }

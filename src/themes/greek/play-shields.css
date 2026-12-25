@@ -12,7 +12,6 @@ html[data-skin="greek"] .nbg{gap:14px 16px;padding:4px 6px}html[data-skin="greek
 html[data-skin="greek"] .nbl>b{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
 html[data-skin="greek"] .nbg i u{background:rgba(255,246,224,.34);box-shadow:0 0 0 4px #FFFDF4}
 html[data-skin="greek"] .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}html[data-skin="greek"] .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
-html[data-skin="greek"] .live i.tmis{background:rgba(20,12,6,.86);box-shadow:0 0 0 4px #FF9C94}
 html[data-skin="greek"][data-scr="game"] .asked .far{background:linear-gradient(#FFFDF4,#FFF1D0)}
 /* the key while it can't be used */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
