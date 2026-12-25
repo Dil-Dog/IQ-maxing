@@ -1,10 +1,10 @@
 /* ABOUT THIS FILE
-   N-Back, what was not pressed. A missed match: the case round the Match key lights dark red for half a second (.nblost); the key stays white and still, so it never asks for a tap. A right wait: its lamp in the row is a small
+   N-Back, what was not pressed. A missed match: the case round the Match key has a dark red edge for a third of a second (.nblost), no glow; the key stays white and still, so it never asks for a tap. A right wait: its lamp in the row is a small
    white check (i.wait). The next square is lit already in both cases, so nothing at the board moves or speaks. Both looks. Set by pages/games/nback-block.js. Listed by nback.css.
 */
 html #stage .row:has(>#nm){position:relative;isolation:isolate}
-html #stage .row:has(>#nm)::after{content:"";position:absolute;z-index:-1;inset:-6px -7px -12px;border-radius:17px;background:linear-gradient(#E5303A,#B3131C);box-shadow:0 0 0 1.5px #FF6A70,0 0 26px 4px rgba(229,48,58,.55);opacity:0;pointer-events:none;transition:opacity .34s ease-out}
+html #stage .row:has(>#nm)::after{content:"";position:absolute;z-index:-1;inset:-6px -7px -12px;border-radius:17px;background:#A3121B;opacity:0;pointer-events:none;transition:opacity .1s ease-out}
 html #stage .row.nblost:has(>#nm)::after{opacity:1;transition-duration:.04s}
-html[data-skin="greek"] #stage .row:has(>#nm)::after{inset:-7px -7px -11px;border-radius:12px;background:linear-gradient(#D0342C,#96170F);box-shadow:0 0 0 1.5px #FF8A78,0 0 26px 4px rgba(208,52,44,.6)}
-.stage:has(>.nbx)>.rlamps i.wait{width:100%;min-width:9px;height:11px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23F4F4F6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.600l2.800 2.900L10 3'/%3E%3C/svg%3E") 50%/auto 11px no-repeat}
+html[data-skin="greek"] #stage .row:has(>#nm)::after{inset:-7px -7px -11px;border-radius:12px;background:#8E1710}
+.stage:has(>.nbx)>.rlamps i.wait{width:100%;min-width:9px;height:15px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 15' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.700 8.300l2.700 3.300L9.300 3'/%3E%3C/svg%3E") 50%/auto 15px no-repeat}
 @media (min-width:700px){html #stage .row:has(>#nm)::after{inset:-6px auto -7px 50%;width:334px;transform:translateX(-50%)}}
