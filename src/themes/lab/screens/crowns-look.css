@@ -57,6 +57,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 }
 /* Greek, lower phones: one thin rim round lip and board together */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.crowns)>.lgline{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.crowns{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}}
-@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline.bad~.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.status .cq{display:inline}}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.status .cq{display:inline}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline{display:none}}
 @media (max-width:699px) and (min-height:621px){html .stage:has(>.crowns)>.status .cqn{display:none}}
