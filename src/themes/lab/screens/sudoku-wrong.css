@@ -9,3 +9,4 @@
 /* by night the picked square is a piece of white paper: the brightest place on the board, so what stands in it is in dark ink */
 html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel:not(.wrong){color:var(--curink)!important}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel.user.user:not(.wrong){color:var(--curmine)!important}
 html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.sel .notes.notes{color:#33333C!important}
+@include themes/lab/screens/sudoku-ask.css

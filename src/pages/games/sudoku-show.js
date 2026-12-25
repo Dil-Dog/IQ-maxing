@@ -34,13 +34,13 @@ function sdMove(sg, a, b) {
 }
 // a hint's reason, or the harm a wrong number does (it starts when the number has landed). While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
 function sdShow(sg, l) {
-  const p = l.p, move = l.wait, at = j => (p.wrong >= 0 ? 520 : 160) + p.by.indexOf(j) * (p.one ? 110 : 170);
+  const p = l.p, move = l.wait, gap = p.one ? 110 : l.step === 1 ? 260 : 170, at = j => (p.wrong >= 0 ? 520 : 160) + p.by.indexOf(j) * gap;
   p.by.forEach(j => sg.children[j].style.setProperty("--sh", at(j) - 60 + "ms"));
   p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, a === p.wrong ? "why sdyours" : "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
   (p.areas || []).forEach(a => { const u = SD_UNIT(2, SD_AT(a)[2]), el = sdRay(sg, u[0], u[8], a === p.wrong ? "why sdyours" : "why", a); if (move) FX.a(el, [{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: at(a), fill: "backwards", easing: "ease-out" }); });
   p.out.forEach(([j, by]) => sg.children[j].style.setProperty("--sh", at(by) + 170 + "ms"));
   if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit"); else if (p.wrong >= 0) sdRay(sg, p.unit[0], p.unit[0], "sdnone");
-  return 160 + p.by.length * (p.one ? 110 : 170) + 330;
+  return 160 + p.by.length * gap + (l.step === 1 ? 130 : 330);
 }
 // what the Hint key says: a new hint with its price, "Fill in" while a reason stands on the board, "Hint, paid" on the square it was for
 function sdKey(b, k) { const s = $("span", b), t = k === "lay" ? "Fill in" : `Hint<i> ${k === "paid" ? "paid" : "+30 s"}</i>`; if (b.dataset.say !== k) { b.dataset.say = k; s.innerHTML = t; } }

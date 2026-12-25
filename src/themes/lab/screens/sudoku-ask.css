@@ -1,0 +1,8 @@
+/* ABOUT THIS FILE
+   Sudoku: how a hint's steps look (pages/games/sudoku-ask.js). While it asks and proves, every number that has nothing to do with it steps back (.sd.teach), so the few that decide are what you see. .sdlit: they are lit already
+   and don't light up a second time. Both looks. Listed by sudoku-wrong.css.
+*/
+.sd.teach .c:not(.un,.by,.sel)>b{opacity:.3}.sd.teach .c:not(.un,.by,.sel)>.notes{opacity:.2}
+html[data-theme="dark"] .sd.teach .c:not(.un,.by,.sel)>b{opacity:.36}
+@media (prefers-reduced-motion:no-preference){.sd.teach:not(.told,.sdlit) .c:not(.un,.by,.sel)>b{animation:sdback .3s ease-out}}@keyframes sdback{0%{opacity:1}}
+.sd.teach.sdlit:not(.told) .c.by.by::before,.sd.teach.sdlit:not(.told) .c.by.by>b{animation:none}
