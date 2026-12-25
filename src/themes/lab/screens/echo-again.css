@@ -12,7 +12,7 @@ html{--egx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad::after{width:64%;height:64%;background:var(--egx) 50%/contain no-repeat}
 /* the pattern is whole */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.won.won{background:radial-gradient(circle,#D9FFEA 6%,#6CE3A9 34%,#27B06D 74%)!important;box-shadow:inset 0 2px 0 #E6FFF2,inset 0 0 0 2px #A5F0C9,0 5px 0 #136B40,0 6px 0 #000!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.won.won{background:var(--pad-roslit) center/56% auto no-repeat,#3C9A28!important;box-shadow:inset 0 2px 0 #C9F9B0,inset 0 0 0 3px #8FE46B,0 6px 0 #17400F!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.won.won{background:var(--pad-won) center/100% 100% no-repeat,#3C9A28!important;box-shadow:inset 0 2px 0 #C9F9B0,inset 0 0 0 3px #8FE46B,0 6px 0 #17400F!important}
 /* the grille moves with every note */
 .pgrid:has(>.lit)>.egbed::before{animation:egnote .34s ease-out}
 /* "Watch again" is the longest of the words; Greek's capitals are one size for all of them */
