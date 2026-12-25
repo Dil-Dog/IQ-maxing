@@ -8,8 +8,8 @@ const NB_CORDS = [.03, .012, .05, .03, .035, .012]; // no two cords are of one l
 function nbRoom(front, all, slips) {
   const fa = slips.length, full = !fa && all.every(m => m.got), n = all.length, start = 440, step = 175, el = document.createElement("div"), W = front.clientWidth - 22, H = front.clientHeight - 22, low = H < 345, word = low ? 18 : 22;
   // the floor: as high as the lanterns that stand on it and their count
-  const rows = fa > 8 ? 2 : 1, SM = Math.min(rows > 1 ? 27 : 46, H * (rows > 1 ? .066 : .12)), line = low && fa < 5, foot = full ? H * .2 : fa ? line ? SM * 1.24 + 16 : rows * (SM * 1.24 + 4) + 36 : H * .1, floor = Math.max(H * .2, foot + (low ? 4 : 14));
-  const row = (H - foot) / 2, LW = Math.min(W * .25, (row - H * .05 - word - 4) / 1.24), wide = k => LW * (k & 1 ? 1 : .91), X = k => (k + .5) / n * .84 + .08;
+  const rows = fa > 8 ? 2 : 1, line = low && fa < 5, most = Math.min(rows > 1 ? 27 : line ? 54 : 46, H * (rows > 1 ? .066 : line ? .155 : .12)), free = (H - 2 * (W * .325 + H * .05 + word + 4) - (line ? 16 : 40)) / 1.24 /* what the large ones leave */, SM = fa < 5 ? Math.max(most, Math.min(68, free)) : most, foot = full ? H * .2 : fa ? line ? SM * 1.24 + 16 : rows * (SM * 1.24 + 4) + 36 : H * .1, floor = Math.max(H * .2, foot + (low ? 4 : 14));
+  const row = (H - foot) / 2, LW = Math.min(W * .262, (row - H * .05 - word - 4) / 1.24), wide = k => LW * (k & 1 ? 1 : .91), X = k => (k + .5) / n * .84 + .08;
   el.className = "nbroom"; el.style.setProperty("--floor", floor.toFixed(1) + "px");
   el.innerHTML = nbLanternInk() + all.map((m, k) => m.got ? `<u style="left:${X(k) * 100}%;--lw:${LW.toFixed(1)}px"></u>` : "").join("")
     + all.map((m, k) => `<p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--lw:${wide(k).toFixed(1)}px;--drop:${(NB_CORDS[k % 6] * H + (k & 1) * row).toFixed(1)}px"><s></s>${nbLantern(m.sq, m.got ? "ok" : "gap")}${m.got ? "" : "<b>Missed</b>"}</p>`).join("")
