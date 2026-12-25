@@ -52,7 +52,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:not(.ok,.
 .slk-row{position:relative;z-index:1}.slk-lead:not(.told){color:var(--lb-dim)}.slk-row .hop.tight{font-variation-settings:"wdth" 76}.slk-row .hop.tiny{font-size:calc(var(--hop)*.78)}
 /* what you typed: struck through on the roller, then beside the answer, still large enough to compare */
 .slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg);box-shadow:0 0 0 2.5px var(--rf)}
-.slk-face.rvl{gap:18px}.slk-face .was{flex:none;position:relative;font:900 calc(var(--rh)*1.26/var(--wl,3))/1 var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--bad);text-decoration:none}
+.slk-face .was{position:absolute;left:16px;top:50%;translate:0 -50%;font:900 max(15px,calc(var(--rh)*.84/var(--wl,3)))/1 var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--bad);text-decoration:none}
 .slk-face .was::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg)}
 /* the keys are let into the body; Check is quiet while the roller is empty (materials.css) and the red one as soon as a number stands there */
 .stage .slk-form.slk-form{margin:12px 0 0;width:100%;gap:11px;--off-sh:inset 0 0 0 1px #4E4E59;--muted:#A9A9B5;--rest-bg:linear-gradient(#0E0E11,#131317);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #08080A,0 1px 0 rgba(255,255,255,.17);--rest-ink:#A9A9B5}

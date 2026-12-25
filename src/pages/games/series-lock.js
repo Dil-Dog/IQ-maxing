@@ -57,7 +57,7 @@ function seriesLock(stage) {
     if (leg >= 5) { path.setAttribute("stroke-dasharray", last ? `${leg} ${gap} 999` : `${leg} ${gap} ${leg} 99`); svg.style.display = ""; }
     else if (last) path.setAttribute("d", `M${b} 3V${foot - 3}`), path.removeAttribute("stroke-dasharray"); else svg.style.display = "none";
   }
-  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const w = $(".was", f); slkFit($("span", f), win.clientWidth - 32 - (w ? w.offsetWidth + parseFloat(getComputedStyle(f).columnGap) : 0)); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const w = $(".was", f); slkFit($("span", f), win.clientWidth - 32 - (w ? 2 * w.offsetWidth + 16 : 0)) /* the answer stays in the middle */; };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
   const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `${was ? `<s class="was" style="--wl:${Math.max(3, was.length)}">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
   // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it
