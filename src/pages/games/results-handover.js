@@ -7,7 +7,7 @@
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
 // what flies: a part of the stage, or a part of a part (Rotation's dial without its keys, Unscramble's wall without its bench)
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   setTimeout(() => {

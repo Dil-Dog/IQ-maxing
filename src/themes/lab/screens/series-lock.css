@@ -53,8 +53,6 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:not(.ok,.
 /* what you typed: struck through on the roller, then beside the answer, still large enough to compare */
 .slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);box-shadow:0 0 0 2.5px var(--rf)}
 .slk-face .was{position:absolute;right:14px;top:50%;margin-top:calc(var(--hop)*-1 - .6px);font:700 calc(var(--hop)*1.6 + 1px)/1.2 var(--f-body);font-variant-numeric:tabular-nums;color:var(--bad);text-decoration:line-through 2.5px}
-/* the round badge at the upper corner of what you typed */
-.slk-face.bad>span::after,.slk-face .was::after{content:"";position:absolute;right:-26px;top:.06em;width:24px;height:24px;background:var(--bdg-no) 50%/contain no-repeat}.slk-face .was::after{right:-9px;top:-9px;width:16px;height:16px}
 /* the keys are let into the body; Check is quiet while the roller is empty (materials.css) and the red one as soon as a number stands there */
 .stage .slk-form.slk-form{margin:12px 0 0;width:100%;gap:11px;--off-sh:inset 0 0 0 1px #4E4E59;--muted:#A9A9B5;--rest-bg:linear-gradient(#0E0E11,#131317);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #08080A,0 1px 0 rgba(255,255,255,.17);--rest-ink:#A9A9B5}
 .stage .slk-form .kpad.kpad.kpad{width:100%;gap:11px 8px}
