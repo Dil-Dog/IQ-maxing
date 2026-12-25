@@ -55,7 +55,7 @@ G({
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
         const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); btn.classList.remove("flash-bad"); FX.yes(btn, 260);
-        done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(true, d); queue.shift(); queue.push(newSym()); drawQ(true); floatPts(cq, "+1", 300);
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
@@ -73,7 +73,7 @@ G({
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
     // the end (results-handover.js asks once the round is saved): a short beat under the lens before the machine leaves
-    const box = $(".cboard", stage); box.lookBack = () => { $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
+    const box = $(".cboard", stage); box.lookBack = () => { const c = getComputedStyle(box); ["--lz", "--cvh", "--cvf", "--gp"].forEach(v => box.style.setProperty(v, c.getPropertyValue(v))); /* a low phone has its own sizes while playing: the machine keeps them on its way out */ $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
