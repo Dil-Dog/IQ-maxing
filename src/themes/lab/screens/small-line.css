@@ -19,7 +19,9 @@ html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.c
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>:is(.racebar,.timerbar,.rlamps){margin-top:-16px!important}
 /* N-Back has its row of lamps for a line */
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.nbx)>.rlamps{margin:2px 54px 10px!important}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest{display:none!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)){display:none!important}
+/* Mate Finder: rating on the line, best at the end of the name's line as everywhere */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){overflow:visible!important;right:54px!important;width:auto!important;max-width:none!important}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest.mtbest{position:absolute;right:0;top:-20px;margin:0!important;line-height:18px;white-space:nowrap}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){left:54px!important;top:20px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{right:54px;top:15px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mkpick{top:58px}
@@ -33,11 +35,10 @@ html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.c
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives i{width:14px;height:17px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives .x::after{width:12px;height:12px;background-size:7px 7px,7px 7px,auto}
 }
-/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. A broken rule takes the name's place */
+/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. What clashes in Crowns stands in the line over the board (small-fit.css) */
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status{overflow:visible!important;flex-wrap:nowrap!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status .cqn{position:absolute;top:-18px;margin:0;font-size:14px;line-height:18px;color:var(--ink)}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.trail)>.status .cqn{left:114px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status .cqn{left:140px}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status>.cq .cqn{left:54px;color:var(--bad)}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.crowns):has(.status>.cq .cqn) .gbar h2{visibility:hidden}
+.stage:has(>.crowns)>.status>.cq .cqn{display:none}
 }
