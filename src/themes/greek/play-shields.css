@@ -6,7 +6,7 @@
 html[data-skin="greek"][data-scr="game"]:not(#x){--nbsh:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest.svg}}");--nbshlit:url("data:image/svg+xml,{{svg-url assets/greek/shield-lit.svg}}");--nbrim:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest-dim.svg}}")}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--nbsh:var(--nbrim)}
 /* the block is fired clay in layers, the shields hang on its face; the square of then comes up as a disc of light */
-html[data-skin="greek"]{--bf:linear-gradient(170deg,#D98A5C,#BE683B);--bfl:#F6C9A2;--bfs:#4A2210;--bl1:#A9562C;--bl2:#6E3317;--blt:#FFF3DF;--br:6px;--gok:radial-gradient(#4FAE38,#2C7A22);--gfa:linear-gradient(#5FA63F,#3F7E2A);--ged:#B9F29A}
+html[data-skin="greek"]{--bf:linear-gradient(170deg,#D98A5C,#BE683B);--bfl:#F6C9A2;--bfs:#4A2210;--bl1:#A9562C;--bl2:#6E3317;--blt:#FFF3DF;--nbr:6px;--gok:radial-gradient(#4FAE38,#2C7A22);--gfa:linear-gradient(#5FA63F,#3F7E2A);--ged:#B9F29A}
 html[data-skin="greek"][data-theme="dark"]{--bf:linear-gradient(170deg,#A8623B,#8A4524);--bfl:#D09A72;--bl1:#7C3E20;--bl2:#4F2411}
 html[data-skin="greek"][data-scr="game"]:not(#x) .nbg i{--bcr:50%;box-shadow:none;background:var(--nbsh) 50%/contain no-repeat;place-self:center;width:min((100cqw - 16px)/3,(100cqh - 16px)/3);aspect-ratio:1}html[data-skin="greek"] .nbg{container-type:size}html[data-skin="greek"] .nbl>b{font-size:18px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
 html[data-skin="greek"][data-scr="game"]:not(#x) .live i.lit{background:var(--nbshlit) 50%/contain no-repeat,radial-gradient(circle closest-side,#A4F07F 70%,rgba(126,217,87,.34) 100%);box-shadow:0 0 0 4px #E2FFD2,0 0 34px 10px rgba(150,240,110,.75)}
