@@ -3,3 +3,6 @@
    Used as a picture by Symbol Code (code-belt.css), Quick Math, Series and the words over a board (verdict-badge.css). Both looks. Listed by play.css.
 */
 html{--bdg-no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23D8262D'/%3E%3Cpath d='M6.3 6.3l7.4 7.4M13.7 6.3l-7.4 7.4' stroke='white' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E");--bdg-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%2311804B'/%3E%3Cpath d='M5.6 10.4l3 3 5.800-6.400' fill='none' stroke='white' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* Greek: the same leaf green as every other answer there */
+html[data-skin="greek"]{--bdg-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%232F7A22'/%3E%3Cpath d='M5.6 10.4l3 3 5.800-6.400' fill='none' stroke='white' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-skin="greek"] :is(#stage #ns.good,.pad>.sdsay.news)::before{background-color:#2F7A22!important}
