@@ -15,7 +15,7 @@ html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline.lgline.bad::before{content:attr(data-why);padding-left:26px;background:var(--bdg-no) 0 50%/20px no-repeat;font-size:17px!important;font-weight:800;color:var(--bad)}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.cboard{--lz:min(106px,28.2vw);--cvh:96px;--cvf:36px;--gp:3px}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .nbdepth>.nbp>b{margin-top:max(0px,(2 - var(--n))*4.5px)}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:216px!important;margin-inline:auto;translate:0 3px}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:232px!important;margin-inline:auto;translate:0 3px}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-row .hop.tiny{font-size:12px;font-variation-settings:"wdth" 70}
 html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mxbox .mxtrack text{font-size:26px}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:15.5px!important}
