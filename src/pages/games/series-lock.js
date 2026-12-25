@@ -57,9 +57,9 @@ function seriesLock(stage) {
     if (leg >= 5) { path.setAttribute("stroke-dasharray", last ? `${leg} ${gap} 999` : `${leg} ${gap} ${leg} 99`); svg.style.display = ""; }
     else if (last) path.setAttribute("d", `M${b} 3V${foot - 3}`), path.removeAttribute("stroke-dasharray"); else svg.style.display = "none";
   }
-  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const side = Math.max(16, ...$$(".was", f).map(e => e.textContent ? e.offsetWidth + 24 : 0)); slkFit($("span", f), win.clientWidth - 2 * side); };
+  const fitFace = () => { const f = win.lastElementChild; if (!f) return; const w = $(".was", f); slkFit($("span", f), win.clientWidth - 32 - (w ? w.offsetWidth + parseFloat(getComputedStyle(f).columnGap) : 0)); };
   const fit = () => { if (!lock.isConnected) { off(); return; } slkBow(lock); fitRow(); fitFace(); };
-  const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `${was ? `<s class="was">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
+  const face = (text, cls, was = "") => { const f = document.createElement("div"); f.className = "slk-face " + cls; f.innerHTML = `${was ? `<s class="was" style="--wl:${Math.max(3, was.length)}">${was}</s>` : ""}<span><u>${text}</u>${cls === "typed" ? '<i class="car"></i>' : cls === "bad" ? '<i class="slk-cut"></i>' : ""}</span>`; return f; };
   // the roller turns: the new face comes up from below, the old one goes over the top, the grips turn with it
   function turn(f) {
     const old = win.lastElementChild; win.appendChild(f); fitFace(); if (!old) return;
@@ -98,10 +98,10 @@ function seriesLock(stage) {
     },
     // wrong: what you typed is struck through in red at once, and the shackle gives one short tug and stays shut
     refuse(v) {
-      win.replaceChildren(face(slkNum(v), "bad")); fitFace(); FX.a($(".slk-cut", win), [{ transform: "scaleX(.4)" }, { transform: "none" }], { duration: 80 }); lock.classList.add("shut");
+      win.replaceChildren(face(slkNum(v), "bad")); fitFace(); FX.a($(".slk-cut", win), [{ transform: "rotate(-14deg) scaleX(.4)" }, { transform: "rotate(-14deg)" }], { duration: 80 }); lock.classList.add("shut");
       FX.a(arm(), [{ transform: "none" }, { transform: "translateY(-7px)", offset: .3 }, { transform: "translateY(1.5px)", offset: .65 }, { transform: "none" }], { duration: 220, easing: "ease-out" });
     },
-    // then the roller turns to the answer, and what you typed stands small beside it
+    // then the roller turns to the answer, and what you typed stands small on its left, as in Quick Math
     show(ans, was) { turn(face(slkNum(ans), "rvl", slkNum(was))); },
     get face() { return win; }
   };

@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Series: the lower screen is one graphite padlock. A steel shackle with the question in it, the series in white on the body, the roller that
    shows what you type, and the keys set into the body. Right: the shackle stands open (.open) and the roller is green. Wrong: it stays shut (.shut), and the roller
-   shows what you typed struck through, then turns to the right answer in a green outline, with what you typed small beside it (.was). After a hint or an answer an arc (.slk-arc) leads from each number to the next, and .hop on it tells what was done; the last one (.slk-lead), over the empty place at the end (.slk-slot), goes on down to the roller; .ga and .gb are two groups taking turns.
+   shows what you typed struck through, then turns to the right answer in a green outline, with what you typed small on its left (.was; the same slanted stroke through it as in Quick Math). After a hint or an answer an arc (.slk-arc) leads from each number to the next, and .hop on it tells what was done; the last one (.slk-lead), over the empty place at the end (.slk-slot), goes on down to the roller; .ga and .gb are two groups taking turns.
    Drawn and moved by pages/games/series-lock.js, which sets --slx, --slw (place and thickness of the legs), --sup (how far it opens) and --k (the numbers' size when a row is too long). --wd: the cut of the letters, one for every question.
    Colors: --bow the steel from its outer to its inner edge, --lb* the body, --rf* the roller. Greek: themes/greek/play-lock.css. Listed by question-box.css.
 */
@@ -51,8 +51,9 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:not(.ok,.
 .slk-face .car{position:absolute;left:100%;top:0;height:100%;margin-left:5px;background:var(--red)}.slock.shut .car{display:none}
 .slk-row{position:relative;z-index:1}.slk-lead:not(.told){color:var(--lb-dim)}.slk-row .hop.tight{font-variation-settings:"wdth" 76}.slk-row .hop.tiny{font-size:calc(var(--hop)*.78)}
 /* what you typed: struck through on the roller, then beside the answer, still large enough to compare */
-.slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);box-shadow:0 0 0 2.5px var(--rf)}
-.slk-face .was{position:absolute;right:14px;top:50%;margin-top:calc(var(--hop)*-1 - .6px);font:700 calc(var(--hop)*1.6 + 1px)/1.2 var(--f-body);font-variant-numeric:tabular-nums;color:var(--bad);text-decoration:line-through 2.5px}
+.slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg);box-shadow:0 0 0 2.5px var(--rf)}
+.slk-face.rvl{gap:18px}.slk-face .was{flex:none;position:relative;font:900 calc(var(--rh)*1.26/var(--wl,3))/1 var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--bad);text-decoration:none}
+.slk-face .was::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg)}
 /* the keys are let into the body; Check is quiet while the roller is empty (materials.css) and the red one as soon as a number stands there */
 .stage .slk-form.slk-form{margin:12px 0 0;width:100%;gap:11px;--off-sh:inset 0 0 0 1px #4E4E59;--muted:#A9A9B5;--rest-bg:linear-gradient(#0E0E11,#131317);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #08080A,0 1px 0 rgba(255,255,255,.17);--rest-ink:#A9A9B5}
 .stage .slk-form .kpad.kpad.kpad{width:100%;gap:11px 8px}
