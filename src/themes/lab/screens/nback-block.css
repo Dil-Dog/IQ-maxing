@@ -1,24 +1,31 @@
 /* ABOUT THIS FILE
-   N-Back's block of frosted glass (pages/games/nback-block.js). Its face, as large as the phone allows, has nine panes in a clear mid gray, so that the board is seen at rest and a red one still stands out; under it
+   N-Back's block of frosted glass (pages/games/nback-block.js). Its face, as large as the phone allows, has nine dark windows with a lit sill, and the square of now is the one with warm light behind it (red and green are only verdicts); under it
    lie the layers of the turns before, seen from their front edge, each a step darker, the lowest the highest, with its name on it. Nothing stands over the board.
    --s1: the edge of a layer, --s2: the edge of the lowest. After Match: .asked (that layer is lit), .met (green rim), .apart (two squares). Lab here, both modes; Greek: themes/greek/play-shields.css. Listed by nback.css.
 */
-html{--bf:linear-gradient(170deg,#3A3C49,#26272F);--bfl:#A9AEC2;--bfs:#1B1C22;--bc:linear-gradient(160deg,#7C8196,#5D6175 60%,#535769);--bcs:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(20,22,30,.28);--bl1:#565A6B;--bl2:#4A4E5E;--blt:#F4F4F8;--nbr:14px;--bcr:9px;--gok:linear-gradient(#22A664,#11804B);--ged:#5BE0A3}
-html[data-theme="dark"]{--bf:linear-gradient(170deg,#3D3F4A,#2A2B33);--bfl:#7F8396;--bc:linear-gradient(160deg,#777B8B,#5B5E6D 60%,#525563);--bcs:inset 0 1.5px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.34);--bl1:#4B4E5B;--bl2:#33353F}
+html{--bf:linear-gradient(170deg,#6E7389,#4B4F60);--bfl:#C9CDDF;--bfs:#101116;--bc:linear-gradient(165deg,#15161C,#22242D);--bcs:inset 0 2px 5px #000,inset 0 0 0 1px #0A0A0D,0 1.5px 0 #A3A8BE;--bl1:#565A6B;--bl2:#4A4E5E;--blt:#F4F4F8;--nbr:14px;--bcr:8px;--gok:linear-gradient(#22A664,#11804B);--ged:#5BE0A3;--nbglow:#FFE9B8;
+--lamp:radial-gradient(circle farthest-side at 50% 42%,#FFF 30%,#FFF3D2 62%,#FFD98A 118%);--lampsh:0 0 0 2px #FFF6DE,0 0 40px 14px rgba(255,214,130,.62)}
+html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90A4;--bc:linear-gradient(165deg,#0B0B0F,#17181E);--bcs:inset 0 2px 5px #000,0 1.5px 0 #7D8296;--bl1:#4B4E5B;--bl2:#33353F}
 .nbs{box-sizing:border-box;position:relative;flex:1 1 0;min-height:0;order:4;width:100%;padding-top:9px}
 .nbdepth{--s1:11px;--s2:38px;--d:calc(var(--s1)*(var(--n) - 1) + var(--s2));position:relative;height:100%;isolation:isolate}
 .nbp{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;padding:11px;border-radius:var(--nbr);background:var(--bf);box-shadow:inset 0 2px 0 var(--bfl),inset 0 0 0 1px color-mix(in srgb,var(--bfl) 40%,transparent),0 2px 0 var(--bfs)}
 /* a layer: as large as the block, only its lowest part looks out */
 .nbl{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;border-radius:var(--nbr);clip-path:inset(50% -4px -12px);background:color-mix(in srgb,var(--bl2) calc(var(--k)*24%),var(--bl1));box-shadow:inset 0 -1.5px 0 var(--bfl),inset 1px 0 0 var(--bfl),inset -1px 0 0 var(--bfl),0 1.5px 0 var(--bfs);transform:translateY(calc((var(--k) - var(--nbf))*var(--s1) + var(--nbf)*var(--s2) + var(--g)*8px)) scaleX(calc(1 - .018*var(--k)))}
 .nbl>b{position:absolute;left:0;right:0;bottom:0;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);transform:scaleX(calc(1/(1 - .018*var(--n))))}
+/* the layer that leaves was a match and nobody said so */
+.nbtorn{position:absolute;z-index:3;left:1%;right:1%;bottom:0;height:var(--s2);clip-path:inset(-3px -3px -3px 44%);background:#C4232A;border-radius:0 0 var(--nbr) var(--nbr);color:#FFF;font:800 18px/calc(var(--s2) + 1px) var(--f-body);white-space:nowrap}.nbtorn[hidden]{display:none}
+.nbtorn span{position:absolute;left:44%;right:0;text-align:center}.nbtorn span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:-.04em;background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
+.nbdepth:has(>.nbtorn:not([hidden])) .far>b{right:56%}
 /* a turn that has not been yet: only its outline */
 .nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off>b{color:#C0C0CA}.nbl.gone{visibility:hidden}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}
 .nbg i{position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border-radius:var(--bcr);font-style:normal;background:var(--bc);box-shadow:var(--bcs)}
-.live i.lit{z-index:2;background:linear-gradient(rgba(255,255,255,.3),transparent 40%),var(--red);box-shadow:0 0 0 3px #FFF,0 0 34px 10px rgba(var(--red-rgb),.8)}
+/* the light goes on behind one window */
+.live i.lit{z-index:2;background:var(--lamp);box-shadow:var(--lampsh)}
 /* ---- after Match ---- */
 .nbg i em{font:800 min(22px,5.6vw)/1.1 var(--f-body);font-style:normal;white-space:nowrap}
-.nbg i u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;text-decoration:none;background:radial-gradient(circle farthest-corner,#FFF 40%,#D9DDEC);color:#17171B;box-shadow:0 0 0 2px #FFF,0 0 34px 10px rgba(235,240,255,.6)}
+/* where it was then: only a frame, no lamp */
+.nbg i u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;text-decoration:none;background:rgba(255,255,255,.16);color:#FFF;box-shadow:0 0 0 4px #FFF}
 .live i:is(.now,.ok){color:#FFF}.live i:is(.now,.ok,.old){z-index:2}.live i.now{background:#C4232A;box-shadow:0 0 0 3px #FFF}.live i.now svg{width:min(34%,38px)}
 .live i.ok{z-index:4;background:var(--gok);box-shadow:0 0 0 3px #C9F7DF}.live i.ok svg{position:relative;width:min(74%,84px)}.live i.ok u{z-index:0;opacity:.3}
 /* a missed match: the right answer, not earned, so only its outline is green */
@@ -30,13 +37,15 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#3D3F4A,#2A2B33);--bfl:#7F83
 html[data-skin="greek"] .nbring circle{stroke-width:5}html[data-skin="greek"] .nbring .gap{stroke-width:1.6}html[data-skin="greek"] .nbring circle.ok{stroke:#3E9A2C}
 .live i svg{fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .asked .far{background:linear-gradient(#FFF,#DCE0EC);box-shadow:none}.asked .far>b{color:#17171B}
+/* the end: the round is counted in the windows */
+.live i.tmis{background:#17181E;box-shadow:inset 0 0 0 3px #FF8E92;color:#FFB9BB}.live i.tfa{background:#C4232A;box-shadow:0 0 0 3px #FFF;color:#FFF;text-align:center}.live i.tfa svg{width:min(34%,38px)}.nbg i:is(.tmis,.tfa) em{font-size:min(17px,4.3vw)}
 /* a match: only the square and the rim of the board are green, nothing nobody earned */
 .met .front{box-shadow:inset 0 0 0 3px var(--ged),0 0 44px 6px color-mix(in srgb,var(--ged) 40%,transparent)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .nbs){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
 html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
-@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbl>b{font-size:17px}}
-@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b{font-size:14px}.nbg i{gap:0}}
+@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbl>b{font-size:17px}.nbtorn{font-size:16px}}
+@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b,html .nbtorn.nbtorn{font-size:14px}.nbg i{gap:0}}
 @media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:22px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}
 html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
