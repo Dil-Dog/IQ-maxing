@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. There are three letter
-   sizes (--vbx, --vbl and --vbs in word-plates.css and word-rail.css): the largest whose longest word fits. Inside a size only the width of the letters changes, so the
+   sizes (--vbx, --vbl and --vbs in word-plates.css and word-strap.css): the largest whose longest word fits. Inside a size only the width of the letters changes, so the
    longest word fills its card. All four answers count, so the socket gives nothing away.
 */
 const VB_WD = [62, 100]; // the narrowest and the widest cut of the letter
