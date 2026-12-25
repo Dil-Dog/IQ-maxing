@@ -14,9 +14,9 @@ function ringScore(g, v) {
 }
 const urNum = (g, v) => ringScore(g, g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2)[0];
 const urCut = (a, p) => { const s = a.slice().sort((x, y) => x - y), i = (s.length - 1) * p, f = Math.floor(i); return s[f] + (s[Math.ceil(i)] - s[f]) * (i - f); };
-// a new best: how much better than the old one, short enough for the range line (N-Back's level and accuracy don't subtract)
+// a new best: how much better than the old one, short enough for the range line (N-Back: in percent on the same level, or in levels)
 function bestGain(g, old, now) {
-  if (g.id === "nback" || old == null) return "";
+  if (old == null) return ""; if (g.id === "nback") { const up = Math.floor(now) - Math.floor(old), pc = Math.round((now - old) * 101); return up > 0 ? `+${plural(up, "level")}` : up < 0 ? "" : `+${pc}%`; }
   const time = /:/.test(g.fmt(10)), a = time ? Math.round(old) : old, b = time ? Math.round(now) : now, d = Math.round(Math.abs(a - b) * 10) / 10;
   return d ? (g.dir === "lo" ? "−" : "+") + (time && d >= 60 ? g.fmt(d) : d + (time || g.id === "schulte" ? " sec" : "")) : "";
 }
@@ -34,7 +34,7 @@ function earlyLine(g, prev, score, best) {
   const d = Math.abs(best - score), all = gapOf(g, best, score), gap = d <= Math.max(1, Math.abs(best) * .1) && all; if (gap) return gap + " from your best";
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
   const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; if (place <= Math.ceil(n / 2)) return `${ordinal(place)} best of ${n}`;
-  if (g.id === "nback") { const k = Math.floor(best) - Math.floor(score); return k > 0 ? `${k} level${k === 1 ? "" : "s"} below your best` : "Level with your best"; }
+  if (g.id === "nback") { const k = Math.floor(best) - Math.floor(score); return k > 0 ? `${plural(k, "level")} below your best` : k < 0 ? "Below your best" : `${Math.round((best - score) * 101)}% below your best`; }
   return all ? `${all} ${g.dir === "lo" ? "off" : "below"} your best` : "Below your best";
 }
 // an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
@@ -48,9 +48,12 @@ function placeLine(g, prev, score, verdict) {
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
 function usualRange(g, past, now, old, best) {
-  if (g.id === "nback") { [past, now, old, best] = [past.map(e => [e[0], Math.floor(e[1]), e[2]]), ...[now, old, best].map(v => v == null ? v : Math.floor(v))]; } // the level is what counts: 50% at 1-back is no more than 10% at 3-back
   const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now);
   if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, best }) : "" }; // before there is a range: the rounds alone
+  if (g.id === "nback") { // level and percentage are one number, in the game's own order; the ends of the range are rounds you really played
+    const s = prev.slice().sort((x, y) => g.rank(x) - g.rank(y)), a = s[Math.round((n - 1) * .25)], b = s[Math.round((n - 1) * .75)], verdict = g.rank(now) > g.rank(b) ? 1 : g.rank(now) < g.rank(a) ? -1 : 0;
+    return { n, ready: true, a, b, verdict, short: "", html: usualStrip(g, own, now, { a, b, old, gain, best, ...nbNames(g, a, b) }) };
+  }
   // a range of whole scores where a game has only a few (Digit Span's 5, 6, 7), else to the half
   const fine = g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
   const cut = p => { const v = urCut(prev, p); return fine ? v : few ? Math.round(v) : Math.round(v * 2) / 2; }, a = cut(.25), b = cut(.75), better = (x, y) => lo ? x < y : x > y;
@@ -94,7 +97,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
   // how many of the last rounds reached this same best
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
-  const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
+  const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit0] = ringScore(g, score), unit = g.id === "nback" ? unit0 + " accuracy" : unit0, more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const up = extra && extra.up; if (up && best) note += `. Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
   const place = !up && ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);

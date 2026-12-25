@@ -13,6 +13,7 @@ function handOver(stage, show) {
   const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
   setTimeout(() => {
     if (!stage.isConnected) return; // the player has left
+    if (board.dusk) board.dusk(); // N-Back: the dark fades with the scene
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
     old.style.cssText = stage.style.cssText + `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
     old.append(...stage.childNodes); stage.after(old); show(); $(".rpage", stage).classList.add("handed");

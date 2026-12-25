@@ -27,7 +27,7 @@ html[data-skin="greek"] .nbroom{background:linear-gradient(transparent 77%,rgba(
 /* the light of each lamp on the floor */
 .nbroom>u{position:absolute;bottom:7%;width:34%;height:15%;margin-left:-17%;background:radial-gradient(closest-side,rgba(255,214,130,.6),transparent);opacity:0;transition:opacity .2s}.nbroom>u.on{opacity:1}
 .nbroom>:is(em,strong){position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:700 min(18px,3.4dvh)/1.3 var(--f-body);white-space:nowrap;text-shadow:0 1px 4px #000}
-.nbroom em>i{display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.22em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
+.nbroom em>i{display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.27em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
 /* all of them: the room is lit */
 .nbroom::after{content:"";position:absolute;z-index:-1;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(transparent 77%,rgba(120,70,10,.35) 77%,transparent 79%),radial-gradient(90% 60% at 50% 32%,#FFE9B4,#F3B54C 62%,#B9741F)}.nbroom{isolation:isolate}.nbroom.nbdawn::after{opacity:1}
 .nbroom>strong{bottom:4.5%;font:900 min(30px,7.2vw,5dvh)/1.2 var(--f-wide);font-variation-settings:"wdth" 116;color:#2B1B06;text-shadow:none;opacity:0;transition:opacity .3s .15s}.nbdawn>strong{opacity:1}.nbdawn p>s{background:#5C3F16}
