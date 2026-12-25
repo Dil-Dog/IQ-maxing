@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    A low phone (up to 740px high): the words that its one top line (small-line.css) had lost. Your best stands at the right end of the name's line; Sudoku's mistakes and
-   the seconds Trail's hints cost take its place there. On the shortest phones Crowns' four rules are one line over the board, and Sudoku's sheet is as wide as the strip under it.
+   the seconds Trail's hints cost take its place there, and its Hint key says that price. On the shortest phones Crowns' four rules are one line over the board, and Sudoku's sheet
+   is as wide as the strip under it. small-fit.css: words that stood too tight.
    Nothing under 12px. Both looks. Listed by play.css.
 */
 @media (max-width:699px) and (max-height:740px){
@@ -12,12 +13,9 @@ html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) 
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.sd .c .notes{inset:0!important;font-size:12px!important;line-height:1!important;font-weight:600}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.status:not(.gsay){padding-right:calc(var(--mkw,0px) + 54px)!important;overflow:visible!important}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{top:18px}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail>.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.32fr)!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail #th::after{content:"+10 s";font-weight:500;opacity:.8;margin-left:-3px;white-space:nowrap}
 }
 @media (max-width:699px) and (max-height:620px){
 html:not([data-skin="greek"])[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.sd.sd{--u:calc((100vw - 28px - 2*var(--gx))/9)!important}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline{display:block!important;height:18px;min-height:0!important;margin:-4px 0 -8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns){margin-bottom:-12px!important}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline>*{display:none!important}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{content:"One crown in each row, column and color. None touch.";display:block;position:static;font:600 clamp(12px,3.55vw,13px)/18px var(--f-body);color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
 }
 @media (min-width:700px){.status .cqn.hinted.hinted{display:none}}
