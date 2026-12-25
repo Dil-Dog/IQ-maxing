@@ -25,7 +25,7 @@ html[data-skin="greek"] .rot :is(.rfly,.rturn.won) stop{stop-color:#4FA83A}
 /* wrong: the shape you picked keeps its own color, on its key and as it lies over the right one on the table. What does not match: red = a square too many, dashed = the place where it belongs */
 html[data-scr="game"]:not(#m) .stage .ropts>button.no>.spin.spin{opacity:1}
 html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .ropts>button.no .rpb{fill:var(--key-ink)!important}
-.rturn>.under{opacity:.16}.rtab .rodd rect{stroke-linecap:round}.rextra{fill:#E5242B;stroke:#FF9DA0;stroke-width:1.2}.rgone{fill:none;stroke:#C4232A;stroke-width:2.2;stroke-dasharray:4.6 3.6}html[data-theme="dark"] .rgone,html[data-skin="greek"] .rgone{stroke:#FF8E92}
+.rturn>.under{opacity:.16}.rtab .rodd rect{stroke-linecap:round}.rextra{fill:#E5242B;stroke:#FF9DA0;stroke-width:1.2}.rxx{fill:none;stroke:#FFF;stroke-width:2.2;stroke-linecap:round}.rgone{fill:none;stroke:#C4232A;stroke-width:2.2;stroke-dasharray:4.6 3.6}html[data-theme="dark"] .rgone,html[data-skin="greek"] .rgone{stroke:#FF8E92}
 .rmir,.rmirh{fill:none;stroke-linecap:round;stroke-dasharray:5 3.6;stroke:#17171B;stroke-width:1}.rmirh{stroke:#FFF;stroke-width:2.2;stroke-dasharray:none}
 html[data-scr="game"]:not(#x):not(#y) .rturn>.rodd.rodd.rodd{filter:none!important}
 html:not([data-skin="greek"]) .rfly.miss{--b1:#666672;--b2:#33333B;--b3:#212127}html[data-theme="dark"]:not([data-skin="greek"]) .rfly.miss{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5}
