@@ -13,20 +13,22 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:15px 10px;
 /* the question is as large as the reason that takes its place */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .ttray>.say.say:not(.ok,.no)>span{font:600 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em}
 /* --vbx, --vbl, --vbs: the three letter sizes, --vbw: the width of the letters (fit-words.js) */
-html{--vbw:62;--vbx:50;--vbl:42;--vbs:31}
+html{--vbw:62;--vbx:54;--vbl:46;--vbs:36}
 /* one lettering for caps and keys, so a word looks the same in both places */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage :is(.vq .w u,.vopts .vw){font-family:var(--f-wide);font-weight:900;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:stretch!important;gap:4px;position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
 .vq.veq .vp{display:grid!important;grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr));flex:1 1 0;width:100%;min-width:0;min-height:0;gap:0 var(--lg)!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{box-sizing:border-box;min-width:0;min-height:0;border:0!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;padding:var(--wt) var(--wp) 0;background:var(--type-bg)!important;box-shadow:var(--type-sh)!important;color:var(--type-ink)!important;text-shadow:none!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl){margin-bottom:-5px;padding-bottom:5px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl){margin-bottom:-5px;padding-block:0 5px}/* no link lies on it: its ? stands in the middle */
+.vq .w.q.wlcalm{--q-now:rgba(128,128,140,.45);--lime:rgba(150,150,150,.4)}/* while your wrong word tries it */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:46px!important;font-variation-settings:"wdth" 118!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
 html[data-scr="game"] .qbox .veq b.eq{flex:none;align-self:center;translate:0 -2px;font:700 21px/22px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--q-soft)}
 /* the cap flies in from its key, over the edge of the display */
 html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq){overflow:visible;z-index:1}
+html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq .w.q.rvl){z-index:8}/* over the red key too */
 /* ---- the link: across the gap between the two caps, a pin in each. --lk: its size, --lg: the gap, --ly: its pins from the top of the caps, --wt: where the room for the word begins, --wp: the least room beside a word ---- */
-.vq.veq{--lk:1.6;--lg:10px;--ly:29px;--wt:14px;--wp:12px}
+.vq.veq{--lk:1.6;--lg:10px;--ly:29px;--wt:40px;--wp:8px}
 .vq .vp{position:relative}
 .wlk{position:absolute;z-index:3;left:50%;margin-left:calc(-25px*var(--lk));top:var(--ly);width:0;height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:1/2}
 .wlk>i{position:absolute;left:-13px;top:-13px;width:76px;height:26px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transform:scale(var(--lk))}
@@ -43,7 +45,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.wlno{grid-are
 /* keys that are out of play: the same solid keys, paler; you learn from their words too */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.vopts:not(.odd).lock>button:not(.ok,.no,.rvl){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink)!important;opacity:var(--idle,.6)!important;transition-duration:.08s!important}html[data-skin="greek"] .vopts{--idle:.78}
 html[data-theme="dark"] .stage>.vopts:not(.odd) .vw::before{--plug:#0A0A0C;box-shadow:inset 0 3px 3px #000,0 1.5px 0 rgba(255,255,255,.22)}
-html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 13px}
+html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 8px}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 36px}.stage>.vopts:not(.odd)>button>.k{left:auto!important;right:12px}}
 /* right: the pins turn green (the plates close up: word-name.css) */
 .vp.up .wlk>i::before,.vp.up .wlk>i::after{background:#2FD07F!important}.vp.up .wlk>i::before{content:"";position:absolute;left:7.800px;top:7.800px;width:10.400px;height:10.400px;border-radius:50%}
@@ -61,7 +63,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:2px;padding:
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:13px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:64px}
 html{--vbx:34;--vbl:30;--vbs:25}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:38px!important}
 .vq.veq{--lk:1.2;--ly:19px;--wt:26px;--hs:10px}.stage>.vopts{--hx:10px;--hy:9px;--hs:8px}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}

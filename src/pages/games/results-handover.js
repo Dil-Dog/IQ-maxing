@@ -11,7 +11,9 @@ const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
-  setTimeout(() => {
+  let gone = false;
+  const go = () => {
+    if (gone) return; gone = true; stage.removeEventListener("click", tap, true);
     if (!stage.isConnected) return; // the player has left
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
     old.style.cssText = stage.style.cssText + `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -39,7 +41,9 @@ function handOver(stage, show) {
       const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
       end.finished.then(off, off);
     }));
-  }, stay);
+  }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); go(); } };
+  if (board.tapOn) stage.addEventListener("click", tap, true); // Word Logic: a tap goes on (tapOn = after how many ms)
+  setTimeout(go, stay);
   return true;
 }
 // the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands

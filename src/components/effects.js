@@ -56,9 +56,9 @@ const FX = {
     }
   },
   // slide an element in from where another element sits
-  flyFrom(el, fromEl, d = 380) {
+  flyFrom(el, fromEl, d = 380, o = 0.6) {
     if (!el || !fromEl || !this.ok()) return; const a = fromEl.getBoundingClientRect(), b = el.getBoundingClientRect();
-    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
+    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: o }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
   }
 };
 

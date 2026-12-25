@@ -21,7 +21,7 @@ G({
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
-    const names = []; // of every question: the name of its link, and if you found it
+    const names = []; // of every question: the name of its link if you found it, else what you missed (the pair or the word); and if you found it
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
@@ -51,7 +51,7 @@ G({
       if (locked || turn.fresh() || i < 0 || i >= opts.length) return; locked = true;
       const was = tier, b = vo.children[i], ok = opts[i] === cur.ans, name = odd ? wlGroup(cur.why + ".", cur.tag) : cur.name, good = vo.children[opts.indexOf(cur.ans)];
       b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
-      names.push([name, ok]); if (!odd) vo.classList.add("lock");
+      names.push([ok ? name : odd ? cur.ans : `${cur.q[2]} : ${cur.ans}`, ok]); if (!odd) vo.classList.add("lock");
       if (ok) {
         right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -59,7 +59,7 @@ G({
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
       if (odd) wlStrap(vo, good, ok ? null : b, name);
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, name); };
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210, 1 /* solid: it passes over the other keys */); wlLatch(vq, ok, ctx.t, name); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);

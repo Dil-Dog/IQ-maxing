@@ -22,6 +22,8 @@ html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button
 .wsl.r{left:calc(100% - 32px)}
 /* its second pin is drawn dark in the picture: it is filled here */
 .wsl::after{content:"";position:absolute;left:76.050%;top:30%;width:13.700%;height:40%;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wsl::after{background:#F6DDB0}
+/* the light that runs down the four when you found the odd one */
+.wlglow{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2FBF7A;opacity:0;pointer-events:none}html[data-skin="greek"] .wlglow{background:#6CBF4E}
 /* the closed strap */
 .wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
 @media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}

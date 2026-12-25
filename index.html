@@ -2930,6 +2930,12 @@ const ModeKey = {
   place() { const b = $(".mlab"), w = $(".gwrap"); if (b && w) w.style.setProperty("--mkw", b.offsetWidth ? b.offsetWidth + 12 + "px" : "0px"); const l = $("#stage>.status"); if (l) LiveLine.room(l); }
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".mkpick")) { ModeKey.close(); $(".mlab").focus(); } });
+// the best a game's live number can pass while you play: only where that number is what counts in the end (in a memory game it is the length you are trying)
+const liveBest = (g, st) => st && g.dir === "hi" && g.cat !== "memory" && g.id !== "mate" ? st.best : 0;
+// "Best 17 pts" turns green while your number is higher (live-line.css)
+function bestPassed(line, best) {
+  const n = $(".rdn", line), v = n ? parseFloat(n.textContent.replace("−", "-")) : NaN; if (!isNaN(v)) $(".gwrap").classList.toggle("bstpast", v > best);
+}
 function raceBar(stage, g, st) {
   const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo", own = time && g.cat === "logic", MARK = 0.86; // where the mark stands: under the words "Best 42 pts"
   if (!(best > 0) || !line || g.id === "mate" || (time ? !line.dataset.clock : !$(":scope>.timerbar", stage))) return null;
@@ -2991,10 +2997,10 @@ const LiveLine = {
     }
     line.style.setProperty("--rdx", (c && c.offsetWidth ? c.offsetWidth + 10 : 0) + keyW + "px");
   },
-  // a new round. race = the mark for your best on the bar, told whenever the line changes
-  watch(stage, race) {
-    const w = $(".gwrap"); w.classList.remove("bst0", "bst1");
-    stage._line = l => { this.tidy(l); if (race) race(l); };
+  // a new round. race = the mark for your best on the bar, told whenever the line changes; best = the best this number can pass (race-bar.js), or 0
+  watch(stage, race, best) {
+    const w = $(".gwrap"); w.classList.remove("bst0", "bst1", "bstpast");
+    stage._line = l => { this.tidy(l); if (race) race(l); if (best > 0) bestPassed(l, best); };
     const go = () => { const l = $(":scope>.status", stage); if (l) stage._line(l); }; go();
     if (stage._live) return; stage._live = 1; new MutationObserver(go).observe(stage, { childList: true, subtree: true });
   }
@@ -10923,25 +10929,23 @@ G({
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0 /* in a row */, slips = 0 /* in all */;
-    // the number you want, and left of it "Find" or, for a moment, what a wrong tap says. Under it the deck: every number is a
+    // the number you want, and left of it "Find". Under it the deck: every number is a
     // key (its cap is drawn by CSS from data-n); the button's own text is for screen readers
     stage.innerHTML = `<div class="status" id="hs"></div>
-<div class="hcount"><span class="hfind"><small>Find</small><span class="hnot" aria-hidden="true"></span></span><b></b></div>
+<div class="hcount"><span class="hfind"><small>Find</small></span><b></b></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
-    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], bad = $(".hnot", stage), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
+    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
     // Cinzel, the Greek figures, has capitals only: there the unit is a letter it lacks, so a small one of the next font is drawn
     const unit = "\u2009" + (document.documentElement.dataset.skin === "greek" ? "\u0455" : "s");
     const say = () => { hs.dataset.clock = secs() + unit; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
     // a class that plays an animation once: taken off, and put on again even when it was still there
     const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
-    const calm = () => { clearTimeout(bad._t); bad.classList.remove("on"); };
     // found: the next number stands there at once, so a quick player never reads an old one; only the key itself is green
     const roll = () => {
-      calm(); if (next > 25) return; big.textContent = next;
+      if (next > 25) return; big.textContent = next;
       if (next > 1) FX.solo(big, [{ opacity: .7, transform: "scale(1.05)" }, { opacity: 1, transform: "none" }], { duration: 130 });
     };
-    const not = v => { // the wrong key: the number to find flickers, it does not change
-      bad.textContent = "Not " + v; bad.classList.add("on"); clearTimeout(bad._t); bad._t = ctx.t(calm, 900);
+    const not = () => { // the wrong key: the number to find flickers, it does not change
       FX.solo(big, [[1, 0], [.45, -5], [1, 4], [.6, -2], [1, 0]].map(([o, x]) => ({ opacity: o, transform: `translateX(${x}px)` })), { duration: 300 });
     };
     // the end: the number runs up through the seconds and stops at your time
@@ -10954,7 +10958,7 @@ G({
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
       if (v !== next) { // it stays up
         wrong++; slips++; SFX.p("schulte.no"); play(b, "bad", 620);
-        not(v);
+        not();
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
@@ -11534,9 +11538,9 @@ const FX = {
     }
   },
   // slide an element in from where another element sits
-  flyFrom(el, fromEl, d = 380) {
+  flyFrom(el, fromEl, d = 380, o = 0.6) {
     if (!el || !fromEl || !this.ok()) return; const a = fromEl.getBoundingClientRect(), b = el.getBoundingClientRect();
-    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
+    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: o }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
   }
 };
 
@@ -11697,14 +11701,14 @@ function wlLatch(vq, ok, t, name) {
   const up = () => { link.parentNode.classList.add(ok ? "up" : "tied"); vq.classList.add("shut"); wlName(vq.querySelector(".wband"), name, ok, "scaleY(.3)"); }; if (FX.ok()) t(up, 270); else up(); // the plates clap together on the name
 }
 // a wrong word: its key keeps its place and turns red at once, while the word tries the socket: it comes up out of it, the link slides but stops short of the pin and falls back, and the word drops away.
-// It never leaves the socket's own column, so it covers no other answer. then() brings the right one
+// It never leaves the socket's own column, so it covers no other answer. The empty socket is calm meanwhile (wlcalm): nothing is asked of you. then() brings the right one
 function wlMiss(vq, key, word, t, then) {
   if (!FX.ok()) return then();
   const socket = vq.querySelector(".w.q"), cap = document.createElement("span"), ask = socket.querySelector("u"); cap.className = "w wlno"; cap.innerHTML = `<u>${word}</u><b class="wlx">${QMARK.no}</b>`; cap.firstElementChild.style.cssText = key.querySelector(".vw").style.cssText;
-  socket.before(cap); ask.style.visibility = "hidden"; keyDrop(key);
+  socket.before(cap); socket.classList.add("wlcalm"); ask.style.visibility = "hidden"; keyDrop(key);
   FX.a(cap, [{ transform: "translateY(12px) scale(.96)", opacity: 0, easing: "cubic-bezier(.3,.9,.5,1)" }, { transform: "none", opacity: 1, offset: .22 }, { transform: "none", opacity: 1, offset: .74 }, { transform: "translateY(-3px) rotate(2deg)", opacity: 1, offset: .82, easing: "cubic-bezier(.5,0,.8,.7)" }, { transform: "translateY(16px) rotate(4deg)", opacity: 0 }], { duration: 460, fill: "forwards" });
   FX.a(vq.querySelector(".wlk.open>i"), [{ transform: wlSlide(0), easing: "ease-out" }, { transform: wlSlide(.6), offset: .45 }, { transform: wlSlide(.54), offset: .58, easing: "ease-in" }, { transform: wlSlide(0) }], { duration: 330, delay: 60 });
-  t(() => { cap.remove(); ask.style.visibility = ""; then(); }, 460);
+  t(() => { cap.remove(); socket.classList.remove("wlcalm"); ask.style.visibility = ""; then(); }, 460);
 }
 // the reason on the wrong key is as large as fits on its one line, never under 13px
 function wlTag(key) {
@@ -11737,6 +11741,8 @@ function wlStrap(vo, oddKey, badKey, group) {
     const y = y0 + k * (h + gap) - key.offsetTop; key.style.transform = `translateY(${y}px)`;
     FX.a(key, [{ transform: "none" }, { transform: `translateY(${y}px)` }], { duration: 210, delay: wait + 30, easing: "cubic-bezier(.5,0,.25,1.12)", fill: "backwards" });
   });
+  // right: a green light runs down the four that belong, while the strap closes on them
+  if (!badKey && FX.ok()) four.forEach((key, k) => { const i = document.createElement("i"); i.className = "wlglow"; key.append(i); FX.a(i, [{ opacity: 0 }, { opacity: .85, offset: .35 }, { opacity: 0 }], { duration: 300, delay: wait + 60 + k * 70, fill: "backwards" }).finished.then(() => i.remove(), () => i.remove()); });
   // your wrong pick: tugged at, but the links hold it
   if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
   const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translateY(${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
@@ -11773,10 +11779,11 @@ function wlWall(stage, names) {
   [...stage.children].forEach(e => { if (!e.matches(".status,.rlamps")) FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).finished.then(() => e.style.visibility = "hidden", () => {}); });
   stage.append(box);
   const bars = [...box.children], b = bars.map(x => x.firstChild), size = parseFloat(getComputedStyle(b[0]).fontSize), wide = Math.max(...b.map(x => x.offsetWidth)), room = bars[0].clientWidth - 84;
-  if (wide > room) box.style.setProperty("--we", Math.max(13, size * room / wide) + "px"); // one size for all twelve
+  if (wide > room) box.style.setProperty("--we", Math.max(15, size * room / wide) + "px"); // one size for all twelve; only a very long pair is set smaller by itself
+  b.forEach(x => { if (x.offsetWidth > room + 50) x.style.fontSize = Math.max(13, 15 * (room + 50) / x.offsetWidth) + "px"; });
   // they fall on to the stack from below up, the last one on top
   bars.forEach((x, k) => FX.a(x, [{ transform: "translateY(-34px)", opacity: 0, easing: "ease-in" }, { transform: "translateY(2px)", opacity: 1, offset: .8 }, { transform: "none", opacity: 1 }], { duration: 190, delay: 90 + (bars.length - 1 - k) * 38, fill: "backwards" }));
-  box.lookBack = () => 1750; // ms, read by results-handover.js
+  box.lookBack = () => 3100; box.tapOn = 700; // ms, read by results-handover.js: all twelve lie there after 0.7 s, then 2.4 s to read them
 }
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
@@ -11792,7 +11799,7 @@ G({
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
-    const names = []; // of every question: the name of its link, and if you found it
+    const names = []; // of every question: the name of its link if you found it, else what you missed (the pair or the word); and if you found it
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
@@ -11822,7 +11829,7 @@ G({
       if (locked || turn.fresh() || i < 0 || i >= opts.length) return; locked = true;
       const was = tier, b = vo.children[i], ok = opts[i] === cur.ans, name = odd ? wlGroup(cur.why + ".", cur.tag) : cur.name, good = vo.children[opts.indexOf(cur.ans)];
       b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
-      names.push([name, ok]); if (!odd) vo.classList.add("lock");
+      names.push([ok ? name : odd ? cur.ans : `${cur.q[2]} : ${cur.ans}`, ok]); if (!odd) vo.classList.add("lock");
       if (ok) {
         right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -11830,7 +11837,7 @@ G({
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
       if (odd) wlStrap(vo, good, ok ? null : b, name);
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, name); };
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210, 1 /* solid: it passes over the other keys */); wlLatch(vq, ok, ctx.t, name); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
@@ -12666,7 +12673,9 @@ const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
-  setTimeout(() => {
+  let gone = false;
+  const go = () => {
+    if (gone) return; gone = true; stage.removeEventListener("click", tap, true);
     if (!stage.isConnected) return; // the player has left
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
     old.style.cssText = stage.style.cssText + `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
@@ -12694,7 +12703,9 @@ function handOver(stage, show) {
       const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
       end.finished.then(off, off);
     }));
-  }, stay);
+  }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); go(); } };
+  if (board.tapOn) stage.addEventListener("click", tap, true); // Word Logic: a tap goes on (tapOn = after how many ms)
+  setTimeout(go, stay);
   return true;
 }
 // the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands
@@ -12842,7 +12853,7 @@ const App = {
         if (reduced) show(); else if (!handOver(stage, show)) { stage.classList.add("out"); setTimeout(show, 300); } // a finished board goes into the results (pages/games/results-handover.js)
       },
     };
-    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]));
+    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]), liveBest(g, S().stats[key]));
   }
 };
 
@@ -20377,17 +20388,14 @@ html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradi
 .hfind{position:relative}.hfind>small{font:800 24px/1 var(--f-body);color:var(--hl-word)}
 .hcount>b{display:flex;align-items:center;gap:8px;font:900 var(--hn)/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--hl-now);text-shadow:0 0 22px var(--hl-glow)}
 .hcount>b small{font:800 20px/1 var(--f-body);letter-spacing:0;text-shadow:none}
-/* the wrong key, said beside the number in the place of "Find" */
-.hnot{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:800 22px/1 var(--f-body);color:var(--hl-word);white-space:nowrap;visibility:hidden}
-.hnot.on{visibility:visible}.hfind:has(>.hnot.on)>small{visibility:hidden}
-.hnot::before{content:"";width:26px;height:26px;background:var(--bdg-no) 50%/contain no-repeat}
 /* the end: the time */
 .hcount.all{--hn:clamp(56px,9.8dvh,84px);--hl-now:#FFF;--hl-glow:rgba(255,255,255,.35)}.hcount.all.long{--hn:56px}
-.hcount.all .hnot{display:none}.hcount.all{justify-content:space-between}
+.hcount.all{justify-content:space-between}
+html[data-scr="game"] .stage:has(>.hcount.all)>.status::before{visibility:hidden}
 /* the clock on the live line has a unit and two digits before its point: it gets their room from the start, so nothing beside it moves */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:84px!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:64px!important}}
 @media (max-width:699px){.hcount{margin:0 -4px calc(-1*var(--sg,12px))}}
-@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}.hnot::before{width:24px;height:24px}}
+@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}}
 @media (min-width:700px){.hcount{align-self:center;width:min(100%,420px);margin:0 auto calc(-1*var(--sg,14px))}}
 /* a low phone: the back key stands right over the bar, so the tick for your best hangs under the bar instead of running into the key */
 @media (max-width:699px) and (max-height:740px){.stage:has(>.hcount)>.racebar s{top:0}.stage:has(>.hcount)>.racebar u::after{height:8px}}
@@ -20641,19 +20649,21 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:15px 10px;
 /* the question is as large as the reason that takes its place */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .ttray>.say.say:not(.ok,.no)>span{font:600 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em}
 /* --vbx, --vbl, --vbs: the three letter sizes, --vbw: the width of the letters (fit-words.js) */
-html{--vbw:62;--vbx:50;--vbl:42;--vbs:31}
+html{--vbw:62;--vbx:54;--vbl:46;--vbs:36}
 /* one lettering for caps and keys, so a word looks the same in both places */html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage u:where(.vq .w u):not(.zz):not(.zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .vw:where(.vopts .vw):not(.zz):not(zz){font-family:var(--f-wide);font-weight:900;line-height:1.1;letter-spacing:-.005em;text-transform:uppercase}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:stretch!important;gap:4px;position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:6px 0 0;border:0!important;background:none!important;box-shadow:none!important}
 .vq.veq .vp{display:grid!important;grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr));flex:1 1 0;width:100%;min-width:0;min-height:0;gap:0 var(--lg)!important;align-items:stretch!important;padding-bottom:6px;box-sizing:border-box}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{box-sizing:border-box;min-width:0;min-height:0;border:0!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;padding:var(--wt) var(--wp) 0;background:var(--type-bg)!important;box-shadow:var(--type-sh)!important;color:var(--type-ink)!important;text-shadow:none!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl){margin-bottom:-5px;padding-bottom:5px}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q{background:var(--hole-bg)!important;box-shadow:inset 0 0 0 3px var(--q-now),var(--hole-sh)!important;color:var(--q-now)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl){margin-bottom:-5px;padding-block:0 5px}/* no link lies on it: its ? stands in the middle */
+.vq .w.q.wlcalm{--q-now:rgba(128,128,140,.45);--lime:rgba(150,150,150,.4)}/* while your wrong word tries it */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:46px!important;font-variation-settings:"wdth" 118!important}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
 html[data-scr="game"] .qbox .veq b.eq{flex:none;align-self:center;translate:0 -2px;font:700 21px/22px var(--f-body);letter-spacing:0!important;text-transform:none;color:var(--q-soft)}
 /* the cap flies in from its key, over the edge of the display */
 html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq){overflow:visible;z-index:1}
+html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq .w.q.rvl){z-index:8}/* over the red key too */
 /* ---- the link: across the gap between the two caps, a pin in each. --lk: its size, --lg: the gap, --ly: its pins from the top of the caps, --wt: where the room for the word begins, --wp: the least room beside a word ---- */
-.vq.veq{--lk:1.6;--lg:10px;--ly:29px;--wt:14px;--wp:12px}
+.vq.veq{--lk:1.6;--lg:10px;--ly:29px;--wt:40px;--wp:8px}
 .vq .vp{position:relative}
 .wlk{position:absolute;z-index:3;left:50%;margin-left:calc(-25px*var(--lk));top:var(--ly);width:0;height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:1/2}
 .wlk>i{position:absolute;left:-13px;top:-13px;width:76px;height:26px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transform:scale(var(--lk))}
@@ -20670,7 +20680,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.wlno{grid-are
 /* keys that are out of play: the same solid keys, paler; you learn from their words too */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.vopts:not(.odd).lock>button:not(.ok,.no,.rvl){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important;color:var(--ink)!important;opacity:var(--idle,.6)!important;transition-duration:.08s!important}html[data-skin="greek"] .vopts{--idle:.78}
 html[data-theme="dark"] .stage>.vopts:not(.odd) .vw::before{--plug:#0A0A0C;box-shadow:inset 0 3px 3px #000,0 1.5px 0 rgba(255,255,255,.22)}
-html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 13px}
+html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 8px}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 36px}.stage>.vopts:not(.odd)>button>.k{left:auto!important;right:12px}}
 /* right: the pins turn green (the plates close up: word-name.css) */
 .vp.up .wlk>i::before,.vp.up .wlk>i::after{background:#2FD07F!important}.vp.up .wlk>i::before{content:"";position:absolute;left:7.800px;top:7.800px;width:10.400px;height:10.400px;border-radius:50%}
@@ -20687,7 +20697,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:2px;padding:
 @media (max-width:699px) and (max-height:620px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:13px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:64px}
 html{--vbx:34;--vbl:30;--vbs:25}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:38px!important}
 .vq.veq{--lk:1.2;--ly:19px;--wt:26px;--hs:10px}.stage>.vopts{--hx:10px;--hy:9px;--hs:8px}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
@@ -20706,11 +20716,11 @@ html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):n
 .wlx{position:absolute;right:-4px;top:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ak-no);box-shadow:0 0 0 2px #FFF}
 .wlx>svg{width:15px;height:15px;fill:none;stroke:#FFF!important;stroke-width:4;stroke-linecap:round}
 html[data-scr="game"] .qbox.ttray .vq .w>.rtag.okt{position:absolute;left:4px;right:4px;width:auto;margin:0;padding:0;transform:none;bottom:4px;height:calc(var(--ak-pl) - 4px);border-radius:0 0 8px 8px;background:var(--ak-ok);color:var(--ak-ink);font:700 clamp(13px,var(--ak-pl) - 15px,16px)/calc(var(--ak-pl) - 4px) var(--f-body);letter-spacing:-.01em;text-align:center;text-transform:none;text-shadow:none;animation:akup .2s .1s backwards}
-html .qbox .vq .w:has(>.rtag)>u{translate:0 -2px}@media (max-width:699px) and (max-height:740px){html .qbox .vq .w:has(>.rtag)>u{translate:0 calc(var(--ak-pl)*-.36);scale:.86}}
+html .qbox .vq .w:has(>.rtag)>u{translate:0 -2px}@media (max-width:699px){html .qbox .vq .w:has(>.rtag)>u{translate:0 calc(var(--ak-pl)*-.36);scale:.86}}
 html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--ak-pl:27px}}@media (max-height:620px){html .stage .ttray{--ak-pl:22px}}
 .wname::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-6px;border:solid #FFF;border-width:3px 3px 0 0;border-radius:1px;rotate:45deg;opacity:.85;animation:wlgo .25s .8s ease-out backwards}.wname.won::after{content:none} /* only after a miss, where the reason stays long enough to be worth a tap */
-/* after a miss: first the bar and what is wrong on the key, then the sentence, quieter */
-html .stage .ttray>.say.no{animation:wlwhy .25s .85s ease-out backwards}html .stage .ttray>.say.no>.ans-why{font-weight:500}@keyframes wlwhy{from{opacity:0}}
+/* after a miss: the sentence comes with the red word, quieter than the question */
+html .stage .ttray>.say.no{animation:wlwhy .2s .06s ease-out backwards}html .stage .ttray>.say.no>.ans-why{font-weight:500}@keyframes wlwhy{from{opacity:0}}
 @keyframes wlgo{from{opacity:0;translate:-8px 0}}
 .status .wllv{margin-left:10px;color:var(--wy-ok);font:700 14px/20px var(--f-body);white-space:nowrap}
 html[data-theme="dark"] .status .wllv{color:#4AD494}
@@ -20729,6 +20739,7 @@ html[data-scr="game"] .qbox .veq .wband>b.eq{translate:0 -1px}
 .vq .vp,.vq .vp>.w{transition:transform .17s cubic-bezier(.3,.8,.4,1.3)}
 .vq.shut .vp:first-child{transform:translateY(8px)}.vq.shut .vp:last-child{transform:translateY(-3px)}
 html[data-scr="game"] .qbox .vq.shut .vp>.w:first-child{transform:translateX(4px)}html[data-scr="game"] .qbox .vq.shut .vp>.w:last-child{transform:translateX(-4px)}
+@media (max-width:699px) and (min-height:741px){html .ttray:not(.wlodd){--sg:42px}}
 @media (max-width:699px) and (max-height:740px){html .ttray{--sg:40px}}
 @media (max-width:699px) and (max-height:620px){html .ttray{--sg:28px}.wband{margin-top:2px}.vq.shut .vp:first-child{transform:translateY(5px)}}
 @media (min-width:700px){html .ttray{--sg:46px}}
@@ -20744,6 +20755,8 @@ html[data-scr="game"] .qbox .vq.shut .vp>.w:first-child{transform:translateX(4px
 .wsl.r{left:calc(100% - 32px)}
 /* its second pin is drawn dark in the picture: it is filled here */
 .wsl::after{content:"";position:absolute;left:76.050%;top:30%;width:13.700%;height:40%;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wsl::after{background:#F6DDB0}
+/* the light that runs down the four when you found the odd one */
+.wlglow{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2FBF7A;opacity:0;pointer-events:none}html[data-skin="greek"] .wlglow{background:#6CBF4E}
 /* the closed strap */
 .wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
 @media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
@@ -22546,6 +22559,7 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.c
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip+.chip{display:none}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .gwrap .gmeta:has(.chip+.chip) .chip.mtbest{display:block;margin-left:auto;font-size:13px!important;font-weight:500!important;color:var(--muted);text-transform:none!important}
 /* your best: there all the time. Left of a mode key it is a size smaller, as long as there is room (LiveLine.room()): bst1 = without its unit, bst0 = not at all */html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) .chip.chip:not(zz),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) b:where(.chip.chip b):not(.zz):not(.zz){font-size:15px!important;font-weight:500!important}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap:is(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)) .chip.chip:not(zz),html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap:is(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)) b:where(.chip.chip b):not(.zz):not(.zz){font-size:13px!important;font-variant-numeric:tabular-nums}
+/* your number is higher than your best (race-bar.js) */html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child:is(*,.chip) b,html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child:is(*,.chip) u,html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child{color:var(--good)!important;font-weight:700!important}
 .bst1 .gmeta u,.bst0 .gmeta .chip:only-child{display:none!important}
 .status .rdk{display:none}.status .cqn{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
 }
