@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the nine lamps of N-Back are round bronze shields hung on the dark slab, plain at rest and all nine alike, so nothing marks a place. Lit, the
-   shield burns green and a sun with sixteen rays shows on it. The slabs behind are plain (nback-lamps.css). Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
+   shield burns green and a sun with sixteen rays shows on it. The plates they hang on: nback-glass.css. Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
    with, then raised marble. Drawings: assets/greek/shield*.svg. Echo Grid keeps its clay tiles (play-pads.css). Listed by play.css.
 */
 html[data-skin="greek"][data-scr="game"]:not(#x){--nbsh:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest.svg}}");--nbshlit:url("data:image/svg+xml,{{svg-url assets/greek/shield-lit.svg}}");--nbrim:url("data:image/svg+xml,{{svg-url assets/greek/shield-rest-dim.svg}}")}
@@ -16,3 +16,5 @@ html[data-skin="greek"][data-scr="game"]:not(#x) .live i.ok{background:var(--gok
 html[data-skin="greek"][data-scr="game"] .met .front{background:linear-gradient(#24451D,#17290F)}
 /* the key while it can't be used */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
+/* the name stands clear of the meander band */
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage>.nbx{--pt:9px}}

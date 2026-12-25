@@ -34,5 +34,5 @@ html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
 @media (max-width:699px) and (max-height:779px){.nbdepth{--lh:25px;--d:calc(42px + min(34px,10px*var(--n)))}.nbs{padding-top:10px}.nbp{padding:10px}.nbg{gap:7px}.nbp>b{height:25px;font-size:15px;line-height:24px}}
 @media (max-width:699px) and (max-height:620px){.nbdepth{--lh:21px;--d:calc(22px + min(28px,8px*var(--n)))}.nbs{padding-top:8px}.nbp{padding:8px}.nbg{gap:6px}.nbp>b{height:21px;font-size:14px;line-height:20px}}
-@media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:520px;padding:26px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}.nbg i em{font-size:22px}
+@media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:26px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}.nbg i em{font-size:22px}
 html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
