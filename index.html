@@ -10729,10 +10729,10 @@ G({
     const greek = document.documentElement.dataset.skin === "greek", GRIPS = greek ? "" : `<i class="qmgrip"><u></u></i><i class="qmgrip r"><u></u></i>`;
     stage.innerHTML = `<div class="timerbar"><i id="mt" style="width:100%"></i></div><div class="status" id="mst"><b>0 pts</b></div><div class="plate qbox mbox ontray"><div class="say" id="mq" aria-live="polite"></div><div class="sum" id="mp">${GRIPS}</div><div class="ansl"><em>=</em><div class="aslot" id="mv"></div>${GRIPS}</div><div class="mtrail" id="mr" aria-hidden="true"></div><div class="qmskip"><button class="btn" id="mk">Skip</button></div></div><input class="ans" id="ma" inputmode="numeric" autocomplete="off" aria-label="Answer"><div class="kform keytray"><div class="kpad" id="mkp"></div></div>`;
     const mp = $("#mp", stage), ma = $("#ma", stage), combo = makeCombo($("#mst", stage), 300), mv = $("#mv", stage), mq = $("#mq", stage); keypad(ma, $("#mkp", stage)); const show = typedInto(ma, v => { if (!mWait) { if (v && lock) lock.remove(); mv.innerHTML = `<u>${v}</u><i class="car"></i>`; } });
-    // Lab: your right answer leaves the answer drum over the top, the whole drum green; it rolls off while the sum above it turns, and is gone when the next one stands. Typing takes it away at once
+    // Lab: the line you solved, whole and true ("4 + 6 = 10", or the answer alone would seem to belong to the next sum), leaves the answer drum over the top, the whole drum green; it rolls off while the sum above it turns, and is gone when the next one stands. Typing takes it away at once
     const grip = o => $$(".qmgrip>u", mv.parentNode).forEach(g => FX.a(g, [{ transform: "none" }, { transform: "none", offset: o.rest }, { transform: "translateY(-30px)" }], o));
     const turn = v => {
-      if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface ok"; lock.innerHTML = `<u>${v}</u>`; mv.parentNode.appendChild(lock);
+      if (!FX.ok()) return; if (lock) lock.remove(); lock = document.createElement("div"); lock.className = "aslot qmface ok"; lock.style.setProperty("--n", v.length); lock.innerHTML = `<u>${v}</u>`; mv.parentNode.appendChild(lock);
       const l = lock, off = () => l.remove(), rest = .5, o = { rest, duration: 290, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }; l.animate([{ transform: "none" }, { transform: "none", offset: rest }, { transform: "translateY(-101%)" }], o).finished.then(off, off);
       grip(o);
     };
@@ -10776,7 +10776,7 @@ G({
       cur = { t: `${a} ${op} ${b}`, ans, way: mathMethod(a, op, b) }; if (mq.className !== "say") sayAsk(mq, "Type the answer"); mv.classList.remove("shown"); mv.style.fontSize = ""; mp.parentNode.style.setProperty("--m", Math.max(2, `${a}`.length, `${b}`.length)); mp.style.setProperty("--dm", a > 9 || b > 9 ? .9 : 1); roll(a, op, b); ma.value = ""; show(); ma.focus();
     }
     ma.oninput = () => {
-      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(cur.ans); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
+      if (mWait) return; if (Number(ma.value) === cur.ans && ma.value !== "") { if (!greek) turn(`${cur.t} = ${cur.ans}`); else if (!trail(`${cur.t} = ${cur.ans}`)) locked(`${cur.t} = ${cur.ans}`); got += combo.hit(mv); SFX.p("math.ok", combo.n); solved++; $("#mst", stage).innerHTML = `<b>${got} ${ptsWord(got)}</b>`; make(); return; }
       if (ma.value.length >= String(cur.ans).length && !mWait) { SFX.p("math.no"); combo.miss(); mWait = true; ma.readOnly = true;
         mq.className = "say told"; mq.innerHTML = `<u class="isr">Not quite: ${cur.t} = ${cur.ans}.</u><span style="--n:${cur.way.length}">${cur.way}</span>`; mr.classList.add("off"); missed(ma.value.replace(/\D/g, ""));
         ctx.t(() => { mWait = false; ma.readOnly = false; make(); }, 750); }
@@ -20515,7 +20515,7 @@ html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
 /* the cursor stands there as long as you can type */
 .mbox .aslot .car{animation:none}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
-html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.66))}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
 /* after a miss (both looks): what you typed, small and struck through, beside the right answer */
 /* the strip says a way to the answer, as large as it goes on one line. --n: how many letters */
@@ -20549,7 +20549,7 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stag
 /* Skip: a key of the machine's own metal at the right end of the strip, beside the question it skips; the number keys have all the room below */
 .mbox>.qmskip{position:absolute;display:flex;z-index:4;top:calc(var(--sy) + (var(--voice) - var(--skh,40px))/2);right:calc(var(--sx) + 10px)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn{position:relative;width:74px;height:var(--skh,40px);min-height:0!important;margin:0;padding:0;border:0;border-radius:9px!important;background:var(--sk-bg)!important;box-shadow:var(--sk-sh)!important;color:var(--sk-ink,#FFF)!important;text-shadow:none!important;font:700 16px/1 var(--f-body);letter-spacing:0}
-html{--sk-bg:linear-gradient(#62626D,#4F4F5A);--sk-sh:inset 0 1.5px 0 rgba(255,255,255,.36),0 3px 0 #17171B}html[data-skin="greek"]{--sk-bg:linear-gradient(#5E3A1C,#5E3A1C);--sk-sh:inset 0 2px 0 #8A6038,0 3px 0 #2B1A0C;--sk-ink:#FBF1DE}
+html{--sk-bg:linear-gradient(#62626D,#4F4F5A);--sk-sh:inset 0 1.5px 0 rgba(255,255,255,.36),0 3px 0 #17171B}html[data-skin="greek"] .mbox>.qmskip{--sk-bg:var(--tool-bg);--sk-sh:var(--tool-sh);--sk-ink:var(--key-ink)}/* Greek: the pale clay of the other tools */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn:active{transform:translateY(2px)!important}
 /* the keys are pale from the wrong answer to the next sum */
 html .stage:has(>.mbox>.say.told) .kform .kpad{opacity:var(--pad-off)}

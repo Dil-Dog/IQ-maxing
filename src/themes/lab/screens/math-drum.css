@@ -2,7 +2,7 @@
    Quick Math in the Lab look: two drums, one over the other, wider than the machine (math-machine.css), so that their ribbed wheels stick out on both sides.
    The upper one has three rings: number, sign, number; the lower one "=" and the ring that takes what you type. A right answer turns both on
    (roll() and turn() in pages/games/quick-math.js). Light falls on them from above, so they are darker where they turn away.
-   .mpast: the sum that is leaving; .qmface: the right answer that is leaving, green. .qmine: your wrong one. In Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
+   .mpast: the sum that is leaving; .qmface: the solved line that is leaving, whole ("4 + 6 = 10") and green. .qmine: your wrong one. In Greek the same sum is cut in wax (themes/greek/play-wax.css). Listed by machine-body.css.
 */
 /* --m: digits in the longer number; three must fit their ring. --dm: two digits are a tenth smaller, so they have air on both sides */
 .qbox.mbox>.sum{overflow:hidden;font-size:calc(min(var(--s),(min(100vw,520px) - 134px)/2/(var(--m,2)*.76))*var(--dm,1))}
@@ -30,7 +30,7 @@ html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
 /* the cursor stands there as long as you can type */
 .mbox .aslot .car{animation:none}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
-html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;inset:auto;padding:0;font-size:min(calc(var(--s)*1.16),104px)}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.52))}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
 /* after a miss (both looks): what you typed, small and struck through, beside the right answer */
 /* the strip says a way to the answer, as large as it goes on one line. --n: how many letters */

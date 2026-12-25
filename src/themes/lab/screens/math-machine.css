@@ -19,7 +19,7 @@ html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]):not(#m) .stag
 /* Skip: a key of the machine's own metal at the right end of the strip, beside the question it skips; the number keys have all the room below */
 .mbox>.qmskip{position:absolute;display:flex;z-index:4;top:calc(var(--sy) + (var(--voice) - var(--skh,40px))/2);right:calc(var(--sx) + 10px)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn{position:relative;width:74px;height:var(--skh,40px);min-height:0!important;margin:0;padding:0;border:0;border-radius:9px!important;background:var(--sk-bg)!important;box-shadow:var(--sk-sh)!important;color:var(--sk-ink,#FFF)!important;text-shadow:none!important;font:700 16px/1 var(--f-body);letter-spacing:0}
-html{--sk-bg:linear-gradient(#62626D,#4F4F5A);--sk-sh:inset 0 1.5px 0 rgba(255,255,255,.36),0 3px 0 #17171B}html[data-skin="greek"]{--sk-bg:linear-gradient(#5E3A1C,#5E3A1C);--sk-sh:inset 0 2px 0 #8A6038,0 3px 0 #2B1A0C;--sk-ink:#FBF1DE}
+html{--sk-bg:linear-gradient(#62626D,#4F4F5A);--sk-sh:inset 0 1.5px 0 rgba(255,255,255,.36),0 3px 0 #17171B}html[data-skin="greek"] .mbox>.qmskip{--sk-bg:var(--tool-bg);--sk-sh:var(--tool-sh);--sk-ink:var(--key-ink)}/* Greek: the pale clay of the other tools */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .mbox>.qmskip>.btn:active{transform:translateY(2px)!important}
 /* the keys are pale from the wrong answer to the next sum */
 html .stage:has(>.mbox>.say.told) .kform .kpad{opacity:var(--pad-off)}
