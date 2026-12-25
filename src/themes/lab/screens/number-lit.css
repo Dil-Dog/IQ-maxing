@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Number Hunt: the number to find, both looks. The upper part of one black panel of lamps (the lower part: number-sheet.css): "Find" and the number, very big, glowing in the color of "do this now", as one group in the middle.
+   Number Hunt: the number to find, both looks. The upper part of one black case of keys (the lower part: number-sheet.css): "Find" and the number, very big, glowing in the color of "do this now", as one group in the middle.
    Found: the next one stands there at once. A wrong key: it flickers, and at the right edge, where the place is always kept free, stands a cross and "Not 20" (.hnot). At the end it runs up to your time, in white.
    --hn: the size of the number; --hl-*: its colors; Greek's are in themes/greek/play-sheet.css. Listed by number-rail.css.
 */

@@ -1,42 +1,39 @@
 /* ABOUT THIS FILE
-   Number Hunt: the lower part of one black panel, with 25 lamps in it, both looks. Every number still to find is a lit key: they are what you search, and by far the brightest thing on the screen.
-   The number you find flares green and goes out (hs-out); dark glass stays, hardly to be told from the panel. A wrong key turns red, with a cross, and flickers.
-   At the end all lamps come on green, in one wave from the last key outward (hs-on).
-   button = the dark glass; button::before = the light in it (--tk-*) with its number. Both looks; Greek's colors: themes/greek/play-sheet.css. The number to find: number-lit.css. Listed by number-rail.css.
+   Number Hunt: the lower part of the case, with 25 push keys in it, both looks. Every number still to find is a raised white key with a side you can see; a found one turns green, goes down and stays down,
+   dark and flush with the case (hs-down). A wrong one turns red, with a cross in its corner. At the end all of them come up again, green, in one wave from the last key outward (hs-up).
+   button = the hole; button::before = the cap (its colors: --kc-*; --kh: how high it stands) with its number. Greek's colors: themes/greek/play-sheet.css. Listed by number-rail.css.
 */
-.hsheet{--sh-bg:linear-gradient(#141418,#101013);--sh-sh:0 5px 0 #34343C,0 6px 0 #0B0B0D,0 16px 18px -4px rgba(23,23,40,.4);--sh-glass:#1C1C21;--sh-rim:inset 0 0 0 1px #26262C;
---tk-face:radial-gradient(120% 90% at 50% 34%,#FFF 42%,#E3E5F0);--tk-ink:#121216;--tk-glow:inset 0 0 0 1px #FFF,0 0 9px rgba(226,230,255,.3);--tk-ok:radial-gradient(120% 90% at 50% 34%,#22B26D,#128A50);--tk-okg:inset 0 0 0 1px rgba(255,255,255,.4),0 0 24px 2px rgba(48,214,130,.75);--tk-end:inset 0 0 0 1px rgba(255,255,255,.28),0 0 10px rgba(48,214,130,.4);--sg0:7px;
-box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:var(--sg0);padding:8px 11px 12px;border-radius:0 0 16px 16px;background:var(--sh-bg);box-shadow:var(--sh-sh)}
-html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--sh-bg:linear-gradient(#1B1B20,#17171B);--sh-sh:0 5px 0 #36363F,0 6px 0 #000;--sh-glass:#232329;--sh-rim:inset 0 0 0 1px #2D2D34;--tk-face:linear-gradient(#646471,#545460);--tk-ink:#FFF;--tk-glow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.1)}
-.hsheet button{all:unset;box-sizing:border-box;position:relative;min-width:0;min-height:0;cursor:pointer;border-radius:9px;background:var(--sh-glass);box-shadow:var(--sh-rim);touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-font:800 min(39px,10vw)/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}
+.hsheet{--kc-face:linear-gradient(#FFF,#F1F1F6);--kc-side:#A2A2B0;--kc-hi:#FFF;--kc-ink:#121216;--kc-ok:linear-gradient(#22AE6C,#148A53);--kc-oks:#0A5230;--kc-no:linear-gradient(#D92B32,#C0222A);--kc-nos:#74121A;--kc-case:linear-gradient(#141418,#101013);
+--kc-down:#19191E;--kc-rim:inset 0 2px 3px rgba(0,0,0,.7),inset 0 0 0 1px #24242A;--kc-hole:#0A0A0C;--kc-foot:0 5px 0 #34343C,0 6px 0 #0B0B0D,0 16px 18px -4px rgba(23,23,40,.4);--kh:9px;
+box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:4px 10px 12px;border-radius:0 0 16px 16px;background:var(--kc-case);box-shadow:var(--kc-foot)}
+html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--kc-face:linear-gradient(#6A6A77,#5A5A66);--kc-side:#34343D;--kc-hi:rgba(255,255,255,.6);--kc-ink:#FFF;--kc-case:linear-gradient(#1B1B20,#17171B);--kc-down:#212127;--kc-rim:inset 0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px #2B2B32;--kc-foot:0 5px 0 #36363F,0 6px 0 #000}
+.hsheet button{all:unset;box-sizing:border-box;position:relative;min-width:0;min-height:0;cursor:pointer;border-radius:10px;background:var(--kc-hole);touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+font:800 min(42px,10.7vw)/1 var(--f-wide);font-variation-settings:"wdth" 110;letter-spacing:-.02em}
 .hsheet button.done{cursor:default}.hsheet button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .hsheet button>span{position:absolute;opacity:0}
-.hsheet button::before{content:attr(data-n);content:attr(data-n)/"";position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:inherit;color:var(--tk-ink);background:var(--tk-face);box-shadow:var(--tk-glow)}
-.hsheet button:not(.done):active::before{transform:scale(.96)}
-/* found: out */
-.hsheet button.done::before{opacity:0;color:#FFF;background:var(--tk-ok);box-shadow:var(--tk-okg)}.hsheet button.done{z-index:1}
-/* the wrong one: red, with a cross in its corner */
-.hsheet button.bad::before{color:#FFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 16px rgba(255,60,60,.5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 6px) 6px/13px no-repeat,linear-gradient(#C9252C 0 0)}
+.hsheet button::before{content:attr(data-n);content:attr(data-n)/"";position:absolute;inset:0 0 var(--kh);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:9px;color:var(--kc-ink);background:var(--kc-face);box-shadow:inset 0 1.5px 0 var(--kc-hi),0 var(--kh) 0 var(--kc-side)}
+.hsheet button:not(.done):active::before{transform:translateY(4px);box-shadow:inset 0 1.5px 0 var(--kc-hi),0 calc(var(--kh) - 4px) 0 var(--kc-side)}
+/* found: down, and it stays down */
+.hsheet button.done::before{transform:translateY(calc(var(--kh)/2));top:calc(var(--kh)/-2 + 2px);bottom:calc(var(--kh)/2 + 2px);color:transparent;background:var(--kc-down);box-shadow:var(--kc-rim)}
+/* the wrong one: red, with a cross */
+.hsheet button.bad::before{color:#FFF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 6px) 6px/13px no-repeat,var(--kc-no);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--kh) 0 var(--kc-nos)}
 /* the number shown after three wrong taps */
-.hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 0 16px rgba(48,214,130,.6)}
-/* all found: all lamps on, green */
-.hsheet.full button.done::before{opacity:1;box-shadow:var(--tk-end)}
+.hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 var(--kh) 0 var(--kc-oks)}
+/* all found: all keys up, green */
+.hsheet.full button.done::before{transform:none;top:0;bottom:var(--kh);color:#FFF;background:var(--kc-ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--kh) 0 var(--kc-oks)}
 @media (max-width:699px){.hsheet{flex:1 1 0;min-height:0;align-self:stretch;margin:0 -4px -6px}}
-@media (max-width:699px) and (max-height:740px){.hsheet{--sg0:6px;padding:6px 9px 10px}.hsheet button{font-size:35px}}
-@media (max-width:699px) and (max-height:620px){.hsheet{margin-bottom:0}.hsheet button.bad::before{background-position:calc(100% - 5px) 5px,0 0;background-size:11px,auto}}
+@media (max-width:699px) and (max-height:740px){.hsheet{--kh:7px;padding:2px 9px 10px}.hsheet button{font-size:36px}}
+@media (max-width:699px) and (max-height:620px){.hsheet{--kh:5px;margin-bottom:0}.hsheet button.bad::before{background-position:calc(100% - 5px) 5px,0 0;background-size:11px,auto}}
 @media (min-width:700px){.hsheet{align-self:center;width:min(100%,420px);aspect-ratio:1;max-height:calc(100dvh - 330px);margin:0 auto}}
 @media (prefers-reduced-motion:no-preference){
-.hsheet:not(.full) button.done::before{animation:hs-out .46s linear}
-.hsheet button.bad::before{animation:hs-flick .34s linear}
-.hsheet button.want::before{animation:hs-want .8s ease-out}
-.hsheet.full button.done::before{animation:hs-on .34s calc(150ms + var(--w)*42ms) linear both}
+.hsheet:not(.full) button.done::before{animation:hs-down .36s linear}
+.hsheet button.bad::before{animation:hs-no .3s linear}
+.hsheet.full button.done::before{animation:hs-up .32s calc(150ms + var(--w)*42ms) cubic-bezier(.2,.8,.3,1.3) both}
 .hsheet.full button.done.last::before{animation:none}
 }
 /* on its way into the result (results-handover.js) the board stays as it is: moving it to another parent would play all this again */
-.hoold .hsheet.full button.done[data-n]::before{animation:none;opacity:1}
-/* in full light for a sixth of a second, a little bigger than its glass, then the wire cools: the light drops, glows on, and is gone */
-@keyframes hs-out{0%{opacity:1;transform:scale(1.06);filter:brightness(1.15)}12%{transform:scale(1.03)}36%{opacity:1;transform:none}46%{opacity:.62;filter:saturate(1)}56%{opacity:.7}100%{opacity:0;filter:brightness(.5)}}
-@keyframes hs-flick{0%{opacity:1;transform:translateX(0)}18%{opacity:.88;transform:translateX(-4px)}36%{opacity:1;transform:translateX(3px)}54%{opacity:.9;transform:translateX(-2px)}72%,100%{opacity:1;transform:none}}
-@keyframes hs-want{0%,45%{transform:scale(1.02)}100%{transform:none}}
-@keyframes hs-on{0%{opacity:0}22%{opacity:.85}34%{opacity:.4}52%{opacity:1;transform:scale(1.07);filter:brightness(1.45)}100%{opacity:1;transform:none;filter:none}}
+.hoold .hsheet.full button.done[data-n]::before{animation:none}
+/* green at once and half way down; it stays green a moment while it goes to the bottom, then its light is gone */
+@keyframes hs-down{0%{transform:translateY(-1px);color:#FFF;background:var(--kc-ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 var(--kc-oks)}25%,60%{transform:translateY(calc(var(--kh)/2));color:#FFF;background:var(--kc-ok);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);filter:none}61%{color:rgba(255,255,255,.6);filter:brightness(1.6)}100%{filter:none}}
+@keyframes hs-no{0%,100%{transform:none}20%{transform:translateX(-4px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@keyframes hs-up{0%{transform:translateY(var(--kh));color:transparent;background:var(--kc-down);box-shadow:var(--kc-rim)}25%{filter:brightness(1.35)}100%{transform:none;filter:none}}
