@@ -60,7 +60,7 @@ G({
       // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so only its own lamp in the row over the board tells it, red and large for a moment (obj.missed),
       // and its sound. No words: the new square must be remembered now, so the headline and the board stay still
       if (missedLast && NB_ASK >= 3000) SFX.p("nback.no"); ask();
-      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i); if (missedLast) obj.missed(i - 1);
+      stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares${miss ? ` · ${miss} missed` : ""}`; /* a wide window has no row of lamps: the count says it */ lamps.at(i); if (missedLast) obj.missed(i - 1);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
       obj.turn(i, seq[i]); SFX.p("nback.ping");
       ctx.t(() => obj.dark(), 500);
