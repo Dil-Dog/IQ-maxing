@@ -5,11 +5,12 @@
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
    turn(): the lowest layer leaves the block. missed(): it was the same square and nobody said so: its lamp in the row over the board is red and large for a moment; nothing at the board speaks of it, where the eye must stay with the new square.
-   end(): the round is over: the layers close, the nine windows become one dark room with a lamp for each match (nback-room.js), never a tally on the nine squares, where a mark means a place. dusk(): the dark room fades with the scene instead of going white in one step (nback-ring.js). land(): when it goes into the result
+   end(): the round is over: the layers close, the nine windows become one dark hall with a lantern for each match, whose nine panes are the nine squares (nback-room.js). dusk(): the dark room fades with the scene instead of going white in one step (nback-ring.js). land(): when it goes into the result
    dial (results-handover.js), the dial's ring of caught, missed and false alarms fills part by part (nback-ring.js). .nbspill: the light of the lamp (or of a match) on the frames round it.
    Looks: themes/lab/screens/nback-block.css. Used by n-back.js.
 */
 @include pages/games/nback-ring.js
+@include pages/games/nback-lantern.js
 @include pages/games/nback-room.js
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
@@ -52,11 +53,11 @@ const NbObj = {
         FX.a(ray, [{ transform: `translateY(${up}px) scale(.5)`, opacity: 0 }, { opacity: .9, offset: .5 }, { transform: "none", opacity: 0 }], { duration: 380, easing: "cubic-bezier(.4,0,.3,1)" }); ray.style.opacity = 0;
         ctx.t(() => { if (me !== run) return; clear(); done(); }, Math.max(0, left - 60));
       },
-      // all: the matches of the round. How long it takes, in ms. (The round is saved already: ctx has stopped its clocks)
-      end(all, fa) {
+      // all: the matches of the round, slips: the false alarms. How long it takes, in ms. (The round is saved already: ctx has stopped its clocks)
+      end(all, slips) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...row().children].forEach((e, i) => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
-        return nbRoom(front, all, fa);
+        return nbRoom(front, all, slips);
       },
       // dial: the result's ring; when: the block stands in it after so many ms
       land(dial, when) { nbRingIn(dial, when); },

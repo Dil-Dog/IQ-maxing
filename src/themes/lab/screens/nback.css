@@ -55,4 +55,5 @@ html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:60px}html.lay
 @media (min-width:700px){#nm{min-width:320px;font-size:22px}}
 @include themes/lab/screens/nback-block.css
 @include themes/lab/screens/nback-room.css
+@include themes/lab/screens/nback-lantern.css
 @include themes/lab/screens/nback-answer.css
