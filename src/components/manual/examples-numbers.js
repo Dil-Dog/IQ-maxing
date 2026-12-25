@@ -16,11 +16,11 @@ Object.assign(HOW_ART, {
   // three flaps, one after the other, then the digits typed back
   span: () => hxNote(160, 20, "One at a time") + [7, 3, 9].map((n, i) => { const x = 28 + i * 92; return `<rect x="${x - 6}" y="86" width="92" height="12" rx="3" class="hf-m"/>` + hxB(x, 44, 80, 96, n, 66, { d: 6, r: 10 }) + `<path d="M${x} 92h80" class="hcut"/>`; }).join("")
     + hxNote(160, 184, "Then type them back") + [7, 3, 9].map((n, i) => hxB(58 + i * 70, 208, 62, 74, n, 38, { k: "o" })).join("") + hxTick(258, 210),
-  // the drum says which number; the ones you found are gone from the board
+  // the panel of the game: the number to find glows over the lit keys; the ones already found are dark, and 3 has just been tapped
   schulte: () => {
     const N = [14, 7, 22, 3, 18, 9, 25, 11, 16, 5, 20, 1, 13, 24, 8, 4, 17, 6, 21, 12, 23, 10, 2, 15, 19];
-    return `<rect x="104" y="28" width="112" height="14" rx="4" class="hf-m"/><g class="hsh"><rect x="114" y="4" width="92" height="62" rx="8" class="hf-w"/><rect x="114" y="4" width="92" height="62" rx="8" class="hroll2"/></g>` + hxT(160, 35, 3, 44, "hd")
-      + hxGrid(5, 27, 84, 48, 6, (i, x, y) => { const n = N[i]; y = 84 + Math.floor(i / 5) * 45; return n < 3 ? hxR(x, y, 48, 38, "hgone") + hxT(x + 24, y + 19, n, 18, "hm") : hxB(x, y, 48, 37, n, 18, { k: n === 3 ? "l" : "w", d: 3, r: 7 }); });
+    return hxT(64, 40, "Find", 24) + hxT(160, 38, 3, 64, "hat")
+      + hxGrid(5, 27, 0, 48, 6, (i, x, y) => { const n = N[i]; y = 84 + Math.floor(i / 5) * 45; return n < 3 ? hxR(x, y, 48, 38, "hgone") : hxB(x, y, 48, 37, n, 18, { k: n === 3 ? "o" : "w", d: 3, r: 7 }); }) + hxTick(236, 88);
   },
   sudoku: () => {
     const hot = (r, c) => r === 4 || c === 4 || (Math.floor(r / 3) === 1 && Math.floor(c / 3) === 1), n = (r, c) => (r * 3 + Math.floor(r / 3) + c) % 9 + 1;
