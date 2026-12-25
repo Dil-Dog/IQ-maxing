@@ -23,3 +23,4 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold
 @keyframes sdturned{0%{transform:perspective(260px);--sdpaper:var(--wash);--sdink:var(--f0);animation-timing-function:ease-in}45%{transform:perspective(260px) rotateX(-90deg);--sdpaper:var(--wash);--sdink:var(--f0)}45.1%{transform:perspective(260px) rotateX(90deg);--sdpaper:var(--sol);--sdink:var(--f1);animation-timing-function:ease-out}100%{transform:none}}
 @keyframes sdstrip{0%{background:var(--paper);color:var(--pen)}}
 @include themes/lab/screens/sudoku-tiny.css
+@include themes/lab/screens/sudoku-end.css

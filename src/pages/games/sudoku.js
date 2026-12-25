@@ -145,9 +145,11 @@ G({
       ctx.t(() => el.remove(), 950 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); const wait = sdWait(); ctx.t(() => SFX.p("sudoku.solve"), 120 + wait); [say, sg].forEach(el => el.style.setProperty("--sdw", wait + "ms")); sdTurn(sg, sel, wait); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), (FX.ok() ? 800 : 500) + wait); }
+      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); const wait = sdWait(); ctx.t(() => SFX.p("sudoku.solve"), 120 + wait); [say, sg].forEach(el => el.style.setProperty("--sdw", wait + "ms")); sdTurn(sg, sel, wait); ss.textContent = "Solved!"; ss.className = "status good"; const cells = sdKeep(sg); sg.ownWay = (old, dial) => sdRise(old, dial, sg, cells); let gone = false; const go = e => { if (gone) return; gone = true; if (e) sg.lookBack = () => 0; ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")); if (!FX.ok()) sdStill(stage, cells); };
+      ctx.t(() => go(), (FX.ok() ? 800 : 500) + wait); ctx.t(() => stage.addEventListener("click", go, { once: true }), 350); // a tap goes on at once
+      }
     }
-    sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el && !hurry()) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
+    sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el && !done && !hurry()) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.u) { if (hist.length && !done) SFX.p("sudoku.undo"); undo(); return; }
@@ -174,3 +176,4 @@ G({
 @include pages/games/sudoku-show.js
 @include pages/games/sudoku-card.js
 @include pages/games/sudoku-lift.js
+@include pages/games/sudoku-end.js
