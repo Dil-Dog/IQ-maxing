@@ -1,11 +1,9 @@
 /* ABOUT THIS FILE
    N-Back's answer: no card lies over the square, its own lamp answers. A match: it burns again in green, a check in its glass, and its light runs over the frames. No match: it burns red with a cross ("Now"), and the lamp of then
-   comes on beside it in cold white ("2 ago"), for what was there is only shown. Until then the lamps step back: thin, dark glass, so the square of now is alone. Greek: the oil lamp's flame does the same.
+   comes on beside it in cold white ("2 ago"), for what was there is only shown. At rest the lamps are the clear glass of nback-room.css. Greek: the oil lamp's flame does the same.
    --lh: how high the lamp is in its window, --ly: its middle, --gy: from there down to the middle of its glass (or flame). Pictures: assets/nback/, assets/greek/niche-*.svg. Listed by nback.css.
 */
-html:not([data-skin="greek"]){--nbdim:url("data:image/svg+xml,{{svg-url assets/nback/bulb-rest.svg}}");--nbyes:url("data:image/svg+xml,{{svg-url assets/nback/bulb-ok.svg}}");--nbnot:url("data:image/svg+xml,{{svg-url assets/nback/bulb-no.svg}}");--nbthen:url("data:image/svg+xml,{{svg-url assets/nback/bulb-then.svg}}");
---bc:var(--nbdim) 50% 46%/auto min(62%,92px) no-repeat,linear-gradient(#0D0E13,#1B1D25)}
-html[data-theme="dark"]:not([data-skin="greek"]){--bc:var(--nbdim) 50% 46%/auto min(62%,92px) no-repeat,linear-gradient(#07080B,#13151B)}
+html:not([data-skin="greek"]){--nbyes:url("data:image/svg+xml,{{svg-url assets/nback/bulb-ok.svg}}");--nbnot:url("data:image/svg+xml,{{svg-url assets/nback/bulb-no.svg}}");--nbthen:url("data:image/svg+xml,{{svg-url assets/nback/bulb-then.svg}}")}
 html[data-skin="greek"]{--nbyes:url("data:image/svg+xml,{{svg-url assets/greek/niche-ok.svg}}");--nbnot:url("data:image/svg+xml,{{svg-url assets/greek/niche-no.svg}}");--nbthen:url("data:image/svg+xml,{{svg-url assets/greek/niche-then.svg}}")}
 /* the lamp */
 .nbs .live i{container-type:size}
