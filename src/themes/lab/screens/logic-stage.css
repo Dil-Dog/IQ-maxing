@@ -44,4 +44,4 @@ html[data-skin="greek"] :is(.sd,.trail,.trail+.lgrail){--slab:var(--board);--sla
 html[data-skin="greek"] :is(.crowns,.crowns+.lgrail){--slab:#1F2A36;--slab-lo:#0E151C}html[data-skin="greek"][data-theme="dark"] :is(.crowns,.crowns+.lgrail){--slab:#0A131D;--slab-lo:#02050A}
 html[data-skin="greek"] :is(.stage>.board,.board+.lgrail){--slab:#A39884;--slab-lo:#6E644F}html[data-skin="greek"][data-theme="dark"] :is(.stage>.board,.board+.lgrail){--slab-lo:#3A3427}
 /* the slab comes in as one piece */
-.stage-in>.lgrail{animation:boardin .75s .3s var(--ease) backwards}.stage>.board:has(+.lgrail):is(.pop,.flash-bad){animation:none}
+.stage>.board:has(+.lgrail):is(.pop,.flash-bad){animation:none}

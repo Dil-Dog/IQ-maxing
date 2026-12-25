@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Screen changes and entrance animations (tile grows into the game, board builds itself).
+   Screen changes and entrance animations (tile grows into the game; the game itself stands at once).
 */
 /* ===== motion ===== */
 :root{--ease:cubic-bezier(.16,.84,.24,1);--spring:cubic-bezier(.3,1.4,.5,1)}
@@ -53,17 +53,14 @@
 .cathead{animation:up .6s var(--ease) backwards;animation-delay:calc(.5s + var(--ci,0) * .06s)}
 .card{animation:up .55s var(--ease) backwards;animation-delay:calc(.55s + var(--i,0) * 35ms)}
 .foot{animation:fade .6s 1s backwards}
-/* game screen */
-.gbar>*{animation:up .5s var(--ease) backwards}
-.gbar>.back{animation:popin .5s .05s var(--spring) backwards}
-.gbar>h2{animation-delay:.08s}.gbar>.chip{animation-delay:.14s}.gbar>.gmeta{animation-delay:.18s}
+/* game screen: name, board and keys stand from the first frame, nothing waits for a fade; only the best score comes in softly */
+.view-in:has(>.gwrap){animation:none}
+.gbar>.gmeta{animation:fade .25s backwards}
 .howto{animation:up .5s .2s var(--ease) backwards}
 .modes{animation:up .5s .26s var(--ease) backwards}
 .mode{transition:background .2s,color .2s,border-color .2s,transform .2s var(--spring)}
 .mode:active{transform:scale(.94)}
-.stage-in>*{animation:up .55s .3s var(--ease) backwards}
-.stage-in>*:nth-child(2){animation-delay:.36s}.stage-in>*:nth-child(3){animation-delay:.42s}.stage-in>*:nth-child(4){animation-delay:.48s}.stage-in>*:nth-child(5){animation-delay:.54s}
-.stage-in>.board,.stage-in>.trail,.stage-in>.crowns,.stage-in>.sd,.stage-in>.mx{animation:boardin .75s .3s var(--ease) backwards}
+.stage-in>:is(.board,.trail,.crowns,.sd,.mx){animation:none}
 .stage.out>*{animation:out .3s var(--ease) forwards!important}
 @keyframes out{to{opacity:0;transform:translateY(16px) scale(.97)}}
 /* end of game */
@@ -88,14 +85,12 @@ body{overflow-x:clip}
 /* tap a tile or card: it grows into the game screen, and shrinks back on the way out */
 .morph{position:fixed;z-index:200;left:0;top:0;overflow:hidden;pointer-events:all;will-change:left,top,width,height}
 .morph span{position:fixed;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
-/* the game builds itself inside the opening tile */
+/* the game stands inside the opening tile */
 .ghost{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
 .ghost *{animation:none!important;transition:none!important}
 .opening body{position:relative;z-index:1}
 .opening .morph{z-index:2}
 .opening .morph span{z-index:3}
-@keyframes cellin{from{opacity:0;transform:scale(.55) translateY(8px)}to{opacity:1}}
-@keyframes drop{from{opacity:0;transform:translateY(-26px) scale(1.15)}to{opacity:1}}
 .ghost{font-family:var(--f-body);color:var(--ink);font-size:15px;line-height:1.5}
 .opening .gbar>h2{animation:fade .35s .5s backwards}
 /* chess pieces: classic drawn set */
