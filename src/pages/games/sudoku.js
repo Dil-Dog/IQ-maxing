@@ -76,7 +76,7 @@ G({
       const air = lesson ? [] : sdAir(sg, flat); sg.innerHTML = seen.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
         const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", show && show.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) && !plain ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" + (v && v === sol[i] ? " set" : "") + (clash.length ? " twin" : "") : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
-        const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
+        const inner = v ? `<b>${v}</b>` : notes[i].size ? sdNotes(notes[i], lesson && lesson.step > 1 && lesson.i === i ? sol[i] : 0) : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
       sg.append(...air); boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!show && !(lesson && lesson.p.one && !lesson.step)); // while it asks about one square, its row, column and box stay shaded
@@ -165,6 +165,7 @@ G({
   }
 });
 @include pages/games/sudoku-say.js
+@include pages/games/sudoku-notes.js
 @include pages/games/sudoku-proof.js
 @include pages/games/sudoku-wrong.js
 @include pages/games/sudoku-ask.js
