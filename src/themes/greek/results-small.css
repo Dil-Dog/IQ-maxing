@@ -45,6 +45,7 @@ html[data-skin]:not(#x) .islast .rnorm a{padding:6px 0}
 html[data-skin]:not(#x):not(#y) .rpage .scorewrap{--rb:124px}
 html[data-skin]:not(#x):not(#y) .rpage:has(.rnorm) .scorewrap{--rb:108px!important}
 html[data-skin]:not(#x) .rpage:has(.rnorm) .rscore em,html[data-skin]:not(#x) .rnorm span{display:none}
+html[data-skin]:not(#x) .rnorm[data-g="schulte"] span{display:block;font-size:13px;line-height:16px}
 html[data-skin]:not(#x) .rnorm{padding-top:0}
 html[data-skin]:not(#x) .rnorm .bell{height:32px}
 html[data-skin]:not(#x) .rnorm a{padding:8px 0}
