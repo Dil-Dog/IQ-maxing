@@ -7,7 +7,7 @@
 */
 html .cboard{--cb-t:#FFF;--cb-f:#DCDCE3;--cb-f2:#C3C3CE;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(47px,11.95vw);--dw:var(--nw);--gp:min(5px,1.3vw);--cvh:88px;--rl:7px;--belt:#303036;--spot:rgba(255,255,255,.17);
 --rim:linear-gradient(#F6F6F8,#A9A9B5 55%,#8A8A96);--rim-c:#111114;--ram:linear-gradient(90deg,#8E8E9A,#EDEDF1 36%,#C6C6CF 66%,#7C7C88);--roll:linear-gradient(90deg,#17171B,#5E5E69 38%,#6E6E7A 50%,#4A4A54 66%,#111114);--win:inset 0 4px 5px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.55);gap:14px;align-items:stretch}
-html[data-skin="greek"] .cboard{--ks:76%;--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--kc-n:min(40px,42%);--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
+html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
 html[data-skin="greek"][data-theme="dark"] .cboard{--belt:#2A231A;--spot:rgba(246,230,200,.2);--win:inset 0 4px 0 rgba(0,0,0,.5),inset 0 0 0 1.5px #14100A}
 @include themes/lab/screens/code-key.css
 /* ---- the belt ---- */
@@ -30,31 +30,34 @@ html .cboard .cs.nx svg{width:86%;max-height:none;stroke-width:4}
 /* the place for the done card is printed on the window, so the left side is not a hole before the first answer */
 .ctrail::after{content:"";grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);border:1.5px solid var(--spot);border-radius:6px}.ctrail>.cpv{z-index:1}
 .cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);display:grid;grid-template-rows:minmax(0,1fr) var(--cvf,38px);border-radius:6px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
-.cpv.out{opacity:0}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c2:var(--cb-side)}
 .cpv>svg{place-self:center;width:86%;max-height:none;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
 html .cpv>b{position:relative;z-index:1;border-radius:0 0 6px 6px;box-shadow:0 3px 0 var(--cb-c2);display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:29px;line-height:var(--cvf,38px)}
 /* a miss: the right digit, told and not earned: as large as ever, in ink on the white card with the thin green outline of a shown answer. For its first third of a second your own digit stands there, struck through in red */
 html .cpv.n>b{background:var(--cb-t);color:#17171B;box-shadow:inset 0 0 0 2.5px var(--cb-ok),0 3px 0 var(--cb-c2)}
 .cpv.n>b>*{text-decoration:none}.cpv.n>b>s{position:absolute;inset:0;border-radius:0 0 6px 6px;text-align:center;color:var(--cb-no);background:linear-gradient(var(--cb-no),var(--cb-no)) 50% 50%/62% 3.5px no-repeat var(--cb-t);box-shadow:inset 0 0 0 2.5px var(--cb-no);opacity:0}
-.cpv.n:not(.out)>b>s{animation:cpvmine .33s steps(1,end)}@keyframes cpvmine{0%,99%{opacity:1}100%{opacity:0}}
+.cpv.n>b>s{animation:cpvmine .33s steps(1,end)}@keyframes cpvmine{0%,99%{opacity:1}100%{opacity:0}}
+/* 0:00: the glass says so, and the belt goes quiet behind it, before the machine leaves for the result */
+.cboard .cs>b.tup{font:800 26px/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:-.02em;color:#17171B}html[data-skin="greek"] .cboard .cs>b.tup{font-family:"Cinzel",Georgia,serif}.cboard.timeup .cs.nx,.cboard.timeup .cpv{opacity:.35}
 /* the press: a block of metal that waits under the card, out of sight. The plate with the digit comes up on that head */
 .cram{grid-area:1/1;z-index:0;justify-self:end;margin-right:calc(var(--dw)*.11);align-self:stretch;width:calc(var(--dw)*.78);border-radius:5px 5px 0 0;background:linear-gradient(#17171B,#17171B) 0 0/100% 5px no-repeat,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 1.5px no-repeat,var(--ram);transform:translateY(100%);pointer-events:none}
 /* a wrong key is red at once, with a cross in its corner, for a quarter of a second */
-html .stage>.cpad button.flash-bad{transition:none!important}
+html .stage>.cpad button.flash-bad{transition:none!important}html[data-theme="dark"] .stage>.cpad button.flash-bad{--bad:#C4232A}
 html[data-scr="game"] .stage>.cpad button{position:relative}
 html[data-scr="game"]:not(#m):not(#n) .stage>.cpad button.flash-bad::after{content:"";display:block;position:absolute;inset:auto;top:9px;right:10px;width:18px;height:18px;border:0;border-radius:0;box-shadow:none;opacity:1;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px;border-radius:var(--r)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:320px;min-height:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:390px;min-height:0}
+/* the key and the belt take what they need, the number keys the rest */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox.cboard{flex-grow:.76}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 }
-@media (max-width:699px) and (min-height:741px){html .cboard{--kh:49%;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
+@media (max-width:699px) and (min-height:741px){html .cboard{--kh:120px;--kc-n:50px;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
-html .cboard{gap:8px;--kh:49%;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
+html .cboard{gap:8px;--kh:98px;--kc-n:40px;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-size:24px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--ks:76%}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cboard>.ckey{flex-basis:49%}html .cpv>b{font-size:22px}}
+@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--kh:86px;--kc-n:35px}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cpv>b{font-size:22px}}
 @include themes/lab/screens/code-press.css
-@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--ks:66%}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
+@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--kh:112px;--kc-n:46px}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}

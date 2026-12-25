@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Symbol Code (the SDMT, 90 seconds). The next symbol moves under the lens the moment you answer. The one you answered is a card on the left, and a press
-   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss your digit is on it first, struck through in red, then the right one in the green outline of a shown answer, and the symbol's own column in the key lights
-   up for a moment. The plate rides on top of the press, so neither symbol nor digit is ever covered.
+   from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss your digit is on it first, struck through in red, then the right one in the green outline of a shown answer. The
+   key itself stays quiet: you are already looking something else up in it. At 0:00 the lens says Time. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
 /* ---------- Symbol Code (coding) ---------- */
 const CODE_GL = [
@@ -30,22 +30,19 @@ G({
       if (slide) stamp();
       shownAt = performance.now();
     };
-    // the card you answered comes out from behind the lens in 70 ms, the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
+    // the card you answered is in its place, clear of the lens, within 55 ms (the one before it is gone at once, so two never overlap however fast you are), the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
     // the next symbol before any of this is over
     const stamp = () => {
-      const card = $(".cpv:not(.out)", cq), out = $(".cpv.out", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
-      FX.a(card, [{ transform: "translateX(26px) scale(1.12)", easing: "ease-out" }, { transform: "none", offset: .4 }, { transform: "none", offset: .66 }, { transform: "translateY(-4px)", offset: .74, easing: "ease-out" }, { transform: "none" }], opt(180));
+      const card = $(".cpv", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
+      FX.a(card, [{ transform: "scale(.9)", opacity: .2, easing: "ease-out" }, { transform: "none", opacity: 1, offset: .3 }, { transform: "none", offset: .66 }, { transform: "translateY(-4px)", offset: .74, easing: "ease-out" }, { transform: "none" }], opt(180));
       FX.a($("b", card), [{ transform: `translateY(${from}px)` }, { transform: `translateY(${from}px)`, offset: .3, easing: "ease-in" }, { transform: "none" }], opt(120));
       FX.a(ram, [{ transform: rest }, { transform: rest, offset: .17, easing: "ease-in" }, { transform: `translateY(${up}px)`, offset: .57 }, { transform: `translateY(${up}px)`, opacity: 1, offset: .66, easing: "ease-in" }, { transform: rest, opacity: 0 }], opt(210));
-      if (out) FX.a(out, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: "translateX(-130%)", opacity: 0 }], opt(90, { easing: "ease-in" }));
       $$(".cs.nx", cq).forEach(q => FX.a(q, [{ transform: `translateX(${q.offsetWidth + 6}px)` }, { transform: "none" }], opt(110, { easing: FX.E })));
       // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim
       FX.a($(".cs svg", cq), [{ transform: "translateX(58%) scale(.62)" }, { transform: "none" }], opt(100, { easing: FX.E }));
     };
-    // the symbol you just answered stands on the left with its digit; the one before it goes under the roller
-    const done = (ok, d, yours) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
-    // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
-    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
+    // the symbol you just answered stands on the left with its digit
+    const done = (ok, d, yours) => gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -55,12 +52,12 @@ G({
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 260);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); btn.classList.remove("flash-bad"); FX.yes(btn, 260);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }
@@ -73,6 +70,8 @@ G({
     cp.onclick = e => { const b = e.target.closest("[data-d]"); if (b) input(+b.dataset.d); };
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
+    // the end (results-handover.js asks once the round is saved): a short beat under the lens before the machine leaves
+    const box = $(".cboard", stage); box.lookBack = () => { $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
