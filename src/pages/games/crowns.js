@@ -92,9 +92,9 @@ G({
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       step(n - crowns.length);
       if (crownStand.matches) cue.foot("", 0); else cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]);
-      // one broken rule at a time is drawn on the board (every broken one has its cross under the board); the others follow, a second each, and the last one stays
+      // every crown that breaks a rule is red at once; one broken rule at a time is drawn on the board (every broken one has its cross under the board); the others follow, a second each, and the last one stays
       const show = m => {
-        ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", !!m && (i === m[2] || i === m[3])));
+        ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", bad.has(i)));
         (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]);
       };
       const id = ++turnId; marks.sort((a, b) => a[0] - b[0]); show(marks[0]); if (FX.ok()) marks.slice(1).forEach((m, k) => ctx.t(() => id === turnId && show(m), 1100 * (k + 1)));
