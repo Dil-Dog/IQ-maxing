@@ -31,3 +31,4 @@ html[data-fit="7"] .panel.result{padding-top:10px;padding-bottom:10px;gap:6px}
 html[data-fit="5"] .panel.result .pctl.nil:not(.me),html[data-fit="6"] .panel.result .pctl.nil:not(.me),html[data-fit="7"] .panel.result .pctl.nil:not(.me){display:none}
 @include pages/games/results-handover.css
 @include pages/games/results-norm.css
+@include pages/games/results-low.css

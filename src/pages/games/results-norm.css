@@ -11,5 +11,5 @@ html.lay-d[data-scr="game"]:is(*,#h#h) .rnorm.rnorm .rlike.low{display:none}
 /* Greek: the sky behind the laurel stands there from the first moment; only the laurel and the score wait for the board (results-handover.css) */
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g="schulte"])>.scorewrap{animation:none}
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g="schulte"])>.scorewrap::before{animation:hodial .16s .24s ease-out backwards}
-/* the lowest phones: the headline has already said "a similar test"; its name is behind Sources */
-@media (max-height:620px){html.lay-d[data-scr="game"]:is(*,#h#h#h#h) .rnorm.rnorm .rlike.low{display:none}html[data-scr="game"]:is(*,#h#h#h#h) .rnorm[data-g="schulte"] b{font-size:15px;line-height:1.15}}
+/* the lowest phones: results-low.css */
+@media (max-height:620px){html[data-scr="game"]:is(*,#h#h#h#h) .rnorm[data-g="schulte"] b{font-size:15px;line-height:1.15}}
