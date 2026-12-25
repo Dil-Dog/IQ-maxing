@@ -32,7 +32,7 @@ const shortOf = (g, edge, now) => { const d = gapOf(g, edge, now); return d && d
 function earlyLine(g, prev, score, best) {
   const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " from your best";
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
-  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : `${n} rounds played`;
+  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : g.id === "coding" ? "Building your usual" /* its score is a bare count too: "5 correct, 5 rounds played" read as a repeat */ : `${n} rounds played`;
 }
 // an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
 // your best then stands on the picture under it (results-strip.js)
