@@ -28,11 +28,11 @@ function gapOf(g, a, b) {
 }
 // a round under your usual range: "3 short of usual", "12 sec over usual"
 const shortOf = (g, edge, now) => { const d = gapOf(g, edge, now); return d && d + (g.dir === "lo" ? " over usual" : " short of usual"); };
-// too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds
+// too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds. Never about rounds still to come
 function earlyLine(g, prev, score, best) {
   const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " from your best";
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
-  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : g.id === "coding" ? n < UR_NEED ? `Usual range in ${UR_NEED - n} round${n === UR_NEED - 1 ? "" : "s"}` : "Usual range next time" /* its score is a bare count too: "5 correct, 5 rounds played" read as a repeat */ : `${n} rounds played`;
+  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : g.id === "coding" ? `${gapOf(g, best, score)} below your best` /* its score is a bare count too: "5 correct, 5 rounds played" read as a repeat */ : `${n} rounds played`;
 }
 // an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
 // your best then stands on the picture under it (results-strip.js)
@@ -97,8 +97,8 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);
   const lab = S().skin !== "greek";
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
-  const tail = ur.ready || r.first || early.startsWith("Usual range") ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : /(from|below) your best$/.test(early) ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
   if (note && new RegExp(`^(you reached )?${num.replace(/\W/g, "\\$&")} (points|digits|pts)\\b[^·]*$`, "i").test(note)) note = "";

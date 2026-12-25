@@ -18,7 +18,7 @@ html .cboard>.cstrip{position:relative;display:grid;grid-template-columns:var(--
 .cboard>.cstrip::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:inherit;background:var(--roll) 0 0/var(--rl) 100% no-repeat,var(--roll) 100% 0/var(--rl) 100% no-repeat;box-shadow:var(--win)}
 html .cboard .cs{grid-row:1;position:relative}
 /* the lens: round, in a thick ring of metal, and it never moves. The belt goes by under it; what lies under the glass is the symbol you are on, large. Its line is graphite: red at rest would read as an error */
-html .cboard .cs:not(.nx){grid-column:2;z-index:2;box-sizing:border-box;justify-self:center;width:min(100% + 8px,var(--lz,128px));margin:0 -4px;height:auto;min-height:0;aspect-ratio:1;border:8px solid transparent;border-radius:50%!important;overflow:hidden;overflow:clip;background:linear-gradient(var(--cb-t),var(--cb-t)) padding-box,var(--rim) border-box;color:#17171B;box-shadow:inset 0 0 0 3px var(--lens,#6E6E7A),inset 0 7px 0 rgba(23,23,40,.1),0 0 0 1.5px var(--rim-c),0 6px 0 var(--rim-c)!important}
+html .cboard .cs:not(.nx){grid-column:2;z-index:2;box-sizing:border-box;justify-self:center;width:min(100%,var(--lz,128px));margin:0;height:auto;min-height:0;aspect-ratio:1;border:8px solid transparent;border-radius:50%!important;overflow:hidden;overflow:clip;background:linear-gradient(var(--cb-t),var(--cb-t)) padding-box,var(--rim) border-box;color:#17171B;box-shadow:inset 0 0 0 3px var(--lens,#6E6E7A),inset 0 7px 0 rgba(23,23,40,.1),0 0 0 1.5px var(--rim-c),0 6px 0 var(--rim-c)!important}
 html .cboard .cs:not(.nx) svg{width:80%;height:80%;max-height:none;stroke-width:2.9}
 /* waiting: the very card that is stamped a moment later, as white, as large, its number slot still empty */
 html .cboard .cs.nx{grid-column:3;justify-self:start;box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) var(--cvf,38px);place-items:center;overflow:hidden;width:var(--nw);height:var(--cvh);border:0;border-radius:6px!important;opacity:1;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-side)!important}
@@ -34,9 +34,10 @@ html .cboard .cs.nx svg{width:86%;max-height:none;stroke-width:4}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c2:var(--cb-side)}
 .cpv>svg{place-self:center;width:86%;max-height:none;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
 html .cpv>b{position:relative;z-index:1;border-radius:0 0 6px 6px;box-shadow:0 3px 0 var(--cb-c2);display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:29px;line-height:var(--cvf,38px)}
-/* a miss: the right digit, told and not earned: as large as ever, in ink on the white card with the thin green outline of a shown answer, and the red badge in the card's corner for as long as it lies there */
+/* a miss: the right digit, told and not earned: as large as ever, in ink on the white card with the thin green outline of a shown answer. For its first third of a second your own digit stands there, struck through in red */
 html .cpv.n>b{background:var(--cb-t);color:#17171B;box-shadow:inset 0 0 0 2.5px var(--cb-ok),0 3px 0 var(--cb-c2)}
-.cpv.n::after{content:"";position:absolute;z-index:2;right:3px;top:3px;width:18px;height:18px;background:var(--bdg-no) 50%/contain no-repeat}
+.cpv.n>b>*{text-decoration:none}.cpv.n>b>s{position:absolute;inset:0;border-radius:0 0 6px 6px;text-align:center;color:var(--cb-no);background:linear-gradient(var(--cb-no),var(--cb-no)) 50% 50%/62% 3.5px no-repeat var(--cb-t);box-shadow:inset 0 0 0 2.5px var(--cb-no);opacity:0}
+.cpv.n:not(.out)>b>s{animation:cpvmine .33s steps(1,end)}@keyframes cpvmine{0%,99%{opacity:1}100%{opacity:0}}
 /* the press: a block of metal that waits under the card, out of sight. The plate with the digit comes up on that head */
 .cram{grid-area:1/1;z-index:0;justify-self:end;margin-right:calc(var(--dw)*.11);align-self:stretch;width:calc(var(--dw)*.78);border-radius:5px 5px 0 0;background:linear-gradient(#17171B,#17171B) 0 0/100% 5px no-repeat,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 1.5px no-repeat,var(--ram);transform:translateY(100%);pointer-events:none}
 /* a wrong key is red at once, with a cross in its corner, for a quarter of a second */
@@ -54,6 +55,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:no
 html .cboard{gap:8px;--kh:49%;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-size:24px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--ks:76%}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cboard>.ckey{flex-basis:49%}html .cpv>b{font-size:22px}.cpv.n::after{right:1px;top:1px;width:14px;height:14px}}
+@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--ks:76%}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cboard>.ckey{flex-basis:49%}html .cpv>b{font-size:22px}}
 @include themes/lab/screens/code-press.css
 @media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--ks:66%}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
