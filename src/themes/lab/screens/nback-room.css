@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    N-Back's lamps. In Lab a glass bulb hangs in each of the nine windows and the square of now is the one that burns (Greek has its oil lamps: themes/greek/play-shields.css; here its wall gets the grain of marble). Its light falls
-   on the frames round it (.nbspill, warm; green after a match). The end (pages/games/nback-room.js): .nbroom, one dark room with a lamp for each match, .on: it burns, .nbdawn: all of them. Pictures: assets/nback/. Listed by nback.css.
+   on the frames round it (.nbspill, warm; green after a match). The end of a round: nback-lantern.css. Pictures: assets/nback/. Listed by nback.css.
 */
 html:not([data-skin="greek"]){--nbglass:url("data:image/svg+xml,{{svg-url assets/nback/bulb.svg}}");--nbbulb:url("data:image/svg+xml,{{svg-url assets/nback/bulb-lit.svg}}");
 --bc:var(--nbglass) 50% 46%/auto min(62%,92px) no-repeat,radial-gradient(90% 70% at 50% 108%,#343848,transparent),linear-gradient(#0E0F14,#1E2029);
@@ -14,24 +14,3 @@ html:not([data-skin="greek"]) .live i.old{background:linear-gradient(#0E0F14,#1E
 .nbs .nbg{position:relative;z-index:1}
 .nbspill{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),rgba(255,214,130,.95) 8%,rgba(255,190,90,.45) 30%,transparent 62%);opacity:0;transition:opacity .12s}.nbspill.on{opacity:1}
 .met .nbspill{opacity:1;background:radial-gradient(circle at var(--x) var(--y),var(--ged) 10%,color-mix(in srgb,var(--ged) 50%,transparent) 40%,color-mix(in srgb,var(--ged) 14%,transparent) 90%)}
-/* ---- the end ---- */
-.nbclosed .live{opacity:0;transition:opacity .16s}
-.nbroom{position:absolute;z-index:2;inset:11px;overflow:hidden;border-radius:var(--bcr);background:linear-gradient(transparent 77%,rgba(0,0,0,.5) 77%,transparent 78%),linear-gradient(#0C0D12,#1B1D26 77%,#2A2D39 77%,#15161C);box-shadow:inset 0 2px 5px #000,0 1.5px 0 #A3A8BE;color:#FFF}
-html[data-skin="greek"] .nbroom{background:linear-gradient(transparent 77%,rgba(0,0,0,.45) 77%,transparent 78%),linear-gradient(#140E08,#33251A 77%,#544027 77%,#2A1E12);box-shadow:inset 5px 6px 0 rgba(0,0,0,.4),0 2px 0 #FFF9E9}
-.nbroom::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 38%,rgba(255,196,96,.5),transparent);opacity:0;transition:opacity .5s .7s}.nbroom:has(.on)::before{opacity:calc(var(--lit)*.75)}
-.nbroom p{position:absolute;top:0;width:var(--lw);margin:0 0 0 calc(var(--lw)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
-.nbroom p>s{width:2.5px;height:var(--drop);background:linear-gradient(#3A3D49,#787D90)}
-.nbroom p>i{position:relative;width:100%;aspect-ratio:100/130;background:var(--nbglass) 50%/contain no-repeat}
-.nbroom p>i::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:0;height:0;border-radius:50%;box-shadow:0 0 46px 34px rgba(255,204,110,.62);opacity:0;transition:opacity .12s}.nbroom .on>i::before{opacity:1}.nbroom .on>i{background-image:var(--nbbulb)}
-.nbroom p>b{margin-top:8px;height:26px;font:700 min(16px,2.5dvh)/26px var(--f-body);color:#FFC4C6;white-space:nowrap}.nbroom .ok>b{width:26px;border-radius:50%;background:#1C9A5C;display:grid;place-items:center}.nbroom .ok svg{width:17px;fill:none;stroke:#FFF;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-/* the light of each lamp on the floor */
-.nbroom>u{position:absolute;bottom:7%;width:34%;height:15%;margin-left:-17%;background:radial-gradient(closest-side,rgba(255,214,130,.6),transparent);opacity:0;transition:opacity .2s}.nbroom>u.on{opacity:1}
-.nbroom>:is(em,strong){position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:700 min(18px,3.4dvh)/1.3 var(--f-body);white-space:nowrap;text-shadow:0 1px 4px #000}
-.nbroom em>i{display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.27em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
-/* all of them: the room is lit */
-.nbroom::after{content:"";position:absolute;z-index:-1;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(transparent 77%,rgba(120,70,10,.35) 77%,transparent 79%),radial-gradient(90% 60% at 50% 32%,#FFE9B4,#F3B54C 62%,#B9741F)}.nbroom{isolation:isolate}.nbroom.nbdawn::after{opacity:1}
-.nbroom>strong{bottom:4.5%;font:900 min(30px,7.2vw,5dvh)/1.2 var(--f-wide);font-variation-settings:"wdth" 116;color:#2B1B06;text-shadow:none;opacity:0;transition:opacity .3s .15s}.nbdawn>strong{opacity:1}.nbdawn p>s{background:#5C3F16}
-.nbroom:not(.nbdawn):has(strong){box-shadow:inset 0 2px 5px #000}.nbs:has(.nbdawn) .front{box-shadow:0 0 0 2px #FFF6DE,0 0 60px 16px rgba(255,204,110,.55);transition:box-shadow .3s}
-/* Greek: a bronze ring on chains carries the oil lamps */
-.nbroom .ring{position:absolute;inset:0;width:100%;height:100%}.nbroom .ring :is(ellipse,.front){fill:none;stroke:#8A5A2A;stroke-width:9}.nbroom .ring .front{stroke:#D79A55;stroke-width:9;stroke-linecap:round}.nbroom .ring .chain{fill:none;stroke:#C08A4C;stroke-width:3;stroke-dasharray:6 3}.nbroom .ring circle{fill:#D79A55}
-html[data-skin="greek"] .nbroom p>s{height:calc(var(--drop) - var(--lw)*1.3 + 2px);background:none}html[data-skin="greek"] .nbroom p>i{background:var(--nblamp) 50% 100%/100% auto no-repeat}html[data-skin="greek"] .nbroom .on>i{background-image:var(--nbfire)}html[data-skin="greek"] .nbroom p>b{margin-top:14px}html[data-skin="greek"] .nbroom .ok>b{background:#3E9A2C}
