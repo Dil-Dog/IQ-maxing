@@ -25,6 +25,8 @@ html[data-skin="greek"]:not(#m):not(#n):not(#o):not(#p) .board .sq.mline:not(.lo
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.board)>.lgline .mtking.down{transform:translate(82%,12%) rotate(88deg) scale(.7)}
 html[data-skin]:not(#x) .board .sq.last::before{background:#D9A21E!important;opacity:.42!important}
 html[data-skin]:not(#x) .board .sq.last:has(.pc)::before{opacity:.8!important}
+/* Mate Finder: a last move is news, neither gold nor right nor wrong, so a plain slate shade */
+html[data-skin]:not(#x) .stage>.board .sq.last::before{background:#2F4256!important;opacity:.26!important}html[data-skin]:not(#x) .stage>.board .sq.last:has(.pc)::before{opacity:.46!important}
 /* the frame: black glaze with a thin terracotta rim, like every board of the games (play-logic.css) */
 html[data-skin]:not(#x) .board{border-color:#1B1C21!important;background:#1B1C21}html[data-skin]:not(#x) .board .sq:nth-child(n) .coord{color:#E4DCCB;opacity:1}
 html[data-skin]:not(#x):not(#y) .cc .ccbwrap>.board{box-shadow:0 0 0 2px #CB6C3E,0 5px 0 1px #7E3D1F!important}html[data-skin][data-theme="dark"]:not(#x):not(#y) .cc .ccbwrap>.board{box-shadow:0 0 0 2px #B25C33,0 5px 0 1px #5E2C15!important}
