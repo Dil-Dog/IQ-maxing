@@ -43,7 +43,7 @@ html[data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.c
 .mbox .ansl>.aslot.shown::before,.mbox .ansl>.aslot.shown::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;border:5px solid var(--qm-fr,#1FA465)}
 .mbox .ansl>.aslot.shown::after{border-color:var(--qm-no);opacity:0}html[data-skin="greek"] .mbox .ansl>.aslot.shown{--qm-fr:#2F7A22}
 @media (prefers-reduced-motion:no-preference){.mbox .ansl>.aslot.shown::after{animation:qm-told .46s linear}}
-@keyframes qm-told{0%,46%{opacity:1}54%,100%{opacity:0}}
+@keyframes qm-told{0%,16%{opacity:1}22%,100%{opacity:0}}/* the right one sets off after 0.1 s (missed() in quick-math.js) */
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
 /* no empty band over it: the words stand right on the drum */
 @media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:52px;padding-bottom:20px}}
