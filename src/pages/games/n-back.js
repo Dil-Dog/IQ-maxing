@@ -57,13 +57,13 @@ G({
         const how = `<b class="nbsum">${hits}\u00a0of\u00a0${hits + miss}\u00a0caught</b>${fa || "No"}\u00a0false\u00a0alarm${fa === 1 ? "" : "s"}`, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
         ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `. Next round eases to\u00a0${nx}-back` : `. Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so its own lamp in the row over the board tells it, red and large for a moment (obj.missed), its sound, and the line over the board, only as long as that square is lit.
-      // It speaks of "the last one", so it can't be taken for the new square; nothing at the board itself changes
-      const tell = missedLast && NB_ASK >= 3000; if (tell) { SFX.p("nback.no"); words("Missed the last one", "bad"); } else ask();
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so only its own lamp in the row over the board tells it, red and large for a moment (obj.missed),
+      // and its sound. No words: the new square must be remembered now, so the headline and the board stay still
+      if (missedLast && NB_ASK >= 3000) SFX.p("nback.no"); ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i); if (missedLast) obj.missed(i - 1);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
       obj.turn(i, seq[i]); SFX.p("nback.ping");
-      ctx.t(() => { obj.dark(); if (tell && !resp) ask(); }, 500);
+      ctx.t(() => obj.dark(), 500);
       if (NB_ASK < 3000) ctx.t(late, NB_ASK);
       ctx.t(trial, 3000);
     }

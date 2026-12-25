@@ -18,7 +18,7 @@ const NbObj = {
     return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
   },
   make(box, n, ctx) {
-    const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
+    const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), row = () => $(".rlamps", box.closest(".stage")), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
     const svg = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`, TICK = svg("M5 12.8l4.6 4.7L19.4 7"), CROSS = svg("M7 7l10 10M17 7L7 17"); let run = 0;
     const at = el => { const t = getComputedStyle(el).transform; return t === "none" ? "none" : t; };
     const spill = $(".nbspill", box), shine = k => { spill.style.setProperty("--x", (k % 3 + .5) / 3 * 100 + "%"); spill.style.setProperty("--y", (Math.floor(k / 3) + .5) / 3 * 100 + "%"); };
@@ -28,11 +28,13 @@ const NbObj = {
       dark() { spill.classList.remove("on"); cells.forEach(c => c.classList.remove("lit")); },
       // turn i begins with this square. The layers move under the board: nothing passes over the square
       turn(i, sq) {
+        // the row of lamps starts every turn at rest: what a lamp says is its class, never the end of a movement that a phone may have stopped half way
+        [...row().children].forEach(e => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); });
         cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); shine(sq); spill.classList.add("on"); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
         under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
       },
-      missed(k) { const e = $(".rlamps", box.closest(".stage")).children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900); },
+      missed(k) { const e = row().children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900); },
       // now, old: the two squares; left: how long this turn still lasts (ms); done: called when they go out
       answer(now, old, left, done) {
         clear(); const me = ++run, hit = now === old, a = cells[now], b = cells[old], up = far.getBoundingClientRect().bottom - front.getBoundingClientRect().bottom;
@@ -53,7 +55,7 @@ const NbObj = {
       // all: the matches of the round. How long it takes, in ms. (The round is saved already: ctx has stopped its clocks)
       end(all, fa) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
-        [...$(".rlamps", box.closest(".stage")).children].forEach((e, i) => { const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
+        [...row().children].forEach((e, i) => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
         return nbRoom(front, all, fa);
       },
       // dial: the result's ring; when: the block stands in it after so many ms
