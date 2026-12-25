@@ -1,14 +1,14 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket; a wrong pick is told what it really is. Odd one out: the five words hang from hooks and are the keys themselves; the sign above them asks what four share; the four go up under it, the odd one falls.
-   Looks: themes/lab/screens/word-plates.css and word-rail.css. The link: word-joins.js; the block: word-block.js.
+   until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are the bars of a linked strap and the keys themselves; the odd one is taken out, the strap closes and the same bar names the four.
+   Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js.
 */
 @include pages/games/word-logic/word-joins.js
-@include pages/games/word-logic/word-block.js
+@include pages/games/word-logic/word-strap.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
-  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/") } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
+  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/"), name: p[5] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
 }));
 G({
   id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
@@ -34,10 +34,10 @@ G({
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
-      if (odd) vo.classList.remove("shut");
-      else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
-        vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><b class="eq">as</b><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
-      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("") + (odd ? wlHang : "");
+      if (odd) vo.classList.remove("shut", "won");
+      else { vq.classList.remove("shut"); const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
+        vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><div class="wband"><b class="eq">as</b></div><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
+      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("") + (odd ? wlStrapLinks : "");
       vbFitRoot = stage; vbFit(stage);
       SFX.p("verbal.deal", qi);
       if (vq) $$(".vp", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
@@ -53,9 +53,9 @@ G({
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
-      if (odd) wlBlock(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
+      if (odd) wlStrap(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t); };
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, cur.name); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));

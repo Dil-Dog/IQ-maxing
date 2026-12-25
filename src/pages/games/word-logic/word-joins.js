@@ -1,16 +1,14 @@
 /* ABOUT THIS FILE
    Word Logic: how words are joined. WL_LINK is one steel link (drawn in themes/lab/screens/word-plates.css). wlLatch() slides the open
-   link of an analogy across to the word that came in: it shuts on the right one, and slides back from a wrong one. In Odd one out the five signs hang on rails (wlHang: rails, hooks and the name sign on the top rail,
-   looks in word-rail.css); what they do after an answer is in word-block.js.
+   link of an analogy across to the word that came in: it shuts on the right one, and slides back from a wrong one. Then the four plates close up on the bar that names the link (wlName in word-strap.js).
 */
 const wlSlide = k => `translateX(calc(var(--lk)*${50 * k}px)) scale(var(--lk)) rotateY(-180deg)`; // 0 = open, 1 = over both pins
 const WL_LINK = '<i class="wlk" aria-hidden="true"><i></i></i>';
-const wlHang = '<div class="wlsign"><span>Four share</span><b class="ask">?</b></div>' + '<i class="wlrail"></i>'.repeat(3) + ["1/1", "1/2", "2/1/3/3", "3/1", "3/2"].map(a => `<b class="wlhook" style="grid-area:${a}" aria-hidden="true"></b>`).join("");
 // the open link lies folded back on its own word. As a word lands beside it, it slides across like a bolt and drops on the pin: it never leaves its own lane, so it covers no word
-function wlLatch(vq, ok, t) {
+function wlLatch(vq, ok, t, name) {
   const link = vq.querySelector(".wlk.open"), arm = link.firstElementChild; link.classList.remove("open"); if (ok) link.parentNode.classList.add("won"); // both words green at once
   FX.a(arm, [{ transform: wlSlide(0), easing: "cubic-bezier(.4,0,.7,.8)" }, { transform: wlSlide(1.05), offset: .8 }, { transform: wlSlide(1) }], { duration: 230, delay: 70, fill: "backwards" });
-  const up = () => link.parentNode.classList.add(ok ? "up" : "tied"); if (FX.ok()) t(up, 270); else up(); // the two words are marked as one pair
+  const up = () => { link.parentNode.classList.add(ok ? "up" : "tied"); vq.classList.add("shut"); wlName(vq.querySelector(".wband"), name, ok, "scaleY(.3)"); }; if (FX.ok()) t(up, 270); else up(); // the plates clap together on the name
 }
 // a wrong word: its key keeps its place and turns red at once, while the word tries the socket: it comes up out of it, the link slides but stops short of the pin and falls back, and the word drops away.
 // It never leaves the socket's own column, so it covers no other answer. then() brings the right one
