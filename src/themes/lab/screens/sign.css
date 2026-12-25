@@ -22,10 +22,10 @@ html[data-theme="dark"] .sign{--fall:0 10px 16px rgba(0,0,0,.7);--bench:linear-g
 .sign-frame>i.up{background:var(--slot-on)}
 /* an empty socket shows the two clips that will hold the letter */
 html:not([data-skin="greek"]) .sign-frame>i:empty::before{content:"";position:absolute;inset:7px 24%;background:linear-gradient(var(--pin),var(--pin)) 0 0/100% 4px no-repeat,linear-gradient(var(--pin),var(--pin)) 0 100%/100% 4px no-repeat;opacity:.75}
-/* the next place: its socket has a white edge and a soft white light that comes and goes, like the cursor where you write. Never red: here red is a wrong word */
+/* the next place: its socket has a red edge ("here") and a soft white light that comes and goes, like the cursor where you write */
 .sign-frame>i.now{--pin:#FFF}
 .sign-frame>i.now::before,.sign-frame>i.now::after{animation:signcur 1.3s ease-in-out infinite}
-.sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #FFF;background:rgba(255,255,255,.3)}
+.sign-frame>i.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--red);background:rgba(255,255,255,.3)}
 @keyframes signcur{0%,40%,100%{opacity:1}72%{opacity:.5}}/* it waits until the letters of a wrong word have come down */.sign:has(.sign-loose b.hot) .sign-frame>i.now::after{animation:none;opacity:0}@media (prefers-reduced-motion:reduce){.sign-frame>i.now::before,.sign-frame>i.now::after{animation:none}}
 /* until the first word is made there is nothing over the sign, so it hangs in the middle of the wall (Greek: it is a stone of the temple and stays) */
 html:not([data-skin="greek"]) .sign.first{--up:clamp(12px,5.6cqh,44px)}
