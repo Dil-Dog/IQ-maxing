@@ -81,7 +81,7 @@ G({
       const left = seen.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
       const no = sv && sv !== sol[at], told = flat.size > 8 ? "Solved" : no ? sdWhy(sv, at, clash) : lesson ? lesson.p.say : news; // the strip under the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!told); say.textContent = told; if (lesson && flat.size < 9) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
+      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!told); say.textContent = told; if (lesson && flat.size < 9 && !/^E/.test(told)) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
       if (clash.length) sdClash(sg, at, clash, i_new === at);
       if (lesson) lesson.ms = sdShow(sg, lesson);
     }
@@ -96,9 +96,10 @@ G({
       val[sel] = d; notes[sel].clear(); if (d === sol[sel]) { clearNotes(sel, d); news = sdNews(val, sol, sel) || news; }
       fresh = d ? sel : -1; draw(); sdFx(sel, d); complete();
     }
-    // a hint: the number counts at once, the board first shows why it goes there, then it lands. Any tap goes on at once
-    function hint(i) {
-      const p = sdProof(val, sol, i); snap(); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); hints++;
+    // a hint: the number counts at once, the board first shows why it goes there, then it lands. Any tap goes on at once.
+    // at: the picked square; when it has no simple reason the hint goes to one that has, and undo comes back to at
+    function hint(at) {
+      const i = sdEasier(val, sol, at), p = sdProof(val, sol, i); if (i !== at) p.say = "Easier square: " + p.say[0].toLowerCase() + p.say.slice(1).replace(":", ","); snap(); sel = i; val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); hints++;
       const l = lesson = { i, p, wait: FX.ok() && val.some((v, j) => v !== sol[j]) };
       draw(true); if (!l.wait) { sdFx(i, sol[i], true); complete(); return; }
       SFX.p("sudoku.select"); ctx.t(() => { if (lesson !== l) return; l.wait = false; draw(true); sdFx(i, sol[i], true); }, l.ms);
