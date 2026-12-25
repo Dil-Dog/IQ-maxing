@@ -16,6 +16,8 @@ html[data-skin="greek"] .slk-grip::after{background:linear-gradient(rgba(21,13,5
 html[data-skin="greek"] .slk-face.ask{color:#2F7A22}html[data-skin="greek"] .slk-face .car{background:#2F7A22}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#6A4618,#6A4618);--rest-sh:inset 0 3px 0 #4A3010,0 1.5px 0 #A67C42;--rest-ink:#F3E2BE;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#F3E2BE!important;text-shadow:none!important}
+/* Hint keeps the shape of its key while it can't be used: the clay of the number keys beside it, a step darker */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .slk-form #eh:disabled{background:#A5834A!important;color:#2A1C08!important;box-shadow:inset 0 2px 0 #C4A068,0 3px 0 #5C3D12!important}
 /* above: Check while there is nothing to check is a hollow in the bronze, not a black key */
 /* these digits stand higher on their line than Lab's */
 html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
