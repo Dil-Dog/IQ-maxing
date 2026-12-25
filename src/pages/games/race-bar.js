@@ -5,6 +5,12 @@
    are, so there the bar is one thing only, your time: it fills towards the mark, which is your best, and goes gray once it is past it. No best yet, no mark: the bar is the time left or
    how far you are. raceBar() returns what live-line.js calls when the line changes. Listed by readouts.js. Looks: themes/lab/screens/race-bar.css.
 */
+// the best a game's live number can pass while you play: only where that number is what counts in the end (in a memory game it is the length you are trying)
+const liveBest = (g, st) => st && g.dir === "hi" && g.cat !== "memory" && g.id !== "mate" ? st.best : 0;
+// "Best 17 pts" turns green while your number is higher (live-line.css)
+function bestPassed(line, best) {
+  const n = $(".rdn", line), v = n ? parseFloat(n.textContent.replace("−", "-")) : NaN; if (!isNaN(v)) $(".gwrap").classList.toggle("bstpast", v > best);
+}
 function raceBar(stage, g, st) {
   const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo", own = time && g.cat === "logic", MARK = 0.86; // where the mark stands: under the words "Best 42 pts"
   if (!(best > 0) || !line || g.id === "mate" || (time ? !line.dataset.clock : !$(":scope>.timerbar", stage))) return null;

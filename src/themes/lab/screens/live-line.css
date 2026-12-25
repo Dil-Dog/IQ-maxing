@@ -32,6 +32,8 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .gwrap .gmet
 /* your best: there all the time. Left of a mode key it is a size smaller, as long as there is room (LiveLine.room()): bst1 = without its unit, bst0 = not at all */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:15px!important;font-weight:500!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap:is(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:13px!important;font-variant-numeric:tabular-nums}
+/* your number is higher than your best (race-bar.js) */
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child:is(*,.chip) :is(b,u),html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child{color:var(--good)!important;font-weight:700!important}
 .bst1 .gmeta u,.bst0 .gmeta .chip:only-child{display:none!important}
 .status .rdk{display:none}.status .cqn{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
 }

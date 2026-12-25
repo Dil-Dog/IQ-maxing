@@ -43,10 +43,10 @@ const LiveLine = {
     }
     line.style.setProperty("--rdx", (c && c.offsetWidth ? c.offsetWidth + 10 : 0) + keyW + "px");
   },
-  // a new round. race = the mark for your best on the bar, told whenever the line changes
-  watch(stage, race) {
-    const w = $(".gwrap"); w.classList.remove("bst0", "bst1");
-    stage._line = l => { this.tidy(l); if (race) race(l); };
+  // a new round. race = the mark for your best on the bar, told whenever the line changes; best = the best this number can pass (race-bar.js), or 0
+  watch(stage, race, best) {
+    const w = $(".gwrap"); w.classList.remove("bst0", "bst1", "bstpast");
+    stage._line = l => { this.tidy(l); if (race) race(l); if (best > 0) bestPassed(l, best); };
     const go = () => { const l = $(":scope>.status", stage); if (l) stage._line(l); }; go();
     if (stage._live) return; stage._live = 1; new MutationObserver(go).observe(stage, { childList: true, subtree: true });
   }

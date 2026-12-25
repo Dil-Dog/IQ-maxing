@@ -77,7 +77,7 @@ const App = {
         if (reduced) show(); else if (!handOver(stage, show)) { stage.classList.add("out"); setTimeout(show, 300); } // a finished board goes into the results (pages/games/results-handover.js)
       },
     };
-    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]));
+    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]), liveBest(g, S().stats[key]));
   }
 };
 
