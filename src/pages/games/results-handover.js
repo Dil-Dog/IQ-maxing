@@ -44,7 +44,7 @@ function handOver(stage, show) {
 }
 // the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands
 function scoreOver(old, num, foot, last) {
-  num.parentNode.getAnimations({ subtree: true }).forEach(a => a.animationName === "hosay" && a.finish()); // the dial brings it in: measured at rest
+  num.parentNode.getAnimations({ subtree: true }).forEach(a => a.animationName === "hosay" && a.effect.target.contains(num) && a.finish()); // the dial brings it in: measured at rest
   const q = num.getBoundingClientRect(), c = getComputedStyle(num), e = document.createElement("b"); e.textContent = num.textContent;
   e.style.cssText = `position:fixed;z-index:1;left:0;width:${2 * q.left + q.width}px;top:${q.top}px;text-align:center;white-space:nowrap;color:${c.color === "rgb(255, 255, 255)" ? "var(--ink)" : c.color};font:${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.fontFamily};font-variation-settings:${c.fontVariationSettings};letter-spacing:${c.letterSpacing}`;
   num.style.visibility = "hidden"; old.append(e); const s = Math.min(1, 34 / parseFloat(c.fontSize)), up = `translateY(${foot - 13 - q.top - q.height / 2}px) scale(${s})`;
@@ -54,4 +54,5 @@ function scoreOver(old, num, foot, last) {
 // does the board stand a while before the score? (only over the plain dial, not on the page that ends Today's Six)
 const holds = stage => FX.ok() && !!$(".hoold", document) && !!$(".scorewrap", stage);
 // everything the dial does comes later by this much
-const holdDial = (dial, ms) => dial.getAnimations({ subtree: true }).forEach(a => a.effect.updateTiming({ delay: (a.effect.getComputedTiming().delay || 0) + ms, fill: "backwards" }));
+// (Greek: the landscape behind the laurel is part of the dial and comes at once, or the top of the page would be a bare band of sky while the board stands there)
+const holdDial = (dial, ms) => dial.getAnimations({ subtree: true }).forEach(a => a.effect.target === dial && !a.effect.pseudoElement && document.documentElement.dataset.skin === "greek" || a.effect.updateTiming({ delay: (a.effect.getComputedTiming().delay || 0) + ms, fill: "backwards" }));
