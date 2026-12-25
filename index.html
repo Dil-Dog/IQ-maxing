@@ -3133,7 +3133,7 @@ G({
     // Puzzle Rush: on a phone the clock is the readout line under the name, and the count and the lives lie in the case under the board (on a low phone beside the clock); on a computer they stand above the board
     $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), score = $(".mtscore", stage), clockAt = () => { if (!bar) return; const phone = innerWidth < 700, to = phone ? $(".gbar") : stage, home = phone && innerHeight >= 740 ? cue.rail : bar; if (bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); if (score.parentNode !== home) home.append(score); }; clockAt();
     const best = () => Math.round(Math.max((S().stats.mate || {}).best || 0, peak)); // never below a rating you held on this visit (only shown, not saved)
-    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span><span class="chip mtbest">Best ${best()}</span>`);
+    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : gain() < 0 ? "down" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span><span class="chip mtbest">Best ${best()}</span>`);
     const lives = () => { if (rush) { $(".lives", score).innerHTML = [0, 1, 2].map(k => mateLife(k > 2 - rMiss)).join(""); $(".lives", score).setAttribute("aria-label", `${3 - rMiss} of 3 lives left`); }; };
     function choose() {
       if (rush) {
@@ -9112,7 +9112,7 @@ G({
       const tip = path[path.length - 1]; rope(grew);
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
-      const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
+      const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); el.classList.toggle("trgoal", !done && path.length > 0 && num[i] === nextNum()); });
       if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · hint +${hints * 10}s` : ""}<span class="cqn${hints ? " hinted" : ""}">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`; // after a hint the next number stands only on a low phone (small-words.css)
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // over the board: the number to go to now, how many cells still have to be filled, and the rope that is left
@@ -9464,7 +9464,7 @@ G({
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
-    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint<i> +30 s</i></span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
+    sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}<i class="sdcnt" aria-hidden="true"></i></button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint<i> +30 s</i></span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
     let said = 0, fresh = -1; // the square a number was put into just now
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; news = ""; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
@@ -9478,7 +9478,7 @@ G({
       justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
       // a finished 3×3 plate settles into the frame; only one finished by this very move is seen to move
       const flat = new Set([...Array(9).keys()].filter(b => seen.every((v, i) => boxOf(i) !== b || v === sol[i]))), sinks = b => boxPrev && !boxPrev.has(b);
-      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - seen.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
+      $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - seen.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; $(".sdcnt", b).textContent = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
       const at = flat.size > 8 || sdHides(lesson) ? -1 : sel, isPeer = at >= 0 ? peers(at) : () => false, sv = at >= 0 ? seen[at] : 0; // solved: no cell is picked any more
       const clash = sv && sv !== sol[at] ? seen.map((v, i) => i).filter(i => i !== at && seen[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       // what the board proves: the reason of a hint, or what goes wrong with a number that breaks no rule (sudoku-wrong.js)
@@ -9755,7 +9755,7 @@ function sdScene(dial, cells) {
   const el = document.createElement("div"), best = !!dial.closest(".isbest"), own = $(".sring", dial), share = own ? parseFloat(own.style.getPropertyValue("--sh")) : 1, mark = $(".dut", dial);
   el.className = "sdsun" + (best ? " best" : ""); el.setAttribute("aria-hidden", "true");
   el.innerHTML = `<div class="sggrnd"><div class="sgpap">${cells.map((c, i) => `<b class="${[c.own && "own", i % 9 % 3 === 2 && i % 9 < 8 && "r", Math.floor(i / 9) % 3 === 2 && i < 72 && "d"].filter(Boolean).join(" ")}">${c.d}</b>`).join("")}</div><i class="sgshade"></i><i class="sglight"></i><i class="sgwall"></i></div>`
-    + `<div class="sghole"><i class="sglaur"></i><div class="sgmed"><i class="sgface"></i>${best ? "" : `<svg viewBox="0 0 100 100"><circle class="sggrv" cx="50" cy="50" r="41"/><circle class="sgarc" cx="50" cy="50" r="41" pathLength="100" transform="rotate(-90 50 50)" style="--sh:${share * 100}"/>${mark ? `<path class="sgtk" d="M50 5.500V13"/><text class="sgto" x="50" y="23">best ${mark.textContent}</text>` : ""}</svg>`}</div></div>`;
+    + `<div class="sghole"><i class="sglaur"></i><div class="sgmed"><i class="sgface"></i>${best ? "" : `<svg viewBox="0 0 100 100"><circle class="sggrv" cx="50" cy="50" r="41"/><circle class="sgarc" cx="50" cy="50" r="41" pathLength="100" transform="rotate(-90 50 50)" style="--sh:${share * 100}"/>${mark ? `<path class="sgtk" d="M50 5.500V13"/>` : ""}</svg>`}</div></div>`;
   return el;
 }
 // where a number would be too small to read (low phones) it becomes a dot in its color
@@ -10432,7 +10432,7 @@ function nbRoom(front, all, slips) {
   const row = (H - foot) / 2, LW = Math.min(W * .262, (row - H * .05 - word - 4) / 1.24), wide = k => LW * (k & 1 ? 1 : .91), X = k => (k + .5) / n * .84 + .08;
   el.className = "nbroom"; el.style.setProperty("--floor", floor.toFixed(1) + "px");
   el.innerHTML = nbLanternInk() + all.map((m, k) => m.got ? `<u style="left:${X(k) * 100}%;--lw:${LW.toFixed(1)}px"></u>` : "").join("")
-    + all.map((m, k) => `<p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--lw:${wide(k).toFixed(1)}px;--drop:${(NB_CORDS[k % 6] * H + (k & 1) * row).toFixed(1)}px"><s></s>${nbLantern(m.sq, m.got ? "ok" : "gap")}${m.got ? "" : "<b>Missed</b>"}</p>`).join("")
+    + all.map((m, k) => `<p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--lw:${wide(k).toFixed(1)}px;--drop:${(NB_CORDS[k % 6] * H + (k & 1) * row).toFixed(1)}px"><s></s>${nbLantern(m.sq, m.got ? "ok" : "gap")}${m.got || all.filter(m => !m.got).length > 1 ? "" : "<b>Missed</b>" /* more than one: the headline has the count, five times the same word is no news */}</p>`).join("")
     + (full ? `<strong>All ${n} caught</strong>` : fa ? `<div class="nbslips${line ? " line" : ""}" style="--lw:${SM.toFixed(1)}px"><div>${slips.map(f => nbLantern(f.sq, "no")).join("")}</div><em>${fa} false alarm${fa > 1 ? "s" : ""}</em></div>` : "");
   front.classList.add("nbclosed"); front.append(el); FX.a(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
   const pools = $$(":scope>u", el), over = start + n * step; let lit = 0;
@@ -10456,28 +10456,31 @@ function nbRoom(front, all, slips) {
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
   html(n) {
-    const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}">${k === n ? `<b>${n} ago</b>` : ""}</div>`;
-    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
+    const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}"></div>`;
+    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<b class="nbago">${n} ago</b><div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
   },
   make(box, n, ctx) {
     const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), row = () => $(".rlamps", box.closest(".stage")), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
     const svg = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`, TICK = svg("M5 12.8l4.6 4.7L19.4 7"), CROSS = svg("M7 7l10 10M17 7L7 17"); let run = 0;
     const at = el => { const t = getComputedStyle(el).transform; return t === "none" ? "none" : t; };
     const spill = $(".nbspill", box), shine = k => { spill.style.setProperty("--x", (k % 3 + .5) / 3 * 100 + "%"); spill.style.setProperty("--y", (Math.floor(k / 3) + .5) / 3 * 100 + "%"); };
-    const clear = () => { run++; $$(".fxring").forEach(e => e.remove()); /* the ripple of the square goes with the tap */ box.classList.remove("met", "apart", "asked"); cells.forEach(c => { c.classList.remove("ok", "now", "old", "same"); c.innerHTML = ""; }); };
+    const clear = () => { run++; $$(".nbover", box).forEach(e => e.remove()); $$(".fxring").forEach(e => e.remove()); /* the ripple of the square goes with the tap */ box.classList.remove("met", "apart", "asked"); cells.forEach(c => { c.classList.remove("ok", "now", "old", "same"); c.innerHTML = ""; }); };
     return {
       clear,
       dark() { spill.classList.remove("on"); cells.forEach(c => c.classList.remove("lit")); },
       // turn i begins with this square. The layers move under the board: nothing passes over the square
       turn(i, sq) {
         // the row of lamps starts every turn at rest: what a lamp says is its class, never the end of a movement that a phone may have stopped half way
-        [...row().children].forEach(e => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); });
+        [...row().children].forEach(e => { e.getAnimations().forEach(a => a.cancel()); });
         cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); shine(sq); spill.classList.add("on"); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
-        under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
+        under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }].map(f => k === n ? { ...f, visibility: "visible" } : f), o); });
       },
-      missed(k) { const e = row().children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900);
-        const key = $(".row", box.closest(".stage")); key.classList.add("nblost"); ctx.t(() => key.classList.remove("nblost"), 250); },
+      missed(ms) {
+        const e = document.createElement("div"), turn = { duration: 200, easing: "cubic-bezier(.45,0,.2,1)" }; e.className = "nbover"; e.innerHTML = `<div><i>${n} ago</i><b>Missed a match</b></div>`; front.before(e);
+        FX.a(e.firstChild, [{ transform: "rotateX(-180deg)" }, { transform: "none" }], turn);
+        ctx.t(() => { const a = e.isConnected && FX.a(e.firstChild, [{ transform: "none" }, { transform: "rotateX(180deg)" }], { ...turn, fill: "forwards" }); ctx.t(() => e.remove(), a ? turn.duration : 0); }, ms - turn.duration);
+      },
       // it was no match and the player waited: its lamp turns into a small white check
       waited(k) { FX.a(row().children[k], [{ transform: "scale(.4)" }, { transform: "scale(1.45)", offset: .5 }, { transform: "none" }], { duration: 260 }); },
       // now, old: the two squares; left: how long this turn still lasts (ms); done: called when they go out
@@ -10499,8 +10502,8 @@ const NbObj = {
       },
       // all: the matches of the round, slips: the false alarms. How long it takes, in ms. (The round is saved already: ctx has stopped its clocks)
       end(all, slips) {
-        clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
-        [...row().children].forEach((e, i) => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
+        clear(); $(".nbago", box).style.opacity = 0; under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
+        [...row().children].forEach((e, i) => { e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
         const took = nbRoom(front, all, slips);
         // what came in stands after its time, also when the phone stopped the movement half way: nothing of the end hangs on a finished animation
         const settle = (ms, from, to) => setTimeout(() => box.getAnimations({ subtree: true }).forEach(a => { const e = a.effect.getComputedTiming().endTime; if (e >= from && e <= to) a.finish(); }), ms);
@@ -10515,7 +10518,7 @@ const NbObj = {
 };
 /* ---------- N-Back ---------- */
 // how long a match can be called, in ms from when its square lit: the whole turn, as in the research version. Less than 3000 leaves room to show a missed match (obj.miss) before the next square lights
-const NB_ASK = 3000;
+const NB_ASK = 3000, NB_TELL = 900; // NB_TELL: how long a missed match is told, in the dark after the next square
 G({
   id: "nback", name: "N-Back", cat: "memory", dir: "hi",
   blurb: "A square lights up each turn. Press Match when it is in the same spot as N turns ago. Trains working memory.",
@@ -10553,6 +10556,8 @@ G({
       missedLast = false;
       if (i >= N) { const tgt = seq[i] === seq[i - N]; if (tgt) tale.push({ i, sq: seq[i], got: resp }); if (tgt && resp) hits++; else if (tgt) { miss++; missedLast = true; } else if (resp) { fa++; slips.push({ i, sq: seq[i], was: seq[i - N] }); } else cr++; }
     }
+    // in the dark, where the eye is free: the lowest plate of the stack turns over and says it. Match, pressed meanwhile, goes first: the plate is back at once (obj.answer)
+    function tellMiss() { SFX.p("nback.no"); obj.missed(NB_TELL); }
     // only with a shorter NB_ASK: the match was not called in time, and the object shows it until just before the next square
     function late() {
       if (resp || shut || i < N || seq[i] !== seq[i - N]) return;
@@ -10566,17 +10571,18 @@ G({
     function trial() {
       score(); const waited = i >= N && !resp && !missedLast; if (missedLast) lamps.gap(i); else if (waited) lamps.wait(i); else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx;
-        // the note repeats the totals of the board, the matches caught large, each mistake with its mark (.nbkey: the key to the dial's ring); the score in % stands in the dial
-        const key = (c, n, t) => `<i class="nbkey ${n ? c : ""}"></i>${n || "No"}\u00a0${t}`, how = `<b class="nbsum">${hits}\u00a0of\u00a0${hits + miss}\u00a0caught</b>${miss ? key("gap", miss, "missed") + " " : ""}${key("no", fa, `false\u00a0alarm${fa === 1 ? "" : "s"}`)}`, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
-        ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `<br>Next round eases to\u00a0${nx}-back` : `<br>Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
+        // the note: large the matches caught, under it each mistake with its mark (.nbkey: the key to the dial's ring); the score in % stands in the dial. After a poor round the finished board has said how many were caught, so what comes next is large instead
+        const key = (c, n, t, on) => `<i class="nbkey ${n ? c : ""}"></i>${n || (on ? "no" : "No")}\u00a0${t}`, marks = (miss ? key("gap", miss, "missed") + ", " : "") + key("no", fa, `false\u00a0alarm${fa === 1 ? "" : "s"}`, miss), poor = nx < N || hits * 2 < hits + miss, big = t => `<b class="nbsum">${t}</b>`,
+          next = nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `Next round eases to\u00a0${nx}-back` : `Next round stays at\u00a0${nx}-back`, how = poor ? big(next) + marks : big(`${hits}\u00a0of\u00a0${hits + miss}\u00a0caught`) + marks + (next && "<br>" + next), parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
+        ctx.done(N + acc / 101, how, { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so the key that was not pressed tells it: the case round it has a dark red edge for a third of a second, the key itself stays white; and its lamp in the row (obj.missed),
-      // and its sound. No words: the new square must be remembered now, so the headline and the board stay still
-      if (missedLast && NB_ASK >= 3000) SFX.p("nback.no"); ask();
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit and must be remembered, so nothing speaks but its small lamp in the row.
+      // It is told when that light has gone out (tellMiss)
+      ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares${miss ? ` · ${miss} missed` : ""}`; /* a wide window has no row of lamps: the count says it */ lamps.at(i);
       // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
-      obj.turn(i, seq[i]); if (missedLast) obj.missed(i - 1); if (waited) obj.waited(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
-      ctx.t(() => { obj.dark(); ns.classList.add("nbhush"); }, 500); // the question steps back with the light
+      obj.turn(i, seq[i]); if (waited) obj.waited(i - 1); /* after turn(), which sets all lamps to rest */ SFX.p("nback.ping");
+      ctx.t(() => { obj.dark(); ns.classList.add("nbhush"); if (missedLast && !resp) tellMiss(); }, 500); // the question steps back with the light
       if (NB_ASK < 3000) ctx.t(late, NB_ASK);
       ctx.t(trial, 3000);
     }
@@ -11078,7 +11084,7 @@ function huntEnd(old, dial) {
   // the case closes into the plate under them
   const cut = (l, t, r, b, c) => `inset(${t - o.top}px ${o.right - r}px ${o.bottom - b}px ${l - o.left}px round ${c}px)`, lens = document.createElement("i"); lens.className = "helens"; old.append(lens); old.classList.add("heclose");
   FX.a(lens, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 25 * HE_OUT - 20, easing: "linear", fill: "both" });
-  FX.a(old, [{ clipPath: cut(p.left - 1, p.top, p.right + 1, h.bottom + 6, 16) }, { clipPath: cut(X - R, Y - R, X + R, Y + R, R) }], { duration: HE_CLOSE, delay: shut, easing: "cubic-bezier(.5,0,.15,1)", fill: "both" });
+  FX.a(old, [{ clipPath: cut(p.left - 1, p.top, p.right + 1, h.bottom + 6, 16) }, /* first as wide as high, then round: never an egg */ { clipPath: cut(X - R * 1.16, Y - R * 1.1, X + R * 1.16, Y + R * 1.22, R * .6), offset: .68 }, { clipPath: cut(X - R, Y - R, X + R, Y + R, R) }], { duration: HE_CLOSE, delay: shut, easing: "cubic-bezier(.5,0,.15,1)", fill: "both" });
   // the words wait until the ring stands, so the closing case never lies across them (on a computer it is narrower than the results: there everything waits)
   $$(innerWidth > 699 ? ":scope>:not(.scorewrap)" : ":scope>:is(.rsay,.rsub,.urng,.rnorm,.olb)", page).forEach(e => FX.a(e, [{ opacity: 0 }, { opacity: 0, offset: there / (there + 200) }, { opacity: 1 }], { duration: there + 200, easing: "linear" }));
   const time = huntTime(old, $("b", panel), score, shut - 20, HE_CLOSE + 20), glow = { color: getComputedStyle(time).color, textShadow: getComputedStyle(time).textShadow }; FX.a($(".hfind", panel), [{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: shut - 100, fill: "both" });
@@ -11099,16 +11105,16 @@ function huntEnd(old, dial) {
 G({
   id: "schulte", name: "Number Hunt", cat: "speed", dir: "lo",
   blurb: "Tap 1 to 25 in order as fast as you can. Keep your eyes centered to train peripheral vision.",
-  how: "Find and tap each number in order. Timer starts on your first tap. After three wrong taps in a row, the next number is shown.",
+  how: "Find and tap each number in order. The timer starts as soon as the numbers appear. After three wrong taps in a row, the next number is shown.",
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
-    const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0 /* in a row */, slips = 0 /* in all */;
+    const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = performance.now(), wrong = 0 /* in a row */, slips = 0 /* in all */;
     // the number you want, and left of it "Find". Under it the deck: every number is a
     // key (its cap is drawn by CSS from data-n); the button's own text is for screen readers
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><span class="hfind"><small>Find</small></span><b></b></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
-    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
+    const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], secs = () => ((performance.now() - start) / 1000).toFixed(1);
     // Cinzel, the Greek figures, has capitals only: there the unit is a letter it lacks, so a small one of the next font is drawn
     const unit = "\u2009" + (document.documentElement.dataset.skin === "greek" ? "\u0455" : "s");
     const say = () => { hs.dataset.clock = secs() + unit; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>${slips ? `<span class="sdmiss"><i></i>${slips}<s> wrong tap${slips === 1 ? "" : "s"}</s></span>` : ""}`; };
@@ -11119,8 +11125,8 @@ G({
       if (next > 25) return; big.textContent = next;
       if (next > 1) FX.solo(big, [{ opacity: .7, transform: "scale(1.05)" }, { opacity: 1, transform: "none" }], { duration: 130 });
     };
-    const not = () => { // the wrong key: the number to find shakes its head: it does not change and does not dim
-      FX.solo(big, [0, -6, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 300 });
+    const not = () => { // the wrong key: "Find 5" gives one short knock, as a thing hit from below: it does not change and does not dim
+      count.style.overflow = "hidden"; [big, $(".hfind", count)].forEach(e => FX.solo(e, [{ transform: "none" }, { transform: "translateY(9px)", offset: .3 }, { transform: "translateY(-4px)", offset: .65 }, { transform: "none" }], { duration: 180, easing: "ease-out" }));
     };
     // the end: your time, at once; the line above stays as it was
     const told = t => {
@@ -11128,6 +11134,8 @@ G({
       big.innerHTML = `${t.toFixed(1)}<small>sec</small>`; FX.solo(big, [{ opacity: .6, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: 160 });
     };
     roll(); say();
+    // the clock runs from the moment the numbers stand there (Dylan, 2026-12-25), so looking for the 1 counts too; while the tile still grows into the game (wiping, motion.js) it waits at 0.0
+    ctx.iv(() => { if (wiping && next === 1) start = performance.now(); if (next <= 25) say(); }, 100);
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
       if (v !== next) { // it stays up
@@ -11135,7 +11143,6 @@ G({
         not();
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
       }
-      if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll();
       if (next > 25) { // the time is taken now; the wave only plays it out
         const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + unit; SFX.p("schulte.done");
@@ -11738,18 +11745,18 @@ addEventListener("resize", vbRefit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(vbRefit);
 /* ---------- Word Logic (verbal reasoning) ---------- */
 // analogy: "a b c | answer | three distractors | the link, said of both pairs | what each distractor really is, in the same order, for the key you picked | the name of the link, true of both pairs, for the bar between them (at most 19 letters)".
-// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates | only where the sentence cannot say it alone: why the odd one is odd, for the list at the end".
+// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates | only where the sentence cannot say it alone: why the odd one is odd, for the list at the end: a whole sentence that is clear by itself".
 // The sentences leave out the last period and take at most two lines on a phone (about 50 letters); a distractor's own reason fits a key: at most 21 letters
 const VB_SRC = {
   analogy: [
-    `hand glove foot|sock|hat ring toe|A glove is worn on a hand, a sock on a foot|Worn on the head/Worn on a finger/Part of a foot|BODY AND CLOTHES
+    `hand glove foot|sock|hat ring toe|A glove is worn on a hand, a sock on a foot|Worn on the head/Worn on a finger/Part of a foot|WORN ON IT
 bird nest bee|hive|honey wasp flower|A bird lives in a nest, a bee in a hive|What bees make/Another insect/Where bees feed|ANIMAL AND HOME
 puppy dog kitten|cat|mouse cub milk|A puppy is a young dog, a kitten is a young cat|What cats chase/A young wild animal/A drink|YOUNG AND GROWN
 hot cold up|down|high warm sky|Hot and cold are opposites. So are up and down|Goes with low/Goes with cool/What is above us|OPPOSITES
 pen write knife|cut|fork sharp spoon|You write with a pen and cut with a knife|Sits beside a knife/How a knife is/Also cutlery|TOOL AND JOB
 cow milk hen|egg|farm barn feather|A cow gives milk, a hen gives eggs|Where hens live/A farm building/Grows on a hen|ANIMAL AND PRODUCT
 day night summer|winter|spring sun hot|Day and night are opposites. So are summer and winter|The season before/Shines all year/How summer feels|OPPOSITES
-fish swim bird|fly|sing nest wing|A fish moves by swimming, a bird by flying|A sound, not a move/A bird’s home/What it flies with|ANIMAL AND MOTION
+fish swim bird|fly|sing nest wing|A fish moves by swimming, a bird by flying|A sound, not a move/A bird’s home/What it flies with|HOW IT MOVES
 eye see ear|hear|sound nose head|You see with your eyes and hear with your ears|What ears pick up/For smelling/Where ears sit|ORGAN AND SENSE
 tree forest star|galaxy|sky moon night|Trees make up a forest, stars make up a galaxy|Where stars are seen/It orbits a planet/When stars show|ONE AND MANY
 finger hand toe|foot|nail leg shoe|A finger is part of a hand, a toe is part of a foot|Part of a toe/Toes sit on the foot/Worn over the toes|PART AND WHOLE
@@ -11758,52 +11765,52 @@ wet dry full|empty|big glass water|Wet and dry are opposites. So are full and em
 teacher school doctor|hospital|nurse medicine patient|A teacher works in a school, a doctor in a hospital|Also works there/What doctors give/Who a doctor treats|WORKER AND PLACE
 bark dog meow|cat|mouse lion purr|A dog barks, a cat meows|It squeaks/It roars/Another cat sound|SOUND AND ANIMAL
 car road train|track|station engine wheel|A car travels on a road, a train on a track|Where trains stop/What pulls the train/Part of the train|VEHICLE AND PATH
-apple fruit carrot|vegetable|orange rabbit soup|An apple is a fruit, a carrot is a vegetable|Another fruit/Likes to eat carrots/A dish|EXAMPLE AND GROUP
-window glass table|wood|chair leg kitchen|A window is made of glass, a table of wood|Also furniture/Part of a table/Where a table stands|THING AND MATERIAL
+apple fruit carrot|vegetable|orange rabbit soup|An apple is a fruit, a carrot is a vegetable|Another fruit/Likes to eat carrots/A dish|WHAT KIND IT IS
+window glass table|wood|chair leg kitchen|A window is made of glass, a table of wood|Also furniture/Part of a table/Where a table stands|ITS MATERIAL
 hungry eat tired|sleep|bed yawn work|When you are hungry you eat, when tired you sleep|Where you sleep/A sign you are tired/What makes you tired|FEELING AND ACTION
 fire hot snow|cold|white winter melt|Fire feels hot, snow feels cold|How snow looks/When snow falls/What warm snow does|HOW IT FEELS
 painter brush writer|pen|book paper word|A painter works with a brush, a writer with a pen|What a writer makes/What a pen writes on/What gets written|WORKER AND TOOL
 morning breakfast evening|dinner|lunch night moon|Morning is for breakfast, evening is for dinner|A midday meal/Comes after evening/Shines at night|TIME AND MEAL
 big large small|little|huge tall wide|Big means large, and small means little|Means very big/About height/About width|SAME MEANING
 fast quick happy|glad|sad funny smile|Fast means quick, and happy means glad|The opposite/Makes you laugh/What glad people do|SAME MEANING
-library books gallery|paintings|museum artist frame|A library holds books, a gallery holds paintings|Also shows art/Paints the pictures/Goes round a picture|PLACE AND CONTENTS`,
+library books gallery|paintings|museum artist frame|A library holds books, a gallery holds paintings|Also shows art/Paints the pictures/Goes round a picture|WHAT IT HOLDS`,
     `author novel composer|symphony|piano orchestra conductor|An author writes a novel, a composer a symphony|An instrument/Plays the symphony/Leads the orchestra|MAKER AND WORK
-thermometer temperature scale|weight|fish music height|A thermometer measures temperature, a scale weight|An animal with scales/Has another scale/Measured with a ruler|TOOL AND MEASURE
+thermometer temperature scale|weight|fish music height|A thermometer measures temperature, a scale weight|An animal with scales/Has another scale/Measured with a ruler|WHAT IT MEASURES
 caterpillar butterfly tadpole|frog|lizard pond fish|A caterpillar becomes a butterfly, a tadpole a frog|Never a tadpole/Where tadpoles swim/Begins as a fry|YOUNG AND GROWN
-oar boat pedal|bicycle|foot wheel car|Oars drive a boat, pedals drive a bicycle|Pushes the pedal/What pedals turn/Driven by an engine|WHAT DRIVES WHAT
+oar boat pedal|bicycle|foot wheel car|Oars drive a boat, pedals drive a bicycle|Pushes the pedal/What pedals turn/Driven by an engine|WHAT MOVES IT
 wolf pack fish|school|water fin ocean|Wolves live in a pack, fish swim in a school|Where fish live/Part of a fish/Where some fish live|ANIMAL AND GROUP
 chapter book scene|play|actor stage curtain|A chapter is part of a book, a scene is part of a play|Performs the scene/Where scenes happen/Opens the show|PART AND WHOLE
 careless care fearless|fear|brave courage danger|Careless means without care, fearless without fear|Means fearless/The brave have it/What you may fear|WHAT IS MISSING
 drought water famine|food|hunger rain crop|A drought is a lack of water, a famine a lack of food|What famine causes/Lacking in a drought/One source of food|WHAT IS MISSING
 sculptor statue architect|building|city plan stone|A sculptor creates a statue, an architect a building|Many buildings/Only the first step/A building material|MAKER AND WORK
-mile distance hour|time|clock speed minute|A mile is a unit of distance, an hour is a unit of time|Shows the time/Distance per hour/A shorter unit|UNIT AND QUANTITY
-stage actor canvas|painter|frame gallery color|An actor works on a stage, a painter on a canvas|Goes round the canvas/Where paintings hang/What goes on canvas|SURFACE AND ARTIST
-seed tree egg|bird|nest shell yolk|A seed grows into a tree, an egg becomes a bird|Where eggs are laid/An egg’s outside/The yellow of an egg|BEFORE AND AFTER
+mile distance hour|time|clock speed minute|A mile is a unit of distance, an hour is a unit of time|Shows the time/Distance per hour/A shorter unit|WHAT IT MEASURES
+stage actor canvas|painter|frame gallery color|An actor works on a stage, a painter on a canvas|Goes round the canvas/Where paintings hang/What goes on canvas|WHO USES IT
+seed tree egg|bird|nest shell yolk|A seed grows into a tree, an egg becomes a bird|Where eggs are laid/An egg’s outside/The yellow of an egg|WHAT IT BECOMES
 flock sheep herd|cattle|farmer grass barn|Sheep form a flock, cattle form a herd|Looks after a herd/What a herd eats/A shelter for a herd|GROUP AND ANIMAL
-cup coffee vase|flowers|glass table shelf|A cup holds coffee, a vase holds flowers|A material for vases/Where a vase stands/Holds the vase itself|HOLDER AND CONTENTS
+cup coffee vase|flowers|glass table shelf|A cup holds coffee, a vase holds flowers|A material for vases/Where a vase stands/Holds the vase itself|WHAT IT HOLDS
 whisper shout drizzle|downpour|rain cloud mist|Whispers grow to shouts, drizzles to downpours|What a drizzle is/Where rain comes from/Lighter than drizzle|WEAK AND STRONG
 tired exhausted happy|ecstatic|content smiling sad|Exhausted means very tired, ecstatic means very happy|Milder than ecstatic/How happy looks/The opposite|MILD AND EXTREME
-pharmacy medicine bakery|bread|baker oven flour|A pharmacy sells medicine, a bakery sells bread|Works at the bakery/Bakes the bread/An ingredient|SHOP AND GOODS
-anchor ship root|plant|soil leaf branch|An anchor holds a ship in place, a root holds a plant|What roots grip/One part of a plant/Grows above ground|HOLDER AND HELD
-judge court referee|match|whistle player rule|A judge oversees a court, a referee oversees a match|What a referee blows/Takes part in a match/What gets enforced|WHO OVERSEES WHAT
+pharmacy medicine bakery|bread|baker oven flour|A pharmacy sells medicine, a bakery sells bread|Works at the bakery/Bakes the bread/An ingredient|WHAT IT SELLS
+anchor ship root|plant|soil leaf branch|An anchor holds a ship in place, a root holds a plant|What roots grip/One part of a plant/Grows above ground|HOLDS IT STILL
+judge court referee|match|whistle player rule|A judge oversees a court, a referee oversees a match|What a referee blows/Takes part in a match/What gets enforced|WHO IS IN CHARGE
 petal flower page|book|paper ink word|A petal is part of a flower, a page is part of a book|The page’s material/Printed on a page/Part of a page|PART AND WHOLE
-hammer nail screwdriver|screw|glue wrench drill|A hammer drives in a nail, a screwdriver a screw|Holds without a tool/Another tool/Makes holes|TOOL AND FASTENER
+hammer nail screwdriver|screw|glue wrench drill|A hammer drives in a nail, a screwdriver a screw|Holds without a tool/Another tool/Makes holes|WHAT IT DRIVES IN
 hour minute minute|second|clock time day|An hour is 60 minutes, a minute is 60 seconds|Shows the minutes/What minutes measure/Far longer|BIG AND SMALL UNIT
-mute speak blind|see|deaf look eye|Mute means unable to speak, blind unable to see|Unable to hear/Aiming the eyes/The part that sees|CANNOT DO IT
+mute speak blind|see|deaf look eye|Mute means unable to speak, blind unable to see|Unable to hear/Aiming the eyes/The part that sees|MISSING ABILITY
 novice expert apprentice|master|beginner teacher student|Novices become experts, apprentices masters|What an apprentice is/Teaches others/Also still learning|NEW AND SKILLED`,
     `ephemeral permanent candid|guarded|honest frank open|Ephemeral is not permanent, candid is not guarded|Close to candid/Means candid/Also means candid|OPPOSITES
 loquacious talkative frugal|thrifty|wasteful rich poor|Loquacious means talkative, frugal means thrifty|The opposite/Has much money/Has little money|SAME MEANING
 benevolent malevolent generous|stingy|kind wealthy giving|Benevolent is not malevolent, generous is not stingy|Close to generous/Rich, generous or not/Means generous|OPPOSITES
-prologue novel overture|opera|finale song curtain|A prologue opens a novel, an overture opens an opera|Closes the opera/Has no overture/Rises on the opera|OPENING AND WORK
+prologue novel overture|opera|finale song curtain|A prologue opens a novel, an overture opens an opera|Closes the opera/Has no overture/Rises on the opera|OPENING PART
 cartographer maps lexicographer|dictionaries|languages poems novels|A cartographer makes maps, a lexicographer dictionaries|Studied by linguists/Written by poets/Written by novelists|MAKER AND WORK
-insomnia sleep amnesia|memory|dream forget brain|Insomnia is a loss of sleep, amnesia is a loss of memory|Comes with sleep/What amnesiacs do/The organ affected|WHAT IS MISSING
+insomnia sleep amnesia|memory|dream forget brain|Insomnia is a loss of sleep, amnesia is a loss of memory|Comes with sleep/What amnesiacs do/The organ affected|WHAT IS LOST
 arid desert humid|rainforest|ocean storm cloud|A desert is arid, a rainforest is humid|Water, not land/Weather, not a place/Floats in the sky|CLIMATE AND PLACE
 germinate seed hatch|egg|wing nest feather|A seed germinates, an egg hatches|Used to fly/Where eggs hatch/Grows on a bird|HOW LIFE STARTS
 mason stone carpenter|wood|hammer house saw|A mason works with stone, a carpenter with wood|A carpenter’s tool/What gets built/Cuts the wood|WORKER AND MATERIAL
-pseudonym name counterfeit|money|fake crime bank|A pseudonym is a false name, a counterfeit is fake money|Means counterfeit/What faking money is/Where money is kept|FAKE AND REAL
+pseudonym name counterfeit|money|fake crime bank|A pseudonym is a false name, a counterfeit is fake money|Means counterfeit/What faking money is/Where money is kept|WHAT IS FAKED
 abdicate throne resign|office|letter boss quit|You abdicate a throne and resign from an office|A way to resign/Gets the letter/Means resign|GIVING IT UP
-glacier ice dune|sand|desert wind heat|A glacier is made of ice, a dune is made of sand|Where dunes form/Shapes the dune/Not a material|THING AND MATERIAL
-herbivore plants carnivore|meat|teeth lion hunt|A herbivore eats plants, a carnivore eats meat|What it bites with/Is a carnivore/How it finds food|EATER AND FOOD
+glacier ice dune|sand|desert wind heat|A glacier is made of ice, a dune is made of sand|Where dunes form/Shapes the dune/Not a material|ITS MATERIAL
+herbivore plants carnivore|meat|teeth lion hunt|A herbivore eats plants, a carnivore eats meat|What it bites with/Is a carnivore/How it finds food|WHAT IT EATS
 telescope stars microscope|cells|lenses light science|Telescopes show us stars, microscopes show us cells|Parts of a microscope/Helps you see them/What it is used in|WHAT IT SHOWS
 oasis desert island|ocean|beach palm sand|An oasis is surrounded by desert, an island by ocean|The island’s edge/Grows on an island/Covers the beach|WHAT SURROUNDS IT
 pupil eye aperture|camera|tripod photo flash|A pupil lets light into an eye, an aperture into a camera|Holds a camera still/What a camera makes/Adds light|WHERE LIGHT ENTERS
@@ -11811,8 +11818,8 @@ verdict jury diagnosis|doctor|patient illness hospital|A jury gives a verdict, a
 cacophony sound stench|smell|nose garbage taste|A cacophony sounds nasty, a stench smells nasty|Picks up a stench/A source of a stench/Another sense|THE NASTY KIND
 nocturnal night diurnal|day|dawn sleep owl|Nocturnal means active by night, diurnal active by day|Only the start of day/Not a time of day/Active by night|WHEN IT IS ACTIVE
 sapling tree fawn|deer|forest antler grass|A sapling is a young tree, a fawn is a young deer|Where deer live/Grows on a deer/What deer eat|YOUNG AND GROWN
-odometer distance chronometer|time|speed fuel watch|An odometer measures distance, a chronometer time|For a speedometer/For a fuel gauge/Also tells the time|TOOL AND MEASURE
-mutiny ship coup|government|army king vote|A mutiny seizes a ship, a coup seizes a government|Often leads the coup/Can lose his power/The peaceful way|REVOLT AND TARGET
+odometer distance chronometer|time|speed fuel watch|An odometer measures distance, a chronometer time|For a speedometer/For a fuel gauge/Also tells the time|WHAT IT MEASURES
+mutiny ship coup|government|army king vote|A mutiny seizes a ship, a coup seizes a government|Often leads the coup/Can lose his power/The peaceful way|WHAT IT SEIZES
 eulogy praise diatribe|criticism|speech funeral poem|A eulogy expresses praise, a diatribe criticism|A form it can take/Goes with a eulogy/Another form of text|WHAT IT EXPRESSES
 archipelago islands constellation|stars|sky galaxy orbit|Islands form an archipelago, stars form a constellation|Where it is seen/A huge star system/A path in space|GROUP AND MEMBERS`,
   ],
@@ -11825,45 +11832,45 @@ piano guitar violin drum|hammer|Four make music. A hammer is a tool|Makes music
 car bus train bicycle|house|Four are vehicles. A house stands still|Vehicle
 january march july october|monday|Four are months. Monday is a day|Month
 rose tulip daisy lily|oak|Four are flowers. An oak is a tree|Flower
-shirt jacket sweater coat|boot|Four cover the upper body, a boot the foot|Upper body|Worn on the foot
+shirt jacket sweater coat|boot|Four cover the upper body, a boot the foot|Upper body|A boot is worn on the foot
 eye ear nose mouth|knee|Four are on the face. A knee is on the leg|On the face
 milk juice water tea|bread|Four are drinks. Bread is food|Drink
 spoon fork knife chopsticks|bowl|Four are eating tools. A bowl holds the food|Eating tool
 paris london rome madrid|canada|Four are cities. Canada is a country|City
 circle square triangle hexagon|cube|Four are flat shapes. A cube is solid|Flat shape
-happy glad cheerful joyful|angry|Four are happy feelings. Angry is not|Happy feeling|Not a happy feeling
+happy glad cheerful joyful|angry|Four are happy feelings. Angry is not|Happy feeling|Angry is a bad mood
 two four six eight|nine|Four are even numbers. Nine is odd|Even number
-hammer saw drill wrench|brick|Four are tools. A brick is not|Tool|Not a tool`,
+hammer saw drill wrench|brick|Four are tools. A brick is not|Tool|A brick is for building`,
     `salmon trout shark cod|whale|Four are fish. A whale is a mammal|Fish
-mercury venus mars jupiter|moon|Four are planets. The moon is not|Planet|Not a planet
-violin cello viola harp|trumpet|Four have strings. A trumpet has none|Has strings|No strings
+mercury venus mars jupiter|moon|Four are planets. The moon is not|Planet|The moon circles a planet
+violin cello viola harp|trumpet|Four have strings. A trumpet has none|Has strings|A trumpet has no strings
 oak maple pine birch|ivy|Four are trees. Ivy is a vine|Tree
 sparrow eagle owl robin|bat|Four are birds. A bat is a mammal|Bird
-triangle square pentagon hexagon|circle|Four have straight sides. A circle has none|Straight sides|No straight sides
+triangle square pentagon hexagon|circle|Four have straight sides. A circle has none|Straight sides|A circle has no straight sides
 inch foot yard mile|liter|Four measure length. A liter measures volume|Length
-lion tiger leopard cheetah|wolf|Four are in the cat family. A wolf is not|Cat family|Not a cat
-ankle knee elbow wrist|shin|Four are joints. A shin is not|Joint|Not a joint
-brave bold daring fearless|timid|Four mean brave. Timid is the opposite|Means brave|Means the opposite
-seven eleven thirteen seventeen|fifteen|Four are prime numbers. Fifteen is not|Prime number|Not a prime number
-penguin ostrich emu kiwi|parrot|Four are birds that cannot fly. A parrot can|Cannot fly|Can fly
+lion tiger leopard cheetah|wolf|Four are in the cat family. A wolf is not|Cat family|A wolf is in the dog family
+ankle knee elbow wrist|shin|Four are joints. A shin is not|Joint|A shin is a bone, not a joint
+brave bold daring fearless|timid|Four mean brave. Timid is the opposite|Means brave|Timid means easily scared
+seven eleven thirteen seventeen|fifteen|Four are prime numbers. Fifteen is not|Prime number|Fifteen is 3 times 5, not prime
+penguin ostrich emu kiwi|parrot|Four are birds that cannot fly. A parrot can|Cannot fly|A parrot can fly
 whisper murmur mutter mumble|shout|Four are quiet ways to talk. A shout is loud|Quiet
-rain snow hail sleet|wind|Four fall from the clouds. Wind does not|From the clouds|Does not fall
-sad gloomy glum miserable|content|Four are sad feelings. Content is a good one|Sad feeling|A good feeling`,
+rain snow hail sleet|wind|Four fall from the clouds. Wind does not|From the clouds|Wind blows, it does not fall
+sad gloomy glum miserable|content|Four are sad feelings. Content is a good one|Sad feeling|Content means happy enough`,
     `copper iron silver gold|bronze|Four are elements. Bronze is an alloy|Element
 saturn neptune uranus jupiter|mars|Four are giant planets. Mars is small and rocky|Giant planet
-ant beetle bee wasp|spider|Four have six legs. A spider has eight|Six legs|Has eight legs
+ant beetle bee wasp|spider|Four have six legs. A spider has eight|Six legs|A spider has eight legs
 tomato cucumber pepper pumpkin|carrot|Four are fruits. A carrot is a root|Fruit
-square rectangle rhombus parallelogram|trapezoid|Four have two parallel pairs, a trapezoid only one|Parallel pairs|Has one parallel pair
+square rectangle rhombus parallelogram|trapezoid|Four have two parallel pairs, a trapezoid only one|Parallel pairs|Only one pair of sides is parallel
 haiku sonnet limerick ode|novel|Four are poems. A novel is prose|Poem
-ottawa canberra brasilia washington|sydney|Four are national capitals. Sydney is not|Capital|Not a capital
-16 25 36 49|50|Four are square numbers. 50 is not|Square number|Not a square number
-cube pyramid prism cuboid|sphere|Four have flat faces. A sphere has none|Flat faces|No flat faces
+ottawa canberra brasilia washington|sydney|Four are national capitals. Sydney is not|Capital|Sydney is not a capital
+16 25 36 49|50|Four are square numbers. 50 is not|Square number|50 is not a square number
+cube pyramid prism cuboid|sphere|Four have flat faces. A sphere has none|Flat faces|A sphere has no flat faces
 whale dolphin seal walrus|shark|Four are mammals. A shark is a fish|Mammal
 benevolent altruistic generous charitable|frugal|Four mean giving. Frugal means saving|Means giving
 oxygen hydrogen nitrogen helium|water|Four are elements. Water is a compound|Element
 elated jubilant ecstatic euphoric|serene|Four mean overjoyed. Serene means calm|Overjoyed
 pluto ceres eris makemake|venus|Four are dwarf planets. Venus is a full planet|Dwarf planet
-sonata concerto symphony fugue|sculpture|Four are pieces of music. A sculpture is not|Piece of music|Not music`,
+sonata concerto symphony fugue|sculpture|Four are pieces of music. A sculpture is not|Piece of music|A sculpture is not music`,
   ],
 };
 const wlSlide = k => `translateX(calc(var(--lk)*${50 * k}px)) scale(var(--lk)) rotateY(-180deg)`; // 0 = open, 1 = over both pins
@@ -11890,7 +11897,7 @@ function wlTag(key) {
   const w = r.getBoundingClientRect().width, room = key.clientWidth - 16, size = parseFloat(getComputedStyle(t).fontSize);
   if (w > room) t.style.setProperty("font-size", Math.max(13, Math.floor(size * room / w * 2) / 2) + "px", "important");
 }
-const wlStrapLinks = [1, 2, 3, 4].map(k => ["l", "r"].map(s => `<i class="wsl ${s}" style="--at:${k}" aria-hidden="true"></i>`).join("")).join("");
+const wlStrapLinks = '<i class="wlrod" aria-hidden="true"></i>' + [0, 1, 2, 3, 4].map(k => ["l", "r"].map(s => `<i class="wsl ${s}" style="--at:${k}" aria-hidden="true"></i>`).join("")).join("");
 // what the four share, in as few words as the reason gives ("Four are fruits" = fruits), else the short tag
 const wlGroup = (why, tag) => { const m = why.match(/^Four are ([a-z]+( [a-z]+){0,2})\./); return m ? m[1] : tag; };
 // the bar with the name, as large as its room allows. from: where it comes from while it lands
@@ -11899,32 +11906,40 @@ function wlName(box, name, ok, from, o) {
   const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 40; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
   FX.a(bar, [{ transform: from, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.3,.9,.4,1.15)", fill: "backwards", ...o });
 }
-// the bars come one after the other, each inside its own place, so the foot of the board cuts none of them
+// the plates come bunched up under the rod and fall: the first is caught first, the last falls furthest; one small swing, more at the foot than at the top, and they hang still
+const wlSway = k => [0, .9, -.6, .3, 0].map(x => ({ translate: `${(x * (k + 1)).toFixed(1)}px 0` }));
 function wlDeal(vo) {
-  [...vo.querySelectorAll("button,.wsl")].forEach(el => { const k = el.matches("button") ? +el.dataset.i : +el.style.getPropertyValue("--at") - .5; FX.a(el, [{ transform: `translateY(-6px) scale(.96)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 20 + k * 40, fill: "backwards" }); });
+  const fall = (el, k, y) => { FX.a(el, [{ transform: `translateY(${-y}px)`, opacity: 0 }, { opacity: 1, offset: .25, easing: "cubic-bezier(.5,.1,.9,.7)" }, { transform: "translateY(2.500px)", opacity: 1, offset: .72 }, { transform: "translateY(-1.500px)", offset: .87 }, { transform: "none", opacity: 1 }], { duration: 230 + k * 42, fill: "backwards" }); FX.a(el, wlSway(k), { duration: 620, delay: 120, easing: "ease-in-out" }); };
+  vo.querySelectorAll("button").forEach((b, k) => fall(b, k, 8 + k * 9));
+  vo.querySelectorAll(".wsl").forEach(l => { const k = +l.style.getPropertyValue("--at"); fall(l, k - .5, 4 + k * 9); });
 }
 // oddKey: the one that doesn't belong. badKey: the wrong one you pressed, or null. The last places are set at once, the way there is only motion
 function wlStrap(vo, oddKey, badKey, group) {
   const keys = [...vo.querySelectorAll("button")], links = [...vo.querySelectorAll(".wsl")], four = keys.filter(k => k !== oddKey), h = keys[0].offsetHeight, H = vo.clientHeight, io = keys.indexOf(oddKey);
-  const sg = parseFloat(getComputedStyle(vo).getPropertyValue("--sg")), gap = 7, y0 = sg + 6, end = y0 + 4 * h + 3 * gap, aside = badKey && io < 4, wait = badKey ? 200 : 60;
+  const css = p => parseFloat(getComputedStyle(vo).getPropertyValue(p)), sg = css("--sg"), g = css("--g"), gap = css("--g2"), y0 = sg + gap, end = y0 + 4 * h + 3 * gap, aside = badKey && io < 4, wait = badKey ? 230 : 120;
   vo.classList.add("shut"); if (!badKey) vo.classList.add("won");
-  // the links at the odd bar let go first; the others fold in behind the bars as these close up
-  links.forEach(l => { const near = Math.abs(+l.style.getPropertyValue("--at") - io - .5) < 1; l.style.opacity = 0; FX.a(l, [{ transform: "none", opacity: 1 }, { transform: near ? "scale(1,.5)" : "none", opacity: near ? 0 : 1, offset: .5 }, { transform: "scale(1,.4)", opacity: 0 }], { duration: near ? 140 : 260, delay: aside ? 100 : wait - 60, fill: "backwards" }); });
+  // the chains at the odd plate pull tight; the lower pair goes with it, the upper pair swings free on the plate above until the next one hangs on it. All others travel with their plates
+  links.forEach(l => {
+    const at = +l.style.getPropertyValue("--at"), gone = at === Math.min(4, io + 1), seat = at <= io ? at : at - 1, side = l.matches(".l") ? 1 : -1, late = badKey ? 70 : 0;
+    if (gone) { l.style.opacity = 0; FX.a(l, [{ transform: "none", opacity: 1 }, { transform: "scaleY(1.12)", opacity: 1, offset: .35, easing: "ease-in" }, { transform: `translateY(26px) rotate(${side * 24}deg)`, opacity: 0 }], { duration: 260, delay: late, fill: "backwards" }); return; }
+    const dy = y0 + seat * (h + gap) - gap / 2 - (keys[at].offsetTop - g / 2), to = `translateY(${dy}px)`; l.style.transform = to;
+    FX.a(l, [{ transform: "none" }, { transform: to }], { duration: 260, delay: wait + 30, easing: "cubic-bezier(.4,0,.25,1.25)", fill: "backwards" });
+    if (at === io) { l.style.zIndex = 5; FX.a(l, [0, 0, 16, -12, 5, 0].map((x, i) => ({ rotate: `${x * side}deg`, offset: [0, .14, .4, .65, .85, 1][i] })), { duration: wait + 300, delay: late }); }
+  });
   four.forEach((key, k) => {
-    const y = y0 + k * (h + gap) - key.offsetTop; key.style.transform = `translateY(${y}px)`;
-    FX.a(key, [{ transform: "none" }, { transform: `translateY(${y}px)` }], { duration: 210, delay: wait + 30, easing: "cubic-bezier(.5,0,.25,1.12)", fill: "backwards" });
+    const y = y0 + k * (h + gap) - key.offsetTop, below = keys.indexOf(key) > io; key.style.transform = `translateY(${y}px)`;
+    FX.a(key, [{ transform: "none" }, ...(below ? [{ transform: "translateY(5px)", offset: .22, easing: "cubic-bezier(.4,0,.25,1.25)" }] : []), { transform: `translateY(${y}px)` }], { duration: below ? 290 : 260, delay: below ? wait : wait + 30, easing: below ? "ease-out" : "cubic-bezier(.4,0,.25,1.25)", fill: "backwards" });
   });
   // right: a green light runs down the four that belong, while the strap closes on them
   if (!badKey && FX.ok()) four.forEach((key, k) => { const i = document.createElement("i"); i.className = "wlglow"; key.append(i); FX.a(i, [{ opacity: 0 }, { opacity: .85, offset: .35 }, { opacity: 0 }], { duration: 300, delay: wait + 60 + k * 70, fill: "backwards" }).finished.then(() => i.remove(), () => i.remove()); });
-  // your wrong pick: tugged at, but the links hold it
-  if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
+  // your wrong pick: pulled down hard, but its chains hold, and all that hangs under it jumps with it
+  if (badKey) [...keys, ...links].forEach(e => { const from = keys.indexOf(badKey), k = e.matches("button") ? keys.indexOf(e) : +e.style.getPropertyValue("--at") - .5; if (k > from - 1 && e !== oddKey) FX.a(e, [0, 6, -3, 3, 0].map(y => ({ translate: `0 ${k < from ? y / 2 : y}px` })), { duration: 260, easing: "ease-out" }); });
   const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translate(-22px,${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
   if (aside) FX.a(oddKey /* its opacity is fixed in the styles, so the filter fades it */, [{ transform: "none", filter: "opacity(1)", easing: "cubic-bezier(.4,0,.8,.6)" }, { transform: "scale(.9)", filter: "opacity(0)", offset: .24, easing: "steps(1,end)" }, { transform: `translateY(-12px) ${at}`, filter: "opacity(0)", offset: .7, easing: "cubic-bezier(.3,.7,.4,1)" }, { transform: at, filter: "opacity(1)" }], { duration: 560, delay: 90, easing: "linear", fill: "backwards" });
-  else FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translate(-8px,16px) rotate(1.5deg) scale(.88)", offset: .4, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translate(-20px,${y - 8}px) rotate(1deg) scale(.88)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
+  else FX.a(oddKey, [{ transform: "none", easing: "ease-out" }, { transform: "translateY(5px)", offset: .16, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(-20px,${y + 3}px) rotate(3deg) scale(.88)`, offset: .72, easing: "ease-out" }, { transform: `translate(-22px,${y - 5}px) rotate(-3deg) scale(.88)`, offset: .87 }, { transform: at }], { duration: 480, delay: badKey ? 160 : 0, fill: "backwards" });
   wlGoSign(vo, !badKey, end + 5 + (H - end - 5) / 2);
-  // a case behind the four, and the name on top of it
-  const box = document.createElement("div"); box.className = "wscase"; box.style.height = end + 5 + "px"; vo.append(box); FX.a(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: wait + 200, fill: "backwards" });
-  wlName(vo, group, !badKey, "scaleY(.15)", { delay: wait + 190 });
+  // the rod unfolds into the sign with the name
+  wlName(vo, group, !badKey, "scaleY(.12)", { delay: wait + 150 });
 }
 const WL_STAY = { ok: 2300, no: 4200 }, WL_DEAF = { ok: 450, no: 800 }; // how long a reason stays (right: 1.8 s once the bar lies there), and how long a tap still belongs to the answer
 const WL_NUMBER = /^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/i;
@@ -12033,7 +12048,7 @@ G({
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
     const names = []; // of every question: the pair (or the odd word), its link (or why it is odd), if you found it, and the word that goes round the score
-    const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
+    const used = new Set(S().vbSeen || []), asked = new Set(), found = new Set(); // this round: no question twice, and no answer twice (two questions have CARROT)
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
@@ -12046,7 +12061,8 @@ G({
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
-      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false;
+      const fresh = pool.filter(x => !found.has(x.ans)); if (!fresh.length) fresh.push(...bank.flat().filter(x => !asked.has(x.id) && !found.has(x.ans)));
+      cur = pick(fresh); used.add(cur.id); asked.add(cur.id); found.add(cur.ans); locked = false;
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]); sayAsk(ve, odd ? wlAsk(opts) : "What completes the pair?");
       if (odd) vo.classList.remove("shut", "won");
@@ -12635,19 +12651,20 @@ function codeEnd(stage, tale, key) {
   const el = document.createElement("div"); el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
   el.innerHTML = wheel.svg + `<div class="cmid"><b>0</b><span>correct</span></div>`;
   lens.innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); stage.insertBefore(el, box);
-  // every sign goes its own way round the middle, from its column in the key to its plate: all start together, the further ones take longer, so they stay in their order and land one after another; behind them the wheel comes up with its nine empty places, and the machine goes
+  // every sign goes its own way round the middle, from its column in the key to its plate: all start together, the further ones take longer, so they stay in their order and land one after another; the machine goes at once, and only when it is gone the wheel comes up behind them with its nine empty places, so the two are never seen through each other
   const come = (e, ms, delay, pseudoElement) => FX.a(e, [{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay, fill: "backwards", pseudoElement }), d = el.getBoundingClientRect(), u = 360 / D, lim = (Math.min(innerWidth / 2, d.width) - 18) * u;
   $$(".ckfly", el).forEach((e, i) => {
     const q = $$(".kc svg", box)[i].getBoundingClientRect(), t = (i + .5) * 40 * Math.PI / 180, ms = fly + i * step, x0 = (q.left + q.width / 2 - d.left) * u - 180, y0 = 180 - (q.top + q.height / 2 - d.top) * u, a0 = Math.atan2(x0, y0), r0 = Math.hypot(x0, y0), k0 = Math.min(q.width, q.height) * u * 30 / 29 / CK.size;
     const at = p => { const a = a0 + (t - a0) * p, r = Math.min(CK.sign + (r0 - CK.sign) * (1 - p) ** 2, p ? lim / Math.abs(Math.sin(a)) : 1e9); return `translate(${(r * Math.sin(a) - CK.sign * Math.sin(t)).toFixed(1)}px,${(CK.sign * Math.cos(t) - r * Math.cos(a)).toFixed(1)}px) scale(${(k0 + (1 - k0) * p).toFixed(3)})`; };
     FX.a(e, Array.from({ length: 17 }, (_, k) => { const p = k / 16; return { transform: at(p * p * (3 - 2 * p)) }; }), { duration: ms, delay: start, easing: "linear", fill: "backwards" });
+    FX.a($("svg", e), [{ stroke: "var(--ink)", offset: 0 }, { stroke: "var(--ink)", offset: .45 }, { stroke: "var(--di)", offset: .8 }, { stroke: "var(--di)", offset: 1 }], { duration: ms, delay: start, easing: "linear" }); // over the empty page a sign has the page's own ink
     come(e, 1, start - 1); come($$("text", el)[i], 160, start + ms - 130);
   });
-  const body = { duration: 260, delay: start, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
+  const gone = start + 110, body = { duration: 200, delay: gone, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
   FX.a(el, grow, { ...body, pseudoElement: "::before" }); $$(".track,.cksec,.mid", el).forEach(e => FX.a(e, grow, body)); come($(".cmid", el), 200, start + 260);
   $$(".kc svg", box).forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: start, fill: "forwards" }));
-  [box, pad].forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 190, delay: start + 30, fill: "forwards" }));
-  setTimeout(() => [box, pad].forEach(e => e.style.visibility = "hidden"), start + 240);
+  [box, pad].forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: gone - start - 10, delay: start, fill: "forwards" }));
+  setTimeout(() => [box, pad].forEach(e => e.style.visibility = "hidden"), gone);
   // the answers drop in
   const num = $(".cmid b", el), pips = $$(".ckp", el); let right = 0, over = false;
   tale.forEach(([, , ok], k) => {
@@ -12712,7 +12729,7 @@ G({
     };
     // the symbol you just answered stands on the left with its digit
     // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
-    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
+    const told = want => { const kc = ck.children[want - 1]; kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     const done = (ok, d, yours) => { tale.push([glyphs[queue[0]], yours || d, ok]); gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`]; };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
@@ -12720,13 +12737,14 @@ G({
       if (left <= 0 || d < 1 || d > N) return;
       // the next symbol is never the same one, so the same digit again within 150 ms is a double tap
       const now = performance.now(); if (d === lastD && now - lastAt < 150) return; lastD = d; lastAt = now;
+      $$(".flash-bad,.gotit", cp).forEach(b => b.classList.remove("flash-bad", "gotit")); $$(".told", ck).forEach(k => k.classList.remove("told")); // what the last answer left goes with this tap
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); btn.classList.remove("flash-bad"); FX.yes(btn, 260);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 260);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true); floatPts(cq, "+1", 300);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
         told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
@@ -12741,8 +12759,9 @@ G({
     cp.onclick = e => { const b = e.target.closest("[data-d]"); if (b) input(+b.dataset.d); };
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
-    // the end of a round without an answer (results-handover.js asks once it is saved): a short beat under the lens before the machine leaves
+    // the end of a round without an answer (results-handover.js asks once it is saved): a short beat under the lens, then the machine is gone before the dial comes
     const box = $(".cboard", stage); box.lookBack = () => { const c = getComputedStyle(box); ["--lz", "--cvh", "--cvf", "--gp"].forEach(v => box.style.setProperty(v, c.getPropertyValue(v))); /* a low phone has its own sizes while playing: the machine keeps them on its way out */ $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
+    box.ownWay = old => { const h = $(".gbar h2"); setTimeout(() => { old.remove(); if (h) h.style.opacity = ""; }, 190); }; // it stands until the dial comes, then it is gone at once
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
@@ -12988,6 +13007,8 @@ function bestDots() {
 // how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back names a percentage: that much of it
 const lessIsBetter = g => g.dir === "lo" && (S().skin !== "greek" || g.id === "schulte"); // Greek has its laurel instead of the ring, but Number Hunt shows its own (number-hunt-end.js)
 const ringShare = (g, score, best) => g.id === "nback" ? Math.min(1, score % 1 * 1.01) : lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
+// a round that earns no wreath (Greek: bare twigs): nothing right, N-Back under half, under your usual range by more than the whole width of that range, or (before there is a range) not half as good as your best
+const bareRound = (g, ur, score, best) => g.id === "nback" ? score % 1 * 101 < 49.5 : g.dir !== "lo" && !(score > 0) || !ur.ready && (g.dir === "lo" ? score > best * 2 : score * 2 < best) || ur.ready && ur.verdict < 0 && Math.abs(score - (g.dir === "lo" ? ur.b : ur.a)) > Math.max(ur.b - ur.a, Math.abs(ur.a) * .1);
 const dialPt = (r, f) => [60 + r * Math.sin(f * 2 * Math.PI), 60 - r * Math.cos(f * 2 * Math.PI)].map(x => x.toFixed(2)).join(" ");
 const dialMarks = (r0, on) => Array.from({ length: 60 }, (_, i) => i).filter(on).map(i => `M${dialPt(r0, i / 60)}L${dialPt(47.6, i / 60)}`).join("");
 function ringSvg(share, best) {
@@ -13093,7 +13114,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
-  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}" data-game="${g.id}"><span class="rsig">Round complete${sig}</span>
+  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : !best && !top && !up && bareRound(g, ur, score, r.best) ? " rbare" : ""}" data-game="${g.id}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${extra && extra.parts ? nbRing(extra.parts) : ""}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
@@ -14073,7 +14094,7 @@ const HOW_STEPS = {
   pairs: ["Two doors that match stay open.", ["Open two doors at a time.", "Find every pair in as few moves as you can."]],
   math: ["Type the answer. No Enter needed.", ["A correct answer moves on by itself.", "You have 60 seconds, and the problems get harder.", "Right answers in a row multiply your points."]],
   stroop: ["The word says blue, but the letters are red. Tap Red.", ["Tap the color of the letters, not the word.", "You have 45 seconds. Right answers in a row multiply your points.", "A wrong answer costs a point and your streak."]],
-  schulte: ["Tap 1, then 2, then 3, all the way to 25.", ["The clock starts on your first tap.", "Look at the middle and find the numbers from the corner of your eye.", "After three wrong taps in a row, the next number is shown."]],
+  schulte: ["Tap 1, then 2, then 3, all the way to 25.", ["The clock starts as soon as the numbers appear.", "Look at the middle and find the numbers from the corner of your eye.", "After three wrong taps in a row, the next number is shown."]],
   rotate: ["The same shape, turned. The others are flipped.", ["Tap the option that is the shape at the top, only turned.", "You have 60 seconds.", "Three right in a row moves you up a level."]],
   fold: ["The ring and the big dot are on opposite sides, so you never see both.", ["Fold the flat net in your head and tap the only cube it can make.", "10 puzzles. Two right in a row moves you up a level, and higher levels score more."]],
   coding: ["The key says this symbol is 3.", ["Find the symbol in the key and tap its digit.", "A wrong answer just moves on to the next symbol.", "90 seconds. Your score is how many you get right."]],
@@ -16880,6 +16901,8 @@ html[data-skin]:not(#x) .scorewrap::before{content:"";position:absolute;inset:-6
   animation:gkWreath 1.1s .25s cubic-bezier(.16,.84,.24,1) backwards}
 @keyframes gkWreath{from{--gka:0deg}to{--gka:180deg}}
 html[data-skin][data-theme="dark"]:not(#x) .scorewrap::before{filter:brightness(1.05)}
+/* a round near nothing, or far under your usual range (results-page.js): bare twigs with a few leaves, no ribbon */
+html[data-skin]:not(#x):not(#y) .rbare .scorewrap::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22480%22%20height%3D%22480%22%3E%0A%3Cpath%20d%3D%22M107.2%20213.1%20L100.9%20212.0%20L94.6%20210.4%20L88.5%20208.5%20L82.6%20206.0%20L76.8%20203.2%20L71.2%20200.0%20L65.9%20196.4%20L60.9%20192.5%20L56.1%20188.2%20L51.6%20183.6%20L47.5%20178.6%20L43.7%20173.4%20L40.3%20168.0%20L37.3%20162.3%20L34.7%20156.5%20L32.5%20150.4%20L30.7%20144.3%20L29.4%20138.0%20L28.5%20131.6%20L28.1%20125.2%20L28.1%20118.8%20L28.5%20112.4%20L29.4%20106.0%20L30.7%2099.7%20L32.5%2093.6%20L34.7%2087.5%20L37.3%2081.7%20L40.3%2076.0%20L43.7%2070.6%20L47.5%2065.4%20L51.6%2060.4%20L56.1%2055.8%20L60.9%2051.5%20L65.9%2047.6%20L71.2%2044.0%20L76.8%2040.8%20L82.6%2038.0%20L88.5%2035.5%20L94.6%2033.6%20L100.9%2032.0%22%20fill%3D%22none%22%20stroke%3D%22%235B6B2E%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2237.3%22%20cy%3D%22162.3%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2228.1%22%20cy%3D%22125.2%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2234.7%22%20cy%3D%2287.5%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2256.1%22%20cy%3D%2255.8%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%0A%3Cellipse%20cx%3D%2294.0%22%20cy%3D%22217.4%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-136.7%2094.0%20217.4%29%22%20fill%3D%22%232C7322%22/%3E%0A%3Cellipse%20cx%3D%2277.6%22%20cy%3D%22196.0%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-178.2%2077.6%20196.0%29%22%20fill%3D%22%233E9B2F%22/%3E%0A%3Cellipse%20cx%3D%2251.2%22%20cy%3D%22192.4%22%20rx%3D%2214.9%22%20ry%3D%225.7%22%20transform%3D%22rotate%28-107.6%2051.2%20192.4%29%22%20fill%3D%22%232C7322%22/%3E%0A%3Cellipse%20cx%3D%2237.6%22%20cy%3D%22146.5%22%20rx%3D%2213.9%22%20ry%3D%225.3%22%20transform%3D%22rotate%28-134.5%2037.6%20146.5%29%22%20fill%3D%22%233E9B2F%22/%3E%0A%3Cg%20transform%3D%22translate%28240%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M107.2%20213.1%20L100.9%20212.0%20L94.6%20210.4%20L88.5%20208.5%20L82.6%20206.0%20L76.8%20203.2%20L71.2%20200.0%20L65.9%20196.4%20L60.9%20192.5%20L56.1%20188.2%20L51.6%20183.6%20L47.5%20178.6%20L43.7%20173.4%20L40.3%20168.0%20L37.3%20162.3%20L34.7%20156.5%20L32.5%20150.4%20L30.7%20144.3%20L29.4%20138.0%20L28.5%20131.6%20L28.1%20125.2%20L28.1%20118.8%20L28.5%20112.4%20L29.4%20106.0%20L30.7%2099.7%20L32.5%2093.6%20L34.7%2087.5%20L37.3%2081.7%20L40.3%2076.0%20L43.7%2070.6%20L47.5%2065.4%20L51.6%2060.4%20L56.1%2055.8%20L60.9%2051.5%20L65.9%2047.6%20L71.2%2044.0%20L76.8%2040.8%20L82.6%2038.0%20L88.5%2035.5%20L94.6%2033.6%20L100.9%2032.0%22%20fill%3D%22none%22%20stroke%3D%22%235B6B2E%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2237.3%22%20cy%3D%22162.3%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2228.1%22%20cy%3D%22125.2%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2234.7%22%20cy%3D%2287.5%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%3Ccircle%20cx%3D%2256.1%22%20cy%3D%2255.8%22%20r%3D%222.6%22%20fill%3D%22%235B6B2E%22/%3E%0A%3Cellipse%20cx%3D%2297.6%22%20cy%3D%22204.1%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-192.7%2097.6%20204.1%29%22%20fill%3D%22%233E9B2F%22/%3E%0A%3Cellipse%20cx%3D%2270.9%22%20cy%3D%22207.6%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-122.2%2070.9%20207.6%29%22%20fill%3D%22%232C7322%22/%3E%0A%3Cellipse%20cx%3D%2246.5%22%20cy%3D%22166.3%22%20rx%3D%2214.4%22%20ry%3D%225.5%22%20transform%3D%22rotate%28-149.1%2046.5%20166.3%29%22%20fill%3D%22%233E9B2F%22/%3E%3C/g%3E%0A%3C/svg%3E%0A")}
 /* the round that finishes today's six: the wreath is gold, its ribbon green */
 html[data-skin]:not(#x):not(#y) .islast .scorewrap::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22480%22%20height%3D%22480%22%20xmlns%3Ac2pa%3D%22http%3A//c2pa.org/manifest%22%3E%0A%3Cpath%20d%3D%22M107.2%20213.1%20L100.9%20212.0%20L94.6%20210.4%20L88.5%20208.5%20L82.6%20206.0%20L76.8%20203.2%20L71.2%20200.0%20L65.9%20196.4%20L60.9%20192.5%20L56.1%20188.2%20L51.6%20183.6%20L47.5%20178.6%20L43.7%20173.4%20L40.3%20168.0%20L37.3%20162.3%20L34.7%20156.5%20L32.5%20150.4%20L30.7%20144.3%20L29.4%20138.0%20L28.5%20131.6%20L28.1%20125.2%20L28.1%20118.8%20L28.5%20112.4%20L29.4%20106.0%20L30.7%2099.7%20L32.5%2093.6%20L34.7%2087.5%20L37.3%2081.7%20L40.3%2076.0%20L43.7%2070.6%20L47.5%2065.4%20L51.6%2060.4%20L56.1%2055.8%20L60.9%2051.5%20L65.9%2047.6%20L71.2%2044.0%20L76.8%2040.8%20L82.6%2038.0%20L88.5%2035.5%20L94.6%2033.6%20L100.9%2032.0%22%20fill%3D%22none%22%20stroke%3D%22%238A6220%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%2297.6%22%20cy%3D%22204.1%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-192.7%2097.6%20204.1%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2294.0%22%20cy%3D%22217.4%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-136.7%2094.0%20217.4%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2277.6%22%20cy%3D%22196.0%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-178.2%2077.6%20196.0%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2270.9%22%20cy%3D%22207.6%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-122.2%2070.9%20207.6%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2260.2%22%20cy%3D%22183.2%22%20rx%3D%2214.9%22%20ry%3D%225.7%22%20transform%3D%22rotate%28-163.6%2060.2%20183.2%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2251.2%22%20cy%3D%22192.4%22%20rx%3D%2214.9%22%20ry%3D%225.7%22%20transform%3D%22rotate%28-107.6%2051.2%20192.4%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2246.5%22%20cy%3D%22166.3%22%20rx%3D%2214.4%22%20ry%3D%225.5%22%20transform%3D%22rotate%28-149.1%2046.5%20166.3%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2235.9%22%20cy%3D%22172.7%22%20rx%3D%2214.4%22%20ry%3D%225.5%22%20transform%3D%22rotate%28-93.1%2035.9%20172.7%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2237.6%22%20cy%3D%22146.5%22%20rx%3D%2213.9%22%20ry%3D%225.3%22%20transform%3D%22rotate%28-134.5%2037.6%20146.5%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2226.1%22%20cy%3D%22149.9%22%20rx%3D%2213.9%22%20ry%3D%225.3%22%20transform%3D%22rotate%28-78.5%2026.1%20149.9%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2233.8%22%20cy%3D%22125.0%22%20rx%3D%2213.4%22%20ry%3D%225.1%22%20transform%3D%22rotate%28-120.0%2033.8%20125.0%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2222.3%22%20cy%3D%22125.4%22%20rx%3D%2213.4%22%20ry%3D%225.1%22%20transform%3D%22rotate%28-64.0%2022.3%20125.4%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2235.6%22%20cy%3D%22103.2%22%20rx%3D%2212.8%22%20ry%3D%224.9%22%20transform%3D%22rotate%28-105.5%2035.6%20103.2%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2224.8%22%20cy%3D%22100.8%22%20rx%3D%2212.8%22%20ry%3D%224.9%22%20transform%3D%22rotate%28-49.5%2024.8%20100.8%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2242.8%22%20cy%3D%2282.5%22%20rx%3D%2212.3%22%20ry%3D%224.7%22%20transform%3D%22rotate%28-90.9%2042.8%2082.5%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2233.3%22%20cy%3D%2277.7%22%20rx%3D%2212.3%22%20ry%3D%224.7%22%20transform%3D%22rotate%28-34.9%2033.3%2077.7%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2255.1%22%20cy%3D%2264.3%22%20rx%3D%2211.9%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-76.4%2055.1%2064.3%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2247.4%22%20cy%3D%2257.5%22%20rx%3D%2211.9%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-20.4%2047.4%2057.5%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2271.5%22%20cy%3D%2249.6%22%20rx%3D%2211.3%22%20ry%3D%224.3%22%20transform%3D%22rotate%28-61.8%2071.5%2049.6%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2266.1%22%20cy%3D%2241.5%22%20rx%3D%2211.3%22%20ry%3D%224.3%22%20transform%3D%22rotate%28-5.8%2066.1%2041.5%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Cellipse%20cx%3D%2291.2%22%20cy%3D%2239.6%22%20rx%3D%2210.8%22%20ry%3D%224.2%22%20transform%3D%22rotate%28-47.3%2091.2%2039.6%29%22%20fill%3D%22%23E8BC52%22/%3E%0A%3Cellipse%20cx%3D%2288.1%22%20cy%3D%2230.8%22%20rx%3D%2210.8%22%20ry%3D%224.2%22%20transform%3D%22rotate%288.7%2088.1%2030.8%29%22%20fill%3D%22%23A87420%22/%3E%0A%3Ccircle%20cx%3D%2243.7%22%20cy%3D%22173.4%22%20r%3D%222.6%22%20fill%3D%22%232C7322%22/%3E%0A%3Ccircle%20cx%3D%2232.1%22%20cy%3D%2294.8%22%20r%3D%222.6%22%20fill%3D%22%232C7322%22/%3E%0A%3Cg%20transform%3D%22translate%28240%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M107.2%20213.1%20L100.9%20212.0%20L94.6%20210.4%20L88.5%20208.5%20L82.6%20206.0%20L76.8%20203.2%20L71.2%20200.0%20L65.9%20196.4%20L60.9%20192.5%20L56.1%20188.2%20L51.6%20183.6%20L47.5%20178.6%20L43.7%20173.4%20L40.3%20168.0%20L37.3%20162.3%20L34.7%20156.5%20L32.5%20150.4%20L30.7%20144.3%20L29.4%20138.0%20L28.5%20131.6%20L28.1%20125.2%20L28.1%20118.8%20L28.5%20112.4%20L29.4%20106.0%20L30.7%2099.7%20L32.5%2093.6%20L34.7%2087.5%20L37.3%2081.7%20L40.3%2076.0%20L43.7%2070.6%20L47.5%2065.4%20L51.6%2060.4%20L56.1%2055.8%20L60.9%2051.5%20L65.9%2047.6%20L71.2%2044.0%20L76.8%2040.8%20L82.6%2038.0%20L88.5%2035.5%20L94.6%2033.6%20L100.9%2032.0%22%20fill%3D%22none%22%20stroke%3D%22%238A6220%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2297.6%22%20cy%3D%22204.1%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-192.7%2097.6%20204.1%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2294.0%22%20cy%3D%22217.4%22%20rx%3D%2215.9%22%20ry%3D%226.1%22%20transform%3D%22rotate%28-136.7%2094.0%20217.4%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2277.6%22%20cy%3D%22196.0%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-178.2%2077.6%20196.0%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2270.9%22%20cy%3D%22207.6%22%20rx%3D%2215.4%22%20ry%3D%225.9%22%20transform%3D%22rotate%28-122.2%2070.9%20207.6%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2260.2%22%20cy%3D%22183.2%22%20rx%3D%2214.9%22%20ry%3D%225.7%22%20transform%3D%22rotate%28-163.6%2060.2%20183.2%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2251.2%22%20cy%3D%22192.4%22%20rx%3D%2214.9%22%20ry%3D%225.7%22%20transform%3D%22rotate%28-107.6%2051.2%20192.4%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2246.5%22%20cy%3D%22166.3%22%20rx%3D%2214.4%22%20ry%3D%225.5%22%20transform%3D%22rotate%28-149.1%2046.5%20166.3%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2235.9%22%20cy%3D%22172.7%22%20rx%3D%2214.4%22%20ry%3D%225.5%22%20transform%3D%22rotate%28-93.1%2035.9%20172.7%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2237.6%22%20cy%3D%22146.5%22%20rx%3D%2213.9%22%20ry%3D%225.3%22%20transform%3D%22rotate%28-134.5%2037.6%20146.5%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2226.1%22%20cy%3D%22149.9%22%20rx%3D%2213.9%22%20ry%3D%225.3%22%20transform%3D%22rotate%28-78.5%2026.1%20149.9%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2233.8%22%20cy%3D%22125.0%22%20rx%3D%2213.4%22%20ry%3D%225.1%22%20transform%3D%22rotate%28-120.0%2033.8%20125.0%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2222.3%22%20cy%3D%22125.4%22%20rx%3D%2213.4%22%20ry%3D%225.1%22%20transform%3D%22rotate%28-64.0%2022.3%20125.4%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2235.6%22%20cy%3D%22103.2%22%20rx%3D%2212.8%22%20ry%3D%224.9%22%20transform%3D%22rotate%28-105.5%2035.6%20103.2%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2224.8%22%20cy%3D%22100.8%22%20rx%3D%2212.8%22%20ry%3D%224.9%22%20transform%3D%22rotate%28-49.5%2024.8%20100.8%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2242.8%22%20cy%3D%2282.5%22%20rx%3D%2212.3%22%20ry%3D%224.7%22%20transform%3D%22rotate%28-90.9%2042.8%2082.5%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2233.3%22%20cy%3D%2277.7%22%20rx%3D%2212.3%22%20ry%3D%224.7%22%20transform%3D%22rotate%28-34.9%2033.3%2077.7%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2255.1%22%20cy%3D%2264.3%22%20rx%3D%2211.9%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-76.4%2055.1%2064.3%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2247.4%22%20cy%3D%2257.5%22%20rx%3D%2211.9%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-20.4%2047.4%2057.5%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2271.5%22%20cy%3D%2249.6%22%20rx%3D%2211.3%22%20ry%3D%224.3%22%20transform%3D%22rotate%28-61.8%2071.5%2049.6%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2266.1%22%20cy%3D%2241.5%22%20rx%3D%2211.3%22%20ry%3D%224.3%22%20transform%3D%22rotate%28-5.8%2066.1%2041.5%29%22%20fill%3D%22%23A87420%22/%3E%3Cellipse%20cx%3D%2291.2%22%20cy%3D%2239.6%22%20rx%3D%2210.8%22%20ry%3D%224.2%22%20transform%3D%22rotate%28-47.3%2091.2%2039.6%29%22%20fill%3D%22%23CF9A35%22/%3E%3Cellipse%20cx%3D%2288.1%22%20cy%3D%2230.8%22%20rx%3D%2210.8%22%20ry%3D%224.2%22%20transform%3D%22rotate%288.7%2088.1%2030.8%29%22%20fill%3D%22%23A87420%22/%3E%3Ccircle%20cx%3D%2243.7%22%20cy%3D%22173.4%22%20r%3D%222.6%22%20fill%3D%22%232C7322%22/%3E%3Ccircle%20cx%3D%2232.1%22%20cy%3D%2294.8%22%20r%3D%222.6%22%20fill%3D%22%232C7322%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M104%20214%20Q90%20230%2096%20236%20L112%20220Z%22%20fill%3D%22%233E9B2F%22/%3E%3Cpath%20d%3D%22M136%20214%20Q150%20230%20144%20236%20L128%20220Z%22%20fill%3D%22%232C7322%22/%3E%3Cellipse%20cx%3D%22120%22%20cy%3D%22214%22%20rx%3D%2210%22%20ry%3D%227%22%20fill%3D%22%233E9B2F%22/%3E%3Cpath%20d%3D%22M120%20207%20A10%207%200%200%201%20120%20221Z%22%20fill%3D%22%232C7322%22/%3E%0A%3Cmetadata%3E%3Cc2pa%3Amanifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZjM0NzM4Zi1jOWRhLTRhZTMtYjYzYS05OGZlYzMzZWY4NWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLFcZznGoPvtZuwCWi3YIJ0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1YTUxNjg4MS03YzM3LTRhMzItOWZhYi1kZmMzNGViN2M2YTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCoXb5qDTrNLsjj0qqhedugAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQ16lfaL2asotbCWTjuC9E9cVW2SlvQBn%2BzEUl2%2BuyXakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLbu0tBiU1yLj6avxAgaWXAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEm/qNL4zUd1PaQbDOES3Z%2Bpw6Y2WB%2BMjuACYwSB5EvFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRhyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNmMzQ3MzhmLWM5ZGEtNGFlMy1iNjNhLTk4ZmVjMzNlZjg1Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZkYTc3ODM3LWViN2UtNGU0OS05ODViLTJiMTI2YTg5ZDE2MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBDXqV9ovZqyi1sJZOO4L0T1xVbZKW9AGf7MRSXb67JdqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggPCnc0VUCPOrkyKtxHQmXYptLAndusLbO6t6odHPlfcmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOxlg3ZbvdlSPK9kblobSMqZb5TuXHO9%2B3bY0FP0tYh90Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFW1WdVp1tb4fWkIeaenQXu7/BlDTYvrUcrcpeBkrDgFKMGSZ7Z3I0zpDSR7/0jAMcdQgWPSy/FOPw6iu5YyzAI%3D%3C/c2pa%3Amanifest%3E%3C/metadata%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){html[data-skin]:not(#x) .scorewrap::before{animation:none}}
@@ -17572,7 +17595,7 @@ html[data-skin="greek"]{--nblamp:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27htt
 --lamp:var(--nbfire) 50% calc(100% - 5px)/min(82%,78px,9.5vh) no-repeat,radial-gradient(circle at 50% 60%,#FFF6CF 20%,#FFC94D 75%,#F0A428);--lampsh:0 0 0 4px #FFF3C4,0 0 36px 12px rgba(255,190,70,.75)}
 html[data-skin="greek"][data-theme="dark"]{--bf:linear-gradient(170deg,#A8987A,#86775A);--bfl:#CDBE9D;--bfs:#2F2716;--bl1:#8A7B5C;--bl2:#746649;--blt:#17110A;--bc:var(--nblamp) 50% calc(100% - 5px)/min(64%,60px) no-repeat,linear-gradient(#0D0906,#33251A);--bcs:inset 5px 6px 0 rgba(0,0,0,.45),0 0 0 3px #74664A,0 3px 0 4px #BCAD8B}
 html[data-skin="greek"] .nbg{gap:14px 16px;padding:4px 6px}html[data-skin="greek"] .nbg i{border-radius:50% 50% 4px 4px/min(50%,58px) min(50%,58px) 4px 4px}
-html[data-skin="greek"] .nbl>b{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
+html[data-skin="greek"] .nbago{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
 html[data-skin="greek"] .nbg i u{background:rgba(255,246,224,.34);box-shadow:0 0 0 4px #FFFDF4}
 html[data-skin="greek"] .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}html[data-skin="greek"] .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
 html[data-skin="greek"][data-scr="game"] .asked .far{background:linear-gradient(#FFFDF4,#FFF1D0)}
@@ -17675,6 +17698,8 @@ html[data-skin="greek"] .slk-grip::after{background:linear-gradient(rgba(21,13,5
 html[data-skin="greek"] .slk-face.ask{color:#2F7A22}html[data-skin="greek"] .slk-face .car{background:#2F7A22}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#6A4618,#6A4618);--rest-sh:inset 0 3px 0 #4A3010,0 1.5px 0 #A67C42;--rest-ink:#F3E2BE;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#F3E2BE!important;text-shadow:none!important}
+/* Hint keeps the shape of its key while it can't be used: the clay of the number keys beside it, a step darker */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .slk-form #eh:disabled{background:#A5834A!important;color:#2A1C08!important;box-shadow:inset 0 2px 0 #C4A068,0 3px 0 #5C3D12!important}
 /* above: Check while there is nothing to check is a hollow in the bronze, not a black key */
 /* these digits stand higher on their line than Lab's */
 html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
@@ -17768,6 +17793,8 @@ html[data-skin="greek"] .hcount.all{--hl-now:#FFF6DD;--hl-glow:rgba(255,196,96,.
 html[data-skin="greek"] .hcount>b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0;padding-top:.08em}
 @media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{--hn:clamp(60px,10.4dvh,90px);height:clamp(92px,14.4dvh,126px);padding-top:16px}html[data-skin="greek"] .hcount.all{--hn:clamp(50px,8.6dvh,74px)}}
 @media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .hsheet{padding:2px 14px 14px}}
+/* two figures of Cinzel are wide: a step smaller than Lab's, so they keep clear of the edges */
+html[data-skin="greek"] .hsheet button::before{font-size:min(38.5px,9.85vw)}@media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .hsheet button::before{font-size:33px}}@media (max-width:699px) and (max-height:620px){html[data-skin="greek"] .hsheet button.bad:is(*,:active)::before{font-size:27.5px}}
 /* ---- Symbol Code: a frieze in red clay. The key is nine painted fields over their digits; the numbers you press are marble ---- */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#A4502D;--fz-hi:#CE8059;--fz-lo:#642F17;--fz-lo2:#3A180A;--fz-ink:#FBF1DE}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.cpad){--fz:#833D20;--fz-hi:#AE6440;--fz-lo:#3A180A;--fz-lo2:#1C0B04}
@@ -17902,6 +17929,7 @@ html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x)
 /* by night the keys are a step lighter than their bed, so none looks switched off */html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n){--key-bg:linear-gradient(#5C554B,#5C554B);--ks:inset 0 2px 0 #8C8272,inset -2px 0 0 #4A443C,inset 0 -2px 0 #4A443C;--tool-bg:linear-gradient(#3F3931,#3F3931);--ts:inset 0 2px 0 #655C50}
 /* short phones: a smaller question mark and a thinner shade, so the seat holds it whole */
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage.stage .mxbox .tile.q{font-size:28px;line-height:1;box-shadow:inset 0 0 0 2.5px var(--lime),inset 0 5px 0 rgba(4,14,30,.45),0 1px 0 rgba(255,255,255,.3)!important}}
+/* Sudoku: Undo, Hint, Erase and Notes are stone, a step quieter than the marble numbers above them */html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>.sd):not(:has(.cc,.les,.result)) .pad .tools button.tl:not(.on){--tool-bg:linear-gradient(#CBC1AB,#CBC1AB)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .mex{padding-top:24px;background:var(--disp-bg);box-shadow:var(--disp-sh);margin-bottom:4px}
 html[data-skin="greek"]:not(#x):not(#y) .msteps li::before{font:800 16px/1.35 "Cinzel",Georgia,serif;color:var(--ink)}
 html[data-skin="greek"]:not(#x):not(#y) .gwrap .manual .btn.mgo{border-radius:12px!important;background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;margin-bottom:5px}
@@ -20518,6 +20546,8 @@ html.lay-d:not([data-x]) #stage#stage#stage:has(.dig) .kpad button{height:40px!i
 .dcells.dcells.sptold:has(i:nth-child(4)){--fh:min(var(--hh),calc(var(--w)*2.4))}.dcells.dcells.sptold:has(i:nth-child(6)){--gx:7px;--fh:min(var(--hh),calc(var(--w)*3))}.dcells.dcells.sptold:has(i:nth-child(9)){--gx:5px}.dcells.dcells.sptold:has(i:nth-child(13)){--gx:3px}
 .dcells.sptold i{font-size:min(calc(var(--w)*1.3),calc(var(--fh)*.86))}.dcells.sptold .sptag{font-size:inherit}
 .dcells.sptold i.y{background:linear-gradient(#FFF,#F1F1F4 49.5%,#D6D6DD 50%,#F2F2F5 70%);color:var(--up-ink);box-shadow:inset 0 1px 0 #FFF,0 5px 0 #8E8E9A,0 6px 0 #5C5C67,0 9px 0 #3A3A43,0 10px 0 #202026,0 18px 16px rgba(0,0,0,.5)}.dcells.sptold i.y::after{background:#77777F}
+/* "It was" is the answer, shown: a green outline, as in the other games (over the digit's joint, under the card you typed) */
+.dcells.sptold i{outline:4px solid var(--shown);outline-offset:-4px}
 /* right: white like the rest, on a green foot */
 html .sptag.sptag:not(.n){color:var(--up-ink);background:linear-gradient(#FFF,#F1F1F4 49.5%,#D6D6DD 50%,#F2F2F5 70%);box-shadow:inset 0 1px 0 #FFF,0 5px 0 #1FAA69,0 6px 0 #000}
 html:not([data-skin="greek"]) .dcells.sptold i::after{background:#77777F}
@@ -21125,26 +21155,36 @@ html[data-scr="game"] .qbox .vq.shut .vp>.w:first-child{transform:translateX(4px
 @media (max-width:699px) and (max-height:620px){html .ttray{--sg:28px}.wband{margin-top:2px}.vq.shut .vp:first-child{transform:translateY(5px)}}
 @media (min-width:700px){html .ttray{--sg:46px}}
 @media (prefers-reduced-motion:reduce){.vq .vp,.vq .vp>.w{transition:none}}
-.stage .wlodd>.vopts.odd{--g:22px;--ln:58px;--vbw:70;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 6px}
-.stage .wlodd>.vopts.odd.shut{pointer-events:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button>.k{display:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button::before{content:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E9A!important;transition-duration:.03s!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.no{box-shadow:inset 0 0 0 4px #C4232A,var(--up-sh)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.off{z-index:4!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
-/* the name grows out of the upper edge of the four: it never crosses the reason above it */
-.wlodd .wname{transform-origin:50% 100%}
+.stage .wlodd>.vopts.odd{--rod:10px;--g:20px;--g2:14px;--pb:10px;--ln:50px;--vbw:70;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:calc(var(--rod) + var(--g)) 0 var(--pb)}
+html .wlodd{--en-bg:linear-gradient(112deg,rgba(255,255,255,0) 58%,rgba(23,23,40,.05) 58.4%),linear-gradient(#FFF,#F1F1F5);--en-line:#17171B;--en-side:#A6A6B2;--en-fall:7px 13px 13px rgba(23,23,40,.3);
+--en-sh:inset 0 0 0 3.5px #FFF,inset 0 0 0 5.5px var(--en-line),0 3px 0 var(--en-side),var(--en-fall);--en-ok:inset 0 0 0 3.5px #1B9157,inset 0 0 0 5.5px rgba(255,255,255,.9),0 3px 0 #0A5230,var(--en-fall)}
+html:not([data-skin="greek"]):not([data-theme="dark"]) .wlodd{--disp-bg:radial-gradient(130% 80% at 22% 0,#F4F4F8,#D3D3DC 55%,#B7B7C3)}
+html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--disp-bg:radial-gradient(130% 80% at 22% 0,#565663,#3A3A44 55%,#26262C);--en-fall:7px 13px 13px rgba(0,0,0,.5)}
+html[data-skin="greek"] .wlodd{--en-bg:linear-gradient(112deg,rgba(255,255,255,0) 58%,rgba(90,60,20,.06) 58.4%),linear-gradient(#FBF8F0,#EFE8D9);--en-line:#34465A;--en-side:#A99F8A;--en-fall:6px 11px 10px rgba(0,0,0,.55);--en-sh:inset 0 0 0 3.5px #FBF8F0,inset 0 0 0 5.5px var(--en-line),0 3px 0 var(--en-side),var(--en-fall);--en-ok:inset 0 0 0 3.5px #2F7A24,inset 0 0 0 5.5px #E3BE82,0 3px 0 #1D4E14,var(--en-fall)}
+.stage .wlodd>.vopts.odd.shut{pointer-events:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--en-bg)!important;box-shadow:var(--en-sh)!important;color:var(--up-ink)!important;opacity:1!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button>.k{display:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button::before{content:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 0 0 3.5px #FFF,inset 0 0 0 5.5px var(--en-line),0 1px 0 var(--en-side),4px 7px 8px rgba(23,23,40,.3)!important;transition-duration:.03s!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--en-ok)!important;color:#FFF!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.no{z-index:1!important;box-shadow:inset 0 0 0 5.5px #C4232A,0 3px 0 #7D1217,var(--en-fall)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 5.5px var(--shown),0 3px 0 var(--en-side),var(--en-fall)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.off{z-index:4!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
+/* the name unfolds from the rod: an enamel sign with a white line; the four hang on it */
+.wlodd .wname{z-index:2;left:-2px;right:-2px;transform-origin:50% 0;border-radius:10px;--nm-sh:inset 0 0 0 3.5px #2F2F37,inset 0 0 0 5.5px rgba(255,255,255,.85),0 3px 0 #0A0A0C,var(--en-fall);--nw-sh:var(--en-ok)}html[data-skin="greek"] .wlodd .wname{--nm-sh:inset 0 0 0 3.5px #34465A,inset 0 0 0 5.5px #E3BE82,0 3px 0 #14202C,var(--en-fall)}
+.wlodd .wname>b{font-size:calc(var(--sg)*.54);translate:0 -1px}
 /* a low bar: the word gives way to the plate with the reason */
 @media (max-height:740px),(min-width:700px){html .stage .wlodd>.vopts.odd>button:has(.rtag)>.vw{scale:.8;translate:0 calc(var(--ak-pl)*-.44)}}
-/* a link: the one of the pairs, standing up. Its two pins sit in the bar above and the bar below */
-.wsl{position:absolute;z-index:3;width:var(--ln);height:calc(var(--ln)*.342);margin:calc(var(--ln)*-.171 - 1px) 0 0 calc(var(--ln)*-.5);top:calc((100% - 6px + var(--g))/5*var(--at) - var(--g)/2);left:32px;rotate:90deg;background:var(--wlink) center/100% 100%;filter:drop-shadow(2px 0 1.500px rgba(0,0,0,.4));pointer-events:none}
-.wsl.r{left:calc(100% - 32px)}
-/* its second pin is drawn dark in the picture: it is filled here */
-.wsl::after{content:"";position:absolute;left:76.050%;top:30%;width:13.700%;height:40%;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wsl::after{background:#F6DDB0}
 /* the light that runs down the four when you found the odd one */
 .wlglow{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2FBF7A;opacity:0;pointer-events:none}html[data-skin="greek"] .wlglow{background:#6CBF4E}
-/* the closed strap */
-.wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
-@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
-@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--g:14px;--ln:38px;--vbw:80;padding-bottom:4px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}.wsl{left:26px}.wsl.r{left:calc(100% - 26px)}}
-@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:18px;--ln:50px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
+@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--rod:8px;--g:16px;--g2:11px;--pb:8px;--ln:42px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
+@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--rod:6px;--g:12px;--g2:8px;--pb:6px;--ln:33px;--vbw:80}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}}
+@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:17px;--g2:12px;--ln:44px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
 /* Cinzel has one width only: its sizes lie closer together, so the words change less from question to question */
 @media (max-width:699px) and (min-height:741px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:50;--vbl:44}}
+html{--wchain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 64'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='4' x2='20'%3E%3Cstop stop-color='%23FFFFFF'/%3E%3Cstop offset='.3' stop-color='%23B9B9C5'/%3E%3Cstop offset='1' stop-color='%236E6E7B'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='1' y2='1'%3E%3Cstop stop-color='%23FFFFFF'/%3E%3Cstop offset='.5' stop-color='%23B9B9C5'/%3E%3Cstop offset='1' stop-color='%236E6E7B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='10' r='9.4' fill='url(%23b)' stroke='%232A2A32' stroke-width='.8'/%3E%3Ccircle cx='12' cy='10' r='6.2' fill='%2317171B'/%3E%3Ccircle cx='12' cy='54' r='9.4' fill='url(%23b)' stroke='%232A2A32' stroke-width='.8'/%3E%3Ccircle cx='12' cy='54' r='6.2' fill='%2317171B'/%3E%3Crect x='6.5' y='10' width='11' height='20' rx='5.5' fill='none' stroke='%232A2A32' stroke-width='5.6'/%3E%3Crect x='6.5' y='10' width='11' height='20' rx='5.5' fill='none' stroke='url(%23a)' stroke-width='3.6'/%3E%3Cpath d='M5.9 16V24M8.6 10.6a5 5 0 0 1 4-.6' fill='none' stroke='%23FFFFFF' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='6.5' y='34' width='11' height='20' rx='5.5' fill='none' stroke='%232A2A32' stroke-width='5.6'/%3E%3Crect x='6.5' y='34' width='11' height='20' rx='5.5' fill='none' stroke='url(%23a)' stroke-width='3.6'/%3E%3Cpath d='M5.9 40V48M8.6 34.6a5 5 0 0 1 4-.6' fill='none' stroke='%23FFFFFF' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='9.4' y='25' width='5.2' height='14' rx='2.6' fill='url(%23a)' stroke='%232A2A32'/%3E%3Cpath d='M11.200 27.500v8' stroke='%23FFFFFF' stroke-width='1.200' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-skin="greek"]{--wchain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 64'%3E%3Cdefs%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='4' x2='20'%3E%3Cstop stop-color='%23FBE6BE'/%3E%3Cstop offset='.3' stop-color='%23CF9F5C'/%3E%3Cstop offset='1' stop-color='%237F5926'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='1' y2='1'%3E%3Cstop stop-color='%23FBE6BE'/%3E%3Cstop offset='.5' stop-color='%23CF9F5C'/%3E%3Cstop offset='1' stop-color='%237F5926'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='10' r='9.4' fill='url(%23b)' stroke='%233A280F' stroke-width='.8'/%3E%3Ccircle cx='12' cy='10' r='6.2' fill='%231B130A'/%3E%3Ccircle cx='12' cy='54' r='9.4' fill='url(%23b)' stroke='%233A280F' stroke-width='.8'/%3E%3Ccircle cx='12' cy='54' r='6.2' fill='%231B130A'/%3E%3Crect x='6.5' y='10' width='11' height='20' rx='5.5' fill='none' stroke='%233A280F' stroke-width='5.6'/%3E%3Crect x='6.5' y='10' width='11' height='20' rx='5.5' fill='none' stroke='url(%23a)' stroke-width='3.6'/%3E%3Cpath d='M5.9 16V24M8.6 10.6a5 5 0 0 1 4-.6' fill='none' stroke='%23FBE6BE' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='6.5' y='34' width='11' height='20' rx='5.5' fill='none' stroke='%233A280F' stroke-width='5.6'/%3E%3Crect x='6.5' y='34' width='11' height='20' rx='5.5' fill='none' stroke='url(%23a)' stroke-width='3.6'/%3E%3Cpath d='M5.9 40V48M8.6 34.6a5 5 0 0 1 4-.6' fill='none' stroke='%23FBE6BE' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='9.4' y='25' width='5.2' height='14' rx='2.6' fill='url(%23a)' stroke='%233A280F'/%3E%3Cpath d='M11.200 27.500v8' stroke='%23FBE6BE' stroke-width='1.200' stroke-linecap='round'/%3E%3C/svg%3E")}
+.wlodd{--rod-bg:linear-gradient(#FDFDFF,#B9B9C5 28%,#8A8A97 62%,#4A4A55);--rod-cap:linear-gradient(90deg,#4A4A55,#24242A)}
+html[data-skin="greek"] .wlodd{--rod-bg:linear-gradient(#FBE6BE,#CF9F5C 30%,#9C7136 64%,#54390F);--rod-cap:linear-gradient(90deg,#7F5926,#4A3417)}
+.wlrod{position:absolute;z-index:2;left:-2px;right:-2px;top:0;height:var(--rod);border-radius:3px;background:var(--rod-bg);box-shadow:0 0 0 1px rgba(23,23,27,.55),5px 9px 8px rgba(23,23,40,.3);pointer-events:none}
+.wlrod::before,.wlrod::after{content:"";position:absolute;top:-3px;bottom:-3px;width:9px;left:-3px;border-radius:3px;background:var(--rod-cap);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45)}.wlrod::after{left:auto;right:-3px}
+.vopts.odd.shut>.wlrod{opacity:0;transition:opacity .08s .3s}
+.wsl{position:absolute;z-index:3;width:calc(var(--ln)*.375);height:var(--ln);margin:calc(var(--ln)/-2) 0 0 calc(var(--ln)*-.1875);left:32px;top:calc(var(--rod) + var(--g)/2 + (100% - var(--rod) - var(--pb))/5*var(--at));transform-origin:50% 15%;background:var(--wchain) center/100% 100%;filter:drop-shadow(3px 5px 2px rgba(23,23,40,.32));pointer-events:none}
+.wsl.r{left:calc(100% - 32px)}
+@media (max-width:699px) and (max-height:620px){.wsl{left:25px}.wlodd .wname>b{font-size:14px}.wsl.r{left:calc(100% - 25px)}}
+@media (prefers-reduced-motion:reduce){.vopts.odd.shut>.wlrod{transition:none}}
 .wlend{--we:20px;--wn-bg:linear-gradient(#1F9E61,#0E7143);--wn-lo:#0A5230;--wm-bg:linear-gradient(#FFF,#E6E6EB);--wm-lo:#9A9AA6;--wm-ink:#4A4A55;position:absolute;z-index:6;display:flex;flex-direction:column;gap:7px;box-sizing:border-box}
 html[data-theme="dark"] .wlend{--wm-bg:linear-gradient(#41414B,#33333C);--wm-lo:#17171B;--wm-ink:#C3C3CC}
 html[data-skin="greek"] .wlend{--we:20px;--wn-bg:#2F7A24;--wn-lo:#1D4E14;--wm-bg:#F6F2E9;--wm-lo:#A99F8A;--wm-ink:#4F5A66}
@@ -21171,8 +21211,8 @@ html[data-skin="greek"] .wring text{font:700 13.500px var(--f-body);font-variati
 .wring{--wc1:#8E8E9B;--wc2:#4A4A55;--wc3:#F4F4F8}html[data-skin="greek"] .wring{--wc1:#C99B5A;--wc2:#5C3F18;--wc3:#F6DCA8}.isbest .wring.wring{--wc1:#EDBE48;--wc2:#8A5C0C;--wc3:#FFF3BF}
 /* the copy: only its keys, and a missed word has a pale plate on its way */
 .wring.wrair{z-index:9}.wrair .wrbed,.wrair .wrrim,.wrair .wrc{display:none}.wrair .wrk:not(.won)>.wrf{fill:var(--wb);stroke:var(--wb);stroke-width:5;stroke-linejoin:round}
-/* a low phone: too small for words. Green parts, and an open place where a word was missed */.wring.bare:not(.wrair) text,.wring.bare .wrc,.wring.bare .wrg,.wring.bare .wrbed,.wring.bare .wrrim{display:none}
-.wring.bare .wrk.won>.wrf{fill:var(--wke);stroke:var(--wke);filter:none}.wring.bare:not(.wrair) .wrk:not(.won)>.wrf{fill:none;stroke:var(--wbr);stroke-width:2.500}.wrair.bare .wrk.won>text{fill:#FFF}html[data-theme="dark"] .wrair.bare .wrk.won>text{fill:#0C2A1B}
+/* a low phone: too small for words, so the plates carry none on their way either. Green parts, and an open place where a word was missed */.wring.bare text,.wring.bare .wrc,.wring.bare .wrg,.wring.bare .wrbed,.wring.bare .wrrim{display:none}
+.wring.bare .wrk.won>.wrf{fill:var(--wke);stroke:var(--wke);filter:none}.wring.bare:not(.wrair) .wrk:not(.won)>.wrf{fill:none;stroke:var(--wbr);stroke-width:2.500}
 /* the page round it */html:is(*,#h#h#h#h#h) .stage .wrpage .burst{scale:.93}html:is(*,#h#h#h#h#h#h) .stage .wrpage.wrpage.rpage>.scorewrap.scorewrap{--wri:.77;--rb:min(300px,35.2dvh);animation:none}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .wrpage.rpage>.scorewrap::before{inset:calc(var(--ring)*(1 - var(--wri))/2)}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .wrpage.rpage>.scorewrap::after{content:none}html:is(*,#h#h#h#h#h) .stage .wrpage .sring{scale:var(--wri)}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .wrpage.rpage>.scorewrap::before,html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .wrpage .gkolive{inset:calc(var(--ring)*.085)}html:is(*,#h#h#h#h#h#h#h) .stage .handed.wrpage.rpage *{animation:none!important}html:is(*,#h#h#h#h#h) .stage .handed.wrpage.rpage>*{animation:none!important}
 @media (max-width:699px) and (max-height:740px){html:is(*,#h#h#h#h#h#h) .stage .wrpage.wrpage.rpage>.scorewrap.scorewrap{--rb:min(214px,32dvh)}html:is(*,#h#h#h#h#h#h) .stage .wrpage .rscore b{scale:.93}html:is(*,#h#h#h#h#h#h) .stage .wrpage .rscore{gap:5px;translate:0 -3px}}
 @media (max-width:699px) and (max-height:620px){html:is(*,#h#h#h#h#h#h) .stage .wrpage.wrpage.rpage>.scorewrap.scorewrap{--rb:150px}html:is(*,#h#h#h#h#h#h) .stage .wrpage .rscore{gap:4px}html:is(*,#h#h#h#h#h#h) .stage .wrpage .rscore em{display:none}}
@@ -21200,7 +21240,7 @@ html[data-scr="game"]:not([data-skin="greek"]) .rot .rturn.won{--b1:#3CC687;--b2
 /* wrong: the shape you picked keeps its own color, on its key and as it lies over the right one on the table. What does not match: red = a square too many, dashed = the place where it belongs */
 html[data-scr="game"]:not(#m) .stage .ropts>button.no>.spin.spin{opacity:1}
 html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .ropts>button.no .rpb{fill:var(--key-ink)!important}
-.rturn>.under{opacity:.16}.rtab .rodd rect{stroke-linecap:round}.rextra{fill:#E5242B;stroke:#FF9DA0;stroke-width:1.2}.rxx{fill:none;stroke:#FFF;stroke-width:2.2;stroke-linecap:round}.rgone{fill:none;stroke:#C4232A;stroke-width:2.2;stroke-dasharray:4.6 3.6}html[data-theme="dark"] .rgone,html[data-skin="greek"] .rgone{stroke:#FF8E92}
+.rturn>.under{opacity:.16}.rtab .rodd rect{stroke-linecap:round}.rextra{fill:#E5242B;stroke:#FF9DA0;stroke-width:1.2}.rxx{fill:none;stroke:#FFF;stroke-width:2.2;stroke-linecap:round}.rgone{fill:none;stroke:#12824E;stroke-width:2.6;stroke-dasharray:4.6 3.6}html[data-theme="dark"] .rgone{stroke:#4FD596}html[data-skin="greek"] .rgone{stroke:#A6F08A}
 .rmir,.rmirh{fill:none;stroke-linecap:round;stroke-dasharray:5 3.6;stroke:#17171B;stroke-width:1}.rmirh{stroke:#FFF;stroke-width:2.2;stroke-dasharray:none}
 html[data-scr="game"]:not(#x):not(#y) .rturn>.rodd.rodd.rodd{filter:none!important}
 html:not([data-skin="greek"]) .rfly.miss{--b1:#666672;--b2:#33333B;--b3:#212127}html[data-theme="dark"]:not([data-skin="greek"]) .rfly.miss{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5}
@@ -22081,9 +22121,9 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 .nbp{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;padding:11px;border-radius:var(--nbr);background:var(--bf);box-shadow:inset 0 2px 0 var(--bfl),inset 0 0 0 1px color-mix(in srgb,var(--bfl) 40%,transparent),0 2px 0 var(--bfs)}
 /* a layer: as large as the block, only its lowest part looks out */
 .nbl{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;border-radius:var(--nbr);clip-path:inset(50% -4px -12px);background:color-mix(in srgb,var(--bl2) calc(var(--k)*24%),var(--bl1));box-shadow:inset 0 -1.5px 0 var(--bfl),inset 1px 0 0 var(--bfl),inset -1px 0 0 var(--bfl),0 1.5px 0 var(--bfs);transform:translateY(calc((var(--k) - var(--nbf))*var(--s1) + var(--nbf)*var(--s2) + var(--g)*8px)) scaleX(calc(1 - .018*var(--k)))}
-.nbl>b{position:absolute;left:0;right:0;bottom:0;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);transform:scaleX(calc(1/(1 - .018*var(--n))))}
+.nbago{position:absolute;left:0;right:0;bottom:4px;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);--nbk:color-mix(in srgb,var(--bl2) calc(var(--n)*24%),var(--bl1));text-shadow:0 0 2px var(--nbk),0 0 3px var(--nbk),0 0 4px var(--nbk),0 0 5px var(--nbk),0 0 6px var(--nbk)}/* the shadow has the color of the layer: the edge that slides by does not run through the name */
 /* a turn that has not been yet: only its outline */
-.nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off>b{color:#C0C0CA}.nbl.gone{visibility:hidden}
+.nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off~.nbago{color:#C0C0CA;text-shadow:none}.nbl.gone{visibility:hidden}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}
 .nbg i{position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border-radius:var(--bcr);font-style:normal;background:var(--bc);box-shadow:var(--bcs)}
 /* the light goes on behind one window */
@@ -22101,25 +22141,25 @@ html #stage#stage .row.nbgone{filter:opacity(0);transition:filter .35s;pointer-e
 #ns.nbhush:not(.good,.bad){opacity:.6;transition:opacity .4s}
 /* at the end only the lamps that count stay lit */
 .stage:has(>.nbx)>.rlamps i.quiet{opacity:.25}.stage:has(>.nbx)>.rlamps i.part{height:18px}
-/* a match nobody called: its red frame is large for a moment, then it stays (nback.css). No lamp has a transition: one that is stopped half way would stay tall or red */
-.stage:has(>.nbx)>.rlamps i{transition:none}.stage:has(>.nbx)>.rlamps i.no.gap.fresh{position:relative;z-index:1;background:#5A0A10;box-shadow:inset 0 0 0 2px #FF4A50;transform:scale(1.7,1.55)}
+/* no lamp has a transition: one that is stopped half way would stay tall or red */
+.stage:has(>.nbx)>.rlamps i{transition:none}
 /* the dark of the room, over the results and under the flying block and the header, which changes its colors as slowly */
 .nbdusk{position:fixed;z-index:4;inset:0;pointer-events:none}.nbleave .gbar{position:relative;z-index:5}.nbleave .gbar h2,.nbleave .gbar button{transition:color .3s,background-color .3s,box-shadow .3s!important}.nbleave .gbar h2 *{transition:color .3s,fill .3s,stroke .3s,background-color .3s!important}
 /* the ring round the score (nback-ring.js) */
 .nbring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.nbring circle{fill:none;stroke-width:7}.nbring .ok{stroke:#1D9A5B}.nbring .gap{fill:none;stroke:#D3252D;stroke-width:1.8;stroke-linejoin:round}.nbring .no{stroke:#D3252D}html[data-theme="dark"] .nbring .gap,html[data-theme="dark"] .nbring .no{stroke:#FF5A60}.scorewrap:has(.nbring) .sring .arc{display:none}.nbring .bed{display:none;fill:none;stroke:#FFF;stroke-width:12}html:not([data-skin="greek"]) .isbest .nbring .bed{display:block}html:not([data-skin="greek"]) .isbest .nbring .gap,html:not([data-skin="greek"]) .isbest .nbring .no{stroke:#D3252D}
 @media (max-height:620px){.rsub>span>.nbsum.nbsum{display:inline;font-size:inherit;line-height:inherit;margin-right:9px}}
-.nbkey{display:inline-block;width:8px;height:13px;margin:0 5px 0 0;border-radius:2.5px;vertical-align:-1.5px}.nbkey.no{background:#D3252D}.nbkey.gap{box-shadow:inset 0 0 0 1.8px #D3252D}.nbkey.gap~.nbkey{margin-left:8px}.nbkey:not(.gap,.no){display:none}html[data-theme="dark"] .nbkey.no{background:#FF5A60}html[data-theme="dark"] .nbkey.gap{box-shadow:inset 0 0 0 1.8px #FF5A60}
+.nbkey{display:inline-block;width:8px;height:13px;margin:0 5px 0 0;border-radius:2.5px;vertical-align:-1.5px}.nbkey.no{background:#D3252D}.nbkey.gap{box-shadow:inset 0 0 0 1.8px #D3252D}.nbkey.gap~.nbkey{margin-left:3px}.nbkey:not(.gap,.no){display:none}html[data-theme="dark"] .nbkey.no{background:#FF5A60}html[data-theme="dark"] .nbkey.gap{box-shadow:inset 0 0 0 1.8px #FF5A60}
 html[data-skin="greek"] .nbring circle{stroke-width:5}html[data-skin="greek"] .nbring .gap{stroke-width:1.5}html[data-skin="greek"] .nbring circle.ok{stroke:#3E9A2C}
 .live i svg{fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-.asked .far{background:linear-gradient(#FFF,#DCE0EC);box-shadow:none}.asked .far>b{color:#17171B}
+.asked .far{background:linear-gradient(#FFF,#DCE0EC);box-shadow:none}.asked .nbago{color:#17171B;text-shadow:none}
 /* a match: only the square and the rim of the board are green, nothing nobody earned */
 .met .front{box-shadow:inset 0 0 0 3px var(--ged),0 0 44px 6px color-mix(in srgb,var(--ged) 40%,transparent)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .nbs){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
 html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
-@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbl>b{font-size:17px}}
-@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b{font-size:14px}.nbg i{gap:0}}
+@media (max-width:699px) and (max-height:779px){.nbdepth{--s1:8px;--s2:29px}.nbs{padding-top:6px}.nbp{padding:9px}.nbg{gap:7px}.nbago{font-size:17px}}
+@media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbago.nbago{font-size:14px}.nbg i{gap:0}}
 @media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:22px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}
 html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
 html:not([data-skin="greek"]){--nbglass:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20130%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.36%27%20cy%3D%27.3%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23474C5C%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%232E323E%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23171920%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27m%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235D6273%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%239397A8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233A3E4B%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M50%200v10%27%20stroke%3D%27%230B0B0F%27%20stroke-width%3D%276%27/%3E%3Crect%20x%3D%2733%27%20y%3D%278%27%20width%3D%2734%27%20height%3D%2724%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M33%2016h34M33%2024h34%27%20stroke%3D%27%2323252E%27%20stroke-width%3D%272.500%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2746%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M40%2032v26l5%2012l5-9l5%209l5-12V32%27%20fill%3D%27none%27%20stroke%3D%27%23A08C62%27%20stroke-width%3D%272.600%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2745%27%20fill%3D%27none%27%20stroke%3D%27%238D93A8%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M17%2068A35%2035%200%200%201%2040%2043%27%20fill%3D%27none%27%20stroke%3D%27%23FFF%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M82%2088A36%2036%200%200%201%2062%20110%27%20fill%3D%27none%27%20stroke%3D%27%23B9C0D6%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E%0A");--nbbulb:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20130%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.46%27%20r%3D%27.56%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FFF%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23FFFBEE%27/%3E%3Cstop%20offset%3D%27.86%27%20stop-color%3D%27%23FFE9AE%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23FFC95C%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27m%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238A6A35%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23FFE6B0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236B4E22%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M50%200v10%27%20stroke%3D%27%234A3617%27%20stroke-width%3D%276%27/%3E%3Crect%20x%3D%2733%27%20y%3D%278%27%20width%3D%2734%27%20height%3D%2724%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M33%2016h34M33%2024h34%27%20stroke%3D%27%236B4E22%27%20stroke-width%3D%272.500%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2746%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M40%2032v26l5%2012l5-9l5%209l5-12V32%27%20fill%3D%27none%27%20stroke%3D%27%23F2A72C%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2745%27%20fill%3D%27none%27%20stroke%3D%27%23FFF6DE%27%20stroke-width%3D%272.500%27/%3E%3C/svg%3E%0A");
@@ -22176,12 +22216,16 @@ html[data-skin="greek"] .nbs .live i.old u{background:radial-gradient(circle at 
 /* a match: its light runs over the frames, from its window outward */
 .met .nbspill{animation:nbrun .34s cubic-bezier(.3,.6,.4,1)}@keyframes nbrun{from{clip-path:circle(8% at var(--x) var(--y))}to{clip-path:circle(150% at var(--x) var(--y))}}
 @media (prefers-reduced-motion:reduce){.met .nbspill{animation:none}}
-html #stage .row:has(>#nm){position:relative;isolation:isolate}
-html #stage .row:has(>#nm)::after{content:"";position:absolute;z-index:-1;inset:-6px -7px -12px;border-radius:17px;background:#A3121B;opacity:0;pointer-events:none;transition:opacity .1s ease-out}
-html #stage .row.nblost:has(>#nm)::after{opacity:1;transition-duration:.04s}
-html[data-skin="greek"] #stage .row:has(>#nm)::after{inset:-7px -7px -11px;border-radius:12px;background:#8E1710}
 .stage:has(>.nbx)>.rlamps i.wait{width:100%;min-width:9px;height:15px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 15' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.700 8.300l2.700 3.300L9.300 3'/%3E%3C/svg%3E") 50%/auto 15px no-repeat}
-@media (min-width:700px){html #stage .row:has(>#nm)::after{inset:-6px auto -7px 50%;width:334px;transform:translateX(-50%)}}
+/* the slot, dark, as wide as the lowest layer; in it the plate: i its face, as the layer, b its red back */
+.nbover{position:absolute;left:calc(.9%*var(--n));right:calc(.9%*var(--n));bottom:4px;height:var(--s2);background:#08080A;border-radius:0 0 var(--nbr) var(--nbr);perspective:420px}
+html[data-skin="greek"] .nbover{background:#33260F}
+.nbover>div{position:absolute;inset:0;transform-style:preserve-3d}.nbover i,.nbover b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:0 0 var(--nbr) var(--nbr);font:800 22px/1 var(--f-body);white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nbover i{font-size:20px;transform:rotateX(180deg);background:color-mix(in srgb,var(--bl2) calc(var(--n)*24%),var(--bl1));box-shadow:inset 0 0 0 1.5px var(--bfl);color:var(--blt)}
+.nbover b{background:linear-gradient(#D22B32,#A5161D);box-shadow:inset 0 1.5px 0 #FF9A9C,inset 0 -2px 0 #6E0C12,0 1.5px 0 #14060A;color:#FFF}
+html[data-skin="greek"] .nbover i{font-size:19px}html[data-skin="greek"] .nbover b{background:linear-gradient(#BE2A20,#8E1710);box-shadow:inset 0 1.5px 0 #F09A8A,inset 0 -2px 0 #560C08}
+.nbover b::before{content:"";width:.62em;height:1em;box-sizing:border-box;border:2.5px solid #FFF;border-radius:3px;background:#5A0A10}
+@media (max-width:699px) and (max-height:779px){html .nbover i,html .nbover b{font-size:17px}}@media (max-width:699px) and (max-height:620px){html .nbover.nbover i,html .nbover.nbover b{font-size:15px;gap:8px}}
 .lgline,.lgrail{display:none}
 html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 28px 16px -18px rgba(23,23,40,.42)}
 html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 26px 16px -16px rgba(0,0,0,.8)}
@@ -22349,6 +22393,8 @@ html[data-theme="dark"]:not([data-skin="greek"]) .stage .lgrail .crwipe{--tool-b
 }
 @container (max-height:190px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgline.lgline .trspool:not(#w){margin-top:6px}}
 @container (max-height:170px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin>small:not(#w){display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline .cin.cin.cin>b:not(#w){font-size:22px;line-height:24px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline b em:not(#w):not(#y){font-size:52px;line-height:48px}}
+/* the number to go to now ("Go to 4") has a ring in the accent color */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .trgoal:not(.on) .num,html .stage>.trail .trgoal:not(.on) .num{outline:3.5px solid var(--c-acc,var(--red));outline-offset:2.5px}
+html[data-skin="greek"] .stage>.trail .trgoal:not(.on) .num{outline-color:#7ED957!important}
 @media (max-width:699px){
 /* ---- the line: the king of the side to move, the words, a pip for each of your moves ---- */
 html.lay-d[data-scr="game"]:not(#m) .stage:has(>.board)>.lgline .cin.cin{display:grid;grid-template:20px 28px/minmax(0,1fr) auto;gap:0 12px;align-items:center;justify-items:start;min-height:48px;padding-left:60px}
@@ -22622,7 +22668,8 @@ html[data-scr="game"]:not(#m):not(#n) .stage>.board~.lgrail:has(.mtrun){display:
 }
 /* the square of a wrong move: its frame is red like its cross, over the dark one of a last move */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .stage>.board .sq.tried:nth-child(n)::before{box-shadow:inset 0 0 0 3px #D8262D!important}
 /* what you won stands on the green plate of "+1" (.floatpts, success.css) */
-@media (max-width:699px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .gmeta .chip .up{align-self:center;margin-left:3px;padding:0 7px;border-radius:7px;background:#11804B;color:#FFF;font:900 14px/21px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}html.lay-d[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .gmeta .chip .up{background:#2F7A22}}
+@media (max-width:699px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .gmeta .chip .up{align-self:center;margin-left:3px;padding:0 7px;border-radius:7px;background:#11804B;color:#FFF;font:900 14px/21px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}html.lay-d[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .gmeta .chip .up{background:#2F7A22}
+/* and what you lost on the red one of Ink's "−1" */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u) .gmeta .chip .down{align-self:center;margin-left:3px;padding:0 7px;border-radius:7px;background:#C4161E;color:#FFF;font:900 14px/21px var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.02em}}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#CFCFDA;--peer:#FCFCFE;--hair:#B9B9C6;--cut:#FFF;--cut-hi:#17171F;--giv:#17171D;--own:#1B3A94;--cap:linear-gradient(#FFF,#FAFAFD);--cap-hi:#FFF;--cap-side:#7D7D8C;--mark:#17171C;--mark-hi:#5B5B68;--mark-side:#000;--mark-ink:#FFF;--shut:#BFBFCB;--rim:rgba(16,16,24,.36);--note:#33333C;--clash:#F6D3D6;--clash-ink:#A9121B;--side:#9292A1}
 html.lay-d[data-theme="dark"][data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#2F2F37;--peer:#5B5B69;--hair:#2A2A32;--cut:rgba(255,255,255,.2);--cut-hi:#000;--giv:#F2F2F6;--own:#FFF;--cap:linear-gradient(#4E639C,#3E5084);--cap-hi:#A9BBEA;--cap-side:#0C0C10;--mark:#F2F2F6;--mark-hi:#FFF;--mark-side:#8D8D9B;--mark-ink:#0B0B0F;--shut:#2C2C34;--rim:rgba(0,0,0,.3);--note:#F4F4F6;--clash:#5A1D22;--clash-ink:#FFB9BD;--side:#1E1E25}
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd .c{font-size:var(--sdfs,clamp(17px,8.6cqw,38px));color:var(--own)}
@@ -22786,10 +22833,19 @@ html[data-skin="greek"] .sdcardbox b{font-weight:700}html[data-skin="greek"] .sd
 @media (prefers-reduced-motion:no-preference){.stage>.sd.sdone::after{content:"";position:absolute;z-index:4;inset:9px 9px 0;pointer-events:none;background:linear-gradient(118deg,transparent 40%,rgba(255,240,190,.5) 49%,rgba(255,255,255,.65) 51%,transparent 60%) no-repeat 0 0/300% 300%;animation:sdshine .4s calc(.46s + var(--sdw,0ms)) linear both}html[data-skin="greek"] .stage>.sd.sdone::after{inset:0}}@keyframes sdshine{0%{background-position:100% 100%}100%{background-position:0 0}}
 /* only once: not again on its way to the result */
 .stage.hoold>.sd.sdone.sdone::after{content:none}html[data-skin="greek"] .stage.hoold>.sd.sdone.sdone::after{content:none}
-.sdsun{--w:min(calc(var(--ring)*1.2),78vw);--m:calc(var(--ring)*.7);--mt:calc(var(--ring)*.03);--lie:56deg;--g1:#1C9A60;--g2:#0F6E42;--hln:#0A5534;--edge:#26262C;--edge2:#101014;--rim1:#FFF;--rim2:#A9A9B6;--rim3:#6E6E7C;--side:#7C7C8A;--face:radial-gradient(circle at 34% 24%,#FFF 20%,#F1F1F5 62%,#DCDCE4);--hgrv:#CFCFD8;--harc:var(--red);--hto:#4A4A55;position:absolute;z-index:0;inset:0;pointer-events:none}
-html[data-theme="dark"] .sdsun{--g1:#1A8A57;--g2:#0E5F3A;--edge:#4A4A55;--edge2:#26262C;--rim1:#9A9AA8;--rim2:#565662;--rim3:#33333C;--side:#3A3A44;--face:radial-gradient(circle at 34% 24%,#3A3A44 10%,#26262D 62%,#1A1A1F);--hgrv:#0C0C0F;--hto:#C4C4CE}
-html[data-skin="greek"] .sdsun{--m:calc(var(--ring)*.61);--mt:calc(var(--ring)*.085);--w:min(calc(var(--ring)*1.12),74vw);--ft:.58;--g1:#3F9A2E;--g2:#28701C;--hln:#1A5411;--edge:var(--terra);--edge2:#7A3A1C;--rim1:#FFFDF4;--rim2:#D6C9AC;--rim3:#A08F6C;--side:#A08F6C;--face:radial-gradient(circle at 34% 24%,#FFFDF6 20%,#F6EFDF 62%,#E2D7BE);--hgrv:#D8CCB2;--harc:#3E9A2C;--hto:#5A5040}
-html[data-skin="greek"][data-theme="dark"] .sdsun{--rim1:#C9BFA8;--rim2:#8C7F66;--rim3:#5E523C;--side:#5E523C;--face:radial-gradient(circle at 34% 24%,#33475C 10%,#22303F 62%,#17222E);--hgrv:#101A24;--harc:#6CC84B;--hto:#C6D2DE}html:is(*,#h) .sdsun.best{--rim1:#FFF3BF;--rim2:#EDBE48;--rim3:#A26A0E;--side:#9A640C;--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.34),transparent 42%),radial-gradient(120% 100% at 50% 116%,rgba(70,0,8,.42),transparent 62%),var(--red)}html[data-skin="greek"]:is(*,#h) .sdsun.best{--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.6),transparent 44%),radial-gradient(120% 100% at 50% 116%,rgba(130,70,0,.4),transparent 62%),#F2C14A}
+.sdcnt{display:none}
+@media (max-width:699px){
+.sdcnt{position:absolute;left:0;right:0;bottom:1px;display:block;font:700 15px/16px var(--f-body);text-shadow:none;letter-spacing:-.01em;text-align:center;color:#FFF;white-space:nowrap;pointer-events:none}.sdcnt::after{content:" left";font-weight:600}
+html[data-skin="greek"] .sdcnt{color:#FFFDF6;text-shadow:none!important;font-variant-numeric:lining-nums}
+.full>.sdcnt.sdcnt{display:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:1.75px;--sdseat:33px}
+/* light stone: the words are white, so the seat is a step darker */html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--st-bed:#6B614C}
+}
+@media (max-width:699px) and (max-height:799px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:1px;--sdseat:25px}.sdcnt{font-size:14px;line-height:15px}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--lay:.5px;--sdseat:18px}.sdcnt{bottom:0;font-size:13px;line-height:14px}}
+.sdsun{--w:min(calc(var(--ring)*1.2),78vw);--m:calc(var(--ring)*.62);--mt:calc(var(--ring)*-.01);--lie:56deg;--g1:#1C9A60;--g2:#0F6E42;--hln:#0A5534;--edge:#26262C;--edge2:#101014;--rim1:#FFF;--rim2:#A9A9B6;--rim3:#6E6E7C;--side:#7C7C8A;--face:radial-gradient(circle at 34% 24%,#FFF 20%,#F1F1F5 62%,#DCDCE4);--hgrv:#CFCFD8;--harc:var(--red);position:absolute;z-index:0;inset:0;pointer-events:none}
+html[data-theme="dark"] .sdsun{--g1:#1A8A57;--g2:#0E5F3A;--edge:#4A4A55;--edge2:#26262C;--rim1:#9A9AA8;--rim2:#565662;--rim3:#33333C;--side:#3A3A44;--face:radial-gradient(circle at 34% 24%,#3A3A44 10%,#26262D 62%,#1A1A1F);--hgrv:#0C0C0F}
+html[data-skin="greek"] .sdsun{--m:calc(var(--ring)*.55);--mt:calc(var(--ring)*.05);--w:min(calc(var(--ring)*1.12),74vw);--ft:.58;--g1:#3F9A2E;--g2:#28701C;--hln:#1A5411;--edge:var(--terra);--edge2:#7A3A1C;--rim1:#FFFDF4;--rim2:#D6C9AC;--rim3:#A08F6C;--side:#A08F6C;--face:radial-gradient(circle at 34% 24%,#FFFDF6 20%,#F6EFDF 62%,#E2D7BE);--hgrv:#D8CCB2;--harc:#3E9A2C}
+html[data-skin="greek"][data-theme="dark"] .sdsun{--rim1:#C9BFA8;--rim2:#8C7F66;--rim3:#5E523C;--side:#5E523C;--face:radial-gradient(circle at 34% 24%,#33475C 10%,#22303F 62%,#17222E);--hgrv:#101A24;--harc:#6CC84B}html:is(*,#h) .sdsun.best{--rim1:#FFF3BF;--rim2:#EDBE48;--rim3:#A26A0E;--side:#9A640C;--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.34),transparent 42%),radial-gradient(120% 100% at 50% 116%,rgba(70,0,8,.42),transparent 62%),var(--red)}html[data-skin="greek"]:is(*,#h) .sdsun.best{--face:radial-gradient(circle at 32% 20%,rgba(255,255,255,.6),transparent 44%),radial-gradient(120% 100% at 50% 116%,rgba(130,70,0,.4),transparent 62%),#F2C14A}
 /* the field */
 .sggrnd{position:absolute;left:50%;top:calc(var(--ring)*var(--ft,.625));width:var(--w);height:var(--w);margin:calc(var(--w)*-.5) 0 0 calc(var(--w)*-.5);transform:perspective(1100px) rotateX(var(--lie));transform-style:preserve-3d}
 .sgpap{position:absolute;inset:0;display:grid;grid-template:repeat(9,minmax(0,1fr))/repeat(9,minmax(0,1fr));background:var(--hln);box-shadow:0 0 0 calc(var(--w)*.022) var(--edge)}
@@ -22808,19 +22864,18 @@ html[data-skin="greek"][data-theme="dark"] .sdsun{--rim1:#C9BFA8;--rim2:#8C7F66;
 .sgface{position:absolute;inset:4.6%;border-radius:50%;background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.13) 30.4% 44%,transparent 44.4%),var(--face);box-shadow:inset 0 3px 7px rgba(30,0,4,.42),0 0 0 1.5px var(--rim3)}
 html[data-theme="dark"] .sdsun:not(.best) .sgface{background:var(--face)}
 .sgmed svg{position:absolute;inset:0;width:100%;height:100%}.sggrv{fill:none;stroke:var(--hgrv);stroke-width:4.4}.sgarc{fill:none;stroke:var(--harc);stroke-width:3.4;stroke-dasharray:var(--sh) 100}.sgtk{stroke:var(--ink);stroke-width:1.6}
-.sgto{fill:var(--hto);text-anchor:middle;font:700 5.4px var(--f-body)}@media (max-height:740px){.sgto{display:none}}
 .sgcopy{position:absolute;text-align:center;white-space:nowrap}
-/* the old dial makes room, and the score stands in the middle of the medal */html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap .sring{display:none}html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::before,html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::after{content:none}html:is(*,#h#h#h#h#h) .stage .sdkept .rscore>*{position:relative;left:calc(var(--ring)*-.012);top:calc(var(--ring)*-.12)}.sdkept .burst{translate:0 -12%;scale:.8}html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore b,html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore em{color:#FFF;text-shadow:0 2px 2px rgba(80,0,8,.4)}html[data-skin="greek"]:is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore b,html[data-skin="greek"]:is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore em{color:#3B2300}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:min(calc(var(--ring)*.26),calc(var(--ring)*.8/var(--n)))}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.9/var(--n)))}html[data-skin="greek"]:is(*,#h) .sdkept .gkolive{display:none}
-/* 3:52, 12:34 and 102:45 all fill the medal, inside its arc when it has one */html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:calc(var(--ring)*.7/var(--n))}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:calc(var(--ring)*.77/var(--n))}html .stage .handed.handed.sdkept.rpage>.rsay,html .stage .handed.handed.sdkept.rpage>.rsub,html .stage .handed.handed.sdkept.rpage>.urng,html .stage .handed.handed.sdkept.rpage>.rnorm,html .stage .handed.handed.sdkept.rpage>.rnext,html .stage .handed.handed.sdkept.rpage>.rkeys,html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore,html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore>*{animation:none!important}
+/* the old dial makes room, and the score stands in the middle of the medal */html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap .sring{display:none}html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::before,html:is(*,#h#h#h#h#h) .stage .sdkept.rpage>.scorewrap:is(*,#h)::after{content:none}html:is(*,#h#h#h#h#h) .stage .sdkept .rscore>*{position:relative;left:calc(var(--ring)*-.012);top:calc(var(--ring)*var(--up,-.2))}html[data-skin="greek"] .sdkept{--up:-.175}.sdkept .burst{translate:0 -20%;scale:.72}html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore b,html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore em{color:#FFF;text-shadow:0 2px 2px rgba(80,0,8,.4)}html[data-skin="greek"]:is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore b,html[data-skin="greek"]:is(*,#h#h#h#h#h#h#h#h) .stage .sdkept.isbest .rscore em{color:#3B2300}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:min(calc(var(--ring)*.235),calc(var(--ring)*.72/var(--n)))}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:min(calc(var(--ring)*.243),calc(var(--ring)*.81/var(--n)))}html[data-skin="greek"]:is(*,#h) .sdkept .gkolive{display:none}
+/* 3:52, 12:34 and 102:45 all fill the medal, inside its arc when it has one */html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept .rscore b{font-size:calc(var(--ring)*.62/var(--n))}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .sdkept.isbest .rscore b{font-size:calc(var(--ring)*.68/var(--n))}html .stage .handed.handed.sdkept.rpage>.rsay,html .stage .handed.handed.sdkept.rpage>.rsub,html .stage .handed.handed.sdkept.rpage>.urng,html .stage .handed.handed.sdkept.rpage>.rnorm,html .stage .handed.handed.sdkept.rpage>.rnext,html .stage .handed.handed.sdkept.rpage>.rkeys,html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore,html:is(*,#h#h#h#h#h#h#h) .stage .handed.sdkept .rscore>*{animation:none!important}
 @media (max-width:699px){
-.stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
+.stage>.pad{--lay:3px;--sdseat:calc(9*var(--lay));--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
 html[data-theme="dark"] .stage>.pad{--st-a:#7C7C88;--st-b:#121216;--st-bed:#000}
 html[data-skin="greek"] .stage>.pad{--st-a:#E0D7C3;--st-b:#5E5240;--st-bed:#0B0C0F}
 html[data-skin="greek"][data-theme="dark"] .stage>.pad{--st-a:#6E655A;--st-b:#1C1815}
-/* the seat of a stack; what is left of it shows under the last tiles */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 calc(9*var(--lay));background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
-/* the key itself, on top */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 calc(9*var(--lay));border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
+/* the seat of a stack; what is left of it shows under the last tiles */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full){position:relative;isolation:isolate;padding:0 0 var(--sdseat);background:var(--st-bed)!important;box-shadow:none!important;border-radius:9px!important}
+/* the key itself, on top */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{content:"";position:absolute;z-index:-1;inset:0 0 var(--sdseat);border:0;border-radius:8px;background:var(--key-bg);box-shadow:inset 0 1.5px 0 var(--k-hi,#FFFEFA),inset 0 -1.5px 0 var(--k-lip,#DDD3C0)}
 /* in the dark the tops are clearly the lightest thing in the frame, with one crisp line of light along the upper edge */html[data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{background:linear-gradient(#5C5C69,#4A4A56);box-shadow:inset 0 1.5px 0 #C4C4D0,inset 0 -1.5px 0 #3A3A44}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{box-shadow:inset 0 2px 0 #6B645A,inset 0 -2px 0 #37322D}
-/* the tiles under it, one edge each */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - 9*var(--lay) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{text-shadow:none;padding:0 0 calc(9*var(--lay))}html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.pad:not(.cpad) .tools button.tl:not(.on){--tool-bg:linear-gradient(#5A5A65,#474752);--t-hi:rgba(255,255,255,.28);--t-lip:#3D3D47;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot);color:#FFF!important}
+/* the tiles under it, one edge each */html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{content:"";display:block!important;position:absolute;z-index:-2;inset:auto;left:0;right:0;top:calc(100% - var(--sdseat) - 10px);width:auto;height:calc(10px + var(--left)*var(--lay));opacity:1;border-radius:0 0 9px 9px;background:linear-gradient(var(--st-a),var(--st-a)) 0 0/100% 10px no-repeat,repeating-linear-gradient(var(--st-a) 0 calc(var(--lay) - 1px),var(--st-b) 0 var(--lay)) 0 10px;box-shadow:0 1px 0 #000}html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{text-shadow:none;padding:0 0 var(--sdseat)}html[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.pad:not(.cpad) .tools button.tl:not(.on){--tool-bg:linear-gradient(#5A5A65,#474752);--t-hi:rgba(255,255,255,.28);--t-lip:#3D3D47;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot);color:#FFF!important}
 /* Notes while it is on: a white key among the dark ones */
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not([data-skin="greek"]) .stage>.pad.pad:not(.cpad) .tools button.tl.on:not(#y):not(#z):not(#w){background:linear-gradient(#FFF,#ECECF0)!important;color:#17171B!important;box-shadow:inset 0 1.5px 0 #FFF,0 calc(var(--kd) - 1px) 0 #A9A9B6,0 var(--kd) 0 #000!important}
 }
@@ -23481,6 +23536,7 @@ html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#
 html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--cg:5px!important}
 }
 @media (max-width:699px) and (max-height:740px){html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)){display:block!important;left:auto!important;right:54px!important;top:-3px!important;height:18px!important;opacity:1!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)) .chip.chip:not(zz),html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)) b:where(.chip.chip b):not(.zz):not(.zz){display:inline!important;font-size:13px!important;line-height:18px!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)) u{display:inline!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.sd,.trail))>.status:not(.good)>.rdr:not(:empty){position:absolute;right:54px;top:-21px;margin:0!important;font-size:13px!important;line-height:18px!important;color:var(--ink)}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.stage>:is(.sd,.trail)):has(.status:not(.good)>.rdr:not(:empty)) .gmeta{display:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.sd .c .notes{inset:0!important;font-size:12px!important;line-height:1!important;font-weight:600}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.status:not(.gsay){padding-right:calc(var(--mkw,0px) + 54px)!important;overflow:visible!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{top:18px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.rushbar) .gmeta:not(:has(.chip+.chip)) .chip.chip:not(zz),html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.rushbar) .gmeta:not(:has(.chip+.chip)) b:where(.chip.chip b):not(.zz):not(.zz){font-size:12px!important;letter-spacing:-.03em}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail>.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.32fr)!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail #th::after{content:"+10 s";font-weight:500;opacity:.8;margin-left:-3px;white-space:nowrap}
+/* Mate Finder: its best stands as high as in every other game, clear of the mode key. Greek Unscramble: the best is light on its dark room */html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest.mtbest{top:-23px!important}html[data-skin="greek"][data-room][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):not(.bstpast) .gmeta .chip:is(*,#y#y#y#y) b,html[data-skin="greek"][data-room][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):not(.bstpast) .gmeta .chip:is(*,#y#y#y#y) u,html[data-skin="greek"][data-room][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):not(.bstpast) .gmeta .chip:is(*,#y#y#y#y){color:#B4B4BE!important}
 }
 @media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"])[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.sd.sd{--u:calc((100vw - 28px - 2*var(--gx))/9)!important}
 }
