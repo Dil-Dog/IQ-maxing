@@ -16,9 +16,9 @@ html:not([data-skin="greek"]) .dcells.sptold i::after{background:#77777F}
 .dcells.sptold.sptold i::before{display:none}
 /* the card you typed: behind the upper one until it has dropped */
 .sptag{position:absolute;z-index:-1;left:0;right:0;top:calc(100% + var(--drop));box-sizing:border-box;height:var(--fh);display:flex;align-items:center;justify-content:center;border-radius:inherit;font-weight:inherit;line-height:1;color:#4A4A55;background:linear-gradient(#D9D9E0,#CDCDD5 49.5%,#B6B6C0 50%,#C8C8D0 80%);box-shadow:inset 0 1px 0 #F4F4F6,0 4px 0 #74747F,0 5px 0 #000}
-/* a digit in the wrong place: red, with a red foot and a red joint up to the digit it should have been. No line through it: a struck 0 is another sign */
+/* a digit in the wrong place: red, with a red foot, a cross on its upper edge and a red joint from there up to the digit it should have been. No line through it: a struck 0 is another sign */
 .sptag.sptag.n{color:#B3131C;background:linear-gradient(#FFF,#F6E9EA 49.5%,#EBD6D8 50%,#F6E9EA 80%);box-shadow:inset 0 1px 0 #FFF,0 5px 0 #E8333B,0 6px 0 #000}
-.sptag.n::before{content:"";position:absolute;left:calc(50% - 5px);width:10px;bottom:100%;height:calc(var(--drop) + 4px);background:#E8333B}
+.sptag.n::before{content:"";position:absolute;z-index:1;left:calc(50% - 10px);width:20px;bottom:calc(100% - 9px);height:calc(var(--drop) + 13px);background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50% calc(100% - 5px)/10px 10px no-repeat,linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%) 50% calc(100% - 5px)/10px 10px no-repeat,radial-gradient(circle,#D8262D 9.4px,transparent 10px) 50% 100%/20px 20px no-repeat,linear-gradient(#E8333B,#E8333B) 50% 0/10px calc(100% - 10px) no-repeat}
 /* the joint shows once its card has landed (--at) */
 @media (prefers-reduced-motion:no-preference){.sptag.n::before{animation:spjoint .12s var(--at,0ms) backwards}}@keyframes spjoint{from{opacity:0}}
 .sptag::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:1.5px;background:#9A9AA4}
