@@ -45,3 +45,6 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool{display
 }
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:44px;height:44px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail{padding-top:0}}
 @include themes/lab/screens/board-scene.css
+/* the number to go to now ("Go to 4") has a ring in the accent color */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .trgoal:not(.on) .num,html .stage>.trail .trgoal:not(.on) .num{outline:3.5px solid var(--c-acc,var(--red));outline-offset:2.5px}
+html[data-skin="greek"] .stage>.trail .trgoal:not(.on) .num{outline-color:#7ED957!important}

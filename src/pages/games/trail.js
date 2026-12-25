@@ -73,7 +73,7 @@ G({
       const tip = path[path.length - 1]; rope(grew);
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
-      const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); });
+      const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); el.classList.toggle("trgoal", !done && path.length > 0 && num[i] === nextNum()); });
       if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · hint +${hints * 10}s` : ""}<span class="cqn${hints ? " hinted" : ""}">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`; // after a hint the next number stands only on a low phone (small-words.css)
       ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
       // over the board: the number to go to now, how many cells still have to be filled, and the rope that is left
