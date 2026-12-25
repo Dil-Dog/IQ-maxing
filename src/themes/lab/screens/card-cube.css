@@ -14,6 +14,8 @@ html[data-scr="game"] .qbox .fnet svg{width:100%;height:100%;max-height:none;fil
 /* after a miss two cubes count, yours and the right one; the other two step back */
 html[data-scr="game"] .stage .fopts:has(>.no)>button:not(.ok,.no){opacity:.6}html[data-scr="game"]:not(#m) .stage .fopts>button.no>svg{opacity:.85}
 html[data-skin="greek"] .fmark{stroke:#58B846}
+/* after a miss the frames only point at the sides the reason names: ink, for green is the answer */
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(.fopts>.no) .fnet .fmark{stroke:#17171B}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(.fopts>.no) .fnet .fmark{stroke:#1F2A36}
 .fnet svg.folding :is(.nside,.ncrease,.ncast){opacity:0}.fnet svg.folding .nf.nf{transition-duration:.05s} /* the flat sheet is gone as soon as the folding one stands in its place */
 /* the verdict on a key: a size larger */
 @media (min-height:621px){html .fopts{--ak-pl:26px}html .fopts .rtag.rtag{font-size:15px;letter-spacing:-.01em}}@media (min-height:741px){html .fopts{--ak-pl:28px}}
