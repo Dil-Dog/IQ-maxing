@@ -10657,11 +10657,11 @@ G({
     const SH = ["circle", "square", "triangle", "diamond", "hexagon", "star"];
     const kinds = shuffle(SH.flatMap(s => [0, 1, 2].map(c => ({ s, c })))).slice(0, N / 2);
     const deck = shuffle(kinds.flatMap((k, i) => [i, i]));
-    const state = deck.map(() => 0); let open = [], moves = 0, found = 0, lock = false, flipBack = null, lockAt = 0;
-    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · <span class="rdr"><strong>${found}</strong> of ${N / 2} pairs</span>`;
+    const state = deck.map(() => 0); let open = [], moves = 0, found = 0, seen = 0 /* pairs both of whose doors stand open */, lock = false, flipBack = null, lockAt = 0;
+    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · <span class="rdr"><strong>${seen}</strong> of ${N / 2} pairs</span>`;
     stage.innerHTML = `<div class="status" id="ps">${count()}</div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     const pg = $("#pg", stage), ps = $("#ps", stage);
-    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); tell();
+    const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(seen === N / 2 ? "all found" : "pairs found", `${seen} of ${N / 2}`, seen === N / 2 ? "good" : ""); tell();
     pg.innerHTML = deck.map((_, i) => `<button data-i="${i}" aria-label="door ${i + 1}"><span class="in">${prDoor}<span class="fr">${face(i)}</span></span></button>`).join("");
     const els = $$("button", pg), things = $$(".fr svg", pg); // what stands behind each door
     const lift = [{ transform: "none" }, { transform: "translateY(-7%) scale(1.1)", offset: 0.4 }, { transform: "none" }], hop = [{ transform: "none" }, { transform: "translateY(-9px)", offset: 0.4 }, { transform: "none" }];
@@ -10675,7 +10675,7 @@ G({
         moves++; ps.innerHTML = count();
         const [a, c] = open;
         if (deck[a] === deck[c]) {
-          state[a] = state[c] = 1; found++; open = []; ps.innerHTML = count(); ctx.t(tell, 300);
+          state[a] = state[c] = 1; found++; open = []; ctx.t(() => { seen++; ps.innerHTML = count(); tell(); }, 300);
           // the light comes on while the second door is still swinging, so it pours out of it; then both objects bounce and turn
           ctx.t(() => { SFX.p("pairs.match"); [a, c].forEach(k => els[k].classList.add("got")); }, 120);
           ctx.t(() => { [a, c].forEach(k => { FX.solo(things[k], lift, { duration: 460 }); cardTurn(things[k], kinds[deck[k]].s, kinds[deck[k]].c); }); }, 300);
@@ -20515,7 +20515,7 @@ html:not([data-skin="greek"]) .qbox.mbox .qmgrip{display:block;position:absolute
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot{grid-area:1/2;border-radius:0;background:var(--ring);box-shadow:none;color:#17171B;overflow:hidden;font-size:min(calc(var(--s)*1.16),104px)}
 /* the cursor stands there as long as you can type */
 .mbox .aslot .car{animation:none}html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .car{width:5px;background:var(--red)}
-html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.66))}
+html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface{position:relative;z-index:1;grid-area:1/1/2/3;inset:auto;padding:0;justify-content:center;white-space:nowrap;font-size:min(var(--s),64px,(min(100vw,520px) - 76px)/(var(--n)*.52))}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot.qmface.ok{background:#1FA465;color:#FFF}
 /* after a miss (both looks): what you typed, small and struck through, beside the right answer */
 /* the strip says a way to the answer, as large as it goes on one line. --n: how many letters */
