@@ -18,6 +18,8 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.
 .status>.cq:has(b) b{display:inline!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status .rdn{margin-right:1px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) .rdr{font-size:15px!important;font-weight:600;color:var(--muted)}
+/* Pairs: how many you have found is as much a number as Trail's cells */
+html[data-scr="game"] .stage:has(>.pairs)>.status .rdr strong{font-weight:900;color:#FFF}
 /* Greek: its figures are narrower, so the clock keeps less room, and its small letters are a size up */
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{min-width:47px!important}
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) :is(.stage>.status:not(.gsay) .rdr,.stage>.status:not(.gsay) b){font-size:16px!important}
