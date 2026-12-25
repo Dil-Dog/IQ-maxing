@@ -48,7 +48,7 @@ G({
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
       const near = [...want].filter((d, k) => d === da.value.replace(/\D/g, "")[k]).length; // how many stand in their place, in the order asked for
-      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : `Not quite: ${near} of ${want.length} in place`, ok ? `Next: ${len + 1} digits` : "");
+      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : `<em class="noq">Not quite</em>: ${near} of ${want.length} in place`, ok ? `Next: ${len + 1} digits` : "");
       if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2;
         stage.classList.add("dsup"); ladder("Length", best); // the keys leave, the window grows and the stairs come up in their place; the row swells with it
         FX.a($(".dcells", dd), [{ transform: "scale(.96)" }, { transform: "scale(1.025)", offset: 0.6 }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.3,1)" });

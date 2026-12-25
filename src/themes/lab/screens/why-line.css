@@ -23,6 +23,8 @@ html .stage:has(.ans-why>u) .kform .kpad{opacity:var(--pad-off)}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say{align-items:flex-start;text-align:left}
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no){align-items:center}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage :is(.qbox:has(>.fnet)>.say.say,.rtgt .rdeg.say.say){padding-left:0}
+/* a verdict of two words is error red, a count beside it stays in the line's own ink (Digit Span, Unscramble: both on a dark ground) */
+.ans-why .noq,html[data-scr="game"] .sign-wall>.say.no>.ans-why{font-style:normal;color:var(--noq,#FF6469)!important}html[data-skin="greek"]{--noq:#FF9A98}html[data-skin="greek"]:not([data-theme="dark"]) .sign{--noq:#A8241E}
 /* Series: in the shackle, in the middle */
 html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:is(.ok,.no){justify-content:center;gap:8px;left:calc(var(--slx) + var(--slw) + 8px);right:calc(var(--slx) + var(--slw) + 6px)}
 html .slk-bow>.say.no>.ans-why{text-align:center}
