@@ -3,7 +3,7 @@
    .rbell i = the word at the left end of the curve ("faster"); .rlike = the test's name, .low its short form for low phones. Both looks. Listed by results-fit.css.
 */
 .rnorm .rbell{position:relative;width:88px}
-.rnorm .rbell i{position:absolute;left:0;top:calc(50% + 7px);font:500 12px/1 var(--f-body);color:var(--muted)}
+.rnorm .rbell i{position:absolute;left:0;top:calc(50% + 11px)/* clear of the dot of a very short time */;font:500 12px/1 var(--f-body);color:var(--muted)}
 .rnorm[data-g="schulte"] b{text-wrap:balance}
 html.lay-d[data-scr="game"]:is(*,#h#h) .rnorm.rnorm .rlike.low{display:none}
 /* a low phone has the short name, and it never goes: a percentile without its test would say too much */
