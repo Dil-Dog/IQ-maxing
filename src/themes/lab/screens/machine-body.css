@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Speed games in the Lab look: each is a small machine. Everything that moves stays inside its body.
    Quick Math: math-drum.css and math-machine.css. Symbol Code: code-press.css.
-   Number Hunt: number-roller.css. Ink's glass is in ink-word.css.
+   Number Hunt: number-lit.css. Ink's glass is in ink-word.css.
    Greek has its own materials (themes/greek/play-vase.css). Listed by number-rail.css.
 */
 html:not([data-skin="greek"]){--mc-alu:linear-gradient(#E9E9ED,#CDCDD5 60%,#C0C0CA);--mc-alu-sh:inset 0 1px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.08),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 12px 14px rgba(23,23,40,.24);--mc-ink:#17171B;--mc-soft:#4E4E58;

@@ -28,6 +28,6 @@ html .stage .mbox .ansl>.aslot.hit.hit{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 
 @media (max-width:699px) and (max-height:620px){.mbox{gap:8px}html .mbox{--voice:40px;--s:min(44px,calc((min(100vw,520px) - 130px)/(var(--m,2)*1.52 + .3)))}}
 /* a computer: the pad and Skip must fit under it */
 @media (min-width:700px){.mbox{--s:min(7.2dvh,78px);gap:12px;min-height:300px}}
-@include themes/lab/screens/number-roller.css
+@include themes/lab/screens/number-lit.css
 @include themes/lab/screens/number-sheet.css
 @include themes/lab/screens/machine-body.css
