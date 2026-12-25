@@ -35,7 +35,7 @@ function handOver(stage, show) {
         FX.a(board, [{ transform: "none" }, { transform: face }], fly);
         anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }));
       }
-      if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: its lamps follow it
+      if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: the ring fills as it lands
       const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
       end.finished.then(off, off);
     }));

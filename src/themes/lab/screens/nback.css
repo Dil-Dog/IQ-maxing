@@ -5,14 +5,18 @@
 */
 .nbx{display:flex;flex-direction:column;align-items:center;gap:14px}
 #ns.gsay{margin:0;padding:0;background:none;border:0;box-shadow:none;font:500 17px/22px var(--f-body);letter-spacing:0;text-transform:none;text-align:center}#ns b{font-weight:700}#ns i{font-style:normal;font-weight:700}
+/* a missed match, told when the next square is lit: beside the name, over the board, never on it */
+.nbx{position:relative}.nbmiss{position:absolute;z-index:6;top:0;right:0;font:700 17px/24px var(--f-body);font-style:normal;color:#C4232A;white-space:nowrap}.nbmiss[hidden]{display:none}
+.nbmiss::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.35em;vertical-align:-.14em;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7.500 7.500l9 9M16.500 7.500l-9 9'/%3E%3C/svg%3E") #C4232A}
 @media (max-width:699px){
+.nbx .nbmiss{top:var(--pt);right:4px;line-height:var(--nh);color:#FF8E92}
 html.lay-d:not([data-x]) #stage#stage#stage>.nbar{display:none}
 /* how far the round is: the row of lamps says it, the count is for a computer's voice */
 html.lay-d:not([data-x]) #stage#stage#stage#stage#stage:has(>.nbx)>.status:not(.gsay){position:absolute;width:1px;height:1px;min-height:0;padding:0!important;overflow:hidden;opacity:0}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.nbx)>.rlamps.rlamps{gap:3px;height:24px;margin:2px 0 -4px;width:auto;align-self:stretch}html.lay-d:not([data-x]) .gwrap:has(#gmeta .chip) #stage#stage#stage:has(>.nbx)>.rlamps.rlamps{margin-right:108px}
 .nbx~.rlamps i,.stage:has(>.nbx)>.rlamps i{height:8px;border-radius:2.5px;background:#34343D}.stage:has(>.nbx)>.rlamps i.past{background:#8C8C98}.stage:has(>.nbx)>.rlamps i.now{background:#FFF;height:14px}
-/* caught: green and full; a mistake, a wrong Match or a missed one: a thin line */
-.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}
+/* caught: green and full; a wrong Match: a thin line; a missed one: an empty red frame */
+.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}.stage:has(>.nbx)>.rlamps i.no.gap{background:none;height:14px;box-shadow:inset 0 0 0 2px #FF8E92}
 /* your best level stays at the end of the row */
 html.lay-d[data-scr="game"] .gwrap.gwrap.gwrap.gwrap:has(.nbx) .gmeta.gmeta{opacity:1!important}
 /* ---- words (over them --pt, name --nh, words --wh, under them --pb), the plates behind --lp, the front one's rim --over, its lamps --gw by --gh, --rest: the height of all else ---- */
@@ -46,7 +50,7 @@ html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:22px;--wh:26px;--
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{font-size:20px}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:18px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:25px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:80px}html.lay-d:not([data-x]) #stage#stage#stage #nm{font-size:32px}
 }
-@media (max-width:699px) and (max-height:620px){
+@media (max-width:699px) and (max-height:620px){.nbmiss{font-size:15px}
 html.lay-d:not([data-x]) #stage#stage#stage>.nbx{--pt:0px;--nh:18px;--wh:22px;--pb:3px;--sp:16px;--lp:max(var(--sp)*var(--nbn,1),18px);--over:18px;--rest:calc(278px + var(--lp))}
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{font-size:16px}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{font-size:15px}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-size:20px}
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:60px}html.lay-d:not([data-x]) #stage#stage#stage #nm{font-size:26px}
