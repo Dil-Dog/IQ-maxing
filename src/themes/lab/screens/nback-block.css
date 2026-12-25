@@ -27,9 +27,9 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 /* a missed match: the right answer, not earned, so only its outline is green */
 .live i.same{z-index:2;background:#10231A;box-shadow:0 0 0 4px var(--ged);color:#FFF;text-align:center}.live i.same em{position:relative}
 /* at the end only the lamps that count stay lit */
-.stage:has(>.nbx)>.rlamps i{transition:height .2s,opacity .2s}.stage:has(>.nbx)>.rlamps i.quiet{opacity:.25}.stage:has(>.nbx)>.rlamps i.part{height:18px}.stage:has(>.nbx)>.rlamps i.part.no:not(.gap){background:#E5383B}
-/* a match nobody called: its lamp is red and large for a moment, then the empty frame stays (nback.css). The words over the board say it too, as long as the next square is lit (n-back.js) */
-.stage:has(>.nbx)>.rlamps i{transition:height .2s,opacity .2s,background .2s,transform .2s}.stage:has(>.nbx)>.rlamps i.no.gap.fresh{position:relative;z-index:1;background:#FF4A50;box-shadow:none;transform:scale(1.7,1.55);transition-duration:0s}
+.stage:has(>.nbx)>.rlamps i.quiet{opacity:.25}.stage:has(>.nbx)>.rlamps i.part{height:18px}.stage:has(>.nbx)>.rlamps i.part.no:not(.gap){background:#E5383B}
+/* a match nobody called: its lamp is red and large for a moment, then the empty frame stays (nback.css). No lamp has a transition: one that is stopped half way would stay tall or red */
+.stage:has(>.nbx)>.rlamps i{transition:none}.stage:has(>.nbx)>.rlamps i.no.gap.fresh{position:relative;z-index:1;background:#FF4A50;box-shadow:none;transform:scale(1.7,1.55)}
 /* the dark of the room, over the results and under the flying block and the header, which changes its colors as slowly */
 .nbdusk{position:fixed;z-index:4;inset:0;pointer-events:none}.nbleave .gbar{position:relative;z-index:5}.nbleave .gbar :is(h2,button){transition:color .3s,background-color .3s,box-shadow .3s!important}.nbleave .gbar h2 *{transition:color .3s,fill .3s,stroke .3s,background-color .3s!important}
 /* the ring round the score (nback-ring.js) */
