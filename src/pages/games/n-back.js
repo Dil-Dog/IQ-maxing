@@ -48,7 +48,7 @@ G({
       shut = true; lamps.set(i, false); SFX.p("nback.no"); nm.disabled = true; words("Missed a match", "bad"); obj.miss(seq[i], 3000 - (performance.now() - t0), told);
     }
     // the results are drawn over the finished round (results-handover.js): first the object shows the round once more; it says how long that takes
-    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words("Your round"); return obj.end(tale, fa); };
+    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught`, miss + fa ? "" : "good"); return obj.end(tale, fa); };
     ng.land = obj.land; // and when it has landed in the dial
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
