@@ -1,0 +1,43 @@
+/* ABOUT THIS FILE
+   A low phone (up to 740px high): one top line instead of two. Between the back key and the help key stand the game's name, small, and right under it
+   the time and the score, with the mode key at the end. The 36px this frees go to the game itself (small-room.css).
+   Your best is the mark on the bar, so its words are not repeated here. Not Chess Coach, not the open how-to card, not results. Both looks. Listed by play.css.
+   #z#z#z…: this file has the last word over the measures for taller phones.
+*/
+@media (max-width:699px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap{--fold:48px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap:has(.modes){--fold:96px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage{margin-top:-36px!important}
+/* the keys at both ends lie over the line, the rest of the header lets taps through */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar{position:relative;z-index:3;pointer-events:none;align-items:start}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar>button{pointer-events:auto}
+/* the name */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar h2{display:block!important;height:18px!important;min-height:0;font-size:13px!important;line-height:18px!important;letter-spacing:.02em!important;color:var(--muted)!important;margin:0!important;padding:0!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar h2 .gico{display:none}
+html[data-skin="greek"]:not(.help,#z#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les)) .gbar h2{color:var(--ink)!important}
+/* time and score */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.status:not(.gsay){padding-left:54px!important;padding-right:calc(var(--rdx,0px) + 54px)!important;pointer-events:none}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>:is(.racebar,.timerbar,.rlamps){margin-top:-16px!important}
+/* N-Back has its row of lamps for a line */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.nbx)>.rlamps{margin:2px 54px 10px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest{display:none!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){left:54px!important;top:20px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{right:54px;top:15px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mkpick{top:58px}
+/* Mate Finder counts nothing on its bar */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.board)>.status::after{display:none!important}
+}
+/* Puzzle Rush: time and count on the line, the three kings behind the name */
+@media (max-width:699px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar>.rushbar{left:54px;top:16px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives{position:absolute;left:120px;top:-15px;height:18px;gap:0}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives i{width:14px;height:17px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives .x::after{width:12px;height:12px;background-size:7px 7px,7px 7px,auto}
+}
+/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. A broken rule takes the name's place */
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status{overflow:visible!important;flex-wrap:nowrap!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status .cqn{position:absolute;top:-18px;margin:0;font-size:14px;line-height:18px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.trail)>.status .cqn{left:114px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status .cqn{left:140px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status>.cq .cqn{left:54px;color:var(--bad)}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.crowns):has(.status>.cq .cqn) .gbar h2{visibility:hidden}
+}
