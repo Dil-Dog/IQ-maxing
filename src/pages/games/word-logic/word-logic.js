@@ -62,7 +62,7 @@ G({
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
-      turn.wait(ok, () => { vo.classList.remove("lock"); next(); });
+      turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
     vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
     ctx.key(e => { if (/^[1-5]$/.test(e.key)) answer(+e.key - 1); });
