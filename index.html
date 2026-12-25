@@ -9373,7 +9373,7 @@ G({
       }
       const rules = [...broken].sort(), why = crownWhy(rules); cb.classList.toggle("crmany", rules.length === 3);
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
+      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length - bad.size} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
       cs.style.setProperty("--qp", crowns.length / n); 
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       step(n - crowns.length);
@@ -10319,25 +10319,45 @@ function nbRingIn(dial, when) {
   const c = $$(".nbring circle", dial), each = Math.min(60, 420 / c.length);
   c.forEach((e, k) => FX.a(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, delay: Math.max(0, when - 120) + k * each, fill: "both" }));
 }
+const NB_CORDS = [.03, .06, .07, .03, .045, .075]; // no two cords are of one length: this much of the room more; every second bulb hangs a row lower
+function nbRoom(front, all, fa) {
+  const full = !fa && all.every(m => m.got), greek = S().skin === "greek", n = all.length, start = 560, step = 110, el = document.createElement("div"), W = front.clientWidth - 22, H = front.clientHeight - 22;
+  const X = k => greek ? .5 + .4 * ((k + .5) / n * 2 - 1) * n / (n - 1) : (k + .5) / n * .94 + .03, bow = k => Math.sqrt(Math.max(0, 1 - ((X(k) - .5) / .43) ** 2)), RY = H * .5, B = Math.min(30, H * .07), LW = Math.min(greek ? W * .145 : W * .21, H * (greek ? .15 : .165));
+  const ring = () => { const c = W / 2, r = W * .43, chain = (x, y) => `<path class="chain" d="M${c} ${H * .1}L${x} ${y}"/>`;
+    return `<svg class="ring" viewBox="0 0 ${W} ${H}"><path class="chain" d="M${c} 0V${H * .1}"/><ellipse cx="${c}" cy="${RY}" rx="${r}" ry="${B}"/>${chain(c - r, RY)}${chain(c + r, RY)}${chain(c - r * .28, RY + B * .96)}${chain(c + r * .28, RY + B * .96)}<path class="front" d="M${c - r} ${RY}A${r} ${B} 0 0 0 ${c + r} ${RY}"/><circle cx="${c}" cy="${H * .1}" r="6"/></svg>`; };
+  el.className = "nbroom"; el.style.setProperty("--lw", LW.toFixed(1) + "px"); el.style.setProperty("--lit", all.filter(m => m.got).length / n);
+  el.innerHTML = (greek ? ring() : "") + all.map((m, k) => `<u style="left:${X(k) * 100}%"></u><p class="${m.got ? "ok" : "gap"}" style="left:${X(k) * 100}%;--drop:${(greek ? RY + bow(k) * B : NB_CORDS[k % 6] * H + (k & 1) * (LW * 1.3 + 36)).toFixed(1)}px"><s></s><i></i><b>${m.got ? `<svg viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.7L19.4 7"/></svg>` : "Missed"}</b></p>`).join("")
+    + (full ? `<strong>All ${n} caught</strong>` : fa ? `<em><i></i>${fa} false alarm${fa > 1 ? "s" : ""}</em>` : "");
+  front.classList.add("nbclosed"); front.append(el); FX.a(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, fill: "backwards" });
+  if (greek) FX.a($(".ring", el), [{ transform: "translateY(-60%)" }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(.2,.8,.3,1)" });
+  const pools = $$(":scope>u", el);
+  $$("p", el).forEach((p, k) => {
+    FX.a(p, greek ? [{ transform: `translateY(-${H * .6}px)` }, { transform: "none" }] : [{ transform: "translateY(-100%) rotate(0deg)" }, { transform: `rotate(${k & 1 ? 3 : -3}deg)`, offset: .6 }, { transform: `rotate(${k & 1 ? -1.2 : 1.2}deg)`, offset: .82 }, { transform: "none" }], { duration: greek ? 440 : 620, delay: greek ? 0 : k * 30, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
+    FX.a($("b", p), [{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: start + k * step + 60, fill: "backwards" });
+    if (all[k].got) setTimeout(() => { p.classList.add("on"); pools[k].classList.add("on"); FX.a($("i", p), [{ transform: "scale(.94)" }, { transform: "scale(1.07)", offset: .4 }, { transform: "none" }], { duration: 240 }); }, start + k * step);
+  });
+  const over = start + n * step + 60; if (full) setTimeout(() => el.classList.add("nbdawn"), over);
+  return over + (full ? 1200 : 820);
+}
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
   html(n) {
     const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}">${k === n ? `<b>${n} ago</b>` : ""}</div>`;
-    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbtorn" hidden><span>Missed a match</span></div><div class="nbp front">${this.cells("live")}</div></div>`;
+    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbtorn" hidden><span>Missed a match</span></div><div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
   },
   make(box, n, ctx) {
     const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), torn = $(".nbtorn", box), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
     const svg = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`, TICK = svg("M5 12.8l4.6 4.7L19.4 7"), CROSS = svg("M7 7l10 10M17 7L7 17"); let run = 0;
     const at = el => { const t = getComputedStyle(el).transform; return t === "none" ? "none" : t; };
+    const spill = $(".nbspill", box), shine = k => { spill.style.setProperty("--x", (k % 3 + .5) / 3 * 100 + "%"); spill.style.setProperty("--y", (Math.floor(k / 3) + .5) / 3 * 100 + "%"); };
     const clear = () => { run++; box.classList.remove("met", "apart", "asked"); torn.hidden = true; cells.forEach(c => { c.classList.remove("ok", "now", "old", "same"); c.innerHTML = ""; }); };
     return {
       clear,
-      dark() { cells.forEach(c => c.classList.remove("lit")); },
+      dark() { spill.classList.remove("on"); cells.forEach(c => c.classList.remove("lit")); },
       // turn i begins with this square. The layers move under the board: nothing passes over the square
       turn(i, sq, lost) {
-        cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
-        if (lost) { const me = run; torn.hidden = false; FX.a(torn, [{ clipPath: "inset(-3px)" }, { clipPath: "inset(-3px)", offset: .4 }, { clipPath: "inset(-3px -3px -3px 44%)" }], { duration: 420, easing: EASE });
-          const drop = () => { if (me === run) torn.hidden = true; }; ctx.t(() => { if (me !== run) return; FX.ok() ? FX.a(torn, [{ transform: "none", opacity: 1 }, { transform: "translateY(64px) rotate(3deg)", opacity: 0 }], { duration: 300, easing: "ease-in", fill: "none" }).finished.then(drop, drop) : drop(); }, 1500); }
+        cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); shine(sq); spill.classList.add("on"); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
+        if (lost) { const me = run; torn.hidden = false; ctx.t(() => { if (me === run) torn.hidden = true; }, 2000); }
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
         under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
       },
@@ -10348,7 +10368,7 @@ const NbObj = {
         const ray = document.createElement("u"); b.prepend(ray); if (!hit) { b.classList.add("old"); ray.innerHTML = `<em>${n} ago</em>`; }
         // from its layer up to the face: small and far away, then whole
         FX.a(ray, [{ transform: `translateY(${up}px) scale(.5)`, opacity: 0 }, { opacity: hit ? .45 : .7, offset: .4 }, { transform: "none", opacity: hit ? .3 : 1 }], { duration: 240, easing: "cubic-bezier(.4,0,.3,1)" });
-        const land = () => { if (me !== run) return; box.classList.add(hit ? "met" : "apart"); if (hit) { ray.remove(); FX.a(a, [{ transform: "scale(.94)" }, { transform: "scale(1.1)", offset: .45 }, { transform: "none" }], { duration: 260 }); } };
+        const land = () => { if (me !== run) return; box.classList.add(hit ? "met" : "apart"); if (hit) { shine(now); ray.remove(); FX.a(a, [{ transform: "scale(.94)" }, { transform: "scale(1.1)", offset: .45 }, { transform: "none" }], { duration: 260 }); } };
         FX.ok() ? ctx.t(land, 220) : land();
         ctx.t(() => { if (me !== run) return; clear(); done(); }, Math.max(0, Math.min(hit ? 900 : 1000, left - 60)));
       },
@@ -10362,10 +10382,7 @@ const NbObj = {
       end(all, fa) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...$(".rlamps", box.closest(".stage")).children].forEach((e, i) => { const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
-        // and the windows count it: caught first, then missed, then false alarms, in the same order as the ring of the dial. More than nine: the last one says how many more
-        const got = all.filter(m => m.got).length, tally = [...Array(got).fill("ok"), ...Array(all.length - got).fill("tmis"), ...Array(fa).fill("tfa")], more = tally.length - 9, step = 75;
-        tally.slice(0, 9).forEach((c, k) => setTimeout(() => { const e = cells[k]; e.classList.add(c); e.innerHTML = c === "ok" ? TICK : more > 0 && k === 8 ? `<em>${more + 1} more</em>` : c === "tmis" ? "<em>Missed</em>" : `${CROSS}<em>False<br>alarm</em>`; FX.a(e, [{ transform: "scale(.86)" }, { transform: "scale(1.04)", offset: .6 }, { transform: "none" }], { duration: 200 }); }, 200 + k * step));
-        return 1300 + Math.min(9, tally.length) * step;
+        return nbRoom(front, all, fa);
       },
       // dial: the result's ring; when: the block stands in it after so many ms
       land(dial, when) { nbRingIn(dial, when); }
@@ -10389,7 +10406,7 @@ G({
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, shut = false, t0 = 0; const tale = []; // tale: the matches of the round, in order: their turn and square, and if they were caught
     // t0: when this turn began
-    const wrongs = () => `, ${fa || "no"}\u00a0false\u00a0alarm${fa === 1 ? "" : "s"}`; // the round in words: the same on the board and in the result
+    const wrongs = () => `, ${fa || "no"}\u00a0false\u00a0alarm${fa === 1 ? "" : "s"}`; // the round in words
     stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="nbs" id="ng" data-n="${N}" aria-hidden="true">${NbObj.html(N)}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
     const ng = $("#ng", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, obj = NbObj.make(ng, N, ctx);
     // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them the object (.nbs, nback-block.js): it shows the square, keeps the last N turns, always blank, and acts out the answer.
@@ -10419,17 +10436,17 @@ G({
       shut = true; lamps.set(i, false); SFX.p("nback.no"); nm.disabled = true; words("Missed a match", "bad"); obj.miss(seq[i], 3000 - (performance.now() - t0), told);
     }
     // the results are drawn over the finished round (results-handover.js): first the object shows the round once more; it says how long that takes
-    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught${wrongs()}`); return obj.end(tale, fa); };
+    ng.lookBack = () => { nm.classList.remove("ok", "no"); nm.disabled = true; words(`${hits} of ${hits + miss} caught`, miss + fa ? "" : "good"); return obj.end(tale, fa); };
     ng.land = obj.land; // and when it has landed in the dial
     // accuracy = matches caught out of matches plus false alarms (pressing nothing scores 0%, not 70%)
     function trial() {
       score(); if (missedLast) { if (!shut) lamps.set(i, false); lamps.gap(i); }  else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx;
-        // the note repeats the totals of the board and says why the percentage may be lower
-        const how = `${hits}\u00a0of\u00a0${hits + miss}\u00a0caught${wrongs()}${fa && hits ? ` (${acc}%\u00a0counts\u00a0${fa === 1 ? "it" : "them"}\u00a0too)` : ""}. `, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
-        ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `Next round eases to\u00a0${nx}-back` : `Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
+        // the note repeats the totals of the board; the percentage stands in the dial
+        const how = `${hits}\u00a0of\u00a0${hits + miss}\u00a0caught${wrongs()}`, parts = [...Array(hits).fill("ok"), ...Array(miss).fill("gap"), ...Array(fa).fill("no")];
+        ctx.done(N + acc / 101, how + (nx > N ? "" /* the headline says it: results-page.js */ : nx < N ? `. Next round eases to\u00a0${nx}-back` : `. Next round stays at\u00a0${nx}-back`), { up: nx > N && nx, parts }); showBest(); return; }
       obj.clear(); t0 = performance.now(); resp = shut = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
-      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so it is told by the layer that leaves the block at that moment (obj.turn), by its own lamp in the row and by its sound:
+      // a miss is certain only once its turn is over: the whole 3 seconds count, as in the research version (v178). By then the next square is lit, so it is told under the block, in the place of the layer that leaves it (obj.turn), by its own lamp in the row and by its sound:
       // words or a mark on the plates would seem to speak of the new square
       if (missedLast && NB_ASK >= 3000) { SFX.p("nback.no"); } ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i);
@@ -10906,13 +10923,15 @@ G({
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0 /* in a row */, slips = 0 /* in all */;
-    // the number you want, with a place on its right for what a wrong tap says. Under it the deck: every number is a
+    // the number you want, and left of it "Find" or, for a moment, what a wrong tap says. Under it the deck: every number is a
     // key (its cap is drawn by CSS from data-n); the button's own text is for screen readers
     stage.innerHTML = `<div class="status" id="hs"></div>
-<div class="hcount"><small>Find</small><b></b><span class="hnot" aria-hidden="true"></span></div>
+<div class="hcount"><span class="hfind"><small>Find</small><span class="hnot" aria-hidden="true"></span></span><b></b></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
     const hs = $("#hs", stage), hg = $("#hg", stage), count = $(".hcount", stage), big = count.children[1], bad = $(".hnot", stage), secs = () => ((start ? performance.now() - start : 0) / 1000).toFixed(1);
-    const say = () => { hs.dataset.clock = secs() + "\u2009s"; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
+    // Cinzel, the Greek figures, has capitals only: there the unit is a letter it lacks, so a small one of the next font is drawn
+    const unit = "\u2009" + (document.documentElement.dataset.skin === "greek" ? "\u0455" : "s");
+    const say = () => { hs.dataset.clock = secs() + unit; hs.style.setProperty("--qp", (next - 1) / 25); hs.innerHTML = `<b>${next - 1} of 25</b>`; };
     // a class that plays an animation once: taken off, and put on again even when it was still there
     const play = (el, cls, ms) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el["_" + cls]); el["_" + cls] = setTimeout(() => el.classList.remove(cls), ms); };
     const calm = () => { clearTimeout(bad._t); bad.classList.remove("on"); };
@@ -10941,7 +10960,7 @@ G({
       if (next === 1) { start = performance.now(); ctx.iv(() => { if (next <= 25) say(); }, 100); }
       wrong = 0; SFX.p("schulte.hit", next); b.classList.remove("bad", "want"); b.classList.add("done"); if (next === 25) b.classList.add("last"); next++; roll();
       if (next > 25) { // the time is taken now; the wave and the big number only play it out
-        const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + "\u2009s"; SFX.p("schulte.done");
+        const t = Math.round((performance.now() - start) / 100) / 10; say(); hs.dataset.clock = t.toFixed(1) + unit; SFX.p("schulte.done");
         const all = [...hg.children], at = all.indexOf(b); all.forEach((x, i) => x.style.setProperty("--w", Math.hypot(i % 5 - at % 5, (i / 5 | 0) - (at / 5 | 0)).toFixed(2)));
         spin(t); hg.classList.add("full"); ctx.t(() => ctx.done(t, slips ? `${slips} wrong tap${slips === 1 ? "" : "s"}` : undefined), FX.ok() ? 690 : 0);
       } else say();
@@ -12365,6 +12384,8 @@ G({
       // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim
       FX.a($(".cs svg", cq), [{ transform: "translateX(58%) scale(.62)" }, { transform: "none" }], opt(100, { easing: FX.E }));
     };
+    // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
+    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     // the symbol you just answered stands on the left with its digit
     const done = (ok, d, yours) => gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
@@ -12381,7 +12402,7 @@ G({
       } else {
         bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }
@@ -12711,7 +12732,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
   const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit] = ringScore(g, score), more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
-  const up = extra && extra.up; if (up && best) note += `Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
+  const up = extra && extra.up; if (up && best) note += `. Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
   const place = !up && ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
   const say = place ? place.join(" ") : best ? "New personal best" : up ? `Up to ${up}-back` : r.first ? "First score" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);
@@ -17205,7 +17226,6 @@ html[data-skin="greek"] .nbg{gap:14px 16px;padding:4px 6px}html[data-skin="greek
 html[data-skin="greek"] .nbl>b{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
 html[data-skin="greek"] .nbg i u{background:rgba(255,246,224,.34);box-shadow:0 0 0 4px #FFFDF4}
 html[data-skin="greek"] .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}html[data-skin="greek"] .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
-html[data-skin="greek"] .live i.tmis{background:rgba(20,12,6,.86);box-shadow:0 0 0 4px #FF9C94}
 html[data-skin="greek"][data-scr="game"] .asked .far{background:linear-gradient(#FFFDF4,#FFF1D0)}
 /* the key while it can't be used */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
@@ -17395,7 +17415,6 @@ html[data-skin="greek"][data-theme="dark"] .hsheet{--kc-face:linear-gradient(#EF
 html[data-skin="greek"] .hsheet button{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;letter-spacing:0}
 html[data-skin="greek"] .hsheet button,html[data-skin="greek"] .hsheet button::before{border-radius:5px}
 html[data-skin="greek"] .hcount{--hl-panel:var(--band),linear-gradient(90deg,var(--terra) 7px,#0000 7px calc(100% - 7px),var(--terra) calc(100% - 7px)),linear-gradient(#141317,#1D1C20);--hl-edge:none;--hl-word:#FBF0D8;--hl-now:#8FE46B;--hl-glow:rgba(120,226,92,.45);border-radius:8px 8px 0 0;padding:0 22px}
-html[data-skin="greek"] .hnot{right:18px}
 html[data-skin="greek"] .hcount.all{--hl-now:#FFF6DD;--hl-glow:rgba(255,196,96,.45)}
 html[data-skin="greek"] .hcount>b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0;padding-top:.08em}
 @media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{--hn:clamp(60px,10.4dvh,90px);height:clamp(92px,14.4dvh,126px);padding-top:16px}html[data-skin="greek"] .hcount.all{--hn:clamp(50px,8.6dvh,74px)}}
@@ -17406,7 +17425,7 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey{gap:0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc{border-radius:0;background:var(--fz);color:var(--fz-ink);--up-ink:var(--fz-ink);box-shadow:inset 0 2px 0 var(--fz-hi)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even){background:color-mix(in srgb,var(--fz) 86%,#000)}
 /* the symbols as heavy as in Lab */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{stroke-width:4.6}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{--ks:80%;stroke-width:4.8}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:first-child{border-radius:7px 0 0 7px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:last-child{border-radius:0 7px 7px 0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc b{background:#0C0D10;color:#F6F1E6!important;box-shadow:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even) b{background:#26272C}
 /* ---- Ink: the word drips into a dyer's bowl ---- */
@@ -18382,7 +18401,7 @@ html[data-skin="greek"]:not(#x):not(#y) .stage .handed .scorewrap::before{animat
 /* the dial comes up only as the board arrives in its middle, so the board never hangs over its edge (Greek: its laurel; its sky is there from the start); in Lab its ring is drawn only when the board stands in it */html:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:hodial .12s .24s ease-out backwards}html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:none}@keyframes hodial{from{opacity:0}}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:var(--arcn,rarc) .42s .34s cubic-bezier(.4,.1,.3,1) backwards}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed.isbest .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards,rbest .4s .95s ease-out backwards}
 @keyframes hosay{from{opacity:0;transform:scale(.8)}}html .stage .handed.handed.rpage>.rsay,html .stage .handed.handed.rpage>.rsub,html .stage .handed.handed.rpage>.urng,html .stage .handed.handed.rpage>.rnorm{animation-delay:.18s!important}html .stage .handed.handed.rpage>.rnext,html .stage .handed.handed.rpage>.rkeys{animation-delay:.26s!important}
 .rnorm .rbell{position:relative;width:88px}
-.rnorm .rbell i{position:absolute;left:0;top:calc(50% + 7px);font:500 12px/1 var(--f-body);color:var(--muted)}
+.rnorm .rbell i{position:absolute;left:0;top:calc(50% + 11px)/* clear of the dot of a very short time */;font:500 12px/1 var(--f-body);color:var(--muted)}
 .rnorm[data-g="schulte"] b{text-wrap:balance}html.lay-d[data-scr="game"]:is(*,#h#h) .rnorm.rnorm .rlike.low{display:none}
 /* a low phone has the short name, and it never goes: a percentile without its test would say too much */
 @media (max-height:740px){html.lay-d[data-scr="game"]:is(*,#h#h#h) .rnorm.rnorm .rlike{display:none}html.lay-d[data-scr="game"]:is(*,#h#h#h) .rnorm.rnorm .rlike.low{display:block}}
@@ -20355,24 +20374,24 @@ html .stage .mbox .ansl>.aslot.hit.hit{box-shadow:inset 0 0 0 4px #1FAA69,0 1px 
 .hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);
 --hn:clamp(70px,12dvh,104px);box-sizing:border-box;flex:none;align-self:stretch;position:relative;display:flex;justify-content:center;align-items:center;gap:14px;height:clamp(76px,12.6dvh,112px);padding:4px 16px 0;border-radius:16px 16px 0 0;background:var(--hl-panel);box-shadow:var(--hl-edge)}
 html[data-theme="dark"]:not([data-skin="greek"]) .hcount{--hl-panel:linear-gradient(#33333B,#1F1F25 14px,#1B1B20)}
-.hcount>small{font:800 24px/1 var(--f-body);color:var(--hl-word)}
+.hfind{position:relative}.hfind>small{font:800 24px/1 var(--f-body);color:var(--hl-word)}
 .hcount>b{display:flex;align-items:center;gap:8px;font:900 var(--hn)/1 var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--hl-now);text-shadow:0 0 22px var(--hl-glow)}
 .hcount>b small{font:800 20px/1 var(--f-body);letter-spacing:0;text-shadow:none}
-/* the wrong key, said beside the number */
-.hnot{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;font:800 17px/1 var(--f-body);color:var(--hl-word);white-space:nowrap;visibility:hidden}
-.hnot.on{visibility:visible}
-.hnot::before{content:"";width:30px;height:30px;background:var(--bdg-no) 50%/contain no-repeat}
+/* the wrong key, said beside the number in the place of "Find" */
+.hnot{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:800 22px/1 var(--f-body);color:var(--hl-word);white-space:nowrap;visibility:hidden}
+.hnot.on{visibility:visible}.hfind:has(>.hnot.on)>small{visibility:hidden}
+.hnot::before{content:"";width:26px;height:26px;background:var(--bdg-no) 50%/contain no-repeat}
 /* the end: the time */
 .hcount.all{--hn:clamp(56px,9.8dvh,84px);--hl-now:#FFF;--hl-glow:rgba(255,255,255,.35)}.hcount.all.long{--hn:56px}
 .hcount.all .hnot{display:none}.hcount.all{justify-content:space-between}
 /* the clock on the live line has a unit and two digits before its point: it gets their room from the start, so nothing beside it moves */
 @media (max-width:699px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:84px!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.status:not(.gsay):has(~.hcount)[data-clock]::before{min-width:64px!important}}
 @media (max-width:699px){.hcount{margin:0 -4px calc(-1*var(--sg,12px))}}
-@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}.hnot{gap:4px}.hnot::before{width:24px;height:24px}}
+@media (max-width:699px) and (max-height:620px){.hcount{--hn:60px;height:62px;padding:3px 14px 0}.hnot::before{width:24px;height:24px}}
 @media (min-width:700px){.hcount{align-self:center;width:min(100%,420px);margin:0 auto calc(-1*var(--sg,14px))}}
 /* a low phone: the back key stands right over the bar, so the tick for your best hangs under the bar instead of running into the key */
 @media (max-width:699px) and (max-height:740px){.stage:has(>.hcount)>.racebar s{top:0}.stage:has(>.hcount)>.racebar u::after{height:8px}}
-.hsheet{--kc-face:linear-gradient(#FFF,#F1F1F6);--kc-side:#A2A2B0;--kc-hi:#FFF;--kc-ink:#121216;--kc-ok:linear-gradient(#22AE6C,#148A53);--kc-oks:#0A5230;--kc-no:linear-gradient(#D92B32,#C0222A);--kc-nos:#74121A;--kc-case:linear-gradient(#141418,#101013);
+.hsheet{--kc-face:linear-gradient(#FFF,#F1F1F6);--kc-side:#A2A2B0;--kc-hi:#FFF;--kc-ink:#121216;--kc-ok:linear-gradient(#22AE6C,#148A53);--kc-oks:#0A5230;--kc-no:linear-gradient(#B01C26,#C4222C);--kc-nos:#5E0D14;--kc-case:linear-gradient(#141418,#101013);
 --kc-down:#19191E;--kc-rim:inset 0 2px 3px rgba(0,0,0,.7),inset 0 0 0 1px #24242A;--kc-hole:#0A0A0C;--kc-foot:0 5px 0 #34343C,0 6px 0 #0B0B0D,0 16px 18px -4px rgba(23,23,40,.4);--kh:9px;
 box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:4px 10px 12px;border-radius:0 0 16px 16px;background:var(--kc-case);box-shadow:var(--kc-foot)}
 html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--kc-face:linear-gradient(#6A6A77,#5A5A66);--kc-side:#34343D;--kc-hi:rgba(255,255,255,.6);--kc-ink:#FFF;--kc-case:linear-gradient(#1B1B20,#17171B);--kc-down:#212127;--kc-rim:inset 0 2px 3px rgba(0,0,0,.5),inset 0 0 0 1px #2B2B32;--kc-foot:0 5px 0 #36363F,0 6px 0 #000}
@@ -20384,15 +20403,14 @@ font:800 min(42px,10.7vw)/1 var(--f-wide);font-variation-settings:"wdth" 110;let
 .hsheet button:not(.done):active::before{transform:translateY(4px);box-shadow:inset 0 1.5px 0 var(--kc-hi),0 calc(var(--kh) - 4px) 0 var(--kc-side)}
 /* found: down, and it stays down */
 .hsheet button.done::before{transform:translateY(calc(var(--kh)/2));top:calc(var(--kh)/-2 + 2px);bottom:calc(var(--kh)/2 + 2px);color:transparent;background:var(--kc-down);box-shadow:var(--kc-rim)}
-/* the wrong one: red, with a cross */
-.hsheet button.bad::before{color:#FFF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 6px) 6px/13px no-repeat,var(--kc-no);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--kh) 0 var(--kc-nos)}
+/* the wrong one: red, with a cross, stuck half way */.hsheet button.bad:is(*,:active)::before{transform:translateY(calc(var(--kh)*.55));color:#FFF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 6px) 6px/17px no-repeat,var(--kc-no);box-shadow:inset 0 3px 5px rgba(0,0,0,.45),0 calc(var(--kh)*.45) 0 var(--kc-nos)}
 /* the number shown after three wrong taps */
 .hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 var(--kh) 0 var(--kc-oks)}
 /* all found: all keys up, green */
 .hsheet.full button.done::before{transform:none;top:0;bottom:var(--kh);color:#FFF;background:var(--kc-ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--kh) 0 var(--kc-oks)}
 @media (max-width:699px){.hsheet{flex:1 1 0;min-height:0;align-self:stretch;margin:0 -4px -6px}}
 @media (max-width:699px) and (max-height:740px){.hsheet{--kh:7px;padding:2px 9px 10px}.hsheet button{font-size:36px}}
-@media (max-width:699px) and (max-height:620px){.hsheet{--kh:5px;margin-bottom:0}.hsheet button.bad::before{background-position:calc(100% - 5px) 5px,0 0;background-size:11px,auto}}
+@media (max-width:699px) and (max-height:620px){.hsheet{--kh:5px;margin-bottom:0}.hsheet button.bad:is(*,:active)::before{background-position:calc(100% - 4px) 4px,0 0;background-size:11px,auto;font-size:30px;padding-top:4px}}
 @media (min-width:700px){.hsheet{align-self:center;width:min(100%,420px);aspect-ratio:1;max-height:calc(100dvh - 330px);margin:0 auto}}
 @media (prefers-reduced-motion:no-preference){
 .hsheet:not(.full) button.done::before{animation:hs-down .36s linear}
@@ -20404,8 +20422,47 @@ font:800 min(42px,10.7vw)/1 var(--f-wide);font-variation-settings:"wdth" 110;let
 .hoold .hsheet.full button.done[data-n]::before{animation:none}
 /* green at once and half way down; it stays green a moment while it goes to the bottom, then its light is gone */
 @keyframes hs-down{0%{transform:translateY(-1px);color:#FFF;background:var(--kc-ok);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 var(--kc-oks)}25%,60%{transform:translateY(calc(var(--kh)/2));color:#FFF;background:var(--kc-ok);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);filter:none}61%{color:rgba(255,255,255,.6);filter:brightness(1.6)}100%{filter:none}}
-@keyframes hs-no{0%,100%{transform:none}20%{transform:translateX(-4px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@keyframes hs-no{0%{transform:translateY(calc(var(--kh)*.4))}20%{transform:translate(-4px,calc(var(--kh)*.55))}50%{transform:translate(3px,calc(var(--kh)*.55))}75%{transform:translate(-2px,calc(var(--kh)*.55))}}
 @keyframes hs-up{0%{transform:translateY(var(--kh));color:transparent;background:var(--kc-down);box-shadow:var(--kc-rim)}25%{filter:brightness(1.35)}100%{transform:none;filter:none}}
+.hsheet{--ks-dish:linear-gradient(155deg,#DADAE5,#F3F3F8 42%,#FFF 78%);--ks-edge:linear-gradient(#FFF,#E2E2EB 22%,#BFBFCD);--ks-okd:linear-gradient(155deg,#0F7A48,#1FA967 60%,#2CC47C);--ks-oke:linear-gradient(#5BE3A4,#1C9C5E 24%,#0F6B40);
+--ks-nod:linear-gradient(155deg,#8E121B,#B81F29 60%,#CF2F38);--ks-noe:linear-gradient(#E4626A,#A51B25 24%,#74101A);--ks-gd:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E);--ks-ge:linear-gradient(#FFF6CF,#E8B83F 24%,#A9720F);--ks-gs:#6E4606;--ks-gi:#3B2300;
+--ks-ts:0 1px 0 rgba(255,255,255,.7);--ks-well:linear-gradient(#0E0E11,#1D1D23 60%);--ks-lit:rgba(46,224,140,.75);position:relative}
+html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--ks-dish:linear-gradient(155deg,#484853,#5C5C68 45%,#6B6B78);--ks-edge:linear-gradient(#A2A2B0,#6D6D79 24%,#45454F);--ks-ts:0 -1px 0 rgba(0,0,0,.35)}
+html[data-skin="greek"] .hsheet{--ks-dish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none' fill='none' stroke='%239C7F4A'%3E%3Cpath d='M-5 40C40 52 52 88 98 92S160 130 205 128M60 78C70 110 96 128 104 170M120 98C140 70 170 66 205 40' stroke-width='1.6' opacity='.24'/%3E%3Cpath d='M-5 46C38 60 50 94 96 98M20 -5C30 20 60 30 70 60M130 110C150 140 150 170 190 205M-5 150C30 150 50 180 90 205' stroke-width='.9' opacity='.2'/%3E%3C/svg%3E"),linear-gradient(155deg,#E6D6B0,#F8EDD2 45%,#FFFAEB 80%);--ks-edge:linear-gradient(#FFFDF4,#EBDCB6 24%,#C6AE7C);--ks-okd:linear-gradient(155deg,#2C6E1F,#46A236 60%,#5CBB48);--ks-oke:linear-gradient(#A2E88F,#3F9530 24%,#235C18);--ks-well:linear-gradient(#100E0F,#231F1F 60%);--ks-lit:rgba(140,240,104,.7)}
+html[data-skin="greek"][data-theme="dark"] .hsheet{--ks-dish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none' fill='none' stroke='%239C7F4A'%3E%3Cpath d='M-5 40C40 52 52 88 98 92S160 130 205 128M60 78C70 110 96 128 104 170M120 98C140 70 170 66 205 40' stroke-width='1.6' opacity='.24'/%3E%3Cpath d='M-5 46C38 60 50 94 96 98M20 -5C30 20 60 30 70 60M130 110C150 140 150 170 190 205M-5 150C30 150 50 180 90 205' stroke-width='.9' opacity='.2'/%3E%3C/svg%3E"),linear-gradient(155deg,#CDB67F,#E4D09F 45%,#F0E1BA 80%);--ks-edge:linear-gradient(#FBF0D4,#D6BF8C 24%,#A08753)}
+/* the caps */
+.hsheet button::before{border:solid transparent;border-width:3px 4px 7px;border-radius:11px;font-size:min(42px,10.7vw);font-variation-settings:"wdth" 94;background:var(--ks-dish) padding-box,var(--ks-edge) border-box;box-shadow:0 var(--kh) 0 var(--kc-side),0 calc(var(--kh) + 4px) 7px rgba(0,0,0,.6);text-shadow:var(--ks-ts)}
+html[data-skin="greek"] .hsheet button::before{border-radius:6px}html[data-skin="greek"] .hsheet button:not(.done,.bad)::before{background-size:210% 150%,auto,auto;background-position:calc(var(--vx,0)*1%) calc(var(--vy,0)*1%),0 0,0 0}
+html[data-skin="greek"] .hsheet button:nth-child(3n){--vx:60;--vy:30}html[data-skin="greek"] .hsheet button:nth-child(4n+1){--vx:100;--vy:80}html[data-skin="greek"] .hsheet button:nth-child(5n+2){--vx:30;--vy:100}
+.hsheet button:not(.done):active::before{box-shadow:0 calc(var(--kh) - 4px) 0 var(--kc-side),0 var(--kh) 5px rgba(0,0,0,.6)}
+.hsheet button.done::before{border-width:0;text-shadow:none;background:var(--ks-well);box-shadow:inset 0 5px 7px rgba(0,0,0,.85),inset 0 0 0 1px #26262D,0 1px 0 rgba(255,255,255,.1)}.hsheet button.bad:is(*,:active)::before{text-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 3px) 3px/15px no-repeat padding-box,var(--ks-nod) padding-box,var(--ks-noe) border-box;box-shadow:0 calc(var(--kh)*.45) 0 var(--kc-nos)}
+.hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 var(--kh) 0 var(--kc-oks)}
+/* the board of gold */
+.hsheet.full button.done::before{border-width:3px 4px 7px;color:var(--ks-gi);text-shadow:0 1px 0 rgba(255,246,205,.8);background:var(--ks-gd) padding-box,var(--ks-ge) border-box;box-shadow:0 var(--kh) 0 var(--ks-gs),0 0 16px rgba(255,190,60,.35)}
+.hcount.all{--hl-now:#FFE48F;--hl-glow:rgba(255,186,56,.6)}html[data-skin="greek"] .hcount.all{--hl-now:#FFE48F;--hl-glow:rgba(255,186,56,.6)}
+/* the gleam over the gold */
+.hsheet::after{content:"";position:absolute;z-index:3;pointer-events:none}
+.hsheet::after{inset:4px 10px 12px;border-radius:11px;opacity:0;background:linear-gradient(112deg,#0000 40%,rgba(255,255,255,.6) 49%,rgba(255,255,255,.15) 53%,#0000 60%) 130% 0/320% 100% no-repeat}
+/* the case: a bevelled rim, and glass over the number */
+html:not([data-skin="greek"]) .hcount{box-shadow:inset 0 2px 0 #7C7C8A,inset 3px 0 0 #3E3E48,inset -3px 0 0 #2A2A32,inset 0 5px 8px rgba(0,0,0,.6)}
+html:not([data-skin="greek"]) .hsheet{--kc-foot:inset 3px 0 0 #3E3E48,inset -3px 0 0 #2A2A32,inset 0 -3px 0 #2E2E37,0 5px 0 #43434E,0 6px 0 #0B0B0D,0 18px 22px -4px rgba(23,23,40,.45)}
+.hcount::after{content:"";position:absolute;inset:6px 8px 4px;border-radius:11px;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 26%,#0000 26.4%)}
+html[data-skin="greek"] .hcount::after{inset:20px 14px 4px;border-radius:4px}
+@media (max-width:699px) and (max-height:740px){.hsheet button::before{font-size:36px;border-width:2px 3px 5px}.hsheet.full button.done::before{border-width:2px 3px 5px}}
+@media (max-width:699px) and (max-height:620px){html[data-skin="greek"] .hcount::after{inset:6px 14px 4px}.hsheet button.bad:is(*,:active)::before{background-size:11px,auto,auto;font-size:30px}}
+@media (prefers-reduced-motion:no-preference){
+.hsheet:not(.full) button.done::before{animation:ks-down .36s linear}
+.hsheet button.done::after{content:"";position:absolute;inset:2px;z-index:2;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 22px 9px var(--ks-lit);animation:ks-light .4s ease-out}
+.hsheet.full button.done::before{animation:ks-up .34s calc(150ms + var(--w)*42ms) cubic-bezier(.2,.8,.3,1.3) both}
+.hsheet.full button.done.last::before{animation:ks-turn .3s 90ms linear both}
+.hsheet.full::after{animation:ks-gleam .5s .42s ease-in-out}
+}
+.hoold .hsheet.full::after{content:none}.hoold .hsheet button::after{content:none!important}
+@keyframes ks-light{0%,25%{opacity:1}100%{opacity:0}}
+@keyframes ks-gleam{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes ks-down{0%{transform:translateY(-1px);color:#FFF;border-width:3px 4px 7px;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 5px 0 var(--kc-oks)}25%,60%{transform:translateY(calc(var(--kh)/2));color:#FFF;border-width:3px 4px 7px;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 1px 0 var(--kc-oks);filter:none}61%{border-width:0;color:rgba(255,255,255,.6);filter:brightness(1.6)}100%{border-width:0;filter:none}}
+@keyframes ks-up{0%{transform:translateY(var(--kh));color:#0000;border-width:0;text-shadow:none;background:#1D1D23;box-shadow:none}20%{filter:brightness(1.5)}100%{transform:none;filter:none}}
+@keyframes ks-turn{0%,30%{color:#FFF;text-shadow:none;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 var(--kh) 0 var(--kc-oks)}60%{filter:brightness(1.6)}100%{filter:none}}
 html:not([data-skin="greek"]){--mc-alu:linear-gradient(#E9E9ED,#CDCDD5 60%,#C0C0CA);--mc-alu-sh:inset 0 1px 0 #FFF,inset 0 0 0 1px rgba(23,23,40,.08),0 5px 0 #8E8E9A,0 6px 0 #6E6E7A,0 12px 14px rgba(23,23,40,.24);--mc-ink:#17171B;--mc-soft:#4E4E58;
 --mc-cut:#111114;--mc-cut-sh:inset 0 4px 5px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.75)}
 html[data-theme="dark"]:not([data-skin="greek"]){--mc-alu:linear-gradient(#55555F,#3B3B44 60%,#33333B);--mc-alu-sh:inset 0 1px 0 rgba(255,255,255,.42),0 5px 0 #1D1D22,0 6px 0 #000,0 12px 14px rgba(0,0,0,.6);--mc-ink:#F4F4F6;--mc-soft:#C9C9D2;
@@ -20886,22 +20943,23 @@ html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){fil
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:2px!important;margin:2px 0 20px}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}
 html .cboard{--cb-t:#FFF;--cb-f:#DCDCE3;--cb-f2:#C3C3CE;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(47px,11.95vw);--dw:var(--nw);--gp:min(5px,1.3vw);--cvh:88px;--rl:7px;--belt:#303036;--spot:rgba(255,255,255,.17);
 --rim:linear-gradient(#F6F6F8,#A9A9B5 55%,#8A8A96);--rim-c:#111114;--ram:linear-gradient(90deg,#8E8E9A,#EDEDF1 36%,#C6C6CF 66%,#7C7C88);--roll:linear-gradient(90deg,#17171B,#5E5E69 38%,#6E6E7A 50%,#4A4A54 66%,#111114);--win:inset 0 4px 5px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.55);gap:14px;align-items:stretch}
-html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
+html[data-skin="greek"] .cboard{--ks:76%;--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--kc-n:min(40px,42%);--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
 html[data-skin="greek"][data-theme="dark"] .cboard{--belt:#2A231A;--spot:rgba(246,230,200,.2);--win:inset 0 4px 0 rgba(0,0,0,.5),inset 0 0 0 1.5px #14100A}
-html .cboard>.ckey{flex:0 0 var(--kh,104px);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
-html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1fr) var(--kc-n,44px);align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:66%;max-width:60px;max-height:none;overflow:visible;stroke-width:3.5;color:var(--up-ink)}
+html .cboard>.ckey{flex:0 0 var(--kh,45%);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
+html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:var(--ks,84%);max-width:60px;max-height:92%;overflow:visible;stroke-width:3.5;color:var(--up-ink)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:32px;line-height:1;color:var(--up-ink)!important;background:none}
 html .ckey .kc.flash{animation:none}
 /* no lines between the columns: every other one is a tone darker, from the symbol down to its digit */
 html .cboard .ckey .kc:nth-child(even){--up-bg:var(--kc-even,#E3E3E9)}
+/* after a miss: the column that was right, for 300 ms, in a green outline: shown, not earned, so its digit is not filled */
 html .cboard .ckey .kc{position:relative}html .cboard .ckey .kc:not(:last-child){margin-right:-1px}
-
+html .cboard .ckey .kc.told::after{z-index:1;content:"";position:absolute;inset:0;border:3px solid var(--told,var(--cb-ok));border-radius:inherit}html[data-skin="greek"] .cboard{--told:#8CDB78}html:not([data-skin="greek"]) .cboard{--told:#1FAA69}
 /* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air and a hairline on both sides; under each its digit, white on the case itself */
 html:not([data-skin="greek"]) .cboard>.ckey{border-radius:11px 11px 0 0!important}html:not([data-skin="greek"]) .cboard .ckey .kc.kc{border-radius:0}
 html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#F1F1F4,#EBEBEF 64%)}
-html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{color:#17171B;stroke-width:4.6}
-html:not([data-skin="greek"]) .cboard .ckey .kc:not(:last-child)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#B9B9C4}
+html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,76%);max-height:none;color:#17171B;stroke-width:4.6}
+html:not([data-skin="greek"]) .cboard .ckey .kc:not(.told,:last-child)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#B9B9C4}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{background:#2C2C33;color:#FFF!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc:nth-child(even) b{background:#3E3E48}
 /* ---- the belt ---- */
@@ -20941,18 +20999,16 @@ html[data-scr="game"] .stage>.cpad button{position:relative}
 html[data-scr="game"]:not(#m):not(#n) .stage>.cpad button.flash-bad::after{content:"";display:block;position:absolute;inset:auto;top:9px;right:10px;width:18px;height:18px;border:0;border-radius:0;box-shadow:none;opacity:1;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px;border-radius:var(--r)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:390px;min-height:0}
-/* the key and the belt take what they need, the number keys the rest */
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox.cboard{flex-grow:.76}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:320px;min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 }
-@media (max-width:699px) and (min-height:741px){html .cboard{--kh:120px;--kc-n:50px;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
+@media (max-width:699px) and (min-height:741px){html .cboard{--kh:49%;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
-html .cboard{gap:8px;--kh:98px;--kc-n:40px;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
+html .cboard{gap:8px;--kh:49%;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-size:24px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--kh:86px;--kc-n:35px}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cpv>b{font-size:22px}}
+@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--ks:76%}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cboard>.ckey{flex-basis:49%}html .cpv>b{font-size:22px}}
 html:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4C4C57;--sc-b:#26262C;--sc-hi:#A9A9B5;--sc-side:#0E0E11;--sc-cast:rgba(23,23,40,.34)}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4A4A55;--sc-b:#2B2B32;--sc-hi:#8E8E9A;--sc-side:#000;--sc-cast:#000}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les)) .cboard{margin-bottom:14px!important;background:linear-gradient(var(--sc-a),var(--sc-b))!important;box-shadow:inset 0 1.5px 0 var(--sc-hi),0 6px 0 var(--sc-side),0 14px 14px -4px var(--sc-cast)!important}
@@ -20969,8 +21025,8 @@ html:not([data-skin="greek"]):not(#x) .stage>.cpad{--k-lip:transparent;--k-side:
 html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad button{padding:0;display:grid;place-items:center}
 /* by night the caps are two steps lighter than the page, with one crisp upper edge */
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result))>.cpad.cpad{--k-hi:rgba(255,255,255,.5);--k-lip:transparent;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#5C5C69,#50505C)}
-@media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}
-@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--kh:112px;--kc-n:46px}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
+@media (min-width:700px){html:not([data-skin="greek"]) .cboard>.ckey{min-height:124px}html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}
+@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--ks:66%}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
 html:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#24242A,#17171B);--say-bg:none;--say-sh:none}html[data-theme="dark"]:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#0E0E12,#060608)}
 /* the same 11px between the tiles and the frame on every side */
 html .qbox.mxbox,html[data-scr="game"] .stage>.qbox.mxbox{--px:16px;--py:16px}html .qbox.mxbox>.say{margin-top:calc(var(--sy) - var(--py))}
@@ -21582,10 +21638,10 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 /* a layer: as large as the block, only its lowest part looks out */
 .nbl{position:absolute;inset:0 0 calc(var(--d) + 4px);box-sizing:border-box;border-radius:var(--nbr);clip-path:inset(50% -4px -12px);background:color-mix(in srgb,var(--bl2) calc(var(--k)*24%),var(--bl1));box-shadow:inset 0 -1.5px 0 var(--bfl),inset 1px 0 0 var(--bfl),inset -1px 0 0 var(--bfl),0 1.5px 0 var(--bfs);transform:translateY(calc((var(--k) - var(--nbf))*var(--s1) + var(--nbf)*var(--s2) + var(--g)*8px)) scaleX(calc(1 - .018*var(--k)))}
 .nbl>b{position:absolute;left:0;right:0;bottom:0;height:var(--s2);text-align:center;font:800 20px/calc(var(--s2) + 1px) var(--f-body);color:var(--blt);transform:scaleX(calc(1/(1 - .018*var(--n))))}
-/* the layer that leaves was a match and nobody said so */
-.nbtorn{position:absolute;z-index:3;left:1%;right:1%;bottom:0;height:var(--s2);clip-path:inset(-3px -3px -3px 44%);background:#C4232A;border-radius:0 0 var(--nbr) var(--nbr);color:#FFF;font:800 18px/calc(var(--s2) + 1px) var(--f-body);white-space:nowrap}.nbtorn[hidden]{display:none}
-.nbtorn span{position:absolute;left:44%;right:0;text-align:center}.nbtorn span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;vertical-align:-.04em;background:linear-gradient(45deg,transparent 42%,#FFF 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FFF 42% 58%,transparent 58%)}
-.nbdepth:has(>.nbtorn:not([hidden])) .far>b{right:56%}
+/* the layer that leaves was a match and nobody said so: told on the lowest layer beside its name, calm: no red area, no movement */
+.nbtorn{position:absolute;z-index:3;left:0;right:6%;bottom:4px;height:var(--s2);color:var(--blt);font:700 18px/calc(var(--s2) + 1px) var(--f-body);white-space:nowrap;text-align:right}.nbtorn[hidden]{display:none}
+.nbtorn span::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.22em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
+.nbdepth:has(>.nbtorn:not([hidden])) .far>b{text-align:left;padding-left:6%}
 /* a turn that has not been yet: only its outline */
 .nbl.off{background:#101014;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}.nbl.off>b{color:#C0C0CA}.nbl.gone{visibility:hidden}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:8px}
@@ -21606,8 +21662,6 @@ html[data-theme="dark"]{--bf:linear-gradient(170deg,#555969,#393C49);--bfl:#8C90
 html[data-skin="greek"] .nbring circle{stroke-width:5}html[data-skin="greek"] .nbring .gap{stroke-width:1.6}html[data-skin="greek"] .nbring circle.ok{stroke:#3E9A2C}
 .live i svg{fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
 .asked .far{background:linear-gradient(#FFF,#DCE0EC);box-shadow:none}.asked .far>b{color:#17171B}
-/* the end: the round is counted in the windows */
-.live i.tmis{background:#17181E;box-shadow:inset 0 0 0 3px #FF8E92;color:#FFB9BB}.live i.tfa{background:#C4232A;box-shadow:0 0 0 3px #FFF;color:#FFF;text-align:center}.live i.tfa svg{width:min(34%,38px)}.nbg i:is(.tmis,.tfa) em{font-size:min(17px,4.3vw)}
 /* a match: only the square and the rim of the board are green, nothing nobody earned */
 .met .front{box-shadow:inset 0 0 0 3px var(--ged),0 0 44px 6px color-mix(in srgb,var(--ged) 40%,transparent)}
 @media (max-width:699px){
@@ -21618,6 +21672,38 @@ html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 @media (max-width:699px) and (max-height:620px){.nbdepth{--s1:6px;--s2:21px}.nbs{padding-top:2px}.nbp{padding:7px}.nbg{gap:6px}html .nbl.nbl>b,html .nbtorn.nbtorn{font-size:14px}.nbg i{gap:0}}
 @media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:22px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}
 html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
+html:not([data-skin="greek"]){--nbglass:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20130%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.36%27%20cy%3D%27.3%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23474C5C%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%232E323E%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23171920%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27m%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235D6273%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%239397A8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233A3E4B%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M50%200v10%27%20stroke%3D%27%230B0B0F%27%20stroke-width%3D%276%27/%3E%3Crect%20x%3D%2733%27%20y%3D%278%27%20width%3D%2734%27%20height%3D%2724%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M33%2016h34M33%2024h34%27%20stroke%3D%27%2323252E%27%20stroke-width%3D%272.500%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2746%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M40%2032v26l5%2012l5-9l5%209l5-12V32%27%20fill%3D%27none%27%20stroke%3D%27%23A08C62%27%20stroke-width%3D%272.600%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2745%27%20fill%3D%27none%27%20stroke%3D%27%238D93A8%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M17%2068A35%2035%200%200%201%2040%2043%27%20fill%3D%27none%27%20stroke%3D%27%23FFF%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M82%2088A36%2036%200%200%201%2062%20110%27%20fill%3D%27none%27%20stroke%3D%27%23B9C0D6%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E%0A");--nbbulb:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20130%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.46%27%20r%3D%27.56%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FFF%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23FFFBEE%27/%3E%3Cstop%20offset%3D%27.86%27%20stop-color%3D%27%23FFE9AE%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23FFC95C%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27m%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238A6A35%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23FFE6B0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%236B4E22%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M50%200v10%27%20stroke%3D%27%234A3617%27%20stroke-width%3D%276%27/%3E%3Crect%20x%3D%2733%27%20y%3D%278%27%20width%3D%2734%27%20height%3D%2724%27%20rx%3D%274%27%20fill%3D%27url%28%23m%29%27/%3E%3Cpath%20d%3D%27M33%2016h34M33%2024h34%27%20stroke%3D%27%236B4E22%27%20stroke-width%3D%272.500%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2746%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M40%2032v26l5%2012l5-9l5%209l5-12V32%27%20fill%3D%27none%27%20stroke%3D%27%23F2A72C%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2776%27%20r%3D%2745%27%20fill%3D%27none%27%20stroke%3D%27%23FFF6DE%27%20stroke-width%3D%272.500%27/%3E%3C/svg%3E%0A");
+--bc:var(--nbglass) 50% 46%/auto min(62%,92px) no-repeat,radial-gradient(90% 70% at 50% 108%,#343848,transparent),linear-gradient(#0E0F14,#1E2029);
+--lamp:var(--nbbulb) 50% 46%/auto min(62%,92px) no-repeat,radial-gradient(circle at 50% 50%,#FFFDF4 20%,#FFEDBE 56%,#FFC75F 108%);--lampsh:0 0 0 2px #FFF6DE,0 0 44px 14px rgba(255,204,110,.6)}
+html[data-theme="dark"]:not([data-skin="greek"]){--bc:var(--nbglass) 50% 46%/auto min(62%,92px) no-repeat,radial-gradient(90% 70% at 50% 108%,#262936,transparent),linear-gradient(#08090C,#15171E)}
+.nbs .nbp{background:linear-gradient(105deg,rgba(255,255,255,.1),transparent 22% 58%,rgba(255,255,255,.07) 74%,transparent),var(--bf)}
+html[data-skin="greek"] .nbs .nbp{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27500%27%3E%3Cfilter%20id%3D%27v%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.006%20.017%27%20numOctaves%3D%274%27%20seed%3D%2711%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.42%20%200%200%200%200%20.33%20%200%200%200%200%20.2%20%203.4%200%200%200%20-1.62%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27s%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20seed%3D%274%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.3%20%200%200%200%200%20.22%20%200%200%200%200%20.1%20%200%20.9%200%200%20-.38%27/%3E%3C/filter%3E%3Crect%20width%3D%27360%27%20height%3D%27500%27%20filter%3D%27url%28%23v%29%27%20opacity%3D%27.34%27/%3E%3Crect%20width%3D%27360%27%20height%3D%27500%27%20filter%3D%27url%28%23s%29%27%20opacity%3D%27.5%27/%3E%3C/svg%3E%0A") 0 0/360px 500px,var(--bf)}
+/* the word "1 ago" stands on a dark window, not on the bulb */
+html:not([data-skin="greek"]) .live i.old{background:linear-gradient(#0E0F14,#1E2029)}
+/* light on the frames */
+.nbs .nbg{position:relative;z-index:1}
+.nbspill{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),rgba(255,214,130,.95) 8%,rgba(255,190,90,.45) 30%,transparent 62%);opacity:0;transition:opacity .12s}.nbspill.on{opacity:1}
+.met .nbspill{opacity:1;background:radial-gradient(circle at var(--x) var(--y),var(--ged) 10%,color-mix(in srgb,var(--ged) 50%,transparent) 40%,color-mix(in srgb,var(--ged) 14%,transparent) 90%)}
+/* ---- the end ---- */
+.nbclosed .live{opacity:0;transition:opacity .16s}
+.nbroom{position:absolute;z-index:2;inset:11px;overflow:hidden;border-radius:var(--bcr);background:linear-gradient(transparent 77%,rgba(0,0,0,.5) 77%,transparent 78%),linear-gradient(#0C0D12,#1B1D26 77%,#2A2D39 77%,#15161C);box-shadow:inset 0 2px 5px #000,0 1.5px 0 #A3A8BE;color:#FFF}
+html[data-skin="greek"] .nbroom{background:linear-gradient(transparent 77%,rgba(0,0,0,.45) 77%,transparent 78%),linear-gradient(#140E08,#33251A 77%,#544027 77%,#2A1E12);box-shadow:inset 5px 6px 0 rgba(0,0,0,.4),0 2px 0 #FFF9E9}
+.nbroom::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 38%,rgba(255,196,96,.5),transparent);opacity:0;transition:opacity .5s .7s}.nbroom:has(.on)::before{opacity:calc(var(--lit)*.75)}
+.nbroom p{position:absolute;top:0;width:var(--lw);margin:0 0 0 calc(var(--lw)/-2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.nbroom p>s{width:2.5px;height:var(--drop);background:linear-gradient(#3A3D49,#787D90)}
+.nbroom p>i{position:relative;width:100%;aspect-ratio:100/130;background:var(--nbglass) 50%/contain no-repeat}
+.nbroom p>i::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:0;height:0;border-radius:50%;box-shadow:0 0 46px 34px rgba(255,204,110,.62);opacity:0;transition:opacity .12s}.nbroom .on>i::before{opacity:1}.nbroom .on>i{background-image:var(--nbbulb)}
+.nbroom p>b{margin-top:8px;height:26px;font:700 13px/26px var(--f-body);color:#FFC4C6;white-space:nowrap}.nbroom .ok>b{width:26px;border-radius:50%;background:#1C9A5C;display:grid;place-items:center}.nbroom .ok svg{width:17px;fill:none;stroke:#FFF;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+/* the light of each lamp on the floor */
+.nbroom>u{position:absolute;bottom:7%;width:34%;height:15%;margin-left:-17%;background:radial-gradient(closest-side,rgba(255,214,130,.6),transparent);opacity:0;transition:opacity .2s}.nbroom>u.on{opacity:1}.nbroom>em,.nbroom>strong{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:700 min(18px,3.4dvh)/1.3 var(--f-body);white-space:nowrap;text-shadow:0 1px 4px #000}
+.nbroom em>i{display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.22em;border-radius:50%;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%) 50%/62% 62% no-repeat,#C4232A}
+/* all of them: the room is lit */
+.nbroom::after{content:"";position:absolute;z-index:-1;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(transparent 77%,rgba(120,70,10,.35) 77%,transparent 79%),radial-gradient(90% 60% at 50% 32%,#FFE9B4,#F3B54C 62%,#B9741F)}.nbroom{isolation:isolate}.nbroom.nbdawn::after{opacity:1}
+.nbroom>strong{bottom:4.5%;font:900 min(30px,7.2vw,5dvh)/1.2 var(--f-wide);font-variation-settings:"wdth" 116;color:#2B1B06;text-shadow:none;opacity:0;transition:opacity .3s .15s}.nbdawn>strong{opacity:1}.nbdawn p>s{background:#5C3F16}
+.nbroom:not(.nbdawn):has(strong){box-shadow:inset 0 2px 5px #000}.nbs:has(.nbdawn) .front{box-shadow:0 0 0 2px #FFF6DE,0 0 60px 16px rgba(255,204,110,.55);transition:box-shadow .3s}
+/* Greek: a bronze ring on chains carries the oil lamps */
+.nbroom .ring{position:absolute;inset:0;width:100%;height:100%}.nbroom .ring :where(ellipse):not(.zz),.nbroom .ring .front{fill:none;stroke:#8A5A2A;stroke-width:9}.nbroom .ring .front{stroke:#D79A55;stroke-width:9;stroke-linecap:round}.nbroom .ring .chain{fill:none;stroke:#C08A4C;stroke-width:3;stroke-dasharray:6 3}.nbroom .ring circle{fill:#D79A55}
+html[data-skin="greek"] .nbroom p>s{height:calc(var(--drop) - var(--lw)*1.3 + 2px);background:none}html[data-skin="greek"] .nbroom p>i{background:var(--nblamp) 50% 100%/100% auto no-repeat}html[data-skin="greek"] .nbroom .on>i{background-image:var(--nbfire)}html[data-skin="greek"] .nbroom p>b{margin-top:14px}html[data-skin="greek"] .nbroom .ok>b{background:#3E9A2C}
 .lgline,.lgrail{display:none}
 html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 28px 16px -18px rgba(23,23,40,.42)}
 html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 26px 16px -16px rgba(0,0,0,.8)}

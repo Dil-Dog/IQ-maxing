@@ -87,7 +87,7 @@ G({
       }
       const rules = [...broken].sort(), why = crownWhy(rules); cb.classList.toggle("crmany", rules.length === 3);
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
+      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length - bad.size} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
       cs.style.setProperty("--qp", crowns.length / n); 
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       step(n - crowns.length);

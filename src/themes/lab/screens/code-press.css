@@ -19,4 +19,4 @@ html:not([data-skin="greek"]):not(#x) .stage>.cpad{--k-lip:transparent;--k-side:
 html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad button{padding:0;display:grid;place-items:center}
 /* by night the caps are two steps lighter than the page, with one crisp upper edge */
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result))>.cpad.cpad{--k-hi:rgba(255,255,255,.5);--k-lip:transparent;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#5C5C69,#50505C)}
-@media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}
+@media (min-width:700px){html:not([data-skin="greek"]) .cboard>.ckey{min-height:124px}html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}

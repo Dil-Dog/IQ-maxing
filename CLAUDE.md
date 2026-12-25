@@ -98,15 +98,16 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   Greek `play-architrave.css`), `live-line.js` (the big time and score above every game), `board-case.css` (a board and its tools in one case), Greek `play-crafts.css` and `play-tray.css`,
   `pawn-art.js` (Leaderboard), the wall and rock stairs of Trials (render scripts in `src/assets/trials/make/`).
   The things games are made of: Pairs is a cabinet of lockers (`pairs-door.css`, `pairs-motion.css`), Crowns stand on velvet (`crowns-stand.css`, pictures and script in
-  `src/assets/crown/`), Trail has a rope spool (`trail-spool.js`), N-Back a glass block with the past in layers under it (`nback-block.js`, `nback-block.css`, `nback-ring.js` the result, Greek `play-shields.css`), Quick Math drums
+  `src/assets/crown/`), Trail has a rope spool (`trail-spool.js`), N-Back a board of light bulbs with the past in layers under it (`nback-block.js`, `nback-block.css`, `nback-room.js` the lamps at the end, Greek `play-shields.css`), Quick Math drums
   (`math-machine.css`), Echo Grid and Digit Span cases (`echo-case.css`, `digit-case.css`), Symbol Code's belt (`code-belt.css`), Ink's drips (`ink-drip.js`), Mate Finder's banner
   and move strip (`mate-scene.css`, `mate-moves.js`). `mode-key.js`: the small key above a game that opens its modes; `race-bar.js`: the bar that races your best.
   `why-line.css` (the reason after an answer; the mistake is marked on the key you pressed), `answer-won.css`, `answer-plate.css`.
   One chart line for results and skill pages: `traceLine` in `round-trace.js` (up is always better, no dot per round). `hero-art/pictures.js` (`heroPicture`): objects for lists and pages.
   Greek games stand before a horizon (`play-landscape.css`). `fast_css.py` (called by `build.py`) writes out `:is(...)` lists in the built page only.
+  A name registered with `@property` belongs to the whole page: `build.py` stops when another screen uses it too.
   **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
 - v183, round four (ten loops, notes in `/mnt/project-files/improved-look-v183/round4/`): `sign-fall.js` (a wrong word tumbles), `quick-math-method.js` (a way to work it out),
-  `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-strap.js` (the group of Odd one out), `sudoku-solved.css` (the solved sheet turns over), `word-logic/word-end.js` (the stack of links at the end), `digit-stairs.css`, `number-lit.css` (Number Hunt: a panel of lit keys),
+  `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-strap.js` (the group of Odd one out), `sudoku-solved.css` (the solved sheet turns over), `sudoku-wrong.js` (what a wrong number breaks), `sudoku-proof.js` (why a hint is right; the player lays the number), `number-shaped.css` (Number Hunt's keys and gold end), `word-logic/word-end.js` (the stack of links at the end), `digit-stairs.css`, `number-lit.css` (Number Hunt: a panel of lit keys),
   `sudoku-lock.css` and `sudoku-say.js` (green edge on a finished box; the reason has a place that is always kept free, so no key moves), chess: `board-acts.js`, `last-move-line.js`,
   `chess-acts.css`, `chess-hush.css`; Greek: `play-wins.css`, `play-one-light.css`, `play-floor.css`. Lesson: put a change beside the old version blind before keeping it; strong screens only get repairs.
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
