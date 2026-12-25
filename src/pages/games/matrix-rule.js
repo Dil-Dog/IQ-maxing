@@ -35,10 +35,10 @@ function mxMiss(xm, key, t, then) {
   FX.a(key.firstElementChild, [{ opacity: 0 }, { opacity: 0 }], { duration: 490 });
   t(() => { no.remove(); keyDrop(key); then(); }, 490);
 }
-// what the tile you chose got wrong, for its key: one thing or two (the wrong tiles never miss more, make() in matrix.js)
+// what the tile you chose got wrong, for its key, in one line, so its picture keeps its size: "Wrong shape", or both things: "Shape, count" (the wrong tiles never miss more, make() in matrix.js)
 function missName(mine, ans) {
-  const off = Object.keys(ans).filter(a => mine[a] !== ans[a]); if (off.length < 2) return "Wrong " + off[0];
-  return `<u>${off[0][0].toUpperCase() + off.join(", ").slice(1)}</u><em>${QMARK.no}Wrong ${off[0]}<br>and ${off[1]}</em>`; // a low phone has room for one line only
+  const off = Object.keys(ans).filter(a => mine[a] !== ans[a]), w = off.join(", ");
+  return off.length < 2 ? "Wrong " + w : w[0].toUpperCase() + w.slice(1);
 }
 function ruleWords(rule) {
   const of = kind => Object.keys(rule).filter(a => rule[a] === kind), say = [];
