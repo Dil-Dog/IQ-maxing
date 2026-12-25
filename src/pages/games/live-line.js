@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    The live line: the one line right under a game's name, in the same place in every game. LiveLine.tidy() takes whatever a game wrote on it
    ("Question 3/12 · <b>2 correct</b> · level 1") and sets the live number first and large, its unit small, and the rest after it in quiet words.
-   At most two values stand on it. Your best is at its right end until your first answer, then the mark on the bar takes over (race-bar.js); beside a mode key it stays. Class "rdk" = words only a computer shows, because a phone tells them another way (the lamps, the board).
+   At most two values stand on it. Your best is at its right end all the time; the bar has a mark for it too (race-bar.js). Class "rdk" = words only a computer shows, because a phone tells them another way (the lamps, the board).
    Words that no longer fit give way. A game only writes its status line; nothing here changes what it says.
    Looks: themes/lab/screens/live-line.css. Listed by readouts.js.
 */
@@ -45,8 +45,8 @@ const LiveLine = {
   },
   // a new round. race = the mark for your best on the bar, told whenever the line changes
   watch(stage, race) {
-    const w = $(".gwrap"), nums = l => (l.textContent.match(/\d+/g) || []).join(); let was = null; w.classList.remove("rdgo", "bst0", "bst1");
-    stage._line = l => { this.tidy(l); if (was === null) was = nums(l); else if (nums(l) !== was) w.classList.add("rdgo"); if (race) race(l); };
+    const w = $(".gwrap"); w.classList.remove("bst0", "bst1");
+    stage._line = l => { this.tidy(l); if (race) race(l); };
     const go = () => { const l = $(":scope>.status", stage); if (l) stage._line(l); }; go();
     if (stage._live) return; stage._live = 1; new MutationObserver(go).observe(stage, { childList: true, subtree: true });
   }

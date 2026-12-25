@@ -11,7 +11,6 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:rela
 .racebar.bytime>div{visibility:hidden}
 /* on it the mark, moving at the pace of your best, with a rim in the color of the page so it shows on the filled bar too; your best itself keeps its place on the line above */
 .racebar.bytime u::after{box-shadow:0 0 0 2px var(--bg)}
-html.lay-d[data-scr="game"] .gwrap.gwrap.rdgo:not(.bst0):has(.racebar.bytime) .gmeta:not(:has(.chip+.chip)){opacity:1}
 /* Trail, Crowns and Sudoku: your time fills towards the mark, gray once it is past your best. Nothing under it */
 .racebar.own i{transition:transform 1s linear,background .2s}.racebar.own.over i{background:var(--muted)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.own)>.status:not(.gsay)::after{opacity:0}
