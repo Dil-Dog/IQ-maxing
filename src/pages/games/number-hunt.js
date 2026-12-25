@@ -1,8 +1,8 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
-   jams half way down, the big number flickers and "Not 20" takes the place of "Find" beside it for a moment. The 25th key stays green, and from it all keys come up again in one wave (--w: how far a key is from it), while the big number runs up
-   to your time (spin). Looks: number-sheet.css, number-lit.css; Greek: play-sheet.css.
+   jams half way down, the big number flickers and "Not 20" takes the place of "Find" beside it for a moment. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while the big number runs up
+   to your time (spin). Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
 G({

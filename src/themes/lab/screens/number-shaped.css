@@ -1,0 +1,46 @@
+/* ABOUT THIS FILE
+   Number Hunt: material and light, both looks (the shapes and what they do: number-sheet.css). Every key is a shaped cap: a dished top in a sloping edge, lit from the top left. The case has a bevelled metal rim, its window is glass,
+   and the glowing number throws its light on the first row (.hsheet::before). A key that goes down lets green light out of its hole (button.done::after). At the end the whole board is gold, and one gleam runs across it (.hsheet.full::after).
+   --ks-*: the colors; Greek: veined marble. Listed by number-rail.css.
+*/
+.hsheet{--ks-dish:linear-gradient(155deg,#DADAE5,#F3F3F8 42%,#FFF 78%);--ks-edge:linear-gradient(#FFF,#E2E2EB 22%,#BFBFCD);--ks-okd:linear-gradient(155deg,#0F7A48,#1FA967 60%,#2CC47C);--ks-oke:linear-gradient(#5BE3A4,#1C9C5E 24%,#0F6B40);
+--ks-nod:linear-gradient(155deg,#8E121B,#B81F29 60%,#CF2F38);--ks-noe:linear-gradient(#E4626A,#A51B25 24%,#74101A);--ks-gd:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E);--ks-ge:linear-gradient(#FFF6CF,#E8B83F 24%,#A9720F);--ks-gs:#6E4606;--ks-gi:#3B2300;
+--ks-ts:0 1px 0 rgba(255,255,255,.7);--ks-well:linear-gradient(#0E0E11,#1D1D23 60%);--ks-lamp:rgba(255,62,54,.17);--ks-lit:rgba(46,224,140,.75);position:relative}
+html[data-theme="dark"]:not([data-skin="greek"]) .hsheet{--ks-dish:linear-gradient(155deg,#484853,#5C5C68 45%,#6B6B78);--ks-edge:linear-gradient(#A2A2B0,#6D6D79 24%,#45454F);--ks-lamp:rgba(255,62,54,.2);--ks-ts:0 -1px 0 rgba(0,0,0,.35)}
+html[data-skin="greek"] .hsheet{--ks-dish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none' fill='none' stroke='%239C7F4A'%3E%3Cpath d='M-5 40C40 52 52 88 98 92S160 130 205 128M60 78C70 110 96 128 104 170M120 98C140 70 170 66 205 40' stroke-width='1.6' opacity='.24'/%3E%3Cpath d='M-5 46C38 60 50 94 96 98M20 -5C30 20 60 30 70 60M130 110C150 140 150 170 190 205M-5 150C30 150 50 180 90 205' stroke-width='.9' opacity='.2'/%3E%3C/svg%3E"),linear-gradient(155deg,#E6D6B0,#F8EDD2 45%,#FFFAEB 80%);--ks-edge:linear-gradient(#FFFDF4,#EBDCB6 24%,#C6AE7C);--ks-okd:linear-gradient(155deg,#2C6E1F,#46A236 60%,#5CBB48);--ks-oke:linear-gradient(#A2E88F,#3F9530 24%,#235C18);--ks-well:linear-gradient(#100E0F,#231F1F 60%);--ks-lamp:rgba(126,232,92,.16);--ks-lit:rgba(140,240,104,.7)}
+html[data-skin="greek"][data-theme="dark"] .hsheet{--ks-dish:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none' fill='none' stroke='%239C7F4A'%3E%3Cpath d='M-5 40C40 52 52 88 98 92S160 130 205 128M60 78C70 110 96 128 104 170M120 98C140 70 170 66 205 40' stroke-width='1.6' opacity='.24'/%3E%3Cpath d='M-5 46C38 60 50 94 96 98M20 -5C30 20 60 30 70 60M130 110C150 140 150 170 190 205M-5 150C30 150 50 180 90 205' stroke-width='.9' opacity='.2'/%3E%3C/svg%3E"),linear-gradient(155deg,#CDB67F,#E4D09F 45%,#F0E1BA 80%);--ks-edge:linear-gradient(#FBF0D4,#D6BF8C 24%,#A08753)}
+/* the caps */
+.hsheet button::before{border:solid transparent;border-width:3px 4px 7px;border-radius:11px;font-size:min(42px,10.7vw);font-variation-settings:"wdth" 94;background:var(--ks-dish) padding-box,var(--ks-edge) border-box;box-shadow:0 var(--kh) 0 var(--kc-side),0 calc(var(--kh) + 4px) 7px rgba(0,0,0,.6);text-shadow:var(--ks-ts)}
+html[data-skin="greek"] .hsheet button::before{border-radius:6px}html[data-skin="greek"] .hsheet button:not(.done,.bad)::before{background-size:210% 150%,auto,auto;background-position:calc(var(--vx,0)*1%) calc(var(--vy,0)*1%),0 0,0 0}
+html[data-skin="greek"] .hsheet button:nth-child(3n){--vx:60;--vy:30}html[data-skin="greek"] .hsheet button:nth-child(4n+1){--vx:100;--vy:80}html[data-skin="greek"] .hsheet button:nth-child(5n+2){--vx:30;--vy:100}
+.hsheet button:not(.done):active::before{box-shadow:0 calc(var(--kh) - 4px) 0 var(--kc-side),0 var(--kh) 5px rgba(0,0,0,.6)}
+.hsheet button.done::before{border-width:0;text-shadow:none;background:var(--ks-well);box-shadow:inset 0 5px 7px rgba(0,0,0,.85),inset 0 0 0 1px #26262D,0 1px 0 rgba(255,255,255,.1)}
+.hsheet button.bad:is(*,:active)::before{text-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E") calc(100% - 3px) 3px/15px no-repeat padding-box,var(--ks-nod) padding-box,var(--ks-noe) border-box;box-shadow:0 calc(var(--kh)*.45) 0 var(--kc-nos)}
+.hsheet button.want::before{box-shadow:inset 0 0 0 5px #1FAA69,0 var(--kh) 0 var(--kc-oks)}
+/* the board of gold */
+.hsheet.full button.done::before{border-width:3px 4px 7px;color:var(--ks-gi);text-shadow:0 1px 0 rgba(255,246,205,.8);background:var(--ks-gd) padding-box,var(--ks-ge) border-box;box-shadow:0 var(--kh) 0 var(--ks-gs),0 0 16px rgba(255,190,60,.35)}
+.hcount.all{--hl-now:#FFE48F;--hl-glow:rgba(255,186,56,.6)}html[data-skin="greek"] .hcount.all{--hl-now:#FFE48F;--hl-glow:rgba(255,186,56,.6)}
+/* light: from the number on the first row, and the gleam over the gold */
+.hsheet::before,.hsheet::after{content:"";position:absolute;z-index:3;pointer-events:none}
+.hsheet::before{inset:0 0 auto;height:min(20%,104px);background:radial-gradient(58% 100% at 50% 0,var(--ks-lamp),#0000);transition:opacity .2s}.hsheet.full::before{opacity:0}
+.hsheet::after{inset:4px 10px 12px;border-radius:11px;opacity:0;background:linear-gradient(112deg,#0000 40%,rgba(255,255,255,.6) 49%,rgba(255,255,255,.15) 53%,#0000 60%) 130% 0/320% 100% no-repeat}
+/* the case: a bevelled rim, and glass over the number */
+html:not([data-skin="greek"]) .hcount{box-shadow:inset 0 2px 0 #7C7C8A,inset 3px 0 0 #3E3E48,inset -3px 0 0 #2A2A32,inset 0 5px 8px rgba(0,0,0,.6)}
+html:not([data-skin="greek"]) .hsheet{--kc-foot:inset 3px 0 0 #3E3E48,inset -3px 0 0 #2A2A32,inset 0 -3px 0 #2E2E37,0 5px 0 #43434E,0 6px 0 #0B0B0D,0 18px 22px -4px rgba(23,23,40,.45)}
+.hcount::after{content:"";position:absolute;inset:6px 8px 4px;border-radius:11px;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 26%,#0000 26.4%)}
+html[data-skin="greek"] .hcount::after{inset:20px 14px 4px;border-radius:4px}
+@media (max-width:699px) and (max-height:740px){.hsheet button::before{font-size:36px;border-width:2px 3px 5px}.hsheet.full button.done::before{border-width:2px 3px 5px}}
+@media (max-width:699px) and (max-height:620px){html[data-skin="greek"] .hcount::after{inset:6px 14px 4px}.hsheet button.bad:is(*,:active)::before{background-size:11px,auto,auto;font-size:30px}}
+@media (prefers-reduced-motion:no-preference){
+.hsheet:not(.full) button.done::before{animation:ks-down .36s linear}
+.hsheet button.done::after{content:"";position:absolute;inset:2px;z-index:2;border-radius:12px;pointer-events:none;opacity:0;box-shadow:0 0 22px 9px var(--ks-lit);animation:ks-light .4s ease-out}
+.hsheet.full button.done::before{animation:ks-up .34s calc(150ms + var(--w)*42ms) cubic-bezier(.2,.8,.3,1.3) both}
+.hsheet.full button.done.last::before{animation:ks-turn .3s 90ms linear both}
+.hsheet.full::after{animation:ks-gleam .5s .42s ease-in-out}
+}
+.hoold .hsheet.full::before,.hoold .hsheet.full::after{content:none}.hoold .hsheet button::after{content:none!important}
+@keyframes ks-light{0%,25%{opacity:1}100%{opacity:0}}
+@keyframes ks-gleam{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
+@keyframes ks-down{0%{transform:translateY(-1px);color:#FFF;border-width:3px 4px 7px;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 5px 0 var(--kc-oks)}25%,60%{transform:translateY(calc(var(--kh)/2));color:#FFF;border-width:3px 4px 7px;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 1px 0 var(--kc-oks);filter:none}61%{border-width:0;color:rgba(255,255,255,.6);filter:brightness(1.6)}100%{border-width:0;filter:none}}
+@keyframes ks-up{0%{transform:translateY(var(--kh));color:#0000;border-width:0;text-shadow:none;background:#1D1D23;box-shadow:none}20%{filter:brightness(1.5)}100%{transform:none;filter:none}}
+@keyframes ks-turn{0%,30%{color:#FFF;text-shadow:none;background:var(--ks-okd) padding-box,var(--ks-oke) border-box;box-shadow:0 var(--kh) 0 var(--kc-oks)}60%{filter:brightness(1.6)}100%{filter:none}}
