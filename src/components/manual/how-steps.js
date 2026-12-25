@@ -18,7 +18,7 @@ const HOW_STEPS = {
   pairs: ["Two doors that match stay open.", ["Open two doors at a time.", "Find every pair in as few moves as you can."]],
   math: ["Type the answer. No Enter needed.", ["A correct answer moves on by itself.", "You have 60 seconds, and the problems get harder.", "Right answers in a row multiply your points."]],
   stroop: ["The word says blue, but the letters are red. Tap Red.", ["Tap the color of the letters, not the word.", "You have 45 seconds. Right answers in a row multiply your points.", "A wrong answer costs a point and your streak."]],
-  schulte: ["Tap 1, then 2, then 3, all the way to 25.", ["The clock starts on your first tap.", "Look at the middle and find the numbers from the corner of your eye.", "After three wrong taps in a row, the next number is shown."]],
+  schulte: ["Tap 1, then 2, then 3, all the way to 25.", ["The clock starts as soon as the numbers appear.", "Look at the middle and find the numbers from the corner of your eye.", "After three wrong taps in a row, the next number is shown."]],
   rotate: ["The same shape, turned. The others are flipped.", ["Tap the option that is the shape at the top, only turned.", "You have 60 seconds.", "Three right in a row moves you up a level."]],
   fold: ["The ring and the big dot are on opposite sides, so you never see both.", ["Fold the flat net in your head and tap the only cube it can make.", "10 puzzles. Two right in a row moves you up a level, and higher levels score more."]],
   coding: ["The key says this symbol is 3.", ["Find the symbol in the key and tap its digit.", "A wrong answer just moves on to the next symbol.", "90 seconds. Your score is how many you get right."]],
