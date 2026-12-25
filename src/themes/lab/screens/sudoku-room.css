@@ -1,0 +1,12 @@
+/* ABOUT THIS FILE
+   Sudoku on low phones: the height that is left under the case goes to the two rows of numbers, so their keys are as thick as in the other games. --more: what each row gets, at most 26px;
+   where the board takes all the height (the very lowest phones) it is 0. Both looks. Listed by sudoku-tiny.css.
+*/
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--more:clamp(0px,(100dvh - 100vw - 266px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/2,26px)}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay)>button[data-left]{height:calc(49px + var(--more))!important}html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl#nb{height:calc(44px + var(--more))!important}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){--more:clamp(0px,(100dvh - 100vw - 201px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/2,26px)}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay)>button[data-left]{height:calc(47px + var(--more))!important}html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl.tl{height:calc(44px + var(--more))!important}
+}

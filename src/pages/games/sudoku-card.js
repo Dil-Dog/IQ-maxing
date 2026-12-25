@@ -12,7 +12,7 @@ function sdCard(key, cell, d, right, given, hand) { // hand: it hands the number
   if (!k.width || !c.width) return;
   el.className = "sdcard" + (given ? " give" : right ? "" : " no"); el.textContent = d; el.setAttribute("aria-hidden", "true");
   el.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;font-size:${getComputedStyle(cell).fontSize};font-family:${getComputedStyle(cell).fontFamily}`;
-  document.body.append(el);
+  $(".sdsay", key.parentNode).before(el); // in the pad, so that the line under the board can lie over it (.sdcard~.sdsay)
   const from = `translate(${k.left + k.width / 2 - c.left - c.width / 2}px,${k.top + k.height * .4 - c.top - c.height / 2}px) scale(1.25)`;
   const fly = [{ transform: from, easing: "cubic-bezier(.4,.1,.7,1)" }];
   // right: down on the paper, held for a moment, then only the print is left. Wrong: gone as it lands, the square's own card springs up

@@ -76,11 +76,11 @@ G({
       const air = lesson ? [] : sdAir(sg, flat); sg.innerHTML = seen.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
         const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", show && show.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) && !plain ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" + (v && v === sol[i] ? " set" : "") + (clash.length ? " twin" : "") : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
-        const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
+        const inner = v ? `<b>${v}</b>` : notes[i].size ? sdNotes(notes[i], lesson && lesson.step > 1 && lesson.i === i ? sol[i] : 0) : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
       sg.append(...air); boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!show && !(lesson && lesson.p.one && !lesson.step)); // while it asks about one square, its row, column and box stay shaded
-      sg.classList.toggle("sdhits", clash.length > 0); sg.classList.toggle("told", !!show && !show.wait); sg.classList.toggle("sdlit", !!lesson && lesson.step > 0 && !lesson.p.one); sdKey($("[data-h]", sp), open ? "lay" : paid >= 0 && paid === sel && val[sel] !== sol[sel] ? "paid" : ""); // all right: sudoku-solved.css
+      sg.classList.toggle("sdhits", clash.length > 0); sg.classList.toggle("told", !!show && !show.wait); sg.classList.toggle("sdlit", !!lesson && lesson.step > 0 && !lesson.p.one); sdKey($("[data-h]", sp), open ? lesson.step < 2 ? "show" : "lay" : paid >= 0 && paid === sel && val[sel] !== sol[sel] ? "paid" : ""); // all right: sudoku-solved.css
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = seen.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? `<span class="sdmiss"><i></i>${mistakes}<s> mistake${mistakes === 1 ? "" : "s"}</s></span>` : ""}`;
@@ -95,7 +95,7 @@ G({
     function input(d) {
       if (done) return;
       if (sel < 0 || locked(sel)) return;
-      if (sdHides(lesson) && d !== sol[sel]) { const l = lesson; l.step = 1; step(l); return; } // the square is not shown yet: a wrong number there is no mistake, the hint only hurries on
+      if (sdHides(lesson) && d !== sol[sel]) { hurry(); return; } // the square is not shown yet: a wrong number there is no mistake, the hint only hurries on
       if (noteMode && d) { if (val[sel]) return; snap(); SFX.p("sudoku.note"); notes[sel].has(d) ? notes[sel].delete(d) : notes[sel].add(d); draw(); return; }
       if (!d && !val[sel] && !notes[sel].size) return;
       snap();
@@ -106,7 +106,7 @@ G({
     // a hint is paid once (30 s). It shows why a number belongs in a square and stops there: the square stays empty and picked, and the player lays the number. A second tap on the key lays it (lay()).
     // at: the picked square; when it has no simple reason the hint goes to the nearest one that has, and the cursor is seen to go there. Away and back again: the reason is shown once more, free
     function hint(at) {
-      if (lesson && val[lesson.i] !== sol[lesson.i]) { lay(lesson.i); return; }
+      if (hurry()) return; if (lesson && val[lesson.i] !== sol[lesson.i]) { lay(lesson.i); return; }
       const wrong = val[at] && val[at] !== sol[at]; if (wrong) { snap(); val[at] = 0; }
       const i = sdEasier(val, sol, at), p = sdProof(val, sol, i), far = i !== at ? at : -1; if (far >= 0) p.say = "Easier square: " + (p.one ? `only ${sol[i] === 8 ? "an" : "a"} ${sol[i]} fits here` : p.say[0].toLowerCase() + p.say.slice(1));
       const free = paid === i; if (!free) hints++; paid = i; if (p.hard) Object.assign(p, sdFewest(val, sol, i)); sel = i; picked = true; noteMode = false; lesson = { i, p, free, wait: FX.ok(), step: FX.ok() && !p.hard ? 0 : 2, ask: sdAsk(p, sol[i], far >= 0) };
@@ -118,6 +118,8 @@ G({
       if (lesson !== l || done || l.step > 1) return; l.step++; if (l.step > 1) l.wait = false; draw(true);
       if (l.step < 2) ctx.t(() => step(l), l.ms); else { sdLand(sg, l.i); SFX.p("sudoku.select"); }
     }
+    // a tap on the board or on the Hint key while the hint still asks or proves: its last step at once, as the clock runs
+    function hurry() { if (!lesson || lesson.step > 1 || done) return false; lesson.step = 1; step(lesson); return true; }
     function lay(i) { snap(); told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); news = sdNews(val, sol, i) || news; if (lesson && !lesson.p.hard) lesson = null; draw(true); sdFx(i, sol[i], true); complete(); }
     const keyOf = d => $(`[data-d="${d}"]`, sp);
     function sdFx(i, d, hint) {
@@ -143,7 +145,7 @@ G({
     function complete() {
       if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); const wait = sdWait(); ctx.t(() => SFX.p("sudoku.solve"), 120 + wait); [say, sg].forEach(el => el.style.setProperty("--sdw", wait + "ms")); sdTurn(sg, sel, wait); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), (FX.ok() ? 800 : 500) + wait); }
     }
-    sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
+    sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el && !hurry()) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.u) { if (hist.length && !done) SFX.p("sudoku.undo"); undo(); return; }
@@ -163,6 +165,7 @@ G({
   }
 });
 @include pages/games/sudoku-say.js
+@include pages/games/sudoku-notes.js
 @include pages/games/sudoku-proof.js
 @include pages/games/sudoku-wrong.js
 @include pages/games/sudoku-ask.js

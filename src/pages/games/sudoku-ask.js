@@ -3,7 +3,7 @@
      step 0: the question. The row, column or box is framed, the numbers that decide are lit, everything else steps back; where the answer is isn't shown yet,
      step 1: the bands and crosses rule the squares out, one number after another,
      step 2: the square that is left gets the cursor and the strip says why. The player lays the number.
-   Whoever sees it sooner picks the square and lays the number at once. sudoku.js moves from step to step; without motion it goes straight to step 2. Looks: themes/lab/screens/sudoku-ask.css. A part of sudoku.js.
+   Whoever sees it sooner picks the square and lays the number at once. A tap on the board or on the Hint key goes to step 2 at once. sudoku.js moves from step to step; without motion it goes straight to step 2. Looks: themes/lab/screens/sudoku-ask.css. A part of sudoku.js.
 */
 const SD_ASK = 1150; // how long the question stands alone, in milliseconds
 function sdAsk(p, d, easier) {
