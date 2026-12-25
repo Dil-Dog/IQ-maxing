@@ -11,8 +11,8 @@ html.lay-d:not([data-x]) #stage#stage#stage>.nbar{display:none}
 html.lay-d:not([data-x]) #stage#stage#stage#stage#stage:has(>.nbx)>.status:not(.gsay){position:absolute;width:1px;height:1px;min-height:0;padding:0!important;overflow:hidden;opacity:0}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.nbx)>.rlamps.rlamps{gap:3px;height:24px;margin:2px 0 -4px;width:auto;align-self:stretch}html.lay-d:not([data-x]) .gwrap:has(#gmeta .chip) #stage#stage#stage:has(>.nbx)>.rlamps.rlamps{margin-right:108px}
 .nbx~.rlamps i,.stage:has(>.nbx)>.rlamps i{height:8px;border-radius:2.5px;background:#34343D}.stage:has(>.nbx)>.rlamps i.past{background:#8C8C98}.stage:has(>.nbx)>.rlamps i.now{background:#FFF;height:14px}
-/* caught: green and full; a wrong Match: a thin line; a missed one: an empty red frame */
-.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}.stage:has(>.nbx)>.rlamps i.no.gap{background:none;height:14px;box-shadow:inset 0 0 0 2px #FF8E92}
+/* caught: green and full; a wrong Match: red and full; a missed one: an empty red frame */
+.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#E5383B;height:12px;border-radius:2.5px}.stage:has(>.nbx)>.rlamps i.no.gap{background:none;height:14px;box-shadow:inset 0 0 0 2px #FF8E92}
 /* your best level stays at the end of the row */
 html.lay-d[data-scr="game"] .gwrap.gwrap.gwrap.gwrap:has(.nbx) .gmeta.gmeta{opacity:1!important}
 /* ---- words (over them --pt, name --nh, words --wh, under them --pb), the plates behind --lp, the front one's rim --over, its lamps --gw by --gh, --rest: the height of all else ---- */

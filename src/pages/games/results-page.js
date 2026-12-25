@@ -97,7 +97,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const prev = past.filter(e => !e[2]).map(e => e[1]), top = !best && !r.first && score === r.best;
   // how many of the last rounds reached this same best
   const often = top ? prev.slice(-UR_WIN).filter(v => v === score).length : 0;
-  const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit0] = ringScore(g, score), unit = g.id === "nback" ? unit0 + " accuracy" : unit0, more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
+  const ur = usualRange(g, past, score, best ? old : null, r.best), [num, unit0] = ringScore(g, score), unit = g.id === "nback" ? "score " + unit0 /* matches caught of matches and false alarms together: not the share caught */ : unit0, more = UR_NEED - ur.n, level = top && prev.filter(v => v === score).length <= 3, early = !ur.ready && !best && !top && !r.first ? earlyLine(g, prev, score, r.best) : "";
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const up = extra && extra.up; if (up && best) note += `. Level up to\u00a0${up}-back`; // N-Back: the level goes up. That is the headline, but for a new best
   const place = !up && ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
