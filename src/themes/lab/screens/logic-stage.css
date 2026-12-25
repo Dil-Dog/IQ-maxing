@@ -21,7 +21,7 @@ html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cin.cin>small{flex:none;font
 html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cin.cin>b{font-size:22px;line-height:28px;color:var(--ink)}
 html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cfoot{color:var(--ink)}
 html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.good .cin.cin>:is(small,b){color:#11804B}html.lay-d[data-scr="game"][data-theme="dark"]:not(#m) .stage>.lgline.good .cin.cin>:is(small,b){color:#4AD494}
-html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.bad .cin.cin>:is(small,b){color:var(--bad)}
+html.lay-d[data-scr="game"]:not(#m) .stage:where(:not(:has(>.crowns)))>.lgline.bad .cin.cin>:is(small,b){color:var(--bad)}
 html.lay-d[data-scr="game"]:not(#m) .stage>.row{margin-top:auto}html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn{min-height:48px}
 /* while "?" is open the page scrolls */
 html.lay-d.help[data-scr="game"]:not(#m) .stage>.lgrail{flex:none;height:72px}

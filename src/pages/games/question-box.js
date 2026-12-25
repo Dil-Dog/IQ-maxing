@@ -11,11 +11,11 @@ const QMARK = {
 @include pages/games/round-lamps.js
 function sayAsk(el, text) { el.className = "say"; el.innerHTML = text ? `<span>${text}</span>` : ""; }
 // after an answer. Right: a tick and the reason. Wrong with a reason: the reason alone, in the strip's own ink, because a cross beside it would say the reason is wrong; the verdict
-// and its cross then stand on the key you pressed (answerTab). No reason: the verdict itself with its mark. note: a quiet second line
+// and its cross then stand on the key you pressed (answerTab) or on what you typed. No reason: the verdict itself, also without a mark. note: a quiet second line
 function sayVerdict(el, ok, big, why = "", note = "") {
   const own = ok && !!el.closest(".ttray,.mxbox,.slock"); // these say "right" with the thing itself
-  el.className = "say " + (ok ? "ok" : "no") + ((why || big).length < 25 && !note ? " wy1" : ""); // wy1: short enough for one large line
-  el.innerHTML = `${ok || !why ? `<i class="ans-mark">${QMARK[ok ? "ok" : "no"]}</i>` : ""}<span class="ans-why">${why ? `<u>${big}. </u>` : ""}${why || big}${note ? `<small>${note}</small>` : ""}</span>`;
+  el.className = "say " + (ok ? "ok" : "no") + ((why || big).replace(/\.$/, "").length < 24 && !note ? " wy1" : ""); // wy1: short enough for one large line
+  el.innerHTML = `${ok ? `<i class="ans-mark">${QMARK.ok}</i>` : ""}<span class="ans-why">${why ? `<u>${big}. </u>` : ""}${why || big}${note ? `<small>${note}</small>` : ""}</span>`;
   if (ok && !own) FX.lit(el.closest(".plate"));
   FX.a(el.lastElementChild, [{ transform: "translateY(8px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });
   if (el.children[1]) FX.a(el.firstElementChild, [{ transform: "scale(.4)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180 });

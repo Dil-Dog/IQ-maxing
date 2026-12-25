@@ -12,7 +12,7 @@ html[data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t):not([d
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin{position:relative;box-sizing:border-box;width:100%;height:100%;border-radius:8px 8px 0 0;background:var(--room);box-shadow:inset 0 2px 3px rgba(0,0,0,.55);overflow:hidden}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>:is(b,b:not(#v)){display:block;justify-self:start;margin:0;padding:0;letter-spacing:-.02em;white-space:nowrap;color:#FFF}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline .cin.cin.cin>small{display:block;justify-self:start;text-align:left;font:500 16px/22px var(--f-body);color:#C6C6D0}
-html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.bad .cin.cin.cin>b:not(#u){color:#FF9497}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.good .cin.cin.cin>b:not(#u){color:#4AD494}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.bad .cin.cin.cin>:is(b,small):not(#u){color:#FFF}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>:is(.trail,.crowns))>.lgline.lgline.good .cin.cin.cin>b:not(#u){color:#4AD494}
 /* the boards: Trail's a little taller than wide */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{max-height:calc(var(--bw)*1.1)}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t) .stage>.crowns.crowns.crowns{max-height:var(--bw)}
