@@ -57,6 +57,8 @@ const TURN_FIT = .92;
 const TURN_WAIT = 80, TURN_MS = 520; // ms after a miss: the one slow turn; meanwhile the shape you picked goes to the table
 // the turntable's ring: a tick every 5 degrees, longer at 15 and 90. It turns with the shape; the white pointer on top stays
 const TURN_RING = [[90, 5.4, "a"], [15, 4, "b"], [5, 2.4, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
+// how much larger than drawn a shape may get on its key: on a low phone until the key is full
+const rotMost = () => innerHeight <= 740 && innerWidth < 700 ? 1.8 : 1.36;
 const turntable = shape => `<div class="rtab"><div class="rturn"><svg class="rring" viewBox="-60 -60 120 120" aria-hidden="true">${TURN_RING}</svg>${shape}</div><svg class="rptr" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="arc" r="55.500" pathLength="360" stroke-dasharray="0 360" transform="rotate(-90)"/><path class="ptr" d="M-4.500-60.500H4.500L0-51.500Z"/></svg></div>`;
 G({
   id: "rotate", name: "Rotation", cat: "spatial", dir: "hi",
@@ -87,7 +89,7 @@ G({
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       // the four shapes are as large as their keys allow, all by the same amount, so the size tells nothing
       const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - 10) / (h * u)); });
-      ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(1.36, ...room)).toFixed(3) : 1);
+      ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(rotMost(), ...room)).toFixed(3) : 1);
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
       $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
@@ -111,7 +113,7 @@ G({
     // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end
     function grow(b, cs, a) {
       const sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * polyScale(cs) * .92, [w, h] = polyHalf(cs, a);
-      b.style.setProperty("--rk", Math.max(1, Math.min(1.36, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
+      b.style.setProperty("--rk", Math.max(1, Math.min(rotMost(), (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
     }
     // the run's lamps count out loud: when the shape has landed they light one by one, the new one last. The fifth stays lit until the next question, then the row starts again
     function runTick() {
