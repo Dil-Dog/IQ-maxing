@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
    Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
    A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red with a cross and
-   jams half way down and the big number flickers; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while the big number runs up
+   jams half way down and the big number shakes, as bright as before; "Find 4" stays, for that is still what to do. The 25th key stays green, and from it all keys come up again, in gold, in one wave (--w: how far a key is from it), while the big number runs up
    to your time (spin); the small clock on top goes then, so one time stands there and not two. Looks: number-sheet.css, number-lit.css, number-shaped.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
@@ -28,8 +28,8 @@ G({
       if (next > 25) return; big.textContent = next;
       if (next > 1) FX.solo(big, [{ opacity: .7, transform: "scale(1.05)" }, { opacity: 1, transform: "none" }], { duration: 130 });
     };
-    const not = () => { // the wrong key: the number to find flickers, it does not change
-      FX.solo(big, [[1, 0], [.45, -5], [1, 4], [.6, -2], [1, 0]].map(([o, x]) => ({ opacity: o, transform: `translateX(${x}px)` })), { duration: 300 });
+    const not = () => { // the wrong key: the number to find shakes its head: it does not change and does not dim
+      FX.solo(big, [0, -6, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 300 });
     };
     // the end: the number runs up through the seconds and stops at your time
     const spin = t => {

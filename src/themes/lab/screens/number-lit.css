@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Number Hunt: the number to find, both looks. The upper part of one black case of keys (the lower part: number-sheet.css): "Find" and the number, very big, glowing in the color of "do this now", as one group in the middle.
-   Found: the next one stands there at once. A wrong key: it flickers, "Find" stays. At the end it runs up to your time, and the small clock on the top line goes (one time, not two).
+   Found: the next one stands there at once. A wrong key: it shakes, "Find" stays. At the end it runs up to your time, and the small clock on the top line goes (one time, not two).
    --hn: the size of the number; --hl-*: its colors; Greek's are in themes/greek/play-sheet.css. Listed by number-rail.css.
 */
 .hcount{--hl-panel:linear-gradient(#26262D,#17171B 14px,#141418);--hl-edge:inset 0 1.5px 0 rgba(255,255,255,.28);--hl-word:#F4F4F6;--hl-now:#FF4A45;--hl-glow:rgba(255,60,55,.55);
