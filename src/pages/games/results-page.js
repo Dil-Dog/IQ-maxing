@@ -18,7 +18,7 @@ const urCut = (a, p) => { const s = a.slice().sort((x, y) => x - y), i = (s.leng
 function bestGain(g, old, now) {
   if (g.id === "nback" || old == null) return "";
   const time = /:/.test(g.fmt(10)), a = time ? Math.round(old) : old, b = time ? Math.round(now) : now, d = Math.round(Math.abs(a - b) * 10) / 10;
-  return d ? (g.dir === "lo" ? "−" : "+") + d + (time || g.id === "schulte" ? " sec" : "") : "";
+  return d ? (g.dir === "lo" ? "−" : "+") + (time && d >= 60 ? g.fmt(d) : d + (time || g.id === "schulte" ? " sec" : "")) : "";
 }
 // how far apart two scores are, in the game's own units: "3", "12 sec", "1:04"; "" when it can't be said that way
 function gapOf(g, a, b) {

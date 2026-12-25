@@ -3,11 +3,11 @@
    leaves your number printed on the sheet; a wrong one is taken over by the red card that stands in the square (themes/lab/screens/sudoku-sheet.css). A part of sudoku.js.
 */
 const SD_FLY = 130; // how long the card is in the air, in milliseconds
-function sdCard(key, cell, d, right) {
+function sdCard(key, cell, d, right, given) { // given: by a hint, so not green
   if (!key || !cell || !FX.ok()) return;
   const k = key.getBoundingClientRect(), c = cell.getBoundingClientRect(), el = document.createElement("i");
   if (!k.width || !c.width) return;
-  el.className = "sdcard" + (right ? "" : " no"); el.textContent = d; el.setAttribute("aria-hidden", "true");
+  el.className = "sdcard" + (given ? " give" : right ? "" : " no"); el.textContent = d; el.setAttribute("aria-hidden", "true");
   el.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;font-size:${getComputedStyle(cell).fontSize};font-family:${getComputedStyle(cell).fontFamily}`;
   document.body.append(el);
   const from = `translate(${k.left + k.width / 2 - c.left - c.width / 2}px,${k.top + k.height * .4 - c.top - c.height / 2}px) scale(1.25)`;
