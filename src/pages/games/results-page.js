@@ -12,7 +12,7 @@ function ringScore(g, v) {
   const s = String(g.fmt(v)), m = s.match(/^([\d.:]+(?:-back)?)(\/| · |\s+|(?=s$))(.+)$/);
   return m ? [m[1], m[2] === "/" ? "of " + m[3] : m[3] === "s" ? "seconds" : m[3] === "pts" ? "points" : m[3]] : [s, ""];
 }
-const urNum = (g, v) => g.id === "nback" ? String(g.fmt(v)).replace(" · ", " ") : ringScore(g, g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2)[0];
+const urNum = (g, v) => ringScore(g, g.id === "schulte" || /:/.test(g.fmt(10)) ? v : Math.round(v * 2) / 2)[0];
 const urCut = (a, p) => { const s = a.slice().sort((x, y) => x - y), i = (s.length - 1) * p, f = Math.floor(i); return s[f] + (s[Math.ceil(i)] - s[f]) * (i - f); };
 // a new best: how much better than the old one, short enough for the range line (N-Back's level and accuracy don't subtract)
 function bestGain(g, old, now) {
@@ -45,10 +45,11 @@ function placeLine(g, prev, score, verdict) {
 }
 // old = the best before this round, given only when this round beat it; best = the best with this round
 function usualRange(g, past, now, old, best) {
+  if (g.id === "nback") { [past, now, old, best] = [past.map(e => [e[0], Math.floor(e[1]), e[2]]), ...[now, old, best].map(v => v == null ? v : Math.floor(v))]; } // the level is what counts: 50% at 1-back is no more than 10% at 3-back
   const own = past.filter(e => !e[2]), prev = own.map(e => e[1]).slice(-UR_WIN), n = prev.length, lo = g.dir === "lo", gain = old != null && bestGain(g, old, now);
   if (n < UR_NEED) return { n, html: n > 2 ? usualStrip(g, own, now, { old, gain, best }) : "" }; // before there is a range: the rounds alone
   // a range of whole scores where a game has only a few (Digit Span's 5, 6, 7), else to the half
-  const fine = g.id === "nback" || g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
+  const fine = g.id === "schulte" || /:/.test(g.fmt(10)), all = [...prev, now], few = all.every(Number.isInteger) && Math.max(...all) - Math.min(...all) < 7;
   const cut = p => { const v = urCut(prev, p); return fine ? v : few ? Math.round(v) : Math.round(v * 2) / 2; }, a = cut(.25), b = cut(.75), better = (x, y) => lo ? x < y : x > y;
   const verdict = better(now, lo ? a : b) ? 1 : better(lo ? b : a, now) ? -1 : 0, na = urNum(g, a), nb = urNum(g, b);
   return { n, ready: true, a, b, verdict, short: verdict < 0 ? shortOf(g, lo ? b : a, now) : "", html: usualStrip(g, own, now, { a, b, old, gain, best, na, nb }) };
@@ -77,9 +78,9 @@ function bestDots() {
   }
   return `<svg class="burst" viewBox="0 0 120 120" aria-hidden="true">${out}</svg>`;
 }
-// how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back's score is two numbers: all of it
+// how much of the ring is filled: this score's share of your best (the tick at the top); where less is better, your best's share of this score. N-Back names a percentage: that much of it
 const lessIsBetter = g => g.dir === "lo" && S().skin !== "greek";
-const ringShare = (g, score, best) => lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
+const ringShare = (g, score, best) => g.id === "nback" ? Math.min(1, score % 1 * 1.01) : lessIsBetter(g) ? score > 0 && best > 0 ? Math.min(1, best / score) : 1 : g.dir === "lo" || g.rank || !(best > 0) || !(score >= 0) ? 1 : Math.min(1, score / best);
 @include pages/games/results-dial.js
 @include pages/games/results-handover.js
 @include pages/games/results-day.js
@@ -92,7 +93,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const say2 = v => g.fmt(v).replace(/ pts$/, " points");
   const place = ur.ready && ur.verdict >= 0 && !best && !top && !r.first && placeLine(g, prev, score, ur.verdict);
   const say = place ? place.join(" ") : r.first ? "First score" : best ? "New personal best" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
-  const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full ? 1 : ringShare(g, score, r.best);
+  const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);
   const lab = S().skin !== "greek";
   const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : early.endsWith("from your best") ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
@@ -103,7 +104,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
   return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
-    <div class="scorewrap">${ringSvg(share, share < 1 ? ringScore(g, r.best)[0] : "")}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
+    <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>
     ${ur.html}${normLine(g, m, score, extra)}
@@ -118,7 +119,7 @@ function wireResult(stage, g, score) {
   const six = $("#rsix", stage);
   if (six) { six.onclick = () => go("", six); const h = $("#home", stage); h.textContent = "All games"; h.onclick = () => { location.hash = "games"; }; }
   (nx || six).focus({ preventScroll: true });
-  if (!holds(stage)) setTimeout(countUp, 0, $("#scoreN", stage), score, v => ringScore(g, v)[0]); // over a finished board the score has been standing there all along (results-handover.js)
+  if (!holds(stage) && g.id !== "nback") /* a level is not counted up: there is no 0-back */ setTimeout(countUp, 0, $("#scoreN", stage), score, v => ringScore(g, v)[0]); // over a finished board the score has been standing there all along (results-handover.js)
 }
 // the focus outline on results is only for people using a real keyboard
 addEventListener("keydown", e => { if (e.key === "Tab") document.documentElement.classList.add("kb"); });

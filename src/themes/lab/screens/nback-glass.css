@@ -14,8 +14,7 @@ html[data-theme="dark"]{--ngp:linear-gradient(160deg,#23242C,#141519 45%,#0F1014
 .nbp:not(.front,.fly)>.nbg i{background:linear-gradient(#0E0F13,#1A1B22);box-shadow:inset 0 0 0 1.5px var(--ngl)}.nbp.far .nbg{padding-top:22px}
 /* a place that has no square yet: only its outline */
 .nbp.off{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}.nbp.off>.nbg{visibility:hidden}.nbp.off>b{color:#B4B4BE}
-.nbp.gone{visibility:hidden}.nbp.gone.same{visibility:visible}.nbp.out{opacity:0}
-.nbp.same{box-shadow:inset 0 0 0 4px var(--gedge),0 -6px 16px rgba(0,0,0,.55)}
+.nbp.gone{visibility:hidden}.nbp.out{opacity:0}
 .front{box-shadow:inset 0 2.5px 0 var(--ngt),inset 0 0 0 1.5px var(--nge),0 -10px 22px rgba(0,0,0,.7),0 6px 0 var(--ngb),0 7px 0 var(--nge)}
 .nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:9px}
 .nbg i{position:relative;display:flex;align-items:center;justify-content:center;border-radius:var(--ngcr);font-style:normal;background:var(--ngc);box-shadow:inset 0 0 0 1.5px var(--ngl)}

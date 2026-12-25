@@ -31,7 +31,7 @@ const FX = {
     d.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;width:${s}px;height:${s}px;border-color:${color}`;
     document.body.appendChild(d);
     const an = d.animate([{ transform: "translate(-50%,-50%) scale(.55)", opacity: 0.95 }, { transform: `translate(-50%,-50%) scale(${size})`, opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.8,.2,1)" });
-    an.finished.then(() => d.remove(), () => d.remove());
+    an.finished.then(() => d.remove(), () => d.remove()); setTimeout(() => d.remove(), dur + 120); // also when the page stood still meanwhile and the animation never says it is over
   },
   // the display's edge lights up green once: a right answer
   lit(el) {
