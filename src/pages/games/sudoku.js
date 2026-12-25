@@ -72,13 +72,14 @@ G({
       const clash = sv && sv !== sol[at] ? seen.map((v, i) => i).filter(i => i !== at && seen[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       // what the board proves: the reason of a hint, or what goes wrong with a number that breaks no rule (sudoku-wrong.js)
       const harm = sv && sv !== sol[at] && !clash.length ? sdWrong(seen, sol, at) : null, show = lesson && { ...lesson, p: sdStage(lesson) } || harm && { p: harm, wait: FX.ok() && fresh === at };
-      sg.innerHTML = seen.map((v, i) => {
+      const plain = lesson && !lesson.p.hard; // while a hint speaks a finished box is plain paper: its green would compete with the blue of the proof
+      const air = lesson ? [] : sdAir(sg, flat); sg.innerHTML = seen.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", show && show.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" + (v && v === sol[i] ? " set" : "") + (clash.length ? " twin" : "") : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
+        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", show && show.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) && !plain ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" + (v && v === sol[i] ? " set" : "") + (clash.length ? " twin" : "") : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!show && !(lesson && lesson.p.one && !lesson.step)); // while it asks about one square, its row, column and box stay shaded
+      sg.append(...air); boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!show && !(lesson && lesson.p.one && !lesson.step)); // while it asks about one square, its row, column and box stay shaded
       sg.classList.toggle("sdhits", clash.length > 0); sg.classList.toggle("told", !!show && !show.wait); sg.classList.toggle("sdlit", !!lesson && lesson.step > 0 && !lesson.p.one); sdKey($("[data-h]", sp), open ? "lay" : paid >= 0 && paid === sel && val[sel] !== sol[sel] ? "paid" : ""); // all right: sudoku-solved.css
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = seen.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
@@ -122,29 +123,14 @@ G({
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
       if (d !== sol[i]) { SFX.p("sudoku.wrong"); sdCard(keyOf(d), cell, d, false); $$(".clash", sg).forEach(el => FX.ring(el, "var(--type)", 1.5, 560)); return; }
-      sdCard(keyOf(d), cell, d, true, hint);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
-      const boxed = fin.includes(units[2]) && boxPrev.size < 9; SFX.p(boxed ? "sudoku.box" : fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
-      if (!FX.ok()) return; const all = val.every((v, j) => v === sol[j]); if (boxed) closed(sg.children[b0], sg.children[b0 + 20], i);
+      const boxed = fin.includes(units[2]) && boxPrev.size < 9; sdCard(keyOf(d), cell, d, true, hint, boxed); SFX.p(boxed ? "sudoku.box" : fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
+      if (!FX.ok()) return; const all = val.every((v, j) => v === sol[j]); if (boxed) sdLift(sg, i);
       if (!fin.length && !hint) sdReach(sg, i);
       if (!all) fin.filter(u => u !== units[2]).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[8]], k));
       if (!all) fin.filter(u => u !== units[2]).forEach((u, k) => u.forEach((j, m) => { if (j !== i && !(boxed && units[2].includes(j))) FX.a(sg.children[j], [{ transform: "none" }, { transform: "translateY(-5px)", offset: .4 }, { transform: "none" }], { duration: 260, delay: k * 90 + 30 + m * 36, easing: "ease-out" }); }));
-    }
-    // a finished box: green runs cell by cell outward from the number you placed last, each cell dips as it is reached (sdsink, --sd: when), then the box settles, the green fades and a green edge stays round it (sudoku-lock.css)
-    function closed(a, b, last) {
-      const el = document.createElement("div"), x = a.offsetLeft - 4, y = a.offsetTop - 2; el.className = "sdshut"; el.innerHTML = "<i></i>".repeat(9) + "<s></s>";
-      el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 4 - x}px;height:${b.offsetTop + b.offsetHeight + 6 - y}px`;
-      const c0 = +a.dataset.i, lr = Math.floor((last - c0) / 9), lc = (last - c0) % 9;
-      [...el.children].slice(0, 9).forEach((g, k) => {
-        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55 + SD_FLY; cell.style.setProperty("--sd", t + "ms");
-        g.style.cssText = `left:${cell.offsetLeft - x}px;top:${cell.offsetTop - y}px;width:${cell.offsetWidth}px;height:${cell.offsetHeight}px`;
-        FX.a(g, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], { duration: 1150 - t, delay: t, fill: "both", easing: "ease-out" });
-      });
-      sg.append(el);
-      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200 + SD_FLY, fill: "both", easing: "ease-out" });
-      ctx.t(() => el.remove(), 1250 + SD_FLY);
     }
     // a finished row or column: a band of light runs over it, from its first cell to its last, and it stays green for a moment
     function sweep(a, b, k) {
@@ -155,7 +141,7 @@ G({
       ctx.t(() => el.remove(), 950 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); const wait = sdWait(); ctx.t(() => SFX.p("sudoku.solve"), 120 + wait); say.style.setProperty("--sdw", wait + "ms"); sdTurn(sg, sel, wait); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), (FX.ok() ? 800 : 500) + wait); }
+      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); const wait = sdWait(); ctx.t(() => SFX.p("sudoku.solve"), 120 + wait); [say, sg].forEach(el => el.style.setProperty("--sdw", wait + "ms")); sdTurn(sg, sel, wait); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), (FX.ok() ? 800 : 500) + wait); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; picked = true; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {
@@ -182,3 +168,4 @@ G({
 @include pages/games/sudoku-ask.js
 @include pages/games/sudoku-show.js
 @include pages/games/sudoku-card.js
+@include pages/games/sudoku-lift.js

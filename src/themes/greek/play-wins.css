@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Greek theme: the reward of a right answer fills something big, in Greek materials. Cube Fold: the slab under the closed cube is glazed green, like the key
-   you pressed. Sudoku: a finished box is glazed green, then stands there as fired clay. Echo Grid: play-kiln.css. Crowns: when the board is solved the marble crowns turn to gold.
+   you pressed. Echo Grid: play-kiln.css. Crowns: when the board is solved the marble crowns turn to gold.
    And the words that say "solved" are the leaf green of this look, not Lab's mint. Only for what you earned. When it happens: the games' own files. Listed by play.css.
 */
 /* ---- Cube Fold: the glaze lies behind the cube, which stands in front in a pale outline ---- */
@@ -8,16 +8,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .qbox .fnet.fngot::befo
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .qbox:has(>.fnet) .fngot .fmark{stroke:#A8EE8A}
 @media (prefers-reduced-motion:no-preference){html[data-skin="greek"][data-scr="game"] .qbox .fnet.fngot::before{animation:gwfill .22s ease-out}}
 @keyframes gwfill{from{opacity:0}}
-/* ---- Sudoku: green glaze is poured over the finished box from the top, runs over all nine squares, and drains again: under it the marble has become fired clay.
-   The figures are white as long as the glaze is there. The rim is closed() in sudoku.js ---- */
-html[data-skin="greek"] .sdshut i{display:none}
-@media (prefers-reduced-motion:no-preference){
-html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks::after{content:"";position:absolute;z-index:-1;inset:-1px;background:#2F7A22;transform:scaleY(0);animation:gwglaze .9s linear var(--sd,0s) both}
-html[data-skin="greek"][data-scr="game"] .stage>.sd .c.flat.sinks>b{animation:gwfig .9s step-end var(--sd,0s)}
-}
-@keyframes gwglaze{0%{transform:scaleY(0);transform-origin:50% 0}7%{transform:none;transform-origin:50% 0}7.1%,74%{transform:none;transform-origin:50% 100%}84%,100%{transform:scaleY(0);transform-origin:50% 100%}}
-@keyframes gwfig{0%{color:inherit}4%{color:#FFF;text-shadow:none}79%{color:inherit}}
-html[data-skin="greek"][data-scr="game"] .sdshut s{border-radius:4px;box-shadow:inset 0 0 0 4px #7ED957,0 0 0 1px rgba(20,50,12,.5)}
 /* ---- Crowns: a gold cast of the same crown over the marble one ---- */
 @media (max-width:699px){
 html[data-skin="greek"][data-scr="game"] .crwon .cell.seated .cast::after{content:"";position:absolute;inset:0;background:var(--crown-gold) center/contain no-repeat;filter:brightness(.84) sepia(1) saturate(2.5) hue-rotate(-10deg) contrast(1.12)}

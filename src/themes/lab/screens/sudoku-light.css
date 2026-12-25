@@ -1,0 +1,7 @@
+/* ABOUT THIS FILE
+   Sudoku: two small rewards. A number that is used up keeps a green check in its empty seat on the pad, and the solved sheet, once it has turned, shines from corner to corner (.sd::after, which takes no taps). Both looks. Listed by sudoku-lift.css.
+*/
+/* an empty seat: all nine are placed */
+@media (max-width:699px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full::after{content:"";display:block!important;position:absolute;left:50%;bottom:4px;top:auto;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.8 2.8L13 6.500' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") #1A8F59}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full.full{position:relative}}
+/* solved: one light over the whole sheet, when it has turned */
+@media (prefers-reduced-motion:no-preference){.stage>.sd.sdone::after{content:"";position:absolute;z-index:4;inset:9px 9px 0;pointer-events:none;background:linear-gradient(118deg,transparent 40%,rgba(255,240,190,.5) 49%,rgba(255,255,255,.65) 51%,transparent 60%) no-repeat 0 0/300% 300%;animation:sdshine .4s calc(.46s + var(--sdw,0ms)) linear both}html[data-skin="greek"] .stage>.sd.sdone::after{inset:0}}@keyframes sdshine{0%{background-position:100% 100%}100%{background-position:0 0}}

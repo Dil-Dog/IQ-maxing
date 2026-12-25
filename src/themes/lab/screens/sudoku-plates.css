@@ -5,8 +5,7 @@
    sink flush into the plate and only the blue-black digits tell what is your work. Raised is open, flat is done.
    Four looks for a digit, no more: given, yours, the same number as the picked one (black with a white digit, in the dark white with a black one: a flat patch under a given, a tile for yours) and wrong (red; what it clashes with is
    ringed in the same red, and then nothing else is marked). The row, column and box of the picked cell are lit: lighter than the stone around them.
-   When a box is right green light runs over it cell by cell from your last number, each cell drops into the case as it is reached and they stay down (flat): one sheet in the shade of the other plates under the rim, no side, no lines, while the green
-   fades to an edge of light that stays (sudoku-lock.css) (.sdshut, closed() in sudoku.js). So the board closes plate by plate.
+   When a box is right it lifts as one card and drops back (sudoku-lift.css), and a green edge stays (sudoku-lock.css).
    Base of the board: sudoku-look.css. Greek has its own marble board. Listed by board-fill.css.
 */
 html.lay-d[data-scr="game"]:not(#m#n#o#p#q):not([data-skin="greek"]) .stage>.sd.sd{--sq:#CFCFDA;--peer:#FCFCFE;--hair:#B9B9C6;--cut:#FFF;--cut-hi:#17171F;--giv:#17171D;--own:#1B3A94;--cap:linear-gradient(#FFF,#FAFAFD);--cap-hi:#FFF;--cap-side:#7D7D8C;--mark:#17171C;--mark-hi:#5B5B68;--mark-side:#000;--mark-ink:#FFF;--shut:#BFBFCB;--rim:rgba(16,16,24,.36);--note:#33333C;--clash:#F6D3D6;--clash-ink:#A9121B;--side:#9292A1}
@@ -46,10 +45,6 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:i
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(1){border-top-left-radius:6px!important}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(9){border-top-right-radius:6px!important}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(73){border-bottom-left-radius:6px!important}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(81){border-bottom-right-radius:6px!important}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(-n+27){--ty:-9px}html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c:nth-child(n+55){--ty:9px}
 @media (prefers-reduced-motion:reduce){html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c{animation:none}}
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.sdone .c.c.c{background-image:linear-gradient(118deg,#33333C 12%,#5A5A66 42%,#41414B 60%,#2E2E36)!important}
-/* the light of a plate that has just closed: over all of it, and a bright rim (closed()) */
-.sdshut{position:absolute;pointer-events:none}.sdshut :is(i,s){position:absolute;z-index:4;inset:0;border-radius:9px;opacity:0}.sdshut i{background:linear-gradient(rgba(110,240,170,.62),rgba(38,186,116,.5))}.sdshut i{inset:auto;border-radius:3px}.sdshut s{box-shadow:inset 0 0 0 4px #1FAA69,0 0 0 1px rgba(8,40,24,.35)}
-html:not([data-theme="dark"]) .sdshut i{mix-blend-mode:overlay;background:linear-gradient(#35E08C,#12C46E)}html:not([data-theme="dark"]):not([data-skin="greek"]) .sdshut i{mix-blend-mode:multiply;background:linear-gradient(#7CEBB4,#4AD494)}
-html[data-theme="dark"] .sdshut s{box-shadow:inset 0 0 0 4px #3BD68C}
 @media (prefers-reduced-motion:reduce){.sd .c.c.c.flat.sinks{animation:none!important}}
 /* the band of light */
 .sd.sd{position:relative}.sdsweep{position:absolute;z-index:4;overflow:hidden;border-radius:6px;pointer-events:none}.sdsweep s{position:absolute;inset:0;opacity:0;background:rgba(38,186,116,.42)}html:not([data-theme="dark"]) .sdsweep s{mix-blend-mode:multiply;background:#8FEBBB}.sdsweep i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 20%,rgba(23,150,92,.5) 41%,rgba(255,255,255,.9) 50%,rgba(23,150,92,.5) 59%,transparent 80%)}.sdsweep.down i{background:linear-gradient(transparent 20%,rgba(23,150,92,.5) 41%,rgba(255,255,255,.9) 50%,rgba(23,150,92,.5) 59%,transparent 80%)}
