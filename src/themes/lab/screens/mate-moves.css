@@ -29,6 +29,8 @@ html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg{display:blo
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow b{font:800 17px/20px var(--f-body);color:var(--word);letter-spacing:-.01em}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .in>*{animation:mtply .22s cubic-bezier(.3,.9,.4,1)}@keyframes mtply{from{transform:translateY(-10px);opacity:0}}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad) b{color:#FFF}
+/* the move that did not work has its cross in the corner, as on the board */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#8E0F17}
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies .mtrow .long b{font-size:15px;letter-spacing:-.03em}
 /* a mate in three has five places: yours are wide and say 1, 2, 3; the answers are narrow, with a dot in the color that answers */
 html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i.you{flex:1.44 1 0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i.you:not(.in)::before{content:attr(data-k);font:900 28px/32px var(--f-wide);letter-spacing:0}

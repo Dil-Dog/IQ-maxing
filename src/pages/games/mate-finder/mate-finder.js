@@ -106,17 +106,18 @@ G({
     }
     const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
     function kingSq() { const b = game.board(), t = game.turn(); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = b[r][f]; if (p && p.type === "k" && p.color === t) return sqEl("abcdefgh"[f] + (8 - r)); } return null; }
+    const CALM = "#34343F"; // a capture and a check are news, not a mistake: no red (red is only for a move that did not work)
     function mvFx(m) {
       const a = sqEl(m.from), b = sqEl(m.to), pc = b && b.querySelector(".pc"); if (!a || !pc) return;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); SFX.p(m.captured ? "mate.capture" : "mate.move");
       FX.a(pc, [{ transform: `translate(${ra.left - rb.left}px,${ra.top - rb.top}px)` }, { transform: "none" }], { duration: 230, easing: "cubic-bezier(.3,.9,.3,1)" });
-      if (m.captured) { ctx.t(() => { FX.ring(b, "var(--red)", 1.5, 480); FX.sparks(b, 8); }, 180); }
-      if (game.in_check() && !game.in_checkmate()) { const k = kingSq(); if (k) SFX.p("mate.check"); if (k) FX.a(k, FX.tint(FX.RED, 0.5), { duration: 700, delay: 200 }); }
+      if (m.captured) { ctx.t(() => { FX.ring(b, CALM, 1.5, 480); FX.sparks(b, 8, CALM); }, 180); }
+      if (game.in_check() && !game.in_checkmate()) { const k = kingSq(); if (k) SFX.p("mate.check"); if (k) ctx.t(() => FX.ring(k, CALM, 1.25, 700), 200); }
     }
     function mateFx() {
       const k = kingSq(); if (!k) return; SFX.p("mate.mate");
       // the losing king tips over and stays down (themes/lab/screens/mate-look.css)
-      ctx.t(() => { king(game.turn(), true); k.querySelector(".pc").classList.add("mtip"); ccMateLine(game).forEach(s => sqEl(s) && sqEl(s).classList.add("mline")); FX.wave($$(".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
+      ctx.t(() => { king(game.turn(), true); k.querySelector(".pc").classList.add("mtip"); ccMateLine(game).forEach(s => sqEl(s) && sqEl(s).classList.add("mline")); FX.wave($$(document.documentElement.dataset.skin === "greek" ? ".sq.mline" : ".sq", bd), k, 20, FX.tint(FX.GOOD, 0.34), { duration: 240 }); }, 150);
     }
     bd.onclick = e => {
       if (over || locked || decided && !failed) return;
