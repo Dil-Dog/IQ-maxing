@@ -24,7 +24,7 @@ G({
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
     const names = []; // of every question: the pair (or the odd word), its link (or why it is odd), if you found it, and the word that goes round the score
-    const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
+    const used = new Set(S().vbSeen || []), asked = new Set(), found = new Set(); // this round: no question twice, and no answer twice (two questions have CARROT)
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
@@ -37,7 +37,8 @@ G({
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
-      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false;
+      const fresh = pool.filter(x => !found.has(x.ans)); if (!fresh.length) fresh.push(...bank.flat().filter(x => !asked.has(x.id) && !found.has(x.ans)));
+      cur = pick(fresh); used.add(cur.id); asked.add(cur.id); found.add(cur.ans); locked = false;
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]); sayAsk(ve, odd ? wlAsk(opts) : "What completes the pair?");
       if (odd) vo.classList.remove("shut", "won");

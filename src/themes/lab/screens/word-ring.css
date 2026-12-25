@@ -17,9 +17,9 @@ html[data-skin="greek"] .wring text{font:700 13.500px var(--f-body);font-variati
 .wring{--wc1:#8E8E9B;--wc2:#4A4A55;--wc3:#F4F4F8}html[data-skin="greek"] .wring{--wc1:#C99B5A;--wc2:#5C3F18;--wc3:#F6DCA8}.isbest .wring.wring{--wc1:#EDBE48;--wc2:#8A5C0C;--wc3:#FFF3BF}
 /* the copy: only its keys, and a missed word has a pale plate on its way */
 .wring.wrair{z-index:9}.wrair :is(.wrbed,.wrrim,.wrc){display:none}.wrair .wrk:not(.won)>.wrf{fill:var(--wb);stroke:var(--wb);stroke-width:5;stroke-linejoin:round}
-/* a low phone: too small for words. Green parts, and an open place where a word was missed */
-.wring.bare:not(.wrair) text,.wring.bare :is(.wrc,.wrg,.wrbed,.wrrim){display:none}
-.wring.bare .wrk.won>.wrf{fill:var(--wke);stroke:var(--wke);filter:none}.wring.bare:not(.wrair) .wrk:not(.won)>.wrf{fill:none;stroke:var(--wbr);stroke-width:2.500}.wrair.bare .wrk.won>text{fill:#FFF}html[data-theme="dark"] .wrair.bare .wrk.won>text{fill:#0C2A1B}
+/* a low phone: too small for words, so the plates carry none on their way either. Green parts, and an open place where a word was missed */
+.wring.bare text,.wring.bare :is(.wrc,.wrg,.wrbed,.wrrim){display:none}
+.wring.bare .wrk.won>.wrf{fill:var(--wke);stroke:var(--wke);filter:none}.wring.bare:not(.wrair) .wrk:not(.won)>.wrf{fill:none;stroke:var(--wbr);stroke-width:2.500}
 /* the page round it */
 html:is(*,#h#h#h#h#h) .stage .wrpage .burst{scale:.93}
 html:is(*,#h#h#h#h#h#h) .stage .wrpage.wrpage.rpage>.scorewrap.scorewrap{--wri:.77;--rb:min(300px,35.2dvh);animation:none}
