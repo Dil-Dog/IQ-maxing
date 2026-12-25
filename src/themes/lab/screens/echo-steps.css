@@ -29,7 +29,7 @@ html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps 
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{grid-template:auto auto auto/minmax(0,1fr);column-gap:0}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{height:92px;margin:10px 0 0}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(6):not(.off)){height:100px;margin-top:4px}
 html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{box-shadow:inset 0 0 0 2px var(--p-line)}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{color:#1F2A36;background:#F3EDE0;box-shadow:none}
-html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF6EA;background:#2C5F92}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:#2F7A22;box-shadow:inset 0 0 0 2px #8FE46B}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#1F2A36;background:#F3EDE0}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:#2F7A22;box-shadow:inset 0 0 0 2px #8FE46B}
 }
 @keyframes egstep{from{opacity:.35}}
 /* lower phones: one row, whatever the length */
