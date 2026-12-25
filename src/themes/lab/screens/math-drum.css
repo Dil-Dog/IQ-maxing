@@ -38,12 +38,12 @@ html[data-scr="game"] .stage .mbox>.say.told>span{font:800 min(28px,(min(100vw,5
 html[data-skin="greek"] .ansl>.aslot.shown{padding-left:64px}
 .aslot.shown{gap:.26em;--qm-no:#C4161E}.qmine{flex:none;position:relative;font-size:.5em;text-decoration:none;color:var(--qm-no)}.aslot:has(.qmine) .mans{font-size:.92em}
 .qmine::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.08em;margin-top:-.04em;border-radius:.04em;background:var(--qm-no);transform:rotate(-14deg);box-shadow:0 0 0 .035em var(--ring,var(--wx-lo))}html[data-skin="greek"] .aslot.shown{--qm-no:#8E1B12}html[data-skin="greek"][data-theme="dark"] .aslot.shown{--qm-no:#6E0F08}
-/* told, not earned: the ring stands in red for as long as only your wrong number is on it; just before the right one rolls in, it turns into the green outline of a shown answer (both looks) */
+/* told, not earned: the ring stands in red for as long as only your wrong number is on it; as the right one rolls in, it turns into the green outline of a shown answer (both looks) */
 html[data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .mbox .ansl>.aslot.shown.shown{box-shadow:none}
 .mbox .ansl>.aslot.shown::before,.mbox .ansl>.aslot.shown::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;border:5px solid var(--qm-fr,#1FA465)}
 .mbox .ansl>.aslot.shown::after{border-color:var(--qm-no);opacity:0}html[data-skin="greek"] .mbox .ansl>.aslot.shown{--qm-fr:#2F7A22}
 @media (prefers-reduced-motion:no-preference){.mbox .ansl>.aslot.shown::after{animation:qm-told .46s linear}}
-@keyframes qm-told{0%,46%{opacity:1}54%,100%{opacity:0}}
+@keyframes qm-told{0%,50%{opacity:1}56%,100%{opacity:0}}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
 /* no empty band over it: the words stand right on the drum */
 @media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:52px;padding-bottom:20px}}
