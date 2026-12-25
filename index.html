@@ -12692,18 +12692,18 @@ function handOver(stage, show) {
       $$(":scope>*,.hocase>*", old).forEach(e => !e.contains(board) && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       if (holds(stage)) {
         const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
-        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
+        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 110);
         FX.a(board, [{ transform: "none" }, { transform: there }], fly);
         FX.a(board, [{ transform: there }, { transform: face }], { duration: HO_LAND, delay: last, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
         if (tm) scoreOver(old, $("#scoreN", stage), Y1 - k * h / 2 - 10, last);
-        FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: last + HO_LAND - 60, easing: "ease-in", fill: "forwards" });
-        anims.push(FX.a(old, [{ opacity: 1 }, { opacity: 1 }], { duration: last + HO_LAND + 150 }));
+        FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: last + HO_LAND - 110, easing: "ease-in", fill: "forwards" }); // gone as it lands
+        anims.push(FX.a(old, [{ opacity: 1 }, { opacity: 1 }], { duration: last + HO_LAND + 30 }));
       } else {
         FX.a(board, [{ transform: "none" }, { transform: face }], fly);
-        anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }));
+        anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: HO_FLY - 60, easing: "ease-in", fill: "forwards" }));
       }
       if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: the ring fills as it lands
-      const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
+      const end = anims.pop(), off = () => old.remove();
       end.finished.then(off, off);
     }));
   }, from = performance.now(), tap = e => { if (performance.now() - from > board.tapOn) { e.stopPropagation(); go(); } };
@@ -12711,14 +12711,14 @@ function handOver(stage, show) {
   setTimeout(go, stay);
   return true;
 }
-// the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands
+// the score, standing above the board; as the board leaves for the dial it goes, and comes back in the dial when the board is gone. foot = where it stands
 function scoreOver(old, num, foot, last) {
-  num.parentNode.getAnimations({ subtree: true }).forEach(a => a.animationName === "hosay" && a.effect.target.contains(num) && a.finish()); // the dial brings it in: measured at rest
+  const come = num.parentNode.getAnimations({ subtree: true }).filter(a => a.animationName === "hosay" && a.effect.target.contains(num)).map(a => { const t = a.currentTime; a.finish(); return () => { a.play(); a.currentTime = t; }; }); // the dial brings it in: measured at rest
   const q = num.getBoundingClientRect(), c = getComputedStyle(num), e = document.createElement("b"); e.textContent = num.textContent;
   e.style.cssText = `position:fixed;z-index:1;left:0;width:${2 * q.left + q.width}px;top:${q.top}px;text-align:center;white-space:nowrap;color:${c.color === "rgb(255, 255, 255)" ? "var(--ink)" : c.color};font:${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.fontFamily};font-variation-settings:${c.fontVariationSettings};letter-spacing:${c.letterSpacing}`;
-  num.style.visibility = "hidden"; old.append(e); const s = Math.min(1, 34 / parseFloat(c.fontSize)), up = `translateY(${foot - 13 - q.top - q.height / 2}px) scale(${s})`;
+  come.forEach(f => f()); old.append(e); const s = Math.min(1, 34 / parseFloat(c.fontSize)), up = `translateY(${foot - 13 - q.top - q.height / 2}px) scale(${s})`;
   FX.a(e, [{ opacity: 0, transform: up + " translateY(14px)" }, { opacity: 1, transform: up }], { duration: 180, delay: 130, easing: "ease-out", fill: "both" });
-  FX.a(e, [{ transform: up }, { transform: "none" }], { duration: 200, delay: last + HO_LAND - 90, easing: "cubic-bezier(.3,0,.2,1)", fill: "forwards" });
+  FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 100, delay: last - 30, fill: "forwards" });
 }
 // does the board stand a while before the score? (only over the plain dial, not on the page that ends Today's Six)
 const holds = stage => FX.ok() && !!$(".hoold", document) && !!$(".scorewrap", stage);
@@ -18412,7 +18412,7 @@ html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation
 html[data-scr="game"][data-scr="game"] .stage .handed.rpage .sring .dial{animation:none}html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed .rscore>*{animation:hosay .2s .4s ease-out backwards!important}
 html[data-skin="greek"]:not(#x):not(#y) .stage .handed .scorewrap::before{animation:hodial .12s .14s ease-out backwards}/* the laurel, not the sky behind it, waits for the board */
 /* the dial comes up only as the board arrives in its middle, so the board never hangs over its edge (Greek: its laurel; its sky is there from the start); in Lab its ring is drawn only when the board stands in it */html:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:hodial .12s .24s ease-out backwards}html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:none}@keyframes hodial{from{opacity:0}}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:var(--arcn,rarc) .42s .34s cubic-bezier(.4,.1,.3,1) backwards}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed.isbest .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards,rbest .4s .95s ease-out backwards}
-@keyframes hosay{from{opacity:0;transform:scale(.8)}}html .stage .handed.handed.rpage>.rsay,html .stage .handed.handed.rpage>.rsub,html .stage .handed.handed.rpage>.urng,html .stage .handed.handed.rpage>.rnorm{animation-delay:.18s!important}html .stage .handed.handed.rpage>.rnext,html .stage .handed.handed.rpage>.rkeys{animation-delay:.26s!important}
+@keyframes hosay{from{opacity:0;transform:scale(.8)}}html .stage .handed.handed.rpage>.rsay,html .stage .handed.handed.rpage>.rsub,html .stage .handed.handed.rpage>.urng,html .stage .handed.handed.rpage>.rnorm{animation-delay:.27s!important}/* when the board has gone up past it */html .stage .handed.handed.rpage>.rnext,html .stage .handed.handed.rpage>.rkeys{animation-delay:.33s!important}
 .rnorm .rbell{position:relative;width:88px}
 .rnorm .rbell i{position:absolute;left:0;top:calc(50% + 11px)/* clear of the dot of a very short time */;font:500 12px/1 var(--f-body);color:var(--muted)}
 .rnorm[data-g="schulte"] b{text-wrap:balance}html.lay-d[data-scr="game"]:is(*,#h#h) .rnorm.rnorm .rlike.low{display:none}
