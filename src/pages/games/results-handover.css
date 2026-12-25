@@ -8,7 +8,8 @@
 /* what it lay in */
 .hoold>:is(.status,.racebar,.timerbar){visibility:hidden}/* the live line would jump into the header on a low phone */
 .hoold .hocase{background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible!important}.hoold .hocase:is(*,#h)::before,.hoold .hocase:is(*,#h)::after{content:none!important}
-.hoold>:is(.crowns,.trail,.sd,.pairs,.hsheet){will-change:transform,opacity}
+.hoold>:is(.crowns,.trail,.sd,.pairs,.hsheet),.hoold .nbs{will-change:transform,opacity}
+.hoold .nbx .cin,.hoold:has(.nbx)>.rlamps{visibility:hidden}/* N-Back: its name and the row of lamps do not travel with the plates */
 /* these three lie in a case, which stays behind: they take its frame with them */
 html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}
 html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation:none}

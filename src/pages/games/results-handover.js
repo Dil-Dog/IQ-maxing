@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt; and the object of a game against the clock or with a last question): the solved board stays whole for a moment, then the results page is drawn
+   From a finished board to its result (Crowns, Trail, Sudoku, Pairs, Number Hunt, N-Back, Word Logic; and the object of a game against the clock or with a last question): the solved board stays whole for a moment, then the results page is drawn
    under it and the board (in a second #stage that lies over the first, so it keeps its looks) flies into the dial, stands there as its face and gives way to the score. handOver() returns false when there is no board, or with
    reduced motion; then the router changes the page as before. The board is the reward, so it never lands small on an empty page: it stops at about two thirds of the screen's width, right over the headline, while the
    headline, the picture and the keys come in around it and the score stands above it (HO_HOLD). Then it goes into the dial, the ring draws itself round it, and the score takes its place there (holdDial() keeps the dial waiting).
@@ -7,9 +7,10 @@
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
 // what flies: a part of the stage, or a part of a part (Rotation's dial without its keys, Unscramble's wall without its bench)
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".nbx>.nbs", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
+  const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
   setTimeout(() => {
     if (!stage.isConnected) return; // the player has left
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
@@ -34,10 +35,11 @@ function handOver(stage, show) {
         FX.a(board, [{ transform: "none" }, { transform: face }], fly);
         anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }));
       }
+      if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: its lamps follow it
       const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; };
       end.finished.then(off, off);
     }));
-  }, HO_STAY);
+  }, stay);
   return true;
 }
 // the score, standing above the board until the board is in the dial; then it goes to its own place there, where the real one takes over. foot = where it stands

@@ -30,8 +30,8 @@ G({
     function next() {
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
-        const end = () => ctx.done(pts, `${right} of 12 correct · reached level ${peak}`);
-        if (FX.ok()) wlWall(stage, names, () => turn.wait(true, end)); else end(); return;
+        if (FX.ok()) wlWall(stage, names);
+        ctx.done(pts, `${right} of 12 correct · reached level ${peak}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
