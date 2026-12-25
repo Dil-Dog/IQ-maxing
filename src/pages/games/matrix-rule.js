@@ -37,8 +37,8 @@ function mxMiss(xm, key, t, then) {
 }
 // what the tile you chose got wrong, for its key: one thing or two (the wrong tiles never miss more, make() in matrix.js)
 function missName(mine, ans) {
-  const off = Object.keys(ans).filter(a => mine[a] !== ans[a]), w = off.join(" and "); if (off.length < 2) return "Wrong " + w;
-  return `<u>${w[0].toUpperCase() + w.slice(1)}</u><em>Wrong ${off[0]}<br>and ${off[1]}</em>`; // a low phone has room for one line only
+  const off = Object.keys(ans).filter(a => mine[a] !== ans[a]); if (off.length < 2) return "Wrong " + off[0];
+  return `<u>${off[0][0].toUpperCase() + off.join(", ").slice(1)}</u><em>${QMARK.no}Wrong ${off[0]}<br>and ${off[1]}</em>`; // a low phone has room for one line only
 }
 function ruleWords(rule) {
   const of = kind => Object.keys(rule).filter(a => rule[a] === kind), say = [];
