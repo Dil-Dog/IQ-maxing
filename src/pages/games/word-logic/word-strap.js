@@ -4,9 +4,8 @@
    and only when it is out of the way (after a miss it sinks away where it lies) the strap closes over the hole and the name bar comes down on it; then, after a miss, the odd bar drops into the free place below. A wrong pick is tugged at, holds, and says why. Looks: themes/lab/screens/word-strap.css and word-name.css. Listed by word-logic.js.
 */
 const wlStrapLinks = [1, 2, 3, 4].map(k => ["l", "r"].map(s => `<i class="wsl ${s}" style="--at:${k}" aria-hidden="true"></i>`).join("")).join("");
-// what the four share, in as few words as the reason gives ("Four are fruits" = fruits), else the short tag; and the reason without what the bar already says
+// what the four share, in as few words as the reason gives ("Four are fruits" = fruits), else the short tag
 const wlGroup = (why, tag) => { const m = why.match(/^Four are ([a-z]+( [a-z]+){0,2})\./); return m ? m[1] : tag; };
-const wlReason = why => { const m = why.match(/^Four [^.]*\. (.*)$/); return m && !/ (not|none|can)$/.test(m[1]) ? m[1] : why; };
 // the bar with the name, as large as its room allows. from: where it comes from while it lands
 function wlName(box, name, ok, from, o) {
   const bar = document.createElement("div"); bar.className = "wname" + (ok ? " won" : ""); bar.innerHTML = `<b>${name}</b>`; box.append(bar);

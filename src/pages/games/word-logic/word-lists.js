@@ -3,7 +3,7 @@
 */
 /* ---------- Word Logic (verbal reasoning) ---------- */
 // analogy: "a b c | answer | three distractors | the link, said of both pairs | what each distractor really is, in the same order, for the key you picked | the name of the link, true of both pairs, for the bar between them (at most 19 letters)".
-// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates".
+// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates | only where the sentence cannot say it alone: why the odd one is odd, for its own slab".
 // The sentences leave out the last period and take at most two lines on a phone (about 50 letters); a distractor's own reason fits a key: at most 21 letters
 const VB_SRC = {
   analogy: [
@@ -90,44 +90,44 @@ piano guitar violin drum|hammer|Four make music. A hammer is a tool|Makes music
 car bus train bicycle|house|Four are vehicles. A house stands still|Vehicle
 january march july october|monday|Four are months. Monday is a day|Month
 rose tulip daisy lily|oak|Four are flowers. An oak is a tree|Flower
-shirt jacket sweater coat|boot|Four cover the upper body, a boot the foot|Upper body
+shirt jacket sweater coat|boot|Four cover the upper body, a boot the foot|Upper body|Worn on the foot
 eye ear nose mouth|knee|Four are on the face. A knee is on the leg|On the face
 milk juice water tea|bread|Four are drinks. Bread is food|Drink
 spoon fork knife chopsticks|bowl|Four are eating tools. A bowl holds the food|Eating tool
 paris london rome madrid|canada|Four are cities. Canada is a country|City
 circle square triangle hexagon|cube|Four are flat shapes. A cube is solid|Flat shape
-happy glad cheerful joyful|angry|Four are happy feelings. Angry is not|Happy feeling
+happy glad cheerful joyful|angry|Four are happy feelings. Angry is not|Happy feeling|Not a happy feeling
 two four six eight|nine|Four are even numbers. Nine is odd|Even number
-hammer saw drill wrench|brick|Four are tools. A brick is not|Tool`,
+hammer saw drill wrench|brick|Four are tools. A brick is not|Tool|Not a tool`,
     `salmon trout shark cod|whale|Four are fish. A whale is a mammal|Fish
-mercury venus mars jupiter|moon|Four are planets. The moon is not|Planet
-violin cello viola harp|trumpet|Four have strings. A trumpet has none|Has strings
+mercury venus mars jupiter|moon|Four are planets. The moon is not|Planet|Not a planet
+violin cello viola harp|trumpet|Four have strings. A trumpet has none|Has strings|No strings
 oak maple pine birch|ivy|Four are trees. Ivy is a vine|Tree
 sparrow eagle owl robin|bat|Four are birds. A bat is a mammal|Bird
-triangle square pentagon hexagon|circle|Four have straight sides. A circle has none|Straight sides
+triangle square pentagon hexagon|circle|Four have straight sides. A circle has none|Straight sides|No straight sides
 inch foot yard mile|liter|Four measure length. A liter measures volume|Length
-lion tiger leopard cheetah|wolf|Four are in the cat family. A wolf is not|Cat family
-ankle knee elbow wrist|shin|Four are joints. A shin is not|Joint
-brave bold daring fearless|timid|Four mean brave. Timid is the opposite|Means brave
-seven eleven thirteen seventeen|fifteen|Four are prime numbers. Fifteen is not|Prime number
-penguin ostrich emu kiwi|parrot|Four are birds that cannot fly. A parrot can|Cannot fly
+lion tiger leopard cheetah|wolf|Four are in the cat family. A wolf is not|Cat family|Not a cat
+ankle knee elbow wrist|shin|Four are joints. A shin is not|Joint|Not a joint
+brave bold daring fearless|timid|Four mean brave. Timid is the opposite|Means brave|Means the opposite
+seven eleven thirteen seventeen|fifteen|Four are prime numbers. Fifteen is not|Prime number|Not a prime number
+penguin ostrich emu kiwi|parrot|Four are birds that cannot fly. A parrot can|Cannot fly|Can fly
 whisper murmur mutter mumble|shout|Four are quiet ways to talk. A shout is loud|Quiet
-rain snow hail sleet|wind|Four fall from the clouds. Wind does not|From the clouds
-sad gloomy glum miserable|content|Four are sad feelings. Content is a good one|Sad feeling`,
+rain snow hail sleet|wind|Four fall from the clouds. Wind does not|From the clouds|Does not fall
+sad gloomy glum miserable|content|Four are sad feelings. Content is a good one|Sad feeling|A good feeling`,
     `copper iron silver gold|bronze|Four are elements. Bronze is an alloy|Element
 saturn neptune uranus jupiter|mars|Four are giant planets. Mars is small and rocky|Giant planet
-ant beetle bee wasp|spider|Four have six legs. A spider has eight|Six legs
+ant beetle bee wasp|spider|Four have six legs. A spider has eight|Six legs|Has eight legs
 tomato cucumber pepper pumpkin|carrot|Four are fruits. A carrot is a root|Fruit
-square rectangle rhombus parallelogram|trapezoid|Four have two parallel pairs, a trapezoid only one|Parallel pairs
+square rectangle rhombus parallelogram|trapezoid|Four have two parallel pairs, a trapezoid only one|Parallel pairs|Has one parallel pair
 haiku sonnet limerick ode|novel|Four are poems. A novel is prose|Poem
-ottawa canberra brasilia washington|sydney|Four are national capitals. Sydney is not|Capital
-16 25 36 49|50|Four are square numbers. 50 is not|Square number
-cube pyramid prism cuboid|sphere|Four have flat faces. A sphere has none|Flat faces
+ottawa canberra brasilia washington|sydney|Four are national capitals. Sydney is not|Capital|Not a capital
+16 25 36 49|50|Four are square numbers. 50 is not|Square number|Not a square number
+cube pyramid prism cuboid|sphere|Four have flat faces. A sphere has none|Flat faces|No flat faces
 whale dolphin seal walrus|shark|Four are mammals. A shark is a fish|Mammal
 benevolent altruistic generous charitable|frugal|Four mean giving. Frugal means saving|Means giving
 oxygen hydrogen nitrogen helium|water|Four are elements. Water is a compound|Element
 elated jubilant ecstatic euphoric|serene|Four mean overjoyed. Serene means calm|Overjoyed
 pluto ceres eris makemake|venus|Four are dwarf planets. Venus is a full planet|Dwarf planet
-sonata concerto symphony fugue|sculpture|Four are pieces of music. A sculpture is not|Piece of music`,
+sonata concerto symphony fugue|sculpture|Four are pieces of music. A sculpture is not|Piece of music|Not music`,
   ],
 };

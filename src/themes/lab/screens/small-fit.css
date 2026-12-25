@@ -18,5 +18,5 @@ html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) 
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:232px!important;margin-inline:auto;translate:0 3px}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-row .hop.tiny{font-size:12px;font-variation-settings:"wdth" 70}
 html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mxbox .mxtrack text{font-size:26px}
-html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:15.5px!important}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:17.5px!important}
 }

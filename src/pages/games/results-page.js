@@ -112,7 +112,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const mode = g.modes ? g.modes.find(x => x.k === m).label : "";
   if (last && lab) return sixPage(g, di.picks, num, say, best);
   const burst = best ? bestDots() : "";
-  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}"><span class="rsig">Round complete${sig}</span>
+  return `<div class="panel result rpage hasnext${best ? " isbest" : level ? " islevel" : ""}${last ? " islast" : ""}" data-game="${g.id}"><span class="rsig">Round complete${sig}</span>
     <div class="scorewrap">${ringSvg(share, share < 1 && g.id !== "nback" ? ringScore(g, r.best)[0] : "")}${extra && extra.parts ? nbRing(extra.parts) : ""}${burst}<div class="rscore" style="--n:${num.length}"><b id="scoreN">${num}</b>${unit ? `<span>${unit}</span>` : ""}${mode ? `<em>${mode}</em>` : ""}</div></div>
     <h3 class="rsay${!place && say.length > 17 ? " long" : ""}${place ? lab ? ` one${say.length > 22 ? " tight" : ""}` : " two" : ""}" style="--n:${say.length}">${place ? lab ? say : place.join(" <br>") : say}</h3>
     <p class="rsub">${note ? `<span>${note[0].toUpperCase() + note.slice(1).replace(/\.$/, "")}</span>` : ""}${[sub, tail].filter(Boolean).map(t => `<span>${t}</span>`).join("")}</p>

@@ -2,6 +2,8 @@
    Results on the lowest phones (up to 620px high), for a game with a published test (.rnorm): the test's name stands under the percentile, as on taller phones, and the dial keeps its size.
    Room for it comes from the picture of your rounds, and after a new best from the line about the old one: there the usual range is worth more. Both looks. Listed by results-fit.css.
 */
+/* Word Logic has no published test, and its picture lay flat under two or three small lines: one line, the totals; the best is on the picture */
+@media (max-height:740px){html[data-scr="game"]:is(*,#h#h#h#h#h) .rpage[data-game="verbal"] .rsub>span~span{display:none}}
 @media (max-height:620px){
 html[data-scr="game"]:is(*,#h#h#h#h#h) .rpage.rpage>.scorewrap:has(~.rnorm){--rb:122px!important}
 html[data-scr="game"]:is(*,#h#h#h#h#h) .rpage.rpage.isbest:has(.rsk)>.scorewrap:has(~.rnorm){--rb:108px!important}/* the disc of a new best is large anyway, and the gain needs the height */

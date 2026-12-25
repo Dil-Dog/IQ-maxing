@@ -2,7 +2,7 @@
    Word Logic: from an answer to the next question. The reason stays long enough to be read; a tap anywhere on the game (or Enter, Space or a number key) goes on at once: wlGoOn().
    The small arrow at the end of the name bar says so (word-name.css). wlAsk() words the question, wlLevelUp() says that a new level has begun. Listed by word-logic.js.
 */
-const WL_STAY = { ok: 2150, no: 4200 }, WL_DEAF = { ok: 450, no: 800 }; // how long a reason stays, and how long a tap still belongs to the answer
+const WL_STAY = { ok: 2700, no: 4200 }, WL_DEAF = { ok: 450, no: 800 }; // how long a reason stays (right: 2.2 s once the bar lies there), and how long a tap still belongs to the answer
 const WL_NUMBER = /^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/i;
 const wlAsk = opts => `Which ${opts.every(w => WL_NUMBER.test(w)) ? "number" : "word"} doesn’t belong?`;
 // "Level 2" beside the points until the next question stands

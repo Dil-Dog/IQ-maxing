@@ -1,16 +1,17 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are the bars of a linked strap and the keys themselves; the odd one is taken out, the strap closes and the same bar names the four.
-   Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js; the pause after an answer: word-turn.js; the end: word-end.js.
+   until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are the bars of a linked strap and the keys themselves; the odd one is taken out and says why it is odd, the strap closes and the same bar names the four.
+   Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js; the pause after an answer: word-turn.js; the reason: word-reason.js; the end: word-end.js.
 */
 @include pages/games/word-logic/word-joins.js
 @include pages/games/word-logic/word-strap.js
 @include pages/games/word-logic/word-turn.js
 @include pages/games/word-logic/word-end.js
+@include pages/games/word-logic/word-reason.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
-  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/"), name: p[5] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
+  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/"), name: p[5] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3], off: p[4] || wlReason(p[2]) };
 }));
 G({
   id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
@@ -21,7 +22,7 @@ G({
   mount(stage, ctx) {
     const odd = ctx.mode === "odd", LV = LVL(), lk = "verbal." + ctx.mode, bank = VB[ctx.mode];
     let tier = 1, run = 0, qi = 0, pts = 0, right = 0, peak = tier, cur, opts, locked = false;
-    const names = []; // of every question: the name of its link if you found it, else what you missed (the pair or the word); and if you found it
+    const names = []; // of every question: the pair (or the odd word), its link (or why it is odd), and if you found it
     const used = new Set(S().vbSeen || []), asked = new Set(); // asked = this round: never asked twice
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
@@ -50,8 +51,8 @@ G({
     function answer(i) {
       if (locked || turn.fresh() || i < 0 || i >= opts.length) return; locked = true;
       const was = tier, b = vo.children[i], ok = opts[i] === cur.ans, name = odd ? wlGroup(cur.why + ".", cur.tag) : cur.name, good = vo.children[opts.indexOf(cur.ans)];
-      b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
-      names.push([ok ? name : odd ? cur.ans : `${cur.q[2]} : ${cur.ans}`, ok]); if (!odd) vo.classList.add("lock");
+      b.classList.add(ok ? "ok" : "no"); if (odd) answerTab(good, cur.off); if (!ok) { if (odd) good.classList.add("rvl"); answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
+      names.push(odd ? [cur.ans, cur.off, ok] : [`${cur.q[2]} : ${cur.ans}`, name, ok]); if (!odd) vo.classList.add("lock");
       if (ok) {
         right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
@@ -59,11 +60,11 @@ G({
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
       if (odd) wlStrap(vo, good, ok ? null : b, name);
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210, 1 /* solid: it passes over the other keys */); wlLatch(vq, ok, ctx.t, name); };
-        if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
+        const seat = () => { const bl = $("#vblank", vq), u = $("u", bl); u.textContent = cur.ans; u.style.fontSize = $(".vw", good).style.fontSize; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210, 1 /* solid: it passes over the other keys */); wlLatch(vq, ok, ctx.t, name); };
+        if (ok) { seat(); ctx.t(() => b.classList.replace("ok", "rvl"), 340); /* the word has left: its key is a calm empty seat, as after a miss */ } else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
-      sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
+      if (odd) wlSaid(ve, ok, cur.why); else { sayVerdict(ve, ok, ok ? "Correct" : "Not quite", wlHalves(cur.why + ".")); wlFitWhy(ve); }
       lamps.set(qi++, ok); // with the key
       turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
