@@ -2936,21 +2936,22 @@ const ModeKey = {
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".mkpick")) { ModeKey.close(); $(".mlab").focus(); } });
 function raceBar(stage, g, st) {
-  const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo", drain = time && g.cat === "logic";
+  const best = st && st.best, line = $(":scope>.status", stage), time = g.dir === "lo", own = time && g.cat === "logic", drain = own && g.id === "sudoku", MARK = 0.86; // where the mark stands: under the words "Best 42 pts"
   if (!(best > 0) || !line || g.id === "mate" || (time ? !line.dataset.clock : !$(":scope>.timerbar", stage))) return null;
-  const el = document.createElement("div"); el.className = "racebar" + (drain ? " drain" : time ? " bytime" : ""); el.setAttribute("aria-hidden", "true"); el.innerHTML = "<div><i></i></div>" + (drain ? "" :  "<s><u></u></s>"); line.after(el);
-  const word = time && !drain && $("#gmeta .chip:only-child"); if (word) word.firstChild.data = "Best pace ";
-  const fill = el.firstChild.firstChild, mark = drain ? fill : $("u", el);
+  const el = document.createElement("div"); el.className = "racebar" + (drain ? " drain" : own ? " own" : time ? " bytime" : ""); el.setAttribute("aria-hidden", "true"); el.innerHTML = "<div><i></i></div>" + (drain ? "" :  "<s><u></u></s>"); line.after(el);
+  const word = time && !own && $("#gmeta .chip:only-child"); if (word) word.firstChild.data = "Best pace ";
+  const fill = el.firstChild.firstChild, mark = $("u", el);
+  if (mark && (own || !time)) mark.style.transform = `translateX(${MARK * 100}%)`;
   if (time) {
+    const go = own ? fill : mark, place = own && !drain ? r => Math.min(1, r * MARK) * 100 - 100 : r => Math.min(1, r) * (drain ? -100 : 100); // what moves with the clock, and where to (in %)
     const step = () => {
       const [a, b] = line.dataset.clock.split(":"), at = b ? a * 60 + +b : parseFloat(a); // "0:42" or "12.3 s"
        if (el._at === at) return;
-      if (at < el._at || !b) mark.style.transitionDuration = "0s"; el._at = at;
-      mark.style.transform = `translateX(${Math.min(1, at / best) * (drain ? -100 : 100)}%)`; el.classList.toggle("over", at > best);
+      if (at < el._at || !b) go.style.transitionDuration = "0s"; el._at = at;
+      go.style.transform = `translateX(${place(at / best)}%)`; el.classList.toggle("over", at > best);
     };
     step(); new MutationObserver(step).observe(line, { attributes: true, attributeFilter: ["data-clock"] }); return null;
   }
-  const MARK = 0.86; mark.style.transform = `translateX(${MARK * 100}%)`; // the mark stands under the words "Best 42 pts"
   return l => {
     const n = $(".rdn", l), v = n ? parseFloat(n.textContent.replace("−", "-")) : NaN; if (isNaN(v) || el._at === v) return; el._at = v;
     fill.style.transform = `translateX(${Math.min(1, Math.max(0, v) / best * MARK) * 100 - 100}%)`;
@@ -3068,7 +3069,7 @@ function mateReply(game, m, left) {
 }
 // [the reason, what he does]: the reason stands large. m: your move, r: the answer (null: there is none), check: your move gave check, after: the position after the answer, stops: the answer ended a threat of mate. A quiet answer to a quiet move: the reason is said (no check, or no threat), the arrow shows the answer
 const mateMiss = (m, left) => { const san = m.san.replace("+", ""); return left > 1 ? `${san} misses the mate` : `${san} is ${san !== m.san ? "check, not mate" : "not mate"}`; };
-function mateSays(m, r, left, check, after, stops) {
+function mateWords(m, r, left, check, after, stops) {
   const NAME = { q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" }, who = m.color === "w" ? "Black" : "White", king = r && r.piece === "k";
   const small = mateMiss(m, left);
   if (!r) return [small, "Stalemate, a draw"];
@@ -3080,6 +3081,8 @@ function mateSays(m, r, left, check, after, stops) {
   if (/^O-O/.test(r.san)) return [small, `${who} castles`];
   return [small, left === 1 ? "The king is not in check" : stops ? king ? `The king steps to ${r.to}` : `${r.san} stops the mate` : left === 2 ? "It threatens no mate" : `${who} plays ${r.san}`];
 }
+// the small line is a sentence and ends as one; "Stalemate, a draw" is none
+function mateSays(...a) { const [small, big] = mateWords(...a); return [small, big + (/^Stalemate/.test(big) ? "" : ".")]; }
 // did your move threaten mate? (the same position, with the move handed back to you)
 function mateThreat(fen) {
   const p = fen.split(" "); p[1] = p[1] === "w" ? "b" : "w"; p[3] = "-";
@@ -3284,7 +3287,7 @@ G({
       ctx.t(() => {
         const r = mateReply(game, m, left), stops = r && !check && mateThreat(game.fen()); if (r) game.move(r);
         const [small, big] = mateSays(m, r, left, check, game, stops); if (r) game.undo();
-        ms.textContent = `${small}. ${big}.`; cue(big, small, "bad"); // the reason stays large until you try again; what he does stands under it (mate-reply.css) and is seen on the board
+        ms.textContent = `${small}. ${big}`; cue(big, small, "bad"); // the reason stays large until you try again; what he does stands under it (mate-reply.css) and is seen on the board
         const [el, u, S] = r && mateArrow(bd, r.from, r.to, opp) || []; if (el) FX.a(el, [{ opacity: 0, transform: `translate(${-u[0] * S * .4}px,${-u[1] * S * .4}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.3,1)" });
         ctx.t(() => {
           if (game !== g0) return;
@@ -9456,6 +9459,7 @@ G({
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
     sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
+    let fresh = -1; // the square a number was put into just now
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
@@ -9471,7 +9475,7 @@ G({
       const clash = sv && sv !== sol[at] ? val.map((v, i) => i).filter(i => i !== at && val[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
@@ -9480,7 +9484,7 @@ G({
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
       const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip under the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); if (told) say.textContent = told;
+      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); say.textContent = told; fresh = -1;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
@@ -9491,12 +9495,13 @@ G({
       snap();
       if (d && d !== sol[sel] && val[sel] !== d) mistakes++;
       val[sel] = d; notes[sel].clear(); if (d === sol[sel]) clearNotes(sel, d);
-      draw(); sdFx(sel, d); complete();
+      fresh = d ? sel : -1; draw(); sdFx(sel, d); complete();
     }
+    const keyOf = d => $(`[data-d="${d}"]`, sp);
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
-      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); $$(".clash", sg).forEach(el => FX.ring(el, "var(--bad)", 1.5, 560)); return; }
-      if (boxPrev.size < 9) FX.pop(cell.classList.contains("flat") ? cell.firstChild : cell, 1.22, 280); if (hint) FX.ring(cell);
+      if (d !== sol[i]) { SFX.p("sudoku.wrong"); sdCard(keyOf(d), cell, d, false); $$(".clash", sg).forEach(el => FX.ring(el, "var(--bad)", 1.5, 560)); return; }
+      sdCard(keyOf(d), cell, d, true); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
@@ -9511,13 +9516,13 @@ G({
       el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 4 - x}px;height:${b.offsetTop + b.offsetHeight + 6 - y}px`;
       const c0 = +a.dataset.i, lr = Math.floor((last - c0) / 9), lc = (last - c0) % 9;
       [...el.children].slice(0, 9).forEach((g, k) => {
-        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55; cell.style.setProperty("--sd", t + "ms");
+        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55 + SD_FLY; cell.style.setProperty("--sd", t + "ms");
         g.style.cssText = `left:${cell.offsetLeft - x}px;top:${cell.offsetTop - y}px;width:${cell.offsetWidth}px;height:${cell.offsetHeight}px`;
         FX.a(g, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], { duration: 1150 - t, delay: t, fill: "both", easing: "ease-out" });
       });
       sg.append(el);
-      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200, fill: "both", easing: "ease-out" });
-      ctx.t(() => el.remove(), 1250);
+      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200 + SD_FLY, fill: "both", easing: "ease-out" });
+      ctx.t(() => el.remove(), 1250 + SD_FLY);
     }
     // a finished row or column (at the end the whole board): a band of light runs over it, from its first cell to its last, and it stays green for a moment
     function sweep(a, b, k) {
@@ -9554,6 +9559,22 @@ function sdWhy(d, at, cells) {
   const box = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), on = f => cells.some(i => f(i) === f(at));
   const w = [on(box) && "box", on(i => Math.floor(i / 9)) && "row", on(i => i % 9) && "column"].filter(Boolean);
   return !w.length ? `${d} is wrong here` : w.length > 2 ? `${d} is already in this box, row and column` : `${d} is already in this ${w.join(" and ")}`;
+}
+const SD_FLY = 130; // how long the card is in the air, in milliseconds
+function sdCard(key, cell, d, right) {
+  if (!key || !cell || !FX.ok()) return;
+  const k = key.getBoundingClientRect(), c = cell.getBoundingClientRect(), el = document.createElement("i");
+  if (!k.width || !c.width) return;
+  el.className = "sdcard" + (right ? "" : " no"); el.textContent = d; el.setAttribute("aria-hidden", "true");
+  el.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.width}px;height:${c.height}px;font-size:${getComputedStyle(cell).fontSize};font-family:${getComputedStyle(cell).fontFamily}`;
+  document.body.append(el);
+  const from = `translate(${k.left + k.width / 2 - c.left - c.width / 2}px,${k.top + k.height * .4 - c.top - c.height / 2}px) scale(1.25)`;
+  const fly = [{ transform: from, easing: "cubic-bezier(.4,.1,.7,1)" }];
+  // right: down on the paper, held for a moment, then only the print is left. Wrong: gone as it lands, the square's own card springs up
+  const T = right ? 560 : SD_FLY, at = SD_FLY / T;
+  FX.a(el, right ? [...fly, { transform: "scale(1.06)", offset: at }, { transform: "scale(.93)", offset: at + .08 }, { transform: "scale(1)", opacity: 1, offset: .72 }, { transform: "scale(1)", opacity: 0 }] : [...fly, { transform: "none" }], { duration: T, fill: "both", easing: "ease-out" });
+  FX.a(cell.firstChild, [{ opacity: 0 }, { opacity: 0 }], { duration: SD_FLY });
+  setTimeout(() => el.remove(), T);
 }
 const RULE_SIGN = {
   // each in its own box of 24
@@ -9598,7 +9619,7 @@ function ruleWords(rule) {
   if (of("latin").length) say.push("each " + and(of("latin")) + " once");
   if (of("prog").length) say.push("count steps by one");
   if (of("alt").length) say.push("filled and hollow in turn");
-  const line = l => l && l[0].toUpperCase() + l.slice(1) + ".", full = line(say.join(", "));
+  const line = l => l && l[0].toUpperCase() + l.slice(1) + (/\b(steps?|changes?|mix)\b/.test(l) ? "." : ""), full = line(say.join(", "));
   if (full.length <= 52) return full;
   // too long for two lines: what stays the same, then only the names of what changes (the tags under the tiles show how)
   const mix = and(["shape", "count", "color", "fill"].filter(a => ["latin", "prog", "alt"].includes(rule[a])));
@@ -9922,7 +9943,8 @@ G({
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // what was done to a number to get the next one
     const step = (a, b, ratio) => a === b ? "=" : ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
-    const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
+    // a full stop only after a sentence with a verb ("Add 3 each time."), not after "+3, then −1, in turn"
+    const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/\b(add|subtract|multiply|divide|halve|double|triple|grows|doubles|triples|are|take)\b/.test(e) && !/…$/.test(e) ? "." : "");
     function showHint() {
       if (locked || hint >= 3) return; hint++; SFX.p("series.hint", hint);
       const H = SHINT[cur.k] || SHINT[0], s = cur.shown;
@@ -10156,32 +10178,50 @@ G({
 });
 
 const lvStrip = (n, of) => `<div class="lvstrip" aria-label="Level ${n} of ${of}"><span>Level ${n} of ${of}</span><span class="tiers">${Array.from({ length: of }, (_, k) => `<i class="${k < n ? "on" : ""}"></i>`).join("")}</span></div>`;
-const NbPlate = {
-  // cells: the nine squares, now and old: which of them, n: steps back, left: how long this turn still lasts (ms), done: called when a match goes out
-  show(grid, cells, now, old, n, left, ctx, done) {
-    this.clear(grid); const hit = now === old, a = cells[now], o = cells[old];
-    const box = c => `left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${c.offsetWidth}px;height:${c.offsetHeight}px;--s:${Math.min(c.offsetWidth, c.offsetHeight)}px`;
-    const el = document.createElement("div"); el.className = `nbshow ${hit ? "same" : "other"}`; el.setAttribute("aria-hidden", "true");
-    el.innerHTML = hit ? `<div class="nbplate"></div><i class="nbsq old" style="${box(a)}"><svg viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.7L19.4 7"/></svg></i>`
-      : `<div class="nbplate"></div>${this.line(a, o)}<i class="nbsq old" style="${box(o)}"><em>${n} ago</em></i><i class="nbsq now" style="${box(a)}"><em>Now</em></i>`;
-    grid.appendChild(el);
-    if (!hit) { if (FX.ok()) FX.a($(".nbline s", el), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 200, easing: "ease-out" }); ctx.t(() => { if (el.isConnected) this.clear(grid); }, Math.max(0, Math.min(1000, left - 60))); return; }
-    grid.classList.add("nbmet"); // the names leave the rims while a plate passes over them
-    if (FX.ok()) {
-      const back = $(".nbback", grid), W = grid.offsetWidth + 24, lip = parseFloat(getComputedStyle(grid).getPropertyValue("--over")) || 12, sq = $(".old", el);
-      const far = back && back.offsetWidth ? `translateY(${back.offsetTop + lip}px) scale(${back.offsetWidth / W})` : "translateY(-14px) scale(.94)";
-      FX.a($(".nbplate", el), [{ transform: far }, { transform: "none" }], { duration: 220, easing: "cubic-bezier(.5,0,.3,1)" });
-      FX.a(sq, [{ transform: "scale(.94)" }, { transform: "scale(1.1)", offset: .4 }, { transform: "scale(1)" }], { duration: 300 }); FX.ring(sq, "#1FAA69", 1.6, 460);
-    }
-    ctx.t(() => { if (el.isConnected) { this.clear(grid); done(); } }, Math.max(0, Math.min(800, left - 60)));
+const NbObj = {
+  cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
+  // where plate k stands (0 = in front): how far up in the free height, and how wide. The last step (--lh) is always high enough for its name
+  place(k, n) {
+    const up = Math.min(1, k / Math.max(1, n - 1)), thin = [0, .13, .22, .27, .3][Math.min(4, n)];
+    return `--up:${up.toFixed(3)};--ex:${k < n ? 0 : k === n ? 1 : 1.25};--sc:${(1 - thin * Math.pow(Math.min(k, n + .4) / n, .85)).toFixed(3)}`;
   },
-  // from the middle of one square to the middle of the other; the squares lie over its ends
-  line(a, o) {
-    const x = c => c.offsetLeft + c.offsetWidth / 2, y = c => c.offsetTop + c.offsetHeight / 2, dx = x(a) - x(o), dy = y(a) - y(o);
-    return `<div class="nbline" style="left:${x(o)}px;top:${y(o)}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad)"><s></s></div>`;
+  html(n) {
+    const plate = k => `<div class="nbp off${k === n ? " far" : ""}${k > n ? " gone" : ""}" data-k="${k}" style="${this.place(k, n)}">${n < 3 ? this.cells() : ""}${k === n ? `<b>${n} ago</b>` : ""}</div>`;
+    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => plate(n + 1 - i)).join("")}<div class="nbp front">${this.cells("live")}</div></div>`;
   },
-  on: grid => !!$(".nbshow", grid),
-  clear(grid) { $$(".nbshow", grid).forEach(e => e.remove()); grid.classList.remove("nbmet"); const s = $(".nbslip", grid); if (s && s.getAnimations) s.getAnimations().forEach(a => a.cancel()); }
+  make(box, n, ctx) {
+    const front = $(".front", box), cells = $$(".live i", box), back = $$(".nbp:not(.front)", box).reverse(), far = back[n - 1], gone = back[n], EASE = "cubic-bezier(.35,.05,.2,1)";
+    const TICK = `<svg viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.7L19.4 7"/></svg>`; let fly = null, run = 0;
+    const at = el => { const t = getComputedStyle(el).transform; return t === "none" ? "none" : t; };
+    const clear = () => {
+      run++; if (fly) { fly.remove(); fly = null; } far.classList.remove("out"); box.classList.remove("met", "apart");
+      cells.forEach(c => { c.classList.remove("ok", "now"); c.innerHTML = ""; });
+    };
+    return {
+      clear,
+      dark() { cells.forEach(c => c.classList.remove("lit")); },
+      // turn i begins with this square. missed: the turn before was a match and Match was not pressed
+      turn(i, sq, missed) {
+        cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); FX.ring(cells[sq], "var(--red)", 1.35, 600);
+        const from = [front, ...back].map(at), o = { duration: 300, easing: EASE };
+        back.forEach((p, k) => { p.classList.toggle("off", k >= i); p.classList.remove("same"); if (k < i && k < n) FX.solo(p, [{ transform: from[k], opacity: k ? 1 : .2 }, { transform: from[k + 1], opacity: 1 }], o); });
+        if (i <= n) return;
+        if (missed) { const me = ++run; gone.classList.add("same"); back[0].classList.add("same"); ctx.t(() => { if (me === run) [gone, back[0]].forEach(p => p.classList.remove("same")); }, 1050); }
+        else FX.solo(gone, [{ transform: from[n], opacity: .9 }, { transform: from[n + 1], opacity: 0 }], o);
+      },
+      // now, old: the two squares; left: how long this turn still lasts (ms); done: called when a match goes out
+      answer(now, old, left, done) {
+        clear(); [gone, back[0]].forEach(p => p.classList.remove("same")); const me = ++run, hit = now === old, a = cells[now];
+        fly = document.createElement("div"); fly.className = "nbp fly"; fly.innerHTML = NbObj.cells(); const sq = $$(".nbg i", fly)[old];
+        sq.className = "old"; if (!hit) sq.innerHTML = `<em>${n} ago</em>`; front.parentNode.appendChild(fly); far.classList.add("out");
+        a.classList.add(hit ? "ok" : "now"); a.innerHTML = hit ? TICK : "<em>Now</em>"; box.classList.add(hit ? "met" : "apart");
+        const start = at(far); // the green square stands at once; the one from the depth flies into it
+        FX.a(fly, [{ transform: start }, { transform: "none" }], { duration: hit ? 280 : 220, easing: "cubic-bezier(.45,0,.25,1)" });
+        if (hit) { FX.a(sq, [{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 340 }); FX.a(a, [{ transform: "scale(.9)" }, { transform: "scale(1)", offset: .3 }, { transform: "scale(1)", offset: .55 }, { transform: "scale(1.12)", offset: .75 }, { transform: "none" }], { duration: 480 }); if (FX.ok()) ctx.t(() => { if (me === run) FX.ring(a, "#37C586", 1.7, 460); }, 270); }
+        ctx.t(() => { if (me !== run) return; clear(); if (hit) done(); }, Math.max(0, Math.min(hit ? 900 : 1000, left - 60)));
+      }
+    };
+  }
 };
 /* ---------- N-Back ---------- */
 G({
@@ -10197,11 +10237,10 @@ G({
     const tg = new Set(shuffle([...Array(T - N).keys()].map(k => k + N)).slice(0, 6));
     const seq = []; for (let i = 0; i < T; i++) { if (tg.has(i)) seq.push(seq[i - N]); else { let p; do p = rnd(0, 8); while (i >= N && p === seq[i - N]); seq.push(p); } }
     let i = -1, resp = false, hits = 0, miss = 0, fa = 0, cr = 0, missedLast = false, t0 = 0; // t0: when this turn began
-    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx" style="--nbn:${N}"><i id="nc" hidden></i><div class="pgrid" id="ng" data-n="${N}" style="grid-template-columns:repeat(3,1fr)">${Array.from({ length: 9 }, () => `<button tabindex="-1" aria-hidden="true"></button>`).join("")}${Array.from({ length: N }, (_, k) => `<i class="nbback" style="--k:${N - k}"><b>${N - k} ago</b></i>`).join("")}<i class="nbfront" aria-hidden="true"><b>Now</b></i><i class="nbslip" aria-hidden="true"></i><i class="nbfloor" aria-hidden="true"></i></div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
-    const ng = $("#ng", stage), cells = $$("#ng button", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`;
-    // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them a stack of glass plates (nback-glass.css): in front the one with the nine lamps, "Now", behind it one for each step back
-    // (.nbback), "1 ago", "2 ago"; .nbfront: its rim, .nbslip: the blank sheet that leaves it at every step, .nbfloor: its reflection. Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green,
-    // a mistake red, at the moment the words say so too. At its end your best level. Below, the Match key
+    stage.innerHTML = `<div class="status" id="ne"><b>0 of ${T}</b> squares</div><div class="nbar"><i></i></div><div class="nbx"><i id="nc" hidden></i><div class="nbs" id="ng" data-n="${N}" aria-hidden="true">${NbObj.html(N)}</div><div class="gsay" id="ns"></div></div><div class="row"><button class="btn pri" id="nm" disabled>Match</button></div>`;
+    const ng = $("#ng", stage), nm = $("#nm", stage), ns = $("#ns", stage), cue = makeCue($("#nc", stage)); const ago = `${N} step${N > 1 ? "s" : ""} ago`, obj = NbObj.make(ng, N, ctx);
+    // .nbx (themes/lab/screens/nback.css): "1-BACK" and the line of words, under them the object (.nbs, nback-glass.js): it shows the square, keeps the last N turns, always blank, and acts out the answer.
+    // Under the name a row of small lamps (roundLamps), one for each square: a match you caught turns green, a mistake is a thin line, at the moment the words say so too. At its end your best level. Below, the Match key
     const lamps = roundLamps(stage, T), had = S().stats[statKey("nback", ctx.mode)];
     if (had && had.best != null) ctx.meta(`<span class="chip">Best <b>${Math.floor(had.best)}-back</b></span>`);
     const words = (t, cls = "") => { ns.innerHTML = t; ns.className = "gsay " + cls; };
@@ -10212,13 +10251,7 @@ G({
     function respond() {
       if (i < N || resp || i >= T) return; resp = true;
       const tgt = seq[i] === seq[i - N];
-      lamps.set(i, tgt); SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); NbPlate.show(ng, cells, seq[i], seq[i - N], N, 3000 - (performance.now() - t0), ctx, told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
-    }
-    // a square goes dark: one more turn lies behind you. A blank sheet lifts off the front plate and slides one place back, and every plate behind moves one place back with it (all alike and always blank: they show nothing about where the square was)
-    function nbStep() { if (!FX.ok()) return; const s = $(".nbslip", stage), o = { duration: 460, easing: "cubic-bezier(.45,0,.25,1)" }; if (!s || !s.offsetWidth) return;
-      const gone = `translateY(calc(-1*var(--stp))) scale(${1 - 2 * Math.min(9, 40 / N) / s.offsetWidth},.95)`; // where the first plate behind stands (--nar: nback.css)
-      FX.solo(s, [{ transform: "scale(1.015)", opacity: 0 }, { transform: "scale(1.015)", opacity: 0.74, offset: 0.12 }, { opacity: 0.74, offset: 0.66 }, { opacity: 0.45, offset: 0.9 }, { transform: gone, opacity: 0 }], o);
-      $$(".nbback", stage).forEach(b => FX.solo(b, [{ translate: "0 var(--stp)", scale: "1.05 1" }, { translate: "0 0", scale: "1 1" }], o));
+      lamps.set(i, tgt); SFX.p(tgt ? "nback.ok" : "nback.no"); if (!tgt) FX.shake(nm); obj.answer(seq[i], seq[i - N], 3000 - (performance.now() - t0), told); tgt ? words("Correct", "good") : words("No match there", "bad"); nm.classList.add(tgt ? "ok" : "no");
     }
     nm.onclick = respond;
     ctx.key(e => { if (e.code === "Space" || e.key === "f" || e.key === "F") { e.preventDefault(); respond(); } });
@@ -10230,12 +10263,13 @@ G({
     function trial() {
       score(); if (missedLast) lamps.set(i, false); else if (!resp) lamps.past(i); i++;
       if (i >= T) { const acc = Math.round(hits / Math.max(1, hits + miss + fa) * 100); const err = miss + fa, nx = err < 3 ? Math.min(8, N + 1) : err > 5 ? Math.max(1, N - 1) : N; LVL().nback = nx; ctx.done(N + acc / 101, `${hits} of ${hits + miss} matches, ${fa} false alarm${fa === 1 ? "" : "s"}. ` + (nx > N ? `Level up to ${nx}-back` : nx < N ? `Next round eases to ${nx}-back` : `Next round stays at ${nx}-back`)); return; }
-      NbPlate.clear(ng); t0 = performance.now(); resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
+      obj.clear(); t0 = performance.now(); resp = false; nm.classList.remove("ok", "no"); nm.disabled = i < N; // nothing to match until there is a square to compare with
       // a miss is only shown once its turn is over: the whole 3 seconds count, as in the research version (v178)
       if (missedLast) { const me = i; words("Missed a match", "bad"); SFX.p("nback.no"); ctx.t(() => { if (i === me && !resp) ask(); }, 1100); } else ask();
       stage.style.setProperty("--nbp", (i + 1) / T); $("#ne", stage).innerHTML = `<b>${i + 1} of ${T}</b> squares`; lamps.at(i);
-      cells.forEach((c, k) => c.classList.toggle("lit", k === seq[i])); FX.ring(cells[seq[i]], "var(--red)", 1.45, 760); SFX.p("nback.ping");
-      ctx.t(() => { cells.forEach(c => c.classList.remove("lit")); if (!NbPlate.on(ng)) nbStep(); }, 500);
+      // the new square stands at once and whole; everything that is older moves one place back, the same way every turn
+      obj.turn(i, seq[i], missedLast); SFX.p("nback.ping");
+      ctx.t(() => obj.dark(), 500);
       ctx.t(trial, 3000);
     }
     // the app went to the background: squares went by unseen, so this round starts over
@@ -10477,22 +10511,22 @@ G({
 function mathMethod(a, op, b) {
   const by = d => { // times d, from a multiplication that is easy to know; n is the other number
     const n = d === b ? a : b;
-    return { 2: `${n} + ${n}`, 3: `${n} × 2, then + ${n}`, 4: `Double ${n}, then again`, 5: `Half of ${n} × 10`, 6: `${n} × 5, then + ${n}`, 7: `${n} × 5, then + ${2 * n}`, 8: `Double ${n}, three times`, 9: `${n} × 10, then − ${n}`, 10: `${n}, then a zero`, 11: `${n} × 10, then + ${n}`, 12: `${n} × 10, then + ${2 * n}` }[d];
+    return { 2: `${n} + ${n}`, 3: `${n} × 2, then + ${n}`, 4: `Double ${n}, then again.`, 5: `Half of ${n} × 10`, 6: `${n} × 5, then + ${n}`, 7: `${n} × 5, then + ${2 * n}`, 8: `Double ${n}, three times.`, 9: `${n} × 10, then − ${n}`, 10: `${n}, then a zero`, 11: `${n} × 10, then + ${n}`, 12: `${n} × 10, then + ${2 * n}` }[d];
   };
   if (op === "×") return by([10, 2, 11, 5, 9, 4, 3, 12, 6, 8, 7].find(d => d === a || d === b));
   if (op === "÷") return `${b} × ? = ${a}`;
   const hi = Math.max(a, b), lo = Math.min(a, b), up = (10 - hi % 10) % 10;
   if (op === "+") {
-    if (a === b) return `Double ${a}`;
+    if (a === b) return `Double ${a}.`;
     if (lo > 10 && lo % 10) return `${hi} + ${lo - lo % 10}, then + ${lo % 10}`;
     if (up && lo > up) return `${hi} + ${up}, then + ${lo - up}`; // to the next ten first
-    return lo % 10 ? `Count on from ${hi}` : "Only the tens change";
+    return lo % 10 ? `Count on from ${hi}.` : "Only the tens change.";
   }
   if (a === b) return "The same number twice";
   if (b > 10 && b % 10) return `${a} − ${b - b % 10}, then − ${b % 10}`;
-  if (b % 10 === 0) return "Only the tens change";
+  if (b % 10 === 0) return "Only the tens change.";
   if (a % 10 && a % 10 < b) return `${a} − ${a % 10}, then − ${b - a % 10}`; // back to the ten first
-  return b < 4 ? `Count back from ${a}` : `${b} + ? = ${a}`;
+  return b < 4 ? `Count back from ${a}.` : `${b} + ? = ${a}`;
 }
 /* ---------- Quick Math ---------- */
 G({
@@ -11339,84 +11373,84 @@ const vbRefit = () => { if (vbFitRoot && vbFitRoot.isConnected && !vbFitRoot.que
 addEventListener("resize", vbRefit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(vbRefit);
 /* ---------- Word Logic (verbal reasoning) ---------- */
-// analogy: "a b c | answer | three distractors | the link, said of both pairs | what each distractor really is, in the same order, for the key you picked".
+// analogy: "a b c | answer | three distractors | the link, said of both pairs | what each distractor really is, in the same order, for the key you picked | the name of the link, true of both pairs, for the bar between them (at most 19 letters)".
 // odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates".
 // The sentences leave out the last period and take at most two lines on a phone (about 50 letters); a distractor's own reason fits a key: at most 21 letters
 const VB_SRC = {
   analogy: [
-    `hand glove foot|sock|hat ring toe|A glove is worn on a hand, a sock on a foot|Worn on the head/Worn on a finger/Part of a foot
-bird nest bee|hive|honey wasp flower|A bird lives in a nest, a bee in a hive|What bees make/Another insect/Where bees feed
-puppy dog kitten|cat|mouse cub milk|A puppy is a young dog, a kitten is a young cat|What cats chase/A young wild animal/A drink
-hot cold up|down|high warm sky|Hot and cold are opposites. So are up and down|Goes with low/Goes with cool/What is above us
-pen write knife|cut|fork sharp spoon|You write with a pen and cut with a knife|Sits beside a knife/How a knife is/Also cutlery
-cow milk hen|egg|farm barn feather|A cow gives milk, a hen gives eggs|Where hens live/A farm building/Grows on a hen
-day night summer|winter|spring sun hot|Day and night are opposites. So are summer and winter|The season before/Shines all year/How summer feels
-fish swim bird|fly|sing nest wing|A fish moves by swimming, a bird by flying|A sound, not a move/A bird’s home/What it flies with
-eye see ear|hear|sound nose head|You see with your eyes and hear with your ears|What ears pick up/For smelling/Where ears sit
-tree forest star|galaxy|sky moon night|Trees make up a forest, stars make up a galaxy|Where stars are seen/It orbits a planet/When stars show
-finger hand toe|foot|nail leg shoe|A finger is part of a hand, a toe is part of a foot|Part of a toe/Toes sit on the foot/Worn over the toes
-pilot plane captain|ship|sea harbor anchor|A pilot is in charge of a plane, a captain of a ship|Where a ship sails/Where ships dock/Holds a ship still
-wet dry full|empty|big glass water|Wet and dry are opposites. So are full and empty|About size/Something to fill/What fills a glass
-teacher school doctor|hospital|nurse medicine patient|A teacher works in a school, a doctor in a hospital|Also works there/What doctors give/Who a doctor treats
-bark dog meow|cat|mouse lion purr|A dog barks, a cat meows|It squeaks/It roars/Another cat sound
-car road train|track|station engine wheel|A car travels on a road, a train on a track|Where trains stop/What pulls the train/Part of the train
-apple fruit carrot|vegetable|orange rabbit soup|An apple is a fruit, a carrot is a vegetable|Another fruit/Likes to eat carrots/A dish
-window glass table|wood|chair leg kitchen|A window is made of glass, a table of wood|Also furniture/Part of a table/Where a table stands
-hungry eat tired|sleep|bed yawn work|When you are hungry you eat, when tired you sleep|Where you sleep/A sign you are tired/What makes you tired
-fire hot snow|cold|white winter melt|Fire feels hot, snow feels cold|How snow looks/When snow falls/What warm snow does
-painter brush writer|pen|book paper word|A painter works with a brush, a writer with a pen|What a writer makes/What a pen writes on/What gets written
-morning breakfast evening|dinner|lunch night moon|Morning is for breakfast, evening is for dinner|A midday meal/Comes after evening/Shines at night
-big large small|little|huge tall wide|Big means large, and small means little|Means very big/About height/About width
-fast quick happy|glad|sad funny smile|Fast means quick, and happy means glad|The opposite/Makes you laugh/What glad people do
-library books gallery|paintings|museum artist frame|A library holds books, a gallery holds paintings|Also shows art/Paints the pictures/Goes round a picture`,
-    `author novel composer|symphony|piano orchestra conductor|An author writes a novel, a composer a symphony|An instrument/Plays the symphony/Leads the orchestra
-thermometer temperature scale|weight|fish music height|A thermometer measures temperature, a scale weight|An animal with scales/Has another scale/Measured with a ruler
-caterpillar butterfly tadpole|frog|lizard pond fish|A caterpillar becomes a butterfly, a tadpole a frog|Never a tadpole/Where tadpoles swim/Begins as a fry
-oar boat pedal|bicycle|foot wheel car|Oars drive a boat, pedals drive a bicycle|Pushes the pedal/What pedals turn/Driven by an engine
-wolf pack fish|school|water fin ocean|Wolves live in a pack, fish swim in a school|Where fish live/Part of a fish/Where some fish live
-chapter book scene|play|actor stage curtain|A chapter is part of a book, a scene is part of a play|Performs the scene/Where scenes happen/Opens the show
-careless care fearless|fear|brave courage danger|Careless means without care, fearless without fear|Means fearless/The brave have it/What you may fear
-drought water famine|food|hunger rain crop|A drought is a lack of water, a famine a lack of food|What famine causes/Lacking in a drought/One source of food
-sculptor statue architect|building|city plan stone|A sculptor creates a statue, an architect a building|Many buildings/Only the first step/A building material
-mile distance hour|time|clock speed minute|A mile is a unit of distance, an hour is a unit of time|Shows the time/Distance per hour/A shorter unit
-stage actor canvas|painter|frame gallery color|An actor works on a stage, a painter on a canvas|Goes round the canvas/Where paintings hang/What goes on canvas
-seed tree egg|bird|nest shell yolk|A seed grows into a tree, an egg becomes a bird|Where eggs are laid/An egg’s outside/The yellow of an egg
-flock sheep herd|cattle|farmer grass barn|Sheep form a flock, cattle form a herd|Looks after a herd/What a herd eats/A shelter for a herd
-cup coffee vase|flowers|glass table shelf|A cup holds coffee, a vase holds flowers|A material for vases/Where a vase stands/Holds the vase itself
-whisper shout drizzle|downpour|rain cloud mist|Whispers grow to shouts, drizzles to downpours|What a drizzle is/Where rain comes from/Lighter than drizzle
-tired exhausted happy|ecstatic|content smiling sad|Exhausted means very tired, ecstatic means very happy|Milder than ecstatic/How happy looks/The opposite
-pharmacy medicine bakery|bread|baker oven flour|A pharmacy sells medicine, a bakery sells bread|Works at the bakery/Bakes the bread/An ingredient
-anchor ship root|plant|soil leaf branch|An anchor holds a ship in place, a root holds a plant|What roots grip/One part of a plant/Grows above ground
-judge court referee|match|whistle player rule|A judge oversees a court, a referee oversees a match|What a referee blows/Takes part in a match/What gets enforced
-petal flower page|book|paper ink word|A petal is part of a flower, a page is part of a book|The page’s material/Printed on a page/Part of a page
-hammer nail screwdriver|screw|glue wrench drill|A hammer drives in a nail, a screwdriver a screw|Holds without a tool/Another tool/Makes holes
-hour minute minute|second|clock time day|An hour is 60 minutes, a minute is 60 seconds|Shows the minutes/What minutes measure/Far longer
-mute speak blind|see|deaf look eye|Mute means unable to speak, blind unable to see|Unable to hear/Aiming the eyes/The part that sees
-novice expert apprentice|master|beginner teacher student|Novices become experts, apprentices masters|What an apprentice is/Teaches others/Also still learning`,
-    `ephemeral permanent candid|guarded|honest frank open|Ephemeral is not permanent, candid is not guarded|Close to candid/Means candid/Also means candid
-loquacious talkative frugal|thrifty|wasteful rich poor|Loquacious means talkative, frugal means thrifty|The opposite/Has much money/Has little money
-benevolent malevolent generous|stingy|kind wealthy giving|Benevolent is not malevolent, generous is not stingy|Close to generous/Rich, generous or not/Means generous
-prologue novel overture|opera|finale song curtain|A prologue opens a novel, an overture opens an opera|Closes the opera/Has no overture/Rises on the opera
-cartographer maps lexicographer|dictionaries|languages poems novels|A cartographer makes maps, a lexicographer dictionaries|Studied by linguists/Written by poets/Written by novelists
-insomnia sleep amnesia|memory|dream forget brain|Insomnia is a loss of sleep, amnesia is a loss of memory|Comes with sleep/What amnesiacs do/The organ affected
-arid desert humid|rainforest|ocean storm cloud|A desert is arid, a rainforest is humid|Water, not land/Weather, not a place/Floats in the sky
-germinate seed hatch|egg|wing nest feather|A seed germinates, an egg hatches|Used to fly/Where eggs hatch/Grows on a bird
-mason stone carpenter|wood|hammer house saw|A mason works with stone, a carpenter with wood|A carpenter’s tool/What gets built/Cuts the wood
-pseudonym name counterfeit|money|fake crime bank|A pseudonym is a false name, a counterfeit is fake money|Means counterfeit/What faking money is/Where money is kept
-abdicate throne resign|office|letter boss quit|You abdicate a throne and resign from an office|A way to resign/Gets the letter/Means resign
-glacier ice dune|sand|desert wind heat|A glacier is made of ice, a dune is made of sand|Where dunes form/Shapes the dune/Not a material
-herbivore plants carnivore|meat|teeth lion hunt|A herbivore eats plants, a carnivore eats meat|What it bites with/Is a carnivore/How it finds food
-telescope stars microscope|cells|lenses light science|Telescopes show us stars, microscopes show us cells|Parts of a microscope/Helps you see them/What it is used in
-oasis desert island|ocean|beach palm sand|An oasis is surrounded by desert, an island by ocean|The island’s edge/Grows on an island/Covers the beach
-pupil eye aperture|camera|tripod photo flash|A pupil lets light into an eye, an aperture into a camera|Holds a camera still/What a camera makes/Adds light
-verdict jury diagnosis|doctor|patient illness hospital|A jury gives a verdict, a doctor gives a diagnosis|Receives a diagnosis/What is diagnosed/Where doctors work
-cacophony sound stench|smell|nose garbage taste|A cacophony sounds nasty, a stench smells nasty|Picks up a stench/A source of a stench/Another sense
-nocturnal night diurnal|day|dawn sleep owl|Nocturnal means active by night, diurnal active by day|Only the start of day/Not a time of day/Active by night
-sapling tree fawn|deer|forest antler grass|A sapling is a young tree, a fawn is a young deer|Where deer live/Grows on a deer/What deer eat
-odometer distance chronometer|time|speed fuel watch|An odometer measures distance, a chronometer time|For a speedometer/For a fuel gauge/Also tells the time
-mutiny ship coup|government|army king vote|A mutiny seizes a ship, a coup seizes a government|Often leads the coup/Can lose his power/The peaceful way
-eulogy praise diatribe|criticism|speech funeral poem|A eulogy expresses praise, a diatribe criticism|A form it can take/Goes with a eulogy/Another form of text
-archipelago islands constellation|stars|sky galaxy orbit|Islands form an archipelago, stars form a constellation|Where it is seen/A huge star system/A path in space`,
+    `hand glove foot|sock|hat ring toe|A glove is worn on a hand, a sock on a foot|Worn on the head/Worn on a finger/Part of a foot|BODY AND CLOTHES
+bird nest bee|hive|honey wasp flower|A bird lives in a nest, a bee in a hive|What bees make/Another insect/Where bees feed|ANIMAL AND HOME
+puppy dog kitten|cat|mouse cub milk|A puppy is a young dog, a kitten is a young cat|What cats chase/A young wild animal/A drink|YOUNG AND GROWN
+hot cold up|down|high warm sky|Hot and cold are opposites. So are up and down|Goes with low/Goes with cool/What is above us|OPPOSITES
+pen write knife|cut|fork sharp spoon|You write with a pen and cut with a knife|Sits beside a knife/How a knife is/Also cutlery|TOOL AND JOB
+cow milk hen|egg|farm barn feather|A cow gives milk, a hen gives eggs|Where hens live/A farm building/Grows on a hen|ANIMAL AND PRODUCT
+day night summer|winter|spring sun hot|Day and night are opposites. So are summer and winter|The season before/Shines all year/How summer feels|OPPOSITES
+fish swim bird|fly|sing nest wing|A fish moves by swimming, a bird by flying|A sound, not a move/A bird’s home/What it flies with|ANIMAL AND MOTION
+eye see ear|hear|sound nose head|You see with your eyes and hear with your ears|What ears pick up/For smelling/Where ears sit|ORGAN AND SENSE
+tree forest star|galaxy|sky moon night|Trees make up a forest, stars make up a galaxy|Where stars are seen/It orbits a planet/When stars show|ONE AND MANY
+finger hand toe|foot|nail leg shoe|A finger is part of a hand, a toe is part of a foot|Part of a toe/Toes sit on the foot/Worn over the toes|PART AND WHOLE
+pilot plane captain|ship|sea harbor anchor|A pilot is in charge of a plane, a captain of a ship|Where a ship sails/Where ships dock/Holds a ship still|WHO IS IN CHARGE
+wet dry full|empty|big glass water|Wet and dry are opposites. So are full and empty|About size/Something to fill/What fills a glass|OPPOSITES
+teacher school doctor|hospital|nurse medicine patient|A teacher works in a school, a doctor in a hospital|Also works there/What doctors give/Who a doctor treats|WORKER AND PLACE
+bark dog meow|cat|mouse lion purr|A dog barks, a cat meows|It squeaks/It roars/Another cat sound|SOUND AND ANIMAL
+car road train|track|station engine wheel|A car travels on a road, a train on a track|Where trains stop/What pulls the train/Part of the train|VEHICLE AND PATH
+apple fruit carrot|vegetable|orange rabbit soup|An apple is a fruit, a carrot is a vegetable|Another fruit/Likes to eat carrots/A dish|EXAMPLE AND GROUP
+window glass table|wood|chair leg kitchen|A window is made of glass, a table of wood|Also furniture/Part of a table/Where a table stands|THING AND MATERIAL
+hungry eat tired|sleep|bed yawn work|When you are hungry you eat, when tired you sleep|Where you sleep/A sign you are tired/What makes you tired|FEELING AND ACTION
+fire hot snow|cold|white winter melt|Fire feels hot, snow feels cold|How snow looks/When snow falls/What warm snow does|HOW IT FEELS
+painter brush writer|pen|book paper word|A painter works with a brush, a writer with a pen|What a writer makes/What a pen writes on/What gets written|WORKER AND TOOL
+morning breakfast evening|dinner|lunch night moon|Morning is for breakfast, evening is for dinner|A midday meal/Comes after evening/Shines at night|TIME AND MEAL
+big large small|little|huge tall wide|Big means large, and small means little|Means very big/About height/About width|SAME MEANING
+fast quick happy|glad|sad funny smile|Fast means quick, and happy means glad|The opposite/Makes you laugh/What glad people do|SAME MEANING
+library books gallery|paintings|museum artist frame|A library holds books, a gallery holds paintings|Also shows art/Paints the pictures/Goes round a picture|PLACE AND CONTENTS`,
+    `author novel composer|symphony|piano orchestra conductor|An author writes a novel, a composer a symphony|An instrument/Plays the symphony/Leads the orchestra|MAKER AND WORK
+thermometer temperature scale|weight|fish music height|A thermometer measures temperature, a scale weight|An animal with scales/Has another scale/Measured with a ruler|TOOL AND MEASURE
+caterpillar butterfly tadpole|frog|lizard pond fish|A caterpillar becomes a butterfly, a tadpole a frog|Never a tadpole/Where tadpoles swim/Begins as a fry|YOUNG AND GROWN
+oar boat pedal|bicycle|foot wheel car|Oars drive a boat, pedals drive a bicycle|Pushes the pedal/What pedals turn/Driven by an engine|WHAT DRIVES WHAT
+wolf pack fish|school|water fin ocean|Wolves live in a pack, fish swim in a school|Where fish live/Part of a fish/Where some fish live|ANIMAL AND GROUP
+chapter book scene|play|actor stage curtain|A chapter is part of a book, a scene is part of a play|Performs the scene/Where scenes happen/Opens the show|PART AND WHOLE
+careless care fearless|fear|brave courage danger|Careless means without care, fearless without fear|Means fearless/The brave have it/What you may fear|WHAT IS MISSING
+drought water famine|food|hunger rain crop|A drought is a lack of water, a famine a lack of food|What famine causes/Lacking in a drought/One source of food|WHAT IS MISSING
+sculptor statue architect|building|city plan stone|A sculptor creates a statue, an architect a building|Many buildings/Only the first step/A building material|MAKER AND WORK
+mile distance hour|time|clock speed minute|A mile is a unit of distance, an hour is a unit of time|Shows the time/Distance per hour/A shorter unit|UNIT AND QUANTITY
+stage actor canvas|painter|frame gallery color|An actor works on a stage, a painter on a canvas|Goes round the canvas/Where paintings hang/What goes on canvas|SURFACE AND ARTIST
+seed tree egg|bird|nest shell yolk|A seed grows into a tree, an egg becomes a bird|Where eggs are laid/An egg’s outside/The yellow of an egg|BEFORE AND AFTER
+flock sheep herd|cattle|farmer grass barn|Sheep form a flock, cattle form a herd|Looks after a herd/What a herd eats/A shelter for a herd|GROUP AND ANIMAL
+cup coffee vase|flowers|glass table shelf|A cup holds coffee, a vase holds flowers|A material for vases/Where a vase stands/Holds the vase itself|HOLDER AND CONTENTS
+whisper shout drizzle|downpour|rain cloud mist|Whispers grow to shouts, drizzles to downpours|What a drizzle is/Where rain comes from/Lighter than drizzle|WEAK AND STRONG
+tired exhausted happy|ecstatic|content smiling sad|Exhausted means very tired, ecstatic means very happy|Milder than ecstatic/How happy looks/The opposite|MILD AND EXTREME
+pharmacy medicine bakery|bread|baker oven flour|A pharmacy sells medicine, a bakery sells bread|Works at the bakery/Bakes the bread/An ingredient|SHOP AND GOODS
+anchor ship root|plant|soil leaf branch|An anchor holds a ship in place, a root holds a plant|What roots grip/One part of a plant/Grows above ground|HOLDER AND HELD
+judge court referee|match|whistle player rule|A judge oversees a court, a referee oversees a match|What a referee blows/Takes part in a match/What gets enforced|WHO OVERSEES WHAT
+petal flower page|book|paper ink word|A petal is part of a flower, a page is part of a book|The page’s material/Printed on a page/Part of a page|PART AND WHOLE
+hammer nail screwdriver|screw|glue wrench drill|A hammer drives in a nail, a screwdriver a screw|Holds without a tool/Another tool/Makes holes|TOOL AND FASTENER
+hour minute minute|second|clock time day|An hour is 60 minutes, a minute is 60 seconds|Shows the minutes/What minutes measure/Far longer|BIG AND SMALL UNIT
+mute speak blind|see|deaf look eye|Mute means unable to speak, blind unable to see|Unable to hear/Aiming the eyes/The part that sees|CANNOT DO IT
+novice expert apprentice|master|beginner teacher student|Novices become experts, apprentices masters|What an apprentice is/Teaches others/Also still learning|NEW AND SKILLED`,
+    `ephemeral permanent candid|guarded|honest frank open|Ephemeral is not permanent, candid is not guarded|Close to candid/Means candid/Also means candid|OPPOSITES
+loquacious talkative frugal|thrifty|wasteful rich poor|Loquacious means talkative, frugal means thrifty|The opposite/Has much money/Has little money|SAME MEANING
+benevolent malevolent generous|stingy|kind wealthy giving|Benevolent is not malevolent, generous is not stingy|Close to generous/Rich, generous or not/Means generous|OPPOSITES
+prologue novel overture|opera|finale song curtain|A prologue opens a novel, an overture opens an opera|Closes the opera/Has no overture/Rises on the opera|OPENING AND WORK
+cartographer maps lexicographer|dictionaries|languages poems novels|A cartographer makes maps, a lexicographer dictionaries|Studied by linguists/Written by poets/Written by novelists|MAKER AND WORK
+insomnia sleep amnesia|memory|dream forget brain|Insomnia is a loss of sleep, amnesia is a loss of memory|Comes with sleep/What amnesiacs do/The organ affected|WHAT IS MISSING
+arid desert humid|rainforest|ocean storm cloud|A desert is arid, a rainforest is humid|Water, not land/Weather, not a place/Floats in the sky|CLIMATE AND PLACE
+germinate seed hatch|egg|wing nest feather|A seed germinates, an egg hatches|Used to fly/Where eggs hatch/Grows on a bird|HOW LIFE STARTS
+mason stone carpenter|wood|hammer house saw|A mason works with stone, a carpenter with wood|A carpenter’s tool/What gets built/Cuts the wood|WORKER AND MATERIAL
+pseudonym name counterfeit|money|fake crime bank|A pseudonym is a false name, a counterfeit is fake money|Means counterfeit/What faking money is/Where money is kept|FAKE AND REAL
+abdicate throne resign|office|letter boss quit|You abdicate a throne and resign from an office|A way to resign/Gets the letter/Means resign|GIVING IT UP
+glacier ice dune|sand|desert wind heat|A glacier is made of ice, a dune is made of sand|Where dunes form/Shapes the dune/Not a material|THING AND MATERIAL
+herbivore plants carnivore|meat|teeth lion hunt|A herbivore eats plants, a carnivore eats meat|What it bites with/Is a carnivore/How it finds food|EATER AND FOOD
+telescope stars microscope|cells|lenses light science|Telescopes show us stars, microscopes show us cells|Parts of a microscope/Helps you see them/What it is used in|WHAT IT SHOWS
+oasis desert island|ocean|beach palm sand|An oasis is surrounded by desert, an island by ocean|The island’s edge/Grows on an island/Covers the beach|WHAT SURROUNDS IT
+pupil eye aperture|camera|tripod photo flash|A pupil lets light into an eye, an aperture into a camera|Holds a camera still/What a camera makes/Adds light|WHERE LIGHT ENTERS
+verdict jury diagnosis|doctor|patient illness hospital|A jury gives a verdict, a doctor gives a diagnosis|Receives a diagnosis/What is diagnosed/Where doctors work|WHO GIVES IT
+cacophony sound stench|smell|nose garbage taste|A cacophony sounds nasty, a stench smells nasty|Picks up a stench/A source of a stench/Another sense|THE NASTY KIND
+nocturnal night diurnal|day|dawn sleep owl|Nocturnal means active by night, diurnal active by day|Only the start of day/Not a time of day/Active by night|WHEN IT IS ACTIVE
+sapling tree fawn|deer|forest antler grass|A sapling is a young tree, a fawn is a young deer|Where deer live/Grows on a deer/What deer eat|YOUNG AND GROWN
+odometer distance chronometer|time|speed fuel watch|An odometer measures distance, a chronometer time|For a speedometer/For a fuel gauge/Also tells the time|TOOL AND MEASURE
+mutiny ship coup|government|army king vote|A mutiny seizes a ship, a coup seizes a government|Often leads the coup/Can lose his power/The peaceful way|REVOLT AND TARGET
+eulogy praise diatribe|criticism|speech funeral poem|A eulogy expresses praise, a diatribe criticism|A form it can take/Goes with a eulogy/Another form of text|WHAT IT EXPRESSES
+archipelago islands constellation|stars|sky galaxy orbit|Islands form an archipelago, stars form a constellation|Where it is seen/A huge star system/A path in space|GROUP AND MEMBERS`,
   ],
   odd: [
     `apple banana cherry grape|carrot|Four are fruits. A carrot is a vegetable|Fruit
@@ -11470,12 +11504,11 @@ sonata concerto symphony fugue|sculpture|Four are pieces of music. A sculpture i
 };
 const wlSlide = k => `translateX(calc(var(--lk)*${50 * k}px)) scale(var(--lk)) rotateY(-180deg)`; // 0 = open, 1 = over both pins
 const WL_LINK = '<i class="wlk" aria-hidden="true"><i></i></i>';
-const wlHang = '<div class="wlsign"><span>Four share</span><b class="ask">?</b></div>' + '<i class="wlrail"></i>'.repeat(3) + ["1/1", "1/2", "2/1/3/3", "3/1", "3/2"].map(a => `<b class="wlhook" style="grid-area:${a}" aria-hidden="true"></b>`).join("");
 // the open link lies folded back on its own word. As a word lands beside it, it slides across like a bolt and drops on the pin: it never leaves its own lane, so it covers no word
-function wlLatch(vq, ok, t) {
+function wlLatch(vq, ok, t, name) {
   const link = vq.querySelector(".wlk.open"), arm = link.firstElementChild; link.classList.remove("open"); if (ok) link.parentNode.classList.add("won"); // both words green at once
   FX.a(arm, [{ transform: wlSlide(0), easing: "cubic-bezier(.4,0,.7,.8)" }, { transform: wlSlide(1.05), offset: .8 }, { transform: wlSlide(1) }], { duration: 230, delay: 70, fill: "backwards" });
-  const up = () => link.parentNode.classList.add(ok ? "up" : "tied"); if (FX.ok()) t(up, 270); else up(); // the two words are marked as one pair
+  const up = () => { link.parentNode.classList.add(ok ? "up" : "tied"); vq.classList.add("shut"); wlName(vq.querySelector(".wband"), name, ok, "scaleY(.3)"); }; if (FX.ok()) t(up, 270); else up(); // the plates clap together on the name
 }
 // a wrong word: its key keeps its place and turns red at once, while the word tries the socket: it comes up out of it, the link slides but stops short of the pin and falls back, and the word drops away.
 // It never leaves the socket's own column, so it covers no other answer. then() brings the right one
@@ -11493,51 +11526,43 @@ function wlTag(key) {
   const w = r.getBoundingClientRect().width, room = key.clientWidth - 16, size = parseFloat(getComputedStyle(t).fontSize);
   if (w > room) t.style.setProperty("font-size", Math.max(13, Math.floor(size * room / w * 2) / 2) + "px", "important");
 }
-const wlParts = vo => [[...vo.querySelectorAll("button")], [...vo.querySelectorAll(".wlhook")], [...vo.querySelectorAll(".wlrail")]];
-// a sign and its hook swing as one, about the rail
-function wlSway(key, hook, turns, o) {
-  const y = hook.offsetTop + 14;
-  for (const [el, up] of [[hook, 14], [key, y - key.offsetTop]]) { el.style.transformOrigin = `50% ${up}px`; FX.a(el, turns.map(r => ({ transform: `rotate(${r}deg)` })), { easing: "ease-in-out", ...o }); }
-}
-function wlDeal(vo) {
-  const [keys, hooks] = wlParts(vo);
-  keys.forEach((el, k) => { const o = { delay: 60 + k * 45, fill: "backwards" }; FX.a(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, ...o }); wlSway(el, hooks[k], [k % 2 ? -4 : 4, k % 2 ? 2 : -2, k % 2 ? -.8 : .8, 0], { duration: 520, ...o }); });
-}
-// what the four share, in as few words as the reason gives ("Four are fruits" = fruits), else the short tag; and the reason without what the sign already says
+const wlStrapLinks = [1, 2, 3, 4].map(k => ["l", "r"].map(s => `<i class="wsl ${s}" style="--at:${k}" aria-hidden="true"></i>`).join("")).join("");
+// what the four share, in as few words as the reason gives ("Four are fruits" = fruits), else the short tag; and the reason without what the bar already says
 const wlGroup = (why, tag) => { const m = why.match(/^Four are ([a-z]+( [a-z]+){0,2})\./); return m ? m[1] : tag; };
 const wlReason = why => { const m = why.match(/^Four [^.]*\. (.*)$/); return m && !/ (not|none|can)$/.test(m[1]) ? m[1] : why; };
-// group = the name for the sign. The last places are set at once, the way there is only motion
-function wlBlock(vo, oddKey, badKey, group) {
-  const [keys, hooks, rails] = wlParts(vo), sign = vo.querySelector(".wlsign"), four = keys.filter(k => k !== oddKey), h = keys[0].offsetHeight, w = keys[0].offsetWidth, gap = 7;
-  const y0 = sign.offsetTop + sign.offsetHeight + 1, end = y0 + 2 * h + 2 * gap + 2, shut = 300, left = keys[0].offsetLeft;
+// the bar with the name, as large as its room allows. from: where it comes from while it lands
+function wlName(box, name, ok, from, o) {
+  const bar = document.createElement("div"); bar.className = "wname" + (ok ? " won" : ""); bar.innerHTML = `<b>${name}</b>`; box.append(bar);
+  const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 28; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
+  FX.a(bar, [{ transform: from, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.3,.9,.4,1.15)", fill: "backwards", ...o });
+}
+// the bars come up one after the other, each pulled along by the one before
+function wlDeal(vo) {
+  [...vo.querySelectorAll("button,.wsl")].forEach(el => { const k = el.matches("button") ? +el.dataset.i : +el.style.getPropertyValue("--at") - .5; FX.a(el, [{ transform: `translateY(${14 + k * 9}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 20 + k * 40, fill: "backwards" }); });
+}
+// oddKey: the one that doesn't belong. badKey: the wrong one you pressed, or null. The last places are set at once, the way there is only motion
+function wlStrap(vo, oddKey, badKey, group) {
+  const keys = [...vo.querySelectorAll("button")], links = [...vo.querySelectorAll(".wsl")], four = keys.filter(k => k !== oddKey), h = keys[0].offsetHeight, H = vo.clientHeight, io = keys.indexOf(oddKey);
+  const sg = parseFloat(getComputedStyle(vo).getPropertyValue("--sg")), gap = 7, y0 = sg + 6, end = y0 + 4 * h + 3 * gap, wait = badKey ? 190 : 60;
   vo.classList.add("shut"); if (!badKey) vo.classList.add("won");
-  // the name comes on the sign; the sign grows down into a case behind the four
-  sign.innerHTML = `<b>${group}</b>`; FX.a(sign.firstElementChild, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 140, fill: "backwards" });
-  const box = document.createElement("div"); box.className = "wlcase"; box.style.cssText = `top:${sign.offsetTop}px;height:${end - sign.offsetTop}px`; vo.append(box);
-  FX.a(box, [{ transform: `scaleY(${sign.offsetHeight / (end - sign.offsetTop)})` }, { transform: "none" }], { duration: 230, delay: 60, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
+  // the links at the odd bar let go first; the others fold in behind the bars as these close up
+  links.forEach(l => { const near = Math.abs(+l.style.getPropertyValue("--at") - io - .5) < 1; l.style.opacity = 0; FX.a(l, [{ transform: "none", opacity: 1 }, { transform: near ? "scale(1,.5)" : "none", opacity: near ? 0 : 1, offset: .5 }, { transform: "scale(1,.4)", opacity: 0 }], { duration: near ? 140 : 260, delay: wait - 60, fill: "backwards" }); });
   four.forEach((key, k) => {
-    const x = (k % 2 ? keys[1].offsetLeft : left) - key.offsetLeft, y = y0 + (k > 1 ? h + gap : 0) - key.offsetTop, there = `translate(${x}px,${y}px)`;
-    key.style.transform = there; key.classList.add("in");
-    const go = [{ transform: "none", easing: "cubic-bezier(.45,0,.3,1)" }, { transform: `translate(${x}px,${y - 4}px)`, offset: .82 }, { transform: there }];
-    // your pick: out of the row with the odd one, then pulled back in
-    if (key === badKey) go.splice(1, 0, { transform: `translate(${x * .1}px,${y * .1 + 26}px) rotate(5deg) scale(1.03)`, offset: .3, easing: "cubic-bezier(.5,0,.2,1)" });
-    FX.a(key, go, { duration: shut + 60, delay: key === badKey ? 60 : 30, fill: "backwards" });
+    const y = y0 + k * (h + gap) - key.offsetTop; key.style.transform = `translateY(${y}px)`;
+    FX.a(key, [{ transform: "none" }, { transform: `translateY(${y}px)` }], { duration: 210, delay: wait + 30, easing: "cubic-bezier(.5,0,.25,1.12)", fill: "backwards" });
   });
-  // rails and hooks have done their work; only the hook that loses its plate stays a moment, if the case does not come over it
-  const io = keys.indexOf(oddKey), own = hooks[io], ownRail = rails[io < 2 ? 0 : io < 3 ? 1 : 2];
-  [...hooks, ...rails].forEach(el => { const late = io > 2 && (el === own || el === ownRail); el.style.opacity = 0; FX.a(el, [{ opacity: 1 }, { opacity: 0 }], { duration: late ? 160 : 90, delay: late ? 330 : 0, fill: "backwards" }); });
-  // the odd one: it swings out on its hook, jumps off it, falls and tips over once
-  const x = (vo.clientWidth - w) / 2 - oddKey.offsetLeft, y = end + Math.max(8, (vo.clientHeight - end - h) / 2) - oddKey.offsetTop, out = oddKey.offsetLeft + w / 2 < vo.clientWidth / 2 ? 1 : -1, tilt = -4 * out, pin = own.offsetTop + 14 - oddKey.offsetTop, at = (dy, r) => `translate(${x}px,${y + dy}px) rotate(${r}deg)`;
-  // a swing about the rail, written as a turn about the card's own middle, so that swing and fall are one motion
-  const sway = r => { const a = r * Math.PI / 180, arm = h / 2 - pin; return `translate(${-Math.sin(a) * arm}px,${(Math.cos(a) - 1) * arm}px) rotate(${r}deg)`; };
-  oddKey.classList.add("off"); oddKey.style.transform = at(0, tilt);
-  FX.a(oddKey, [{ transform: "translate(0px,0px) rotate(0deg)", easing: "ease-out" }, { transform: sway(9 * out), offset: .2, easing: "ease-in-out" }, { transform: sway(-15 * out), offset: .5, easing: "cubic-bezier(.4,0,.8,.7)" }, { transform: at(0, -9 * out), offset: .78, easing: "ease-out" }, { transform: at(-8, tilt * .5), offset: .89, easing: "ease-in" }, { transform: at(0, tilt) }], { duration: 620, fill: "backwards" });
-  if (io > 1) { own.style.transformOrigin = "50% 14px"; FX.a(own, [0, 9 * out, -15 * out, 12 * out, -6 * out].map((r, k) => ({ transform: `rotate(${r}deg)`, offset: [0, .22, .56, .8, 1][k], easing: "ease-in-out" })), { duration: 560 }); }
+  // your wrong pick: tugged at, but the links hold it
+  if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
+  const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translateY(${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
+  FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translateX(9%) rotate(4deg) scale(1.02)", offset: .5, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translate(4%,${y - 10}px) rotate(2deg) scale(.9)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
+  // a case behind the four, and the name on top of it
+  const box = document.createElement("div"); box.className = "wscase"; box.style.height = end + 5 + "px"; vo.append(box); FX.a(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: wait + 200, fill: "backwards" });
+  wlName(vo, group, !badKey, "translateY(-70%)", { delay: wait + 190 });
 }
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
-  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/") } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
+  return m === "analogy" ? { id, q: p[0].split(" "), ans: p[1], ds: p[2].split(" "), why: p[3], no: p[4].split("/"), name: p[5] } : { id, fit: p[0].split(" "), ans: p[1], why: p[2], tag: p[3] };
 }));
 G({
   id: "verbal", name: "Word Logic", cat: "verbal", dir: "hi",
@@ -11563,10 +11588,10 @@ G({
       cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
       opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
-      if (odd) vo.classList.remove("shut");
-      else { const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
-        vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><b class="eq">as</b><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
-      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("") + (odd ? wlHang : "");
+      if (odd) vo.classList.remove("shut", "won");
+      else { vq.classList.remove("shut"); const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
+        vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><div class="wband"><b class="eq">as</b></div><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
+      vo.innerHTML = opts.map((w, i) => `<button data-i="${i}"><span class="k">${i + 1}</span><span class="vw">${w}</span></button>`).join("") + (odd ? wlStrapLinks : "");
       vbFitRoot = stage; vbFit(stage);
       SFX.p("verbal.deal", qi);
       if (vq) $$(".vp", vq).forEach((el, k) => FX.a(el, [{ transform: "translateY(10px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
@@ -11582,9 +11607,9 @@ G({
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
         SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
-      if (odd) wlBlock(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
+      if (odd) wlStrap(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t); };
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, cur.name); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
@@ -11712,6 +11737,8 @@ const TURN_FIT = .92;
 const TURN_WAIT = 80, TURN_MS = 520; // ms after a miss: the one slow turn; meanwhile the shape you picked goes to the table
 // the turntable's ring: a tick every 5 degrees, longer at 15 and 90. It turns with the shape; the white pointer on top stays
 const TURN_RING = [[90, 5.4, "a"], [15, 4, "b"], [5, 2.4, "c"]].map(([st, len, cls], j, all) => `<path class="tk ${cls}" d="${Array.from({ length: 360 / st }, (_, i) => i * st).filter(d => !all.slice(0, j).some(([s]) => d % s === 0)).map(d => { const t = d * Math.PI / 180, S = Math.sin(t), C = -Math.cos(t); return `M${(58 * S).toFixed(2)} ${(58 * C).toFixed(2)}L${((58 - len) * S).toFixed(2)} ${((58 - len) * C).toFixed(2)}`; }).join("")}"/>`).join("");
+// how much larger than drawn a shape may get on its key: on a low phone until the key is full
+const rotMost = () => innerHeight <= 740 && innerWidth < 700 ? 1.8 : 1.36;
 const turntable = shape => `<div class="rtab"><div class="rturn"><svg class="rring" viewBox="-60 -60 120 120" aria-hidden="true">${TURN_RING}</svg>${shape}</div><svg class="rptr" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="arc" r="55.500" pathLength="360" stroke-dasharray="0 360" transform="rotate(-90)"/><path class="ptr" d="M-4.500-60.500H4.500L0-51.500Z"/></svg></div>`;
 G({
   id: "rotate", name: "Rotation", cat: "spatial", dir: "hi",
@@ -11742,7 +11769,7 @@ G({
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       // the four shapes are as large as their keys allow, all by the same amount, so the size tells nothing
       const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - 10) / (h * u)); });
-      ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(1.36, ...room)).toFixed(3) : 1);
+      ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(rotMost(), ...room)).toFixed(3) : 1);
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
       $$(".spin", ro).forEach((el, i) => { const a = cur.opts[i].a; FX.a(el, [{ transform: `rotate(${a - 80}deg) scale(.6)`, opacity: 0 }, { transform: `rotate(${a}deg)`, opacity: 1 }], { duration: 380, delay: i * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
@@ -11750,7 +11777,7 @@ G({
     // show the answer: the target turns into the right option's angle, with the angle named; a wrong pick is labelled
     function reveal(i, ok) {
       const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, table = $(".rturn", rg), arc = $(".arc", rg), good = ro.children[cur.ans];
-      const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `${ok ? "Turned" : "It was turned"} ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
+      const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `${ok ? "Turned" : "It was turned"} ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}${ok ? "" : "."}`); deg.classList.add("rdeg"); rg.appendChild(deg);
       const dur = ok ? 280 : TURN_MS, wait = ok ? 0 : TURN_WAIT;
       $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on"); if (ok) arc.classList.add("won");
@@ -11766,7 +11793,7 @@ G({
     // under a name plate a shape is drawn as large as the rest of its key allows. cs at angle a is how it stands there in the end
     function grow(b, cs, a) {
       const sp = $(".spin", b), px = Math.min(sp.offsetWidth, sp.offsetHeight) / 120 * polyScale(cs) * .92, [w, h] = polyHalf(cs, a);
-      b.style.setProperty("--rk", Math.max(1, Math.min(1.36, (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
+      b.style.setProperty("--rk", Math.max(1, Math.min(rotMost(), (b.clientHeight / 2 - 19) / (h * px), (b.clientWidth / 2 - 12) / (w * px))).toFixed(3));
     }
     // the run's lamps count out loud: when the shape has landed they light one by one, the new one last. The fifth stays lit until the next question, then the row starts again
     function runTick() {
@@ -11932,7 +11959,7 @@ function makeFold(level) {
     for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", marks: [ids[a], ids[b]], why: foldOpp(CG_NAME[ids[a]], CG_NAME[ids[b]]) };
     const R2 = CUBE_ROTS.find(Q => AX.every((ax, k) => model.find(f => CV.k(Q(f.n)) === ax).g.id === ids[k]));
     const shows = Q => AX.every(ax => ids.includes(model.find(f => CV.k(Q(f.n)) === ax).g.id));
-    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: "A mirror image of these three sides." };
+    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: "A mirror image of these three sides" };
     const k = AX.findIndex((ax, k) => faceKey(model.find(f => CV.k(R2(f.n)) === ax), R2) !== faceKey(vis[k], R));
     return { cls: "turn", marks: [ids[Math.max(0, k)]], view: R2, why: `The ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
   }
@@ -11971,7 +11998,7 @@ G({
     // the three sides of the cube you can see once it is turned by R
     const shownAt = ["0,1,0", "0,0,1", "1,0,0"], shown = (model, R) => model.map((f, k) => shownAt.includes(CV.k(R(f.n))) ? k : -1);
     // a right answer: where its signs ended up, two where they fit, read off the cube itself
-    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); const l = on("0,0,1"); return [`${t} on top, ${l} on the left.`, `${t} on top, ${l} left.`, `${t} on top.`].find(s => s.length <= FOLD_LINE).replace(/^./, c => c.toUpperCase()); };
+    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); const l = on("0,0,1"); return [`${t} on top, ${l} on the left`, `${t} on top, ${l} left`, `${t} on top`].find(s => s.length <= FOLD_LINE).replace(/^./, c => c.toUpperCase()); };
     // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
     function showWhy(c0, o) {
       const at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));
@@ -16926,10 +16953,13 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 var(--pad-lo),0 3px 0 var(--pad-foot)!important}
 /* lit: the same stones in green, the star white; the light on the stones around it: themes/lab/screens/lamp-light.css */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:not(.bad){background:radial-gradient(circle closest-side,rgba(240,255,232,.75),transparent),var(--pad-lit) center/100% 100% no-repeat!important;box-shadow:0 5px 0 #2F7A22,0 0 0 3px #DDFBCF!important}
-/* wrong: the tile you tapped is red with a cross. In the replay the order is written in white where the star was; the green light fades but does not go out */
+/* wrong: the tile you tapped is red with a cross. In the replay the order is told in cream, with a dark number: green is only for what you earned. A shown square stays a duller cream, so the whole order can be read */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.bad{background:#C33A33!important;color:#fff!important;box-shadow:inset 0 0 0 2px #FFC9C4,0 4px 0 #6E1B17!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:has(.eno):not(.lit,.bad){background:#2C6A22!important;color:#fff!important;box-shadow:inset 0 2px 0 #6FB45A,inset 0 0 0 2px #4C8F3A,0 6px 0 #17400F,0 7px 0 var(--pad-foot)!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:has(.eno){background:#3C9A28!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:has(.eno):not(.lit,.bad){background:#D8CCB3!important;color:#1F2A36!important;box-shadow:inset 0 2px 0 #F6EFDF,0 6px 0 #7D735F,0 7px 0 var(--pad-foot)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:has(.eno){background:#FFFBF0!important;color:#1F2A36!important;box-shadow:0 5px 0 #A3967C,0 0 0 3px #FFF!important}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage .cue.again~.pgrid{--lrgb:255,240,205}
+/* the number of a shown square: dark on cream */
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage .pgrid.pgrid .eno{color:#1F2A36!important;text-shadow:none!important}
 /* phones: the tiles hang in the dark room every memory game shares (dark-room.css). Wider screens: the same painted slab as the other stages */
 @media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les))>.pgrid{padding:28px 12px 16px!important;gap:10px!important;background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important;border-radius:var(--r)!important}}
 /* wider screens: the small lamps that count the pattern (phones have beads: play-answers.css) */
@@ -16965,10 +16995,19 @@ html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladde
 html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tside{stroke:#5B4020}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tbody{stroke:#C99C5C}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tshine{stroke:#F0D7A2}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tband{stroke:#5B4020}
 html[data-skin="greek"][data-scr="game"]:not(#x){--nbsh:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2752.5%27%20r%3D%2746.5%27%20fill%3D%27%232B1B08%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2746.500%27%20fill%3D%27%232B1B08%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2744.500%27%20fill%3D%27%23BC8936%27/%3E%3Cpath%20d%3D%27M5.500%2049a44.500%2044.500%200%200%201%2089%200a44.500%2041%200%200%200-89%200Z%27%20fill%3D%27%23F2CC7E%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2736%27%20fill%3D%27%232B1B08%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2734%27%20fill%3D%27%237B5620%27/%3E%3Cpath%20d%3D%27M16%2049a34%2034%200%200%200%2068%200a35%2026%200%200%201-68%200Z%27%20fill%3D%27%23BC8936%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2710.500%27%20fill%3D%27%232B1B08%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749.500%27%20r%3D%278.500%27%20fill%3D%27%23F2CC7E%27/%3E%3Cg%20fill%3D%27%232B1B08%27%3E%3Ccircle%20cx%3D%2788.8%27%20cy%3D%2765.1%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2766.1%27%20cy%3D%2787.8%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2733.9%27%20cy%3D%2787.8%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2711.2%27%20cy%3D%2765.1%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2711.2%27%20cy%3D%2732.9%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2733.9%27%20cy%3D%2710.2%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2766.1%27%20cy%3D%2710.2%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2788.8%27%20cy%3D%2732.9%27%20r%3D%271.9%27/%3E%3C/g%3E%3C/svg%3E");--nbshlit:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2752.5%27%20r%3D%2746.5%27%20fill%3D%27%232F7A22%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2746.5%27%20fill%3D%27%238FE46B%27/%3E%3Cpath%20d%3D%27M3.5%2049a46.5%2046.5%200%200%201%2093%200a46.5%2044%200%200%200-93%200Z%27%20fill%3D%27%23E4FFD6%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2737%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750.5%27%20r%3D%2735.5%27%20fill%3D%27%23C9F9B0%27/%3E%3Cpath%20d%3D%27M15%2053a35.5%2035.5%200%200%200%2070%200a37%2030%200%200%201-70%200Z%27%20fill%3D%27%23E9FFDD%27/%3E%3Cpath%20d%3D%27M19%2034a35.5%2035.5%200%200%201%2062%200a40%2030%200%200%200-62%200Z%27%20fill%3D%27%238CDB6A%27/%3E%3Cpath%20d%3D%27M48.3%2040.1L50.0%2021.0L51.7%2040.1ZM52.2%2040.2L58.9%2028.6L55.3%2041.5ZM55.8%2041.8L70.5%2029.5L58.2%2044.2ZM58.5%2044.7L71.4%2041.1L59.8%2047.8ZM59.9%2048.3L79.0%2050.0L59.9%2051.7ZM59.8%2052.2L71.4%2058.9L58.5%2055.3ZM58.2%2055.8L70.5%2070.5L55.8%2058.2ZM55.3%2058.5L58.9%2071.4L52.2%2059.8ZM51.7%2059.9L50.0%2079.0L48.3%2059.9ZM47.8%2059.8L41.1%2071.4L44.7%2058.5ZM44.2%2058.2L29.5%2070.5L41.8%2055.8ZM41.5%2055.3L28.6%2058.9L40.2%2052.2ZM40.1%2051.7L21.0%2050.0L40.1%2048.3ZM40.2%2047.8L28.6%2041.1L41.5%2044.7ZM41.8%2044.2L29.5%2029.5L44.2%2041.8ZM44.7%2041.5L41.1%2028.6L47.8%2040.2Z%27%20fill%3D%27%233E9A28%27%20transform%3D%27translate%280%202%29%27/%3E%3Cpath%20d%3D%27M48.3%2040.1L50.0%2021.0L51.7%2040.1ZM52.2%2040.2L58.9%2028.6L55.3%2041.5ZM55.8%2041.8L70.5%2029.5L58.2%2044.2ZM58.5%2044.7L71.4%2041.1L59.8%2047.8ZM59.9%2048.3L79.0%2050.0L59.9%2051.7ZM59.8%2052.2L71.4%2058.9L58.5%2055.3ZM58.2%2055.8L70.5%2070.5L55.8%2058.2ZM55.3%2058.5L58.9%2071.4L52.2%2059.8ZM51.7%2059.9L50.0%2079.0L48.3%2059.9ZM47.8%2059.8L41.1%2071.4L44.7%2058.5ZM44.2%2058.2L29.5%2070.5L41.8%2055.8ZM41.5%2055.3L28.6%2058.9L40.2%2052.2ZM40.1%2051.7L21.0%2050.0L40.1%2048.3ZM40.2%2047.8L28.6%2041.1L41.5%2044.7ZM41.8%2044.2L29.5%2029.5L44.2%2041.8ZM44.7%2041.5L41.1%2028.6L47.8%2040.2Z%27%20fill%3D%27%23FFFFFF%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2752%27%20r%3D%278.5%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%278.5%27%20fill%3D%27%23FFFFFF%27/%3E%3Ccircle%20cx%3D%2758.2%27%20cy%3D%278.0%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2773.2%27%20cy%3D%2714.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2784.8%27%20cy%3D%2725.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2791.0%27%20cy%3D%2740.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2791.0%27%20cy%3D%2757.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2784.8%27%20cy%3D%2772.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2773.2%27%20cy%3D%2783.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2758.2%27%20cy%3D%2790.0%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2741.8%27%20cy%3D%2790.0%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2726.8%27%20cy%3D%2783.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2715.2%27%20cy%3D%2772.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%279.0%27%20cy%3D%2757.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%279.0%27%20cy%3D%2740.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2715.2%27%20cy%3D%2725.8%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2726.8%27%20cy%3D%2714.2%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3Ccircle%20cx%3D%2741.8%27%20cy%3D%278.0%27%20r%3D%271.7%27%20fill%3D%27%233E9A28%27/%3E%3C/svg%3E");--nbrim:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2752.5%27%20r%3D%2746.5%27%20fill%3D%27%23160D04%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2746.500%27%20fill%3D%27%23160D04%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2744.500%27%20fill%3D%27%23805C26%27/%3E%3Cpath%20d%3D%27M5.500%2049a44.500%2044.500%200%200%201%2089%200a44.500%2041%200%200%200-89%200Z%27%20fill%3D%27%23B08945%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2736%27%20fill%3D%27%23160D04%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749%27%20r%3D%2734%27%20fill%3D%27%23503712%27/%3E%3Cpath%20d%3D%27M16%2049a34%2034%200%200%200%2068%200a35%2026%200%200%201-68%200Z%27%20fill%3D%27%23805C26%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2710.500%27%20fill%3D%27%23160D04%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2749.500%27%20r%3D%278.500%27%20fill%3D%27%23B08945%27/%3E%3Cg%20fill%3D%27%23160D04%27%3E%3Ccircle%20cx%3D%2788.8%27%20cy%3D%2765.1%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2766.1%27%20cy%3D%2787.8%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2733.9%27%20cy%3D%2787.8%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2711.2%27%20cy%3D%2765.1%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2711.2%27%20cy%3D%2732.9%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2733.9%27%20cy%3D%2710.2%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2766.1%27%20cy%3D%2710.2%27%20r%3D%271.9%27/%3E%3Ccircle%20cx%3D%2788.8%27%20cy%3D%2732.9%27%20r%3D%271.9%27/%3E%3C/g%3E%3C/svg%3E")}
 html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x){--nbsh:var(--nbrim)}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.nbx .pgrid button:not(.lit,.bad){background:var(--nbsh) 50%/contain no-repeat!important;box-shadow:none!important}
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.nbx .pgrid button.lit:not(.bad){background:var(--nbshlit) 50%/contain no-repeat,radial-gradient(circle closest-side,#A4F07F 70%,rgba(126,217,87,.34) 100%)!important;box-shadow:0 0 0 2px #C9F9B0!important}
+/* the plates are dark slabs with a terracotta edge, the farthest with a pale one; the shields hang in the dark until they are lit */
+html[data-skin="greek"]{--ngp:linear-gradient(#2A2B33,#1B1C21);--nge:var(--terra,#CB6C3E);--ngt:#F1E4CB;--ngb:#7E3D1F;--ngr:8px;--gok:radial-gradient(#4FAE38,#2C7A22);--gedge:#7ED957}
+html[data-skin="greek"][data-scr="game"]:not(#x) .nbg i{--ngcr:50%;box-shadow:none;background:var(--nbrim) 50%/contain no-repeat;place-self:center;width:min((100cqw - 18px)/3,(100cqh - 18px)/3);aspect-ratio:1}html[data-skin="greek"] .nbg{container-type:size}html[data-skin="greek"] .nbp>b{font-size:18px}
+html[data-skin="greek"][data-scr="game"]:not(#x) .fly .nbg i:not(.old){background:none}
+html[data-skin="greek"][data-scr="game"]:not(#x) .live i.lit{background:var(--nbshlit) 50%/contain no-repeat,radial-gradient(circle closest-side,#A4F07F 70%,rgba(126,217,87,.34) 100%);box-shadow:0 0 0 3px #C9F9B0,0 0 34px 8px rgba(126,217,87,.6)}
+html[data-skin="greek"][data-scr="game"]:not(#x) .fly .nbg i.old{background:radial-gradient(#FFFDF4,#E9DDC4);box-shadow:inset 0 0 0 4px #C9984F}
+html[data-skin="greek"][data-scr="game"]:not(#x) .live i.now{background:#B3131C;box-shadow:inset 0 0 0 4px #FFC9C4}
+html[data-skin="greek"][data-scr="game"]:not(#x) .live i.ok{background:var(--gok);box-shadow:inset 0 0 0 5px #A8EE8A,0 0 34px 8px rgba(126,217,87,.5)}
+html[data-skin="greek"][data-scr="game"] .met .front{background:linear-gradient(#24451D,#17290F)}
 /* the key while it can't be used */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
+/* the name stands clear of the meander band */
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage>.nbx{--pt:9px}}
 html[data-skin="greek"] .sd{--gt-sm:#FFF;--gt-shut:#DFA780;--gt-shutink:#17181C;--gt-rim:rgba(74,33,16,.55);--gt:linear-gradient(#34353D,#25262C);--gt-hi:#6A6B76;--gt-lo:#0C0D10;--gt-ink:#F6BE97;--gt-same:linear-gradient(#C4683C,#A9532B);--gt-cut:#FFF}
 html[data-skin="greek"][data-theme="dark"] .sd{--gt-sm:#1B1C21;--gt-shut:#4B2616;--gt-shutink:#FBE9DB;--gt-rim:#120803;--gt:linear-gradient(#B25C33,#9E4C26);--gt-hi:#DB9068;--gt-lo:#4A2110;--gt-ink:#FFF;--gt-same:linear-gradient(#F0D9C6,#E2BFA4);--gt-cut:#000}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c{font-size:clamp(17px,8.2cqw,36px)!important;font-variant-numeric:lining-nums;line-height:1;isolation:isolate}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c>b{position:relative}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.given:not(.sel,.same)>b{text-shadow:0 1.5px 0 var(--gt-cut)}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c:is(.user,.wrong):not(.sel)::before{content:"";position:absolute;z-index:-1;inset:2.5px 2.5px 4.5px;border-radius:6px;background:var(--gt);box-shadow:inset 0 1.5px 0 var(--gt-hi),0 2px 0 var(--gt-lo)}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.user:not(.sel,.wrong){color:var(--gt-ink)!important}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.user:not(.sel)>b{top:-1px}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.wrong:not(.sel){background:var(--board)!important;color:#FFF!important}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.wrong:not(.sel)::before{background:linear-gradient(#C8252E,#A9121B);box-shadow:inset 0 1.5px 0 #EE7F84,0 2px 0 #6E0A10}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.wrong{font-weight:800!important}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.wrong.sel{color:#FFF!important;background:#B3131C!important;box-shadow:0 0 0 2px #B3131C!important;border-radius:6px}
 /* the same number: one mark for given and yours */html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.same.same:not(.wrong){background:var(--gt-bg,var(--board))!important;color:var(--gt-sm)!important}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.same.same.peer{--gt-bg:var(--peer)}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.same.same.flat{--gt-bg:var(--gt-shut)}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c.same.same>b{text-shadow:none;top:0}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.sd .c:is(.same,.clash)::before{content:"";position:absolute;z-index:-1;inset:2.5px;border-radius:6px;background:var(--gt-same);box-shadow:none}
@@ -17066,8 +17105,6 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-for
 /* these digits stand higher on their line than Lab's */
 html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
 @media (max-height:620px){html[data-skin="greek"] .slk-face u{font-size:.9em}}
-/* until you type, Check is a bronze key all the same */
-html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .slk-form:has(input:placeholder-shown) .btn.pri{transform:none!important;background:linear-gradient(#6E4C1E,#5B3E17)!important;box-shadow:inset 0 2px 0 #A67C42,0 3px 0 #2B1D0A!important;color:#F6E2B6!important}
 @media (max-width:699px){
 html[data-skin="greek"][data-scr="game"]:not(#x) .stage{--ty-bg:var(--glaze);--ty-rim:var(--terra);--ty-lo:var(--terra-lo);--ty-in:8px;--ty-foot:10px}
 /* the body: from behind the display down to a little below the last key */html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.fopts,.opts,.kpad,.sch,.inkbtns,.cpad,.vopts,.ubox,.sd,.mbox~.kform)){position:relative;isolation:isolate}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.fopts,.opts,.kpad,.sch,.inkbtns,.cpad,.vopts,.ubox,.sd,.mbox~.kform))::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:150px;bottom:calc(-1*var(--ty-foot));border-radius:0 0 var(--r) var(--r);background:var(--ty-bg);box-shadow:inset 0 0 0 2px var(--ty-rim),0 4px 0 var(--ty-lo)}
@@ -19762,13 +19799,11 @@ html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:not(.ok,.
 /* what you typed: struck through on the roller, then beside the answer, still large enough to compare */
 .slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);box-shadow:0 0 0 2.5px var(--rf)}
 .slk-face .was{position:absolute;right:14px;top:50%;margin-top:calc(var(--hop)*-1 - .6px);font:700 calc(var(--hop)*1.6 + 1px)/1.2 var(--f-body);font-variant-numeric:tabular-nums;color:var(--bad);text-decoration:line-through 2.5px}
-/* the keys are let into the body; Check is the red one once there is something to check */
+/* the keys are let into the body; Check is quiet while the roller is empty (materials.css) and the red one as soon as a number stands there */
 .stage .slk-form.slk-form{margin:12px 0 0;width:100%;gap:11px;--off-sh:inset 0 0 0 1px #4E4E59;--muted:#A9A9B5;--rest-bg:linear-gradient(#0E0E11,#131317);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #08080A,0 1px 0 rgba(255,255,255,.17);--rest-ink:#A9A9B5}
 .stage .slk-form .kpad.kpad.kpad{width:100%;gap:11px 8px}
 .stage .slk-form .row{display:grid;grid-template-columns:1.9fr 1fr;gap:8px;width:100%}.stage .slk-form .row .btn{width:100%}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .slk-form:not(:has(input:placeholder-shown)) .btn.pri{--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
-/* until you type, Check is a key all the same: dark steel, a face you can see */
-html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .slk-form:has(input:placeholder-shown) .btn.pri{transform:none!important;background:linear-gradient(#43434D,#34343D)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.24),0 3px 0 #0A0A0C,0 4px 0 #000!important;color:#FFF!important}
 /* once it is answered there is nothing to check: the key stays down in the lock with its word gone dim, and the lock alone says how it went */html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .slock:is(.shut,.open) .slk-form .btn.pri{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:color-mix(in srgb,var(--rest-ink) 76%,#111)!important;text-shadow:none!important;transform:translateY(2px)!important}
 html:not([data-skin="greek"]) .stage .slk-form{--k-side:#9A9AA6;--k-foot:#5E5E69;--k-cast:rgba(0,0,0,.55);--tool-bg:linear-gradient(#62626D,#4B4B56);--t-hi:rgba(255,255,255,.32);--t-lip:#41414B;--t-side:#2C2C34;--t-foot:#000}html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .slk-form .fn:where(.kpad .fn):not(.zz):not(:disabled):not(#y):not(#z),html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .slk-form .btn:where(.btn:not(.pri)):not(.zz):not(:disabled):not(#y):not(#z){color:#FFF!important}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage .slk-form.slk-form{--muted:#D3D3DB;--off-sh:inset 0 0 0 1px #777783}
@@ -20224,12 +20259,12 @@ html[data-scr="game"] .stage .mbox>.say.told>span{font:800 min(28px,(min(100vw,5
 html[data-skin="greek"] .ansl>.aslot.shown{padding-left:64px}
 .aslot.shown{gap:.26em;--qm-no:#C4161E}.qmine{flex:none;position:relative;font-size:.5em;text-decoration:none;color:var(--qm-no)}.aslot:has(.qmine) .mans{font-size:.92em}
 .qmine::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.08em;margin-top:-.04em;border-radius:.04em;background:var(--qm-no);transform:rotate(-14deg);box-shadow:0 0 0 .035em var(--ring,var(--wx-lo))}html[data-skin="greek"] .aslot.shown{--qm-no:#8E1B12}html[data-skin="greek"][data-theme="dark"] .aslot.shown{--qm-no:#6E0F08}
-/* told, not earned: the ring stands in red for as long as only your wrong number is on it; when the right one has rolled in the frame goes quiet, in graphite. No green (both looks) */
+/* told, not earned: the ring stands in red for as long as only your wrong number is on it; as the right one rolls in, it turns into the green outline of a shown answer (both looks) */
 html[data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .mbox .ansl>.aslot.shown.shown{box-shadow:none}
-.mbox .ansl>.aslot.shown::before,.mbox .ansl>.aslot.shown::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;border:5px solid var(--qm-fr,#3A3A44)}
-.mbox .ansl>.aslot.shown::after{border-color:var(--qm-no);opacity:0}html[data-skin="greek"] .mbox .ansl>.aslot.shown{--qm-fr:#5B4020}
+.mbox .ansl>.aslot.shown::before,.mbox .ansl>.aslot.shown::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;border:5px solid var(--qm-fr,#1FA465)}
+.mbox .ansl>.aslot.shown::after{border-color:var(--qm-no);opacity:0}html[data-skin="greek"] .mbox .ansl>.aslot.shown{--qm-fr:#2F7A22}
 @media (prefers-reduced-motion:no-preference){.mbox .ansl>.aslot.shown::after{animation:qm-told .46s linear}}
-@keyframes qm-told{0%,74%{opacity:1}100%{opacity:0}}
+@keyframes qm-told{0%,50%{opacity:1}56%,100%{opacity:0}}
 html:not([data-skin="greek"]) .qbox.mbox>.ansl>.aslot .mans{color:#17171B!important}
 /* no empty band over it: the words stand right on the drum */
 @media (max-width:699px) and (min-height:741px){html:not([data-skin="greek"]) .qbox.mbox.mbox{--voice:52px;padding-bottom:20px}}
@@ -20383,10 +20418,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.vo
 html[data-theme="dark"] .stage>.vopts:not(.odd) .vw::before{--plug:#0A0A0C;box-shadow:inset 0 3px 3px #000,0 1.5px 0 rgba(255,255,255,.22)}
 html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 13px}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.vopts.vopts:not(.odd)>button{padding:0 36px}.stage>.vopts:not(.odd)>button>.k{left:auto!important;right:12px}}
-/* right: the closed pair rises as one, its walls longer, the pins green */.vq .vp>.w,.vq .vp>.wlk{transition:transform .2s .13s cubic-bezier(.3,1.5,.5,1)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .vp.up>.w,html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .vp.up>.wlk{transform:translateY(var(--rise,-6px))}
-html:not([data-skin="greek"]) .ttray .vp.up{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 13px 0 #0A0A0C,0 19px 12px rgba(23,23,40,.45);--ok-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 13px 0 #0A5230,0 19px 12px rgba(23,23,40,.45)}
-html[data-theme="dark"]:not([data-skin="greek"]) .ttray .vp.up{--type-sh:inset 0 1px 0 #FFF,0 13px 0 #8E8E9A,0 19px 12px rgba(0,0,0,.6)}
-html[data-skin="greek"] .ttray .vp.up{--type-sh:inset 0 2px 0 #FFFDF8,0 12px 0 #A99F8A;--ok-sh:inset 0 2px 0 #62B64F,0 12px 0 #1D4E14}
+/* right: the pins turn green (the plates close up: word-name.css) */
 .vp.up .wlk>i::before,.vp.up .wlk>i::after{background:#2FD07F!important}.vp.up .wlk>i::before{content:"";position:absolute;left:7.800px;top:7.800px;width:10.400px;height:10.400px;border-radius:50%}
 .wlk.open>i{transform:scale(var(--lk)) rotateY(-180deg)}.wlk.open>i::after{transform:scale(0)}
 /* the reason in two sentences: the line breaks between them */
@@ -20402,10 +20434,10 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:2px;padding:
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd){gap:13px 10px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.vopts:not(.odd) button{height:64px}
 html{--vbx:34;--vbl:30;--vbs:25}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2px 0 0}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w{border-radius:var(--r-in)!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq .w.q:not(.ok,.rvl) u{font-size:26px!important}
-.vq.veq{--lk:.85;--ly:13px;--wt:16px;--hs:10px;--rise:-3px}.stage>.vopts{--hx:16px;--hy:11px;--hs:10px}html:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 rgba(255,255,255,.35),0 6px 0 #0A0A0C;--ok-sh:inset 0 1px 0 rgba(255,255,255,.4),0 6px 0 #0A5230}html[data-theme="dark"]:not([data-x]):not([data-y]):not([data-skin="greek"]) .ttray .vp.up.up{--type-sh:inset 0 1px 0 #FFF,0 6px 0 #8E8E9A}html[data-skin="greek"]:not([data-x]):not([data-y]) .ttray .vp.up.up{--type-sh:inset 0 2px 0 #FFFDF8,0 8px 0 #A99F8A;--ok-sh:inset 0 2px 0 #62B64F,0 8px 0 #1D4E14}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
+.vq.veq{--lk:.85;--ly:13px;--wt:16px;--hs:10px}.stage>.vopts{--hx:16px;--hy:11px;--hs:10px}html[data-scr="game"] .qbox .veq b.eq{font-size:15px;line-height:16px}
 }
-@media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:344px}.vq.veq{--lk:1.5;--ly:28px;--wt:14px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
-@media (prefers-reduced-motion:reduce){.wlk>i::after,.vq .vp>.w,.vq .vp>.wlk{transition:none}}
+@media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
+@media (prefers-reduced-motion:reduce){.wlk>i::after{transition:none}}
 html .stage .vopts{--ak-pl:32px}@media (max-height:740px){html .stage .vopts{--ak-pl:27px}}@media (max-height:620px){html .stage .vopts{--ak-pl:20px}}
 html[data-scr] .stage .vopts>button>.rtag.rtag{font-size:clamp(13px,var(--ak-pl) - 13px,16.5px);letter-spacing:-.01em;white-space:nowrap;left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r) var(--r);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
 html:not(#x):not(#y) .stage .vopts>button>.rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
@@ -20415,34 +20447,37 @@ html .stage>.vopts:not(.odd)>button:has(.rtag)>.vw::before{content:none}
 .stage .vopts>button:has(.rtag)>.vw{translate:0 calc(var(--ak-pl)*-.48)}
 /* the wrong word comes back from the socket as the black cap it was there and turns into its own key again as it lands (wlMiss() in word-joins.js) */
 html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage>.vopts:not(.odd)>button.no{background:var(--key-bg)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 4px var(--ak-no),var(--key-sh)!important}
-html .wlodd{--rail:linear-gradient(#5A5A66,#E2E2EA 26%,#A2A2AF 55%,#4E4E59);--hook:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 32 64'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 14A9 9 0 0 1 24 13C24 27 9 30 9 43A6.500 6.500 0 0 0 22 45' stroke='%233A3A44' stroke-width='10'/%3E%3Cpath d='M6 14A9 9 0 0 1 24 13C24 27 9 30 9 43A6.500 6.500 0 0 0 22 45' stroke='%239A9AA7' stroke-width='7.800'/%3E%3Cpath d='M7 11.500A8.500 8.500 0 0 1 22.500 11C23 26 8 30 8 41' stroke='%23F4F4F8' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E")}
-html[data-skin="greek"] .wlodd{--rail:linear-gradient(#74542A,#E9C98F 26%,#B4884C 55%,#5C411D);--hook:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 32 64'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M6 14A9 9 0 0 1 24 13C24 27 9 30 9 43A6.500 6.500 0 0 0 22 45' stroke='%234A3417' stroke-width='10'/%3E%3Cpath d='M6 14A9 9 0 0 1 24 13C24 27 9 30 9 43A6.500 6.500 0 0 0 22 45' stroke='%23B4884C' stroke-width='7.800'/%3E%3Cpath d='M7 11.500A8.500 8.500 0 0 1 22.500 11C23 26 8 30 8 41' stroke='%23F6DDB0' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E")}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{--sg:42px;--hk:32px;--lgap:8px;--lrow:16px;--foot:14px;position:relative;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:var(--lrow) var(--lgap);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:calc(var(--sg) + 5px) 0 var(--foot);pointer-events:auto}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd.shut{pointer-events:none}
-/* the plates: two, one in the middle, two */
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{position:relative;z-index:1;grid-area:1/1;width:100%;height:auto;min-height:44px;max-height:168px;align-self:stretch;box-sizing:border-box;margin:var(--hk) 0 0;padding:10px 13px 0;border:0!important;border-radius:12px!important;background:radial-gradient(circle at 50% 15px,#26262C 0 6px,rgba(23,23,40,.18) 6.5px 7px,transparent 7.5px),var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:nth-child(2){grid-area:1/2}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:nth-child(3){grid-area:2/1/3/3;justify-self:center;width:calc(50% - var(--lgap)/2)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:nth-child(4){grid-area:3/1}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:nth-child(5){grid-area:3/2}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:44;--vbs:33}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button>.k{display:none}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd:not(.shut)>button:is(:active){transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E9A!important;transition-duration:.03s!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button.no{--c:#C4232A;box-shadow:inset 0 0 0 4px var(--c),var(--up-sh)!important}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.ok{z-index:2;background:radial-gradient(circle at 50% 15px,#0A3B23 0 6px,transparent 7px),var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:7px;right:7px;margin:0;width:24px;height:24px;background-size:15px,auto}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button.off{z-index:4!important}
-/* a rail in every row, and the hooks on it. A hook that has lost its plate stays */
-.wlrail{grid-column:1/-1;align-self:start;height:14px;margin:0 -4px;border-radius:7px;background:var(--rail);box-shadow:0 5px 5px -1px rgba(14,14,26,.32)}.wlrail:nth-of-type(1){grid-row:1}.wlrail:nth-of-type(2){grid-row:2}.wlrail:nth-of-type(3){grid-row:3}
-.wlhook{z-index:3;align-self:start;justify-self:center;width:36px;height:72px;margin-top:-6px;pointer-events:none;background:var(--hook) center/100% 100%;transform-origin:50% 14px}
-@media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .qbox.wlodd{--voice:42px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{--sg:34px;--hk:22px;--lrow:9px;--foot:10px;padding:calc(var(--sg) + 2px) 0 var(--foot)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{background-position:0 -3px,0 0!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{--vbx:40;--vbl:40;--vbs:30}.wlhook{width:30px;height:60px;margin-top:-6px}.wlrail{height:10px}}
-@media (max-width:699px) and (max-height:620px){html .qbox.wlodd{--voice:38px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{--sg:27px;--hk:16px;--lrow:9px;--foot:9px;padding:calc(var(--sg) + 1px) 0 var(--foot)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{padding-top:9px;border-radius:var(--r-in)!important;background-position:0 -5px,0 0!important}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{--vbx:34;--vbl:34;--vbs:28}.wlhook{width:21px;height:42px;margin-top:-4px}.wlrail{height:8px}}
-@media (min-width:700px){html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd{--hk:30px;--lrow:26px;--foot:28px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .wlodd>.vopts.odd>button{background-position:0 -3px,0 0!important}.wlhook{width:30px;height:60px;margin-top:-5px}}
-html .wlodd{--case-bg:linear-gradient(#3A3A43,#1D1D22 44px);--case-sd:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #0A0A0C,0 12px 10px -2px rgba(23,23,40,.36);--won-bg:linear-gradient(#1F9E61,#0E7143 44px);--won-sd:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #0A5230,0 12px 10px -2px rgba(23,23,40,.36)}
-html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--case-bg:linear-gradient(#1D1D22,#0C0C0F 44px);--case-sd:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #55555F,0 4px 0 #000,0 12px 10px -2px rgba(0,0,0,.5)}
-html[data-skin="greek"] .wlodd{--case-bg:#2C3A48;--case-sd:inset 0 0 0 2px #B4884C,0 4px 0 #14202C;--won-bg:#2F7A24;--won-sd:inset 0 0 0 2px #E3BE82,0 4px 0 #1D4E14}
-.wlsign,.wlcase{position:absolute;left:-5px;right:-5px;border-radius:12px;background:var(--case-bg);box-shadow:var(--case-sd);pointer-events:none}
-.wlsign{z-index:2;top:var(--sgt,0px);height:var(--sg);display:flex;align-items:center;justify-content:center;gap:9px;color:#FFF;font:700 17px/1 var(--f-body);letter-spacing:-.01em}
-.wlsign b{font:900 calc(var(--sg)*.6)/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:0;white-space:nowrap}.wlsign b:not(.ask){text-transform:uppercase}
-.wlsign .ask{color:var(--red-hi);font-variation-settings:"wdth" 118}
-.shut>.wlsign{background:none;box-shadow:none}
-.wlcase{z-index:0;transform-origin:50% 0}
-.won>.wlcase{background:var(--won-bg);box-shadow:var(--won-sd)}
-html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .wlodd>.vopts.odd>button.in{z-index:2!important}
+html .ttray{--sg:50px;--nm-bg:linear-gradient(#4A4A55,#2A2A31);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 4px 0 #0A0A0C,0 10px 10px -2px rgba(23,23,40,.4);--nw-bg:linear-gradient(#1F9E61,#0E7143);--nw-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #0A5230,0 10px 10px -2px rgba(23,23,40,.4);--slot-bg:#BDBDC8;--slot-sh:inset 0 3px 4px rgba(23,23,40,.3),0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"] .ttray{--nm-bg:linear-gradient(#26262C,#101013);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.35),0 0 0 1px #5A5A66,0 4px 0 #000;--slot-bg:#26262C;--slot-sh:inset 0 3px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.14)}
+html[data-skin="greek"] .ttray{--nm-bg:#34465A;--nm-sh:inset 0 0 0 2px #B4884C,0 4px 0 #14202C;--nw-bg:#2F7A24;--nw-sh:inset 0 0 0 2px #E3BE82,0 4px 0 #1D4E14;--slot-bg:rgba(255,255,255,.07);--slot-sh:inset 0 2px 3px rgba(0,0,0,.5)}
+.wband{position:relative;z-index:4;flex:none;display:flex;align-items:center;justify-content:center;height:var(--sg);margin:4px 0 0;border-radius:9px;background:var(--slot-bg);box-shadow:var(--slot-sh)}
+html[data-scr="game"] .qbox .veq .wband>b.eq{translate:0 -1px}
+.wname{position:absolute;z-index:5;left:-6px;right:-6px;top:0;height:var(--sg);display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--nm-bg);box-shadow:var(--nm-sh);pointer-events:none}
+.wname.won{background:var(--nw-bg);box-shadow:var(--nw-sh)}
+.wname>b{flex:none;color:#FFF;font:900 calc(var(--sg)*.62)/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:0;white-space:nowrap;text-transform:uppercase}
+/* the four plates close up on it */
+.vq.shut .wband{background:none;box-shadow:none}.vq.shut .wband>b.eq{opacity:0}
+.vq .vp,.vq .vp>.w{transition:transform .17s cubic-bezier(.3,.8,.4,1.3)}
+.vq.shut .vp:first-child{transform:translateY(8px)}.vq.shut .vp:last-child{transform:translateY(-3px)}
+html[data-scr="game"] .qbox .vq.shut .vp>.w:first-child{transform:translateX(4px)}html[data-scr="game"] .qbox .vq.shut .vp>.w:last-child{transform:translateX(-4px)}
+@media (max-width:699px) and (max-height:740px){html .ttray{--sg:40px}}
+@media (max-width:699px) and (max-height:620px){html .ttray{--sg:28px}.wband{margin-top:2px}.vq.shut .vp:first-child{transform:translateY(5px)}}
+@media (min-width:700px){html .ttray{--sg:46px}}
+@media (prefers-reduced-motion:reduce){.vq .vp,.vq .vp>.w{transition:none}}
+.stage .wlodd>.vopts.odd{--g:22px;--ln:58px;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 6px}
+.stage .wlodd>.vopts.odd.shut{pointer-events:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button>.k{display:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button::before{content:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E9A!important;transition-duration:.03s!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.no{box-shadow:inset 0 0 0 4px #C4232A,var(--up-sh)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.off{z-index:4!important}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
+/* a low bar: the word gives way to the plate with the reason */
+@media (max-height:740px),(min-width:700px){html .stage .wlodd>.vopts.odd>button:has(.rtag)>.vw{scale:.8;translate:0 calc(var(--ak-pl)*-.44)}}
+/* a link: the one of the pairs, standing up. Its two pins sit in the bar above and the bar below */
+.wsl{position:absolute;z-index:3;width:var(--ln);height:calc(var(--ln)*.342);margin:calc(var(--ln)*-.171 - 1px) 0 0 calc(var(--ln)*-.5);top:calc((100% - 6px + var(--g))/5*var(--at) - var(--g)/2);left:32px;rotate:90deg;background:var(--wlink) center/100% 100%;filter:drop-shadow(2px 0 1.500px rgba(0,0,0,.4));pointer-events:none}
+.wsl.r{left:calc(100% - 32px)}
+/* its second pin is drawn dark in the picture: it is filled here */
+.wsl::after{content:"";position:absolute;left:76.050%;top:30%;width:13.700%;height:40%;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wsl::after{background:#F6DDB0}
+/* the closed strap */
+.wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
+@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
+@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--g:14px;--ln:38px;padding-bottom:4px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}.wsl{left:26px}.wsl.r{left:calc(100% - 26px)}}
+@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:18px;--ln:50px}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
 .rtab{position:relative;height:90%;aspect-ratio:1;border-radius:50%}
 /* the disc: a raised rim that carries the ticks, a flat top turned on a lathe */
 .rtab::before,.rtab::after{content:"";position:absolute;border-radius:50%}
@@ -20825,7 +20860,9 @@ html[data-skin="greek"]{--ak-ok:#2F7A22;--ak-ok2:#1D4E14;--ak-no:#B8322D}
 /* right: the key itself has gone up into its place, so only its empty seat is left (Word Logic too, also when the game shows you the word) */
 html{--ak-seat:linear-gradient(#C6C6CF,#DCDCE2 70%);--ak-seat-sh:inset 0 5px 5px -2px rgba(23,23,40,.38),inset 0 0 0 1px rgba(23,23,40,.1),0 1.5px 0 #FFF}
 html[data-theme="dark"]{--ak-seat:linear-gradient(#08080A,#1B1B21 80%);--ak-seat-sh:inset 0 6px 5px -2px #000,inset 0 0 0 1.5px #3A3A44,0 1.5px 0 rgba(255,255,255,.2)}
-html[data-skin="greek"]{--ak-seat:rgba(0,0,0,.34);--ak-seat-sh:inset 0 5px 0 rgba(0,0,0,.3),0 1.5px 0 rgba(255,255,255,.16)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.opts>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.ropts:not(:has(>.no))>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage button:where(.vopts:not(.odd)>button:is(.ok,.rvl)):not(.zz):not(.zz):not(.zz){background:var(--ak-seat)!important;box-shadow:var(--ak-seat-sh)!important;transform:none!important;animation:none!important}html[data-scr="game"] .stage svg:where(.opts>button.ok>svg):not(.zz):not(.zz):not(.zz):not(.zz),html[data-scr="game"] .stage .spin:where(.ropts:not(:has(>.no))>button.ok>.spin):not(.zz):not(.zz):not(.zz):not(zz),html[data-scr="game"] .stage span:where(.vopts:not(.odd)>button:is(.ok,.rvl)>span):not(.zz):not(.zz):not(.zz):not(.zz){opacity:0}html .stage :is(.opts,.ropts:not(:has(>.no)),.vopts:not(.odd))>button.ok.ok::after{content:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
+html[data-skin="greek"]{--ak-seat:rgba(0,0,0,.34);--ak-seat-sh:inset 0 5px 0 rgba(0,0,0,.3),0 1.5px 0 rgba(255,255,255,.16)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.opts>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.ropts:not(:has(>.no))>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage button:where(.vopts:not(.odd)>button:is(.ok,.rvl)):not(.zz):not(.zz):not(.zz){background:var(--ak-seat)!important;box-shadow:var(--ak-seat-sh)!important;transform:none!important;animation:none!important}html[data-scr="game"] .stage svg:where(.opts>button.ok>svg):not(.zz):not(.zz):not(.zz):not(.zz),html[data-scr="game"] .stage .spin:where(.ropts:not(:has(>.no))>button.ok>.spin):not(.zz):not(.zz):not(.zz):not(zz),html[data-scr="game"] .stage span:where(.vopts:not(.odd)>button:is(.ok,.rvl)>span):not(.zz):not(.zz):not(.zz):not(.zz){opacity:0}
+html .stage .vopts:not(.odd)>button.ok.ok::after{content:none}
+/* the seat you earned is green, with the check (success.css) in its corner */html :is(.opts,.ropts)>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts)>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts)>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
 /* wrong: down and dim */html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts,.ropts,.fopts)>button.no{translate:0 var(--ksink,3px);background:var(--ak-dn,#D9D9E0)!important;box-shadow:inset 0 0 0 3px var(--ak-no),inset 0 7px 7px -3px rgba(23,23,40,.35),0 1px 0 rgba(23,23,40,.35)!important}
 html[data-theme="dark"]{--ak-dn:#1F1F25}html[data-skin="greek"]{--ak-dn:#CFC6B4}html[data-skin="greek"][data-theme="dark"]{--ak-dn:#2A2622}html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>:where(svg):not(.zz),html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>.spin{opacity:.5}.stage :is(.opts,.ropts,.fopts)>button.no.no::after{background-color:var(--ak-no)}
 .fopts>button.no::before{opacity:.4}
@@ -21246,7 +21283,7 @@ html:not([data-skin="greek"]) #stage .cue.again.again~.pgrid.pgrid{--lrgb:255,25
 /* where you tapped */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.wastap:not(:has(.eno)){background:#2A1216!important;box-shadow:inset 0 3px 4px #000,inset 0 0 0 2px #8E3036!important;transform:translateY(3px)!important}
 .pgrid button.wastap::after{content:"";position:absolute;inset:0;margin:auto;width:50%;height:50%;opacity:.62;background:var(--egx) 50%/contain no-repeat}
-.pgrid button.wastap:has(.eno)::after{inset:8px 8px auto auto;margin:0;width:18px;height:18px;opacity:1;filter:none;background-image:var(--egxr)}html[data-skin="greek"] .pgrid button.wastap:has(.eno)::after{background-image:var(--egx)}
+.pgrid button.wastap:has(.eno)::after{inset:8px 8px auto auto;margin:0;width:18px;height:18px;opacity:1;filter:none;background-image:var(--egxr)}
 /* the light sinks, it is not switched off */
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno):not(.lit)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#FFF;opacity:0;animation:egember .4s ease-out}
 }
@@ -21264,8 +21301,8 @@ html.lay-d:not([data-x]) #stage#stage#stage>.nbar{display:none}
 html.lay-d:not([data-x]) #stage#stage#stage#stage#stage:has(>.nbx)>.status:not(.gsay){position:absolute;width:1px;height:1px;min-height:0;padding:0!important;overflow:hidden;opacity:0}
 html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.nbx)>.rlamps.rlamps{gap:3px;height:24px;margin:2px 0 -4px;width:auto;align-self:stretch}html.lay-d:not([data-x]) .gwrap:has(#gmeta .chip) #stage#stage#stage:has(>.nbx)>.rlamps.rlamps{margin-right:108px}
 .nbx~.rlamps i,.stage:has(>.nbx)>.rlamps i{height:8px;border-radius:2.5px;background:#34343D}.stage:has(>.nbx)>.rlamps i.past{background:#8C8C98}.stage:has(>.nbx)>.rlamps i.now{background:#FFF;height:14px}
-/* caught: green and full; a mistake, a wrong Match or a missed one: red and low */
-.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#FF5A60;height:4px}
+/* caught: green and full; a mistake, a wrong Match or a missed one: a thin line */
+.stage:has(>.nbx)>.rlamps i.ok{background:#3CCB88;height:12px}.stage:has(>.nbx)>.rlamps i.no{background:#C9C9D4;height:3px}
 /* your best level stays at the end of the row */
 html.lay-d[data-scr="game"] .gwrap.gwrap.gwrap.gwrap:has(.nbx) .gmeta.gmeta{opacity:1!important}
 /* ---- words (over them --pt, name --nh, words --wh, under them --pb), the plates behind --lp, the front one's rim --over, its lamps --gw by --gh, --rest: the height of all else ---- */
@@ -21274,12 +21311,6 @@ position:relative;flex:1 1 0;min-height:0;align-items:stretch;justify-content:fl
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin small{display:none}
 html.lay-d:not([data-x]) #stage#stage#stage .nbx .cin b{position:relative;z-index:6;order:1;flex:none;height:var(--nh);margin:var(--pt) 4px 0;text-align:left;font-size:28px;line-height:var(--nh);color:var(--on)!important}
 html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay{position:relative;z-index:6;order:2;flex:none;height:var(--wh);min-height:0;margin:0 4px;text-align:left;white-space:nowrap;font-size:21px;line-height:var(--wh);color:var(--on)}html.lay-d:not([data-x]) #stage#stage#stage #ns.gsay:has(span){font-size:min(18px,4.6vw)}html.lay-d:not([data-x]) #stage#stage#stage#stage #ns:is(.good,.bad){font-weight:800;font-size:32px;letter-spacing:-.02em}html.lay-d:not([data-x]) #stage#stage#stage #ns.good{color:#4AD494}html.lay-d:not([data-x]) #stage#stage#stage #ns.bad{color:#FF8E92}
-/* ---- the lamps ---- */
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx>.pgrid{--over:inherit;--stp:calc(var(--lp)/var(--nbn));--nar:min(9px,40px/var(--nbn));order:4;flex:none;width:var(--gw)!important;height:var(--gh);grid-template-rows:repeat(3,minmax(0,1fr));max-width:none;margin:calc(var(--pb) + var(--lp) + var(--over)) auto 0!important;padding:0;gap:8px;background:none!important;box-shadow:none!important;border:0}
-html.lay-d:not([data-x]) #stage#stage#stage>.nbx .pgrid button{aspect-ratio:auto;min-height:0;height:auto;border-radius:var(--r)!important}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button{background:#0B0B0E!important;box-shadow:inset 0 3px 4px -1px #000,0 1.5px 0 rgba(255,255,255,.34)!important}
-/* Greek: round shields, so the wells are square, and the slab stands in the middle, clear of the band */
-html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage>.nbx{--asp:1;justify-content:center}
 html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:not(.good,.bad,:has(span)){font-size:min(22px,5.6vw)!important;line-height:var(--wh)!important}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:has(span){font-size:min(18px,4.5vw)!important}
 /* ---- the key ---- */
 html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{position:relative;z-index:2;order:2;flex:none;height:120px}
@@ -21289,7 +21320,7 @@ html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage #nm{background:line
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage #nm:active:not(:disabled){transform:translateY(4px)!important;box-shadow:inset 0 1px 0 #FFF,0 1px 0 #8E8E9A!important;transition-duration:.03s}
 html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage #nm:disabled{transform:translateY(4px)!important;background:linear-gradient(#32323B,#2A2A32)!important;box-shadow:inset 0 2px 0 #777784,inset 0 0 0 2px #51515D,0 2px 0 #1A1A20!important;color:#A6A6B3!important;opacity:1!important}
 html.lay-d:not([data-x]) #stage#stage#stage#stage #nm.ok{background:#11804B!important;color:#fff!important}html.lay-d:not([data-x]) #stage#stage#stage#stage #nm.no{background:#B3131C!important;color:#fff!important}html[data-skin="greek"]:not([data-x]) #stage#stage#stage #nm:is(.ok,.no){box-shadow:inset 0 3px 0 rgba(0,0,0,.25)!important;transform:translateY(3px)!important}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage #nm:is(.ok,.no){box-shadow:inset 0 3px 4px rgba(0,0,0,.3)!important;transform:translateY(4px)!important}
-/* answered: the word stays, a small cross stands in the corner after a wrong one (a match gets its tick on the square: nback-plate.css) */
+/* answered: the word stays, a small cross stands in the corner after a wrong one (a match gets its tick on the square: nback-glass.css) */
 html.lay-d:not([data-x]) #stage#stage#stage#stage #nm{position:relative}html.lay-d:not([data-x]) #stage#stage#stage#stage #nm:is(.ok,.no)::after{content:"";position:absolute;inset:auto;right:18px;top:18px;width:20px;height:20px;border:0;border-radius:0;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%)!important}html.lay-d:not([data-x]) #stage#stage#stage#stage #nm.ok::after{display:none}
 }
 /* tall phones: a lower key, so that the slab has the room */
@@ -21308,62 +21339,39 @@ html.lay-d:not([data-x]) #stage#stage#stage:has(>.nbx)>.row{height:60px}html.lay
 @media (max-width:699px) and (max-height:620px){html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage #ns.gsay:not(.good,.bad){font-size:16px!important}}
 /* ---- wider screens ---- */
 @media (min-width:700px){#nm{min-width:320px;font-size:22px}}
-.nbback{display:none}
-.nbx>.pgrid{isolation:isolate;position:relative}
+html{--ngp:linear-gradient(160deg,#30313B,#1D1E25 45%,#17181E);--nge:#8F94A8;--ngt:#F2F4FC;--ngc:linear-gradient(155deg,#1E1F27 0 34%,#121318 34.5%);--ngl:rgba(214,220,244,.2);--ngr:14px;--ngcr:9px;--ngb:#1D1E25;--gok:linear-gradient(#2FC27C,#15804C);--gedge:#46D996}
+html[data-theme="dark"]{--ngp:linear-gradient(160deg,#23242C,#141519 45%,#0F1014);--nge:#6C7084;--ngt:#D5D9E8;--ngc:linear-gradient(155deg,#17181E 0 34%,#0B0C0F 34.5%);--ngl:rgba(200,206,232,.17);--ngb:#141519}
+.nbs{box-sizing:border-box;position:relative;flex:1 1 0;min-height:0;order:4;width:100%;padding-top:14px}
+.nbdepth{--lh:28px;--d:calc(60px + min(56px,16px*var(--n)));position:relative;height:100%;isolation:isolate}
+.nbp{position:absolute;inset:var(--d) 0 6px;box-sizing:border-box;padding:12px;border-radius:var(--ngr);background:var(--ngp);box-shadow:inset 0 2px 0 var(--nge),inset 0 0 0 1.5px color-mix(in srgb,var(--nge) 55%,transparent),0 -6px 16px rgba(0,0,0,.55);transform-origin:50% 0}
+.nbp:not(.front,.fly){transform:translateY(calc((var(--lh) - var(--d))*var(--up) - var(--lh)*var(--ex))) scale(var(--sc));clip-path:inset(-14px -14px 40%)}
+.nbp>b{position:absolute;left:0;right:0;top:0;height:28px;text-align:center;font:800 16px/29px var(--f-body);color:#FFF;transform:scale(calc(1/var(--sc)));transform-origin:50% 0}
+.nbp.far{box-shadow:inset 0 3px 0 var(--ngt),inset 0 0 0 2px color-mix(in srgb,var(--ngt) 65%,transparent),0 -6px 16px rgba(0,0,0,.55)}
+.nbp:not(.front,.fly)>.nbg i{background:linear-gradient(#0E0F13,#1A1B22);box-shadow:inset 0 0 0 1.5px var(--ngl)}.nbp.far .nbg{padding-top:22px}
+/* a place that has no square yet: only its outline */
+.nbp.off{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}.nbp.off>.nbg{visibility:hidden}.nbp.off>b{color:#B4B4BE}
+.nbp.gone{visibility:hidden}.nbp.gone.same{visibility:visible}.nbp.out{opacity:0}
+.nbp.same{box-shadow:inset 0 0 0 4px var(--gedge),0 -6px 16px rgba(0,0,0,.55)}
+.front{box-shadow:inset 0 2.5px 0 var(--ngt),inset 0 0 0 1.5px var(--nge),0 -10px 22px rgba(0,0,0,.7),0 6px 0 var(--ngb),0 7px 0 var(--nge)}
+.nbg{display:grid;box-sizing:border-box;height:100%;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:9px}
+.nbg i{position:relative;display:flex;align-items:center;justify-content:center;border-radius:var(--ngcr);font-style:normal;background:var(--ngc);box-shadow:inset 0 0 0 1.5px var(--ngl)}
+.live i.lit{z-index:2;background:linear-gradient(rgba(255,255,255,.35),transparent 34%),radial-gradient(circle farthest-side,#FFF 8%,color-mix(in srgb,var(--red) 34%,#FFF) 32%,color-mix(in srgb,var(--red) 92%,#FFF) 72%,var(--red));box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 55%,#FFF),0 0 34px 8px rgba(var(--red-rgb),.75)}
+/* ---- after Match ---- */
+.fly{z-index:4;background:rgba(150,160,190,.1);box-shadow:inset 0 0 0 3px var(--ngt)}.fly .nbg i{background:none;box-shadow:none}
+.nbg i em{font:800 min(24px,5.8vw)/1.1 var(--f-body);font-style:normal;white-space:nowrap}
+.fly .nbg i.old{background:linear-gradient(#FFF,#DCDEE8);color:#17171B;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.live i.now{z-index:2;background:color-mix(in srgb,var(--red) 88%,#000);box-shadow:inset 0 0 0 4px #FFF;color:#FFF}
+.live i.ok{z-index:5;background:var(--gok);box-shadow:inset 0 0 0 4px #B4F5D2,0 0 40px 10px rgba(55,197,134,.55)}
+.live i svg{width:min(74%,84px);fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.met .fly{box-shadow:inset 0 0 0 5px var(--gedge)}.met .front{background:linear-gradient(#1D4A36,#123324)}.met .live i:not(.ok){background:#12241C}
 @media (max-width:699px){
-/* asleep: gray glass, a step lighter than its frame, with a cut edge, the same on all nine */
-html:not([data-skin="greek"]){--nbglass:radial-gradient(90% 60% at 50% 108%,rgba(226,233,252,.5),rgba(200,210,238,.16) 55%,transparent),linear-gradient(#4B4D59,#3A3B46)}
-html[data-theme="dark"]:not([data-skin="greek"]){--nbglass:radial-gradient(90% 60% at 50% 108%,rgba(206,214,240,.36),rgba(180,190,220,.12) 55%,transparent),linear-gradient(#3A3B46,#2B2C35)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button:not(.bad)::after{inset:4px;margin:0;width:auto;height:auto;aspect-ratio:auto;border-radius:9px;background:var(--nbglass);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 0 0 1.5px rgba(226,231,246,.18)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button.lit:not(.bad)::after{background:linear-gradient(rgba(255,255,255,.4),transparent 34%),radial-gradient(circle farthest-side,#FFF 8%,color-mix(in srgb,var(--red) 34%,#FFF) 32%,color-mix(in srgb,var(--red) 92%,#FFF) 72%,var(--red));box-shadow:inset 0 1.5px 0 #FFF,inset 0 0 0 1.5px color-mix(in srgb,var(--red) 40%,#FFF)}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit:not(.bad){background:color-mix(in srgb,var(--red) 70%,#000)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 60%,#FFF),0 0 24px 6px rgba(var(--red-rgb),.85)!important;transform:scale(1.05)}
-/* while one is lit the lamps under the other eight go out, all alike: one light on the whole plate */
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid:has(>.lit) button:not(.lit,.bad)::after{background:linear-gradient(#2E2F38,#24252D);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px rgba(226,231,246,.1)}
+html.lay-d[data-scr="game"]:not(.help) #app#app#app:has(>.gwrap .nbs){overflow:clip;height:calc(100dvh - env(safe-area-inset-top,0px));padding-bottom:calc(var(--room-foot) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*env(safe-area-inset-bottom,0px))}
+html.lay-d[data-scr="game"] #stage:has(>.nbx){min-height:0}
 }
-.nbfront,.nbslip,.nbfloor{display:none}
-@media (max-width:699px){
-/* ---- the slab ---- */
-html:not([data-skin="greek"]){--nbcut:linear-gradient(#FFF,#B9BECF);--nbl1:rgba(240,244,255,.95);--nbl2:rgba(176,184,212,.6);--nbg1:#17171C;--nbg2:#2B2C35;--nbg3:#565966;--nbfoot:#9BA0B4}
-html[data-theme="dark"]:not([data-skin="greek"]){--nbcut:linear-gradient(#D6DBEA,#7D8294);--nbl1:rgba(222,228,246,.72);--nbl2:rgba(150,158,186,.42);--nbg1:#101014;--nbg2:#1E1F26;--nbg3:#40434F;--nbfoot:#6E7387}
-html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.nbx>.pgrid::before{background:var(--nbcut) 0 0/100% 3px no-repeat,radial-gradient(90% 46% at 50% 101%,var(--nbl1),var(--nbl2) 46%,transparent),linear-gradient(var(--nbg1),var(--nbg2) var(--over),var(--nbg3));
-box-shadow:inset 0 0 0 1.5px rgba(226,231,246,.5),inset 0 -2.5px 0 #FFF,0 -5px 14px rgba(0,0,0,.6),0 9px 0 var(--nbfoot),0 10.5px 0 #EEF1FB}
-/* the rim with its name, and the blank sheet that leaves the front at every step (n-back.js): the pale steel of the plates behind, only to be seen while it moves */
-.nbfront{display:block;position:absolute;z-index:-1;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);overflow:hidden;pointer-events:none}
-.nbslip{display:block;position:absolute;z-index:3;inset:calc(-1*var(--over)) -12px -12px;border-radius:var(--r);opacity:0;pointer-events:none;transform-origin:50% 0;background:var(--nbcut) 0 0/100% 3px no-repeat,linear-gradient(#B4BACB,#8D93A8 50px,#747A8F);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-html[data-theme="dark"] .nbslip{background:var(--nbcut) 0 0/100% 3px no-repeat,linear-gradient(#9AA0B3,#747A8F 50px,#5C6277)}
-html[data-skin="greek"] .nbslip{background:#26272E;box-shadow:inset 0 0 0 3px var(--terra)}
-/* the polished floor: the foot of the slab again, upside down and fading (its edges, its lowest row of lamps), in the pool of its light; a lit lamp colors the pool */
-.nbfloor{--w:calc((100% - 76px)/3);--li:226,232,250;display:block;position:absolute;z-index:-3;left:-30px;right:-30px;top:calc(100% + 24px);height:84px;pointer-events:none;background:linear-gradient(#0B0B0E,#0B0B0E) 30px 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) 50% 12px/calc((100% - 76px)/3) 90px no-repeat,linear-gradient(#0B0B0E,#0B0B0E) calc(100% - 30px) 12px/calc((100% - 76px)/3) 90px no-repeat,
-linear-gradient(90deg,#FFF 0 1.5px,transparent 1.5px calc(100% - 1.5px),#FFF calc(100% - 1.5px)) 50% 0/calc(100% - 36px) 100% no-repeat,radial-gradient(56% 100% at 50% 0,rgb(var(--li)),rgba(var(--li),.62) 60%,rgba(var(--li),.4)) 50% 0/calc(100% - 36px) 100% no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%);mask:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.2) 40%,transparent 92%)}
-.pgrid:has(>.lit) .nbfloor{--li:var(--red-rgb)}
-html[data-skin="greek"] .nbfloor{display:none}
-/* ---- the names on the rims ---- */
-.nbfront>b,.nbback>b{position:absolute;left:0;right:0;top:0;height:var(--over);text-align:center;font:800 16px/calc(var(--over) + 3px) var(--f-body);color:#FFF}
-.nbback>b{height:var(--stp);line-height:calc(var(--stp) + 2px);font-size:min(16px,var(--stp) - 2px)}
-html[data-skin="greek"] .nbfront{display:block;background:none}
-/* ---- the plates behind: pale steel, so that each is clearly one more plate ---- */
-.nbback{--nbst:linear-gradient(#B4BACB,#7F859A 50px);display:block;position:absolute;z-index:-2;box-sizing:border-box;overflow:hidden;inset:calc(-1*var(--over) - var(--stp)*var(--k)) calc(-12px + var(--nar)*var(--k)) 60%;border-radius:var(--r);background:var(--nbcut) 0 0/100% 2.5px no-repeat,var(--nbst);box-shadow:0 -3px 8px rgba(0,0,0,.6);filter:brightness(calc(1.08 - var(--k)*.08))}
-.nbback>b{color:#17171B}
-html[data-theme="dark"] .nbback{--nbst:linear-gradient(#9AA0B3,#666C80 50px)}
-html[data-skin="greek"] .nbback{background:#26272E;box-shadow:inset 0 0 0 2px var(--terra)}html[data-skin="greek"] .nbback>b{color:#FFF}
-}
-.nbshow{--pr:11px;position:absolute;inset:0;z-index:5;pointer-events:none}
-html[data-skin="greek"] .nbshow{--pr:50%}
-/* the plate: smoke in the glass takes the light off all but the answer */
-.nbplate{position:absolute;inset:calc(-1*var(--over,12px)) -12px -12px;border-radius:var(--r,12px);transform-origin:50% 0;will-change:transform;background:linear-gradient(transparent,rgba(12,12,16,.5) 60px)}
-.same .nbplate{box-shadow:inset 0 0 0 5px #37C586}.other .nbplate{box-shadow:inset 0 0 0 3px var(--nbno,#FF6A70)}
-.nbmet>.nbfront>b,.nbmet>.nbback>b{visibility:hidden}
-.nbsq{position:absolute;box-sizing:border-box;border-radius:var(--pr);font-style:normal;display:flex;align-items:center;justify-content:center;color:#17171B}
-.nbsq em{font:800 min(26px,var(--s)*.27)/1.1 var(--f-body);white-space:nowrap}
-.nbsq.now{background:color-mix(in srgb,var(--red) 88%,#000);box-shadow:inset 0 0 0 4px #FFF;color:#FFF}
-html[data-skin="greek"] .nbsq.now{background:radial-gradient(#D6FFC0,#A4F07F 45%,#7ED957);box-shadow:inset 0 0 0 3px #FFF;color:#17171B}
-.other .nbsq.old{background:linear-gradient(#FFF,#DCDCE4)}
-.same .nbsq.old{background:linear-gradient(#2BB673,#15804C);box-shadow:inset 0 0 0 4px #B4F5D2}
-.nbsq svg{width:74%;fill:none;stroke:#FFF;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
-.nbline{position:absolute;height:0;transform-origin:0 0}
-.nbline s{position:absolute;left:0;right:0;top:-3px;height:6px;background:#FFF;transform-origin:0 50%}
-/* wide screens: the page behind is pale, so the glass is clear and the line dark */
-@media (min-width:700px){.nbplate{background:rgba(20,20,26,.1)}.nbline s{background:#3A3A44}}
+@media (max-width:699px) and (max-height:779px){.nbdepth{--lh:25px;--d:calc(42px + min(34px,10px*var(--n)))}.nbs{padding-top:10px}.nbp{padding:10px}.nbg{gap:7px}.nbp>b{height:25px;font-size:15px;line-height:24px}}
+@media (max-width:699px) and (max-height:620px){.nbdepth{--lh:21px;--d:calc(22px + min(28px,8px*var(--n)))}.nbs{padding-top:8px}.nbp{padding:8px}.nbg{gap:6px}.nbp>b{height:21px;font-size:14px;line-height:20px}}
+@media (min-width:700px){.nbx{width:100%}.nbs{flex:none;width:460px;height:500px;padding:26px 24px 20px;border-radius:18px;background:radial-gradient(130% 62% at 50% -6%,#2F2F38,rgba(12,12,15,0) 74%),#0C0C0F}.nbg i em{font-size:22px}
+html[data-scr="game"] #stage#stage #nm.ok{background:#11804B!important;color:#FFF!important}html[data-scr="game"] #stage#stage #nm.no{background:#B3131C!important;color:#FFF!important}}
 .lgline,.lgrail{display:none}
 html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 28px 16px -18px rgba(23,23,40,.42)}
 html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 26px 16px -16px rgba(0,0,0,.8)}
@@ -21863,7 +21871,25 @@ html[data-theme="dark"] .sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:i
 /* lower phones: a lower strip, and only the keys give height, so the board and the helpers stay where they are */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:21px;--say-y:2px}.sdsay.on{font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){padding-top:28px}}
 @media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1.5px;padding-top:26px;padding-bottom:9px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:49px!important;min-height:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad) .tools button.tl#nb{height:44px!important}}
-@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--gx:0px!important;--gy:0px!important;--sheet:#FFF;--rc:#DEDEEA;--bxp:#F0F0F6;--thin:#CFCFDA;--rule:#17171C;--type:#17171D;--mine:#1D46B8;--wash:#D8F2E3;--cur:#FFF}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#2A2A32;--rc:#4B4B59;--bxp:#35353F;--thin:#44444F;--rule:#A6A6B4;--type:#F4F4F8;--mine:#A9C5FF;--wash:#1D4A36;--cur:#111114}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#FBF1D9;--rc:#EBD8AE;--bxp:#F5E7C6;--thin:#DFCDA2;--rule:#4A2110;--type:#1F1A14;--mine:#A3400F;--wash:#CFE8B4;--cur:#FFF}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#2B2620;--rc:#4C4335;--bxp:#383127;--thin:#443B2F;--rule:#C98A62;--type:#F7EBD6;--mine:#FFB58A;--wash:#28481C;--cur:#12100D}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c{background:var(--sheet)!important;border:0!important;border-radius:0!important;transform:none!important;font-size:clamp(18px,9.4cqw,41px)!important;box-shadow:inset -1px -1px 0 var(--thin)!important;margin:0!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br{box-shadow:inset -2.5px 0 0 var(--rule),inset 0 -1px 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.bb{box-shadow:inset 0 -2.5px 0 var(--rule),inset -1px 0 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br.bb{box-shadow:inset -2.5px -2.5px 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(9n):not(.bb){box-shadow:inset 0 -1px 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.bb:nth-child(9n){box-shadow:inset 0 -2.5px 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(n+73):not(.br){box-shadow:inset -1px 0 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br:nth-child(n+73){box-shadow:inset -2.5px 0 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(81){box-shadow:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.peer:not(.flat){background:var(--bxp)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.peer.rc:not(.flat){background:var(--rc)!important}
+/* printed: no tiles, no engraving. Yours in blue, in Greek in the red-brown of the pots */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c>b{text-shadow:none!important;top:0!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c:is(.user,.given):not(.same,.clash,.wrong)::before{content:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.given:not(.same,.clash){color:var(--type)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.user:not(.same,.clash,.wrong){color:var(--mine)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:is(.same,.clash):not(.sel)::before{inset:3px 4px 4px 3px;border-radius:7px;box-shadow:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.clash.clash:not(.sel)::before{box-shadow:inset 0 0 0 2px var(--clash-ink,#A9121B)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.flat:not(.sel){background:var(--wash)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks{animation:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks::after{content:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks>b{animation:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.flat:not(.sel){box-shadow:inset calc((1 - var(--bx))*3px) calc((1 - var(--by))*3px) 0 var(--lock)!important}
+/* the picked square: a cursor on the paper */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel:not(.wrong){z-index:2;background:var(--cur)!important;border-radius:5px!important;box-shadow:inset 0 0 0 3px var(--c-acc,var(--red)),0 0 0 1px var(--c-acc,var(--red)),0 3px 7px rgba(16,16,32,.35)!important;outline:0}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.noting:not(.sdone) .c.sel:not(.wrong){box-shadow:0 3px 7px rgba(16,16,32,.35)!important;outline:3px dashed var(--c-acc,var(--red));outline-offset:-3px}
+/* a card that doesn't belong there stands on the sheet */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.wrong{z-index:5!important;color:#FFF!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:7px;background:linear-gradient(#D02A34,#A9121B);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #6E0A10,0 9px 10px rgba(10,10,20,.45);transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong>b{transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::after{content:"";position:absolute;z-index:1;inset:auto;right:-7px;top:-11px;width:17px;height:17px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#B3131C 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#B3131C 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#FFF;box-shadow:0 0 0 1.5px #B3131C;transform:none;animation:none;opacity:1}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong:nth-child(9n)::after{right:-1px}
+@media (prefers-reduced-motion:no-preference){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong::before{animation:sdhop .3s .13s ease-out backwards}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong>b{animation:sdhop .3s .13s ease-out backwards}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong::after{animation:sdcross .16s .13s backwards}}
+@keyframes sdhop{0%{opacity:0;transform:none}1%{opacity:1;transform:none}45%{transform:translateY(-15px)}75%{transform:translateY(-3px)}}
+@keyframes sdcross{0%{opacity:0;transform:scale(.3)}}
+/* the card in the air (sudoku-card.js) */
+.sdcard{position:fixed;font-style:normal;z-index:60;display:grid;place-items:center;border-radius:8px;pointer-events:none;color:#FFF;font-family:var(--f-body);font-weight:800;line-height:1;background:linear-gradient(#27B474,#1A8F59);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 3px 0 #0E5C38,0 10px 14px rgba(10,10,24,.35)}
+.sdcard.no{background:linear-gradient(#D02A34,#A9121B);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 3px 0 #6E0A10,0 10px 14px rgba(10,10,24,.35)}html[data-skin="greek"] .sdcard:not(.no){background:linear-gradient(#46A835,#2F7A22);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 3px 0 #1D4E14,0 10px 14px rgba(10,10,24,.35)}
+/* solved: the whole sheet, printed, in one light */html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone .c{background:var(--wash)!important;border-color:var(--wash)!important;color:var(--type)!important}html[data-scr="game"]:not([data-skin="greek"]):is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone .c{background-image:linear-gradient(118deg,#BDEBD0 12%,#F0FBF5 42%,#D3F3E0 60%,#B2E4C7)!important}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone .c{background-image:linear-gradient(118deg,#1D4A36 12%,#2C7352 42%,#235A41 60%,#1A4230)!important}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone .c{background-image:none!important}
+/* pencil marks keep off the corner */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c .notes{inset:4px 5px 5px!important}@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c .notes{inset:2px 7px!important}}
+/* the lower margin of the sheet */
+@media (max-width:699px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mt:-9px;--mh:34px;--mx:9px;--paper:#FFF;--pen:#4A4A56}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--paper:#2A2A32;--pen:#D5D5DF}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mt:0px;--mh:26px;--mx:0px;--paper:#FBF1D9;--pen:#5C4A33}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--paper:#2B2620;--pen:#DCCDB2}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{display:flex;align-items:center;justify-content:center;gap:7px;position:absolute;left:var(--mx);right:var(--mx);top:var(--mt);height:var(--mh);box-sizing:border-box;margin:0;padding:0 6px;border:0;border-top:2.5px solid #17171C;border-radius:0 0 8px 8px;pointer-events:none;background:var(--paper);color:var(--pen);font:600 15px/20px var(--f-body);white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.35);animation:none}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{border-top-color:#A6A6B4}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{border-top-color:#4A2110}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{border-top-color:#C98A62}
+.sdsay:not(.on)::after{content:"Each row, column and box: 1 to 9"}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.on{color:var(--ink);font-weight:700}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.bad{background:#FBE3E5;color:#A3101A}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:none}
+.sdsay.bad::before{content:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad{--paper:#D3F3E0;--pen:#1D4A36}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad{--paper:#1D4A36;--pen:#D8F2E3}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad{--paper:#CFE8B4;--pen:#2B4A1C}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad{--paper:#28481C;--pen:#DCF0CC}
+}
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mh:29px}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mh:21px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{font-size:14px}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mt:-12px;--mh:28px;--mx:6px}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad{--mt:0px;--mh:17px;--mx:0px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay{font-size:13px;border-top-width:1.5px}}
 @media (max-width:699px){
 .stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
 html[data-theme="dark"] .stage>.pad{--st-a:#7C7C88;--st-b:#121216;--st-bed:#000}
@@ -22006,10 +22032,10 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)
 /* 36 doors: every other row is painted a tone paler (by place only, so it says nothing about what is inside), so the eye keeps its row. Greek: two bronzes (play-pairs.css) */html:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(152deg,#9CADC8,#71829F 32%,#526379 84%)}html[data-theme="dark"]:not([data-skin="greek"]) .pairs:has(button:nth-child(17)) button:is(:nth-child(12n+1),:nth-child(12n+2),:nth-child(12n+3),:nth-child(12n+4),:nth-child(12n+5),:nth-child(12n+6)){--prlac:linear-gradient(152deg,#7F90AB,#566783 32%,#3D4D64 84%)}
 /* the doors on the how-to card (components/manual/examples-shapes.js) */
 .prhd{fill:#43546E}.prhd.now{fill:#E9E9EE}html[data-skin="greek"] .prhd{fill:#9A6C30}html[data-skin="greek"] .prhd.now{fill:#DDD3BF}html[data-skin="greek"] .prhv{display:none}
-.pairs{--lp-no:#FF4A4F}html[data-skin="greek"] .pairs{--lp-no:#E0252B}
+.pairs{--lp-no:#FF4A4F;--lp-ok:#3FD68B}html[data-skin="greek"] .pairs{--lp-no:#E0252B;--lp-ok:#3E9B2F}
 #stage#stage#stage .pairs button .in{top:var(--prl,0px)}
 #stage#stage#stage .pairs button::after{content:"";position:absolute;left:50%;top:-4px;width:50%;height:calc(var(--prl,12px) + 1px);transform:translateX(-50%);border-radius:4px;background:var(--lp,transparent)}
-.pairs button.got{--lp:var(--prglow)}
+.pairs button.got{--lp:var(--lp-ok)}
 #stage .pairs button.prred.prred{--lp:var(--lp-no)}
 /* found, and calm: the glow round it goes, a low lamp of its own color stays on inside: silver, blue or gold. Only the niche behind the object is drawn anew, over the bright one */
 .pairs button.got{--prsoft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3CradialGradient id='w' cx='.5' cy='.44' r='.62'%3E%3Cstop offset='.2' stop-color='%23FBFBFF'/%3E%3Cstop offset='1' stop-color='%23B5B7C6'/%3E%3C/radialGradient%3E%3Cpath d='M0 0H100V100H0Z' fill='%237C7D8A'/%3E%3Cpath d='M0 0L12 5.5V83L0 100Z' fill='%238D8E9B'/%3E%3Cpath d='M100 0L88 5.5V83L100 100Z' fill='%23AEAFBC'/%3E%3Cpath d='M0 100L12 83H88L100 100Z' fill='%23D5D6DE'/%3E%3Cpath d='M12 5.5H88V83H12Z' fill='url(%23w)'/%3E%3Cpath d='M24 5H76V7.500H24Z' fill='%23FFF'/%3E%3C/svg%3E")}
@@ -22020,7 +22046,7 @@ html:not([data-skin="greek"]) #stage#stage#stage .pairs:has(button:nth-child(17)
 #stage#stage#stage .pairs:not(.prall) button.calm .in::after{opacity:1}
 #stage#stage#stage .pairs button.got .in,#stage#stage#stage .pairs button.got::after{transition:box-shadow .28s,opacity .28s,background-color .28s}
 #stage#stage#stage .pairs:not(.prall) button.calm .in{box-shadow:none}#stage#stage#stage .pairs:not(.prall) button.calm::after{opacity:.7}
-#stage#stage#stage .pairs:not(.prall) button.calm:has(.c0){--prdim:.97;--lp:#DFE2EE}
+#stage#stage#stage .pairs:not(.prall) button.calm:has(.c0){--prdim:.97}
 @media (prefers-reduced-motion:no-preference){
 #stage#stage#stage .pairs .bk{transition:transform .29s cubic-bezier(.35,.1,.25,1)}
 #stage#stage#stage .pairs .bk::after{transition:opacity .08s .04s}
@@ -22149,8 +22175,11 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:rela
 /* on it the mark, moving at the pace of your best, with a rim in the color of the page so it shows on the filled bar too; your best itself keeps its place on the line above */
 .racebar.bytime u::after{box-shadow:0 0 0 2px var(--bg)}
 html.lay-d[data-scr="game"] .gwrap.gwrap.rdgo:not(.bst0):has(.racebar.bytime) .gmeta:not(:has(.chip+.chip)){opacity:1}
-/* the board games: your best time running out, and nothing under it */
-.racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.drain)>.status:not(.gsay)::after{opacity:0}
+/* Trail and Crowns: your time fills towards the mark, gray once it is past your best. Sudoku: your best time running out. Nothing under either */
+.racebar.own i{transition:transform 1s linear,background .2s}.racebar.own.over i{background:var(--muted)}
+.racebar.drain i{transform:none;transition:transform 1s linear}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar:is(.own,.drain))>.status:not(.gsay)::after{opacity:0}
+/* Mate Finder, Rated: there is nothing to fill, so no bar */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.status:not(.gsay)::after{display:none}
 html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
 /* the mark: as wide as the bar and moved along it, so it glides */
 .racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
@@ -22407,6 +22436,108 @@ html.lay-d[data-scr="game"][data-fit="5"]:not([data-skin="greek"]) .rpage{--rk:.
 html.lay-d[data-scr="game"][data-fit="5"]:not([data-skin="greek"]) .rnorm{display:none}
 html.lay-d[data-scr="game"][data-fit="6"]:not([data-skin="greek"]) .rpage{--rk:.6}html.lay-d[data-scr="game"][data-fit="6"]:not([data-skin="greek"]) .rnorm,html.lay-d[data-scr="game"][data-fit="6"]:not([data-skin="greek"]) .urng{display:none}
 html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) .rpage{--rk:.5}html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) .rnorm,html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) .urng,html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) .olb{display:none!important}
+@media (max-width:699px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap{--fold:48px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap:has(.modes){--fold:96px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage{margin-top:-36px!important}
+/* the keys at both ends lie over the line, the rest of the header lets taps through */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar{position:relative;z-index:3;pointer-events:none;align-items:start}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar>button{pointer-events:auto}
+/* the name */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar h2{display:block!important;height:18px!important;min-height:0;font-size:13px!important;line-height:18px!important;letter-spacing:.02em!important;color:var(--muted)!important;margin:0!important;padding:0!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar h2 .gico{display:none}
+html[data-skin="greek"]:not(.help,#z#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les)) .gbar h2{color:var(--ink)!important}
+/* time and score */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.status:not(.gsay){padding-left:54px!important;padding-right:calc(var(--rdx,0px) + 54px)!important;pointer-events:none}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.racebar,html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.timerbar,html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rlamps{margin-top:-16px!important}
+/* N-Back has its row of lamps for a line */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.nbx)>.rlamps{margin:2px 54px 10px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest{display:none!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){left:54px!important;top:20px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{right:54px;top:15px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mkpick{top:58px}
+/* Mate Finder counts nothing on its bar */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.board)>.status::after{display:none!important}
+}
+/* Puzzle Rush: time and count on the line, the three kings behind the name */
+@media (max-width:699px) and (max-height:740px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar>.rushbar{left:54px;top:16px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives{position:absolute;left:120px;top:-15px;height:18px;gap:0}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives i{width:14px;height:17px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives .x::after{width:12px;height:12px;background-size:7px 7px,7px 7px,auto}
+}
+/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. A broken rule takes the name's place */
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status{overflow:visible!important;flex-wrap:nowrap!important}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status .cqn{position:absolute;top:-18px;margin:0;font-size:14px;line-height:18px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.trail)>.status .cqn{left:114px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status .cqn{left:140px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status>.cq .cqn{left:54px;color:var(--bad)}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.crowns):has(.status>.cq .cqn) .gbar h2{visibility:hidden}
+}
+@media (max-width:699px) and (max-height:740px){
+/* Series: larger numbers and roller; the bow keeps what the question needs */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.slock{--rh:66px;--fs:44px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.slock .kpad button{height:46px!important}
+/* Pairs: taller doors */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs){--prest:122px!important;--leg:24px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--prest:112px!important;--leg:14px!important}
+/* number keys */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform .kpad button{height:48px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:48px!important}
+/* Mate Finder: the move strip and what to do, both larger */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board~.lgrail.lgrail{--lh:66px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.board)>.lgline{max-height:96px}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.slock{--rh:54px;--fs:40px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.slock .kpad button{height:44px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--prest:110px!important;--leg:0px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform .kpad button{height:44px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:44px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board~.lgrail.lgrail{--lh:48px}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap:has(.stage>.board){--fold:86px}
+}
+@media (max-width:699px) and (max-height:740px){
+/* Rotation, Cube Fold: a larger dial, a larger net on the bare page */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:98px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:24px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:106px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet{margin:0!important;padding:4px 0!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet::before{display:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet>svg:not(.folding){padding:0!important;transform:none!important}
+/* Matrix: nine tiles and six keys, nothing else */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox{background:linear-gradient(var(--bg),#DCDCE2 40%,#CDCDD5)!important;box-shadow:inset 0 -1px 0 #BDBDC7!important;border-radius:0!important;width:calc(100% + 32px)!important;max-width:none!important;box-sizing:border-box!important;margin:0 -16px!important;--px:16px!important;--py:4px!important;--say-ink:var(--ink)}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox>.say{color:var(--ink)!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .mxbox>.mx{background:none!important;box-shadow:none!important;margin:0!important;padding-left:0!important;padding-right:0!important;padding-bottom:var(--tg)!important;--rest:378px!important}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox{background:linear-gradient(var(--bg),#26262D 40%,#1D1D22)!important;box-shadow:inset 0 -1px 0 #33333C!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts{background:none!important;box-shadow:none!important;margin:0!important;padding:14px 0 4px!important;max-height:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts::before{display:none!important}
+/* Quick Math: two drums and the keys */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox{background:none!important;box-shadow:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox>.say{color:var(--ink)!important}html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox>.say>span{color:inherit!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform{background:none!important;box-shadow:none!important}
+/* Digit Span: the cards hang on their axle */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox:has(>.dig){background:none!important;box-shadow:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox>.dig{background:none!important;box-shadow:none!important;margin:0 0 6px!important}
+/* Pairs: doors without a frame */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs){--cp:4px!important;--cg:8px!important;--leg:10px!important;--prest:116px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--cg:6px!important;--prest:114px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.pairs::before,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.pairs::after{display:none!important}
+/* Trail, Crowns, Mate Finder: what the frame said stands on the page, and the keys too */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail{background:none!important;box-shadow:none!important;padding-left:8px!important;padding-right:8px!important;padding-top:14px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail::after{display:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.crowns,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board{border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+/* Ink: the word on the bare page's own dark, edge to edge */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.inkbox{width:calc(100% + 32px)!important;max-width:none!important;margin-left:-16px!important;border-radius:0!important}
+/* Greek: no tray under the keys */
+html.lay-d[data-skin="greek"][data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage::after{display:none!important}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:87px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:18px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:86px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail{padding-top:9px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .mxbox>.mx{--rest:292px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts{padding:9px 0 4px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs){--cg:6px!important;--leg:0px!important;--prest:112px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--cg:5px!important}
+}
 /* ---- lobby ---- */
 html:not([data-skin="greek"]) .cstabs{margin:0;padding:0}
 html:not([data-skin="greek"]) .ccs .cslbl{font-family:var(--f-body);font-size:13px}

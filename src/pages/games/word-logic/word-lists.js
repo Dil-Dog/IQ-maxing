@@ -53,7 +53,7 @@ anchor ship root|plant|soil leaf branch|An anchor holds a ship in place, a root 
 judge court referee|match|whistle player rule|A judge oversees a court, a referee oversees a match|What a referee blows/Takes part in a match/What gets enforced|WHO OVERSEES WHAT
 petal flower page|book|paper ink word|A petal is part of a flower, a page is part of a book|The page’s material/Printed on a page/Part of a page|PART AND WHOLE
 hammer nail screwdriver|screw|glue wrench drill|A hammer drives in a nail, a screwdriver a screw|Holds without a tool/Another tool/Makes holes|TOOL AND FASTENER
-hour minute minute|second|clock time day|An hour is 60 minutes, a minute is 60 seconds|Shows the minutes/What minutes measure/Far longer|SIXTY IN ONE
+hour minute minute|second|clock time day|An hour is 60 minutes, a minute is 60 seconds|Shows the minutes/What minutes measure/Far longer|BIG AND SMALL UNIT
 mute speak blind|see|deaf look eye|Mute means unable to speak, blind unable to see|Unable to hear/Aiming the eyes/The part that sees|CANNOT DO IT
 novice expert apprentice|master|beginner teacher student|Novices become experts, apprentices masters|What an apprentice is/Teaches others/Also still learning|NEW AND SKILLED`,
     `ephemeral permanent candid|guarded|honest frank open|Ephemeral is not permanent, candid is not guarded|Close to candid/Means candid/Also means candid|OPPOSITES
