@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: the name bar and the strap. wlName() puts the bar with the name of the link in its place, between the two pairs of an analogy or over the four that belong.
-   Odd one out is a strap of five equal bars joined by steel links (wlStrapLinks); the bars are the keys. wlStrap() plays the answer: the odd bar is taken out sideways and lies alone below,
+   Odd one out is a strap of five equal bars joined by steel links (wlStrapLinks); the bars are the keys. wlStrap() plays the answer: the odd bar is taken out and lies alone below,
    the strap closes over the hole and the name bar comes down on it. A wrong pick is tugged at, holds, and says why. Looks: themes/lab/screens/word-strap.css and word-name.css. Listed by word-logic.js.
 */
 const wlStrapLinks = [1, 2, 3, 4].map(k => ["l", "r"].map(s => `<i class="wsl ${s}" style="--at:${k}" aria-hidden="true"></i>`).join("")).join("");
@@ -31,8 +31,8 @@ function wlStrap(vo, oddKey, badKey, group) {
   // your wrong pick: tugged at, but the links hold it
   if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
   const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translateY(${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
-  FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translateX(9%) rotate(4deg) scale(1.02)", offset: .5, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translate(4%,${y - 10}px) rotate(2deg) scale(.9)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
+  FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translateY(16px) rotate(1.5deg) scale(.88)", offset: .4, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translateY(${y - 8}px) rotate(1deg) scale(.88)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
   // a case behind the four, and the name on top of it
   const box = document.createElement("div"); box.className = "wscase"; box.style.height = end + 5 + "px"; vo.append(box); FX.a(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: wait + 200, fill: "backwards" });
-  wlName(vo, group, !badKey, "translateY(-70%)", { delay: wait + 190 });
+  wlName(vo, group, !badKey, "scaleY(.15)", { delay: wait + 190 });
 }
