@@ -7,27 +7,27 @@
    A part of results-page.js; called by components/router.js. Looks: results-handover.css.
 */
 // what flies: a part of the stage, or a part of a part (Rotation's dial without its keys, Unscramble's wall without its bench)
-const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".nbx>.nbs", ".cboard", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
+const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".nbx>.nbs", ".cend", ".cboard:not(:has(~.cend))", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
   const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
-  const calm = board.matches(".cboard"); // Symbol Code goes straight into the dial and is gone before the score stands there: no stop under a second number
-  setTimeout(() => {
-    if (!stage.isConnected) return; // the player has left
+  const calm = board.matches(".cboard,.cend"), disc = calm && board.dialSize; // Symbol Code goes straight into the dial and is gone before the score stands there: no stop under a second number
+  let went = 0; const go = () => {
+    if (!stage.isConnected || went++) return; // the player has left, or a tap was quicker
     const name = calm && oldName();
     const r = stage.getBoundingClientRect(), old = document.createElement("div"); old.id = "stage"; old.className = "stage hoold"; old.setAttribute("aria-hidden", "true");
     old.style.cssText = stage.style.cssText + `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    old.append(...stage.childNodes); stage.after(old); show(); $(".rpage", stage).classList.add("handed"); if (name) { old.append(name); $(".gbar h2").style.opacity = 0; } if (calm) $(".rpage", stage).classList.add("hocalm");
+    old.append(...stage.childNodes); stage.after(old); show(); $(".rpage", stage).classList.add("handed"); if (name) { old.append(name); $(".gbar h2").style.opacity = 0; } if (calm) $(".rpage", stage).classList.add("hocalm", disc ? "hodisc" : "hocalm");
     // two frames later the results have fitted themselves to the phone (results-fit.js)
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); if (name) $(".gbar h2").style.opacity = ""; return; }
       for (let e = board.parentNode; e !== old; e = e.parentNode) e.classList.add("hocase"); // what it lay in fades round it
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
-      const go = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = go(X - x, Y - y, dial.offsetWidth * (calm ? .5 : .62) / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
+      const at = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = at(X - x, Y - y, disc ? disc(dial) / w : dial.offsetWidth * (calm ? .5 : .62) / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
       $$(":scope>*,.hocase>*", old).forEach(e => !e.contains(board) && e !== name && FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" }));
       if (!calm && holds(stage)) {
         const top = dial.getBoundingClientRect().top - 6, foot = top + 6 + $(".rsay", stage).offsetTop - dial.offsetTop - 18 /* where the headline will stand: it is still coming up */, wide = innerWidth * .66 / w, low = (foot - top) / h, TM = 46, s = Math.min(wide, (foot - top - TM) / h), tm = s * w > innerWidth * .52, k = tm ? s : Math.min(wide, low);
-        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = go(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
+        const Y1 = tm ? (top + TM + foot) / 2 : foot - k * h / 2, there = at(X - x, Y1 - y, k), last = HO_FLY + HO_HOLD; holdDial(dial, HO_HOLD + 70);
         FX.a(board, [{ transform: "none" }, { transform: there }], fly);
         FX.a(board, [{ transform: there }, { transform: face }], { duration: HO_LAND, delay: last, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
         if (tm) scoreOver(old, $("#scoreN", stage), Y1 - k * h / 2 - 10, last);
@@ -37,11 +37,13 @@ function handOver(stage, show) {
         FX.a(board, [{ transform: "none" }, { transform: face }], fly);
         anims.push(FX.a(board, [{ opacity: 1 }, { opacity: 0 }], { duration: HO_FADE, delay: HO_FLY, easing: "ease-in", fill: "forwards" }));
       }
+      if (disc) board.meet(dial, fly); // Symbol Code: a round thing that lands as the dial itself, number on number
       if (board.land) board.land(dial, holds(stage) ? HO_FLY + HO_HOLD + HO_LAND : HO_FLY + HO_FADE); // N-Back: the ring fills as it lands
       const end = anims.pop(), off = () => { old.remove(); const n = $("#scoreN", stage); if (n) n.style.visibility = ""; const h = name && $(".gbar h2"); if (h) { h.style.opacity = ""; FX.a(h, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 }); } };
       end.finished.then(off, off);
     }));
-  }, stay);
+  };
+  setTimeout(go, stay); board.goOn = go; // goOn: Symbol Code's end calls it for a tap
   return true;
 }
 // a low phone has the game's name small above the live line, and large on the results: the small one stays until the board is gone, so the header doesn't move above it

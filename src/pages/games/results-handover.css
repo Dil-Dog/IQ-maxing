@@ -21,5 +21,7 @@ html:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:hodial .12s .24s e
 html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:var(--arcn,rarc) .42s .34s cubic-bezier(.4,.1,.3,1) backwards}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed.isbest .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards,rbest .4s .95s ease-out backwards}
 /* Symbol Code: the score comes once the machine is gone (280 ms on its way, 150 to fade) */
 html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed.hocalm .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.hocalm .rscore>*{animation-delay:.5s!important}
+/* its disc lands on the dial with the same number on it: the score stands there from that moment */
+html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore{animation:hodial .02s .27s backwards!important}html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore>*{animation:none!important}
 @keyframes hosay{from{opacity:0;transform:scale(.8)}}
 html .stage .handed.handed.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.18s!important}html .stage .handed.handed.rpage>:is(.rnext,.rkeys){animation-delay:.26s!important}

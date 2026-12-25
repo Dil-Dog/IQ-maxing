@@ -3,6 +3,7 @@
    from under the belt sets a plate with its digit on the card's foot: green when you were right; after a miss your digit is on it first, struck through in red, then the right one in the green outline of a shown answer, and the symbol's own
    column in the key lights up for a moment. At 0:00 the lens says Time. The plate rides on top of the press, so neither symbol nor digit is ever covered.
 */
+@include pages/games/symbol-code-end.js
 /* ---------- Symbol Code (coding) ---------- */
 const CODE_GL = [
   `<circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="2.6" class="f"/>`, `<path d="M20 7L33 31H7z"/>`, `<path d="M20 7v26M7 20h26"/>`,
@@ -17,7 +18,7 @@ G({
   fmt: s => s + " correct", statLabel: "Most correct",
   mount(stage, ctx) {
     const lvl = 1, N = 9;
-    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = [];
+    let map = shuffle([...Array(N).keys()]), queue = [], ok = 0, bad = 0, got = 0, left = 90, hidden = false, last = -1, shownAt = 0, rts = [], lastD = 0, lastAt = 0, gone = [], tale = []; // tale: every answer of the round in order: [drawing, its digit, right?]
     const glyphs = shuffle([...Array(9).keys()]).slice(0, N); // which drawings this game uses
     stage.innerHTML = `<div class="timerbar"><i id="ct" style="width:100%"></i></div><div class="status" id="cs2"></div><div class="plate qbox cboard ontray"><div class="ckey" id="ck" style="grid-template-columns:repeat(${N},minmax(0,1fr))"></div><div class="cstrip" id="cq"></div></div><div class="pad cpad keytray" id="cp"></div><div class="explain" id="ce"></div>`;
     const ck = $("#ck", stage), cq = $("#cq", stage), cp = $("#cp", stage), cs2 = $("#cs2", stage), ce = $("#ce", stage), combo = { hit: () => 1, miss() {}, n: 0, best: 0 };
@@ -44,7 +45,7 @@ G({
     // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
     const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     // the symbol you just answered stands on the left with its digit
-    const done = (ok, d, yours) => gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
+    const done = (ok, d, yours) => { tale.push([glyphs[queue[0]], d, ok]); gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`]; };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -72,7 +73,7 @@ G({
     cp.onclick = e => { const b = e.target.closest("[data-d]"); if (b) input(+b.dataset.d); };
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
-    // the end (results-handover.js asks once the round is saved): a short beat under the lens before the machine leaves
+    // the end of a round without an answer (results-handover.js asks once it is saved): a short beat under the lens before the machine leaves
     const box = $(".cboard", stage); box.lookBack = () => { const c = getComputedStyle(box); ["--lz", "--cvh", "--cvf", "--gp"].forEach(v => box.style.setProperty(v, c.getPropertyValue(v))); /* a low phone has its own sizes while playing: the machine keeps them on its way out */ $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
@@ -80,6 +81,7 @@ G({
       if (lvl >= 4 && t === 15) { hidden = true; ck.classList.add("hid"); SFX.p("coding.hide"); ce.textContent = "The key is hidden now. A mistake shows it briefly."; ctx.t(() => ce.textContent = "", 2600); }
       if (left <= 0) {
         const mid = rts.sort((a, b) => a - b)[rts.length >> 1]; // the middle one of the times to a right answer: one long pause does not change it
+        codeEnd(stage, tale); // the end, made of these answers (symbol-code-end.js)
         ctx.done(ok, `${ok} right, ${bad} wrong${rts.length > 4 ? ` · typical answer ${(mid / 1000).toFixed(1)} s` : ""}`, { raw: ok });
       }
     }, 1000);
