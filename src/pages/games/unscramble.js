@@ -98,7 +98,7 @@ G({
       ctx.t(() => { uSkip = false; const r = sl.getBoundingClientRect(); next(); stack(w, r); afterglow("won", SIGN_DIM); }, 460);
     }
     $("#uf", stage).onsubmit = e => {
-      e.preventDefault(); if (uSkip) return; const w = ua.value.trim().toLowerCase(); if (!w) return;
+      e.preventDefault(); if (uSkip || sg.dataset.is === "bad") return; /* the last letter has already sent the word: Enter on top of it must not send it twice, or its letters never land */ const w = ua.value.trim().toLowerCase(); if (!w) return;
       if (sig(w) === sig(cur) && (w === cur || WORDS.includes(w) || ALT_WORDS.includes(w))) { if (hint < 2) got += combo.hit(sl.lastElementChild); words++; rollCount(us, got, ptsWord(got)); ask(); uWin(w); }
       else { SFX.p("anagram.no"); combo.miss(); is("bad"); ready(); FX.shake(sl); sayVerdict(ue, false, "Not that word"); drop(); }
     };
