@@ -1,0 +1,34 @@
+/* ABOUT THIS FILE
+   Number Hunt's result, both looks: a round plate of the black case, on it the 25 gold keys as a ring, in the middle the time on black glass or, after a new best, on red enamel (pages/games/number-hunt-end.js builds and moves it).
+   .hemedal = the results with it; .hering = plate (::before), keys (i) and face (::after), --hr: its width; --hka: a key's angle, --hkr: how far from the middle; .heplain = too small for numbers.
+   .helens = the plain black of the closing case; .hetime = the time on its way. Listed by number-shaped.css.
+*/
+.hering{--hr:var(--ring);position:absolute;z-index:0;left:0;top:0;width:var(--hr);height:var(--hr);border-radius:50%;pointer-events:none}
+html[data-skin="greek"] .scorewrap>.hering{--hr:calc(var(--ring)*.86);left:7%;top:7%}
+.hering::before{content:"";position:absolute;inset:-1.2%;border-radius:50%;background:radial-gradient(circle,#0A0A0C 64%,#1F1F26 69%,#101013);box-shadow:0 0 0 1.5px #5A5A66,0 0 0 3px #1B1B20,0 4px 0 3px #0B0B0D,0 18px 24px -6px rgba(23,23,40,.5)}
+html[data-skin="greek"] .hering::before{box-shadow:0 0 0 3px var(--terra),0 4px 0 3px #7A3A1C,0 14px 18px -6px rgba(78,60,30,.5)}
+/* a key: wide outside, narrow inside; its sloping edge, on it the dished top */
+.hering>i{--hkr:.428;position:absolute;left:50%;top:50%;width:calc(var(--hr)*.118);height:calc(var(--hr)*.128);margin:calc(var(--hr)*-.064) 0 0 calc(var(--hr)*-.059);display:grid;place-items:center;clip-path:polygon(0% 0%,100% 0%,86% 100%,14% 100%);background:linear-gradient(#FFF6CF,#EDC04A 18%,#B47B12 80%,#6E4606);transform:rotate(var(--hka)) translateY(calc(var(--hr)*-1*var(--hkr)))}
+.hering>i::before{content:"";position:absolute;inset:6% 7% 16%;clip-path:inherit;background:linear-gradient(155deg,#C98F1D,#F0C24B 38%,#FFE693 72%,#F6CE5E)}
+.hering>i>b{position:relative;top:-4%;font:800 max(12px,calc(var(--hr)*.05))/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:-.03em;color:#3B2300;transform:rotate(calc(-1*var(--hka)))}
+html[data-skin="greek"] .hering>i>b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
+.hering.heplain>i>b{opacity:0}
+/* the face: glass or enamel, with the light of the case's window on it */
+.hering::after{content:"";position:absolute;inset:14.5%;border-radius:50%;background:linear-gradient(112deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 34%,#0000 34.4%),radial-gradient(circle at 50% 30%,#2A2A32,#131317 70%);box-shadow:inset 0 0 0 1.5px #C08A22,inset 0 6px 12px rgba(0,0,0,.6)}
+:is(.isbest .hering,.hering.best)::after{background:linear-gradient(112deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.28),transparent 60%),var(--red);box-shadow:inset 0 0 0 1.5px #FFD977,inset 0 5px 12px rgba(80,0,8,.45)}
+html[data-skin="greek"] :is(.isbest .hering,.hering.best)::after{background:linear-gradient(112deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 34%,#0000 34.4%),radial-gradient(130% 100% at 50% 112%,rgba(0,0,0,.25),transparent 60%),#338527}
+/* the old dial makes room */
+html:is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap .sring{display:none}
+html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap:is(*,#h)::before,html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .hemedal.rpage>.scorewrap:is(*,#h)::after{content:none}
+html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore :is(b,span){color:#FFE48F;text-shadow:0 0 18px rgba(255,186,56,.45)}html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal .rscore span{color:#E9E2CF;text-shadow:none}
+html:is(*,#h#h#h#h#h#h#h#h) .stage .hemedal.isbest .rscore :is(b,span){color:#FFF;text-shadow:0 1px 2px rgba(60,0,0,.35)}
+html:is(*,#h#h#h#h#h) .stage .hemedal .rscore b{font-size:min(calc(var(--ring)*.3),calc(var(--ring)*.74/var(--n)))}
+html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .hemedal .scorewrap::before{inset:-7%}html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .hemedal .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.82/var(--n)))}
+html[data-skin="greek"] .hemedal .gkolive{translate:0 calc(var(--ring)*-.065)}/* the olive sprig over the ring, not on 25 and 1 */
+/* on the way */
+.helens{position:absolute;inset:-60px;z-index:1;background:linear-gradient(#1D1D23,#101013)}
+.hetime{position:fixed;z-index:7;white-space:nowrap;transform-origin:0 0;font-variant-numeric:tabular-nums}
+.hoold~.hering>i{will-change:transform}
+.hoold.heclose>.hsheet{border-radius:0 0 16px 16px;box-shadow:var(--kc-foot)}html[data-skin="greek"] .hoold.heclose>.hsheet{border-radius:0 0 8px 8px;box-shadow:var(--kc-foot)}
+/* the results lie under the case from the start, so they need no entrance */
+html .stage .handed.handed.hemedal.rpage>:is(.rsay,.rsub,.urng,.rnorm,.rnext,.rkeys){animation:none!important}

@@ -10,8 +10,10 @@
 .hoold .hocase{background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible!important}.hoold .hocase:is(*,#h)::before,.hoold .hocase:is(*,#h)::after{content:none!important}
 .hoold>:is(.crowns,.trail,.sd,.pairs,.hsheet),.hoold .nbs{will-change:transform,opacity}
 .hoold .nbx .cin,.hoold:has(.nbx)>.rlamps{visibility:hidden}/* N-Back: its name and the row of lamps do not travel with the plates */
+/* Number Hunt: the keys are the lower part of a case; on their own way they get a top edge like the other three */
+.hoold>.hsheet{border-radius:16px;box-shadow:0 -5px 0 #17171B,0 -7px 0 #4A4A55,var(--kc-foot)}html[data-skin="greek"] .hoold>.hsheet{border-radius:8px;box-shadow:0 -4px 0 #1D1C20,0 -11px 0 var(--terra),var(--kc-foot)}
 /* these three lie in a case, which stays behind: they take its frame with them */
-html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}
+html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h)>.sd{border-radius:16px!important}/* Sudoku's bottom edge lies on its keys: alone it is round too */
 html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation:none}
 html[data-scr="game"][data-scr="game"] .stage .handed.rpage .sring .dial{animation:none}
 html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed .rscore>*{animation:hosay .2s .4s ease-out backwards!important}

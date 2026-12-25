@@ -10,7 +10,7 @@
 const HO_BOARDS = [".crowns", ".trail", ".sd", ".pairs", ".hsheet", ".wlend", ".nbx>.nbs", ".cend", ".cboard:not(:has(~.cend))", ".mbox", ".inkbox", ".rot>.rtgt", ".qbox:not(.ttray)", ".slock", ".sign>.sign-wall", ".pgrid", ".board"].map(b => ":scope>" + b).join(), HO_STAY = 260, HO_FLY = 280, HO_FADE = 150, HO_HOLD = 460, HO_LAND = 230;
 function handOver(stage, show) {
   const board = $(HO_BOARDS, stage); if (!board || !FX.ok()) return false;
-  const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes
+  const stay = board.lookBack ? board.lookBack() : HO_STAY; // N-Back and Word Logic show the round once more before it goes, Number Hunt its golden board
   const calm = board.matches(".cboard,.cend"), disc = calm && board.dialSize; // Symbol Code goes straight into the dial and is gone before the score stands there: no stop under a second number
   let gone = false;
   const go = () => {
@@ -24,6 +24,7 @@ function handOver(stage, show) {
     // two frames later the results have fitted themselves to the phone (results-fit.js)
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const dial = $(".scorewrap,.rspl .rg", stage); if (!dial || !old.isConnected) { old.remove(); if (name) $(".gbar h2").style.opacity = ""; return; }
+      if (board.ownWay && $(".scorewrap", stage)) return board.ownWay(old, dial); // Number Hunt goes its own way (number-hunt-end.js), and takes the old screen away itself
       for (let e = board.parentNode; e !== old; e = e.parentNode) e.classList.add("hocase"); // what it lay in fades round it
       const mid = e => { const q = e.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, [x, y] = mid(board), [X, Y] = mid(dial);
       const at = (dx, dy, s) => `translate(${dx}px,${dy}px) scale(${s})`, w = board.offsetWidth, h = board.offsetHeight, face = at(X - x, Y - y, disc ? disc(dial) / w : dial.offsetWidth * (calm ? .5 : .62) / Math.hypot(w, h)), anims = [], fly = { duration: HO_FLY, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" };
