@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Word Logic: the small marks. The cross on a wrong word while it tries the socket, the "Answer" plate on the word the game put in for you, the arrow on the name bar ("a tap goes on": wlGoOn() in
+   pages/games/word-logic/word-turn.js) and "Level 2" beside the points. Both looks. A part of word-plates.css, which lists it.
+*/
+.wlx{position:absolute;right:-4px;top:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ak-no);box-shadow:0 0 0 2px #FFF}
+.wlx>svg{width:15px;height:15px;fill:none;stroke:#FFF!important;stroke-width:4;stroke-linecap:round}
+html[data-scr="game"] .qbox.ttray .vq .w>.rtag.okt{position:absolute;left:4px;right:4px;width:auto;margin:0;padding:0;transform:none;bottom:4px;height:calc(var(--ak-pl) - 4px);border-radius:0 0 8px 8px;background:var(--ak-ok);color:var(--ak-ink);font:700 clamp(13px,var(--ak-pl) - 15px,16px)/calc(var(--ak-pl) - 4px) var(--f-body);letter-spacing:-.01em;text-align:center;text-transform:none;text-shadow:none;animation:akup .2s .1s backwards}
+html .qbox .vq .w:has(>.rtag)>u{translate:0 -2px}@media (max-width:699px) and (max-height:740px){html .qbox .vq .w:has(>.rtag)>u{translate:0 calc(var(--ak-pl)*-.36);scale:.86}}
+html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--ak-pl:27px}}@media (max-height:620px){html .stage .ttray{--ak-pl:20px}}
+.wname::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-6px;border:solid #FFF;border-width:3px 3px 0 0;border-radius:1px;rotate:45deg;opacity:.85;animation:wlgo .25s .5s ease-out backwards}
+@keyframes wlgo{from{opacity:0;translate:-8px 0}}
+.status .wllv{margin-left:10px;color:var(--wy-ok);font:700 14px/20px var(--f-body);white-space:nowrap}
+html[data-theme="dark"] .status .wllv{color:#4AD494}
+@media (max-height:620px){.wlx{width:22px;height:22px}.wlx>svg{width:12px;height:12px}}
+@media (prefers-reduced-motion:reduce){.wname::after{animation:none}}

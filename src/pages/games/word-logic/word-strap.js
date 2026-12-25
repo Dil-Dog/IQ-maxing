@@ -10,12 +10,12 @@ const wlReason = why => { const m = why.match(/^Four [^.]*\. (.*)$/); return m &
 // the bar with the name, as large as its room allows. from: where it comes from while it lands
 function wlName(box, name, ok, from, o) {
   const bar = document.createElement("div"); bar.className = "wname" + (ok ? " won" : ""); bar.innerHTML = `<b>${name}</b>`; box.append(bar);
-  const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 28; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
+  const b = bar.firstElementChild, size = parseFloat(getComputedStyle(b).fontSize), room = bar.clientWidth - 78 /* the arrow */; if (b.offsetWidth > room) b.style.fontSize = Math.floor(size * room / b.offsetWidth * 2) / 2 + "px";
   FX.a(bar, [{ transform: from, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "cubic-bezier(.3,.9,.4,1.15)", fill: "backwards", ...o });
 }
-// the bars come up one after the other, each pulled along by the one before
+// the bars come one after the other, each inside its own place, so the foot of the board cuts none of them
 function wlDeal(vo) {
-  [...vo.querySelectorAll("button,.wsl")].forEach(el => { const k = el.matches("button") ? +el.dataset.i : +el.style.getPropertyValue("--at") - .5; FX.a(el, [{ transform: `translateY(${14 + k * 9}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 20 + k * 40, fill: "backwards" }); });
+  [...vo.querySelectorAll("button,.wsl")].forEach(el => { const k = el.matches("button") ? +el.dataset.i : +el.style.getPropertyValue("--at") - .5; FX.a(el, [{ transform: `translateY(-6px) scale(.96)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 20 + k * 40, fill: "backwards" }); });
 }
 // oddKey: the one that doesn't belong. badKey: the wrong one you pressed, or null. The last places are set at once, the way there is only motion
 function wlStrap(vo, oddKey, badKey, group) {

@@ -1,10 +1,11 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
    until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are the bars of a linked strap and the keys themselves; the odd one is taken out, the strap closes and the same bar names the four.
-   Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js.
+   Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js; the pause after an answer: word-turn.js.
 */
 @include pages/games/word-logic/word-joins.js
 @include pages/games/word-logic/word-strap.js
+@include pages/games/word-logic/word-turn.js
 const VB = {};
 for (const m in VB_SRC) VB[m] = VB_SRC[m].map((s, t) => s.trim().split("\n").map((l, i) => {
   const p = l.split("|"); const id = m + t + "." + i;
@@ -23,7 +24,7 @@ G({
     const keys = `<div class="vopts${odd ? " odd" : ""}" id="vo"></div>`;
     stage.innerHTML = `<div class="status" id="vs"></div><div class="plate qbox ttray${odd ? " wlodd" : ""}"><div class="say" id="ve" aria-live="polite"></div>${odd ? keys : '<div class="vq veq" id="vq" role="img"></div>'}</div>${odd ? "" : keys}`;
     const vs = $("#vs", stage), vq = $("#vq", stage), vo = $("#vo", stage), ve = $("#ve", stage);
-    const lamps = roundLamps(stage);
+    const lamps = roundLamps(stage), turn = wlGoOn(stage, ctx, ve);
     function next() {
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
@@ -31,9 +32,9 @@ G({
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
-      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false; sayAsk(ve, odd ? "Which word doesn’t belong?" : "What completes the pair?");
+      cur = pick(pool); used.add(cur.id); asked.add(cur.id); locked = false;
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; vs.className = "status"; stage.style.setProperty("--qp", qi / 12); lamps.at(qi);
-      opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]);
+      opts = shuffle(odd ? [...cur.fit, cur.ans] : [cur.ans, ...cur.ds]); sayAsk(ve, odd ? wlAsk(opts) : "What completes the pair?");
       if (odd) vo.classList.remove("shut", "won");
       else { vq.classList.remove("shut"); const [a, b, c] = cur.q, w = x => `<span class="w"><u>${x}</u></span>`; vq.setAttribute("aria-label", `${a} is to ${b} as ${c} is to what?`);
         vq.innerHTML = `<div class="vp">${w(a)}${WL_LINK}${w(b)}</div><div class="wband"><b class="eq">as</b></div><div class="vp">${w(c)}${WL_LINK.replace("wlk", "wlk open")}<span class="w q" id="vblank"><u>?</u></span></div>`; }
@@ -44,24 +45,24 @@ G({
       if (odd) wlDeal(vo); else $$("button", vo).forEach((el, k) => FX.a(el, [{ transform: "translateY(14px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 280, delay: 120 + k * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
     }
     function answer(i) {
-      if (locked || i < 0 || i >= opts.length) return; locked = true;
-      const b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
+      if (locked || turn.fresh() || i < 0 || i >= opts.length) return; locked = true;
+      const was = tier, b = vo.children[i], ok = opts[i] === cur.ans, good = vo.children[opts.indexOf(cur.ans)];
       b.classList.add(ok ? "ok" : "no"); if (!ok) { if (odd) { good.classList.add("rvl"); answerTab(good); } answerTab(b, odd ? cur.tag + " too" : cur.no[cur.ds.indexOf(opts[i])], "bad"); if (!odd) wlTag(b); }
       if (!odd) vo.classList.add("lock");
       if (ok) {
-        const tier0 = tier; right++; pts += tier; run++;
+        right++; pts += tier; run++;
         if (run >= 2 && tier < 3) { tier++; run = 0; peak = Math.max(peak, tier); ctx.t(() => SFX.p("verbal.up"), 260); }
-        SFX.p("verbal.ok", tier); floatPts(b, "+" + (tier0));
+        SFX.p("verbal.ok", tier); floatPts(b, "+" + was);
       } else { run = 0; tier = Math.max(1, tier - 1); SFX.p("verbal.no"); }
       if (odd) wlStrap(vo, good, ok ? null : b, wlGroup(cur.why + ".", cur.tag));
       else { // the right cap leaves its key and drops into the socket, the link shuts over it, and a pair you found rises as one
-        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) good.classList.add("rvl"); FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, cur.name); };
+        const seat = () => { const bl = $("#vblank", vq); $("u", bl).textContent = cur.ans; bl.classList.add(ok ? "ok" : "rvl"); if (!ok) { good.classList.add("rvl"); answerTab(bl); } FX.flyFrom(bl, good, 210); wlLatch(vq, ok, ctx.t, cur.name); };
         if (ok) seat(); else wlMiss(vq, b, opts[i], ctx.t, seat);
       }
-      vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts));
+      vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
       const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
-      ctx.t(() => { vo.classList.remove("lock"); next(); }, ok ? 1150 : 2400);
+      turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
     vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
     ctx.key(e => { if (/^[1-5]$/.test(e.key)) answer(+e.key - 1); });

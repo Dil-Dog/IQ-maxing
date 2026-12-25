@@ -1,9 +1,7 @@
 /* ABOUT THIS FILE
-   Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. There are three letter
-   sizes (--vbx, --vbl and --vbs in word-plates.css and word-strap.css): the largest whose longest word fits. Inside a size only the width of the letters changes, so the
-   longest word fills its card. All four answers count, so the socket gives nothing away.
+   Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. The width of the letters is one and the same for the whole round
+   (--vbw), and there are three letter sizes (--vbx, --vbl and --vbs; all in word-plates.css and word-strap.css): the largest whose longest word fits. All answers count, so the socket gives nothing away.
 */
-const VB_WD = [62, 100]; // the narrowest and the widest cut of the letter
 function vbFit(root) {
   const keys = root ? [...root.querySelectorAll(".vopts .vw")] : []; if (!keys.length) return;
   const caps = [...root.querySelectorAll(".vq.veq .w:not(.q) u")], socket = root.querySelector(".vq.veq .w.q u"), all = socket ? [...keys, ...caps, socket] : keys;
@@ -11,10 +9,9 @@ function vbFit(root) {
   const set = (size, wd) => all.forEach(el => { el.style.fontSize = size + "px"; el.style.fontVariationSettings = `"wdth" ${wd}`; });
   // how much of its room the longest word takes: 1 = all of it
   const need = () => Math.max(wide(keys) / room(keys[0].parentNode), ...(socket ? [wide(keys) / room(socket.parentNode), wide(caps) / room(caps[0].parentNode)] : []));
-  const at = (size, wd) => { set(size, wd); return need(); }, [lo, hi] = VB_WD, sizes = ["--vbx", "--vbl", "--vbs"].map(p => num(keys[0], p));
-  let size = sizes[0], n = at(size, lo); for (const s of sizes.slice(1)) if (n > 1) n = at(size = s, lo);
-  if (n > 1) return set(Math.floor(size / n * 10) / 10 - .1, lo); // a very long word
-  const m = at(size, hi); set(size, m <= 1 ? hi : Math.max(lo, Math.floor(lo + (hi - lo) * (1 - n) / (m - n)) - 1));
+  const wd = num(keys[0], "--vbw") || 62, sizes = ["--vbx", "--vbl", "--vbs"].map(p => num(keys[0], p)), at = size => { set(size, wd); return need(); };
+  let size = sizes[0], n = at(size); for (const s of sizes.slice(1)) if (n > 1) n = at(size = s);
+  if (n > 1) set(Math.floor(size / n * 10) / 10 - .1, wd); // a very long word
 }
 let vbFitRoot = null;
 const vbRefit = () => { if (vbFitRoot && vbFitRoot.isConnected && !vbFitRoot.querySelector(".vopts.shut")) vbFit(vbFitRoot); };
