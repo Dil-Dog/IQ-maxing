@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
-   The bold look (v180): the Today screen. One red tile (Up Next), graphite tiles for the rest, a big planet beside the days played.
-   --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen.
+   The bold look (v180): the Today screen. One red tile (Up Next), white keys for the games still to play, graphite for the ones played, a big planet beside the days played.
+   --fix is everything above and below the six tiles, so the tiles take exactly the rest of the screen. All six done: today-done.css.
 */
 @media (max-width:999px){
 html[data-scr="home"]:not([data-skin="greek"]) #app{padding-bottom:0!important}
@@ -17,6 +17,7 @@ html:not([data-skin="greek"]) .h2inst .bigst b{font-size:80px!important;line-hei
 html:not([data-skin="greek"]) .h2inst .bigst span{font:500 15px/1.2 var(--f-body,inherit);text-transform:none;letter-spacing:0;padding:0}
 html:not([data-skin="greek"]) .h2inst .bigst span::first-letter{text-transform:uppercase}
 html:not([data-skin="greek"]) .h2inst .bigst br{display:none}
+html:not([data-skin="greek"]) .h2inst .bigst.day1 span{font:900 22px/1 var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--ink)}
 html:not([data-skin="greek"]) .h2inst .instr{display:block}
 html.lay-d:not([data-skin="greek"]) .h2x .h2inst .rg{--sz:208px!important;width:208px;height:208px;margin:0;position:absolute;right:-6px;top:50%;transform:translateY(-50%);pointer-events:none}
 html:not([data-skin="greek"]) .h2inst .bigst[data-d="3"] b{font-size:66px!important}
@@ -27,20 +28,18 @@ html:not([data-skin="greek"]) .h2x .h2sub h3{font-size:22px;line-height:1}
 html:not([data-skin="greek"]) .h2x .h2sub span{font-size:15px;line-height:1}
 /* the six tiles */
 html.lay-d:not([data-skin="greek"]) .h2x .picks{grid-template-rows:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;
-  height:clamp(324px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
+  --ph:clamp(324px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px);height:var(--ph);--tl:calc((var(--ph) - 16px)/3)}
 /* the "not saved here" note takes room, so the tiles tighten up */
-html:not([data-skin="greek"]) .h2x:has(.swarn){--fix:518px!important}
-html:not([data-skin="greek"]) .h2x:has(.swarn) .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
-html.lay-d:not([data-skin="greek"]) .h2x.six .picks{grid-template-rows:repeat(2,minmax(0,1fr))!important}
+html:not([data-skin="greek"]) .h2x.warns{--fix:518px!important}
+html:not([data-skin="greek"]) .h2x.warns .swarn{margin:12px 0 0;border:0;background:var(--panel);border-radius:var(--r)}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:12px;height:56px}
 html:not([data-skin="greek"]) .h2x .brx>*{min-height:0!important;height:100%;padding-block:0!important}
 }
 /* every tile: icon at the top, words on the bottom edge */
 html.lay-d:not([data-skin="greek"]) .h2x .pk{background:var(--tile)!important;color:var(--tile-ink);padding:12px!important;min-height:0;gap:0;box-shadow:inset 0 0 0 1px var(--tile-line)!important}
-html.lay-d:not([data-skin="greek"]) .h2x .pk.done{background:var(--tile-done)!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:40px!important;height:40px!important;margin:-2px 0 auto -2px!important}
-html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 118;line-height:1.12;letter-spacing:0;order:2}
-html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
+html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) b{font-size:13px!important;font-variation-settings:"wdth" 104;line-height:15px;letter-spacing:0;white-space:nowrap;order:2}
+html.lay-d:not([data-skin="greek"]) .h2x .pk .pst{font-family:var(--f-body,inherit)!important;font-size:13px!important;line-height:1.2;color:var(--tile-muted);margin-top:4px;order:3}
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pcat,html:not([data-skin="greek"]) .h2x .pk .pcat i,html:not([data-skin="greek"]) .h2x .pk .pst i{display:none}
 /* never played: its skill, not the word New */
 html:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst.new{display:none}
@@ -48,34 +47,28 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx):has(.pst.new) .pcat{displa
 /* played today: the score is the big thing */
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done .pst{order:1;margin:0 0 6px;overflow:visible}
 html:not([data-skin="greek"]) .h2x .pk .pst em{display:block;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:.8;letter-spacing:-.02em;color:var(--tile-ink)}
-html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x .pk .ok{width:20px;height:20px;top:12px;right:12px}
-html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:12px;height:12px}
-html.lay-d:not([data-skin="greek"]) .h2x:has(.swarn) .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
-html:not([data-skin="greek"]) .h2x:has(.swarn) .pk .pst em{font-size:22px}
+/* with its unit after it; the number gives way first when the two don't fit (tile-title-fit.js) */
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done .pst{display:flex;align-items:baseline;gap:3px;min-width:0}
+html:not([data-skin="greek"]) .h2x .pk.done .pst em{min-width:0;white-space:nowrap}
+html:not([data-skin="greek"]) .h2x .pk .pst small{flex:none;font:400 13px/1 var(--f-body,inherit);color:var(--tile-muted)}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.done b{color:var(--tile-ink)}
+html:not([data-skin="greek"]) .h2x .pk .ok{width:17px;height:17px;top:8px;left:8px;right:auto;background:#F4F4F6;color:#17171B} /* small, in the free corner, clear of the widest drawings */
+html:not([data-skin="greek"]) .h2x .pk .ok svg{position:static;transform:none;width:11px;height:11px}
+html.lay-d:not([data-skin="greek"]) .h2x.warns .pk:not(.nx) svg.gico{width:27px!important;height:27px!important}
+html:not([data-skin="greek"]) .h2x.warns .pk .pst em{font-size:22px}
 /* Up Next: the one red area */
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx{background:var(--hero)!important;color:#fff;padding:16px!important;box-shadow:none!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx>*{--red:var(--hero-mark);--panel:var(--hero-mark)}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx .pcat{position:absolute;left:16px;top:16px;font:700 15px/1 var(--f-body,inherit)!important;letter-spacing:0!important;text-transform:none;color:#fff}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx::after{right:16px;bottom:16px;width:48px;height:48px;background-color:#fff!important;background-size:24px!important;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317171B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")!important}
-html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx.nx svg.gico{position:absolute!important;top:10px!important;right:8px;left:auto;width:auto!important;height:calc(100% - 118px)!important;max-width:76%;margin:0!important;color:#fff}
-html.lay-d:not([data-skin="greek"]) .h2x .pk.nx b{margin-top:auto;font-size:30px!important;font-variation-settings:"wdth" 125;font-weight:900;line-height:.95;letter-spacing:-.01em}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.nx b{margin-top:0;font-size:30px!important;font-variation-settings:"wdth" 125;font-weight:900;line-height:.95;letter-spacing:-.01em}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.nx .pst{color:#fff;font-size:15px!important;margin-top:8px}
-/* Cube Fold: its faint fold lines turn muddy over black */
-html:not([data-skin="greek"]) .h2x .pk.nx[data-g="fold"] .gico path:last-child{display:none}
-/* all six done: a board of today's scores */
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk{background:var(--tile)!important}
-html:not([data-skin="greek"]) .h2x.six .pk .ok{display:none}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk svg.gico{width:72px!important;height:72px!important;margin-left:-4px!important}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk b{color:var(--tile-ink)}
-html:not([data-skin="greek"]) .h2x.six .pbest{display:block;order:4;margin-top:4px;font:400 13px/1.2 var(--f-mono);color:var(--tile-muted)}
-html:not([data-skin="greek"]) .h2x.six .pbest.nb{color:var(--red-hi);font-weight:600}
 /* all games, and the die */
 html:not([data-skin="greek"]) .h2x .browse,html:not([data-skin="greek"]) .h2x .dkey{border:0;border-radius:var(--r)!important}
 html:not([data-skin="greek"]) .h2x .brx .bt b{font-size:15px;white-space:nowrap}
 html:not([data-skin="greek"]) .h2x .dkey{gap:6px}
-html:not([data-skin="greek"]) .h2x .dkey .dlab{font-size:11px}
+html:not([data-skin="greek"]) .h2x .dkey .dlab{font-size:12px}
 /* small phones */
 @media (max-width:999px) and (max-height:700px){
 html:not([data-skin="greek"]) .h2x{--strip:76px;--fix:328px}
@@ -90,10 +83,21 @@ html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx){padding:10px 11px!importan
 html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) svg.gico{width:32px!important;height:32px!important}
 html:not([data-skin="greek"]) .h2x .pk .pst em{font-size:22px}
 html.lay-d:not([data-skin="greek"]) .h2x .pk .pst,html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx):has(.pst.new) .pcat{margin-top:2px}
-html.lay-d:not([data-skin="greek"]) .h2x.six .pk svg.gico{width:52px!important;height:52px!important}
 html.lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.nx) svg.gico{width:27px!important;height:27px!important}
 html:not([data-skin="greek"]) .h2x .brx{margin-top:8px;height:44px}
 html:not([data-skin="greek"]) .h2x .dkey .dlab{display:none}
 }
+/* the shortest ones: days and planet share one low line, and the row under the tiles gives way (all games are one tap away in the tab bar), so the six are whole on the screen */
+@media (max-width:999px) and (max-height:600px){
+html:not([data-skin="greek"]) .h2x{--strip:48px;--fix:244px}
+html:not([data-skin="greek"]) .h2x .brx{display:none}
+html:not([data-skin="greek"]) .h2inst .bigst{display:flex;align-items:baseline;gap:10px}
+html:not([data-skin="greek"]) .h2inst .bigst b,html:not([data-skin="greek"]) .h2inst .bigst[data-d="3"] b{font-size:44px!important}
+html.lay-d:not([data-skin="greek"]) .h2x .h2inst .rg{--sz:104px!important;width:104px;height:104px}
+html.lay-d:not([data-skin="greek"]) .h2x .picks{--ph:clamp(270px,calc(100dvh - var(--fix) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),540px)}
+}
 /* very narrow phones: the title needs the date's room */
 @media (max-width:359px){html:not([data-skin="greek"]) .hdate{display:none}html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx) .pst{font-size:11px!important}}
+@include themes/lab/screens/today-surface.css
+@include themes/lab/screens/today-shelf.css
+@include themes/lab/screens/today-done.css

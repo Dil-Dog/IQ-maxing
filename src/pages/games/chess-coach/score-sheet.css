@@ -1,0 +1,51 @@
+/* ABOUT THIS FILE
+   A tall phone in a Chess Coach game and lesson, both themes. The coach's card is 140 high: one line with the last moves, and under it
+   his words (on a phone themes/lab/screens/chess-strip.css sets the heights). The two players share the height that is left, so a longer phone gives them more.
+   When he has more to say he steps back to a smaller size, so the board never moves.
+   Swipe the moves for older ones. Listed by play-screen.css.
+*/
+@media (min-height:800px){
+/* the coach and his words, with the speaker key in the card's corner */
+html .cc-play .ccoach .ccoach-av,html .cc.les:has(.lesseg) .coachcard .ccoach-av{width:40px;height:48px}
+html .cc-play .ccoach.short .ccoach-av,html .cc.les:has(.lesseg) .coachcard.short .ccoach-av{width:72px;height:72px}
+html .cc-play .ccoach.lead .ccoach-av{width:92px;height:92px}
+html .cc-play .ccoach,html .cc.les:has(.lesseg) .coachcard{gap:16px}
+html .cc.les:has(.lesseg) .coachcard.short{align-items:center}html .cc.les:has(.lesseg) .coachcard.short .ccoach-av{width:88px;height:88px}
+html:not([data-skin="greek"]) .cc.les:has(.lesseg) .coachcard{padding:14px 16px}
+html .cc-play .ccoach.short{align-items:center}html .cc-play .ccoach.short .ctxt{align-self:center}
+html .cc-play .ccoach .ctxt{padding-right:24px}html .cc-play .ccoach .row:not(:empty){margin-right:-24px}
+:is(.cc-play .ccoach,.les:has(.lesseg) .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:none}
+/* a computer: the page can be longer, so the coach always has his height */
+@media (min-width:700px){html .cc-play .ccoach.short{min-height:124px;box-sizing:border-box}}
+/* more than a few words: he keeps his size as long as they fit, then both step back together */
+html .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short) p{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+html .cc-play .ccpanel:not(.t1,.t2) .ccoach:not(.short,.alert) .ccoach-av{width:72px;height:72px}
+html .cc-play .ccpanel:not(.t2) .ccoach:not(.alert){align-items:center}html .cc-play .ccpanel:not(.t2) .ccoach:not(.alert) .ctxt{align-self:center}
+/* at his smallest the words run around the speaker key and use the whole width */
+html .cc-play .t2 .ccoach .ctxt{padding-right:0}html .cc-play .t2 .ccoach .row:not(:empty){margin-right:0}
+.cc-play .t2 .ccoach p#cctxt:not(:empty)::before{content:"";float:right;width:28px;height:22px}
+/* the heights: a fixed card, and the players take the rest */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel{flex:0 1 140px}
+html .cc-play,html .cc.les:nth-child(n):has(.lesseg){gap:clamp(8px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 800px,12px)}
+.cc-play{--rest:410px;--av:clamp(40px,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 750px)*.63,72px)}.cc-play.rk{--rest:424px}
+html .cc-play .ccbar:nth-child(n){flex:1 0 44px;min-height:44px;max-height:112px;gap:12px;padding:0}
+html .cc-play .ccbar .ccav:nth-child(n){width:var(--av);height:var(--av);flex:none}
+/* while he asks "take it back?" the keys below can't be used, so his card stands over them if it has to (ovk, coach-words.js); nothing else moves */
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel.ovk{flex-basis:214px;margin-bottom:-74px;z-index:1}
+/* his longest words: the card grows up into the room around your name, never as far as the board */
+.cc-play{--up:clamp(0px,var(--av) - 48px,24px)}
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel.t2:not(.ovk){flex-basis:calc(140px + var(--up));margin-top:calc(-1*var(--up));z-index:1}
+html .cc-play .ccbar.me:has(~.t2:not(.ovk)){--av:48px;padding-bottom:var(--up)!important;box-sizing:border-box}
+html .cc-play .ccpanel.ovk:not(.t1,.t2) .ccoach{padding-top:20px}
+html .cc-play .ccpanel.ovk~.ccbtns{visibility:hidden}
+html .cc-play .ccbar .nm{row-gap:3px}html .cc-play .ccbar .nm b{font-size:17px}html .cc-play .ccbar .nm em{font-size:15px}
+html .cc-play .ccbar .clk{font-size:22px;padding:8px 12px;min-width:84px}
+}
+/* the moves */
+html .cc-play .ccpanel:not(.nomv) .ccmoves:not(.none){display:flex;gap:20px;margin:6px 0 10px;padding:0;height:24px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior:contain;white-space:nowrap}
+html .cc-play .ccmoves>span{display:flex;gap:8px;flex:none}
+html .cc-play .ccmoves em{margin:0}
+/* older moves run out of sight at the left */
+html .cc-play .ccmoves:has(>span:nth-child(4)){-webkit-mask:linear-gradient(90deg,transparent,#000 28px);mask:linear-gradient(90deg,transparent,#000 28px)}
+}

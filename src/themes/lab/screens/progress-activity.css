@@ -1,0 +1,37 @@
+/* ABOUT THIS FILE
+   Progress, activity (pages/progress/activity-weeks.js): the foot of the page. The hill comes back, as wide as the phone and with the same slope as under the statue, and runs on under the tab bar to the very end of the page (--foot: the room the page keeps for the bar), 32px past the last line.
+   On it the days and rounds in all and one small key for every day: a day off is a hole in the stone, a played day a cap, the lighter the more rounds. Listed by progress.css. Only used outside the Greek look.
+*/
+html:not([data-skin="greek"]) .prog.lab .acts{--ink:var(--tile-ink);--muted:var(--tile-muted);--heat0:#121215;--line:rgba(255,255,255,.12);--red:var(--red-hi);--foot:calc(124px + env(safe-area-inset-bottom,0px));position:relative;margin:0 -16px calc(var(--foot)*-1);padding:52px 16px calc(var(--foot) - 27px);color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .acts::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% min(28.4vw,140px),100% 100%,0 100%);background:linear-gradient(#2A2A31,#17171B 240px)}
+html:not([data-skin="greek"]) .prog.lab .acts>*{position:relative}
+html:not([data-skin="greek"]) .prog.lab .acts>h3{color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .actrow{display:grid;gap:24px;margin-top:16px}
+html:not([data-skin="greek"]) .prog.lab .acts dl{margin:0;display:flex;gap:28px}
+html:not([data-skin="greek"]) .prog.lab .acts dl div{display:flex;align-items:baseline;gap:8px}
+html:not([data-skin="greek"]) .prog.lab .acts dd{margin:0;font:900 44px/36px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.03em;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .acts dt{font-size:13px;line-height:18px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .actg{display:grid;grid-template-columns:24px minmax(0,1fr)}
+html:not([data-skin="greek"]) .prog.lab :is(.mo,.hkey){grid-column:2}
+html:not([data-skin="greek"]) .prog.lab .wd{display:grid;grid-template-rows:repeat(7,1fr);gap:5px;font-size:13px;line-height:1;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .wd span{align-self:center}
+html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(1){grid-row:1}
+html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(2){grid-row:3}
+html:not([data-skin="greek"]) .prog.lab .wd span:nth-child(3){grid-row:5}
+html:not([data-skin="greek"]) .prog.lab .mo{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:5px;height:24px;font-size:13px;line-height:16px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .mo span{grid-row:1;width:0;white-space:nowrap}
+/* this week: its name ends with its column, over an accent line as wide as the column */
+html:not([data-skin="greek"]) .prog.lab .mo b{position:relative;grid-row:1;grid-column:-2;justify-self:end;height:24px;font-weight:700;white-space:nowrap;color:var(--ink);direction:rtl;width:100%}
+html:not([data-skin="greek"]) .prog.lab .mo b::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:1px;background:var(--red)}
+html:not([data-skin="greek"]) .prog.lab .hgrid{gap:5px;max-width:none}
+html:not([data-skin="greek"]) .prog.lab .hgrid i{aspect-ratio:1.120;border-radius:5px}
+html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) .h0{background:var(--heat0);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.07)}
+html:not([data-skin="greek"]) .prog.lab :is(.hgrid,.hkey) :is(.h1,.h2,.h3,.h4){background:linear-gradient(color-mix(in srgb,var(--cap) 88%,#fff),var(--cap));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 #050507}
+html:not([data-skin="greek"]) .prog.lab .h1{--cap:#4C4C56}html:not([data-skin="greek"]) .prog.lab .h2{--cap:#7B7B87}html:not([data-skin="greek"]) .prog.lab .h3{--cap:#B2B2BC}html:not([data-skin="greek"]) .prog.lab .h4{--cap:#F4F4F6}
+html:not([data-skin="greek"]) .prog.lab .hgrid .hf{border:0;box-shadow:inset 0 0 0 1px var(--line);background:none}
+html:not([data-skin="greek"]) .prog.lab .hgrid .now{outline:2px solid var(--ink);outline-offset:2px}
+html:not([data-skin="greek"]) .prog.lab .hkey{justify-content:flex-start;margin:16px 0 0;font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .hkey span:first-child{margin-left:0}
+/* a wide window has no tab bar to run under; the keys stay keys */
+@media (min-width:1000px){html:not([data-skin="greek"]) .prog.lab .acts{--foot:36px;padding-bottom:40px}}
+@media (min-width:600px){html:not([data-skin="greek"]) .prog.lab .actg{max-width:480px}}

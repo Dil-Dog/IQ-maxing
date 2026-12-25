@@ -14,6 +14,9 @@ function hamPath(n) {
   }
   return p;
 }
+@include pages/games/trail-board.js
+@include pages/games/trail-spool.js
+@include pages/games/trail-finish.js
 G({
   id: "trail", name: "Trail", cat: "logic", dir: "lo",
   blurb: "Draw one line that visits every cell and passes the numbers in order. Walls block the way.",
@@ -35,26 +38,46 @@ G({
     }
     const wall = (a, b) => walls.has(Math.min(a, b) + "-" + Math.max(a, b));
     let path = [], start = 0, done = false, drawing = false, trPrev = 0, hints = 0;
-    stage.innerHTML = `<div class="status" id="ts">Start on 1.</div><div class="trail" id="tb" style="--tn:${n}"><div class="cells" style="grid-template-columns:repeat(${n},1fr)"></div><svg viewBox="0 0 ${n * 100} ${n * 100}"></svg></div><div class="row"><button class="btn" id="tu">Undo</button><button class="btn" id="tc">Clear</button><button class="btn" id="th">Hint</button></div>`;
-    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $("svg", tb), ts = $("#ts", stage);
-    cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num">${num[i]}</span>` : ""}</div>`).join("");
+    stage.innerHTML = `<div class="status" id="ts">Start on 1.</div><div class="trail" id="tb" style="--tn:${n}"><div class="cells" style="grid-template-columns:repeat(${n},1fr)"></div><svg class="trline" aria-hidden="true"></svg></div><div class="row"><button class="btn" id="tu"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L4 9l5 5M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg>Undo</button><button class="btn" id="tc"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button><button class="btn" id="th"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.500 10.900V15h-7v-1.100A6 6 0 0 1 12 3z"/></svg>Hint</button></div>`;
+    const tb = $("#tb", stage), cellsEl = $(".cells", tb), svg = $(".trline", tb), ts = $("#ts", stage), cue = makeCue(ts, tb); cue.rail.append($(".row", stage)); const spool = trailSpool($(".lgline .cin", stage), n * n); // the tools lie in the lower lip of the board
+    cellsEl.innerHTML = Array.from({ length: n * n }, (_, i) => `<div class="cell" data-i="${i}">${num[i] ? `<span class="num${num[i] === 1 ? " one" : ""}">${num[i]}</span>` : ""}</div>`).join("");
+    const secs = () => (start ? (performance.now() - start) / 1000 : 0) + hints * 10;
+    const end = runClock(stage, ctx, secs); // each hint adds 10 seconds
     const cellEls = $$(".cell", cellsEl);
-    const ctr = i => [(i % n) * 100 + 50, Math.floor(i / n) * 100 + 50];
-    let wallSvg = "";
-    walls.forEach(w => { const [a, b] = w.split("-").map(Number); if (b === a + 1) { const x = (a % n + 1) * 100, y = Math.floor(a / n) * 100; wallSvg += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 100}" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>`; } else { const y = (Math.floor(a / n) + 1) * 100, x = (a % n) * 100; wallSvg += `<line x1="${x}" y1="${y}" x2="${x + 100}" y2="${y}" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>`; } });
     const nextNum = () => path.filter(c => num[c]).length + 1;
+    // the board is drawn to its real shape: on a tall phone a cell is a little taller than wide (H, when it is 100 wide)
+    let H = 0, pull = 0;
+    function fit() {
+      const w = cellsEl.offsetWidth, h = w ? Math.round(cellsEl.offsetHeight / w * 100) : 100; // as laid out, whatever moves in just now
+      if (h === H) return;
+      H = h; $$(".trbed", tb).forEach(e => e.remove()); tb.insertAdjacentHTML("afterbegin", trailBed(n, H)); cellsEl.insertAdjacentHTML("afterend", trailGates(n, walls, H)); svg.setAttribute("viewBox", `0 0 ${n * 100} ${n * H}`); rope(false);
+    }
+    // the rope; when it has just grown by one cell its end runs there from the cell before
+    function rope(grew) {
+      cancelAnimationFrame(pull); const tip = path[path.length - 1], P = path.map(i => trailCtr(n, i, H));
+      const coil = path.length < 2 ? trailCoil(trailCtr(n, sol[0], H)) : "";
+      if (!grew || !FX.ok()) { svg.innerHTML = coil + trailCord(n, path, !num[tip], H); return; }
+      // only the last cells move; what lies before them is drawn once
+      const [A, B] = P.slice(-2), k0 = P.length - 2, mid = k0 > 0 ? [(P[k0 - 1][0] + A[0]) / 2, (P[k0 - 1][1] + A[1]) / 2] : null, t0 = performance.now();
+      svg.innerHTML = coil + `<g>${mid ? trailRope(trailLine([...P.slice(0, k0), mid])) : ""}</g><g></g>`; const live = svg.lastChild;
+      const frame = () => {
+        const t = Math.min(1, (performance.now() - t0) / 110), q = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t], ln = trailLine(mid ? [mid, A, q] : [A, q]);
+        if (t === 1) { svg.innerHTML = coil + trailCord(n, path, !num[tip], H); return; }
+        live.innerHTML = trailRope(ln) + (ln.L > 1 ? trailTip(ln.at(ln.L)) : ""); if (svg.isConnected) pull = requestAnimationFrame(frame);
+      };
+      frame();
+    }
+    new ResizeObserver(fit).observe(cellsEl);
     function draw() {
-      const pts = path.map(c => ctr(c).join(",")).join(" ");
       const grew = path.length === trPrev + 1 && path.length > 1, more = path.length > trPrev, less = path.length < trPrev && path.length > 0; trPrev = path.length;
-      const base = grew ? path.slice(0, -1) : path; let sv = "";
-      if (base.length > 1) sv += `<polyline points="${base.map(c => ctr(c).join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
-      if (grew) { const [x1, y1] = ctr(path[path.length - 2]), [x2, y2] = ctr(path[path.length - 1]); sv += `<line class="seg" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--accent)" stroke-width="44" stroke-linecap="round" opacity=".85"/>`; }
-      if (path.length) { const [hx, hy] = ctr(path[path.length - 1]); sv += `<circle class="head" cx="${hx}" cy="${hy}" r="13"/>`; }
-      svg.innerHTML = sv + wallSvg; void pts;
+      const tip = path[path.length - 1]; rope(grew);
       if (!done && more) SFX.p(num[path[path.length - 1]] && path.length > 1 ? "trail.num" : "trail.step", path.length / (n * n)); else if (!done && less) SFX.p("trail.back");
       if (grew && num[path[path.length - 1]]) { const ne = cellEls[path[path.length - 1]].querySelector(".num"); FX.pop(ne, 1.35, 320); FX.ring(ne, "var(--red)", 1.9, 520); }
-      const on = new Set(path); cellEls.forEach((el, i) => el.classList.toggle("on", on.has(i)));
-      if (!done) ts.textContent = path.length ? `${path.length} of ${n * n} cells${hints ? ` · +${hints * 10}s` : ""}. Next number: ${Math.min(nextNum(), K)}` : "Start on 1.";
+      const on = new Set(path); cellEls.forEach((el, i) => { el.classList.toggle("on", on.has(i)); el.classList.toggle("tip", i === tip); el.classList.toggle("trgoal", !done && path.length > 0 && num[i] === nextNum()); });
+      if (!done) ts.innerHTML = `<b>${path.length} of ${n * n}</b><span class="rdk"> cells</span>${hints ? ` · hint +${hints * 10}s` : ""}<span class="cqn${hints ? " hinted" : ""}">${path.length ? `Next: ${Math.min(nextNum(), K)}` : "Start on 1"}</span>`; // after a hint the next number stands only on a low phone (small-words.css)
+      ts.style.setProperty("--qp", path.length / (n * n)); // the ruler: how full the board is
+      // over the board: the number to go to now, how many cells still have to be filled, and the rope that is left
+      const got = nextNum() - 1; const left = n * n - path.length; if (!done) cue(`<em>${left}</em> ${left === 1 ? "cell" : "cells"} ${path.length ? "left" : "to fill"}`, !path.length ? "Start on <em>1</em>" : got >= K - 1 ? `Finish on <em>${K}</em>` : `Go to <em>${got + 1}</em>`); spool(left);
     }
     const adj = (a, b) => (Math.abs(a - b) === n || (Math.abs(a - b) === 1 && Math.floor(a / n) === Math.floor(b / n))) && !wall(a, b);
     function step(c) {
@@ -69,7 +92,7 @@ G({
       path.push(c);
     }
     function moveTo(c) {
-      if (!path.length) return;
+      if (!path.length || c === path[path.length - 1]) return; // still in the same cell: nothing to draw
       let guard = 0;
       while (path[path.length - 1] !== c && guard++ < 2 * n) {
         if (path.includes(c)) { if (c === path[path.length - 2]) step(c); break; }
@@ -80,7 +103,7 @@ G({
       }
       draw(); check();
     }
-    function cellAt(e) { const r = tb.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left) / r.width * n), ro = Math.floor((e.clientY - r.top) / r.height * n); if (c < 0 || ro < 0 || c >= n || ro >= n) return -1; return ro * n + c; }
+    function cellAt(e) { const r = cellsEl.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left) / r.width * n), ro = Math.floor((e.clientY - r.top) / r.height * n); if (c < 0 || ro < 0 || c >= n || ro >= n) return -1; return ro * n + c; }
     tb.addEventListener("pointerdown", e => {
       if (done) return; const c = cellAt(e); if (c < 0) return;
       tb.setPointerCapture(e.pointerId); drawing = true;
@@ -88,8 +111,10 @@ G({
       if (!path.length) { if (num[c] === 1) path = [c]; }
       else if (path.includes(c)) { if (num[c]) path = path.slice(0, path.indexOf(c) + 1); } // tap a number on the line: go back to it
       else moveTo(c);
-      draw();
+      draw(); if (!done && !path.includes(c)) here();
     });
+    // a finger that starts where no line can start: the place it can start from beats once, the 1 or the end of the line
+    const here = () => { const el = cellEls[path.length ? path[path.length - 1] : cellEls.findIndex((_, i) => num[i] === 1)], it = $(".num", el) || el; FX.pop(it, 1.5, 460); FX.ring(el, "#FFF", 1.5, 620); };
     ["touchstart", "touchmove"].forEach(t => tb.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
     tb.addEventListener("contextmenu", e => e.preventDefault()); tb.addEventListener("selectstart", e => e.preventDefault());
     tb.addEventListener("pointermove", e => { if (!drawing) return; const c = cellAt(e); if (c >= 0) moveTo(c); });
@@ -135,19 +160,18 @@ G({
       path = s.slice(0, Math.min(n * n, k + 3)); hints++; trPrev = path.length;
       draw(); SFX.p("sudoku.hint");
       path.slice(k).forEach((c, j) => { const el = cellEls[c]; ctx.t(() => FX.ring(el, "var(--red)", 1.4, 480), j * 90); });
-      if (!done) ts.textContent = (back ? `Backed up ${back} · ` : "") + `Next number: ${Math.min(nextNum(), K)} · +${hints * 10}s`;
+      if (!done && back) ts.innerHTML = `Backed up ${back} · hints +${hints * 10}s`;
       check();
     };
     function check() {
       if (!done && path.length === n * n && num[path[path.length - 1]] === K) {
-        done = true; SFX.p("trail.done"); ts.textContent = "Complete!"; ts.className = "status good";
-        draw(); path.forEach((c, k) => FX.a(cellEls[c], FX.tint(FX.RED, 0.38), { duration: 420, delay: k * 16 }));
-        $$(".num", tb).forEach((e, k) => FX.a(e, [{ transform: "scale(1)" }, { transform: "scale(1.3)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 300, delay: 200 + k * 60 }));
-        ctx.t(() => ctx.done((performance.now() - start) / 1000 + hints * 10, hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
+        done = true; const time = end(.5); SFX.p("trail.done"); ts.innerHTML = `<b>${n * n} of ${n * n}</b><span class="cqn">Complete</span>`; ts.className = "status good"; cue("", `Complete <em${time >= 600 ? ' class="long"' : ""}>${fmtTime(time)}</em>`, "good");
+        draw(); cancelAnimationFrame(pull); trailPull(tb, svg, stage, trailLine(path.map(i => trailCtr(n, i, H))), path, num);
+        ctx.t(() => ctx.done(time, hints ? `${hints} hint${hints === 1 ? "" : "s"} (+${hints * 10}s)` : undefined), 500);
       }
     }
     window.IQ_test = { sol, n, num, walls, get path() { return path; }, get hints() { return hints; } };
-    draw();
+    fit(); draw();
   }
 });
 

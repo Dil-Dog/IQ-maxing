@@ -1,0 +1,25 @@
+/* ABOUT THIS FILE
+   The two players above and below the board in a Chess Coach game, both looks: the face, the name with whose move it is beside it, the
+   rating, and at the right end the pieces that player has taken (in one row, closer together the more they are) with how much they are ahead.
+   Nothing taken yet: the side they play (with a clock, the clock stands there). Listed by play-screen.css. How tall the rows are on a tall phone: score-sheet.css.
+*/
+.cc-play .ccbar .nm{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:12px;row-gap:2px;white-space:nowrap}
+.cc-play .ccbar .nm em{grid-column:1/-1;font-variant-numeric:tabular-nums}
+.cc-play .ccbar .turn{font-size:14px;line-height:1.2}.cc-play .ccbar.me .turn.chk{font-size:16px}
+.cc-play .ccbar.me .turn{color:var(--ink);font-weight:600}
+.cc-play .ccbar.me .turn:not(:empty)::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+/* what each player has taken */
+.cc-play .ccbar .capt{--cp:28px;flex:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:8px;min-width:0;min-height:0}
+.cc-play .capt .cprows{display:flex;flex:1;min-width:0;justify-content:flex-end}
+.cc-play .capt .cprow{display:flex;flex:0 1 auto;min-width:0;height:var(--cp)}
+.cc-play .capt .cprow i{display:block;flex:0 1 auto;min-width:0;width:calc(var(--cp)*.5);height:var(--cp)}
+.cc-play .capt .cprow i:last-child{flex-shrink:0;width:calc(var(--cp)*.9)}
+.cc-play .capt .cprow i.nk{margin-left:calc(var(--cp)*.22)} /* another kind of piece starts */
+html .cc-play .ccbar .capt svg{display:block;width:var(--cp);height:var(--cp);margin:0;overflow:visible;filter:drop-shadow(0 1px .6px rgba(23,23,40,.38))}
+.cc-play .ccbar .capt em{margin:0;min-width:24px;text-align:right;font:700 17px/1 var(--f-body);font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+/* White or Black, with a pawn of that side */
+.cc-play .capt .cpside{display:flex;align-items:center;gap:8px;font:500 15px/20px var(--f-body);color:var(--muted)}
+@media (max-height:799px){.cc-play .ccbar .capt{--cp:18px}.cc-play .ccbar .capt em{font-size:15px}}
+/* Lab's pieces stand a little apart while there is room, and the last one ends flush with the board */
+html:not([data-skin="greek"]) .cc-play .capt .cprow:not(:has(i:nth-child(6))) i{width:calc(var(--cp)*.58)}
+html:not([data-skin="greek"]) .cc-play .capt .cprow i:last-child:nth-child(n){width:calc(var(--cp)*.82)}

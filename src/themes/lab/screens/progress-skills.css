@@ -1,0 +1,79 @@
+/* ABOUT THIS FILE
+   Progress: the hill Sisyphus climbs is one dark slab with a sloping top. The answer stands on it, and under it the six skills as lanes
+   (pages/progress/skill-lanes.js). Listed by progress.css. Only used outside the Greek look. An open lane's line is styled in move-trace.css.
+*/
+/* the slab starts under the statue's hill: --aw is the statue's width, and its rock falls .284 to the right; the slab follows that line a hair lower,
+   so the only edge you see is the rock's own. The hill is the ground of the whole page from there on: everything under the statue is cut in it (progress.css). --off is how far the statue stands in from the right edge, and the slab's line runs on through it */
+html:not([data-skin="greek"]) .prog.lab{--aw:clamp(84vw,calc(100vw - (852px - 100vh)*1.7),112vw);--off:max(0px,100vw - var(--aw)*.893);--rise:calc(var(--aw)*.2631 + var(--off)*.284)}
+html:not([data-skin="greek"]) .prog.lab .sisy.free{z-index:1}
+html:not([data-skin="greek"]) .prog.lab .slab{--ink:var(--tile-ink);--muted:var(--tile-muted);--gain:#3CCB87;--loss:#FF7478;--band:rgba(255,255,255,.13);--line:rgba(255,255,255,.12);--panel:#17171B;position:relative;margin:calc(var(--aw)*-.284) -16px 0;padding:calc(var(--aw)*.2) 16px 40px;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .slab::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,max(0px,100% - var(--off) - var(--aw)*.9264) 0,100% var(--rise),100% 100%,0 100%);background:linear-gradient(#2A2A31,#17171B calc(var(--aw)*.5))}
+html:not([data-skin="greek"]) .prog.lab .slab>*{position:relative;z-index:2}
+html:not([data-skin="greek"]) .prog.lab .slab h3{margin:0 0 6px}
+html:not([data-skin="greek"]) .prog.lab .slab .answer p{font-size:15px;line-height:20px;text-wrap:balance}
+/* a headline of one line starts lower, clear of the slope */
+html:not([data-skin="greek"]) .prog.lab .slab.short{padding-top:calc(var(--aw)*.284)}
+html:not([data-skin="greek"]) .prog.lab .slab .answer .ansg{font-weight:600;color:var(--gain)}
+/* the lanes: six rows on one grid. The icon, then three columns of two lines each: skill and game, rail and verdict, now and usual */
+html:not([data-skin="greek"]) .prog.lab .lanes{--lh:clamp(49px,calc(57px + (100vh - 852px)*.12),62px);--cols:22px 82px minmax(0,1fr) 77px;--gap:9px;margin-top:0}
+html:not([data-skin="greek"]) .prog.lab .lnk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:var(--cols);align-items:center;column-gap:var(--gap);width:100%;height:var(--lh);-webkit-tap-highlight-color:transparent}
+html:not([data-skin="greek"]) .prog.lab .lane.lane{position:relative;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .lane+.lane{border-top:1px solid var(--line)}
+html:not([data-skin="greek"]) .prog.lab .lnk:active{background:rgba(255,255,255,.05)}
+html:not([data-skin="greek"]) .prog.lab .lnk:focus-visible{outline:2px solid var(--red);outline-offset:-2px;border-radius:var(--r-in)}
+html:not([data-skin="greek"]) .prog.lab .lnk .cico{width:24px;height:24px;--red:var(--red-hi)}
+html:not([data-skin="greek"]) .prog.lab :is(.lnn,.lnr,.lnv){display:grid;grid-template-rows:24px 16px;min-width:0;white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab :is(.lnn,.lnv) b{font-size:16px;line-height:24px;font-weight:600}
+html:not([data-skin="greek"]) .prog.lab .lnk small{font:400 13px/16px var(--f-body);letter-spacing:0;color:var(--muted)}
+html:not([data-skin="greek"]) .prog.lab .lnv{justify-items:end;text-align:right}
+html:not([data-skin="greek"]) .prog.lab .lnv b{font:900 20px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:#F4F4F6}
+html:not([data-skin="greek"]) .prog.lab .lnv b i{margin-left:4px;font:400 13px/16px var(--f-body);letter-spacing:0;color:#C9C9D2}
+html:not([data-skin="greek"]) .prog.lab .lnr small{text-align:center}
+html:not([data-skin="greek"]) .prog.lab .lnr.still{grid-template-rows:40px}
+/* clearly up or down: the same row, told louder */
+html:not([data-skin="greek"]) .prog.lab .lane.moved{--sure:var(--gain)}
+html:not([data-skin="greek"]) .prog.lab .lane.down{--sure:var(--loss)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:24px;letter-spacing:-.04em;color:var(--sure)}html:not([data-skin="greek"]) .prog.lab .moved .lnt .ndl{top:-5px;height:24px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .moved .lnr small{font-weight:600;color:var(--sure);text-align:right}
+html:not([data-skin="greek"]) .prog.lab .down .lnr small{text-align:left}
+/* the rail: your normal ups and downs a band on it, notched in the middle, and the last five rounds one bold mark; a bar runs from the band's end to a mark past it */
+html:not([data-skin="greek"]) .prog.lab .lnt{position:relative;align-self:center;height:14px}
+html:not([data-skin="greek"]) .prog.lab .lnt::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:1px;background:rgba(255,255,255,.16)}
+html:not([data-skin="greek"]) .prog.lab .lnt i{position:absolute}
+html:not([data-skin="greek"]) .prog.lab .lnt .us{top:0;height:14px;border-radius:4px;background:linear-gradient(90deg,#17171B 2px,transparent 0) 50% 50%/2px 6px no-repeat #50505D}
+html:not([data-skin="greek"]) .prog.lab .lnt .far{top:2px;height:10px;background:var(--sure)}
+html:not([data-skin="greek"]) .prog.lab .lnt .ndl{top:-3px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:#F4F4F6;box-shadow:0 0 0 1.5px #17171B}
+/* the legend over the list: the band and the mark as they lie on the rails */
+html:not([data-skin="greek"]) .prog.lab .lnkey{display:flex;align-items:center;justify-content:space-between;gap:20px;height:32px;margin:4px 0 0;border-bottom:1px solid var(--line);font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap}
+html:not([data-skin="greek"]) .prog.lab .lnkey span{display:flex;align-items:center;gap:7px}
+/* each stands over what it names: "your usual" over the band of the first row, "last five" over the scores */
+html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey{display:grid;grid-template-columns:22px 82px minmax(0,1fr) 77px;column-gap:9px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey span:first-child{grid-column:3;justify-self:center}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lnkey span:last-child{justify-self:end}
+html:not([data-skin="greek"]) .prog.lab .lnkey .us{width:22px;height:12px;border-radius:4px;background:#474753}
+html:not([data-skin="greek"]) .prog.lab .lnkey .ndl{width:5px;height:16px;border-radius:3px;background:#F4F4F6}
+/* a skill never played: its name and a rail with an empty place for its band */
+html:not([data-skin="greek"]) .prog.lab.fresh .lnk{--cols:22px 82px minmax(0,1fr) 0}
+html:not([data-skin="greek"]) .prog.lab .none :is(.lnn,.lnr){grid-template-rows:24px}
+html:not([data-skin="greek"]) .prog.lab .lane.none .lnt .us,html:not([data-skin="greek"]) .prog.lab.fresh .lnkey .us{box-sizing:border-box;background:#17171B;border:1.5px solid #6E6E7A}
+html:not([data-skin="greek"]) .prog.lab.fresh .lnkey{height:30px;margin-top:8px}
+/* an open lane: the line, its dates, the way to the skill's games */
+html:not([data-skin="greek"]) .prog.lab .lnx{position:relative;padding:4px 0 4px}
+html:not([data-skin="greek"]) .prog.lab .lnx .mvt{--tr5:#F4F4F6}
+html:not([data-skin="greek"]) .prog.lab .lnx p{margin:0 0 16px;font-size:13px;line-height:18px;color:#C9C9D2;text-wrap:pretty}
+html:not([data-skin="greek"]) .prog.lab .lnx p b{display:block;font-size:15px;line-height:20px;font-weight:700;color:var(--ink)}
+html:not([data-skin="greek"]) .prog.lab .lnx[hidden]{display:none}
+html:not([data-skin="greek"]) .prog.lab .lnx .mvt{--gut:96px;height:92px}
+html:not([data-skin="greek"]) .prog.lab .lnx a{display:flex;align-items:center;gap:8px;height:44px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+html:not([data-skin="greek"]) .prog.lab .lnx a svg{width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:359px){html:not([data-skin="greek"]) .prog.lab .lanes{--cols:24px 78px minmax(0,1fr) 80px;--gap:7px}html:not([data-skin="greek"]) .prog.lab .moved .lnv b{font-size:22px}html:not([data-skin="greek"]) .prog.lab .lnkey{gap:10px}}
+/* before any round */
+html:not([data-skin="greek"]) .prog.lab.fresh .lanes{--lh:39px}
+/* small phones: a smaller statue and the headline alone, so the lanes are whole over the tab bar */
+@media (max-height:700px){html:not([data-skin="greek"]) .prog.lab{--aw:63vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .slab{padding-top:calc(var(--aw)*.2 + 8px)}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .lanes{--lh:45px}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}html:not([data-skin="greek"]) .prog.lab .lnkey{height:26px;margin-top:0}}
+/* the shortest phones */
+@media (max-height:620px){html:not([data-skin="greek"]) .prog.lab{--aw:64vw}html:not([data-skin="greek"]) .prog.lab:not(.fresh) .answer p{display:none}}
+/* the red in the stone ends in a curve, as a line around a ball does when you look a little down on it; it dips as far below its level in the middle as it rises above it at the sides; when the stone is full the curve is gone.
+   --cut (sisyphus.js) says how far down the red begins */
+@property --redtop{syntax:"<percentage>";inherits:true;initial-value:100%}
+html:not([data-skin="greek"]) .prog.lab .sisy.free .red{--redtop:var(--cut,100%);clip-path:none;transition:--redtop 1.8s cubic-bezier(.2,.7,.2,1);
+--dip:clamp(.01%,(var(--redtop) - .55%)*.3,4.500%);--edge:calc(var(--redtop) - var(--dip)*.5);--bow:radial-gradient(ellipse 20.500% var(--dip) at 20.4% var(--edge),transparent 98.5%,#000);-webkit-mask:var(--bow),linear-gradient(transparent var(--edge),#000 0);-webkit-mask-composite:source-in;mask:var(--bow),linear-gradient(transparent var(--edge),#000 0);mask-composite:intersect}
+@media (prefers-reduced-motion:reduce){html:not([data-skin="greek"]) .prog.lab .sisy.free .red{transition:none}}

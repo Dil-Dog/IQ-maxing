@@ -1,17 +1,20 @@
 /* ABOUT THIS FILE
-   Bot faces: how the drawn face (bot-face.js) sits inside the round avatar with its rating ring,
-   and its colors in dark mode and in the Greek theme (red-figure pottery: terracotta on black).
+   Bot faces: how the portrait (bot-face.js) sits inside its round avatar, the satin disc behind it (--d0 top, --d1 bottom),
+   and its materials in the Greek theme: marble skin, slate or bronze hair, slate clothes and one gold thing.
 */
 .ccav{background:none}
-.ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%;color:var(--red)}
-.bface{display:block}
-.bface .fgk{display:none}
-html[data-theme="dark"] .bface .fbg{fill:#26262C}
-html[data-theme="dark"] .bface .fsh{fill:#3A3A42}
-html[data-skin="greek"] .bface{color:#E3B260}
-html[data-skin="greek"] .bface .fbg{fill:#16100C}
-html[data-skin="greek"] .bface .fsk,html[data-skin="greek"] .bface .fsh,html[data-skin="greek"] .bface .fmr{fill:#C4683C}
-html[data-skin="greek"] .bface .fhr{fill:#16100C;stroke:#16100C}
-html[data-skin="greek"] .bface .fsh2,html[data-skin="greek"] .bface .fcl{fill:#16100C;stroke:#C4683C}
-html[data-skin="greek"] .bface .fcl2,html[data-skin="greek"] .bface .fsd{stroke:#16100C}
-html[data-skin="greek"] .bface .fgk{display:inline}
+.ccav .bface{position:absolute;top:10%;left:10%;width:80%;height:80%;border-radius:50%}
+.bface{display:block;color:var(--red);--d0:#B9B9C4;--d1:#5E5E6A}
+html[data-theme="dark"] .bface{--d0:#80808D;--d1:#33333C}
+/* the disc has three tones, so nine faces in a tray are not one picture nine times */
+.bface.d1{--d0:#E4E4EA;--d1:#9A9AA6}.bface.d2{--d0:#74747F;--d1:#2E2E36}
+html[data-theme="dark"] .bface.d1{--d0:#A9A9B5;--d1:#565661}html[data-theme="dark"] .bface.d2{--d0:#5A5A66;--d1:#1F1F25}
+html[data-skin="greek"] .bface.d1{--d0:#C3D0DD;--d1:#7389A0}html[data-skin="greek"] .bface.d2{--d0:#5B7088;--d1:#24303D}
+html[data-skin="greek"] .bface{color:#E0A93E;--eye:#2B3440;--d0:#7C8FA6;--d1:#3C4A5B;--s0:#FFFDF6!important;--s1:#EFE8DA!important;--s2:#C3B69D!important;--s3:#85775F!important;--h0:#C99C62!important;--h1:#96683A!important;--h2:#573A1E!important;--c0:#8295AB!important;--c1:#566980!important;--c2:#2F3B49!important}
+html[data-skin="greek"] .bface.hd{--h0:#66788C!important;--h1:#36424F!important;--h2:#1D252E!important}
+html[data-skin="greek"] .bface.hg{--h0:#F6F0E3!important;--h1:#CFC5B1!important;--h2:#998C74!important}
+/* Mirror: graphite, and bronze in Greek */
+html:not([data-skin="greek"]) .fmb,html[data-skin="greek"] .fms{display:none}
+/* in a game the face fills its disc, without the rating ring */
+.cc-play .ccav:not(.me)>svg:not(.bface){display:none}
+.cc-play .ccav .bface{top:0;left:0;width:100%;height:100%}

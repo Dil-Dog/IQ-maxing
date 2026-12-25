@@ -1,0 +1,26 @@
+/* ABOUT THIS FILE
+   Symbol Code's results (pages/games/symbol-code-dial.js): the wheel, your key with your answers on its edge, as the dial round the score. .cowheel = the results with it, .cstay = the wheel, .won = with a new best, .cdplain = too small for digits. Both looks.
+   The disc itself: code-end.css, which lists this file.
+*/
+.cdisc.cstay{z-index:0;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.cdisc.cstay::before{box-shadow:0 0 0 1.5px var(--dl),0 3px 0 1px var(--dl),0 14px 20px -6px var(--ds)}
+html[data-skin="greek"] .cdisc.cstay{left:7%;top:7%;width:86%;height:86%}
+.cstay :is(.cdgrv,.cdarc){fill:none;stroke-width:6}.cstay .cdgrv{stroke:var(--du)}.cstay .cdarc{rotate:-90deg;transform-origin:180px 180px;stroke:var(--red);stroke-dasharray:var(--sh) 100}html[data-skin="greek"] .cstay .cdarc{stroke:#4FA83A}
+.cstay .cdmark{stroke:var(--dn);stroke-width:4}.cdisc.cstay .cdbest{font:700 17.500px var(--f-body);fill:var(--dn)}html[data-skin="greek"] .cdisc.cstay .cdbest{font-size:19.200px}
+.cstay .cdface{transform-origin:180px 180px;fill:var(--red)}html[data-skin="greek"] .cstay .cdface{fill:#338527}
+.cstay.cdplain :is(text,.cdbest){display:none}.cstay.cdplain :is(.mid,.cdgrv,.cdarc,.cdmark,.cdface){scale:1.17;transform-origin:180px 180px}.cstay.cdplain>svg>.ckfly{transform:scale(1.16)}.cstay.cdplain .cksec .cf{fill:var(--dt)}
+/* the old dial makes room */
+html:is(*,#h#h#h#h#h) .stage .cowheel.rpage>.scorewrap{animation:none}html:is(*,#h#h#h#h#h) .stage .cowheel.rpage>.scorewrap .sring{display:none}
+html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .cowheel.rpage>.scorewrap:is(*,#h)::before,html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .cowheel.rpage>.scorewrap:is(*,#h)::after{content:none}
+html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .cowheel .scorewrap::before{inset:-7%}
+html:is(*,#h#h#h#h#h#h#h#h) .stage .cowheel .rscore{animation:none!important}html:is(*,#h#h#h#h#h#h#h#h) .stage .cowheel .rscore>*{position:relative;z-index:2}html:not([data-skin="greek"]):is(*,#h#h#h#h#h) .stage .cowheel .rscore b{font-size:min(calc(var(--ring)*.3),calc(var(--ring)*.56/var(--n)))}html:is(*,#h#h#h#h#h#h#h#h) .stage .cowheel .rscore>*{animation:none!important}
+html:is(*,#h#h#h#h#h#h#h#h) .stage .cowheel.isbest .rscore :is(b,span){color:#FFF}
+html:is(*,#h#h#h#h#h#h) .stage .cowheel:has(.cdplain) .rscore b{font-size:calc(var(--ring)*.56/max(2,var(--n)))}
+html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .cowheel .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.66/var(--n)))}
+html[data-skin="greek"] .cowheel .gkolive{translate:0 calc(var(--ring)*-.065)}/* the olive sprig over the wheel, not on its first tile */
+/* the word over your best has its own room: the score stands a little lower */
+html .cowheel:has(.cdbest):not(:has(.cdplain)) .rscore>*{top:calc(var(--ring)*.03)}
+/* the words come in when the wheel has gone up past them */
+html .stage .handed.handed.cowheel.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.36s!important}
+/* a small wheel (low phones, the page that ends Today's Six): the word under the score fits the face too */
+html:is(*,#h#h#h#h#h#h) .stage .cowheel:has(.cdplain) .rscore span{font-size:max(12px,calc(var(--ring)*.115))}

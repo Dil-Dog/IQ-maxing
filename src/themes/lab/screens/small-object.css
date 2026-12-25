@@ -1,0 +1,50 @@
+/* ABOUT THIS FILE
+   A low phone: the object first. What you study lies on the page itself, larger, and the case round it is gone: no mat under the net, no lid and tray
+   round Matrix, no cabinet round the digits, doors or boards. The answer keys give up a little height to it. Greek keeps its painted grounds but loses the
+   tray under the keys. Listed by play.css.
+*/
+@media (max-width:699px) and (max-height:740px){
+/* Rotation, Cube Fold: a larger dial, a larger net on the bare page */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:108px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:24px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:106px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet{margin:0!important;padding:4px 0!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet::before{display:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet>svg:not(.folding){padding:0!important;transform:none!important}
+/* Matrix: nine tiles and six keys, nothing else */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox{background:linear-gradient(var(--bg),#DCDCE2 40%,#CDCDD5)!important;box-shadow:inset 0 -1px 0 #BDBDC7!important;border-radius:0!important;width:calc(100% + 32px)!important;max-width:none!important;box-sizing:border-box!important;margin:0 -16px!important;--px:16px!important;--py:4px!important;--say-ink:var(--ink)}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox>.say{color:var(--ink)!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .mxbox>.mx{background:none!important;box-shadow:none!important;margin:0!important;padding-left:0!important;padding-right:0!important;padding-bottom:var(--tg)!important;--rest:378px!important}
+html.lay-d[data-theme="dark"]:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox.mxbox{background:linear-gradient(var(--bg),#26262D 40%,#1D1D22)!important;box-shadow:inset 0 -1px 0 #33333C!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts{background:none!important;box-shadow:none!important;margin:0!important;padding:14px 0 4px!important;max-height:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts::before{display:none!important}
+/* Quick Math: two drums and the keys */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox{background:none!important;box-shadow:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox>.say{color:var(--ink)!important}html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.mbox>.say>span{color:inherit!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform{background:none!important;box-shadow:none!important}
+/* Digit Span: the cards hang on their axle */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox:has(>.dig){background:none!important;box-shadow:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.qbox>.dig{background:none!important;box-shadow:none!important;margin:0 0 6px!important}
+/* Pairs: doors without a frame */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs){--cp:4px!important;--cg:8px!important;--leg:10px!important;--prest:116px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--cg:6px!important;--prest:114px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.pairs::before,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.pairs::after{display:none!important}
+/* Trail, Crowns, Mate Finder: what the frame said stands on the page, and the keys too */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail{background:none!important;box-shadow:none!important;padding-left:8px!important;padding-right:8px!important;padding-top:14px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail::after{display:none!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.crowns,html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board{border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+/* Ink: the word on the bare page's own dark, edge to edge */
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.inkbox{width:calc(100% + 32px)!important;max-width:none!important;margin-left:-16px!important;border-radius:0!important}
+/* Greek: no tray under the keys */
+html.lay-d[data-skin="greek"][data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage::after{display:none!important}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:97px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:18px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:86px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail{padding-top:9px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .mxbox>.mx{--rest:292px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mxbox)>.opts{padding:9px 0 4px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs){--cg:6px!important;--leg:0px!important;--prest:112px!important}
+html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--cg:5px!important}
+}

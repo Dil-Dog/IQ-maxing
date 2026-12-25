@@ -20,19 +20,20 @@
       const intro = () => {
         lesMeta(); window.scrollTo(0, 0);
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles${test ? ` · about ${set[2] ? set[2].r : lvl}` : ""}</span><p>${test ? `${CC_LES_OPEN[id] ? "Five real puzzles from the first 12 moves of games with this opening." : "Five real puzzles near your level."} No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one uses the idea from this lesson. Miss and I'll point you the right way.`}</p></div></div>
-          <button class="btnC ccgo" data-q="go"><span>${test ? "Start the test" : "Start"}</span><i>→</i></button></div>`;
+          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${n} puzzles, rated about ${set[n >> 1] ? set[n >> 1].r : lvl}</span><p>${test ? `${CC_LES_OPEN[id] ? "Five real puzzles from the first 12 moves of games with this opening." : "Five real puzzles near your level."} No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one uses the idea from this lesson. Miss and I'll point you the right way.`}</p></div></div>
+          <div class="ccbwrap lespic">${ccMiniBoard(lesPos(id), esc(l.n))}</div>
+          <div class="lesnav"><div class="row"><button class="btn pri" data-q="go">${test ? "Start the test" : "Start"}</button></div></div></div>`;
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); return; } if (e.target.closest("[data-q=go]")) { SFX.p("mate.select"); puzzle(0); } };
       };
-      const dots = at => `<div class="lespips big" aria-label="${marks.filter(Boolean).length} right">${set.map((p, k) => `<i class="${k < marks.length ? (marks[k] ? "ok" : "no") : k === at ? "at" : ""}"></i>`).join("")}</div>`;
+      const dots = at => `<div class="lespips big" role="img" aria-label="Puzzle ${Math.min(n, marks.length + (at < 0 ? 0 : 1))} of ${n}, ${marks.filter(Boolean).length} right">${set.map((p, k) => `<i class="${k < marks.length ? (marks[k] ? "ok" : "no") : k === at ? "at" : ""}"></i>`).join("")}</div>`;
       function puzzle(k) {
         const p = set[k]; if (!p) return finish();
         window.scrollTo(0, 0);
         const game = new Chess(p.f), you = game.turn() === "w" ? "b" : "w", side = you === "w" ? "White" : "Black";
-        stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${k + 1} of ${n} · Rated ${p.r}</span><p id="lest">Your opponent moves first. Then find the best move for ${side}.</p></div></div>
-          <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="status" id="less"></p>
-          <div class="lesnav">${dots(k)}<div class="row" id="lesb"></div></div></div>`;
+        stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode, dots(k))}
+          <div class="ccard coachcard">${coachAv}<div>${lesLine(`Rated ${p.r}`)}<p id="lest">Your opponent moves first. Then find the best move for ${side}.</p></div></div>
+          <div class="ccbwrap"><div class="board" id="ccb"></div></div>
+          <div class="lesnav"><div class="row" id="lesb"></div></div></div>`;
         const txt = $("#lest", stage), st = $("#less", stage), btns = $("#lesb", stage);
         const B = { bd: $("#ccb", stage), game, flip: you === "b", you, lock: true };
         let at = 1, miss = 0, over = false;
@@ -90,8 +91,7 @@
         const nx = CC_LES[CC_LES.findIndex(x => x.id === id) + 1];
         const L = 2 * Math.PI * 44, f = right / 5;
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, "test")}
-          <div class="ccard lesres"><span class="eyebrow">Test · ${esc(l.n)}</span>
-            <div class="lesring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc${pass ? "" : " low"}" stroke-dasharray="0 ${L.toFixed(1)}" data-d="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b>${right}<em>/5</em></b></div>
+          <div class="ccard lesres"><div class="lesring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc${pass ? "" : " low"}" stroke-dasharray="0 ${L.toFixed(1)}" data-d="${(f * L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><b>${right}<em>/5</em></b></div>
             <div class="ccbig">${pass ? (first ? "Lesson passed" : "Passed again") : "Not yet"}</div>
             <p>${pass ? (right === 5 ? "Every puzzle right." : "Four of five. That's a pass.") : `You need 4 of 5. Go back over the idea, or take the test again with new puzzles. I'll bring this test back in 2 days.`}${pass && r.rv ? ` I'll check it once more in a week.` : ""}</p>
             <div class="row">${pass ? `<button class="btn pri" data-r="play">Play it out</button>` : ""}${pass && nx ? `<button class="btn" data-r="next">Next: ${esc(nx.n)}</button>` : ""}<button class="btn${pass ? "" : " pri"}" data-r="again">${pass ? "New test" : "Try again"}</button>${pass ? "" : `<button class="btn" data-r="learn">Learn again</button>`}<button class="btn" data-r="list">${esc(CC_LES_UNITS.find(u => u.id === l.u).n)}</button></div>

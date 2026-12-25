@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
    Greek theme: switching on and off, icons, reward sheet.
 */
+@include themes/greek/hero-stone.js
 /* Greek theme (Dylan 2026-11-29): the Trial 01 reward. Locked until S().trials.g1.done; Settings > Theme switches Lab/Greek
    (saved as S().skin); the Trials reward button opens a preview before it's won. Skin = CSS on html[data-skin="greek"]. */
 (() => {
@@ -22,7 +23,7 @@
   const G = window.Greek = {
     won,
     on: () => preview || (won() && S().skin === "greek"),
-    paint() { const was = H.dataset.skin; if (G.on()) H.dataset.skin = "greek"; else delete H.dataset.skin; bar(); if (was !== H.dataset.skin) try { Chrome.paint(); } catch (e) {} try { window.GreekRoman && GreekRoman(); window.GreekWear && GreekWear(); } catch (e) {} },
+    paint() { const was = H.dataset.skin; if (G.on()) H.dataset.skin = "greek"; else delete H.dataset.skin; HeroStone(H.dataset.skin === "greek"); bar(); if (was !== H.dataset.skin) try { Chrome.paint(); } catch (e) {} try { window.GreekRoman && GreekRoman(); window.GreekWear && GreekWear(); } catch (e) {} },
     set(v) { S().skin = v; Store.commit(); preview = false; G.paint(); },
     preview(v) { preview = v; G.paint(); },
     sheet() {
@@ -54,7 +55,7 @@
   };
   const paint0 = Chrome.paint;
   Chrome.paint = function () { const r = paint0.apply(this, arguments); try { swap(); } catch (e) {} return r; };
-  /* Colosseum over the leaderboard */
+  /* the Colosseum over the leaderboard */
   const ban = () => { const p = document.querySelector("#app .lbp"); if (p && !p.querySelector(".gkban")) p.insertAdjacentHTML("afterbegin", '<div class="gkban" role="img" aria-label="The Colosseum"></div>'); };
   new MutationObserver(ban).observe(document.getElementById("app"), { childList: true });
   const at0 = applyTheme;
@@ -87,7 +88,8 @@
   /* flat two-tone fills for the chess pieces (lit left, shaded right, like the ruins art), used by chess.css */
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="gkW" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#F4EFE5"/><stop offset=".6" stop-color="#D6CDBB"/></linearGradient>
-    <linearGradient id="gkB" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#667C95"/><stop offset=".6" stop-color="#4E6279"/></linearGradient></defs></svg>`);
+    <linearGradient id="gkB" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#4E6580"/><stop offset=".6" stop-color="#394C63"/></linearGradient></defs></svg>`);
   ban(); G.paint();
 })();
 
+@include themes/greek/progress-top.js

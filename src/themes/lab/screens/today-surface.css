@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   The bold look: what Today's tiles are made of (materials.css), quietly. The red tile stands up from the page with its big picture (heroArt())
+   running off the top and right edge; a game still to play is a white key; played, its tile turns to graphite with its thing in full color and the score big, so the board fills up. A part of today.css, which lists it.
+*/
+html:not([data-skin="greek"]){--plain-bg:linear-gradient(#26262C,#17171B);--low-sh:inset 0 1px 0 rgba(255,255,255,.13),0 2px 0 #000,0 4px 6px -2px rgba(23,23,40,.22)}
+html[data-theme="dark"]:not([data-skin="greek"]){--low-sh:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 #000,0 4px 6px -2px rgba(0,0,0,.5)}
+html.lay-d:not([data-skin="greek"]) .h2x .pk:not(.nx){background:linear-gradient(rgba(255,255,255,.035),transparent),var(--tile)!important;box-shadow:var(--low-sh)!important}
+/* still to play: a white key, its words in ink */
+html.lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done){--tile-ink:#17171B;--tile-muted:#55555F;--ink:#17171B;--panel:#FFF;background:var(--key-bg)!important;box-shadow:var(--key-sh)!important}
+html.lay-d:not([data-skin="greek"]) .h2x .pk.nx{--hero-acc:var(--red);background:var(--go-bg)!important;box-shadow:var(--go-sh)!important;overflow:hidden}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.oar{position:absolute;z-index:1;right:8px;bottom:16px;width:13px;height:13px}html.lay-d:not([data-skin="greek"]) .h2x .pk>.oar svg{position:static!important;display:block;width:13px!important;height:13px!important;margin:0!important;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* dark: a key still to play is graphite with a bright edge all round and its thing in a pool of light; a finished tile lies flat without either, one step lighter than the page, so it never reads as a hole */
+html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x:not(.six) .pk:not(.nx,.done){--tile-ink:#F4F4F6;--tile-muted:#D6D6DE;--ink:#F4F4F6;--panel:#26262C;background:linear-gradient(#33333B,#2A2A31)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1.5px 0 rgba(255,255,255,.72),0 2px 0 #000,0 5px 7px -2px rgba(0,0,0,.6)!important}
+html[data-theme="dark"].lay-d:not([data-skin="greek"]) .h2x .pk.done:not(.dbest){background:linear-gradient(#25252B,#1F1F25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 #000!important}
+/* a tile holds the game's drawing (pages/today/tile-art.js) on a shelf: today-shelf.css. Only the big Up next picture runs off its tile */
+html.lay-d:not([data-skin="greek"]) .h2x{--ta:1px}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart{flex:1 1 0;min-height:0;position:relative;width:auto;height:auto;margin:-2px -2px 6px 0;pointer-events:none}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart .hart{position:absolute;inset:0 0 auto auto;transform:none;width:calc(var(--tw)*var(--ta));height:min(calc(var(--th)*var(--ta)),100%);overflow:visible}
+html.lay-d:not([data-skin="greek"]) .h2x .pk>.gart+.gico{display:none}
+html.lay-d:not([data-skin="greek"]) .h2x .pk:has(>.gart)>b{margin-top:0;position:relative}
+/* dark: a thin edge of light from above draws the top of the dark things */
+html:not([data-skin="greek"]) .h2x .pk:is(.done,html[data-theme="dark"] *):not(.nx,.dbest)>.gart .hart{filter:drop-shadow(0 -1px 0 rgba(226,232,250,.7))}
+/* pressed: two pixels down, like every key */
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk:active{transform:translateY(2px)!important;transition-duration:.03s!important}
+html:not([data-skin="greek"]) .h2x :is(.browse,.dkey){background:var(--key-bg)!important;box-shadow:var(--key-sh)!important}
+html:not([data-skin="greek"]) .h2x :is(.browse,.dkey):active{transform:translateY(2px)!important;box-shadow:var(--key-dn-sh)!important}
+/* the big picture takes all the room above the name */
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart{position:relative;top:auto;left:auto;transform:none;flex:1 1 0;min-height:0;width:calc(100% + 32px)!important;max-width:none;height:auto;margin:-16px -16px 10px;overflow:visible;pointer-events:none}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx :is(b,.pst,.pcat){z-index:1}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx :is(b,.pst){position:relative}
+html:not([data-skin="greek"]) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}
+/* pictures that would run under the words "Up next" step to the side */
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart:is(.ha-schulte,.ha-nback,.ha-coding){translate:9% 7%}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-schulte{translate:12% 9%}
+html.lay-d:not([data-skin="greek"]) .h2x .picks .pk.nx .hart.ha-anagram{translate:3% 5%}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.82px}}
+@media (max-width:999px) and (max-height:600px){html.lay-d:not([data-skin="greek"]) .h2x{--ta:.7px}}
+/* the die: one solid thing in the light of the game pictures (HERO_SCENES.die); while it tumbles its six faces take over (pages/today/browse-row.css) */
+html:not([data-skin="greek"]) .h2x .dkey .hart.ha-die{width:40px;height:33px;margin-top:-2px}html:not([data-skin="greek"]) .h2x .dkey.dkey{gap:3px}html:not([data-skin="greek"]) .h2x .dkey .die{top:4px}
+@media (max-width:999px) and (max-height:700px){html.lay-d:not([data-skin="greek"]) .h2x .pk>.oar{bottom:19px}}

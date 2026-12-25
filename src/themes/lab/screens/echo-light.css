@@ -1,0 +1,9 @@
+/* ABOUT THIS FILE
+   Echo Grid's words above the light (lamp-light.css), its board on tall phones. Listed by memory-deck.css.
+*/
+@media (max-width:699px){
+/* the words above the board stay white */
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{position:relative;z-index:2}
+}
+html:not([data-skin="greek"]) #stage#stage#stage>.qbox:has(>.dig)>.say.say{background:none!important;box-shadow:none!important}
+@media (max-width:699px) and (min-height:780px){html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 36px,var(--ew) + 4px)}html.lay-d:not([data-skin="greek"]) #stage#stage#stage>.pgrid{--eas:.94}}

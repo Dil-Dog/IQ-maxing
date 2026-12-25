@@ -10,14 +10,14 @@
       const pts = h.slice(0, 40).reverse().map(x => x.after); if (pts.length < 2) return "";
       const lo = Math.min(...pts), hi = Math.max(...pts), sp = Math.max(20, hi - lo), W = 120, H = 32;
       const d = pts.map((v, i) => `${i ? "L" : "M"}${(i * W / (pts.length - 1)).toFixed(1)} ${(H - 3 - (v - lo) / sp * (H - 6)).toFixed(1)}`).join(" ");
-      return `<svg class="rkspark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}"/></svg>`;
+      return `<svg class="rkspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${d}"/></svg>`;
     }
     function rkPts(R, b) { const rd = ccGlRd(R); return [1, .5, 0].map(s => Math.round(Math.max(100, ccGlUpd(R.elo, rd, b.r, s).r) - R.elo)); }
     function rkRow(R, b, on) { return `<button class="rkopp" data-rk="${b.id}" aria-pressed="${on}">${avatar(b, "lg")}<b>${esc(b.name)}</b><em>${b.r}</em></button>`; }
     // the picked opponent's file: style, pace, what a win or loss is worth, then your settings
     function rkSpec(R, b) {
       const [w, , l] = rkPts(R, b), row = (k, v) => `<div class="csrow"><span>${k}</span><span class="v">${v}</span></div>`;
-      return row("Style", esc(b.styleName)) + row("Win · loss", `+${w} · ${l}`);
+      return row("Style", esc(b.styleName)) + row("Win · loss", `+${w} · ${String(l).replace("-", "−")}`);
     }
     function lobbyR() {
       const R = rkState(); meta(); const cur = C.cur && C.cur.ranked ? C.cur : null;
@@ -31,7 +31,7 @@
         const rows = L.slice().reverse().map(b => { let s = ""; if (!mine && R.elo >= b.r) { mine = true; s += `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`; } return s + `<div class="rklad">${avatar(b, "sm")}<span class="r">${b.r}</span><span class="nm"><b>${esc(b.name)}</b><em>${esc(b.styleName)}${C.set.rkpace === "fast" ? "" : ` · ${ccTempo(b).label}`} · ${esc(b.tag)}</em></span></div>`; }).join("") + (mine ? "" : `<div class="rklad me"><span class="r">${Math.round(R.elo)}</span><b>You</b></div>`);
         body = `<div class="rklist"><span class="cslbl">Ladder · ${CC_RK_HEAD.length} named bots, ${CC_RK_N.toLocaleString()} more in the pool</span>${rows}</div><p class="rknote">Bot ratings were set with about 5,000 bot-vs-bot games, to within about 50 points from 400 up. Below 400 they are looser.</p><button class="btn" data-rv="main">Back</button>`;
       } else if (rkView === "hist") {
-        const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</b><em>${has ? "Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg>" : h.after}</em></span></button>`; }).join("");
+        const rows = R.hist.map(h => { const b = ccBot(h.bot), d = h.after - h.before, has = C.games.some(g => g.id === h.id); return `<button class="ccgame" ${has ? `data-rkrev="${h.id}"` : "disabled"}><span class="res ${h.res}">${h.res === "win" ? "W" : h.res === "loss" ? "L" : "D"}</span><span class="who"><b>vs ${esc(b ? b.name : "?")} (${h.botR})</b><em>${new Date(h.t).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · ${esc(h.why)}</em></span><span class="acc"><b class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</b><em>${has ? "Review <svg class='arw' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M9 7h8v8'/></svg>" : h.after}</em></span></button>`; }).join("");
         body = `<div class="ccgames">${rows || `<p class="rknote">No ranked games yet.</p>`}</div><button class="btn" data-rv="main">Back</button>`;
       } else if (cur) {
         const b = ccBot(cur.bot);
@@ -78,6 +78,6 @@
     }
     function overR(rec, bot, why, title) {
       const d = rec.after - rec.before, R = rkState();
-      return `<div class="ccover"><div class="panel result"><span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : ""}${d}</em></div>${ccGlLeft(R.rd) ? `<p class="rknote">Provisional: while the app is still learning your level, each game moves your rating more. The swings shrink as you play.</p>` : ""}<p>The coach watched the whole game. Go through it now.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
+      return `<div class="ccover"><div class="panel result">${ccEndKings(rec.res, rec.color)}<span class="eyebrow">Ranked · ${esc(why)}</span><div class="ccbig">${title}</div><div class="ccdelta"><span>Ranked Elo</span><b>${rec.after}</b><em class="${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" : "−"}${Math.abs(d)}</em></div>${ccGlLeft(R.rd) ? `<p class="rknote">Provisional: your first games move your rating more.</p>` : ""}${ccGlLeft(R.rd) ? "" : `<p>Go through it move by move with your coach.</p>`}<div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="next">Next opponent</button></div></div></div>`;
     }
 

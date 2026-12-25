@@ -1,0 +1,68 @@
+/* ABOUT THIS FILE
+   Greek theme: the six skills carved as one frieze, the Greek key band on slabs, worn corners, and Today's tiles. Listed by list-screens.css.
+*/
+/* one slate beam: the Greek key runs along its top, six skills stand under it, the one you are in is cut deeper */
+html[data-skin]:not(#x) .sktiles{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:20px 4px 9px;border-radius:10px;background:var(--wear,none),var(--c-block);box-shadow:var(--c-blocksh)}
+/* the key band is a whole number of keys, and stops short of the corners */
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk)::before{content:"";position:absolute;inset:6px 12px auto;height:10px;background:var(--c-band) 0 0/16px 10px round no-repeat;pointer-events:none}
+html[data-skin]:not(#x) .sktiles::before{inset-inline:10px}
+/* the ivy hangs over a top corner, a little outside the slab (wear.js draws it) */
+html[data-skin]:not(#x):not(#y) :is(.sktiles,.pk){overflow:visible!important}
+html[data-skin]:not(#x) .gkivy{position:absolute;top:-6px;width:46px;height:46px;pointer-events:none;z-index:1}
+html[data-skin]:not(#x) .gkivy.tl{left:-6px}
+html[data-skin]:not(#x) .gkivy.tr{right:-6px}
+/* a chipped corner is really cut away (wear.js says where) */
+html[data-skin]:not(#x) :is(.sktiles,.pk):not(:focus-visible){clip-path:var(--cut,none)}
+html[data-skin]:not(#x):not(#y) .skt:nth-child(n){flex-direction:column;justify-content:center;gap:5px;height:54px;padding:0!important;border-radius:7px!important;background:none!important;box-shadow:none!important}
+html[data-skin]:not(#x):not(#y) .skt .cico{width:25px;height:25px}
+html[data-skin]:not(#x):not(#y) .skt b{font:500 12.5px/14px var(--f-body)!important;letter-spacing:0!important;text-transform:none;color:var(--c-tile-mute)}
+html[data-skin]:not(#x):not(#y) .skt.on:nth-child(n){background:var(--c-edge)!important;box-shadow:inset 0 2px 0 rgba(0,0,0,.28),inset 0 -3px 0 var(--c-tacc)!important}
+html[data-skin]:not(#x):not(#y) .skt.on b{color:#fff;font-weight:700!important}
+html[data-skin]:not(#x):not(#y) .skt:active{background:var(--c-lo)!important}
+html[data-skin]:not(#x):not(#y) .skt:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+/* Today is Dylan's Meadow: every tile green with blue marks (colors in stone-and-type.css); a finished one lies flat (today-tiles.css) */
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk{padding:22px 12px 11px!important}
+html[data-skin][data-scr="home"]:not(#x):not(#y) .pk.done{--c-edge:#2F6E20}
+/* on a tile the accent of a game's icon is pale gold, as dark blue is lost on green */
+html[data-skin]:not(#x):not(#y) .h2x .pk svg.gico{--red:#FFE28A}
+/* up next: the game's big picture in slate and marble (hero-stone.js), running off the right edge */
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx{--hero-acc:#2566C4;padding:28px 16px 16px!important}
+html[data-skin]:not(#x) .h2x .pk.nx .hart{position:absolute;top:28px!important;right:12px!important;left:auto!important;transform:none!important;width:100%;height:calc(100% - 144px);overflow:visible;pointer-events:none;clip-path:inset(-22px -12px -40px -40px)}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pcat{margin-top:auto}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx b{font-size:27px!important;line-height:1!important;max-width:calc(100% - 52px)}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx .pst{font-size:15px!important}
+/* long names: N-Back stays on one line, Unscramble stops before the blue key */
+html[data-skin]:not(#x) .h2x .pk.nx[data-g="nback"] b{white-space:nowrap}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk.nx[data-g="anagram"] b{font-size:21px!important}
+html[data-skin]:not(#x):not(#y) .pk.nx::after{background-color:var(--c-blue)!important;box-shadow:0 0 0 2px #FFF6DC!important}
+/* the whole of Today on one phone screen: a shallower picture and shorter tiles */
+@media (max-width:899px){
+html[data-skin]:not(#x):not(#y) .h2inst{min-height:0!important;height:154px;background-size:auto,130% auto!important;background-position:0 0,-30px 76%!important}
+html[data-skin]:not(#x):not(#y) .h2x.six .h2inst{height:238px;background-size:auto,116% auto!important;background-position:0 0,-26px 100%!important}
+@media (min-height:800px) and (max-width:899px){html.lay-d[data-skin]:not(#x):not(#y) .h2x.six .picks{grid-template-rows:none!important;grid-auto-rows:148px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x.six .pk{min-height:0;height:auto}}
+html[data-skin]:not(#x):not(#y) .h2x .brx{margin-top:0!important}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks{grid-auto-rows:minmax(118px,auto)}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .picks .pk{aspect-ratio:auto;min-height:0}
+}
+/* six tiles of one height. In each the icon stands under the band on the left edge of the words, and the words stand on the bottom edge as one group */
+@media (min-height:800px) and (max-width:899px){html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks{grid-template-rows:none!important;grid-auto-rows:134px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .picks~*{margin-top:-8px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) :is(.browse,.dkey){min-height:0;height:53px;padding-block:4px 6px}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey{padding-block:1px 8px}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey{gap:2px;transform:none}html.lay-d[data-skin]:not(#x):not(#y) .h2x:not(.six) .dkey>:first-child{zoom:.74}}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) svg.gico{width:32px!important;height:32px!important;margin:-1px 0 auto -3px!important}
+html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) .pcat{line-height:14px;margin:0 0 2px}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) b{line-height:15px!important}html.lay-d[data-skin]:not(#x):not(#y) .h2x .pk:not(.nx) .pst{margin:4px 0 0;line-height:15px}
+/* a short phone: a lower picture, so the second row of games is in sight */
+@media (max-height:740px) and (max-width:899px){html[data-skin]:not(#x):not(#y) .h2x:not(.six) .h2inst{height:112px;background-position:0 0,-30px 88%!important}}
+/* the picture says one thing, the days you have played; games today is counted right under it */
+html[data-skin]:not(#x):not(#y) .h2inst .stat{display:none}
+html[data-skin]:not(#x):not(#y) .h2inst .bigst{display:grid!important;justify-items:start;gap:6px}
+html[data-skin]:not(#x):not(#y) .h2inst .bigst span{display:flex!important;align-items:center;gap:7px;font:600 15px/1 var(--f-body)!important;letter-spacing:0!important;text-transform:none!important}
+html[data-skin]:not(#x):not(#y) .h2inst .bigst br{display:none}
+html[data-skin]:not(#x):not(#y) .h2inst .gktorch{position:absolute;left:calc(100% + 6px);top:4px;width:20px;height:37px;margin:0}
+html[data-skin]:not(#x):not(#y) .h2inst{background-image:linear-gradient(90deg,rgba(14,26,58,.42),transparent 52%),var(--c-scene)!important}
+html[data-skin]:not(#x) .h2x .pk svg.gico text[fill="#fff"]{fill:#17430F}
+html[data-skin]:not(#x) .h2head .bn{font-size:30px;line-height:1}
+/* the narrowest phones: the slab reaches nearly to the edges so every skill's name fits, and a skill's two facts stand on two lines */
+@media (max-width:360px){
+html[data-skin]:not(#x) .sktiles{margin-inline:-10px;padding-inline:2px}
+html[data-skin]:not(#x):not(#y) .skt b{font-size:11.5px!important}
+html[data-skin]:not(#x) .grow.big .gn b{font-size:14px}
+html[data-skin]:not(#x) .sksub{flex-wrap:wrap;height:auto;gap:0 12px;padding-block:8px}
+}
+@include themes/greek/today-tiles.css

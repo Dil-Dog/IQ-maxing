@@ -1,0 +1,19 @@
+/* ABOUT THIS FILE
+   What stands around a game while you play: how much height the header gives to the board, and the time bar, graphite until the last ten seconds.
+   A part of play.css, which lists it.
+*/
+html[data-skin]{--now:var(--bad)}
+@media (max-width:699px){
+/* what the header and the switch above the game once took goes to the board (--fold); the play screens' own measures (--rest) are from then */
+html.lay-d[data-scr="game"]:not([data-x]) .gwrap{--fold:12px}html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes){--fold:60px}
+@media (min-height:741px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){max-height:346px}}
+/* ---- the time bar and the ruler: graphite. Only the last ten seconds are red ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>:is(.timerbar,.nbar) i{background:var(--ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.timerbar.last i{background:var(--now,var(--red))}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .last[data-clock]::before{color:var(--now,var(--red))}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.status:not(.gsay)::after{background-image:linear-gradient(var(--ink),var(--ink))}
+}
+/* Sudoku on a middle-sized phone: the board is as wide as it gets, so its keys take the height */
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .gwrap .stage>.sd{--rest:354px}html.lay-d[data-scr="game"]:not([data-x]) .gwrap .stage>.pad:not(.cpad)>button{height:76px}html.lay-d[data-scr="game"]:not([data-x]) .gwrap .stage>.pad .tools button{height:56px}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .gwrap{--fold:8px}html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.modes){--fold:56px}}
+@include themes/lab/screens/mode-key.css

@@ -1,0 +1,6 @@
+/* ABOUT THIS FILE
+   Echo Grid: the round badge before the words over the board, one size with the letters: a cross on red before what went wrong, a check on green before what you earned.
+   Crowns and Mate Finder have none: beside their big headlines two blind judges found it one mark too many. The pictures are in badges.css. Both looks. Listed by play.css.
+*/
+#stage:has(>.pgrid)>.cue:is(.good,.bad) .cin>b::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.3em;vertical-align:-.13em;background:var(--bdg-no) 50%/contain no-repeat}
+#stage:has(>.pgrid)>.cue.good .cin>b::before{background-image:var(--bdg-ok)}

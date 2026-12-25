@@ -1,0 +1,43 @@
+/* ABOUT THIS FILE
+   Unscramble's letters. On the bench: solid black letters with a side you can see (pale ones by night); a letter that went up leaves its
+   print. On the sign: the same letter lit white; the whole word green when it is right, red when it is not. A letter that Hint gave, and a word you
+   skipped, is an outline; a skipped word is white with a thin green edge: shown, not earned. pages/games/unscramble.js sets data-is on .sign (win, bad, skip); --w and --x (the cut) come from
+   sign-letters.js. Both looks. A part of sign.css, which lists it.
+*/
+@font-face{font-family:"SignI";font-weight:900;font-display:block;src:url(data:font/woff2;base64,{{base64 assets/fonts/sign-i.woff2}}) format("woff2")}
+html:not([data-skin="greek"]) .sign b[data-c="I"]{font-family:"SignI",var(--f-wide)}
+.sign{--l1:#5E5E6A;--l2:#2E2E36;--l3:#1B1B20;--ls:#0A0A0C;--ls2:#000;--lt:#777784;--cast:rgba(23,23,40,.36);--print:#C6C6D0;--print-lo:#9494A2;--print-hi:#FFF;
+--on1:#FFF;--on2:#B9B9C6;--on3:#7C7C8A;--on4:#3C3C46;--halo:rgba(255,255,255,.42);--bl:.166em}
+html[data-theme="dark"] .sign{--l1:#FFF;--l2:#E4E4EA;--l3:#BDBDC8;--ls:#7C7C88;--ls2:#4E4E59;--lt:#FFF;--cast:rgba(0,0,0,.6);--print:#141418;--print-lo:#000;--print-hi:#5A5A66}
+.sign b{display:block;font-variation-settings:"wdth" var(--w,125)}
+/* ---- on the bench ---- (--s keeps the side of a turned letter hanging straight down) */
+.sign-loose b{position:relative;color:var(--l3);transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scaleX(var(--x,1));transition:transform .16s cubic-bezier(.3,.7,.4,1);
+text-shadow:0 -1px 0 var(--lt),calc(var(--s)*1px) 1px 0 var(--ls),calc(var(--s)*2px) 2px 0 var(--ls),calc(var(--s)*3px) 3px 0 var(--ls),calc(var(--s)*4px) 4px 0 var(--ls),calc(var(--s)*5px) 5px 0 var(--ls),calc(var(--s)*6px) 6px 0 var(--ls),calc(var(--s)*7px) 7px 0 var(--ls2),calc(var(--s)*8px) 12px 7px var(--cast)}
+.sign-loose b::after{content:attr(data-c);position:absolute;inset:0;text-shadow:none;color:transparent;background:linear-gradient(var(--l1) 16%,var(--l2) 50%,var(--l3) 84%);-webkit-background-clip:text;background-clip:text}
+.sign-loose>button:active:not(.used) b{transform:translateY(calc(var(--y,0px) + 4px)) rotate(var(--r,0deg)) scaleX(var(--x,1));transition-duration:.03s}
+.sign-loose>.used{cursor:default}.sign-loose>.used b{color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.used b::after{content:none}
+/* on its way down after a wrong word (a copy, .hot; its print waits on the bench, .land): red as on the sign until it has left it, then it cools to its own black */
+.sign-loose>.land>b:not(.hot){color:var(--print);text-shadow:0 1.5px 0 var(--print-hi),0 -1.5px 0 var(--print-lo)}.sign-loose>.land>b:not(.hot)::after{content:none}
+.sign-loose>.land{display:grid;place-items:center}.sign-loose>.land>b{grid-area:1/1}.sign-loose b.hot{z-index:2;transition:none}.sign-loose>.used>b.hot:not(.soon){display:none}
+/* made ready, not seen yet: it waits at its place on the sign */
+.sign-loose b.hot{will-change:transform,opacity}.sign-loose b.hot::before{will-change:opacity}.sign-loose b.soon{opacity:.001}.sign-loose b.soon::before{animation-play-state:paused!important}
+.sign-loose b.hot::before{content:attr(data-c);position:absolute;z-index:1;inset:0;color:#FF5B60;text-shadow:1px 1px 0 #A51A20,2px 2px 0 #7A1015,3px 3px 0 #4A090C,4px 4px 0 #4A090C;animation:signcool .23s linear var(--hot,0s) both}
+@keyframes signcool{0%,52%{opacity:1}100%{opacity:0}}
+/* ---- on the sign ---- */
+.sign-frame b{position:relative;z-index:2;flex:none;margin-bottom:calc(-1*var(--bl));scale:var(--x,1) 1;color:var(--on1);text-shadow:1px 1px 0 var(--on2),2px 2px 0 var(--on3),3px 3px 0 var(--on4),4px 4px 0 var(--on4),0 0 20px var(--halo)}
+/* told, not earned: an unlit letter with a lit edge */
+.sign-frame .told b,.sign[data-is="skip"] .sign-frame b{color:var(--un,#1A1A20);-webkit-text-stroke:5px var(--on1);paint-order:stroke fill;text-shadow:none}
+html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-frame b{color:#FFF;-webkit-text-stroke-width:4px}
+.sign[data-is="win"]{--on1:#58EBA5;--on2:#2BAE70;--on3:#17784A;--on4:#0B4A2D;--halo:rgba(47,235,145,.55)}
+.sign[data-is="bad"]{--on1:#FF5B60;--on2:#A51A20;--on3:#7A1015;--on4:#4A090C;--halo:rgba(255,74,79,.75)}
+.sign[data-is="skip"]{--on1:#2FBF7A}
+/* the commit key agrees */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .sign[data-is="win"] #un{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22' fill='none' stroke='white' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l7 7L23 4'/%3E%3C/svg%3E") center/26px no-repeat,linear-gradient(#1F9E61,#0E7143)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #0A5230!important;color:transparent!important}
+/* a wrong word: red with a cross until its letters are down */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage .sign:has(>.sign-wall>.say.no) #un{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M4 4l12 12M16 4L4 16'/%3E%3C/svg%3E") center/24px no-repeat,linear-gradient(#D8262D,#A8161D)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #6E0D12!important;color:transparent!important}
+/* a full word: Enter is the one thing to do now */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .stage .sign-keys>.btn.pri:not(:disabled){--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
+@media (prefers-reduced-motion:reduce){.sign-loose b{transition:none}}
+/* the how-to picture: the same scene, small (components/manual/examples-words.js) */
+.mex .hsign{--b1:#EDEDF1;--f1:#2A2A31;--f2:#000;--n1:#58EBA5;--n2:#17784A;--p1:#0C0C0F;--p2:#4B4B56}
+.mex .hsign text{font-variation-settings:"wdth" 88}.mex .hsign .b{fill:var(--b1)}.mex .hsign .p{fill:none;stroke:var(--p1);stroke-width:4}.mex .hsign .m{fill:var(--p2)}.mex .hsign .f1{fill:var(--f1)}.mex .hsign .f2{fill:var(--f2)}.mex .hsign .n1{fill:var(--n1)}.mex .hsign .n2{fill:var(--n2)}

@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Greek theme, Echo Grid: how a try ends on the mosaic floor. Right: the stones you tapped turn green, from the middle outward, and their stars open white; the others stay as they are.
+   Wrong: the picture you tapped breaks up, small stones lie loose over dark holes. The tiles: play-pads.css. Listed by play-wins.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad-broken:url("data:image/svg+xml,{{svg-url assets/greek/mosaic-bad.svg}}")}
+@media (max-width:699px){
+/* the green picture lies ready on every stone, unseen; it goes again when the next pattern begins */
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.pgrid button:not(.bad)::before{content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;background:var(--pad-won) center/100% 100% no-repeat;box-shadow:0 -1.5px 0 #A8EE8A,0 6px 0 #1D4E14;opacity:0;transition:opacity .2s;pointer-events:none}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.cue.good~.pgrid button.won::before{opacity:1;transition:opacity .12s calc(var(--kd,0)*1ms)}
+@media (prefers-reduced-motion:no-preference){html[data-skin="greek"][data-scr="game"] #stage#stage#stage>.cue.good~.pgrid button.won::before{animation:kilnros .24s cubic-bezier(.2,1.2,.4,1) calc(var(--kd,0)*1ms) backwards}}
+html[data-skin="greek"] .pgrid button:nth-child(even){--kd:50}html[data-skin="greek"] .pgrid button:is(:nth-child(1),:nth-child(3),:nth-child(7),:nth-child(9)){--kd:100}
+/* the tile that breaks */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) #stage>.pgrid button.bad{overflow:visible;border-radius:7px!important;background:var(--pad-broken) center/100% 100% no-repeat,#1B0706!important;box-shadow:0 4px 0 #14060A!important}
+}
+@keyframes kilnros{from{transform:scale(.7)}}

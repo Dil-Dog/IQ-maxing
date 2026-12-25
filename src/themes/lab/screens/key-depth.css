@@ -1,0 +1,37 @@
+/* ABOUT THIS FILE
+   One recipe for every key you press in a game, Lab look: a cap lit along its top edge, a turned front edge, a side wall you can see, and a
+   short shadow where it touches the page. Its face is a shallow dish: a little darker under the top edge, lit toward the bottom; number keys
+   are dished round, letter and picture tiles (--key-tile) lie flat, for they are things and not buttons. --kd is the wall's height, --ksink how far the key sinks: 6px and 5px; 4px and 3px on dense pads
+   (number pads, Sudoku's digits, Number Hunt) and on low phones. Colors: --k-*. It fills the --key-sh, --tool-sh, --ink-sh and --go-sh of
+   materials.css, which lists this file (and key-tray.css, the tray the keys sit in); a game never writes a key shadow of its own. Results screens and Chess Coach keep the flat key.
+*/
+html:not([data-skin="greek"]){--k-hi:#FFF;--k-lip:#DEDEE5;--k-side:#B1B1BC;--k-foot:#85858F;--k-cast:rgba(23,23,40,.26);--t-hi:rgba(255,255,255,.8);--t-lip:#CFCFD7;--t-side:#A5A5B1;--t-foot:#7C7C88}
+html[data-theme="dark"]:not([data-skin="greek"]){--k-hi:rgba(255,255,255,.3);--k-lip:#2A2A32;--k-side:#1E1E24;--k-foot:#000;--k-cast:rgba(0,0,0,.6);--t-hi:rgba(255,255,255,.17);--t-lip:#1B1B20;--t-side:#131317;--t-foot:#000}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:6px;--ksink:5px;--key-edge:#CFCFD8;--key-tile:linear-gradient(#FFF 30%,#F3F3F6);--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.95)),linear-gradient(#E9E9EF,#F9F9FB)}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--key-edge:#1B1B20;--key-tile:linear-gradient(#464651,#34343D);--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.055)),linear-gradient(#36363F,#42424C)}
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--kd:4px;--ksink:3px}
+/* the number pads by night (Quick Math, Series, Digit Span): clearly lighter than the machine they sit in, with a bright upper edge, so a key you can press never looks switched off;
+   while an answer is shown they go far down (--pad-off) */
+html{--pad-off:.58}html[data-theme="dark"]:not([data-skin="greek"]){--pad-off:.36}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage.stage:not(:has(.cc,.les,.result)) .kform.kform{--k-hi:rgba(255,255,255,.75);--k-lip:#4A4A55;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#868692,#757581);--tool-bg:linear-gradient(#565661,#494953);--t-hi:rgba(255,255,255,.42);--t-lip:#34343C;--t-side:#1B1B20;--t-foot:#000}
+@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)){--kd:4px;--ksink:3px}}
+/* Sudoku's number keys by night: two steps lighter than the case, with a crisp upper edge */
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) .pad:not(.cpad){--k-hi:rgba(255,255,255,.5);--k-lip:#3A3A44;--key-edge:#2A2A32;--k-side:#2B2B33;--key-bg:radial-gradient(78% 86% at 50% 58%,transparent 55%,rgba(255,255,255,.06)),linear-gradient(#50505C,#5C5C69)}
+html[data-scr="game"]:not([data-skin="greek"]) .stage :is(.tiles,.opts){--key-bg:var(--key-tile)}
+/* written out again on the dense pads, so that they take their own --kd */
+html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)),html[data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){
+--k-wall:0 calc(var(--kd) + 1px) 1px var(--k-cast),0 calc(var(--kd) + 4px) 7px -1px var(--k-cast);
+--key-sh:inset 0 1.5px 0 var(--k-hi),inset 0 -1.5px 0 var(--k-lip),inset 0 0 0 1px var(--key-edge),0 calc(var(--kd) - 1px) 0 var(--k-side),0 var(--kd) 0 var(--k-foot),var(--k-wall);--key-dn-sh:inset 0 3px 4px -1px var(--k-cast),0 1px 0 var(--k-foot);
+--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot),var(--k-wall);
+--ink-sh:inset 0 1.5px 0 var(--i-hi),0 calc(var(--kd) - 1px) 0 var(--i-side),0 var(--kd) 0 var(--i-foot),var(--k-wall);
+--go-sh:inset 0 1.5px 0 rgba(255,255,255,.35),0 calc(var(--kd) - 1px) 0 color-mix(in srgb,var(--red) 66%,#000),0 var(--kd) 0 color-mix(in srgb,var(--red) 40%,#000),var(--k-wall)}
+html:not([data-skin="greek"]){--i-hi:rgba(255,255,255,.3);--i-side:#0C0C0F;--i-foot:#000}html[data-theme="dark"]:not([data-skin="greek"]){--i-hi:#FFF;--i-side:#9696A1;--i-foot:#5E5E69}
+/* rows stand one wall further apart, so the page still shows between them */
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .kform .kpad.kpad{row-gap:calc(var(--kg,8px) + 3px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage .kform:has(.kpad){row-gap:calc(var(--kg,8px) + 3px)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>:is(.opts,.ropts,.fopts,.vopts):not(.odd){row-gap:15px!important}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.pad:not(.cpad){row-gap:8px}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>:is(.opts,.ropts,.fopts,.vopts):not(.odd){row-gap:11px!important}}
+@include themes/lab/screens/key-tray.css

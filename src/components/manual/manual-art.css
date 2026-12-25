@@ -1,0 +1,48 @@
+/* ABOUT THIS FILE
+   What the how-to pictures are made of (draw.js), in the materials of the games themselves: w white block, o right answer, d dark, l lit, m metal.
+   h1-, h2- = the face's color at the top and the bottom, hs- = the side you see under it. Greek is flat stone. Listed by manual.css.
+*/
+.mex{--red:var(--red-hi);--w1:#FFF;--w2:#E6E6EC;--ws:#8E8E9A;--wi:#17171B;--o1:#1FA465;--o2:#11804B;--os:#0A5230;--d1:#4E4E59;--d2:#2F2F37;--ds:#08080A;--l1:color-mix(in srgb,var(--red) 88%,#FFF);--l2:color-mix(in srgb,var(--red) 88%,#000);--ls:color-mix(in srgb,var(--red) 55%,#000);--m1:#B4B4BF;--m2:#3A3A43;--ok:#2FBF7A;--c1:#17171B;--c2:#2A66D9;--c3:#E39A22;--cut:#17171B}
+html[data-skin="greek"] .mex{--w1:#F6F2E9;--w2:#F6F2E9;--ws:#A99F8A;--wi:#1F2A36;--o1:#2F7A22;--o2:#2F7A22;--os:#1D4E14;--d1:#5B6F82;--d2:#5B6F82;--ds:#1C252E;--l1:#4FA83A;--l2:#4FA83A;--ls:#225C19;--m1:#D9B277;--m2:#8A6430;--ok:#7ED957;--red:var(--lime,#7ED957);--c1:#1F2A36;--cut:#1F2A36}
+.h1-w{stop-color:var(--w1)}.h2-w{stop-color:var(--w2)}.h1-o{stop-color:var(--o1)}.h2-o{stop-color:var(--o2)}.h1-d{stop-color:var(--d1)}.h2-d{stop-color:var(--d2)}.h1-l{stop-color:var(--l1)}.h2-l{stop-color:var(--l2)}.h1-m{stop-color:var(--m1)}.h2-m{stop-color:var(--m2)}
+.mex .hf-w{fill:url(#hx-w)}.mex .hf-o{fill:url(#hx-o)}.mex .hf-d{fill:url(#hx-d)}.mex .hf-l{fill:url(#hx-l)}.mex .hf-m{fill:url(#hx-m)}
+.mex .hs-w{fill:var(--ws)}.mex .hs-o{fill:var(--os)}.mex .hs-d{fill:var(--ds)}.mex .hs-l{fill:var(--ls)}
+.mex .hsh{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}html[data-skin="greek"] .mex .hsh{filter:none}
+.mex .htop{stroke:#FFF;stroke-opacity:.35;stroke-width:1.4;fill:none}
+/* words and numbers */
+.mex text{font-family:var(--f-wide);font-variation-settings:"wdth" 115;font-weight:900}html[data-skin="greek"] .mex text{font-family:"Cinzel",Georgia,serif;font-weight:800}
+.mex text.hn.hn{font-family:var(--f-body,inherit);font-variation-settings:normal;font-weight:500;font-size:16px;fill:#E4E4EA}
+.mex .hi{fill:#F4F4F6}.mex :is(.hd){fill:var(--wi)}.mex .hdm{fill:#8A8A95}.mex .hw{fill:#FFF}.mex .hm{fill:#8E8E9A}.mex :is(.ha,.hat){fill:var(--red)}.mex .hgt{fill:var(--ok)}
+/* right and wrong, arrows and lines */
+.mex .hbg{fill:#17171B}.mex .hg{fill:var(--ok)}.mex .hno{fill:#FF8E92}.mex .hgl{fill:none;stroke:#10261B;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.mex .hal{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round}.mex .hln{fill:none;stroke:#8E8E9A;stroke-width:2;stroke-linecap:round}
+.mex .hgo .hal{stroke:var(--ok)}.mex :is(.hgo .ha,.hgo2){fill:var(--ok)}.mex .harc{fill:none;stroke:var(--ok);stroke-width:9}
+.mex .hdash2{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:.1 8;stroke-linecap:round}
+/* holes, wells, boards */
+.mex .hhole{fill:rgba(0,0,0,.45)}.mex .hlow{stroke:#000;stroke-width:3;stroke-opacity:.6;fill:none}.mex .hon{fill:none;stroke:var(--red);stroke-width:3}.mex .hwon{fill:none;stroke:var(--o1);stroke-width:3}
+.mex .hcut{stroke:var(--cut);stroke-opacity:.55;stroke-width:2}.mex .hgone{fill:rgba(255,255,255,.07)}
+.mex .hroll2{fill:none;stroke:rgba(0,0,0,.28);stroke-width:7}
+.mex .hframe{fill:#3F3F49}.mex .hcell{fill:#FBFBFC}.mex .hcell2{fill:#D6D6DE}.mex .hthin{fill:none;stroke:rgba(23,23,27,.14)}
+.mex .hslab{fill:rgba(255,255,255,.07)}.mex .hpane{fill:rgba(0,0,0,.16)}.mex .hglow{fill:#FFF;opacity:.3}
+html[data-skin="greek"] .mex .hframe{fill:#8F8571}html[data-skin="greek"] .mex .hcell{fill:#FBF8F1}html[data-skin="greek"] .mex .hcell2{fill:#DDE4D2}
+/* chess, crowns, trail */
+.mex .hsql{fill:#DADAE1}.mex .hsqd{fill:#93939F}html[data-skin="greek"] .mex .hsql{fill:#EFEADF}html[data-skin="greek"] .mex .hsqd{fill:#A7B28A}
+
+
+.mex .trail{--tube:color-mix(in srgb,var(--red) 84%,#000)}html[data-skin="greek"] .mex .trail{--floor:#101115;--deep:#000;--lip:rgba(255,255,255,.16);--post:#9A4B2A;--post-hi:#CF8058;--post-lo:#4E2210;--tube:#4DB336}
+/* Rotation's table */
+.mex .hdisc{fill:#DCDCE3}html[data-skin="greek"] .mex .hdisc{fill:#E3DBC9}
+.mex .hring .tk{fill:none;stroke:#8E8E9A;stroke-width:.7}.mex .hring .tk.b{stroke:#4E4E59;stroke-width:.9}.mex .hring .tk.a{stroke:#17171B;stroke-width:1.7}
+html[data-skin="greek"] .mex .hturn .hf-d{fill:var(--w1)}
+/* Series: the padlock; Word Logic: the steel link */
+.mex .hbowe{stroke:#33333C;fill:none}.mex rect.hbowe{fill:#33333C;stroke:none}.mex .hbow1{stroke:#8E8E9A}.mex .hbow2{stroke:#D3D3DB}.mex .hbow3{stroke:#FFF}.mex .hlock{fill:url(#hx-s);stroke:#777783;stroke-width:1.2}
+.h1-s{stop-color:#5A5A66}.h2-s{stop-color:#33333C}
+html[data-skin="greek"] .mex .hbowe{stroke:#4A3216}html[data-skin="greek"] .mex rect.hbowe{fill:#4A3216}html[data-skin="greek"] .mex .hbow1{stroke:#93692F}html[data-skin="greek"] .mex .hbow2{stroke:#C99C5C}html[data-skin="greek"] .mex .hbow3{stroke:#E9C98E}html[data-skin="greek"] .mex .hlock{stroke:#B4884C;stroke-width:2.500}html[data-skin="greek"] :is(.h1-s,.h2-s){stop-color:#46321C}
+.mex .hlink{fill:url(#hx-k);stroke:#4A4A55;stroke-width:1}.h1-k{stop-color:#D6D6DE}.h2-k{stop-color:#7C7C89}.mex .hlpin{fill:#34343C;stroke:#EDEDF1;stroke-width:1}
+html[data-skin="greek"] .mex .hlink{stroke:#6E4C1E}html[data-skin="greek"] .h1-k{stop-color:#E0B878}html[data-skin="greek"] .h2-k{stop-color:#93692F}
+/* Cube Fold */
+.mex .htray{fill:rgba(23,23,40,.2)}.mex .cf{stroke:none;fill:#F7F7F9}.mex .cf.l{fill:#D6D6DE}html[data-theme] .mex .cf.r{fill:#ADADB9}.mex .gr{fill:var(--gr,#E5242B)}.mex .gi{fill:var(--wi)}.mex .gl{fill:none;stroke:var(--wi);stroke-width:9}.mex .hnet{filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+html[data-skin="greek"] .mex{--gr:#2F8A22}html[data-skin="greek"] .mex .cf{fill:#F6F2E9}html[data-skin="greek"] .mex .cf.l{fill:#E3DBC9}html[data-skin="greek"] .mex .cf.r{fill:#C6BBA3}
+/* Symbol Code, Pairs, Ink */
+.mex .hsym{color:var(--wi)}.mex .hsym.hy{color:#FFF}.mex .hsym svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mex .hsym svg .f{fill:currentColor}
+.mex .hedge{fill:none;stroke:rgba(255,255,255,.16)}.mex .hdots{fill:none;stroke:#DCDCE3;stroke-width:2;stroke-linecap:round}.mex .hred{fill:#FF4A4F}

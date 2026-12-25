@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   The bold look, results: the last resort when they run past the screen (html[data-fit], set by pages/games/results-fit.js): the ring, then the strip of rounds, give way.
+   A part of results.css, which lists it.
+*/
+html.lay-d[data-scr="game"][data-fit="1"]:not([data-skin="greek"]) .rpage{--rk:.88}
+html.lay-d[data-scr="game"][data-fit="2"]:not([data-skin="greek"]) .rpage{--rk:.76}
+html.lay-d[data-scr="game"][data-fit="3"]:not([data-skin="greek"]) .rpage{--rk:.66}
+html.lay-d[data-scr="game"][data-fit="4"]:not([data-skin="greek"]) .rpage{--rk:.66}
+html.lay-d[data-scr="game"][data-fit="4"]:not([data-skin="greek"]) .rnorm span{display:none}
+html.lay-d[data-scr="game"][data-fit="5"]:not([data-skin="greek"]) .rpage{--rk:.6}
+html.lay-d[data-scr="game"][data-fit="5"]:not([data-skin="greek"]) .rnorm{display:none}
+html.lay-d[data-scr="game"][data-fit="6"]:not([data-skin="greek"]) .rpage{--rk:.6}
+html.lay-d[data-scr="game"][data-fit="6"]:not([data-skin="greek"]) :is(.rnorm,.urng){display:none}
+html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) .rpage{--rk:.5}
+html.lay-d[data-scr="game"][data-fit="7"]:not([data-skin="greek"]) :is(.rnorm,.urng,.olb){display:none!important}

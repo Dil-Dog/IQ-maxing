@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   Cube Fold's plinth is a cutting mat: a fine grid, printed very faintly from the middle outward, a stronger line every fifth square, and a
+   frame just inside the edge. While the cube folds and stands the grid steps back, so only the cube is there to look at. The net lies in the middle and fills it. Lab look; Greek keeps its black glaze. Listed by card-cube.css.
+*/
+html:not([data-skin="greek"]) .qbox .fnet{--ml:rgba(255,255,255,.17);--ml5:rgba(255,255,255,.3);--mg:13px;
+--mat:linear-gradient(var(--ml5) 1px,transparent 1px) 0 50%/100% calc(var(--mg)*5) content-box,linear-gradient(90deg,var(--ml5) 1px,transparent 1px) 50% 0/calc(var(--mg)*5) 100% content-box,linear-gradient(var(--ml) 1px,transparent 1px) 0 50%/100% var(--mg) content-box,linear-gradient(90deg,var(--ml) 1px,transparent 1px) 50% 0/var(--mg) 100% content-box}
+html[data-theme="dark"]:not([data-skin="greek"]) .qbox .fnet{--ml:rgba(255,255,255,.08);--ml5:rgba(255,255,255,.16)}
+html:not([data-skin="greek"]) .qbox .fnet.fnet:has(>.folding){--ml:rgba(255,255,255,.03);--ml5:rgba(255,255,255,.07)}
+@property --ml{syntax:"<color>";inherits:true;initial-value:transparent}@property --ml5{syntax:"<color>";inherits:true;initial-value:transparent}
+@media (prefers-reduced-motion:no-preference){html:not([data-skin="greek"]) .qbox .fnet{transition:--ml .2s,--ml5 .2s}}
+html:not([data-skin="greek"]) .qbox .fnet{position:relative}
+html:not([data-skin="greek"]) .qbox .fnet::before{content:"";position:absolute;inset:0;box-sizing:border-box;padding:8px;outline:1px solid var(--ml5);outline-offset:-9px;pointer-events:none}
+/* the mat lies tipped a little away from you, the sheet on it with it; the sheet stands up to face you as it folds */
+html:not([data-skin="greek"]) .qbox .fnet::before,html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){transform:rotateX(12deg)}
+@media (prefers-reduced-motion:no-preference){html:not([data-skin="greek"]) .qbox .fnet>svg{transition:transform .25s}}
+/* the sheet: as large as it can be with the mat showing all round it */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:3px!important}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{position:relative;box-sizing:border-box;padding:0 12px}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){filter:none}
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}
+@media (max-width:699px) and (max-height:620px){html:not([data-skin="greek"]) .qbox .fnet::before{padding:5px;outline-offset:-6px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:2px!important;margin:2px 0 20px}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}

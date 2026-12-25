@@ -1,0 +1,23 @@
+/* ABOUT THIS FILE
+   Word Logic: the bar that names what the words have in common. Analogies: between the two pairs lies a shallow slot with "as" in it (.wband); after the answer the plates close up on it and the bar (.wname) fills
+   it with the name of the link: green when you found it, graphite when it was shown. Odd one out uses the same bar on top of its strap (word-strap.css). Written by wlName() in
+   pages/games/word-logic/word-strap.js. --sg: its height. Both looks. A part of word-plates.css, which lists it.
+*/
+html .ttray{--sg:50px;--nm-bg:linear-gradient(#4A4A55,#2A2A31);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 4px 0 #0A0A0C,0 10px 10px -2px rgba(23,23,40,.4);--nw-bg:linear-gradient(#1F9E61,#0E7143);--nw-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #0A5230,0 10px 10px -2px rgba(23,23,40,.4);--slot-bg:#BDBDC8;--slot-sh:inset 0 3px 4px rgba(23,23,40,.3),0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"] .ttray{--nm-bg:linear-gradient(#26262C,#101013);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.35),0 0 0 1px #5A5A66,0 4px 0 #000;--slot-bg:#26262C;--slot-sh:inset 0 3px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.14)}
+html[data-skin="greek"] .ttray{--nm-bg:#34465A;--nm-sh:inset 0 0 0 2px #B4884C,0 4px 0 #14202C;--nw-bg:#2F7A24;--nw-sh:inset 0 0 0 2px #E3BE82,0 4px 0 #1D4E14;--slot-bg:rgba(255,255,255,.07);--slot-sh:inset 0 2px 3px rgba(0,0,0,.5)}
+.wband{position:relative;z-index:4;flex:none;display:flex;align-items:center;justify-content:center;height:var(--sg);margin:4px 0 0;border-radius:9px;background:var(--slot-bg);box-shadow:var(--slot-sh)}
+html[data-scr="game"] .qbox .veq .wband>b.eq{translate:0 -1px}
+.wname{position:absolute;z-index:5;left:-6px;right:-6px;top:0;height:var(--sg);display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--nm-bg);box-shadow:var(--nm-sh);pointer-events:none}
+.wname.won{background:var(--nw-bg);box-shadow:var(--nw-sh)}
+.wname>b{flex:none;color:#FFF;font:900 calc(var(--sg)*.62)/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:0;white-space:nowrap;text-transform:uppercase}
+/* the four plates close up on it */
+.vq.shut .wband{background:none;box-shadow:none}.vq.shut .wband>b.eq{opacity:0}
+.vq .vp,.vq .vp>.w{transition:transform .17s cubic-bezier(.3,.8,.4,1.3)}
+.vq.shut .vp:first-child{transform:translateY(8px)}.vq.shut .vp:last-child{transform:translateY(-3px)}
+html[data-scr="game"] .qbox .vq.shut .vp>.w:first-child{transform:translateX(4px)}html[data-scr="game"] .qbox .vq.shut .vp>.w:last-child{transform:translateX(-4px)}
+@media (max-width:699px) and (min-height:741px){html .ttray:not(.wlodd){--sg:42px}}
+@media (max-width:699px) and (max-height:740px){html .ttray{--sg:40px}}
+@media (max-width:699px) and (max-height:620px){html .ttray{--sg:28px}.wband{margin-top:2px}.vq.shut .vp:first-child{transform:translateY(5px)}}
+@media (min-width:700px){html .ttray{--sg:46px}}
+@media (prefers-reduced-motion:reduce){.vq .vp,.vq .vp>.w{transition:none}}

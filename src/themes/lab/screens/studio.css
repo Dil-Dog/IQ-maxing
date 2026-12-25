@@ -1,0 +1,66 @@
+/* ABOUT THIS FILE
+   Spatial games (Rotation, Cube Fold) in the Lab look: a photo studio. No box: the page itself becomes a paper sweep from edge to edge of the
+   phone, and one thick object stands on it and casts a real shadow. Rotation: an aluminium turntable. Cube Fold: a plinth with the card on it.
+   In the dark the studio is dark and the light falls on the object only. The message lies on the sweep (after an answer: why-line.css).
+   Greek has its own stages (themes/greek/play-vase.css). Listed by turntable.css.
+*/
+html:not([data-skin="greek"]) .rot,html:not([data-skin="greek"]) .qbox:has(>.fnet){
+--st-in:16px;--st-bg:linear-gradient(var(--bg),#E9E9ED 34%,#D3D3DA);--st-sh:inset 0 -1px 0 #BDBDC7,0 1px 0 #FFF;--st-ink:#17171B;
+--st-side:#8E8E9A;--st-side2:#6E6E7A;--st-cast:0 22px 16px -4px rgba(23,23,40,.34),0 30px 34px 2px rgba(23,23,40,.22);
+--q:#17171B;--q-soft:#5C5C67;--say-bg:none;--say-sh:none;--sy:0px}
+html[data-theme="dark"]:not([data-skin="greek"]) .rot,html[data-theme="dark"]:not([data-skin="greek"]) .qbox:has(>.fnet){
+--st-bg:radial-gradient(64% 58% at 50% 58%,#3B3B45,rgba(35,35,42,.75) 55%,transparent),linear-gradient(var(--bg),#141418);--st-sh:inset 0 -1px 0 #33333C,0 1px 0 #000;--st-ink:#F4F4F6;
+--st-side:#5E5E6A;--st-side2:#3A3A44;--st-cast:0 24px 16px -4px rgba(0,0,0,.75),0 30px 34px 4px rgba(0,0,0,.55);--q:#F4F4F6;--q-soft:#A9A9B2}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) :is(.rot>.rtgt,.qbox:has(>.fnet)){background:var(--st-bg)!important;box-shadow:var(--st-sh)!important;border-radius:0!important}
+html:not([data-skin="greek"]) .rot{--sx:0px}html:not([data-skin="greek"]) .rot>.rtgt{--sx:var(--st-in)}
+/* the message: ink on the sweep */
+html[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage .rot>.rtgt::before{background:none!important;box-shadow:none!important;color:var(--st-ink)!important;padding-left:0!important}
+html:not([data-skin="greek"]) :is(.qbox:has(>.fnet),.rtgt) .say.say{border-radius:var(--r)}
+html:not([data-skin="greek"]) .qbox:has(>.fnet)>.say{color:var(--st-ink)!important}
+/* no box, so no edge to flash: the green message says it */
+html:not([data-skin="greek"]) :is(.rtgt,.qbox:has(>.fnet))>.fxedge{display:none}
+html:not([data-skin="greek"]) .rot>.combo b{box-shadow:0 0 0 2px #0A0A0C,0 3px 0 rgba(23,23,40,.22)}
+/* ---- the turntable: spun aluminium, thick, dark blocks on it ---- */
+html:not([data-skin="greek"]) .rot .rtab::before{background:linear-gradient(#FFF,#D5D5DC);box-shadow:inset 0 0 0 1px rgba(23,23,40,.10),0 3px 0 var(--st-side),0 6px 0 var(--st-side),0 9px 0 var(--st-side),0 11px 0 var(--st-side2),var(--st-cast)}
+html:not([data-skin="greek"]) .rot .rtab::after{background:repeating-radial-gradient(circle,rgba(23,23,40,.035) 0 1px,transparent 1px 4px),conic-gradient(from 20deg,#DCDCE2,#F6F6F8 12%,#DCDCE2 25%,#EDEDF1 38%,#DCDCE2 50%,#F6F6F8 62%,#DCDCE2 75%,#EDEDF1 88%,#DCDCE2);box-shadow:inset 0 2px 3px rgba(23,23,40,.22),0 1px 0 #FFF}
+/* in the dark: graphite, and the blocks on it are as white as those on the keys */
+html[data-theme="dark"]:not([data-skin="greek"]) .rot .rtab::before{background:linear-gradient(#6E6E7A,#3E3E48);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #2E2E37,0 9px 0 #2E2E37,0 11px 0 #16161B,var(--st-cast)}
+html[data-theme="dark"]:not([data-skin="greek"]) .rot .rtab::after{background:repeating-radial-gradient(circle,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),conic-gradient(from 20deg,#24242A,#34343D 12%,#24242A 25%,#2D2D35 38%,#24242A 50%,#34343D 62%,#24242A 75%,#2D2D35 88%,#24242A);box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.16)}
+html:not([data-skin="greek"]) .rot .rturn>.rring{filter:none}
+html:not([data-skin="greek"]) .rot .tk{stroke:#7E7E89}html:not([data-skin="greek"]) .rot .tk.b{stroke:#44444D}html:not([data-skin="greek"]) .rot .tk.a{stroke:#17171B}
+html:not([data-skin="greek"]) .rot .rtgt:has(.arc.on) .ptr{fill:#17171B}
+html:not([data-skin="greek"]) .rot .ptr{stroke:#FFF;stroke-width:2;paint-order:stroke}
+html:not([data-skin="greek"]) .rot>.rtgt{--b1:#666672;--b2:#33333B;--b3:#212127;--bs:rgba(23,23,40,.45)}
+html[data-theme="dark"]:not([data-skin="greek"]) .rot>.rtgt{--b1:#FFF;--b2:#F1F1F4;--b3:#CDCDD5;--bs:rgba(0,0,0,.6)}
+html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk{stroke:#A9A9B5}html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk.b{stroke:#D3D3DB}html[data-theme="dark"]:not([data-skin="greek"]) .rot .tk.a{stroke:#FFF}
+html[data-theme="dark"]:not([data-skin="greek"]) .rot .ptr{stroke:#17171B}html[data-theme="dark"]:not([data-skin="greek"]) .rot .rtgt:has(.arc.on) .ptr{fill:#FFF}
+/* ---- the plinth: the card lies on it, the folded cube stands on it ---- */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .qbox .fnet{padding:10px 10px 8px;margin:8px 0 28px;perspective:760px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .qbox .fnet::before{border-radius:var(--r);background:var(--mat),radial-gradient(70% 90% at 50% 40%,#80808D,#666673)!important;box-shadow:inset 0 1.5px 0 #C4C4CE,inset 0 0 0 1px rgba(255,255,255,.12),0 12px 0 #4A4A55,0 13px 0 #33333B,0 26px 14px -4px rgba(23,23,40,.36),0 30px 30px 4px rgba(23,23,40,.2)!important}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .qbox .fnet::before{background:var(--mat),radial-gradient(70% 90% at 50% 40%,#7C7C89,#5A5A66)!important;box-shadow:inset 0 1px 0 #C9C9D2,0 12px 0 #3F3F4A,0 13px 0 #2A2A32,0 26px 14px -4px rgba(0,0,0,.8),0 30px 30px 4px rgba(0,0,0,.6)!important}
+html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet svg{filter:drop-shadow(0 2px 1px rgba(23,23,40,.3)) drop-shadow(0 7px 6px rgba(23,23,40,.34))}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage>.qbox:has(>.fnet){--px:var(--st-in);--sx:var(--st-in);--py:0px;padding:0 var(--st-in)!important}
+html:not([data-skin="greek"]) .qbox:has(>.fnet)>.say{margin:0}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage :is(.rot>.rtgt,.qbox:has(>.fnet)){width:calc(100% + 32px)!important;max-width:none;margin:0 -16px!important}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage>.rot .rtgt{padding:calc(var(--voice) + 8px) 0 34px}
+}
+/* the question stands close above the thing it is about */
+@media (min-height:741px){html[data-scr] .stage :is(.rot,.qbox:has(>.fnet)){--voice:56px}}
+@media (max-height:740px){html[data-scr] .stage :is(.rot,.qbox:has(>.fnet)){--voice:50px}}
+@media (max-height:620px){html[data-scr] .stage :is(.rot,.qbox:has(>.fnet)){--voice:42px}}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]):not([data-x]) .stage>.rot .rtgt{padding:calc(var(--voice) + 5px) 0 20px}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .qbox .fnet{padding:6px;margin:4px 0 20px}
+}
+/* a computer: the object stands on the page itself */
+@media (min-width:700px){
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage:not(:has(.cc,.les)) :is(.rot>.rtgt,.qbox:has(>.fnet)){background:none!important;box-shadow:none!important}
+html:not([data-skin="greek"]) .stage>.qbox:has(>.fnet){min-height:clamp(300px,41vh,350px);overflow:visible}
+html:not([data-skin="greek"]) .rot>.combo{left:209px}
+}
+/* Cube Fold asks as Rotation does: one line at the left edge, as large as the answer that takes its place, its tick in front of the first word */
+@media (max-width:699px){html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say{padding:0 0 0 var(--askin,0px)}html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say.ok{display:block;align-content:center}
+.qbox:has(>.fnet)>.say.ok>.ans-mark{display:inline-grid;width:24px;height:24px;margin-right:8px;vertical-align:-4px;translate:0 -3px}#stage#stage .qbox:has(>.fnet)>.say.ok>.ans-why{display:inline}
+html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say:not(.ok,.no)>span{font-size:min(22.5px,5.75vw);line-height:26px;font-weight:600;letter-spacing:-.015em}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:not(#m):not(#n):not(#o) #stage#stage .qbox:has(>.fnet)>.say.say:not(.ok,.no)>span{font-size:19px;line-height:22px}}

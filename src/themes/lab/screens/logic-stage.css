@@ -1,0 +1,47 @@
+/* ABOUT THIS FILE
+   The Logic games (Sudoku, Crowns, Trail, Mate Finder) on a phone: the board alone is the stage. It is one thick slab, a little wider than the
+   column, with the edge of its material showing below. What must be read stands in one plain line over it (.lgline), and what you still
+   have to place, reach or have solved lies in a rail that is part of the slab's own frame (.lgrail, tall phones).
+   Built by makeCue() (pages/games/readouts.js). Each game's own look: sudoku-look.css, crowns-look.css, trail-look.css, mate-look.css. Both looks. Listed by play.css.
+   --slab: what the slab is made of, --slab-lo: its edge, --rest: the height of everything on the screen but the board.
+*/
+.lgline,.lgrail{display:none}
+html{--slab:#26262C;--slab-lo:#0E0E12;--slab-hi:rgba(255,255,255,.2);--slab-fall:0 28px 16px -18px rgba(23,23,40,.42)}
+html[data-theme="dark"]{--slab:#33333B;--slab-lo:#17171B;--slab-hi:rgba(255,255,255,.26);--slab-fall:0 26px 16px -16px rgba(0,0,0,.8)}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not(#m) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--edge:8px;--bw:min(100vw - 16px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest) + var(--fold,0px))!important;align-self:center}
+html.lay-d[data-scr="game"]:not(#m) .stage>:is(.sd,.trail,.crowns,.board){margin:0 -8px var(--edge)!important;border-radius:var(--r)!important}
+html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>:is(.sd,.trail,.crowns,.board){box-shadow:inset 0 1px 0 var(--slab-hi),0 var(--edge) 0 var(--slab-lo),var(--slab-fall)!important}
+html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>:is(.sd,.trail,.crowns,.board){box-shadow:0 var(--edge) 0 var(--slab-lo)!important}
+html.lay-d[data-scr="game"]:not(#m) .stage>.trail{--rest:276px}html.lay-d[data-scr="game"]:not(#m) .stage>.crowns{--rest:306px}html.lay-d[data-scr="game"]:not(#m) .stage>.board{--rest:320px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd{--rest:330px}
+/* ---- the line over the board ---- */
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline{order:-1;flex:none;display:block}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cin.cin{position:relative;height:auto;padding:0;display:flex;align-items:center;gap:0 12px;text-align:left}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cin.cin>small{flex:none;font:500 15px/20px var(--f-body);color:var(--muted)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cin.cin>b{font-size:22px;line-height:28px;color:var(--ink)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline .cfoot{color:var(--ink)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.good .cin.cin>:is(small,b){color:#11804B}html.lay-d[data-scr="game"][data-theme="dark"]:not(#m) .stage>.lgline.good .cin.cin>:is(small,b){color:#4AD494}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgline.bad .cin.cin>:is(small,b){color:var(--bad)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.row{margin-top:auto}html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn{min-height:48px}
+/* while "?" is open the page scrolls */
+html.lay-d.help[data-scr="game"]:not(#m) .stage>.lgrail{flex:none;height:72px}
+}
+@media (max-width:699px) and (min-height:780px){
+/* ---- the rail: the lower part of the same frame. Board and rail touch, and only the rail shows the edge ---- */
+html.lay-d[data-scr="game"]:not(#m) .stage>:is(.trail,.crowns,.board){margin-bottom:-12px!important;border-radius:var(--r) var(--r) 0 0!important}html.lay-d[data-scr="game"]:not(#m):not([data-skin="greek"]) .stage>:is(.trail,.crowns,.board){box-shadow:inset 0 1px 0 var(--slab-hi)!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>:is(.trail,.crowns,.board){box-shadow:none!important;border-radius:var(--r) var(--r) 0 0!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.trail{border-bottom:0!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.trail+.lgrail{border:solid var(--rule);border-width:0 2px 2px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgrail{--edge:12px;display:flex;align-items:stretch;width:var(--bw);box-sizing:border-box;flex:1 1 0;min-height:56px;max-height:92px;margin:0 -8px var(--edge);padding:8px 14px 12px;border-radius:0 0 var(--r) var(--r);background:var(--slab);box-shadow:0 var(--edge) 0 var(--slab-lo),var(--slab-fall)}
+html.lay-d[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage>.lgrail{box-shadow:0 var(--edge) 0 var(--slab-lo)}
+html.lay-d[data-scr="game"]:not(#m) .stage>.lgrail .cfoot{height:100%;align-items:stretch}
+/* what is left over stands half above the slab, half below it */
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline,html.lay-d[data-scr="game"]:not(#m) .stage>.trail{margin-top:auto!important}
+html.lay-d[data-scr="game"]:not(#m) .stage>:is(.trail,.trail+.lgrail){--rest:356px}html.lay-d[data-scr="game"]:not(#m) .stage>:is(.crowns,.crowns+.lgrail){--rest:380px}html.lay-d[data-scr="game"]:not(#m) .stage>:is(.board,.board+.lgrail){--rest:400px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd{--rest:396px;--edge:10px}
+html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn{min-height:56px;font-size:17px}html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn:nth-child(2):nth-last-child(2),html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn:has(~.btn+.btn),html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn+.btn~.btn{font-size:15px}
+}
+@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline,html.lay-d[data-scr="game"]:not(#m) .stage>.trail{margin-top:auto!important}}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage>.trail{--rest:236px}html.lay-d[data-scr="game"]:not(#m) .stage>.crowns{--rest:236px}html.lay-d[data-scr="game"]:not(#m) .stage>.board{--rest:276px}html.lay-d[data-scr="game"]:not(#m) .stage>.sd{--rest:290px}html.lay-d[data-scr="game"]:not(#m) .stage>.row .btn{min-height:44px}}
+/* the frame of each board. Lab: graphite. Greek: stone and slate */
+html[data-skin="greek"] :is(.sd,.trail,.trail+.lgrail){--slab:var(--board);--slab-lo:#A99F8A}html[data-skin="greek"][data-theme="dark"] :is(.sd,.trail,.trail+.lgrail){--slab-lo:#060C13}
+html[data-skin="greek"] :is(.crowns,.crowns+.lgrail){--slab:#1F2A36;--slab-lo:#0E151C}html[data-skin="greek"][data-theme="dark"] :is(.crowns,.crowns+.lgrail){--slab:#0A131D;--slab-lo:#02050A}
+html[data-skin="greek"] :is(.stage>.board,.board+.lgrail){--slab:#A39884;--slab-lo:#6E644F}html[data-skin="greek"][data-theme="dark"] :is(.stage>.board,.board+.lgrail){--slab-lo:#3A3427}
+/* the slab comes in as one piece */
+.stage>.board:has(+.lgrail):is(.pop,.flash-bad){animation:none}

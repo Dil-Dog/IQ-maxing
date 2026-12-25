@@ -56,6 +56,8 @@ function genCrowns(n) {
   }
   return best;
 }
+@include pages/games/crown-piece.js
+@include pages/games/region-slabs.js
 G({
   id: "crowns", name: "Crowns", cat: "logic", dir: "lo",
   blurb: "Place one crown in every row, column and color region. No two crowns may touch, even diagonally.",
@@ -65,37 +67,54 @@ G({
   mount(stage, ctx) {
     const n = +ctx.mode; const { reg, q } = genCrowns(n);
     const rgp = shuffle([0, 1, 2, 3, 4, 5, 6, 7]); const off = rnd(0, 359), hues = shuffle([...Array(n).keys()].map(k => Math.round(off + k * 360 / n) % 360));
-    const st = new Array(n * n).fill(0); let start = 0, done = false;
-    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div><div class="row"><button class="btn" id="cc">Clear</button></div>`;
-    const cb = $("#cb", stage), cs = $("#cs", stage);
-    const B = (i, j) => reg[i] !== reg[j];
-    cb.innerHTML = reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; const bt = r ? B(i, i - n) : 0, bl = c ? B(i, i - 1) : 0; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}" style="background-color:var(--rg${rgp[g % 8]});border-width:${r ? (bt ? 4 : 1) : 0}px 0 0 ${c ? (bl ? 4 : 1) : 0}px;border-top-color:${bt ? "var(--ink)" : "rgba(128,128,128,.35)"};border-left-color:${bl ? "var(--ink)" : "rgba(128,128,128,.35)"}"></div>`; }).join("");
-    const els = $$(".cell", cb);
+    const st = new Array(n * n).fill(0); let start = 0, done = false, turnId = 0;
+    stage.innerHTML = `<div class="status" id="cs">Place ${n} crowns.</div><div class="crowns" id="cb" style="grid-template-columns:repeat(${n},1fr)"></div>`;
+    const key = `<button class="btn crwipe"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Clear</button>`;
+    const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb), step = crownStep($(".lgline .cin", stage), n); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
+    const end = runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
+    cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
+    const lip = $(".lgline", stage), els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
-      const bad = new Set();
+      const bad = new Set(), broken = new Set(); const marks = [];
       for (const a of crowns) for (const b of crowns) if (a < b) {
         const ra = Math.floor(a / n), ca = a % n, rb = Math.floor(b / n), cb2 = b % n;
-        if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) { bad.add(a); bad.add(b); }
+        if (ra === rb || ca === cb2 || reg[a] === reg[b] || (Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1)) {
+          bad.add(a); bad.add(b); const near = Math.abs(ra - rb) <= 1 && Math.abs(ca - cb2) <= 1;
+          // every broken rule is marked once, on the first two crowns that break it: a line goes round the row, the column, the region they share, or a bar ties two that touch
+          [ra === rb && (i => Math.floor(i / n) === ra), ca === cb2 && (i => i % n === ca), reg[a] === reg[b] && (i => reg[i] === reg[a]), near && (i => i === a || i === b)].forEach((x, k) => { if (x && !broken.has(k)) { broken.add(k); marks.push([k, x, a, b]); } });
+        }
       }
-      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? crownSVG : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      if (!done) cs.textContent = `${crowns.length} of ${n} crowns placed` + (bad.size ? ". Some crowns clash." : ".");
-      if (crowns.length === n && !bad.size && !done) {
-        done = true; cs.textContent = "Solved!"; cs.className = "status good";
-        ctx.t(() => ctx.done((performance.now() - start) / 1000), 500);
+      const rules = [...broken].sort(), why = crownWhy(rules); cb.classList.toggle("crmany", rules.length === 3);
+      els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
+      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length - bad.size} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
+      cs.style.setProperty("--qp", crowns.length / n); 
+      // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
+      step(n - crowns.length);
+      if (crownStand.matches) cue.foot("", 0); else cue.rack("crstock", n, k => [k < crowns.length ? "out" : "", CROWN]);
+      // every crown that breaks a rule is red at once; one broken rule at a time is drawn on the board (every broken one has its cross under the board); the others follow, a second each, and the last one stays
+      const show = m => {
+        ring.innerHTML = m ? clashRing(n, m) : ""; els.forEach((el, i) => el.classList.toggle("hit", bad.has(i)));
+        (crownStand.matches ? cue.rack : cue.foot)("rules", 4, k => [m && k === m[0] ? "bad now" : broken.has(k) ? "bad" : solved ? "on" : "", CROWN_RULES[k]]);
+      };
+      const id = ++turnId; marks.sort((a, b) => a[0] - b[0]); show(marks[0]); if (FX.ok()) marks.slice(1).forEach((m, k) => ctx.t(() => id === turnId && show(m), 1100 * (k + 1)));
+      if (solved && !done) {
+        done = true; const time = end(.5); cs.innerHTML = `<b>${n} of ${n}</b><span class="cqn">Solved</span>`; cue("Every rule kept", "Solved", "good"); cs.className = "status good";
+        ctx.t(() => ctx.done(time), 620);
       }
     }
     const crFx = (i, el) => {
       SFX.p(done ? "crowns.solve" : st[i] === 1 ? "crowns.x" : st[i] === 0 ? "crowns.clear" : el.classList.contains("bad") ? "crowns.clash" : "crowns.crown");
-      if (done) { FX.wave(els, el, 24, FX.tint(FX.GOOD, 0.4), { duration: 600 }); $$("svg", cb).forEach((s, k) => FX.a(s, [{ transform: "scale(1)" }, { transform: "scale(1.35) rotate(-8deg)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 420, delay: 150 + k * 70 })); return; }
       if (st[i] !== 2) return;
-      if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
+      crownFlies(el, $$(".crstand i", stage)[st.filter(v => v === 2).length - 1]);
+      if (done) crownsSink(cb, n, reg);
+      else if (el.classList.contains("bad")) $$(".cell.bad", cb).forEach(e => FX.shake(e));
       else FX.wave(els.filter((_, j) => reg[j] === reg[i]), el, 45, FX.tint("255,255,255", 0.45), { duration: 520 });
     };
     cb.onclick = e => { if (done) return; const el = e.target.closest("[data-i]"); if (!el) return; if (!start) start = performance.now(); const i = +el.dataset.i; st[i] = (st[i] + 1) % 3; draw(); crFx(i, el); };
-    $("#cc", stage).onclick = () => { if (!done) { st.fill(0); draw(); } };
+    $$(".crwipe", stage).forEach(b => b.onclick = () => { if (!done) { st.fill(0); draw(); } });
     window.IQ_test = { q, n, reg };
-    draw();
+    draw(); const turn = () => cb.isConnected ? draw() : crownStand.removeEventListener("change", turn); crownStand.addEventListener("change", turn);
   }
 });
 

@@ -1,0 +1,26 @@
+/* ABOUT THIS FILE
+   The Games list under a skill's dark tile: the skill's other games, each a white key. They stand in two columns (.gl-half: the drawing large on top, name and best score under it);
+   an odd last one is a wide key (.gl-wide). Every drawing stands 8px over its key's upper edge, never more, and the rows are 14px apart, so none comes near the key above. Built by gameRow() in pages/games-list/games-list.js. Both themes. Listed by games-feature.css.
+*/
+html:root .rows:has(.gfeat){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;overflow:visible;background:none;box-shadow:none;padding:0}
+html[data-skin]:not(#x) .rows:has(.gfeat){background:none;box-shadow:none;padding:0}
+html:root .rows .gfeat{grid-column:1/-1}
+html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-sh:var(--key-sh);--gl-bg:var(--key-bg);background:var(--gl-bg)!important;box-shadow:var(--gl-sh)!important;border-radius:var(--r)!important;transition:transform .12s}
+html[data-skin="greek"]:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide){--gl-bg:var(--panel);--gl-sh:0 3px 0 var(--c-line)}
+html:root:not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{transform:translateY(2px)}html:root:not([data-skin="greek"]):not(#x):not(#y) .rows .grow:is(.gl-half,.gl-wide):active{--gl-sh:var(--key-dn-sh)}
+html:root .rows .grow:is(.gl-half,.gl-wide)::before{content:none}
+/* clearly up: a small green arrow after the name, in both looks */
+html:root :is(.grow,.gfeat) .upm.upm{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:7px;border-radius:50%;background:#11804B;vertical-align:-3px}html:root .gfeat .upm.upm{width:20px;height:20px;margin-left:9px;vertical-align:-1px}
+html:root .upm+.rsig{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:385px){html:root .rows .grow.gl-half .gn b:has(.upm){font-size:13px}html:root .grow .upm.upm{width:16px;height:16px;margin-left:5px}}
+/* wide */
+html:root .rows .grow.gl-wide{grid-column:1/-1;height:88px;padding:0 16px 0 14px;gap:14px}
+html:root .rows .grow.gl-wide .gart{width:124px;height:88px;margin:-16px 0 0}html:root .rows .grow.gl-wide .gart .hart{transform:none}
+html:root .rows .grow.gl-wide .gn b{font-size:17px}html:root .rows .grow.gl-wide .gv b{font-size:26px}
+/* half: the drawing stands on top, large, 8px over the upper edge; under it the name, then the score and what it is on one line */
+html:root .rows .grow.gl-half{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;height:156px;padding:0 14px 11px}
+html:root .rows .grow.gl-half .gart{position:absolute;left:0;right:0;top:-8px;width:auto;height:102px;margin:0 auto}html:root .rows .grow.gl-half:has(.tdm) .gart{left:62px;right:0}html:root .rows .grow.gl-half .gart .hart{transform:none}
+html:root .rows .grow.gl-half .gn{flex:none;display:block}html:root .rows .grow.gl-half .gn b{display:block;white-space:nowrap}
+html:root .rows .grow.gl-half .gn small{position:absolute;left:12px;top:10px}
+html:root .rows .grow.gl-half .gv{white-space:nowrap;display:flex;align-items:baseline;justify-content:flex-start;gap:7px;text-align:left}html:root .rows .grow.gl-half .gv small{white-space:nowrap}
+@media (max-width:345px){html:root:not(#x) .rows .grow:is(.gl-half,.gl-wide) .gart{height:76px}html:root:not(#x) .rows .grow.gl-wide .gart{width:88px}html:root:not(#x) .rows .grow.gl-half .gart{width:auto;top:4px}html:root .rows .grow.gl-half{height:136px;padding-inline:10px}html:root .rows .grow.gl-half .gn b{font-size:13px}}

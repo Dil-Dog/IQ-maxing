@@ -1,0 +1,50 @@
+/* ABOUT THIS FILE
+   Trail on a phone: one slim header (where to go now), the board with the height that is saved, so its cells are nearly
+   square, and three helper keys. On a tall phone those words stand over the case (board-scene.css). Then the numbers: how they lie, wait and are passed. Both looks. Listed by trail-look.css.
+*/
+@media (max-width:699px){
+/* ---- the board fills the case; its cells are nearly square ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail{border:0;flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;max-height:calc(var(--bw)*1.17)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .cells{inset:0 4px 4px;width:calc(100% - 8px);height:calc(100% - 4px);gap:0;grid-auto-rows:minmax(0,1fr)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail>svg{inset:0 4px 4px;width:calc(100% - 8px);height:calc(100% - 4px)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail{flex:none;min-height:0;padding:10px 6px 14px;align-items:stretch}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .row{height:auto}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:52px;height:52px;max-height:52px;flex-direction:row;gap:8px;font-size:16px!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .ki{width:20px;height:20px}
+/* helpers are quiet graphite keys, as in Sudoku */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t):not([data-skin="greek"]):not([data-theme="dark"]) .stage>.trail~.lgrail .btn{--tool-bg:linear-gradient(#62626D,#4B4B56);--t-hi:rgba(255,255,255,.32);--t-lip:#41414B;--t-side:#34343D;--t-foot:#000;--tool-sh:inset 0 1.5px 0 var(--t-hi),inset 0 -1.5px 0 var(--t-lip),0 calc(var(--kd) - 1px) 0 var(--t-side),0 var(--kd) 0 var(--t-foot)}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage>.trail~.lgrail .btn{color:#FFF!important}
+/* ---- a number: a disc exactly in the middle of its cell. Its side shows at the bottom, inside the round ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .num{--pk:#9A9AA7;--th:4px;top:0;width:71%;height:auto;aspect-ratio:1;font-family:var(--f-wide);font-variation-settings:"wdth" 105;font-weight:800;font-size:clamp(17px,calc(34vw / var(--tn,5)),27px);line-height:1;padding-bottom:var(--th);box-sizing:border-box}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail:has(.cell:nth-child(37)) .num{--th:3px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage>.trail .num{background:linear-gradient(#FFF,#DCDCE3 88%)!important;box-shadow:inset 0 1.5px 0 #FFF,inset 0 calc(-1*var(--th)) 0 var(--pk),0 0 0 1.5px var(--seat),0 4px 3px rgba(0,0,0,.35)!important;color:#17171B!important}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t)[data-skin="greek"] .stage>.trail .num{box-shadow:inset 0 2px 0 #FFFEFA,inset 0 calc(-1*var(--th)) 0 #BDB097,0 0 0 1.5px var(--seat),0 4px 0 rgba(0,0,0,.35)!important}
+/* the 1 has a thin turn of rope round it (trailCoil(), trail-board.js): before the first step it is the thing to touch */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .num.one{width:71%}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail:not(:has(.on)) .num.one{width:62%;animation:trstart 1.8s ease-in-out infinite}@keyframes trstart{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.trail .num.one{animation:none!important}}
+/* passed: the rope holds the disc, pressed flat, and it wears the accent; the one the rope stands on has a white ring */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .on .num.num{padding:0;color:#FFF!important;background:color-mix(in srgb,var(--tube) 74%,#1A0004)!important;box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--tube) 55%,#FFF),0 0 0 2.5px color-mix(in srgb,var(--tube) 30%,#0A0004),0 4px 3px rgba(0,0,0,.35)!important}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .tip .num.num{box-shadow:inset 0 0 0 3.5px #FFF,0 0 0 2.5px color-mix(in srgb,var(--tube) 30%,#0A0004),0 4px 3px rgba(0,0,0,.35)!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail .tip .num::after{content:none}
+/* ---- the header: where to go now ---- */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{flex:1 0 auto;height:auto;min-height:0;container-type:normal;align-items:center;padding:12px 10px 12px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin{display:grid;grid-template:28px/minmax(0,1fr);gap:10px;width:100%;height:auto}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin>b{grid-area:1/1;display:block;justify-self:start;padding-left:2px;font-size:25px;line-height:28px;color:#F4F4F6}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.good .cin>b{color:#4AD494}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.status{margin-bottom:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.status .cq{display:inline}
+}
+@media (max-width:699px) and (min-height:780px){
+/* a tall phone: its words and its strip: board-scene.css */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:60px;height:60px;max-height:60px;font-size:17px!important}
+}
+/* the count of cells is on the readout line; the number to go to is in the header, where there is one */
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.status .cqn{display:none}}
+@media (max-width:699px) and (max-height:779px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{padding:8px 10px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail{padding:8px 6px 12px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:48px;height:48px}
+}
+/* a lower phone: no room behind the board, but the spool stands whole beside the words, smaller, and its rope runs down to the board */
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{position:relative;align-items:stretch;padding:6px 10px 0}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin{position:relative;grid-template-rows:52px 26px 8px;gap:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin>b{align-self:center;padding-left:6px;font-size:30px;line-height:40px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline b em{font-size:52px;line-height:44px;vertical-align:-5px;margin-left:4px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline .cin>small{display:block;grid-area:2/1;justify-self:start;padding-left:7px;font:600 17px/24px var(--f-body);color:#D6D6DF}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline small em{font-style:normal;font-weight:800;color:#FFF}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.good .cin>b{grid-row:1/4}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline.good .cin>b{font-size:22px;line-height:26px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline.lgline.good b em{display:block;color:#F4F4F6;margin:0 0 0 -2px;font-size:46px;line-height:46px}
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool{display:block;position:absolute;right:6px;top:3px;bottom:auto;width:89px;height:86px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.lgline .trspool svg{display:block;width:100%;height:100%;overflow:visible}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(>.trail)>.lgline{display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail~.lgrail .btn{--kh:44px;height:44px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage>.trail{padding-top:0}}
+@include themes/lab/screens/board-scene.css
+/* the number to go to now ("Go to 4") has a ring in the accent color */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .trgoal:not(.on) .num,html .stage>.trail .trgoal:not(.on) .num{outline:3.5px solid var(--c-acc,var(--red));outline-offset:2.5px}
+html[data-skin="greek"] .stage>.trail .trgoal:not(.on) .num{outline-color:#7ED957!important}

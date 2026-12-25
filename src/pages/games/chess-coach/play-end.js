@@ -16,7 +16,7 @@
         finish(side === you ? "loss" : "win", side === you ? "You ran out of time" : `${bot.name} ran out of time`);
       }
       function finish(res, why) {
-        if (over) return; over = true; locked = true; draw();
+        if (over) return; over = true; locked = true; if (res !== "draw") fell = res === "win" ? them : you; txt.dataset.quiet = why; say(""); draw(); // his box says how it ended until the result covers it (not spoken)
         if (G0.ranked) {
           const rec = finishR(G0, bot, game, res, why, you);
           if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
@@ -39,7 +39,7 @@
         const title = res === "win" ? "You won" : res === "draw" ? "Draw" : `${esc(bot.name)} won`;
         ctx.t(() => {
           if (!live()) return;
-          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result"><span class="eyebrow">Game over · ${esc(why)}</span><div class="ccbig">${title}</div><p class="rknote">Practice game, unrated. Play Ranked to move your Elo.</p><p>The coach will go through every move with you.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
+          stage.querySelector(".cc-play").insertAdjacentHTML("beforeend", `<div class="ccover"><div class="panel result">${ccEndKings(res, you)}<span class="eyebrow">Practice game · ${esc(why)}</span><div class="ccbig">${title}</div><p>Go through it move by move with your coach.</p><div class="row"><button class="btn pri" data-o="review">Review game</button><button class="btn" data-o="again">Rematch</button><button class="btn" data-o="lobby">Lobby</button></div></div></div>`);
           $(".ccover", stage).onclick = e => { const o = e.target.closest("[data-o]")?.dataset.o; if (o === "review") review(rec); if (o === "again") newGame(); if (o === "lobby") lobby(); };
         }, res === "win" && game.in_checkmate() ? 1100 : 500);
       }

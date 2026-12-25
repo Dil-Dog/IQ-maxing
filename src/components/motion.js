@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Screen-change motion, build-in animation and score count-up.
+   Screen-change motion (a tile grows into its game) and score count-up.
 */
 /* ---------- motion ---------- */
 let wiping = false;
@@ -26,7 +26,7 @@ function go(hash, from) {
   SFX.p(hash ? "ui.open" : "ui.close");
   if (hash) {
     // the real game screen is drawn right away and revealed through the tapped tile as it grows;
-    // a frozen copy of the menu sits behind it, and the board builds itself inside the opening frame
+    // a frozen copy of the menu sits behind it, and the board stands in it from the first frame
     const g = gameById(hash); lab.textContent = g ? g.name : "";
     const r = from.getBoundingClientRect(), rad = parseFloat(getComputedStyle(from).borderTopLeftRadius) || 14, dk = from.classList.contains("pk");
     const t = titleSpot(), spot = tileSpot(from, r);
@@ -45,7 +45,6 @@ function go(hash, from) {
     const grow = body.animate([{ clipPath: clip0 }, { clipPath: `inset(0px 0px 0px 0px round 0px)` }], { duration: DUR + 80, easing: EASE });
     m.animate([{ ...box(r, rad), opacity: 1 }, { offset: 0.45, opacity: 0 }, { ...full, opacity: 0 }], { duration: DUR + 80, easing: EASE, fill: "forwards" });
     lab.animate([{ ...labFrame(spot), opacity: 1 }, { offset: 0.85, opacity: 1 }, { ...labFrame({ ...t, c: INK }), opacity: 0 }], { duration: DUR + 80, easing: EASE, fill: "forwards" });
-    buildIn($("#stage"));
     grow.finished.then(() => { ghost.remove(); m.remove(); document.documentElement.classList.remove("opening"); wiping = false; });
   } else {
     // shrink the game screen back down into the tile or card it came from
@@ -54,7 +53,7 @@ function go(hash, from) {
     Object.assign(m.style, { left: "0px", top: "0px", width: innerWidth + "px", height: innerHeight + "px", background: BG });
     Object.assign(lab.style, labFrame({ ...t, c: INK }));
     window.addEventListener("hashchange", () => requestAnimationFrame(() => {
-      const tgt = id && ($(`.pk[data-g="${id}"]`) || $(`.card[data-g="${id}"]`) || $(`.grow[data-g="${id}"]`));
+      const tgt = id && ($(`.pk[data-g="${id}"]`) || $(`.card[data-g="${id}"]`) || $(`:is(.grow,.gfeat)[data-g="${id}"]`));
       const r = tgt && tgt.getBoundingClientRect();
       if (!r || r.bottom < 0 || r.top > innerHeight) { m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "forwards" }).finished.then(done); return; }
       const dk = tgt.classList.contains("pk"), rad = dk ? 14 : 14;
@@ -65,20 +64,6 @@ function go(hash, from) {
     }), { once: true });
     location.hash = "";
   }
-}
-function buildIn(stage, base = 0.22) {
-  if (!stage || reduced) return;
-  const sel = ".board,.sd,.crowns,.trail .cells,.pgrid,.pairs,.sch,.mx,.opts,.pad,.inkbtns,.tiles,.seq,.row,.todo";
-  const touched = [];
-  stage.querySelectorAll(sel).forEach(box => {
-    const kids = Array.from(box.children); if (!kids.length) return;
-    const gt = getComputedStyle(box).gridTemplateColumns; let cols = gt && gt !== "none" ? gt.trim().split(/\s+/).length : kids.length;
-    if (!cols || cols > kids.length) cols = kids.length;
-    const rows = Math.ceil(kids.length / cols), step = Math.min(0.06, 0.45 / (cols + rows - 1));
-    kids.forEach((k, i) => { const d = base + ((i % cols) + Math.floor(i / cols)) * step; k.style.animation = `cellin .45s ${d.toFixed(3)}s cubic-bezier(.2,.8,.2,1) backwards`; touched.push(k); });
-  });
-  stage.querySelectorAll(".pc").forEach((p, i) => { p.style.animation = `drop .5s ${(base + 0.55 + i * 0.035).toFixed(3)}s cubic-bezier(.3,1.4,.5,1) backwards`; touched.push(p); });
-  setTimeout(() => touched.forEach(k => { if (k.isConnected) k.style.animation = ""; }), 2200);
 }
 function countUp(el, score, fmt) {
   if (!el || reduced || typeof score !== "number" || !isFinite(score) || score === 0) return;

@@ -1,0 +1,50 @@
+/* ABOUT THIS FILE
+   Greek theme: the four board games (Sudoku, Crowns, Trail, Mate Finder) as painted pottery, like the stages of the other games (play-vase.css).
+   Every board has the same frame: a terracotta key band on top, a thin terracotta rim and a terracotta edge below. Inside it only terracotta, black
+   glaze and marble; bright green is what you are doing now. The regions of Crowns are fresco pigments (they stay apart for color-blind players).
+   Phones; the slab and the rail under a board are laid out in themes/lab/screens/logic-stage.css. Listed by play.css.
+*/
+@include themes/greek/sudoku-tiles.css
+/* the materials of each board: --slab is the body, --slab-lo its edge */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board,.lgrail){--slab-lo:var(--terra-lo)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.crowns,.crowns+.lgrail,.board,.board+.lgrail){--slab:var(--glaze)}
+/* Trail: black glaze with plates of red clay in it, marble discs, bronze bars; the green rope is the only bright thing */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail,.lgline:has(~.trail)){--slab:var(--tplate);--tplate:var(--glaze);--floor:#101115;--deep:#000;--lip:rgba(255,255,255,.16);--tc:#8C4527;--tc-hi:#BE724B;--tc-lo:#3A180A;--tube:#4DB336;--bar:#E3B96F;--bar-hi:#F6DFB2;--bar-lo:#74542A;--seat:rgba(0,0,0,.6);--piece-bg:linear-gradient(#F6F2E9,#F6F2E9);--piece-ink:#1B1C21;--piece-sh:inset 0 2px 0 #FFFEFA,inset 0 -4px 0 #BDB097,0 0 0 2px rgba(0,0,0,.6)}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.trail+.lgrail,.lgline:has(~.trail)){--tplate:#1C1D22;--floor:#08090B;--tc:#743519;--tc-hi:#A05A38;--tc-lo:#2C1106;--piece-bg:linear-gradient(#E4DCCB,#E4DCCB);--piece-sh:inset 0 2px 0 #F6F1E6,inset 0 -4px 0 #9C917B,0 0 0 2px rgba(0,0,0,.7)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#BC622C;--rg1:#DDB565;--rg2:#8FA862;--rg3:#4B7663;--rg4:#8FC6D2;--rg5:#3F78B0;--rg6:#A584BC;--rg7:#DD7F8C;--rd0:#A6471C;--rd1:#D09D4A;--rd2:#738E47;--rd3:#335948;--rd4:#73B2C1;--rd5:#2A5B97;--rd6:#8B67A6;--rd7:#D06270}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) :is(.crowns,.lgrail,.mex){--rg0:#9A4C1E;--rg1:#B7944C;--rg2:#738A4A;--rg3:#38604F;--rg4:#6FA2AE;--rg5:#2F6296;--rg6:#876C9C;--rg7:#B96874;--rd0:#7F3412;--rd1:#A07834;--rd2:#576E32;--rd3:#244536;--rd4:#538795;--rd5:#1E477A;--rd6:#6A5081;--rd7:#A24C58}
+@media (max-width:699px){
+/* Puzzle Rush: three flat lamps, and the clock in the carved digits */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .lgline>.rushbar .lives i:not(.x){background:linear-gradient(115deg,#5FC23F 58%,#338527 58%);box-shadow:0 2px 0 #1D4E14}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .lgline>.rushbar #rs#rs[data-clock]::before{font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
+/* Trail's numbers are marble pucks: a lit top edge, a stone side */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les))>.trail .cell:not(.on) .num{box-shadow:inset 0 2px 0 #FFFEFA,inset 0 calc(-1*var(--th,4px)) 0 #BDB097,0 0 0 2px var(--seat)!important}
+/* the frame: rim on both sides, edge below; the band stands on top of it where there is height for it */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board){overflow:visible!important;box-shadow:0 0 0 2px var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}
+/* Mate Finder: no rim between the line and the board, they are one frame */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.board{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd{position:relative;border:0!important;padding:0!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c.k1:first-child{border-top-left-radius:10px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.trail{border:0!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.trail.trail{background:var(--tplate)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board{border-color:var(--glaze)!important;background:var(--glaze)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board .sq:nth-child(n) .coord{color:#E4DCCB;opacity:1}
+}
+@media (max-width:699px) and (min-height:780px){
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.trail,.crowns,.board){border-radius:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.board{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd{border-radius:0 0 var(--r) var(--r)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c:nth-child(73){border-bottom-left-radius:var(--r)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.sd .c:nth-child(81){border-bottom-right-radius:var(--r)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.lgrail{border:0!important;box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 2px 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 var(--edge) 0 2px var(--slab-lo)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.crowns,.board){margin-top:17px!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>:is(.sd,.trail,.crowns,.board)::before{content:"";position:absolute;left:-2px;right:-2px;bottom:100%;height:17px;border-radius:var(--r) var(--r) 0 0;background:var(--band),var(--glaze);pointer-events:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board::before{bottom:calc(100% + 14px);left:-16px;right:-16px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.crowns::before{bottom:calc(100% + 4px);left:-6px;right:-6px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage>.board+.lgrail::before{color:var(--tile-muted)!important}
+}
+/* Mate Finder by night: the king's banner is the warm dark stone of the keys */
+html.lay-d[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r):not(#s):not(#t):not(#u) .stage:has(>.board)>.lgline.lgline{--wall:linear-gradient(#37322D,#5A5248)}
+/* Sudoku: printed numbers black, yours painted in terracotta, the picked cell raised marble in a green ring */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#FFF;--peer:#E6D8BC;--same:#E9BFA2;--pen:#9A4319;--hair:#DDD4C2;--thick:#1B1C21}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd{--sel:#2C3036;--peer:#35383F;--same:#7A3F22;--pen:#F0A67E;--hair:#34363C;--thick:#B25C33;--board:#191B1F}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c{border-color:var(--hair)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.br{border-right-color:var(--thick)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.bb{border-bottom-color:var(--thick)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.peer:not(.flat){background:var(--peer)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.user:not(.wrong){color:var(--pen)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.same:not(.wrong,.sel){background:var(--same)!important;color:var(--ink)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.sel:not(.wrong){background:var(--sel)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px var(--c-acc)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c.sel.user:not(.wrong){color:var(--pen)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c .notes.notes{color:#6B4A37!important}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .sd .c .notes.notes{color:#D9BFAE!important}

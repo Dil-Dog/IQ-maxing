@@ -160,14 +160,9 @@ input.ans:focus{border-color:var(--ink)}
 .opts button:hover{border-color:var(--ink);transform:translateY(-2px)}
 .opts button.ok{border-color:#11804B;background:rgba(17,128,75,.08)}
 .opts button.no{border-color:var(--red);background:rgba(var(--red-rgb),.08)}
-.seq span{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.05);animation:rise .4s backwards}
-.seq span:nth-child(2){animation-delay:.05s}.seq span:nth-child(3){animation-delay:.1s}.seq span:nth-child(4){animation-delay:.15s}.seq span:nth-child(5){animation-delay:.2s}.seq span:nth-child(6){animation-delay:.25s}
-.seq span.q{border:2px dashed var(--red);color:var(--red);background:transparent}
-.pgrid,.sch,.pairs{transform:perspective(1000px) rotateX(10deg);transform-origin:50% 100%}
 .pgrid button{background:linear-gradient(170deg,#1D1D22,#0F0F12);border:0;border-radius:14px;box-shadow:0 10px 18px rgba(0,0,0,.18);transition:background .12s,transform .12s,box-shadow .12s}
 .pgrid button.lit{background:var(--red);transform:translateY(-4px);box-shadow:0 16px 26px rgba(var(--red-rgb),.35)}
 .pgrid button.bad{background:#8A8A92}
-.digit{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;color:var(--ink)}
 .pairs{perspective:900px}
 .pairs button{background:none;border:0;box-shadow:none;position:relative}
 .pairs button .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
@@ -185,9 +180,6 @@ input.ans:focus{border-color:var(--ink)}
 .inkword{font-family:var(--f-wide);font-variation-settings:"wdth" 125;text-transform:uppercase;font-weight:900}
 .inkbtns button{background:var(--panel);border:1px solid var(--line);border-radius:999px;font-family:var(--f-wide);font-variation-settings:"wdth" 115;font-size:14px;letter-spacing:.1em;transition:border-color .15s}
 .inkbtns button:hover{border-color:var(--ink)}
-.prob{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;color:var(--ink)}
-.tiles span{background:linear-gradient(170deg,#1D1D22,#0F0F12);color:#fff;border:0;border-bottom:3px solid var(--red);border-radius:10px;box-shadow:0 8px 14px rgba(0,0,0,.18);font-family:var(--f-wide);font-variation-settings:"wdth" 110;animation:rise .35s backwards}
-.tiles span:nth-child(2){animation-delay:.04s}.tiles span:nth-child(3){animation-delay:.08s}.tiles span:nth-child(4){animation-delay:.12s}.tiles span:nth-child(5){animation-delay:.16s}.tiles span:nth-child(6){animation-delay:.2s}.tiles span:nth-child(7){animation-delay:.24s}
 @media (max-width:860px){
   .top{grid-template-columns:auto 1fr}
   .links{display:none}

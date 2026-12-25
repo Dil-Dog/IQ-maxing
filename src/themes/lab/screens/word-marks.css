@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Word Logic: the small marks. The cross on a wrong word while it tries the socket, the "Answer" plate on the word the game put in for you, the round arrow that says "a tap goes on" (wlGoSign() in
+   pages/games/word-logic/word-turn.js) and "Level 2" beside the points. Both looks. A part of word-plates.css, which lists it.
+*/
+/* dark: the four answers are mid grey keys, as in the other games */
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage.stage.stage .vopts:not(.odd){--k-hi:rgba(255,255,255,.5);--k-lip:transparent;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#5C5C69,#50505C)}
+.wlx{position:absolute;right:-4px;top:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ak-no);box-shadow:0 0 0 2px #FFF}
+.wlx>svg{width:15px;height:15px;fill:none;stroke:#FFF!important;stroke-width:4;stroke-linecap:round}
+html[data-scr="game"] .qbox.ttray .vq .w>.rtag.okt{position:absolute;left:4px;right:4px;width:auto;margin:0;padding:0;transform:none;bottom:4px;height:calc(var(--ak-pl) - 4px);border-radius:0 0 8px 8px;background:var(--ak-ok);color:var(--ak-ink);font:700 clamp(13px,var(--ak-pl) - 15px,16px)/calc(var(--ak-pl) - 4px) var(--f-body);letter-spacing:-.01em;text-align:center;text-transform:none;text-shadow:none;animation:akup .2s .1s backwards}
+html .qbox .vq .w:has(>.rtag)>u{translate:0 -2px}@media (max-width:699px){html .qbox .vq .w:has(>.rtag)>u{translate:0 calc(var(--ak-pl)*-.36);scale:.86}}
+html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--ak-pl:27px}}@media (max-height:620px){html .stage .ttray{--ak-pl:22px}}
+/* a tap goes on: a white disc with an arrow, in the emptied key (Odd one out: beside the odd word) */
+.wlgo{position:absolute;z-index:5;left:50%;top:50%;width:34px;height:34px;margin:-17px;display:grid;place-items:center;border-radius:50%;background:#FFF;color:#17171C;box-shadow:0 0 0 1px rgba(23,23,40,.16),0 2px 5px rgba(23,23,40,.3);pointer-events:none}.wlgo>svg{width:18px;height:18px;margin-left:1px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.vopts.odd>.wlgo{left:auto;right:22px}
+html[data-skin="greek"] .wlgo{background:#F6F1E6;color:#2F2920}html[data-theme="dark"]:not([data-skin="greek"]) .wlgo{background:#DCDCE3}
+/* after a miss: the sentence comes with the red word, quieter than the question */
+html .stage .ttray>.say.no{animation:wlwhy .2s .06s ease-out backwards}html .stage .ttray>.say.no>.ans-why{font-weight:500}@keyframes wlwhy{from{opacity:0}}
+.status .wllv{margin-left:10px;color:var(--wy-ok);font:700 14px/20px var(--f-body);white-space:nowrap}
+html[data-theme="dark"] .status .wllv{color:#4AD494}
+@media (max-height:620px){.wlgo{width:28px;height:28px;margin:-14px}.wlx{top:3px;right:3px;width:22px;height:22px}.wlx>svg{width:12px;height:12px}}
+@media (prefers-reduced-motion:reduce){html .stage .ttray>.say.no{animation:none}}

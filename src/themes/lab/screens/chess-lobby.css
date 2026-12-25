@@ -1,0 +1,36 @@
+/* ABOUT THIS FILE
+   The Chess Coach lobby's dark stages in Lab: the picked opponent standing on a full-width display with name and rating, the three
+   ranked opponents side by side on one, and the next lesson with its board on one. A part of chess.css, which lists it.
+*/
+/* the stage takes whatever height the page has left, so no empty band is left above the Play key */
+html:not([data-skin="greek"]) .cshero{position:relative;display:flex;align-items:stretch;flex:1 1 184px;min-height:184px;max-height:420px;padding:16px;overflow:hidden}
+html:not([data-skin="greek"]) .cshero-t{position:relative;z-index:1;display:flex;flex-direction:column;width:54%;min-width:0}
+html:not([data-skin="greek"]) .cshero .csname{font-size:34px}
+html:not([data-skin="greek"]) .cshero p{margin-top:auto;padding-top:6px;max-width:166px;color:var(--ink);font-size:15px;line-height:1.35;text-wrap:balance}
+/* a game waiting above: the stage gives it the room */
+html:not([data-skin="greek"]) .csnote~.cshero{flex:0 0 152px;min-height:152px}
+html:not([data-skin="greek"]) .csnote~.cshero p{font-size:13px;max-width:188px}
+/* the portrait: head and shoulders before one pale disc, cut by the stage's lower edge */
+html:not([data-skin="greek"]) .cshero .ccav.xl{position:absolute;right:0;bottom:0;width:auto;height:min(94%,62vw,280px);aspect-ratio:1;border-radius:0 0 12px;overflow:hidden}
+html:not([data-skin="greek"]) .cshero .ccav.xl::before{content:"";position:absolute;inset:6% 1% -4%;border-radius:50%;background:radial-gradient(90% 60% at 50% 0,rgba(255,255,255,.14),transparent),linear-gradient(#6C6C79,#3E3E48);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+/* the mirror is a thing, not a person: no disc, only the glass */
+html:not([data-skin="greek"]) .cshero .ccav.xl:has(.mirror)::before{display:none}
+html:not([data-skin="greek"]) .cshero .bface{border-radius:0;overflow:hidden}
+html:not([data-skin="greek"]) .cshero .bface>g{clip-path:none}
+html:not([data-skin="greek"]) .cshero .bface .fbg{display:none}
+/* a tall stage: the bust stands a little to the right, so the shoulders keep clear of the words */
+@media (min-height:761px){html:not([data-skin="greek"]) .cstabs+.cshero .ccav.xl:not(:has(.mirror))::before,html:not([data-skin="greek"]) .cstabs+.cshero .ccav.xl:not(:has(.mirror)) .bface{transform:translateX(22px)}}
+/* the red on the stage is as deep as a key's */
+html:not([data-skin="greek"]) .cshero .bface{color:color-mix(in srgb,var(--red) 86%,#000)}
+/* ranked: three opponents on one stage, the picked one in the accent ring */
+html:not([data-skin="greek"]) .rk .rkpick{padding:16px 8px 8px;margin-top:0}
+html:not([data-skin="greek"]) .rk .rkopp[aria-pressed="true"] .ccav{box-shadow:0 0 0 3px #1D1D22,0 0 0 6px var(--red)}
+html:not([data-skin="greek"]) .rk .rkopp:not([aria-pressed="true"]) :is(b,em){color:var(--muted)}
+/* lessons: the next one and its board */
+html:not([data-skin="greek"]) .lesnext{padding:16px}
+/* "CHECKMATE" is the longest word a title holds: it has to fit beside the board */
+html:not([data-skin="greek"]) .ccs .lesnext .csname{font-size:clamp(17px,5.3vw,21px);line-height:1.08}
+html:not([data-skin="greek"]) .lesnext .ccmini{box-shadow:0 0 0 3px #3A3A43}
+@media (max-height:760px){html:not([data-skin="greek"]) .cshero{flex-basis:140px;min-height:140px;padding:12px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:30px}html:not([data-skin="greek"]) .cshero p{font-size:13px;max-width:200px;text-wrap:balance}html:not([data-skin="greek"]) .cshero-t{width:200px}html:not([data-skin="greek"]) .cshero .ccav.xl{height:min(94%,172px)}}
+@media (max-height:620px){html:not([data-skin="greek"]) .cshero{flex-basis:118px;min-height:118px;padding:10px 16px}html:not([data-skin="greek"]) .cshero .csname{font-size:22px;margin-top:0}html:not([data-skin="greek"]) .ccs .cshero .csbig{font-size:15px;margin-top:2px}html:not([data-skin="greek"]) .cshero p{line-height:1.25}}
+@media (max-width:340px){html:not([data-skin="greek"]) .cshero-t{width:156px}}

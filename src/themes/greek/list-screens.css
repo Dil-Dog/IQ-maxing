@@ -2,26 +2,33 @@
    Greek theme: the Games list, skill pages, Trials and Leaderboard. Their layout is shared with Lab (themes/lab/screens/);
    this file gives it marble, slate tiles, Greek lettering and green instead of red.
 */
-html[data-skin]:not(#x){--tile:var(--c-tile);--tile-done:var(--c-edge);--tile-ink:var(--c-tile-ink);--tile-muted:var(--c-tile-mute);--tile-line:transparent;--heat0:var(--c-line);--hero:var(--c-acc);--hero-ink:#fff;--r:12px;--r-in:8px}
-html[data-skin]:not(#x) :is(.lhd h2,.cathead h3,.grow .gn b,.grow .gv b,.trc h3,.lbc h3,.lbnote h3,.lbjoin h3,.mine h3,.mc b,.tdp .rk,.tdp .nm,.tdp .av b,.lbrows .rk,.lbrows .bs,.lbsel select){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:0!important}
+html[data-skin]:not(#x){--tile:var(--c-tile);--tile-done:var(--c-edge);--tile-ink:var(--c-tile-ink);--tile-muted:var(--c-tile-mute);--tile-line:transparent;--heat0:var(--c-line);--hero:var(--c-btn);--hero-ink:#fff;--r:12px;--r-in:8px}
+html[data-skin]:not(#x) :is(.lhd h2,.cathead h3,.grow .gn b,.grow .gv b,.trc h3,.lbc h3,.lbnote h3,.lbjoin h3,.mine h3,.mc b,.tdp .rk,.tdp .nm,.tdp .av b,.lbrows .rk,.lbrows .bs,.lbsel select,.lblead h3,.pdv,.tdhd b,.pdb .rk b){font-family:"Cinzel",Georgia,serif!important;font-variation-settings:normal!important;font-weight:800!important;letter-spacing:0!important}
 html[data-skin]:not(#x) .hmark{box-shadow:0 3px 0 var(--c-edge)}
-/* skill keys: the key band stays above the icon and name */
-html[data-skin]:not(#x) .skt:nth-child(n){height:58px;padding:16px 0 4px 9px!important;border-radius:10px!important}
-html[data-skin]:not(#x) .skt b{font-size:min(10.5px,2.6vw)!important;letter-spacing:0!important}
-html[data-skin]:not(#x) .skt{gap:5px;padding-right:0!important}
-html[data-skin]:not(#x) .skt .cico{width:22px;height:22px}
-html[data-skin]:not(#x) .skt.on{box-shadow:inset 0 0 0 3px var(--c-tacc)!important}
-/* one marble panel per skill; the cracks and moss stay on each row */
-html[data-skin]:not(#x) .rows{box-shadow:0 3px 0 var(--c-line);background:var(--panel)}
-html[data-skin]:not(#x) .grow{box-shadow:none!important;border:0!important;border-radius:0!important}
-/* Trials: a slate plate under the laurel */
-html[data-skin]:not(#x) .trc{background:var(--c-block);box-shadow:inset 0 -5px 0 var(--c-edge)!important;border:0!important}
-html[data-skin]:not(#x) .trc .gap{width:100%!important;margin-left:0!important}
-html[data-skin]:not(#x) .trc .start{background:var(--c-acc);box-shadow:inset 0 -4px 0 var(--c-acc-edge)}
+/* one clean marble panel per skill */
+html[data-skin]:not(#x) .rows{box-shadow:inset 0 -3px 0 var(--c-line);background:var(--panel);padding-bottom:3px}html[data-skin]:not(#x) .rows.sk{border-radius:12px}
+html[data-skin]:not(#x):not(#y) .grow{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 /* Leaderboard */
 html[data-skin]:not(#x) :is(.mine,.lbrows li.me){background:var(--c-block);box-shadow:var(--c-blocksh)}
-html[data-skin]:not(#x) .mine{padding-bottom:16px;--red:var(--c-tacc)}
-html[data-skin]:not(#x) .tdplate{--red:var(--c-tacc)}
+html[data-skin]:not(#x) .lbp{gap:12px}
+html[data-skin]:not(#x) .lbseg{padding:0!important}
+html[data-skin]:not(#x) .lbrows li.me.gkpod .rk b{color:var(--c-tile-ink)}
+html[data-skin]:not(#x) .mc{gap:7px;padding:11px 0}
+html[data-skin]:not(#x) .mine{padding:16px 12px 14px;--red:var(--c-tacc)}
+/* today's six: the podium's base is slate */
+html[data-skin]:not(#x) .tdplate{--red:var(--c-tacc);--track:rgba(255,255,255,.18)}
+/* every score is the same weight; a first place has a white place beside it */
+html[data-skin]:not(#x) .tdc b{font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
 /* Today: a finished tile says today's score at a readable size */
 html[data-skin]:not(#x) .pk .pst :is(i,em){font:inherit;font-style:normal;color:inherit}
 html[data-skin]:not(#x) .pk .pst em{font-weight:700}
+@include themes/greek/switches-and-pages.css
+@include themes/greek/frieze.css
+@include themes/greek/leaderboard-rows.css
+@include themes/greek/stone-screens.css
+@include themes/greek/pottery-pages.css
+@include themes/greek/trials-scene.css
+@include themes/greek/play.css
+@include themes/greek/chess-lobby.css
+@include themes/greek/progress.css
+@include themes/greek/results.css

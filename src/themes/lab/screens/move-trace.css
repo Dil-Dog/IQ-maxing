@@ -1,0 +1,36 @@
+/* ABOUT THIS FILE
+   The line of your rounds over your usual range (moveTrace() in pages/games-list/round-trace.js), on a skill's page and in an open Progress lane, in both themes.
+   Its colors come from the box it stands in: --band, --ink, and --tr5 (else --red) for the last five rounds and the end. The results screen has the same line (results-range.css). Listed by lists.css.
+*/
+html:root .mvt{--gut:52px;position:relative;display:block;height:100%;min-height:36px}
+html:root .mvt .mtp{position:absolute;inset:0 var(--gut) 0 0}
+html:root .mvt svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html:root .mvt .ln{stroke-width:2.5}html:root .mvt stop{stop-color:color-mix(in srgb,var(--ink) 62%,var(--panel))}
+html:root .mvt .l5{stroke:var(--tr5,var(--red));stroke-width:3.5}
+/* your usual range runs under the whole line as the reference */
+html:root .mvt .ub{position:absolute;left:0;right:-8px;border-radius:4px;background:var(--band,var(--heat0))}
+/* the end of the line: where you are now */
+html:root .mvt .un{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--tr5,var(--red));box-shadow:0 0 0 2px var(--panel)}
+html:root .mvt>:is(b,small){position:absolute;right:auto;left:calc(100% - var(--gut) + 12px);transform:translateY(-50%);font:400 13px/16px var(--f-body,inherit);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
+html:root .mvt>small{color:var(--muted)}
+/* the days of the first and the last point, under the line */
+html:root .mvt:has(>em){margin-bottom:18px}
+html:root .mvt>em{position:absolute;left:0;top:calc(100% + 4px);font:400 13px/16px var(--f-body,inherit);color:var(--muted)}
+html:root .mvt>em:last-of-type:not(:first-of-type){left:auto;right:calc(var(--gut) - 6px)}
+html:root .mvt.none{height:0;min-height:0;border-top:2px dashed var(--line)}
+/* a skill's page: best and usual stand in one column on the left (--lab wide), each beside its own mark, the rounds run to the right: thin, then the last five thick, all in graphite: red would read as bad news on a dip. Only the end is in the accent */
+html:root .mvt.mvb.mvb{--gut:6px}html:root .mvt.mvb .mtp{left:var(--lab)}
+html:root .mvt.mvb .ub{left:calc(var(--lab)*-1);right:-6px}html:root .small .mvt.mvb .ub{left:0}
+html:root .mvt.mvb .bl{position:absolute;left:0;right:-6px;height:2px;margin-top:-1px;border-radius:1px;background:color-mix(in srgb,var(--ink) 50%,var(--panel))}
+html:root .mvt.mvb .l5{stroke:var(--ink);stroke-width:5}
+html:root .mvt.mvb>small{left:0;color:var(--ink);font-weight:600}html:root .mvt.mvb>small.us{font-weight:400}html:root .sktr:not(.small) .mvt.mvb:not(.mv5)>small.us{left:8px}
+html:root .mvt.mvb>em:first-of-type:not(:last-of-type){left:var(--lab)}html:root .mvt.mvb>em:last-of-type:not(:first-of-type){right:0;color:var(--ink)}
+/* the last five rounds as five steps, each as high as its score, with the score on it; the newest is in ink (in the accent a fall would read as an error) */
+html:root .mv5 .st{position:absolute;bottom:0;left:calc(var(--k)*(20% + 1px));width:calc(20% - 4px);border-radius:4px 4px 2px 2px;background:var(--band,var(--heat0));color:var(--ink);font:700 13px/18px var(--f-body);font-style:normal;font-feature-settings:"tnum";text-align:center}
+html:root .mv5 .st:nth-last-child(5){--k:0}html:root .mv5 .st:nth-last-child(4){--k:1}html:root .mv5 .st:nth-last-child(3){--k:2}html:root .mv5 .st:nth-last-child(2){--k:3}html:root .mv5 .st:last-child{--k:4;background:var(--ink);color:var(--panel)}html:root .mvt.mvb.mvb.mv5{--gut:0px}html:root .mvt.mvb.mv5 .bl{right:0}
+/* behind the steps your usual range, paler than they are; a score of four signs ("0:42") is set narrower */
+html:root .mvt.mvb.mv5 .ub{left:0;right:0;border-radius:3px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+html:not([data-skin="greek"]) .mv5 .st:not(:last-child){background:#CBCBD5}html[data-theme="dark"]:not([data-skin="greek"]) .mv5 .st:not(:last-child){background:#5C5C69}
+/* "latest" under the newest step */
+html:root .mvt.mv5:has(>em){margin-bottom:0}html:root .mvt.mv5>em.lt{left:auto;right:0;top:calc(100% + 1px);font-size:12px;line-height:14px;color:var(--ink)}
+html:root .mv5.long .st{left:calc(var(--k)*(20% + .5px));width:calc(20% - 2px);font-size:12px;font-variation-settings:"wdth" 84}

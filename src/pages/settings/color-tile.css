@@ -1,0 +1,11 @@
+/* ABOUT THIS FILE
+   Settings > Color, Lab: what the color does, beside the dial (colorTile() in faceplates.js): Today's big tile with the game that is up next, small, in the color the knob points at (--dcol).
+   It lies flat, without a key's lower edge or an arrow, so it reads as a sample; the Lab theme picture under it turns its color at the same moment. Listed by faceplates.css.
+*/
+.fp .crow .cn{flex:1;flex-flow:row wrap;align-items:baseline;align-content:center;justify-content:flex-start;gap:6px 8px}
+.fp .crow .cn>b{font-size:min(22px,5.6vw)}
+.fp .cn .ctile{--hero-acc:var(--dcol,var(--red));position:relative;flex:0 0 100%;height:122px;overflow:hidden;border-radius:12px;color:#fff;background:linear-gradient(rgba(255,255,255,.1),transparent 50%,rgba(0,0,0,.12)),var(--dcol,var(--red));transition:background-color .2s}
+.ctile .hart{position:absolute;right:-4px;top:-6px;width:116px;height:100px;overflow:visible}
+.ctile i{position:absolute;left:11px;top:9px;font:600 13px/16px var(--f-body);font-style:normal}
+.fp .cn .ctile b{position:absolute;left:11px;right:8px;bottom:9px;font-size:17px;line-height:18px;letter-spacing:-.01em;color:#fff}
+@media (max-width:385px){.ctile .hart{right:-10px;width:108px}.fp .cn .ctile b{font-size:15px;line-height:16px}}

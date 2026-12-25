@@ -1,0 +1,55 @@
+/* ABOUT THIS FILE
+   Greek theme: what each game does with the marble and slate of play-materials.css. Right and wrong answers: answer-marks.css.
+   Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.kpad button,.cpad button,.pad:not(.cpad)>button,.tiles span,.sch button){font-family:"Cinzel",Georgia,serif!important;font-weight:800!important}
+/* Matrix: nine marble tiles on black glaze; the missing one is a hole */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile{background:var(--key-bg)!important;border:0!important;box-shadow:none!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .mx .tile.q{background:var(--side)!important;color:var(--lime)!important;border:2px dashed var(--lime)!important}
+/* while you read the digits, the keys are only outlines */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden]{opacity:1!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .kform[hidden] :is(.kpad button,.btn){background:none!important;box-shadow:var(--off-sh)!important;color:color-mix(in srgb,var(--muted) 55%,transparent)!important}
+/* Word Logic: "as" between the two pairs (its tablets: play-props.css) */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:20px;color:var(--tile-muted)!important}
+@media (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .vq.veq b.eq{font-size:15px}}
+/* Word Logic: the hole is at the edge of the key, so no line is cut round its face */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les,.result))>.vopts>button::before{content:none}
+/* Cube Fold: the net is cut from the same marble as the cubes */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .cf.n{fill:#F6F2E9;stroke:#B3A78F;stroke-width:1.6;stroke-dasharray:7 5}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .cf.bk{fill:#CFC6B2;stroke:#9C9079}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .qbox .fnet .nf.hl .cf{stroke:#3E9B2F;stroke-width:7;stroke-dasharray:none}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.fnet,.fopts) :is(.gi){fill:#1F2A36}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.fnet,.fopts) .gl{stroke:#1F2A36}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.fnet,.fopts) .gr{fill:#2F8A22}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts .cf{stroke:#6E644F}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts .cf.t{fill:#FBF8F1}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts .cf.l{fill:#E3DBC9}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .fopts .cf.r{fill:#C6BBA3}
+/* Symbol Code: the key is carved in the slab, the symbols are marble tiles (sizes and shades: themes/lab/screens/code-belt.css) */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ckey .kc b{color:var(--lime)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cstrip .cs:not(.nx){color:#1F2A36!important}
+/* Sudoku, Trail, Crowns: marble boards with a stone rule */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.sd,.trail){background:var(--board)!important;border:2px solid var(--rule)!important;border-radius:var(--r)!important;box-shadow:0 4px 0 var(--rule)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.trail .cell,.sd .c){border-color:var(--grid)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.br{border-right-color:var(--rule)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.bb{border-bottom-color:var(--rule)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.peer{background:color-mix(in srgb,var(--grid) 45%,var(--board))!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sd .c.sel{background:color-mix(in srgb,var(--c-acc) 26%,var(--board))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 3px var(--c-acc)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .trail .num{background:var(--piece-bg)!important;color:var(--piece-ink)!important;box-shadow:var(--piece-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .crowns{border-radius:var(--r)!important;box-shadow:0 4px 0 var(--rule)!important;border-color:var(--ink)!important}
+/* the small count on a Sudoku key */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .pad button::after{color:color-mix(in srgb,var(--key-ink) 78%,transparent)!important}
+/* Number Hunt: a number found sinks into the board and dims, as clearly as in Lab */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sch button.done{background:#E9E5DA!important;box-shadow:inset 0 2px 0 #CFC7B6!important;color:#6E675A!important;text-shadow:none}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .sch button.done{background:#14161B!important;box-shadow:inset 0 2px 0 #000!important;color:#A6A08F!important}
+/* N-Back: squares to watch, cut into the same slab as the words */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.cue{border-radius:var(--r) var(--r) 0 0!important;box-shadow:var(--disp-up)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{box-shadow:var(--disp-low)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button:not(.lit){background:rgba(255,255,255,.1)!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.22)!important}
+/* the words beside a big cue are plain text, not capitals */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .cue small{font:500 17px/22px var(--f-body)!important;color:var(--tile-muted)}
+/* Match: the green key once there is something to compare */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{border-radius:var(--r)!important;font-family:"Cinzel",Georgia,serif!important;font-size:36px!important;font-weight:800!important}@media (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm{font-size:28px!important}}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) #nm#nm:not(:disabled,.ok,.no){background:var(--key-bg)!important;color:var(--key-ink)!important;box-shadow:var(--key-sh)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt{background:var(--band),linear-gradient(var(--tile),var(--tile))!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .rtgt svg .rpb{fill:#F6F2E9}
+/* a tablet or computer: the same slab, on its own */
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid{padding:12px!important;box-shadow:var(--disp-sh)!important;background:var(--tile)!important;border-radius:var(--r)!important}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .nbar~.pgrid button{border-radius:var(--r-in)!important}}
+/* a low slab has no room for the band over its words */
+@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) :is(.cue,.vq.veq,.cboard){background:var(--tile)!important}}
+/* Ink: the four words as heavy and tight as Word Logic's. Rotation: the cubes of an answer are cut from the marble of the other games, also in the dark */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .inkbtns>button{font-weight:900!important;font-size:min(30px,7.6vw)!important;padding-inline:0!important;letter-spacing:0!important}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y) .stage:not(:has(.cc,.les)) .ropts>button:not(.ok,.no) .rpb{fill:#F2EDE2}

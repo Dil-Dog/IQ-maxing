@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   While a memory game is played the whole phone is the dark room, in the light look too: header, switch and readouts stand on the same wall
+   as the game, with one light from the top edge down. data-room is set on <html> by components/router.js and goes when the results come;
+   while "?" is open the page is as usual. The room itself: dark-room.css, which lists this file. Both looks. Phones only.
+*/
+@media (max-width:699px){
+html.lay-d[data-scr="game"][data-room]:not(.help){background:#0C0C0F}
+html.lay-d[data-scr="game"][data-room]:not(.help):not(#x):not(#y) body{background:var(--room)!important;background-attachment:scroll!important}
+html.lay-d[data-theme="dark"][data-scr="game"][data-room]:not(.help){background:#000}
+/* one wall: the stage no longer brings its own, Greek keeps only its painted band under the readouts */
+html.lay-d[data-room]:not(.help):not([data-skin="greek"]):not([data-x]) #stage#stage#stage#stage::before{background:none}
+html.lay-d[data-skin="greek"][data-scr="game"][data-room]:not(.help):not(#x):not(#y) body{background:var(--glaze)!important}
+/* what stands on it: pale words, low graphite keys */
+html[data-room][data-scr="game"]:not(.help) .gwrap :is(.gbar,.modes),html[data-room][data-scr="game"]:not(.help) .gwrap :is(.gmeta,.stage>.status:not(.gsay)){--ink:#F4F4F6;--muted:#B4B4BE;--panel:#2C2C34;--line:#3A3A43;--heat0:#1B1B21;--tile:#3A3A44;color:var(--ink)}
+html.lay-d[data-room][data-scr="game"]:not(.help):not([data-x]):not([data-skin="greek"]) .gwrap .mode[aria-pressed="true"]{background:#494953}
+html.lay-d[data-room][data-scr="game"]:not(.help):not([data-x]):not([data-skin="greek"]) .gwrap .modes{box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.1)}
+html.lay-d[data-room][data-scr="game"]:not(.help):not([data-x]) .stage>.status.good:not(.gsay){color:#4AD494!important}html.lay-d[data-room][data-scr="game"]:not(.help):not([data-x]) .stage>.status.bad:not(.gsay){color:#FF8E92!important}
+html[data-room][data-scr="game"]:not(.help) .gwrap .mlab{color:#F4F4F6}
+/* Greek: the switch is cut into the glaze, the keys are slate */
+html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z) .gwrap .modes{--c-trough:#0C0D10;--c-off:#D3CCBE;--c-tile:#4A5C6E;--c-tile-ink:#FFF}
+html[data-skin="greek"][data-room][data-scr="game"]:not(.help):not(#x):not(#y):not(#z) .gwrap .gbar :is(.back,.ghelp){background:#33404D!important;color:#F6F1E6!important;box-shadow:0 3px 0 #0A0C0F!important}
+}

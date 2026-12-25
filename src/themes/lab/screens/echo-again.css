@@ -1,0 +1,37 @@
+/* ABOUT THIS FILE
+   Echo Grid: what a tapped square shows, and the replay after a miss. The words are always white; your turn is told by the lit hinge and the bright keys (echo-case.css). After an answer the big word stands at once and the small line follows.
+   The tap that completes the pattern turns all its squares green as it lands. The square you tapped wrong is bright red at once, with a large white cross and a white edge, for as long as the lid says "Not quite" (0.7 s); then it goes dark. The replay ("Watch again") is told in white: each square
+   lights up white with a dark number and stays pale, so at the end the whole order can be read; the square you tapped keeps its cross, fainter (.wastap; a small one in the corner where it has a number too). Greek's glowing tiles: themes/greek/play-pads.css. Phones. Listed by echo-steps.css.
+*/
+@media (max-width:699px){
+/* the verdict before its reason (!important outranks the fade every new word gets) */
+#stage:has(>.pgrid)>.cue:is(.good,.bad,.again) .cin b{opacity:1!important;transform:none!important}
+/* the wrong square: pressed in, full of red light from the first moment, a white edge and a large white cross */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad{background:radial-gradient(circle,#FF5A5E,#E0252B 80%)!important;box-shadow:inset 0 0 0 3px #FFF,0 0 24px 5px rgba(255,74,79,.7)!important;transform:translateY(3px)!important}
+html{--egx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7L33 33M33 7L7 33' stroke='%23FFF' stroke-width='7.500' stroke-linecap='round'/%3E%3C/svg%3E");--egxr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7L33 33M33 7L7 33' stroke='%23B3131C' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E")}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.bad.bad::after{width:64%;height:64%;background:var(--egx) 50%/contain no-repeat}
+/* the pattern is whole */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.won.won{background:radial-gradient(circle,#D9FFEA 6%,#6CE3A9 34%,#27B06D 74%)!important;box-shadow:inset 0 2px 0 #E6FFF2,inset 0 0 0 2px #A5F0C9,0 5px 0 #136B40,0 6px 0 #000!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.won.won{background:var(--pad-won) center/100% 100% no-repeat,#3C9A28!important;box-shadow:inset 0 2px 0 #C9F9B0,inset 0 0 0 3px #8FE46B,0 6px 0 #17400F!important}
+/* the grille moves with every note */
+.pgrid:has(>.lit)>.egbed::before{animation:egnote .34s ease-out}
+/* "Watch again" is the longest of the words; Greek's capitals are one size for all of them */
+html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue:is(*,.again) .cin b{font-size:min(42px,10.4vw)!important;line-height:46px}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin b{font-size:min(33px,8.2vw)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit:has(.eno){background:#FFF!important;box-shadow:inset 0 0 0 2px #FFF,0 5px 0 #A6A6B3,0 6px 0 #000,0 0 26px 4px rgba(255,255,255,.5)!important}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno):not(.lit){background:linear-gradient(#D6D6DE,#BDBDC8)!important;box-shadow:inset 0 1.5px 0 #FFF,0 5px 0 #6E6E7B,0 6px 0 #000!important}
+html:not([data-skin="greek"]) #stage#stage#stage .pgrid.pgrid .eno{color:#17171B}
+html:not([data-skin="greek"]) #stage .cue.again.again~.pgrid.pgrid{--lrgb:255,255,255!important}
+/* where you tapped */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.wastap:not(:has(.eno)){background:#2A1216!important;box-shadow:inset 0 3px 4px #000,inset 0 0 0 2px #8E3036!important;transform:translateY(3px)!important}
+.pgrid button.wastap::after{content:"";position:absolute;inset:0;margin:auto;width:50%;height:50%;opacity:.62;background:var(--egx) 50%/contain no-repeat}
+.pgrid button.wastap:has(.eno)::after{inset:8px 8px auto auto;margin:0;width:18px;height:18px;opacity:1;filter:none;background-image:var(--egxr)}
+/* the light sinks, it is not switched off */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno):not(.lit)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#FFF;opacity:0;animation:egember .4s ease-out}
+}
+@media (max-width:699px) and (prefers-reduced-motion:no-preference){#stage:has(>.pgrid)>.cue:is(.good,.bad) .cin small{animation:egsub .16s .14s ease-out backwards}}
+@keyframes egnote{0%{transform:none}25%{transform:scale(1.012,1.16)}55%{transform:scale(1,.95)}}
+@keyframes egsub{from{opacity:0}}
+/* the lowest phones: beside the panes */
+@media (max-width:699px) and (max-height:620px){html.lay-d:not([data-x]):not(#e) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin b{font-size:20px!important}html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:26px!important;line-height:32px}}
+@media (prefers-reduced-motion:reduce){html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button:has(.eno)::before{animation:none!important}.pgrid>.egbed.egbed::before{animation:none}}

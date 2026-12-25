@@ -1,0 +1,24 @@
+/* ABOUT THIS FILE
+   Greek theme: Series is the bronze lock of a strongbox. Body and shackle are the bronze of play-materials.css, three flat tones and an ink line, with a rivet in each upper corner;
+   a marble roller, marble keys. Same names as in themes/lab/screens/series-lock.css: --bow the shackle from its outer to its inner edge
+   (hard steps, no sheen), --lb* the body, --rf* the roller. Listed by play.css.
+*/
+html[data-skin="greek"]{--lkr:var(--br-hi);--bow:var(--br-ink) 0,var(--br-ink) .07,var(--br-hi) .08,var(--br-hi) .32,var(--br) .33,var(--br) .7,var(--br-lo) .71,var(--br-lo) .92,var(--br-ink) .93,var(--br-ink) 1;
+--lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#000 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#000 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(var(--br-hi) 0 4px,var(--br-lo) 4px);
+--lb-sh:inset 0 0 0 2.500px var(--lkr),0 0 0 1.500px var(--br-ink),0 6px 0 var(--br-ink);--lb-ink:#FFF9EC;--lb-dim:#F6E2B6;--lb-ok:#C3F5A8;
+--seat-bg:linear-gradient(var(--br-hi) 0 2px,var(--br) 2px);--well-lk:#0A0B0E;--well-lk-sh:inset 0 3px 0 #000,0 0 0 1.500px #74542A;
+--rf:#F0EADD;--rf-ink:#1F2A36;--rf-ok:#338527;--rf-shade:linear-gradient(rgba(60,45,20,.5) 0 6%,rgba(60,45,20,.2) 6% 17%,rgba(255,255,255,0) 17% 28%,rgba(255,255,255,.55) 28% 46%,rgba(255,255,255,0) 46% 78%,rgba(60,45,20,.18) 78% 92%,rgba(60,45,20,.45) 92%);--rf-shade-ok:linear-gradient(rgba(10,35,5,.5) 0 6%,rgba(10,35,5,.22) 6% 17%,rgba(255,255,255,0) 17% 28%,rgba(255,255,255,.12) 28% 46%,rgba(255,255,255,0) 46% 78%,rgba(10,35,5,.18) 78% 92%,rgba(10,35,5,.45) 92%);--grip:repeating-linear-gradient(var(--br-hi) 0 2px,var(--br) 2px 4px,var(--br-ink) 4px 6px)}
+html[data-skin="greek"][data-theme="dark"]{--lkr:var(--br-hi);--bow:var(--br-ink) 0,var(--br-ink) .07,var(--br-hi) .08,var(--br-hi) .32,var(--br) .33,var(--br) .7,var(--br-lo) .71,var(--br-lo) .92,var(--br-ink) .93,var(--br-ink) 1;--lb-sh:inset 0 0 0 2.500px var(--lkr),0 0 0 1.500px var(--br-ink),0 5px 0 var(--br-ink);--lb-bg:radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 0 0/28px 28px no-repeat,radial-gradient(circle,var(--lkr) 0 3px,#150D05 3.5px 4.500px,transparent 5px) 100% 0/28px 28px no-repeat,linear-gradient(var(--br-hi) 0 4px,var(--br-lo) 4px);--rf:#C4BCAB}
+html[data-skin="greek"] .slk-body{border-radius:var(--r)}
+html[data-skin="greek"] .slk-seat{border-radius:3px}
+html[data-skin="greek"] :is(.slk-row,.slk-face) u{font-family:"Cinzel",Georgia,serif;letter-spacing:0}
+html[data-skin="greek"] .slk-grip::after{background:linear-gradient(rgba(21,13,5,.75) 0 16%,rgba(21,13,5,.3) 16% 34%,transparent 34% 66%,rgba(21,13,5,.3) 66% 84%,rgba(21,13,5,.75) 84%)}
+html[data-skin="greek"] .slk-face.ask{color:#2F7A22}html[data-skin="greek"] .slk-face .car{background:#2F7A22}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage .slk-form.slk-form{--rest-bg:linear-gradient(#6A4618,#6A4618);--rest-sh:inset 0 3px 0 #4A3010,0 1.5px 0 #A67C42;--rest-ink:#F3E2BE;--off-sh:inset 0 0 0 1.500px #74542A;--muted:#D3C2A4}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .slk-form .btn:disabled{color:#F3E2BE!important;text-shadow:none!important}
+/* Hint keeps the shape of its key while it can't be used: the clay of the number keys beside it, a step darker */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .slk-form #eh:disabled{background:#A5834A!important;color:#2A1C08!important;box-shadow:inset 0 2px 0 #C4A068,0 3px 0 #5C3D12!important}
+/* above: Check while there is nothing to check is a hollow in the bronze, not a black key */
+/* these digits stand higher on their line than Lab's */
+html[data-skin="greek"] .slk-face u{position:relative;top:.05em}
+@media (max-height:620px){html[data-skin="greek"] .slk-face u{font-size:.9em}}

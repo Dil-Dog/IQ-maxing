@@ -1,6 +1,9 @@
 /* ABOUT THIS FILE
-   Matrix: abstract reasoning puzzles.
+   Matrix: abstract reasoning puzzles. After an answer the rule is drawn on the grid itself: a light
+   runs along the three rows, with a tag under each tile (matrix-rule.js). The shapes are drawn by matrix-inlay.js. Looks: themes/lab/screens/matrix-look.css.
 */
+@include pages/games/matrix-rule.js
+@include pages/games/matrix-inlay.js
 /* ---------- Matrix (abstract reasoning) ---------- */
 G({
   id: "matrix", name: "Matrix", cat: "reasoning", dir: "hi",
@@ -10,12 +13,15 @@ G({
   mount(stage, ctx) {
     const SH = ["circle", "square", "triangle", "diamond", "hexagon", "star"];
     let qi = 0, right = 0, locked = false;
-    stage.innerHTML = `<div class="status" id="xs"></div><div class="mx" id="xm"></div><div class="opts" id="xo"></div><div class="explain" id="xe"></div>`;
-    const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage);
+    stage.innerHTML = `${MX_DEFS}<div class="status" id="xs"></div><div class="plate qbox mxbox"><div class="say" id="xe" aria-live="polite"></div><div class="mx" id="xm"></div></div><div class="opts" id="xo"></div>`;
+    const xs = $("#xs", stage), xm = $("#xm", stage), xo = $("#xo", stage), xe = $("#xe", stage), lamps = roundLamps(stage);
     function tile(t) {
-      const pos = { 1: [[50, 50]], 2: [[29, 50], [71, 50]], 3: [[20, 50], [50, 50], [80, 50]] }[t.count];
-      const r = { 1: 26, 2: 18, 3: 13 }[t.count];
-      return `<svg viewBox="0 0 100 100">${pos.map(([x, y]) => shape(t.shape, x, y, r, COLORS[t.color], t.fill)).join("")}</svg>`;
+      // as large as the tile allows, and the same clear space between any two: each shape is measured by how wide it is drawn, outline included
+      const n = t.count, [k, e] = { circle: [1.84, 1.84], square: [1.64, 1.64], triangle: [1.87, 1.62], diamond: [2.1, 2.1], hexagon: [1.96, 1.7], star: [2, 1.95] }[t.shape], w = k + 0.27; // how wide and how high it is drawn, for a radius of 1
+      const r = n === 1 ? 37 : n === 2 ? Math.min(25.5, 53.5 / w) : Math.min(19.5, 73 / (0.9 * w + e)), step = r * w + (n === 3 ? 4 : 6), h = step * 0.45, line = n === 1 ? 9 : 7;
+      // two side by side; three stand one over two
+      const at = n === 1 ? [[61, 41]] : n === 2 ? [[61 - step / 2, 41], [61 + step / 2, 41]] : [[61, 41 - h], [61 - step / 2, 41 + h], [61 + step / 2, 41 + h]];
+      return `<svg viewBox="0 0 122 84">${at.map(([x, y]) => mxInlay(t.shape, x, y, r, COLORS[t.color], t.fill, line)).join("")}</svg>`;
     }
     function make(level) {
       const attrs = ["shape", "count", "color", "fill"];
@@ -29,7 +35,7 @@ G({
         else if (vary.includes(a)) kind = a === "count" && Math.random() < 0.4 ? "prog" : "latin";
         else kind = Math.random() < 0.5 ? "const" : "row";
         const v = a === "count" ? vals.count : a === "fill" ? vals.fill : vals[a];
-        const s = rnd(1, 2), cv = pick(v), rv = a === "count" ? shuffle([1, 2, 3]) : shuffle(v.slice());
+        const s = rnd(1, 2), cv = a === "color" ? 0 : pick(v), rv = a === "count" ? shuffle([1, 2, 3]) : shuffle(v.slice());
         const pr = Math.random() < 0.5 ? [1, 2, 3] : [3, 2, 1];
         for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
           let x;
@@ -52,29 +58,38 @@ G({
       for (const x of xs3) for (const y of ys2) opts.push(x === ans[A] && y === ans[B] ? ans : { ...ans, [A]: x, [B]: y });
       return { grid, ans, opts: shuffle(opts), rule };
     }
+    // the chosen tile comes up to the empty place from below, so it covers no other tile of the grid, and clicks in
+    function mxDrop(t, key) {
+      if (!FX.ok()) return; const a = key.getBoundingClientRect(), b = t.getBoundingClientRect(), k = a.width / b.width;
+      FX.a(t, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})` }, { transform: `translateY(${b.height * .8}px) scale(1.04)`, offset: 0.55, easing: "cubic-bezier(.3,0,.5,1)" }, { transform: "translateY(-3px)", offset: .88 }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,.7,.3,1)" });
+    }
+    // right: the tile clicks home and the case takes the knock; the bed under the last row turns green (matrix-told.css)
+    function mxSeat() {
+      FX.a(xm.parentNode, [{ transform: "none" }, { transform: "translateY(3px)", offset: .4 }, { transform: "none" }], { duration: 150, delay: 240 });
+    }
     let cur;
-    const names = { const: "stays the same", row: "is fixed within each row", latin: "cycles through three values in each row", prog: "steps up or down along each row", alt: "alternates in a checkerboard" };
     function next() {
       if (qi >= 12) { ctx.done(right, `${right} of 12 correct`); return; }
-      cur = make(qi); locked = false; xe.textContent = "Which tile completes the grid?"; stage.style.setProperty("--qp", qi / 12);
-      xs.textContent = `Question ${qi + 1}/12 · ${right} correct`; xs.className = "status";
-      xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("");
+      cur = make(qi); locked = false; lamps.at(qi); sayAsk(xe, "Which tile completes the grid?"); stage.style.setProperty("--qp", qi / 12);
+      xs.innerHTML = `<b>${right} correct</b><span class="rdk"> · Question ${qi + 1}/12</span>`; xs.className = "status";
+      xm.className = "mx"; xm.innerHTML = cur.grid.flat().map((t, i) => i === 8 ? `<div class="tile q">?</div>` : `<div class="tile">${tile(t)}</div>`).join("") + MX_TRACKS + '<em class="mxbed"></em>';
       SFX.p("matrix.deal"); xo.innerHTML = cur.opts.map((t, i) => `<button data-o="${i}" aria-label="option ${i + 1}">${tile(t)}</button>`).join("");
     }
     xo.onclick = e => {
       const b = e.target.closest("[data-o]"); if (!b || locked) return; locked = true;
       const ok = cur.opts[+b.dataset.o] === cur.ans; if (ok) right++;
       b.classList.add(ok ? "ok" : "no");
-      $$("button", xo)[cur.opts.indexOf(cur.ans)].classList.add("ok");
-      $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`;
-      { SFX.p(ok ? "matrix.ok" : "matrix.no"); const t = xm.children[8]; t.style.animation = "none"; FX.flyFrom(t, $$("button", xo)[cur.opts.indexOf(cur.ans)], 420); if (ok) { FX.ring(b, "#1FAA69"); ctx.t(() => FX.wave($$(".tile", xm), t, 40, FX.tint(FX.GOOD, 0.3)), 300); } else FX.shake(b); }
-      const parts = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `${a} ${names[k]}`);
-      const SN = { const: "stays the same", row: "same across each row", latin: "cycles", prog: "steps", alt: "checkerboard" }, AN = { shape: "Shape", count: "Count", color: "Color", fill: "Fill" };
-      const chips = Object.entries(cur.rule).filter(([, k]) => k !== "const").map(([a, k]) => `<span><b>${AN[a]}</b> ${SN[k]}</span>`).join("");
-      xe.innerHTML = `<div>${ok ? "Correct." : "Not this one."}${chips ? " The rule:" : ""}</div>${chips ? `<div class="mchips">${chips}</div>` : ""}`;
-      $$(".mchips span", xe).forEach((el, k) => FX.a(el, [{ transform: "translateY(6px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: 500 + k * 140, fill: "backwards" }));
-      const tl = $$(".tile", xm); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) FX.a(tl[r * 3 + c], FX.tint(r === 2 ? (ok ? FX.GOOD : FX.RED) : "120,120,140", 0.32), { duration: 520, delay: 450 + r * 480 + c * 110 });
-      qi++; ctx.t(next, ok ? 2300 : 3700);
+      const mine = cur.opts[+b.dataset.o], from = $$("button", xo)[cur.opts.indexOf(cur.ans)];
+      const seat = () => {
+        if (!ok) { from.classList.add("rvl"); answerTab(from); xm.classList.add("rvl"); }
+        $(".tile.q", xm).outerHTML = `<div class="tile">${tile(cur.ans)}</div>`; const t = xm.children[8]; t.classList.add("won");
+        if (ok) mxSeat(); mxDrop(t, from); drawRule(xm, cur);
+      };
+      SFX.p(ok ? "matrix.ok" : "matrix.no");
+      if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.add("mxbad"); mxMiss(xm, b, ctx.t, seat); }
+      if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
+      lamps.set(qi++, ok); // with the card
+      ctx.t(next, ok ? 2300 : 3700);
     };
     window.IQ_test = { get cur() { return cur; } };
     next();

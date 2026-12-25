@@ -1,0 +1,40 @@
+/* ABOUT THIS FILE
+   Trail: a graphite tray filled with paler plates, one to a cell, numbers as pale discs lying on them, slim bright bars where the way is closed, and the rope you
+   pull from number to number, in the accent color with a steel tip. Drawn by pages/games/trail-board.js. The header over the board and the shape of the board on a
+   phone: trail-room.css. Colors: --plate (the tray), --tc, --tc-hi, --tc-lo (the cells), --bar (the bars), --tube (the rope). Both looks. Listed by play.css.
+*/
+.trail svg path,.trail :is(.cord,.trtip path){fill:none;stroke-linecap:round;stroke-linejoin:round}
+html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--bar:#F6F6F9;--bar-lo:#8A8A97;--seat:rgba(0,0,0,.45);--tc:#474752;--tc-hi:#686876;--tc-lo:#0C0C10}
+html[data-theme="dark"]{--plate:linear-gradient(#34343C,#2A2A31);--floor:#141418;--tc:#4C4C58;--tc-hi:#6F6F7D;--tc-lo:#08080B}
+html :is(.trail,.lgline:has(~.trail)){--tube:color-mix(in srgb,var(--red-hi) 45%,var(--red))}html[data-skin="greek"] :is(.trail,.lgline:has(~.trail)){--tube:var(--red)}
+.trbed,.trline{will-change:transform}/* layers of their own: a step redraws the rope, never the plates */
+html .trail .trbed,html .trail .trline{overflow:visible}
+/* ---- the cells: one level floor, a thin joint between two plates, a hole in every plate that the rope has yet to be pressed into ---- */
+html .trail .trbed .tcell{stroke:none}html .trail .cside{fill:var(--tc-lo);transform:translateY(3.5px)}html .trail .clit{fill:var(--tc-hi)}html .trail .cface{fill:var(--tc);transform:translateY(2px)}
+html .stage>.trail .cell:not(.on,:has(.num))::after{content:"";width:27%;height:auto;aspect-ratio:1;border-radius:50%;background:linear-gradient(color-mix(in srgb,var(--tc) 18%,#000),color-mix(in srgb,var(--tc) 62%,#000));box-shadow:inset 0 3px 3px rgba(0,0,0,.6),0 1.5px 0 var(--tc-hi),0 0 0 1px color-mix(in srgb,var(--tc) 72%,#000)}
+/* a cell the rope has been through goes nearly black (Lab: plain graphite, so the rope alone has the color): you see how much of the board is done, and the rope stays the one bright thing on it */
+html .trail{--tdone:#17171C;--tdone-hi:#33333C}html[data-skin="greek"] .trail{--tdone:#1D3A1B;--tdone-hi:#476B3C}
+html .stage>.trail .cell.on::before{content:"";position:absolute;inset:4.5% 3% 2%;border-radius:13%;background:var(--tdone);box-shadow:inset 0 1.5px 0 var(--tdone-hi)}
+/* ---- bars: bright steel standing in the joint, with a dark seat round them ---- */
+html .trail .gate.seat{stroke:color-mix(in srgb,var(--tc-lo) 92%,transparent);stroke-width:21}html .trail .gate.side{stroke:var(--bar-lo);stroke-width:11;transform:translateY(2.5px)}html .trail .gate.face{stroke:var(--bar);stroke-width:11;transform:translateY(-1.5px)}
+/* ---- the rope: two shades for the body, dark grooves between the strands, a light on every strand ---- */
+html .trail .cord{opacity:1;filter:none}
+html .trail .cord.fall{stroke:rgba(0,0,0,.5);stroke-width:46;transform:translateY(9px)}html .trail .cord.side{stroke:color-mix(in srgb,var(--tube) 34%,#0A0004);stroke-width:46}html .trail .cord.body{stroke:color-mix(in srgb,var(--tube) 90%,#000);stroke-width:41}
+html .trail .cord.twist{stroke:color-mix(in srgb,var(--tube) 40%,#0A0004);stroke-width:3.4}html .trail .cord.glint{stroke:color-mix(in srgb,var(--tube) 66%,#FFF);stroke-width:5.5}
+html .trail .cord.sheen{stroke:#FFF;stroke-opacity:.13;stroke-width:15;transform:translate(-3px,-8px)}
+/* solved: pulled tight (pages/games/trail-finish.js) */
+html .trail .trslack :is(.fall,.side,.body){stroke-linecap:butt}html .trail .trtight .fall{transform:translateY(5px)}html .trail .trtight .body{stroke:var(--tube)}html .trail .trtight .twist{stroke-width:3}html .trail .trtight .glint{stroke:color-mix(in srgb,var(--tube) 54%,#FFF);stroke-width:6}html .trail .trtight .sheen{stroke-opacity:.22;stroke-width:12;transform:translate(-2px,-8px)}
+/* the light at the front of the pull */
+html .trail .trshine{stroke:#FFF;stroke-opacity:.5;stroke-width:24}
+/* and the last number is a brass pin, driven through the end of the rope (both looks) */
+html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.trail .tip .num.trpin.trpin,html:not(#m):not(#n) .stage>.trail .on .num.trpin{padding:0 0 3px;color:#2E1B00!important;text-shadow:0 1px 0 rgba(255,244,204,.7);background:radial-gradient(circle at 38% 24%,#FFF6D8 0,#F6D487 26%,#DDA544 62%,#B57B22)!important;box-shadow:inset 0 0 0 2px #8A5A12,inset 0 3.5px 0 #FFEDB8,inset 0 -5px 0 #8A5A12,0 0 0 2.5px #1B0F02,0 6px 5px rgba(0,0,0,.5)!important}
+/* and the keys go quiet: there is nothing left to undo (Crowns' Clear too) */
+.stage:has(>:is(.trail,.crowns))>.lgline.good~.lgrail .btn{opacity:.4;transition:opacity .25s}
+/* ---- the steel tip; on the coil round the 1 it bends with the rope ---- */
+html .trail .trcoil .tfall{stroke:none!important}html .trail .trcoil .tshine{transform:translate(0,11px)!important}
+html .trail .trtip path{stroke-width:34}html .trail .trtip .tfall{stroke:rgba(0,0,0,.45);stroke-width:42;transform:translateY(9px)}html .trail .trtip .tside{stroke:#3B3B45;stroke-width:46}html .trail .trtip .tbody{stroke:#C9C9D3;stroke-width:40;transform:translateY(-1px)}html .trail .trtip .tshine{stroke:#FFF;stroke-width:14;transform:translate(-3px,-9px)}html .trail .trtip .tband{stroke:#17171B;stroke-width:49;stroke-linecap:butt}
+html:not(#m):not(#n) .trail.trail{background:var(--plate)!important}html[data-skin="greek"]:not(#m):not(#n):not(#o) .trail.trail{background:var(--board)!important}
+html[data-skin][data-scr="game"] .stage>.trail.trail .cell,html .stage>.trail .cell{border:0!important;border-radius:50%;background:none!important}
+/* a computer: the discs are pale there too, and wear the accent once the rope holds them */
+@media (min-width:700px){html:not([data-skin="greek"]):not(#m) .stage>.trail .num{background:linear-gradient(#FFF,#DCDCE3 88%);color:#17171B}html:not([data-skin="greek"]):not(#m) .stage>.trail .on .num{background:color-mix(in srgb,var(--tube) 74%,#1A0004);color:#FFF}}
+@include themes/lab/screens/trail-room.css

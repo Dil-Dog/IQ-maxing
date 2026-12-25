@@ -1,0 +1,27 @@
+/* ABOUT THIS FILE
+   Greek theme: what the thing on the table does after an answer, in Greek materials, flat and without glow. N-Back: the slab from N steps ago is a sheet of black glaze with a clay
+   edge; its shield is marble in a bronze ring, the one from now green in the same ring. Digit Span: the lengths
+   are a flight of marble steps, the ones you have in the light. Trail: the rope ends in a bronze cap. How they move: the Lab files of the same games. Listed by play.css.
+*/
+/* ---- N-Back ---- */
+html[data-skin="greek"][data-scr="game"] #stage#stage .nbplate::before{background:rgba(20,21,27,.62);box-shadow:inset 0 0 0 2px var(--terra)}
+html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbplate{box-shadow:inset 0 0 0 5px #7ED957}html[data-skin="greek"][data-scr="game"] .stage:has(>.nbx)>.rlamps.rlamps i.ok{background:#7ED957}html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbplate::after{box-shadow:inset 0 0 0 4px #58B846}html[data-skin="greek"][data-scr="game"] #stage#stage .other .nbplate::after{box-shadow:inset 0 0 0 4px #D2463C}
+html[data-skin="greek"][data-scr="game"] #stage#stage .nbpane{border:2px solid rgba(201,156,92,.34)}
+html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq{--face:#F3EDE0;--ring:#C99C5C;--cut:#5B4020;--low:#74542A;color:#1F2A36;background:radial-gradient(circle closest-side,var(--face) 0 77%,var(--cut) 78% 82%,var(--ring) 83% 100%);box-shadow:0 4px 0 var(--low)}
+html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq b{font-size:calc(var(--s)*.42)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq em{font-weight:800;font-size:calc(var(--s)*.19)}html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now em{font-size:calc(var(--s)*.24)}
+html[data-skin="greek"][data-scr="game"] #stage#stage .nbsq.now{--face:#A4F07F}
+/* a false Match: the shield from now is red, for green is only what was right */
+html[data-skin="greek"][data-scr="game"] #stage#stage .other .nbsq.now{--face:#B3261E;--ring:#E98A7E;--cut:#5A0F0A;--low:#5A0F0A;color:#FFF}
+html[data-skin="greek"][data-scr="game"] #stage#stage .same .nbsq.old{--face:#2F7A22;--ring:#8FE46B;--cut:#1D4E14;--low:#1D4E14}
+/* ---- Echo Grid: a bronze rod right across, a bead for each step ---- */
+@media (max-width:699px){
+/* a lit tile colors the clay beside it, faintly */
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage .pgrid:has(>.lit:not(.bad))::after{opacity:.45}
+/* ---- Digit Span: marble steps ---- */
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i{border-radius:3px 3px 0 0;background:#5A5348;box-shadow:inset 0 4px 0 #857B6A}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder b{color:#E9E1D1}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.now{background:#D6CCB8;box-shadow:none}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i.now b{color:#1F2A36}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i:is(.got,.won){background:#2F7A22;box-shadow:inset 0 4px 0 #8FE46B}html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder i:is(.got,.won) b{color:#FFF}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage#stage .dsladder u{border-radius:3px;background:#FFFDF6;box-shadow:0 4px 0 #C99C5C,0 5px 0 #5B4020}
+}
+/* ---- Trail ---- */
+html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tside{stroke:#5B4020}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tbody{stroke:#C99C5C}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tshine{stroke:#F0D7A2}html[data-skin="greek"][data-scr="game"] #stage#stage .trail .trtip .tband{stroke:#5B4020}

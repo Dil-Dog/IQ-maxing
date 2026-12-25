@@ -1,0 +1,20 @@
+/* ABOUT THIS FILE
+   Greek theme: N-Back's board is a wall of pale stone with nine arched niches, in each a small clay oil lamp, all nine alike, so nothing marks a place. The square of now is the niche whose lamp burns: gold, so that green
+   stays for a match and red for a mistake. The layers of stone under the wall are the turns before: nback-block.css. Under them the Match key: flush, dark stone with a cut rim until there is a square to compare
+   with, then raised marble. Drawings: assets/greek/niche-*.svg. Echo Grid keeps its clay tiles (play-pads.css). Listed by play.css.
+*/
+html[data-skin="greek"]{--nblamp:url("data:image/svg+xml,{{svg-url assets/greek/niche-lamp.svg}}");--nbfire:url("data:image/svg+xml,{{svg-url assets/greek/niche-lit.svg}}");
+--bf:linear-gradient(170deg,#EFE4CB,#D3C19B);--bfl:#FFF9E9;--bfs:#7D6A45;--bl1:#C9B68F;--bl2:#B49E74;--blt:#2B2114;--nbr:5px;--gok:radial-gradient(#4FAE38,#2C7A22);--ged:#8FE36B;--nbglow:#FFD25E;
+--bc:var(--nblamp) 50% calc(100% - 5px)/min(64%,60px) no-repeat,linear-gradient(#1B140D,#4A3623);--bcs:inset 5px 6px 0 rgba(0,0,0,.45),0 0 0 3px #B9A57C,0 3px 0 4px #FFF9E9;
+--lamp:var(--nbfire) 50% calc(100% - 5px)/min(82%,78px,9.5vh) no-repeat,radial-gradient(circle at 50% 60%,#FFF6CF 20%,#FFC94D 75%,#F0A428);--lampsh:0 0 0 4px #FFF3C4,0 0 36px 12px rgba(255,190,70,.75)}
+html[data-skin="greek"][data-theme="dark"]{--bf:linear-gradient(170deg,#A8987A,#86775A);--bfl:#CDBE9D;--bfs:#2F2716;--bl1:#8A7B5C;--bl2:#746649;--blt:#17110A;--bc:var(--nblamp) 50% calc(100% - 5px)/min(64%,60px) no-repeat,linear-gradient(#0D0906,#33251A);--bcs:inset 5px 6px 0 rgba(0,0,0,.45),0 0 0 3px #74664A,0 3px 0 4px #BCAD8B}
+html[data-skin="greek"] .nbg{gap:14px 16px;padding:4px 6px}html[data-skin="greek"] .nbg i{border-radius:50% 50% 4px 4px/min(50%,58px) min(50%,58px) 4px 4px}
+html[data-skin="greek"] .nbago{font-size:19px}html[data-skin="greek"] .nbg i em{font-size:min(20px,5.2vw)}
+html[data-skin="greek"] .nbg i u{background:rgba(255,246,224,.34);box-shadow:0 0 0 4px #FFFDF4}
+html[data-skin="greek"] .live i.now{background:#B3131C;box-shadow:0 0 0 4px #FFE3DF}html[data-skin="greek"] .live i.ok{background:var(--gok);box-shadow:0 0 0 4px #D3F8BE}
+html[data-skin="greek"][data-scr="game"] .asked .far{background:linear-gradient(#FFFDF4,#FFF1D0)}
+/* the key while it can't be used */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage #nm#nm:disabled:not(.ok,.no){background:#22323B!important;color:#A9B5BD!important;text-shadow:none!important;box-shadow:inset 0 2px 0 #7B8D98,inset 0 0 0 2px #51636E,0 2px 0 #0F181D!important;opacity:1!important;transform:translateY(4px)!important}
+/* the words stand clear of the meander band */
+@media (max-width:699px) and (min-height:621px){html.lay-d[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage>.nbx{--pt:10px}}
+@media (max-height:620px){html[data-skin="greek"] .nbg{gap:9px 14px}}

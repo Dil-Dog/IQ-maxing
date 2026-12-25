@@ -1,0 +1,7 @@
+/* ABOUT THIS FILE
+   The big game pictures (heroArt() in hero-art.js): --hero-acc is the color of their one accent part.
+*/
+:root{--hero-acc:var(--red)}
+.hart{display:block}
+/* the picture stands in for the icon beside it */
+:is(.pk,.rnext) .hart+.gico{display:none!important}

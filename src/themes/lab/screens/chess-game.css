@@ -1,0 +1,33 @@
+/* ABOUT THIS FILE
+   The bold look (v180): a Chess Coach game in Lab. The two players with the pieces they took, and under the board the coach's
+   dark display: his helmet, his words, and the score sheet of the game. The board is in chess-board.css, the keys in chess-keys.css.
+   A part of chess.css, which lists it. Layout for both themes is in pages/games/chess-coach/play-screen.css.
+*/
+/* ---- the table: a paper sweep from edge to edge, as in Rotation. The players and the board stand on it, the coach and the keys lie below ---- */
+html:not([data-skin="greek"]) .cc-play{position:relative;isolation:isolate}
+@media (max-width:699px){
+html:not([data-skin="greek"]) .cc-play .ccbar.me{position:relative}
+html:not([data-skin="greek"]) .cc-play .ccbar.me::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;bottom:-2px;height:calc(var(--bw) + 150px);pointer-events:none;background:linear-gradient(transparent,rgba(120,120,140,.1) 40%,rgba(120,120,140,.26));box-shadow:inset 0 -1px 0 #BDBDC7,0 1px 0 #FFF;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .ccbar.me::before{background:radial-gradient(70% 58% at 50% 56%,#3B3B45,rgba(35,35,42,.75) 55%,transparent),linear-gradient(transparent,#141418);box-shadow:inset 0 -1px 0 #33333C,0 1px 0 #000}
+}
+/* ---- the players ---- */
+html:not([data-skin="greek"]) .cc-play .ccbar{padding:2px 0;min-height:44px;box-sizing:border-box}
+html:not([data-skin="greek"]) .cc-play .ccbar .nm b{font-family:var(--f-wide);font-weight:900;font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;font-size:15px}
+/* whoever has the move has a ring round the portrait: yours in the accent, because it is now up to you */
+html:not([data-skin="greek"]) .cc-play .ccbar:has(.turn:not(:empty)) .ccav{transform:scale(.9);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--muted)}html:not([data-skin="greek"]) .cc-play .ccbar.me:has(.turn:not(:empty)) .ccav{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--red)}html:not([data-skin="greek"]) .cc-play .ccbar .ccav{transition:transform .2s}html:not([data-skin="greek"]) .cc-play .ccbar.me .turn:not(:empty)::before{display:none}
+html:not([data-skin="greek"]) .cc-play .ccbar .nm em{font-family:var(--f-body);font-size:13px}
+html:not([data-skin="greek"]) .cc-play .ccbar .clk{font-family:var(--f-wide);font-variation-settings:"wdth" 110;font-weight:800;border:0;background:var(--well-bg);box-shadow:var(--well-sh);border-radius:var(--r-in);font-variant-numeric:tabular-nums}
+html:not([data-skin="greek"]) .cc-play .ccbar .clk.on{background:var(--disp-bg);box-shadow:var(--disp-sh);color:#F4F4F6}
+html:not([data-skin="greek"]) .cc-play .ccbar .clk.on.low{background:var(--bad);color:#FFF}
+html:not([data-skin="greek"]) .cc-play .ccav{width:40px;height:40px}
+html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .capt svg:not(:has([fill="#fff"],[data-f="fff"])){filter:brightness(2.1) contrast(.9)}
+/* you: your king before the same pale disc as the faces */
+html:not([data-skin="greek"]) .cc-play .ccav.me{border:0;background:radial-gradient(86% 86% at 34% 26%,#B9B9C4,#5E5E6A)}
+html[data-theme="dark"]:not([data-skin="greek"]) .cc-play .ccav.me{background:radial-gradient(86% 86% at 34% 26%,#80808D,#33333C)}
+/* ---- the coach's display: helmet and words above, the score sheet under them ---- */
+html:not([data-skin="greek"]) .cc-play .ccpanel{padding:0 16px}
+html:not([data-skin="greek"]) .cc-play .ccoach.alert .ccface .eyes path{fill:#FF7A70}
+html:not([data-skin="greek"]) .cc-play .ccoach p:empty::before{color:var(--muted)}
+html:not([data-skin="greek"]) .cc-play .ccmoves{font:500 15px/24px var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
+html:not([data-skin="greek"]) .cc-play .ccmoves .now{justify-self:start;font-weight:700;background:var(--ink);color:#17171B;border-radius:4px;padding:0 6px;margin:0}
+@media (max-height:799px){html:not([data-skin="greek"]) .cc-play .ccmoves .now{margin:0 0 0 4px}}

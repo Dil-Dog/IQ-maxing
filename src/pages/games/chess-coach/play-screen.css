@@ -1,0 +1,93 @@
+/* ABOUT THIS FILE
+   A Chess Coach game on a phone, in both themes: it takes exactly the screen. Top to bottom: the bot, the board, you, the coach's
+   case with the list of moves along its upper edge and his words under them, and four named keys (Hint, Undo, Draw, Resign) on the bottom edge in thumb reach.
+   The board has one size per screen (--bw); the words make themselves fit the room that is left (coach-words.js).
+*/
+.ccbtns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%}
+.ccbtns .ccib,.ccbtns .ccib.arm{flex-direction:column;gap:4px;height:56px;min-width:0;padding:0;border-radius:12px;font-size:13px;line-height:1;font-weight:500}
+.ccbtns .ccib svg{width:22px;height:22px}
+/* two that help you and two that end the game: a wider gap keeps the pairs apart */
+.cc-play:not(.rk) .ccbtns{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr)) 0 repeat(2,minmax(0,1fr))}.cc-play:not(.rk) .ccib[data-a="draw"]{grid-column:4}
+.ccbtns .ccib.arm{font-weight:700}
+/* "Resign?" takes the place of Draw too, so the question has room */
+.cc-play:not(.rk) .ccbtns:has([data-a="resign"].arm) [data-a="draw"]{display:none}
+.cc-play:not(.rk) .ccib[data-a="resign"].arm{grid-column:4/6}
+/* while the coach waits for an answer the four keys can't be used */
+.ccbtns{transition:opacity .2s}
+.ccbtns[inert]{opacity:.42}
+/* the coach speaks in one case (chess-keys.css, themes/greek/chess-game.css): no second box around his words */
+html .cc-play .ccpanel{display:flex;flex-direction:column;min-width:0;box-sizing:border-box}
+html .cc-play .ccoach{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 0;gap:12px;min-height:0;align-items:flex-start}
+html .cc-play .ccoach .ctxt{padding:0;align-self:flex-start}
+html .cc-play .ccoach p{font-size:17px;line-height:1.35;text-wrap:pretty}
+html .cc-play .ccoach.short p{font-size:22px;line-height:1.3;letter-spacing:-.01em}
+html .cc-play .ccpanel.t2 .ccoach p{font-size:15px;line-height:1.35}
+html .cc-play .vtgl{width:44px;height:44px;top:4px;right:-10px}
+/* the words run around the speaker key instead of leaving its whole column empty */
+:is(.cc-play .ccoach,.les .coachcard) p:is(#cctxt,#lest):not(:empty)::before{content:"";float:right;width:32px;height:24px}
+html .cc-play .ccpanel:not(.nomv):not(:has(.ccmoves.none)) .ccmoves{border-bottom:1px solid var(--line)}
+html .cc-play .ccmoves{order:-1;flex:none;margin:0;padding:8px 0;min-height:24px;line-height:24px}
+html .cc-play .ccmoves.none,html .cc-play .ccpanel.nomv .ccmoves{display:none}
+/* words that still don't fit end at a whole line, with a More key that opens them over the keys below */
+.ccclip{overflow:hidden;overflow:clip}
+.ccmore{all:unset;cursor:pointer;position:relative;display:block;width:max-content;font:600 15px/24px var(--f-body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+.ccmore::after{content:"";position:absolute;inset:-10px -16px}
+.ccmore:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.ccopenw .ccclip{max-height:none!important}
+html .ccopenw{position:absolute!important;left:0;right:0;bottom:0;z-index:8;height:auto!important;flex:none!important;max-height:100%;background:var(--panel)!important;border-radius:var(--r)!important;box-shadow:0 0 0 8px var(--bg)!important;padding:4px 12px!important}
+html .ccopenw :is(.ccoach){flex:none!important}
+html .ccopenw~:is(.ccbtns,.lesnav){margin-top:auto}
+html .cc-play.rk .ccbar.me .nm em::after{content:" · Ranked";font:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0}
+/* "Hold on": the two answers sit side by side */
+.cc-play .ccoach .row:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.cc-play .ccoach .row .btn{min-height:44px;padding:0 8px;font-size:15px;white-space:nowrap}
+/* the ring around the Greek coach while he asks has room */
+html[data-skin] .cc-play .ccoach.alert{padding-left:4px}
+.ccbar .turn{color:var(--muted);white-space:nowrap}
+@include pages/games/chess-coach/player-rows.css
+.ccmoves i{font-style:normal}.cc-play .ccmoves .cut{visibility:hidden}
+/* ---- one board size per screen: as wide as the page, or what the height leaves once everything else has its room (--rest) ---- */
+.cc-play,.les{--rest:480px;--side:47px;--bw:min(100vw - var(--side),520px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - var(--rest))}
+.les,.cc-play.rk{--side:32px}
+:is(.cc-play,.les) .ccbwrap>.board{width:var(--bw);max-width:none;justify-self:center}
+/* the bar stays right beside the board when the board is narrower than the page */
+.cc-play .ccbwrap{grid-template-columns:9px auto;justify-content:center}
+@media (max-width:699px){
+.cc-play .ccbwrap{margin:0}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-play,.les .lesseg){min-height:0;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));box-sizing:border-box;padding-bottom:16px}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-play,.les .lesseg) .gwrap{min-height:0;height:100%;display:flex;flex-direction:column}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-play,.les .lesseg) .gmain{display:flex;flex-direction:column;flex:1;min-height:0}
+html.lay-d[data-scr="game"]:not(.help) #app:has(.cc-play,.les .lesseg) .stage{flex:1;min-height:0;padding:0;display:flex;flex-direction:column}
+html.lay-d[data-scr="game"]:not(.help) .cc-play{flex:1 1 0;min-height:0}
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccpanel{flex:1 1 0;min-height:0}
+html.lay-d[data-scr="game"]:not(.help) .cc-play .ccoach{flex:1 1 0;overflow:hidden}
+}
+@media (min-width:700px){.cc-play .ccpanel{min-height:150px}
+/* on a computer too the lobby and a game fit the window; while he asks "take it back?", the four keys that don't work then are gone, as on a phone */
+html[data-scr="game"] #app#app:has(.cc){padding-bottom:0}html[data-scr="game"] #app .stage.stage:has(.cc){padding-bottom:6px}
+.cc-play:has(.ccoach.alert) .ccbtns.ccbtns{display:none}}
+@include pages/games/chess-coach/score-sheet.css
+/* short phones: smaller words. While the coach asks "take it back?", only the two answers are keys, so the words have the room */
+@media (max-height:760px){
+.cc-play{--rest:344px}
+html .cc-play{gap:6px}
+html .cc-play .ccbar{padding:0;min-height:36px}html .cc-play .ccav{width:36px;height:36px}
+html .cc-play .ccoach{padding:8px 0}html .cc-play .ccoach p,html .cc-play .ccoach.short p{font-size:15px;line-height:1.35;letter-spacing:0}
+/* a lot to say: the words run around the helmet and under it, so they stay large enough to read */
+html .cc-play .ccpanel.t2 .ccoach p{font-size:14px;line-height:19px}
+html .cc-play .ccpanel.t2 .ccoach{display:block}html .cc-play .ccpanel.t2 .ccoach .ccoach-av{float:left;width:38px;height:44px;margin:0 10px 0 0}html .cc-play .ccpanel.t2 .ccoach .ctxt{display:block;overflow:visible}
+html .cc-play .vtgl{top:0}
+html .cc-play .ccoach:not(.alert){align-items:safe center}html .cc-play .ccoach:not(.alert) .ctxt{align-self:safe center}
+html .cc-play .ccoach .row:not(:empty){margin-top:8px}
+html .cc-play .ccmoves{padding:5px 0 3px}
+html .cc-play .ccbtns[inert]{display:none}
+.ccmore{font-size:13px;line-height:18px}
+}
+/* very short screens: the list of moves gives its lines to the board and the words */
+@media (max-height:620px){
+.cc-play{--rest:304px}html .cc-play{gap:4px}html .cc-play .ccpanel .ccmoves{display:none}
+html .cc-play .ccoach{padding:4px 0}html .cc-play .ccoach.alert{padding:7px 0 6px}html .cc-play .ccoach.alert .row:not(:empty){margin-top:4px}.ccbtns .ccib,.ccbtns .ccib.arm{height:48px}
+}
+/* choosing a piece for a pawn that got through: the squares go dim (not the bar or the page), the four keys stand in their middle */
+html:not(#m):not(#n) .cc-play .ccpromo{grid-area:1/2/2/3;inset:14px 0;width:calc(var(--bw) - 28px);margin:0 auto;border-radius:0!important}
+.cc-play.rk .ccpromo{grid-column:1/-1}

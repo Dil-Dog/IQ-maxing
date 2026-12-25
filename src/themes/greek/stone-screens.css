@@ -1,0 +1,14 @@
+/* ABOUT THIS FILE
+   Greek theme: papyrus Settings words that read, and Progress headings the size of the other lists. Listed by list-screens.css.
+*/
+/* papyrus: brown ink strong enough to read, group names in the same ink */
+html[data-skin]:not(#x):not(#y) #sheet{--muted:#66563A}
+html[data-skin][data-theme="dark"]:not(#x):not(#y) #sheet{--muted:#CDBD98}
+html[data-skin]:not(#x):not(#y) #sheet .srow :is(small,span:not([class])){color:var(--muted)!important}
+/* Progress: the title stands where the other pages have it, and its parts are named in the same size as the lists */
+html[data-skin]:not(#x):not(#y) .prog .plab{margin:24px 0 0;font:800 22px/1 "Cinzel",Georgia,serif!important;letter-spacing:0;color:var(--ink)}
+/* the header that slides in is slate, so its marks use the light green */
+html[data-skin]:not(#x) #minibar{--red:var(--c-tacc)}
+/* Games: the most played game's tile is slate, with the light green for its picture */
+html[data-skin]:not(#x) .gfeat{--red:var(--c-tacc);background:var(--c-block);box-shadow:var(--c-blocksh)}
+html[data-skin]:not(#x) .gfeat :is(.fn,.fv b){font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0}

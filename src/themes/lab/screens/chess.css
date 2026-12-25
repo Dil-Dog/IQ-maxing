@@ -1,0 +1,38 @@
+/* ABOUT THIS FILE
+   The bold look (v180): Chess Coach in Lab. The lobby's type and settings here, its dark stage in chess-lobby.css;
+   the board, the keys, the game and its ending in the other files listed at the end. Layout for both themes is in
+   pages/games/chess-coach/lobby-sheet.css and play-screen.css.
+*/
+/* ---- lobby ---- */
+html:not([data-skin="greek"]) .cstabs{margin:0;padding:0}
+html:not([data-skin="greek"]) .ccs .cslbl{font-family:var(--f-body);font-size:13px}
+html:not([data-skin="greek"]) .ccs .csname{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-size:30px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-top:4px}
+html:not([data-skin="greek"]) .ccs .csbig{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;margin-top:4px}
+html:not([data-skin="greek"]) .ccs .rkhead .csbig{font-size:48px;letter-spacing:-.03em;margin:0}
+html:not([data-skin="greek"]) .cshero p{margin-top:8px}
+html:not([data-skin="greek"]) .ccs .rkopp em{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+html:not([data-skin="greek"]) .ccs .cshero .csbig{font-family:var(--f-body);font-variation-settings:normal;font-weight:500;font-size:22px;letter-spacing:-.01em;margin-top:6px}
+/* settings: three tiles, because each one is a key */
+html:not([data-skin="greek"]) .csstrip{border:0;gap:8px}
+html:not([data-skin="greek"]) .cscell{background:var(--panel);border:0;border-radius:var(--r);padding:10px 8px 10px 12px;min-height:56px;font:600 15px/1.2 var(--f-body);gap:4px}
+html:not([data-skin="greek"]) .cscell+.cscell{border:0;padding-left:12px}
+html:not([data-skin="greek"]) .cscell>span{padding:0}
+html:not([data-skin="greek"]) .cscell em{font-size:13px;font-weight:500}
+html:not([data-skin="greek"]) .cscell:active{background:var(--panel2)}
+html:not([data-skin="greek"]) .csrow .v{font-family:var(--f-body);font-size:15px;font-weight:600}
+/* the one accent key */
+html:not([data-skin="greek"]) .cskey{min-height:60px;padding:8px 20px;justify-content:center;text-align:center;font:900 17px/1.2 var(--f-wide);font-variation-settings:"wdth" 118}
+html:not([data-skin="greek"]) .cskey small{font:500 13px/1.3 var(--f-body);font-variation-settings:normal;opacity:1}
+html:not([data-skin="greek"]) .cskey i{display:none}
+html:not([data-skin="greek"]) :is(.csnote,.ccover) .btn.pri{font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 112}
+html:not([data-skin="greek"]) .csnote p{font-size:15px}
+@media (max-height:620px){html:not([data-skin="greek"]) .cskey{min-height:52px}html:not([data-skin="greek"]) .cscell{min-height:48px;padding-block:6px;gap:2px}}
+@include themes/lab/screens/chess-board.css
+@include themes/lab/screens/chess-keys.css
+@include themes/lab/screens/chess-game.css
+@include themes/lab/screens/chess-room.css
+@include themes/lab/screens/chess-strip.css
+@include themes/lab/screens/chess-hush.css
+@include themes/lab/screens/chess-over.css
+@include themes/lab/screens/chess-acts.css
+@include themes/lab/screens/chess-lobby.css

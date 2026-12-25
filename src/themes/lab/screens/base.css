@@ -9,13 +9,16 @@ html:not([data-skin="greek"]){--bg:#F1F1F3;--panel:#FFF;--panel2:#E9E9EC;--line:
 html[data-theme="dark"]:not([data-skin="greek"]){--bg:#0E0E11;--panel:#18181C;--panel2:#202026;--line:#2B2B32;--muted:#9A9AA3;--dim:#9A9AA3;
   --tile:#26262C;--tile-done:#17171B;--tile-line:rgba(255,255,255,.07);--heat0:#232329}
 html:not([data-skin="greek"]) body{background:var(--bg)!important}
-/* the home key is graphite, so red on a screen always means the thing to do now */
+/* the home key: red while you are on Today (Dylan, Dec 2026), an outlined key everywhere else */
 html:not([data-skin="greek"]) #tabbar{background:var(--panel)!important}
 html:not([data-skin="greek"]) #tabbar button{font-size:11px}
-html:not([data-skin="greek"]) #tabbar .startk b{background:var(--ink)!important;box-shadow:0 0 0 5px var(--panel)!important}
-html:not([data-skin="greek"]) #tabbar .homek b svg{color:var(--panel)!important;stroke-width:2}
+html:not([data-skin="greek"]) #tabbar .startk.homek b{background:var(--panel)!important;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 5px var(--panel)!important}
+html:not([data-skin="greek"]) #tabbar .startk.homek b svg{color:var(--ink)!important;stroke-width:2}
+html:not([data-skin="greek"]) #tabbar .startk.homek.on b{background:var(--red)!important;box-shadow:0 0 0 5px var(--panel)!important}
+html:not([data-skin="greek"]) #tabbar .startk.homek.on b svg{color:#fff!important}
 /* small agreements between screens */
 html:not([data-skin="greek"]) .lhd h2,html:not([data-skin="greek"]) .tabhead h2{position:relative;top:2px}
 html:not([data-skin="greek"]) .skt b{letter-spacing:-.01em}
 html:not([data-skin="greek"]) .lbrows li.me{border-bottom-color:transparent!important}
 html:not([data-skin="greek"]) .rnext .gico [stroke-dasharray]{display:none}
+@include themes/lab/screens/bar-fade.css

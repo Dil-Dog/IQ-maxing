@@ -1,26 +1,19 @@
 /* ABOUT THIS FILE
-   Word Logic: shrink each word until it fits on one line.
+   Word Logic: every word on one line, in one lettering for the whole question, so a cap looks the same on its key and in its socket. The width of the letters is one and the same for the whole round
+   (--vbw), and there are three letter sizes (--vbx, --vbl and --vbs; all in word-plates.css and word-strap.css): the largest whose longest word fits. All answers count, so the socket gives nothing away.
 */
-// v66: fit each Word Logic word on one line. Step the font size down (to 60%, at least 12px);
-// if it still doesn't fit (very narrow phones), switch to the narrower cut with no tracking and shrink to 10px.
 function vbFit(root) {
-  if (!root) return;
-  const over = el => el.scrollWidth > el.clientWidth + 0.5;
-  const shrink = (el, fs, min) => {
-    for (let n = 0; n < 10 && over(el) && fs > min; n++) {
-      fs = Math.max(min, Math.floor(fs * el.clientWidth / el.scrollWidth * 10) / 10 - 0.3);
-      el.style.fontSize = fs + "px";
-    }
-    return fs;
-  };
-  root.querySelectorAll(".vq .w, .vopts .vw").forEach(el => {
-    el.style.fontSize = el.style.letterSpacing = el.style.fontVariationSettings = "";
-    const base = parseFloat(getComputedStyle(el).fontSize);
-    const fs = shrink(el, base, Math.max(12, base * 0.6));
-    if (over(el)) { el.style.fontVariationSettings = '"wdth" 100'; el.style.letterSpacing = "0"; shrink(el, fs, 10); }
-  });
+  const keys = root ? [...root.querySelectorAll(".vopts .vw")] : []; if (!keys.length) return;
+  const caps = [...root.querySelectorAll(".vq.veq .w:not(.q) u")], socket = root.querySelector(".vq.veq .w.q u"), all = socket ? [...keys, ...caps, socket] : keys;
+  const num = (el, p) => parseFloat(getComputedStyle(el).getPropertyValue(p)) || 0, wide = els => Math.max(...els.map(el => el.offsetWidth)), room = box => box.clientWidth - num(box, "padding-left") - num(box, "padding-right");
+  const set = (size, wd) => all.forEach(el => { el.style.fontSize = size + "px"; el.style.fontVariationSettings = `"wdth" ${wd}`; });
+  // how much of its room the longest word takes: 1 = all of it
+  const need = () => Math.max(wide(keys) / room(keys[0].parentNode), ...(socket ? [wide(keys) / room(socket.parentNode), wide(caps) / room(caps[0].parentNode)] : []));
+  const wd = num(keys[0], "--vbw") || 62, sizes = ["--vbx", "--vbl", "--vbs"].map(p => num(keys[0], p)), at = size => { set(size, wd); return need(); };
+  let size = sizes[0], n = at(size); for (const s of sizes.slice(1)) if (n > 1) n = at(size = s);
+  if (n > 1) set(Math.floor(size / n * 10) / 10 - .1, wd); // a very long word
 }
 let vbFitRoot = null;
-addEventListener("resize", () => { if (vbFitRoot && vbFitRoot.isConnected) vbFit(vbFitRoot); });
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vbFitRoot && vbFitRoot.isConnected) vbFit(vbFitRoot); });
-
+const vbRefit = () => { if (vbFitRoot && vbFitRoot.isConnected && !vbFitRoot.querySelector(".vopts.shut")) vbFit(vbFitRoot); };
+addEventListener("resize", vbRefit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(vbRefit);

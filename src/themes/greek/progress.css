@@ -1,0 +1,19 @@
+/* ABOUT THIS FILE
+   Greek theme: Progress and Settings set straight. The Progress title on the line of the other tabs, best, last and rounds in the same
+   columns on every game card, and Settings words on one left edge. Listed by list-screens.css.
+*/
+@media (max-width:899px){html[data-skin]:not(#x) .gbar:has(+.prog){margin-top:-1px}}
+/* every game card: the same three columns, so scores can be read down the page; the open key ends on the card's own margin */
+@media (max-width:560px){
+html[data-skin]:not(#x):not(#y) .prog .pstat{grid-template-columns:minmax(0,19fr) minmax(0,12fr) 46px;gap:6px 0}
+html[data-skin]:not(#x):not(#y) .prog .pstat p{grid-column:1/-1}
+}
+html[data-skin]:not(#x):not(#y) .prog .pstat div span{font:400 13px/1.2 var(--f-body)!important;letter-spacing:0!important;text-transform:none!important}
+html[data-skin]:not(#x):not(#y) .prog .pstat div b{font-size:18px;white-space:nowrap}
+html[data-skin]:not(#x):not(#y) .prog .pstat p{font-size:14px}
+html[data-skin]:not(#x):not(#y) .prog .pmore{right:16px}
+/* Settings: title and group names on one edge, figures of one height */
+html[data-skin]:not(#x):not(#y) #sheet .fph h3,html[data-skin]:not(#x):not(#y) #sheet .ptl{margin-left:0}
+html[data-skin]:not(#x):not(#y):not(#z) #sheet *{font-variant-numeric:lining-nums tabular-nums!important}
+@include themes/greek/progress-top.css
+@include themes/greek/progress-games.css

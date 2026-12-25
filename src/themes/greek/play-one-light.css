@@ -1,0 +1,47 @@
+/* ABOUT THIS FILE
+   Greek theme: the one rule for every game. The scenery behind is painted flat. Whatever you tap or move is a solid thing in one light from the upper left, with one thin line of
+   ink round it (--ol). The question of Rotation, Cube Fold, Matrix and Ink stands on black vase glaze (play-vase.css), so its shapes pop; the bed under the answers and the boards
+   is one pale stone (--stone) in the terracotta rim. By night the stone is dark (play-materials.css). Listed by play.css, last.
+*/
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #1F2A36;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #1F2A36}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #0A0806;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #0A0806}
+/* the keys: cap, side, and the line round both */
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n),html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)) :is(.kform,.pad,.sch){--key-sh:var(--ks),0 var(--kd) 0 var(--kc1),var(--ol),var(--ol-lo);--tool-sh:var(--ts),0 var(--kd) 0 var(--tc1),var(--ol),var(--ol-lo)}
+@media (max-width:699px){
+/* the bed under the keys */
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.opts,.inkbtns,.vopts:not(.odd),.mbox,.sd)){--ty-bg:var(--stone);--rest-bg:linear-gradient(#ADA18A,#ADA18A);--rest-sh:inset 0 3px 0 #857A63;--rest-ink:#3F3828;--dug-bg:linear-gradient(#ADA18A,#ADA18A);--dug-sh:inset 0 4px 0 #857A63;--off-sh:inset 0 0 0 1.5px #8F846D}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):has(>:is(.rot,.opts,.inkbtns,.vopts:not(.odd),.mbox,.sd)){--rest-bg:linear-gradient(#1A1713,#1A1713);--rest-sh:inset 0 3px 0 #0C0A08;--rest-ink:#A79E8E;--dug-bg:linear-gradient(#1A1713,#1A1713);--dug-sh:inset 0 4px 0 #0C0A08;--off-sh:inset 0 0 0 1.5px #5A5145}
+}
+/* Word Logic: the seat of a word that went up is the same pale hollow as in the other games */
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.vopts:not(.odd){--ak-seat:#ADA18A;--ak-seat-sh:inset 0 4px 0 #857A63}
+/* ---- the board games: board and keys lie in one bed of stone; the black lip above them holds the words ---- */
+@media (max-width:699px){
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>:is(.pad:not(.cpad),.lgrail,.crowns,.board,.trail){--slab:var(--stone)!important;--tplate:var(--stone)}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.board{border-color:var(--stone)!important;background:var(--stone)!important}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.board .sq:nth-child(n) .coord.coord{color:#3F3828!important}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.board .sq:nth-child(n) .coord.coord{color:#E4DCCB!important}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline{--slab:var(--stone)!important}
+/* Sudoku: the numbers left are a stack of marble in a seat of the stone */
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad{--st-bed:#8F846D;--st-b:#7A6E56}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad{--st-bed:#14110D}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::before{box-shadow:var(--ks),var(--ol)}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button[data-left]:not(.full)::after{box-shadow:var(--ol)}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full{background:#ADA18A!important;box-shadow:inset 0 3px 0 #857A63!important;color:#5A5040!important}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.pad:not(.cpad)>button.full{background:#1A1713!important;box-shadow:inset 0 3px 0 #0C0A08!important;color:#8F8672!important}
+/* Crowns: the four rules are written on the stone in ink */
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i:not(.bad,.on){--rc:#FFFDF6}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i.bad{--rc:#A40F18}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i.on{--rc:#1F6614}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i :is(small,u):is(*,#z){color:#2B2618!important}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i.bad small:is(*,#z){color:#A40F18!important}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules.rules i>u:is(*,#z)::before{border-color:#6E644F!important}
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.lgrail .rules .crmap .un{stroke:#4D4636;stroke-opacity:1}
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{--floor:#8E836B;--deep:#6E644F;--lip:rgba(255,255,255,.5);--seat:rgba(40,20,8,.5)}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage>.trail.trail{--floor:#15120E;--deep:#000;--lip:rgba(255,255,255,.12)}
+}
+/* by night the keys are a step lighter than their bed, so none looks switched off */
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n){--key-bg:linear-gradient(#5C554B,#5C554B);--ks:inset 0 2px 0 #8C8272,inset -2px 0 0 #4A443C,inset 0 -2px 0 #4A443C;--tool-bg:linear-gradient(#3F3931,#3F3931);--ts:inset 0 2px 0 #655C50}
+/* short phones: a smaller question mark and a thinner shade, so the seat holds it whole */
+@media (max-height:740px){html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage.stage .mxbox .tile.q{font-size:28px;line-height:1;box-shadow:inset 0 0 0 2.5px var(--lime),inset 0 5px 0 rgba(4,14,30,.45),0 1px 0 rgba(255,255,255,.3)!important}}
+/* Sudoku: Undo, Hint, Erase and Notes are stone, a step quieter than the marble numbers above them */
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>.sd):not(:has(.cc,.les,.result)) .pad .tools button.tl:not(.on){--tool-bg:linear-gradient(#CBC1AB,#CBC1AB)}

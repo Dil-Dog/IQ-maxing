@@ -1,0 +1,42 @@
+/* ABOUT THIS FILE
+   What an answer does to a picture key (Matrix, Rotation, Cube Fold), both looks. Right: the key is solid green with a check in its corner. In Matrix and
+   Rotation the picture has left it for its place, so it is a green seat; in Cube Fold the cube stays on it. Wrong: the key has dropped, dark and dim, with the verdict and its red cross on a plate along its foot.
+   The one you should have picked stands as it was in a green frame. A name plate lies along the foot of the key, inside it, and the picture moves up for it. Listed by success.css.
+*/
+html{--ak-ok:#11804B;--ak-ok2:#0A5230;--ak-ink:#FFF;--ak-no:#C4232A;--ak-noink:#FFF;--ak-pl:22px}
+html[data-theme="dark"]{--ak-ok:#16844E;--ak-ok2:#0B5A35;--ak-ink:#FFF}
+html[data-skin="greek"]{--ak-ok:#2F7A22;--ak-ok2:#1D4E14;--ak-no:#B8322D}
+/* right: the key itself has gone up into its place, so only its empty seat is left (Word Logic too, also when the game shows you the word) */
+html{--ak-seat:linear-gradient(#C6C6CF,#DCDCE2 70%);--ak-seat-sh:inset 0 5px 5px -2px rgba(23,23,40,.38),inset 0 0 0 1px rgba(23,23,40,.1),0 1.5px 0 #FFF}
+html[data-theme="dark"]{--ak-seat:linear-gradient(#08080A,#1B1B21 80%);--ak-seat-sh:inset 0 6px 5px -2px #000,inset 0 0 0 1.5px #3A3A44,0 1.5px 0 rgba(255,255,255,.2)}
+html[data-skin="greek"]{--ak-seat:rgba(0,0,0,.34);--ak-seat-sh:inset 0 5px 0 rgba(0,0,0,.3),0 1.5px 0 rgba(255,255,255,.16)}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts>button.ok,.ropts:not(:has(>.no))>button.ok,.vopts:not(.odd)>button:is(.ok,.rvl)){background:var(--ak-seat)!important;box-shadow:var(--ak-seat-sh)!important;transform:none!important;animation:none!important}
+html[data-scr="game"] .stage :is(.opts>button.ok>svg,.ropts:not(:has(>.no))>button.ok>.spin,.vopts:not(.odd)>button:is(.ok,.rvl)>span){opacity:0}
+/* the seat you earned is green, with the check (success.css) in its corner */
+html :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
+/* wrong: down and dim */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts,.ropts,.fopts)>button.no{translate:0 var(--ksink,3px);background:var(--ak-dn,#D9D9E0)!important;box-shadow:inset 0 0 0 3px var(--ak-no),inset 0 7px 7px -3px rgba(23,23,40,.35),0 1px 0 rgba(23,23,40,.35)!important}
+html[data-theme="dark"]{--ak-dn:#1F1F25}html[data-skin="greek"]{--ak-dn:#CFC6B4}html[data-skin="greek"][data-theme="dark"]{--ak-dn:#2A2622}
+html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>:is(svg,.spin){opacity:.5}
+.stage :is(.opts,.ropts,.fopts)>button.no.no::after{background-color:var(--ak-no)}
+.fopts>button.no::before{opacity:.4}
+/* shown: a green frame */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts>button.rvl,:is(.ropts,.fopts):has(>.no)>button.ok){box-shadow:inset 0 0 0 3px var(--ak-ok),var(--key-sh)!important}
+/* the name plate; on the wrong key its cross is part of it, so the round one in the corner is gone */
+html .stage button>.rtag>svg{display:inline-block;width:11px;height:11px;filter:none;margin-right:6px;fill:none;stroke:currentColor;stroke-width:4.4;stroke-linecap:round}
+html :is(.opts,.ropts,.fopts,.vopts)>button.no:has(>.rtag)::after{content:none}
+:is(.opts,.ropts,.fopts) .rtag.rtag{left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r,12px) var(--r,12px);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
+@keyframes akup{from{opacity:0}}
+/* the plate on your mistake is there at once: its cross is the first thing that says "wrong" */
+:is(.opts,.ropts,.fopts) .rtag.rtag.bad{animation:none}
+html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}html:not(#x):not(#y) :is(.opts,.ropts,.fopts) .rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
+html[data-scr="game"]:not(#m) .stage :is(.opts,.ropts,.fopts)>button:has(.rtag)>:is(svg,.spin){translate:0 calc(var(--ak-pl)*-.46);scale:calc(.84*var(--rk,1))}
+/* Rotation: the word on the plate is as large as the key allows */
+html .ropts{--ak-pl:20px}@media (min-height:621px){html .ropts{--ak-pl:25px}html .ropts .rtag.rtag{font-size:15px;letter-spacing:-.01em}}@media (min-height:741px){html .ropts{--ak-pl:30px}html .ropts .rtag.rtag{font-size:17px}html[data-scr="game"]:not(#m):not(#n) .stage .ropts>button:has(.rtag)>.spin{scale:calc(.88*var(--rk,1))}}
+html .fopts>button:has(.rtag)::before{bottom:calc(var(--ak-pl) + 3px)}
+@include themes/lab/screens/answer-won.css
+@media (max-height:620px){html{--ak-pl:18px}
+/* Matrix's keys are too low for a plate here: the green frame says it, and the cross in the corner */
+html .opts>button.no.no:has(>.rtag)::after{content:""}
+.opts .rtag.rtag{display:none}html[data-scr="game"]:not(#m):not(#n) .stage .opts>button:has(.rtag)>svg{translate:none;scale:none}}

@@ -1,0 +1,48 @@
+/* ABOUT THIS FILE
+   Echo Grid: the steps of the pattern, flat numbered panes of glass let into the lid, one for each square (2 to 9). A pane is a third of the lid at most, so two are not slabs; they stand in the middle,
+   in one row up to five and in two from six. They lie lower than the lid and have no raised edge, so nobody takes them for the square keys: the number is cut into the glass, and the whole pane
+   fills with light. While you watch, one lights for each square shown; on your turn they are dark again and light up white with every right tap, green when the pattern is whole. A wrong tap
+   leaves a red pane with a white cross at the step where the order broke, until the replay starts: then all go dark and light 1, 2, 3 with the squares (echo-again.css). It is only a count: which squares, it never
+   says. --pc: panes in a row, --p-*: their colors (Greek: panes of dark glaze in a terracotta line). In Lab they fill the foot of the lid (echo-case.css), in Greek they stand between the
+   words and the slab. Phones. Listed by memory-deck.css.
+*/
+@media (max-width:699px){
+html{--p-bed:#1D1D24;--p-ink:#A6A6B2;--p-line:rgba(255,255,255,.2);--p-cut:0 -1px 0 #000,0 1px 0 rgba(255,255,255,.16)}
+html[data-skin="greek"]{--p-bed:#1B2430;--p-ink:#D3D9DE;--p-line:#4C6C8C;--p-cut:none}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{--pc:2;--pg:8px;grid-area:3/1/4/-1;place-self:stretch;display:flex;flex-wrap:wrap;align-content:stretch;align-items:stretch;justify-content:center;gap:var(--pg);width:auto;height:auto;min-height:0;margin:4px 0 0;padding:0}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(3):not(.off)){--pc:3}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(4):not(.off)){--pc:4}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(5):not(.off)){--pc:5}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(6):not(.off)){--pc:3;--pg:6px}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(7):not(.off)){--pc:4}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(9):not(.off)){--pc:5}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{position:relative;box-sizing:border-box;flex:0 0 min(33.333% - 6px,(100% - (var(--pc) - 1)*var(--pg))/var(--pc) - .2px);width:auto;min-width:0;max-width:none;height:auto;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;border-radius:6px;
+font:800 34px/1 var(--f-wide);font-variant-numeric:lining-nums;color:var(--p-ink);text-shadow:var(--p-cut);background:var(--p-bed);box-shadow:inset 0 3px 3px rgba(0,0,0,.8),inset 0 0 0 1px var(--p-line);transition:none}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps:has(i:nth-child(6):not(.off)) i{font-size:22px}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.off{display:none}
+/* the words stand over the middle of the panes */
+@media (min-height:621px){html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{justify-items:center;text-align:center}}
+/* full of light: one even tone to the edge of the glass, no rim and no shadow of a key */
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{text-shadow:none;box-shadow:none;color:#17171B;background:#F4F4F6}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#FFF;background:#6B6B78}html:not([data-skin="greek"]).lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.again .cin .lamps i.on{color:#17171B;background:#E4E4EA}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:linear-gradient(#1F9E61,#0E7143)}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss{border-radius:6px;background:#D9252C;box-shadow:none}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.miss::after{content:"";width:min(30px,60%);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23FFF' stroke-width='3.600' stroke-linecap='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
+/* the light comes up in the whole pane at once */
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i:is(.on,.miss){animation:egstep .16s ease-out}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin.cin{grid-template:auto auto auto/minmax(0,1fr);column-gap:0}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps{height:92px;margin:10px 0 0}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps:has(i:nth-child(6):not(.off)){height:100px;margin-top:2px}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{box-shadow:inset 0 0 0 2px var(--p-line)}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i.on{color:#1F2A36;background:#F3EDE0;box-shadow:none}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.egshow .cin .lamps i.on{color:#1F2A36;background:#F3EDE0}html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue.good .cin .lamps i.on{color:#FFF;background:#2F7A22;box-shadow:inset 0 0 0 2px #8FE46B}
+}
+@keyframes egstep{from{opacity:.35}}
+/* lower phones: one row, whatever the length */
+@media (max-width:699px) and (max-height:779px){
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps.lamps{flex-wrap:nowrap;--pg:5px;margin-top:0}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps i{flex:0 1 33%;border-radius:5px;font-size:20px}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps:has(i:nth-child(6):not(.off)) i{font-size:16px}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps.lamps{height:36px;margin-top:2px}
+}
+/* the lowest: beside the words */
+@media (max-width:699px) and (max-height:620px){
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps.lamps{grid-area:1/2;align-self:center;justify-content:flex-end;height:30px;margin:0;--pg:3px}html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps i{flex:0 1 32px;font-size:13px;border-radius:4px}
+html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin:has(i:nth-child(7):not(.off))>b{font-size:20px!important}
+html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps.lamps.lamps{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){html.lay-d:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin .lamps i{animation:none!important}}
+@include themes/lab/screens/echo-again.css

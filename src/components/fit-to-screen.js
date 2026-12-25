@@ -4,7 +4,7 @@
 /* v91: fit every game to the phone screen. The main board, plates and number pads shrink when the game
    runs past the bottom of the screen, and the board (then the pad) grows to fill empty space below. */
 (() => {
-  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .cc-play .board, .les .board, .mx, .fopts, .rot";
+  const BOARD = ".pgrid, .pairs, .sch, .trail, .crowns, .sd, .stage > .board, .mx, .fopts, .rot";
   const PLATE = ".digit.plate, .prob.plate, .inkword.plate, .stage > .seq";
   const PAD = ".kpad, .cpad";
   const HEAD = ".timerbar, .status, .combo, .lvstrip, .nbar, .modes, .gaps";
@@ -34,8 +34,9 @@
     raf = 0; set = set.filter(x => x[0].isConnected);
     const stage = document.getElementById("stage");
     if (!stage || !phone() || busy || stage.querySelector(".panel.result") || document.documentElement.classList.contains("help")) return;
-    // the Lab look lays out every game but the chess boards by itself (themes/lab/screens/play.css)
-    if (document.documentElement.dataset.skin !== "greek" && !stage.querySelector(".cc, .board, .les")) return;
+    // every game but Chess Coach is laid out by themes/lab/screens/play.css, in both looks
+    if (!stage.querySelector(".cc")) return;
+    if (stage.querySelector(".cc-play, .les")) return; // a chess game and a lesson have one board size of their own (chess-coach/play-screen.css)
     if (document.querySelector(".morph, .ghost") || (typeof wiping !== "undefined" && wiping)) { setTimeout(soon, 250); return; }
     busy = true;
     try {
@@ -43,9 +44,7 @@
       stage.querySelectorAll("[data-ctr]").forEach(c => { c.style.marginTop = ""; delete c.dataset.ctr; });
       const limit = innerHeight - Math.max(10, pad);
       const board = stage.querySelector(BOARD), plate = stage.querySelector(PLATE), keys = stage.querySelector(PAD);
-      const maxW = innerWidth - 24;
-      // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131)
-      const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - (board.parentElement.querySelector(".ccevbar")?.offsetWidth ? 15 : 0) : maxW;
+      const maxW = innerWidth - 32; // 16px on both sides, like everything else
       for (let pass = 0; pass < 3; pass++) {
         let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
         if (over > 0) {
@@ -56,7 +55,7 @@
         } else {
           // room to spare: grow the board, then the pad keys
           let gap = -over;
-          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, room, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { wide(board, nw); gap -= (nw - r.width) * ratio; } }
+          if (board) { const r = box(board), ratio = r.height / r.width, cap = Math.min(maxW, 560), nw = Math.min(cap, r.width + gap / ratio); if (nw > r.width + 1) { wide(board, nw); gap -= (nw - r.width) * ratio; } }
           if (gap > 8 && keys && !keys.classList.contains("cpad")) { const btn = keys.querySelector("button"), rows = Math.ceil(keys.querySelectorAll("button").length / 3); if (btn && rows) { const h = btn.offsetHeight, nh = Math.min(72, h + gap / rows); if (nh > h + 1) { put(keys, "--fitk", nh + "px"); mark(keys); put(keys, "width", "min(92vw,380px)"); gap -= (nh - h) * rows; } } }
           // still empty below a full-width board: center the game in the space instead of leaving it all at the bottom
           // (not Chess Coach: its screens start right under the title)
@@ -64,9 +63,6 @@
           break;
         }
       }
-      // a chess board narrower than its space sits in the middle, together with its eval bar (v175)
-      const wrap = board && board.closest(".ccbwrap");
-      if (wrap) wrap.style.paddingLeft = Math.max(0, Math.floor((room - board.offsetWidth) / 2)) + "px";
     } catch (e) {}
     busy = false;
   }

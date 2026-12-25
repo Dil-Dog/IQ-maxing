@@ -1,0 +1,38 @@
+/* ABOUT THIS FILE
+   Echo Grid, both looks: what to do now, one small round lamp for each step, the size of the nine squares, and what a square shows when it is
+   lit, wrong or replayed. The machine they are built into and its glass caps: echo-case.css. The light a lit one throws on the others: lamp-light.css.
+   Greek has its own clay tiles (themes/greek/play-pads.css). Listed by play.css.
+*/
+@media (max-width:699px){
+/* ---- what to do now, and the track ---- */
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue{flex:none;height:auto;min-height:0;max-height:none;container-type:normal;background:none!important;box-shadow:none!important}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{display:flex;flex-direction:column;align-items:flex-start;gap:4px;height:auto;padding:0!important;text-align:left}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{order:1;font-size:48px;line-height:48px;color:var(--on)}
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{display:block;order:2;font-size:17px!important;line-height:22px!important;color:var(--on-soft)}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue.good .cin b{color:#4AD494}html.lay-d:not([data-x]) #stage#stage#stage>.cue.bad .cin b{color:#FF8E92}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{order:3;width:auto;height:20px;margin-top:14px;gap:8px;justify-content:flex-start}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps[data-n="0"]{display:flex}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{box-sizing:border-box;flex:none;width:16px;height:16px;max-width:none;border-radius:50%;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.34);transition:none}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.on{background:#F4F4F6;box-shadow:none}html.lay-d:not([data-x]) #stage#stage#stage>.cue.good .cin .lamps i{background:#4AD494;box-shadow:none}
+html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i.miss{border-radius:0;box-shadow:none;background:linear-gradient(45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#FF8E92 42% 58%,transparent 58%)}
+/* ---- the pads, square. --ew: how wide the nine are ---- */
+html.lay-d:not([data-x]) #stage#stage#stage{--ew:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 372px - var(--room-lip))}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:var(--ew);flex:none;width:var(--bw)!important;height:auto;aspect-ratio:var(--eas,1);box-sizing:border-box;margin:auto;padding:0!important;gap:12px;background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button{border-radius:var(--r)!important;animation:none}
+/* lit: the lamp under the pad is white hot, the rubber is full of its color to the edge */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage>.pgrid button.lit{background:radial-gradient(circle at 50% 50%,#FFF 22%,color-mix(in srgb,var(--red) 22%,#FFF) 34%,color-mix(in srgb,var(--red) 72%,#FFF) 52%,var(--red) 72%)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1.5px color-mix(in srgb,var(--red) 70%,#FFF),0 5px 0 color-mix(in srgb,var(--red) 60%,#000),0 6px 0 #000!important;animation:none}
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage .nbx .pgrid button::after{content:"";position:absolute;pointer-events:none}html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .nbx .pgrid button.lit{animation:none}
+/* wrong: the pad you tapped gets a cross (the replay: echo-again.css) */
+html.lay-d:not([data-skin="greek"]) #stage#stage#stage#stage .pgrid button.bad{z-index:1;background:var(--bad)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)!important}
+html.lay-d:not([data-x]) #stage#stage#stage .pgrid .eno{z-index:2;color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 115;font-weight:800;font-size:30px}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button.bad::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px;border:0;border-radius:0;background:linear-gradient(45deg,transparent 45%,#FFF 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#FFF 45% 55%,transparent 55%)}
+}
+@media (max-width:699px) and (max-height:779px){
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:36px;line-height:36px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{font-size:15px!important;line-height:20px!important}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{margin-top:8px}
+html.lay-d:not([data-x]) #stage#stage#stage{--ew:min(100vw - 40px,100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 292px - var(--room-lip))}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin.cin.cin{flex-direction:row;align-items:center;gap:14px;height:36px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin b{font-size:26px}html.lay-d:not([data-x]) #stage#stage#stage:has(>.pgrid)>.cue .cin small{display:none}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{flex:1 1 0;margin:0;justify-content:flex-end;gap:6px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{width:16px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps i{height:16px}html.lay-d:not([data-x]) #stage#stage#stage>.cue .cin .lamps{align-items:center}
+html.lay-d:not([data-x]) #stage#stage#stage>.pgrid{--bw:min(100vw - 40px,100dvh - 212px);gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html.lay-d:not([data-x]) #stage#stage#stage>.pgrid button{transition:none}}
+@include themes/lab/screens/dark-room.css

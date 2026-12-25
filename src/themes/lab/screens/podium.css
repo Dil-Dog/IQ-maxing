@@ -1,0 +1,60 @@
+/* ABOUT THIS FILE
+   The podium at the top of the Leaderboard (pages/leaderboard/podium.js) and the panel under it, which holds one player's six scores.
+   Listed by leaderboard.css. Both themes use this layout; Greek's colors and wreaths are in themes/greek/leaderboard-rows.css.
+*/
+/* the one line that says where you stand */
+html:root .lblead{margin:4px 0 0}
+html:root .lblead h3{margin:0;font:900 22px/26px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+html:root .lblead p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted);text-wrap:pretty}
+/* the podium is one drawn object (podium-art.js); each player stands on it as a disc, name and score above, placed where the drawing says */
+html:root .pod{--hero-acc:var(--red);--pd:var(--piece-bg);--pdi:var(--piece-ink);--room:78px;position:relative;z-index:1;container-type:inline-size;margin:8px 0 0;padding:var(--room) 0 0}
+html:root .pod.units{--room:90px}
+html:root .pod.bare{--room:12px}
+html:root .podart{display:block;width:100%;height:auto;overflow:visible}
+html[data-theme="dark"]:not([data-skin="greek"]) .podart{filter:brightness(1.16)}
+html:root .podart .pdt{fill:none}
+html:root .podart .cut{fill:rgba(0,0,0,.72)}html:root .podart .lo{fill:rgba(255,255,255,.4)}html:root .podart .in{fill:#F4F4F6}
+html:root .podart .bare .cut{fill:#6E6E7A}html:root .podart .bare .lo{fill:#fff}html:root .podart .bare .in{fill:#A9A9B5}
+html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .cut{fill:#000}html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .lo{fill:rgba(255,255,255,.3)}html[data-theme="dark"]:not([data-skin="greek"]) .podart .bare .in{fill:#8A8A96}
+html[data-skin]:not(#x) .podart .bare .cut{fill:#8C7F66}html[data-skin]:not(#x) .podart .bare .in{fill:#B9AC90}
+html:root .pod ol{list-style:none;margin:0;padding:0;position:absolute;inset:var(--room) 0 0}
+html:root .pod li{position:absolute;width:31%;margin-left:-15.500%;margin-bottom:-5px}
+html:root .pds{all:unset;box-sizing:border-box;position:relative;width:100%;display:grid;justify-items:center;-webkit-tap-highlight-color:transparent}
+html:root button.pds{cursor:pointer}
+/* the step under a player belongs to the same button */
+html:root button.pds::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--ph)*1cqw)}
+html:root .pdn{max-width:100%;box-sizing:border-box;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:20px;font-weight:600;color:var(--muted)}
+html:root .pdv{margin:0 0 6px;display:grid;justify-items:center;font:900 22px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum";color:var(--ink);white-space:nowrap}
+html:root .pdv small{font:400 13px/14px var(--f-body,inherit);letter-spacing:0;color:var(--muted)}
+
+/* the player: a disc standing on the top, with its own small shadow there */
+html:root .pdc{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pd);color:var(--pdi);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25);font:900 20px/1 var(--f-wide);font-variation-settings:"wdth" 112}
+html:root .pdc::after{content:"";position:absolute;z-index:-1;left:3px;right:-3px;bottom:-4px;height:9px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(2px)}
+/* the number is cut into the drawing; the written one is only for Greek's wreaths (themes/greek/leaderboard-rows.css) */
+html:root .pdb{display:none}
+html:root .pod .me{--pd:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--red) 80%,#fff),var(--red) 72%);--pdi:#fff}
+html:root .pod :is(.me .pdn,[aria-pressed="true"] .pdn){color:var(--ink);font-weight:700}
+html:root .pds:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:var(--r-in)}
+/* under it one player's six in one row */
+html:root .podbox .tdplate{--tdon:var(--tile);--ink:var(--tile-ink);--pm:var(--tile-muted);position:relative;margin-top:8px;padding:0 16px 14px;border-radius:var(--r);background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #000,0 8px 12px -4px rgba(23,23,40,.4)}
+html:root .tdhd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px}
+html:root .tdhd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 15px/20px var(--f-wide);font-variation-settings:"wdth" 118;text-transform:uppercase}
+html:root .tdhd :is(span,button){flex:none;font-size:13px;color:var(--pm)}
+html:root .tdhd button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;height:44px;flex:none;font-size:13px;color:var(--pm);-webkit-tap-highlight-color:transparent}
+html:root .tdhd button:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+html:root .tdhd svg{width:7px;height:12px}
+html:root .tds{list-style:none;margin:0 -8px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+/* the accent belongs to you and the key: only the game of the next step keeps it */
+html:root .tds li{display:grid;justify-items:center;gap:6px;min-width:0}
+html:root .tds .gart{width:50px;height:46px}
+/* the place taken in that game, large. A first place is the brightest; beside the game the key below speaks of, the others step back */
+html:root .tds b{margin-top:2px;font:900 24px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+html:root .tds b small{margin-left:1px;font:700 13px/16px var(--f-body,inherit);letter-spacing:0;vertical-align:7px}
+html:root .tds .no b{color:var(--pm)}
+html:root .tds .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* everyone after the third */
+html:root .pod+.lbrows{margin-top:12px}
+/* the podium comes up from the floor, then the players land on it: third, second, first */
+@keyframes podup{from{transform:translateY(20px);opacity:0}}@keyframes podon{from{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:no-preference){html:root .podart{animation:podup .24s cubic-bezier(.2,.8,.3,1) backwards}html:root .pod li{animation:podon .2s cubic-bezier(.3,.7,.4,1) calc(.12s + (2 - var(--i))*70ms) backwards}}
+@include themes/lab/screens/podium-today.css

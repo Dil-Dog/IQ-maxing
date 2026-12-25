@@ -1,0 +1,48 @@
+/* ABOUT THIS FILE
+   Look of the lesson pages without a board to play on: the course (your path and the categories), one list of lessons, a lesson's own
+   page, and the test's result. One kind of label, one weight for names, red only for what to do next. A part of lessons.css, which lists it.
+*/
+html .ccs.les .lesnext p,html .ccs.les .lesud{font-size:15px;line-height:1.4;text-wrap:pretty}
+html .ccs.les .cslbl{font:500 13px/18px var(--f-body);letter-spacing:0;text-transform:none}
+html .ccs.les .lesud{margin:-8px 0 0}
+/* the three levels: flat tiles, yours marked by the accent bar */
+html .les .lespv{border:0;background:var(--panel);padding:10px 12px 22px;gap:2px}
+html .les .lespv em{font:500 13px/18px var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html .les .lespv b{font:700 15px/20px var(--f-body);font-variation-settings:normal;letter-spacing:-.01em}
+html .les .lespv span{font:500 13px/18px var(--f-body);font-variant-numeric:tabular-nums}
+html .les .lespv::after{content:"";position:absolute;left:12px;right:12px;bottom:12px;height:4px;border-radius:2px;background:var(--line)}
+html .les .lespv i{left:12px;bottom:12px;max-width:calc(100% - 24px);height:4px;border-radius:2px;z-index:1}
+html .les .lespv.me em{color:var(--ink)}html .les .lespv.me i{min-width:8px}
+@media (max-width:389px){html .les .lespv{padding-inline:10px 6px}html .les .lespv b{letter-spacing:-.03em}html .les .lespv::after,html .les .lespv i{left:10px}}
+@media (max-width:359px){html .les .lespath{gap:6px}html .les .lespv{padding-inline:8px 4px}html .les .lespv b{font-size:13px;letter-spacing:-.03em}html .ccs.les .lesnext{gap:12px}html .ccs.les .lesnext .csname{font-size:22px}html .ccs.les .lesnext .ccmini{width:88px}}
+/* rows */
+html .ccs.les :is(.lescat,.lesrow,.lespart){min-height:56px}
+html .ccs.les :is(.lescat,.lesrow) .no{font:500 13px/20px var(--f-body);font-variant-numeric:tabular-nums;width:24px;padding:0;align-self:center}
+html .ccs.les .lesrow .no{align-self:flex-start}
+html .ccs.les :is(.lescat,.lesrow,.lespart) .nm b{font:600 15px/20px var(--f-body);font-variation-settings:normal;letter-spacing:0;text-transform:none}
+html .ccs.les :is(.lesrow,.lespart) .nm em{font-size:13px;line-height:18px}
+html .ccs.les :is(.lescat .cnt,.lesrow .sc,.lespart .st){font:500 13px/18px var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;color:var(--muted)}
+html .ccs.les .lescat.next .cnt{color:var(--ink);font-weight:700}
+.ccs.les .lespart .st{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ccs.les .lespart .st:has(svg){color:var(--ink)}
+.les .lesmk.done{color:var(--ink)}.les .lesmk.done path{stroke:var(--bg)}
+/* a lesson's own page */
+html .ccs.les.lesh .ccmini{width:112px}
+.lesh .lesparts+.cskey{margin-top:4px}
+/* a short phone: the key for what comes next stands above the four parts */
+@media (max-height:620px){.lesh .lesparts{order:2}.lesh .lesparts+.cskey{order:1;margin:4px 0 0}.lesh .rknote{order:3}}
+/* the test's result: the ring and the verdict on the page itself, what to do next at the bottom */
+html .stage .cc.les .lesres{order:6;background:none!important;border:0!important;box-shadow:none!important;padding:24px 0 0;gap:12px}
+html .les .lesring{width:200px;height:200px;margin-top:auto}
+.les .lesring .trk,.les .lesring .arc{stroke-width:8}
+html .les .lesring b{font-size:48px;font-variant-numeric:tabular-nums}html .les .lesring b em{font:500 17px/1 var(--f-body)}
+html .les .lesres .ccbig{margin-top:8px}
+html .les .lesres p{font-size:15px;line-height:1.4;text-wrap:balance}
+html .les .lesres .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:auto;padding-top:16px}
+html .stage .les .lesres .btn{min-height:52px;margin:0;padding:0 12px!important;font-size:15px;font-weight:600;line-height:1.2}
+html .stage .les .lesres .btn.pri{order:-1;grid-column:1/-1;min-height:56px}
+html .stage .les .lesres .btn[data-r="next"]{grid-column:1/-1}
+html:not([data-skin="greek"]) .stage .les .lesres .btn:not(.pri){background:var(--panel)!important;border-color:transparent!important}
+@media (max-width:699px){html .stage .cc.les .lesres{flex:1}}
+@media (max-height:760px){html .les .lesring{width:132px;height:132px}html .les .lesring b{font-size:40px}html .stage .cc.les .lesres{padding-top:12px}}
+@media (max-height:620px){html .les .lesring{width:104px;height:104px}html .les .lesring b{font-size:30px}html .les .lesres .ccbig{font-size:22px;margin:0}html .stage .cc.les .lesres{gap:8px;padding-top:4px}html .stage .les .lesres .btn{min-height:44px}html .stage .les .lesres .btn.pri{min-height:48px}}

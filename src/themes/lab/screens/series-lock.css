@@ -1,0 +1,94 @@
+/* ABOUT THIS FILE
+   Series: the lower screen is one graphite padlock. A steel shackle with the question in it, the series in white on the body, the roller that
+   shows what you type, and the keys set into the body. Right: the shackle stands open (.open) and the roller is green. Wrong: it stays shut (.shut), and the roller
+   shows what you typed struck through, then turns to the right answer in a green outline, with what you typed small on its left (.was; the same slanted stroke through it as in Quick Math). After a hint or an answer an arc (.slk-arc) leads from each number to the next, and .hop on it tells what was done; the last one (.slk-lead), over the empty place at the end (.slk-slot), goes on down to the roller; .ga and .gb are two groups taking turns.
+   Drawn and moved by pages/games/series-lock.js, which sets --slx, --slw (place and thickness of the legs), --sup (how far it opens) and --k (the numbers' size when a row is too long). --wd: the cut of the letters, one for every question.
+   Colors: --bow the steel from its outer to its inner edge, --lb* the body, --rf* the roller. Greek: themes/greek/play-lock.css. Listed by question-box.css.
+*/
+html{--bow:#3A3A44 0,#9A9AA6 .07,#FFFFFF .2,#FFFFFF .34,#D3D3DB .45,#A9A9B5 .52,#33333C .57,#4E4E59 .64,#9A9AA6 .74,#E4E4E9 .86,#B9B9C4 .93,#4A4A55 1;
+--lb-bg:linear-gradient(#41414B,#2C2C34 90px,#1B1B20);--lb-sh:inset 0 1.5px 0 #8E8E9A,inset 0 0 0 1px rgba(255,255,255,.07),0 5px 0 #0A0A0C,0 6px 0 #000,0 14px 14px -6px rgba(23,23,40,.4);--lb-ink:#FFF;--lb-dim:#A9A9B5;--lb-ok:#5AD79C;
+--seat-bg:linear-gradient(#8E8E9A 0 1.5px,#2C2C34 2px,#121215);--well-lk:#08080A;--well-lk-sh:inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.2),0 -1px 0 #000;
+--rf:#F4F4F7;--rf-ink:#111114;--rf-ok:#1FA465;--rf-shade:linear-gradient(rgba(17,17,30,.66),rgba(17,17,30,.16) 17%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 56%,rgba(17,17,30,.16) 80%,rgba(17,17,30,.62));--rf-shade-ok:linear-gradient(rgba(5,30,18,.62),rgba(5,30,18,.18) 18%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 56%,rgba(5,30,18,.16) 80%,rgba(5,30,18,.6));--grip:repeating-linear-gradient(#5E5E69 0 1.5px,#33333C 1.5px 3px,#0A0A0C 3px 5px)}
+html[data-theme="dark"]:not([data-skin="greek"]){--bow:#26262D 0,#8E8E9A .07,#FFFFFF .2,#F4F4F7 .32,#B9B9C4 .45,#8E8E9A .52,#121216 .57,#33333C .64,#777783 .74,#C9C9D2 .86,#9A9AA6 .93,#33333C 1;
+--lb-bg:linear-gradient(#3E3E47,#2E2E36 90px,#212127);--lb-sh:inset 0 1.5px 0 #8E8E9A,inset 0 0 0 1px rgba(255,255,255,.08),0 5px 0 #0E0E11,0 6px 0 #000;--lb-dim:#C3C3CD;--lb-ok:#74E6AE;--seat-bg:linear-gradient(#B4B4BF 0 1.5px,#4B4B56 2px,#2A2A31);--rf:#C8C8CD}html[data-theme="dark"]:not([data-skin="greek"]) .slk-face{--bad:#C4161E}
+.slock{display:flex;flex-direction:column;box-sizing:border-box;width:min(420px,100%);--fs:52px;--hop:20px;--rh:104px}
+/* the shackle and the words in it */
+.slk-bow{position:relative;flex:none;height:140px}
+.slk-bow>svg{position:absolute;left:0;top:0;width:100%;overflow:visible}
+.slk-arm{will-change:transform;transform-origin:var(--slo)}.slock.open .slk-arm{transform:translateY(var(--sup)) rotate(var(--tilt,0deg))}
+html[data-scr="game"] .slk-bow>.say.say{position:absolute;left:calc(var(--slx) + var(--slw) + 14px);right:calc(var(--slx) + var(--slw) + 14px);bottom:0;top:calc(var(--stop,0px) + var(--slw) + 6px - var(--sup,0px));color:var(--ink);gap:3px;text-shadow:none;text-wrap:balance}
+html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16px;line-height:19px;font-weight:500}
+/* the question is as large as a short rule that takes its place */
+@media (max-width:699px) and (min-height:741px){html .slk-bow>.say:not(.ok,.no):not(:has(i)){--wy:23.5px;--wyl:27px}}@media (max-width:699px) and (min-height:621px) and (max-height:740px){html .slk-bow>.say:not(.ok,.no):not(:has(i)){--wy:21px;--wyl:24px}}
+html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:not(.ok,.no)>span:not(:has(>i)){font:700 var(--wy)/var(--wyl) var(--f-body);letter-spacing:-.015em}
+.slk-bow>.say>span>i{display:block;margin:0 0 1px!important}
+/* the body: over the feet of the shackle */
+.slk-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:none;padding:0 10px 12px;border-radius:28px;background:var(--lb-bg);box-shadow:var(--lb-sh);color:var(--lb-ink)}
+/* where the legs go in; under the open end the hole shows green */
+.slk-seat{position:absolute;z-index:-1;top:-5px;left:calc(var(--slx) - 7px);width:calc(var(--slw) + 14px);height:14px;border-radius:4px;background:var(--seat-bg)}
+.slk-seat.r{left:auto;right:calc(var(--slx) - 7px)}
+.slock.open .slk-seat.r::after{content:"";position:absolute;left:7px;right:7px;top:0;height:4px;border-radius:0 0 2px 2px;background:var(--rf-ok)}
+/* the series */
+.slk-nums{display:flex;justify-content:center;align-items:flex-end;height:calc(var(--fs)*.92 + var(--hop) + 30px);padding:0 14px 0 4px;overflow:visible}.slk-nums:has(.dense){padding:0 7px 0 2px}
+/* a row of long numbers: narrower letters, less air */
+.slk-row.dense{--wd:62;column-gap:11px}.slk-row.dense>.slk-slot{width:26px}
+.slk-row{--wd:72;--k:1;margin-bottom:calc(var(--fs)*(1.28 - var(--k))*.3);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);column-gap:14px;line-height:.72;width:100%;font-size:calc(var(--fs)*var(--k))}
+.slk-row>span{position:relative;display:block;justify-self:center}.slk-row>.slk-slot{width:44px}
+.slk-row u,.slk-face u{display:block;text-decoration:none;white-space:nowrap;font-family:var(--f-wide);font-variation-settings:"wdth" var(--wd);font-weight:900;line-height:.72;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.slk-row .n{animation:slkin .22s calc(var(--i)*28ms) backwards}@keyframes slkin{from{opacity:0;transform:translateY(8px)}}
+.slk-row .hop{--hx:-50%;position:absolute;left:-.3em;bottom:calc(100% + var(--hop)*.55);transform:translate(-50%,0);font:900 var(--hop)/var(--hop) var(--f-wide);font-variation-settings:"wdth" 96;letter-spacing:-.02em;white-space:nowrap;color:var(--lb-ink);font-variant-numeric:tabular-nums}
+.slk-arc{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;color:var(--lb-ink);transform-origin:-1em 0}.slk-arc path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+.slk-row .hop.ok,.slk-arc.ok{color:var(--lb-ok)}
+/* two groups taking turns: one white, one gray, each with a line of its own under it */
+.slk-row .n:is(.ga,.gb)::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;border-radius:2px;background:currentColor}.slk-row .n.gb{color:var(--lb-dim)}.slk-row .n.gb::after{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)}
+/* the roller in its slot, a ribbed grip at each end */
+.slk-roll{display:flex;gap:3px;height:var(--rh);margin-top:18px;padding:3px;box-sizing:border-box;border-radius:12px;background:var(--well-lk);box-shadow:var(--well-lk-sh)}
+.slk-grip{position:relative;flex:0 0 20px;margin:4px 0;border-radius:3px;overflow:hidden}.slk-grip>i{position:absolute;left:0;right:0;top:0;height:140%;background:var(--grip)}.slk-grip::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.85),transparent 42% 55%,rgba(0,0,0,.85))}
+.slk-win{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:7px;background:var(--rf)}
+.slk-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--rf-shade),var(--rf);color:var(--rf-ink)}
+.slk-face>span{--wd:100;--k:1;position:relative;display:block;width:max-content;font-size:calc(var(--rh)*.84*var(--k))}
+.slk-face.ask{color:var(--red)}.slk-face.ok{background:var(--rf-shade-ok),var(--rf-ok);color:#FFF}.slk-face.rvl{box-shadow:inset 0 0 0 5px var(--rf-ok)}
+.slk-face .car{position:absolute;left:100%;top:0;height:100%;margin-left:5px;background:var(--red)}.slock.shut .car{display:none}
+.slk-row{position:relative;z-index:1}.slk-lead:not(.told){color:var(--lb-dim)}.slk-row .hop.tight{font-variation-settings:"wdth" 76}.slk-row .hop.tiny{font-size:calc(var(--hop)*.78)}
+/* what you typed: struck through on the roller, then beside the answer, still large enough to compare */
+.slk-face.bad{color:var(--bad)}.slk-cut{position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg);box-shadow:0 0 0 2.5px var(--rf)}
+.slk-face .was{position:absolute;left:16px;top:50%;translate:0 -50%;font:900 max(15px,calc(var(--rh)*.84/var(--wl,3)))/1 var(--f-wide);font-variation-settings:"wdth" 100;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--bad);text-decoration:none}
+.slk-face .was::after{content:"";position:absolute;left:-.1em;right:-.1em;top:50%;height:.1em;margin-top:-.05em;border-radius:.05em;background:var(--bad);transform:rotate(-14deg)}
+/* the keys are let into the body; Check is quiet while the roller is empty (materials.css) and the red one as soon as a number stands there */
+.stage .slk-form.slk-form{margin:12px 0 0;width:100%;gap:11px;--off-sh:inset 0 0 0 1px #4E4E59;--muted:#A9A9B5;--rest-bg:linear-gradient(#0E0E11,#131317);--rest-sh:inset 0 2px 4px #000,inset 0 0 0 1px #08080A,0 1px 0 rgba(255,255,255,.17);--rest-ink:#A9A9B5}
+.stage .slk-form .kpad.kpad.kpad{width:100%;gap:11px 8px}
+.stage .slk-form .row{display:grid;grid-template-columns:1.9fr 1fr;gap:8px;width:100%}.stage .slk-form .row .btn{width:100%}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage .slk-form:not(:has(input:placeholder-shown)) .btn.pri{--ink-bg:var(--go-bg);--ink-sh:var(--go-sh);color:#FFF!important}
+/* once it is answered there is nothing to check: the key stays down in the lock with its word gone dim, and the lock alone says how it went */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .slock:is(.shut,.open) .slk-form .btn.pri{background:var(--rest-bg)!important;box-shadow:var(--rest-sh)!important;color:color-mix(in srgb,var(--rest-ink) 76%,#111)!important;text-shadow:none!important;transform:translateY(2px)!important}
+html:not([data-skin="greek"]) .stage .slk-form{--k-side:#9A9AA6;--k-foot:#5E5E69;--k-cast:rgba(0,0,0,.55);--tool-bg:linear-gradient(#62626D,#4B4B56);--t-hi:rgba(255,255,255,.32);--t-lip:#41414B;--t-side:#2C2C34;--t-foot:#000}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n) .stage .slk-form :is(.kpad .fn,.btn:not(.pri)):not(:disabled):not(#y):not(#z){color:#FFF!important}
+html[data-theme="dark"]:not([data-skin="greek"]) .stage .slk-form.slk-form{--muted:#D3D3DB;--off-sh:inset 0 0 0 1px #777783}
+@media (max-width:699px){
+/* as wide as a key tray: a little wider than the column, down to the same edge */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.slock{flex:1 1 0;min-height:0;width:auto;margin:0 -8px -10px;--rh:clamp(56px,calc((100dvh - 452px)*.27),124px);--fs:clamp(39px,calc((100dvh - 452px)*.112),50px)}
+html.lay-d[data-scr="game"]:not([data-x]) .slk-bow{flex:1 1 0;min-height:0;height:auto;margin-top:-4px}
+.slk-body{padding:0 8px 13px}
+html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage .slk-form .kpad button{height:clamp(44px,calc((100dvh - 600px)/5),62px)!important}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .slk-form.slk-form{margin-top:12px}
+}
+@media (max-width:699px) and (max-height:740px){
+.slock{--hop:16px}.slk-nums{height:calc(var(--fs)*.92 + var(--hop) + 21px)}.slk-roll{margin-top:12px}.slk-body{border-radius:22px;padding-bottom:10px}
+.stage .slk-form.slk-form,.stage .slk-form .kpad.kpad.kpad{gap:8px 6px}html.lay-d[data-scr="game"]:not([data-x]) .stage .slk-form.slk-form{margin-top:9px}
+.slk-seat{height:9px}html[data-scr="game"] .stage .slk-bow>.say.say{gap:1px}
+html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:14px;line-height:16px}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.slock{margin:0 -8px -4px;--rh:50px;--fs:36px}.slock{--hop:14px}.slk-nums{height:calc(var(--fs)*.92 + var(--hop) + 24px)}.slk-row .hop{bottom:calc(100% + var(--hop)*.55 + 3px)}/* the steps stand clear of the digits; the room comes from the shackle (small-room.css) */
+.slk-roll{margin-top:8px;border-radius:9px}.slk-grip{flex-basis:16px}
+/* four keys a row, the digits still in their threes: a whole row goes to the lock */
+html.lay-d[data-scr="game"]:not([data-x]):not(#m) .stage .slk-form .kpad.kpad.kpad{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense}
+.slk-form .kpad>:nth-child(3n){grid-column:3}.slk-form .kpad>:is(:nth-child(12),:nth-child(10),:nth-child(11)){grid-column:4}.slk-form .kpad>:nth-child(12){grid-row:1}.slk-form .kpad>:nth-child(10){grid-row:2}.slk-form .kpad>:nth-child(11){grid-row:3}
+html[data-scr="game"] .stage .slk-bow>.say.say{padding:0;font-size:15px;line-height:17px}
+html[data-scr="game"] .stage .slk-bow>.say.say>span:has(>i){font-size:16.5px;line-height:18px}html[data-scr="game"]:not([data-skin="greek"]) .slk-bow>.say.say>span:has(>i){position:relative;top:-4px}
+html[data-scr="game"] .slk-bow>.say.say{left:calc(var(--slx) + var(--slw) + 4px);right:calc(var(--slx) + var(--slw) + 4px)}/* two lines, as large as the question: "Hint 1 of 3" goes, for the key under it says "Another hint" */.slk-bow>.say>span>i{position:absolute;opacity:0}.slk-face.rvl{box-shadow:inset 0 0 0 4px var(--rf-ok)}.slk-row .n:is(.ga,.gb)::after{bottom:-6px;height:2px}
+}
+@media (prefers-reduced-motion:reduce){.slk-row .n{animation:none}}
+@media (min-width:700px){.slock{--rh:clamp(54px,calc((100vh - 560px)*.29),110px)}.slk-bow{height:clamp(94px,calc((100vh - 666px)*.71),160px)}}
+@media (min-width:700px) and (max-height:830px){.slock{--fs:44px}.slk-nums{height:calc(var(--fs)*.92 + var(--hop) + 19px)}.slk-roll{margin-top:13px}.stage .slk-form.slk-form,.stage .slk-form .kpad.kpad.kpad{gap:9px 8px}}
+/* the keys by night: key-depth.css */

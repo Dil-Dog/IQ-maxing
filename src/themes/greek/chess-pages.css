@@ -1,0 +1,18 @@
+/* ABOUT THIS FILE
+   Greek theme: Chess Coach's lessons and game review, in the materials of the games (play-materials.css): small boards in the big
+   board's stone frame, marble plates for your level, and the same green key and pale stone keys as everywhere. Listed by chess-review.css.
+*/
+html[data-skin]:not(#x):not(#y) .les :not(.lespic)>.ccmini{border-radius:3px;overflow:visible;box-shadow:0 0 0 5px #A39884,0 0 0 6px #8F8571,0 5px 0 5px #7D7466!important}
+html[data-skin][data-theme="dark"]:not(#x):not(#y) .les :not(.lespic)>.ccmini{box-shadow:0 0 0 5px #857B69,0 5px 0 5px #4A4438!important}
+html[data-skin]:not(#x):not(#y) .ccs.les .cslbl.cssec{font:800 17px/22px "Cinzel",Georgia,serif!important;color:var(--ink)!important}
+html[data-skin]:not(#x):not(#y) .ccs.les :is(.lescat,.lesrow) .no{font:800 15px/20px "Cinzel",Georgia,serif!important}
+html[data-skin]:not(#x):not(#y) .les .lespv{border:0!important;border-radius:12px!important;background:var(--panel);box-shadow:inset 0 -3px 0 var(--c-line)!important}
+html[data-skin]:not(#x):not(#y) .les .lespv.me{background:#33404D!important;color:#F6F1E6!important;--ink:#F6F1E6;--muted:#C6D0D9;--line:#56687A;box-shadow:inset 0 2px 0 #E6C48B,inset 0 0 0 2px #B4884C,0 3px 0 #74542A!important}
+html[data-skin]:not(#x):not(#y) .les .lespv.me :is(b,em,span){color:inherit!important}
+html[data-skin]:not(#x):not(#y) .stage .les .lesnav .btn.pri{font:800 19px/1.2 "Cinzel",Georgia,serif!important}
+/* keys: one radius, one material */
+html[data-skin]:not(#x):not(#y) .stage :is(.les .btn.pri,.rvk.go){border:0!important;border-radius:12px!important;background:var(--go-bg)!important;color:#fff!important;box-shadow:var(--go-sh)!important}
+html[data-skin]:not(#x):not(#y) .stage :is(.les .btn:not(.pri),.cc-rev .rvk:not(.go,.nx)){border:0!important;border-radius:12px!important;background:var(--tool-bg)!important;color:var(--key-ink)!important;box-shadow:var(--tool-sh)!important}
+html[data-skin]:not(#x):not(#y) .stage :is(.les .btn,.rvk):active:not(:disabled){transform:translateY(3px);box-shadow:var(--key-dn-sh)!important}
+/* the small board's stone frame is drawn around it: keep it inside the column and clear of the key below */
+html[data-skin]:not(#x) .lesnext .ccmini{margin:5px 5px 9px 0}

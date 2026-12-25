@@ -1,0 +1,13 @@
+/* ABOUT THIS FILE
+   Sudoku: a wrong number followed one step (pages/games/sudoku-wrong.js). It is shown with the hint's own signs (sudoku-hint.css): bands, crosses and a frame round the box, row or column that has no place left. Only the band
+   of the player's own number is red. .sdhit: the band from the number that is already there to yours. It is grey, as nothing is wrong with that number: red is only what the player did. Both looks. Listed by sudoku-marks.css.
+*/
+.sd{--ray-no:#FFD3D6;--ray-noe:#C8202B;--ray-hit:#E6E6EC;--ray-hite:#8A8A98;--byfrom:var(--type)}html[data-theme="dark"] .sd{--ray-no:rgba(214,48,60,.42);--ray-noe:#FF7A82;--ray-hit:rgba(214,214,232,.2);--ray-hite:#A6A6B4}html[data-skin="greek"] .sd{--ray-hit:#E9DDC4;--ray-hite:#8C7A5C}html[data-skin="greek"][data-theme="dark"] .sd{--ray-hit:rgba(236,220,190,.2);--ray-hite:#B8A88C}
+.sdray.sdyours{background:var(--ray-no);box-shadow:inset 0 0 0 2px var(--ray-noe)}
+.sdray.sdhit{background:var(--ray-hit);box-shadow:inset 0 0 0 1.5px var(--ray-hite)}
+.sdray.sdnone{background:none;box-shadow:inset 0 0 0 3px var(--ray-ne);border-radius:5px}
+/* by night the picked square is a piece of white paper: the brightest place on the board, so what stands in it is in dark ink */
+html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel:not(.wrong){color:var(--curink)!important}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel.user.user:not(.wrong){color:var(--curmine)!important}
+html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.sel .notes.notes{color:#33333C!important}
+@include themes/lab/screens/sudoku-ask.css
+@include themes/lab/screens/sudoku-lift.css

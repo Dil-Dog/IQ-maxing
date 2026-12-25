@@ -1,0 +1,23 @@
+/* ABOUT THIS FILE
+   Greek theme: the Chess Coach lobby. The same header as every other game (so it does not jump when a game starts), faces as big as
+   Lab's, the three settings as stone keys because they are tapped, and one carved Play key. Listed by list-screens.css.
+*/
+@media (max-width:899px){
+html[data-skin]:not(#x) .gwrap:has(.ccs) .gbar{grid-template-columns:44px minmax(0,1fr) 44px!important;gap:4px;margin-bottom:8px}
+html[data-skin]:not(#x) .gwrap:has(.ccs) .gbar h2{font-size:min(25px,6.4vw)!important}
+html[data-skin]:not(#x) .gwrap:has(.ccs) .gbar h2 .gico{display:inline-block}
+html[data-skin]:not(#x) .gwrap:has(.ccs) .gbar :is(.back,.ghelp){width:44px!important;height:44px!important}
+}
+html[data-skin]:not(#x) .cstabs{margin:0;padding:0}
+html[data-skin]:not(#x) .cstabs button{font-size:16px}
+html[data-skin]:not(#x) .ccs .csname{font-weight:800;text-transform:uppercase}
+/* a tall phone: bigger faces, and the tray takes some of the height that is left */
+@media (min-height:800px){html[data-skin]:not(#x) .cshero{grid-template-columns:168px minmax(0,1fr);flex:1 0 auto;max-height:240px}html[data-skin]:not(#x) .cshero .ccav.xl{width:168px;height:168px}html[data-skin]:not(#x) .cshero p{font-size:16px}html[data-skin]:not(#x) .ccs.pin>.cspicks{flex:1 0 332px;max-height:352px}}
+html[data-skin]:not(#x) .csstrip{gap:8px;border:0}
+html[data-skin]:not(#x) .cscell{padding:8px 6px 11px 12px;border:0;border-radius:10px;background:var(--c-plaque);box-shadow:inset 0 -4px 0 #A39884;color:#2F2920;font-size:16px;font-weight:600}
+html[data-skin]:not(#x) .cscell em{font-size:13px;font-weight:400;color:#6A5F4C}
+html[data-skin]:not(#x) .csswap{stroke:#6A5F4C}
+html[data-skin]:not(#x) .cskey{justify-content:center;text-align:center;min-height:58px;padding:8px 16px 13px;border-radius:12px;background:var(--c-btn);box-shadow:inset 0 -5px 0 var(--c-acc-edge);font:800 19px/1.2 "Cinzel",Georgia,serif}
+html[data-skin]:not(#x) .cskey small{font:500 14px/1.3 var(--f-body);opacity:1}
+html[data-skin]:not(#x) .cskey i{display:none}
+@media (max-height:620px){html[data-skin]:not(#x) .cskey{min-height:50px}html[data-skin]:not(#x) .cscell{padding-block:4px 8px;gap:0}}

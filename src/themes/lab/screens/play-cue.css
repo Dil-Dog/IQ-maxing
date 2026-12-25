@@ -1,0 +1,29 @@
+/* ABOUT THIS FILE
+   The bold look (v180) while playing: the seconds left, notes that appear on the question's own plate, Sudoku's two rows of numbers and Mate Finder's one-screen layout.
+   A part of play.css, which lists it. The clock comes from pages/games/readouts.js. The display above a board is stage.css.
+*/
+[data-clock]::before{content:attr(data-clock) " \00B7  "}
+@media (max-width:699px){
+/* ---- the clock: first thing on the readout line of every timed game ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage [data-clock]::before{content:attr(data-clock);display:inline-block;min-width:40px;margin-right:12px;color:var(--ink);font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:800;font-size:15px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:left}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.status .cq{display:none}
+/* ---- Mate Finder: rating line under the switch like every other game, the move wanted as the cue ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){position:absolute;left:0;right:0;top:112px;height:24px;margin:0;z-index:1}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.row .btn{white-space:nowrap;padding-inline:4px}
+}
+/* ---- Sudoku: two rows of big number keys where there is room; one row of nine on a short phone ---- */
+@media (max-width:699px) and (min-height:741px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--rest:420px;margin:0 auto}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad){flex:1 1 0;max-height:290px;max-width:none;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:1fr 1fr 56px;gap:8px 0!important;margin-inline:-4px;width:auto}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button{grid-column:span 4;height:auto;font-size:26px;margin:0 4px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button[data-left]::after{right:8px;top:6px;font-size:11px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools{display:contents}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad .tools button{grid-column:span 5;height:auto;margin:0 4px}
+/* 6 to 9 stand right over the four tools, as wide as they are */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.pad:not(.cpad)>button:is([data-d="6"],[data-d="7"],[data-d="8"],[data-d="9"]){grid-column:span 5}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-x]) .gwrap:has(.stage>.board) .gmeta:has(.chip+.chip){top:108px}
+}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){
+}

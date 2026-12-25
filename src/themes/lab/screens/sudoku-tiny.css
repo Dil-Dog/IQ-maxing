@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Sudoku on the lowest phones: the keys in two rows of seven, as high together as the one row and the row of helpers were, so every number is a wide key and the board keeps its size.
+   1 to 5, Notes, Undo; under them 6 to 9, Hint (two places, with what it costs) and Erase. Both looks. Listed by sudoku-solved.css.
+*/
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay){grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:auto auto!important;gap:9px 5px!important}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay)>button[data-left]{grid-column:auto;margin:0!important;height:47px!important;font-size:24px}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl.tl{grid-column:auto;grid-row:1;margin:0!important;height:44px!important;min-width:0;padding:0!important;flex-direction:column;gap:1px;font-size:12px!important;line-height:14px;letter-spacing:0}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl[data-n]{grid-column:6}html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl[data-u]{grid-column:7}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl[data-h]{grid-area:2/5/auto/span 2;flex-direction:row;gap:5px;font-size:14px!important}html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay) .tools button.tl[data-d]{grid-area:2/7}
+html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad:has(>.sdsay)>button[data-d="6"]{grid-column:1}
+}
+/* every phone: the line under the board as large as its strip allows; the long reasons (.wordy) a step smaller */
+@media (max-width:699px){
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:17px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:15px;letter-spacing:-.02em}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordiest{font-size:14px}
+}
+@media (max-width:699px) and (max-height:740px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:16px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:14px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordiest{font-size:13px}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:15px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:13px}}
+@include themes/lab/screens/sudoku-room.css
+@include themes/lab/screens/sudoku-marks.css
+@include themes/lab/screens/sudoku-count.css

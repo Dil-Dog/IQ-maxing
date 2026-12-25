@@ -72,9 +72,6 @@ html.lay-d #sheet{display:block}
   /* E: skill rows scroll sideways, and a slim instrument bar takes over once the header scrolls away */
   html.lay-d #minibar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 9px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-family:var(--f-body);transform:translateY(-110%);transition:transform .3s var(--ease)}
   html.mini[data-scr="home"] #minibar,html.mini[data-scr="games"] #minibar{transform:none}
-  #minibar{cursor:pointer}
-  #minibar .mtr{flex:1;gap:6px;font-size:9px}
-  #minibar b{font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:15px;white-space:nowrap}
   /* game screen: slim top bar, help behind "?", board as big as fits */
   html.lay-d #app{min-height:100vh;min-height:100dvh}
   html.lay-d[data-scr="game"] #app{display:flex;flex-direction:column;padding-top:6px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}

@@ -1,0 +1,47 @@
+/* ABOUT THIS FILE
+   Cube Fold: the net is one sheet of white card (drawn in pages/games/cube-fold/net-sheet.js); each cube is folded from the same card and stands
+   on a gray key (Greek: in a tray cut into it). Shading makes the edges, no outlines. After a right answer the net folds up in place (fold-animation.js).
+   A part of play.css, which lists it.
+*/
+html[data-scr="game"]:not(#m):not(#n):not(#o) .qbox .fnet{width:100%;box-sizing:border-box;padding:12px 4px 6px;border:0;margin:0;align-items:center;background:none!important;box-shadow:none!important}
+html[data-scr="game"] .qbox .fnet svg{width:100%;height:100%;max-height:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.5))}
+.nside{fill:#8E8E9A}.ncast{fill:#17171B;fill-opacity:.5}.ncrease{fill:none;stroke:#17171B;stroke-opacity:.42;stroke-width:.55}.ncrease.lip{stroke:#FFF;stroke-opacity:1}
+.ce{fill:none;stroke:#FFF;stroke-opacity:.85;stroke-width:1.5;stroke-linecap:round}
+/* the faces a wrong answer is about, and the one that floats out behind the cube: its sign shows through the card at full strength */
+.faxis{fill:none;stroke:#17171B;stroke-width:2.6;stroke-linecap:round}.faxis.in{stroke-dasharray:.1 5;stroke-width:2.8;stroke-opacity:.75}
+.cbad rect{fill:none!important;stroke:#C4232A;stroke-width:8;stroke-linejoin:round}
+.fmark{fill:none;stroke:#1FAA69;stroke-width:4;stroke-linejoin:round}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .fnet .fold3d .cf.bk.out{fill:#E9E9EE}
+/* after a miss two cubes count, yours and the right one; the other two step back */
+html[data-scr="game"] .stage .fopts:has(>.no)>button:not(.ok,.no){opacity:.6}html[data-scr="game"]:not(#m) .stage .fopts>button.no>svg{opacity:.85}
+html[data-skin="greek"] .fmark{stroke:#58B846}
+/* after a miss the frames only point at the sides the reason names: ink, for green is the answer */
+html[data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(.fopts>.no) .fnet .fmark{stroke:#17171B}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t) .stage:has(.fopts>.no) .fnet .fmark{stroke:#1F2A36}
+.fnet svg.folding :is(.nside,.ncrease,.ncast){opacity:0}.fnet svg.folding .nf.nf{transition-duration:.05s} /* the flat sheet is gone as soon as the folding one stands in its place */
+/* the verdict on a key: a size larger */
+@media (min-height:621px){html .fopts{--ak-pl:26px}html .fopts .rtag.rtag{font-size:15px;letter-spacing:-.01em}}@media (min-height:741px){html .fopts{--ak-pl:28px}}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .fnet .cf.n{fill:#FBFBFC;stroke:#FBFBFC;stroke-width:1;stroke-dasharray:none}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .fnet .cf.bk{fill:#C3C3CC;stroke:#AEAEB9;stroke-width:1}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .fnet .fold3d .cf{stroke:#D5D5DC;stroke-width:1;stroke-dasharray:none}
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .fnet .nf.hl .cf{stroke:#1FAA69;stroke-width:7}
+html:not([data-skin="greek"]) .qbox .fnet .gi{fill:#17171B}html:not([data-skin="greek"]) .qbox .fnet .gl{stroke:#17171B}
+
+html[data-skin="greek"] .nside{fill:#A99F8A}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .qbox .fnet .cf.n{fill:#F6F2E9;stroke:#F6F2E9}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .qbox .fnet .cf.bk{fill:#CFC6B2;stroke:#B5AA92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p)[data-skin="greek"] .qbox .fnet .fold3d .cf.n{stroke:#D8CFBC}
+@media (min-height:621px){html[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o) .qbox .fnet{padding-top:22px}}
+/* the cubes, in the dark too */
+html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .fopts .cf{stroke:none}
+html:not([data-skin="greek"]) .fopts{--cft1:#FFF;--cft2:#F3F3F6;--cfl1:#EDEDF1;--cfl2:#DEDEE5;--cfr1:#CECED7;--cfr2:#BCBCC7}
+html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.t{fill:#FBFBFC}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.l{fill:#E0E0E6}html[data-theme="dark"]:not([data-skin="greek"]) .fopts .cf.r{fill:#BFBFC9}
+html:not([data-skin="greek"]) .fopts .gi{fill:#17171B}html:not([data-skin="greek"]) .fopts .gl{stroke:#17171B}
+html .fopts{--rk:1.035}html[data-scr="game"]:not(#m) .stage .fopts>button:not(:has(.rtag))>svg{scale:var(--rk)}html .fopts svg{position:relative;filter:drop-shadow(0 7px 5px rgba(23,23,40,.34))}
+/* Lab: the whole key is a middle gray, so the white cube is what you see and nothing frames it. Greek: a tray of that shade in the key */
+html[data-scr="game"]:not([data-skin="greek"]) .stage.stage .fopts{--key-bg:linear-gradient(#A6A6B1,#8F8F9B);--key-edge:transparent;--k-hi:#DADAE2;--k-lip:rgba(23,23,40,.18);--k-side:#62626E;--k-foot:#4A4A55}
+html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage.stage .fopts{--key-bg:linear-gradient(#4B4B56,#3A3A44);--k-hi:#8E8E9A;--k-lip:transparent;--k-side:#1D1D22;--k-foot:#000}
+html:not([data-skin="greek"]) .stage .fopts>button::before{content:none}
+.fopts button{position:relative}
+.fopts button::before{content:"";position:absolute;inset:5px;border-radius:8px;background:linear-gradient(#8A8A96,#A0A0AB);box-shadow:inset 0 3px 4px rgba(23,23,40,.38),0 1px 0 #FFF}
+html[data-theme="dark"] .fopts button::before{background:linear-gradient(#141418,#1B1B20);box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.09)}
+html[data-skin="greek"] .fopts button::before{background:#DDE4EA;box-shadow:inset 0 3px 0 #C3CDD6}html[data-skin="greek"][data-theme="dark"] .fopts button::before{background:#1A2735;box-shadow:inset 0 3px 0 #0E1722}
+@media (max-width:699px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:clamp(96px,19.4dvh,176px);padding:4px;border:0}}
+@media (max-width:699px) and (min-height:621px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:18.6dvh}} /* the net is what you study: the room is its */
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.fopts button{height:90px;padding:4px}.fopts button::before{inset:4px}.stage>.fopts{overflow:clip;overflow-clip-margin:6px}html[data-scr="game"]:not(#m):not(#n):not(#o) .qbox .fnet{padding:6px 4px 4px}}
+@include themes/lab/screens/cut-mat.css

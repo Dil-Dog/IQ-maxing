@@ -31,8 +31,16 @@ const FX = {
     d.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;width:${s}px;height:${s}px;border-color:${color}`;
     document.body.appendChild(d);
     const an = d.animate([{ transform: "translate(-50%,-50%) scale(.55)", opacity: 0.95 }, { transform: `translate(-50%,-50%) scale(${size})`, opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.8,.2,1)" });
-    an.finished.then(() => d.remove(), () => d.remove());
+    an.finished.then(() => d.remove(), () => d.remove()); setTimeout(() => d.remove(), dur + 120); // also when the page stood still meanwhile and the animation never says it is over
   },
+  // the display's edge lights up green once: a right answer
+  lit(el) {
+    if (!el || !this.ok()) return; if (el._lit) el._lit.remove();
+    const d = el._lit = document.createElement("i"); d.className = "fxedge"; d.setAttribute("aria-hidden", "true"); el.appendChild(d);
+    const off = () => d.remove(); d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: 340 }).finished.then(off, off);
+  },
+  // the key you pressed turns green for a blink, in games where the next question is already up
+  yes(el, ms = 220) { if (!el) return; el.classList.add("gotit"); clearTimeout(el._yes); el._yes = setTimeout(() => el.classList.remove("gotit"), ms); },
   // cascade a keyframe set across elements by distance from an origin element
   wave(els, origin, step = 26, kf, o) {
     if (!this.ok() || !origin) return; const R = origin.getBoundingClientRect(), ox = R.left + R.width / 2, oy = R.top + R.height / 2;
@@ -48,9 +56,9 @@ const FX = {
     }
   },
   // slide an element in from where another element sits
-  flyFrom(el, fromEl, d = 380) {
+  flyFrom(el, fromEl, d = 380, o = 0.6) {
     if (!el || !fromEl || !this.ok()) return; const a = fromEl.getBoundingClientRect(), b = el.getBoundingClientRect();
-    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
+    this.a(el, [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`, opacity: o }, { transform: "none", opacity: 1 }], { duration: d, easing: "cubic-bezier(.3,1.25,.5,1)" });
   }
 };
 

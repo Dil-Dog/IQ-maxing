@@ -1,0 +1,41 @@
+/* ABOUT THIS FILE
+   Trials in the Lab look: one place in daylight. The painting's plaster is the ground of the whole card and goes on, cracks and all, down behind the words and the stair (assets/trials/wall.webp, made by
+   assets/trials/make/wall.py), so the words on it are dark. The stair throws its shadow on it, and stands on a block of the same stone (assets/trials/block.webp, the lower end of the stair's own picture,
+   make/stair.py), which is the foot of the card: the key and the reward lie on it, their words are light. Listed by trials.css.
+*/
+html:not([data-skin="greek"]) .trc{--wall-dim:0;--tile-ink:#1D1712;--tile-muted:#57493B;--ink:#1D1712;--block:url("data:image/webp;base64,{{base64 assets/trials/block.webp}}");
+background:linear-gradient(rgb(0 0 0/var(--wall-dim)),rgb(0 0 0/var(--wall-dim))),url("data:image/webp;base64,{{base64 assets/trials/wall.webp}}") 50% 0/100% auto no-repeat,#B29A7A;box-shadow:0 2px 0 #2A241E,0 6px 10px -2px rgba(0,0,0,.5)}
+html[data-theme="dark"]:not([data-skin="greek"]) .trc{--wall-dim:.2}html[data-theme="dark"]:not([data-skin="greek"]) .trc .gap img{filter:brightness(.8)}html[data-theme="dark"]:not([data-skin="greek"]) .tpath.summit .stair{filter:brightness(.86)}
+/* the picture ends in the bare plaster under it */
+html:not([data-skin="greek"]) .trc .gap{-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+html:not([data-skin="greek"]) .trc .tin{position:relative;margin-top:-28px;padding-top:0}
+html:not([data-skin="greek"]) .trc .tin>:not(.tpath){position:relative;z-index:3}
+/* the title is cut in the plaster: its lower edge catches the light */
+html:not([data-skin="greek"]) .trc h3{text-shadow:0 1px 0 rgba(255,250,236,.7)}
+html:not([data-skin="greek"]) .trc .need i{background:linear-gradient(90deg,var(--tile-ink) calc(var(--f)*100%),rgba(52,36,20,.2) 0)}
+/* the block, under everything after the stair: the stair's own stone laid in courses of one height (44px, so no joint shows right under the key), going down behind the key and the reward into the shade, so their words stay easy to read */
+html:not([data-skin="greek"]) .trc{--courses:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 276' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 47.5H361M0 93.5H361M0 139.5H361M0 185.5H361M0 231.5H361M0 277.5H361M51.5 0v46M133.5 0v46M215.5 0v46M297.5 0v46M93.5 46v46M179.5 46v46M263.5 46v46M331.5 46v46M39.5 92v46M121.5 92v46M207.5 92v46M291.5 92v46M85.5 138v46M171.5 138v46M251.5 138v46M323.5 138v46M47.5 184v46M137.5 184v46M217.5 184v46M301.5 184v46M97.5 230v46M181.5 230v46M269.5 230v46M337.5 230v46' stroke='%23FFF0D8' stroke-opacity='.1'/%3E%3Cpath d='M0 46H361M0 92H361M0 138H361M0 184H361M0 230H361M0 276H361M50 0v46M132 0v46M214 0v46M296 0v46M92 46v46M178 46v46M262 46v46M330 46v46M38 92v46M120 92v46M206 92v46M290 92v46M84 138v46M170 138v46M250 138v46M322 138v46M46 184v46M136 184v46M216 184v46M300 184v46M96 230v46M180 230v46M268 230v46M336 230v46' stroke='%230A0704' stroke-opacity='.36' stroke-width='2'/%3E%3C/svg%3E")}
+html:not([data-skin="greek"]) .trc .tpath.summit::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:600px;background:linear-gradient(rgba(60,48,36,.12),rgba(44,36,28,.55) 46px,rgba(34,28,22,.78) 120px,rgba(28,23,18,.88) 180px),var(--courses) 0 0/100% 264px,var(--block) 0 0/100% auto,#2B241D;filter:brightness(calc(1 - var(--wall-dim)))}
+html:not([data-skin="greek"]) .trc .tpath.summit~*,html:not([data-skin="greek"]) .trc .pv{--tile-ink:#FAF6EF;--tile-muted:#D9CFC2;--ink:#FAF6EF}
+html:not([data-skin="greek"]) .trc .tpath.summit+*{margin-top:16px}
+html:not([data-skin="greek"]) .trc .pv{z-index:3;border-top:0}
+html:not([data-skin="greek"]) .trc:not(:has(.summit)) .pv{background:linear-gradient(rgba(34,28,22,.92),rgba(34,28,22,.92)),var(--block) 0 0/100% auto}
+/* the first round of the next attempt: what to reach and the game's name begin under the headline's left edge (20px in), clear of the medals up the stair; an accent line runs down from them into the game's own thing, like a pin.
+   The thing stands whole on the accent step in place of a medal, clear of the card's edge */
+.fobj{display:none}html:not([data-skin="greek"]) .tpath.summit li.first .coin{visibility:hidden}
+html:not([data-skin="greek"]) .tpath.summit .fobj{--hero-acc:var(--acc);display:block;position:absolute;left:calc(50% - 13*var(--u));bottom:calc(-7*var(--u));translate:-50% 0;filter:drop-shadow(0 calc(2*var(--u)) calc(2*var(--u)) rgba(40,10,6,.45)) drop-shadow(0 -.6px 0 rgba(255,240,220,.5))}
+html:not([data-skin="greek"]) .tpath.summit .fobj .gart{width:calc(var(--tw)*var(--u));height:calc(var(--th)*var(--u))}
+html:not([data-skin="greek"]) .tpath.summit .fobj .gart::before{content:"";position:absolute;z-index:-1;left:calc(50% - 1px);bottom:calc(100% - 4*var(--u));width:2px;height:calc(max(0,138 - var(--th))*var(--u));background:var(--acc)}
+html:not([data-skin="greek"]) .tpath.summit li.first small{left:calc(20px - 41.3*var(--u));bottom:calc(100% + 90*var(--u));width:max-content;white-space:nowrap;font:900 17px/20px var(--f-wide);font-variation-settings:"wdth" 110;letter-spacing:-.01em;text-transform:uppercase;color:#1D1712}
+html[data-skin="greek"] .tpath.summit li.first small{width:min-content;white-space:normal}
+html:root .tpath li.first small i{display:block;white-space:nowrap;font:400 13px/18px var(--f-body,inherit);letter-spacing:0;text-transform:none}
+html[data-skin="greek"] .tpath .aim{display:none!important}
+@media (min-height:800px) and (max-width:999px){html:not([data-skin="greek"]) .trc .gap.closed img{top:-12px}}
+/* the meter between the fingers stands at the fingertips, however low the picture is cut (a margin in % counts the picture's width) */
+html:not([data-skin="greek"]) .trc .gap .gm{top:0;margin-top:calc(11.5% + var(--hands,0px))}
+/* a short phone: smaller hands, a little higher, so the title stands clear of the lower fingers */
+@media (max-height:700px){html:not([data-skin="greek"]) .trc .gap.gap{--hands:-16px;width:140%;margin-left:-11%}html:not([data-skin="greek"]) .trc .gap.gap img{top:var(--hands)}html:not([data-skin="greek"]) .trc .tin{margin-top:-5px}html:not([data-skin="greek"]) .trc .tsay+.tpath.summit.summit{margin-top:calc(min(100vw - 32px,640px)*-.25)}}
+/* the lowest: the foot of the stair is cut off, so the key stands clear of the home key */
+@media (max-height:620px){html:not([data-skin="greek"]) .trc .gap.gap{--hands:-24px;width:134%;margin-left:-5%}html:not([data-skin="greek"]) .trc .tpath.summit.summit{margin-bottom:-20px}html:not([data-skin="greek"]) .trc .tpath.summit::after{inset:calc(100% - 20px) 0 auto}}
+@media (max-width:365px){html:root .trc.open .tsay:has(+.tpath){font-size:12.5px;letter-spacing:-.01em}}
+@media (max-width:385px){html:not([data-skin="greek"]) .tpath.summit li.first small{font-size:16px;font-variation-settings:"wdth" 100}}

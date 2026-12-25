@@ -1,0 +1,41 @@
+/* ABOUT THIS FILE
+   The live line (pages/games/live-line.js): time and score in the wide capitals, 22px, right under the game's name in every game, with
+   the key that changes the size or difficulty at its right end (mode-key.css).
+   Units are 15px. At most two values, and the mode key. Both looks, phones only. Listed by play.css.
+*/
+.gmeta u{text-decoration:none!important}.status .rdr{margin-left:12px;white-space:nowrap}.status .rdr:empty{display:none}.status .rdr.rdu{margin-left:4px}
+.status b~:is(.cq,.rdk,.cqn){margin-left:12px}
+@media (max-width:699px){
+/* ---- one place: 56px under the top of the header, in every game ---- */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n) .gwrap:not(:has(.ccs,.cc)) .gmeta.gmeta{position:absolute;left:auto;right:var(--mkw,0px);top:56px;height:24px;margin:0;z-index:1;pointer-events:none}
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .gbar{margin-bottom:10px}
+/* ---- the line ---- */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):has(b){display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:24px 0;box-sizing:border-box;height:36px;overflow:hidden;padding-right:var(--rdx,0px)!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status:not(.gsay):not(:has(b)){font-size:15px!important;font-weight:600!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) .rdn,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{font-family:var(--f-wide)!important;font-variation-settings:"wdth" 118;font-weight:900!important;font-size:22px!important;line-height:24px!important;letter-spacing:-.025em!important;font-variant-numeric:tabular-nums}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{min-width:58px!important;margin-right:16px!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) b{display:block;font-size:15px!important;font-weight:600;white-space:pre}
+.status>.cq:has(b) b{display:inline!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status .rdn{margin-right:1px}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) .rdr{font-size:15px!important;font-weight:600;color:var(--muted)}
+/* Pairs: how many you have found is as much a number as Trail's cells */
+html[data-scr="game"] .stage:has(>.pairs)>.status .rdr strong{font-weight:900;color:#FFF}
+/* Greek: its figures are narrower, so the clock keeps less room, and its small letters are a size up */
+html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{min-width:47px!important}
+html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) :is(.stage>.status:not(.gsay) .rdr,.stage>.status:not(.gsay) b){font-size:16px!important}
+/* Mate Finder: your rating is its live number, and what this round did to it */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .gmeta:has(.chip+.chip){left:0;justify-content:flex-start;gap:0 16px;align-items:baseline;overflow:hidden}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip:first-child b{order:-1;font-family:var(--f-wide)!important;font-variation-settings:"wdth" 118;font-weight:900!important;font-size:22px!important;letter-spacing:-.025em}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip{display:flex;gap:5px;margin-top:-2px;align-items:baseline;font-size:15px!important;font-weight:600!important;color:var(--ink);text-transform:lowercase!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap .gmeta:has(.chip+.chip) .chip+.chip{display:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .gwrap .gmeta:has(.chip+.chip) .chip.mtbest{display:block;margin-left:auto;font-size:13px!important;font-weight:500!important;color:var(--muted);text-transform:none!important}
+/* your best: there all the time. Left of a mode key it is a size smaller, as long as there is room (LiveLine.room()): bst1 = without its unit, bst0 = not at all */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .gwrap .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:15px!important;font-weight:500!important}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .gwrap:is(.bst1,.bst2) .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:13px!important;font-variant-numeric:tabular-nums}
+/* your number is higher than your best (race-bar.js) */
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child:is(*,.chip) :is(b,u),html[data-scr="game"]:is(*,#z#z#z#z#z#z#z) .gwrap.bstpast .gmeta .chip:only-child{color:var(--good)!important;font-weight:700!important}
+.bst1 .gmeta u,.bst0 .gmeta .chip:only-child{display:none!important}
+.status .rdk{display:none}.status .cqn{font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+}
+@media (min-width:700px){.gmeta .mtbest{display:none!important}}
+@include themes/lab/screens/race-bar.css

@@ -1,0 +1,74 @@
+/* ABOUT THIS FILE
+   The bold look: the six medallions of a trial (pages/trials/path.js), on the Trials page and on the card after a trial round.
+   Blank: dark metal with a bright inlaid picture. Cleared: bright metal, the picture cut dark into it. Both looks use it; Greek strikes them in gold. Listed by trials.css.
+*/
+html:root .tpath{--acc:var(--red);--coin:linear-gradient(#4C4C56,#2C2C33);--rim:#8E8E9A;--low:#1B1B20;--cut:#FFF;--mark:var(--red-hi,var(--red));--lit:rgba(0,0,0,.75);--up:-1px;list-style:none;margin:4px 0;padding:0;}
+html:root .tpath .coin{position:relative;z-index:1;display:grid;place-items:center;border-radius:50%;background:var(--coin);color:var(--cut);--red:var(--mark);--panel:transparent;box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 3.500px var(--low),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
+html:root .tpath .coin svg{color:inherit;filter:drop-shadow(0 var(--up) 0 var(--lit))}
+html:root .tpath li.ok .coin{--coin:linear-gradient(#FFF,#C9C9D1);--rim:#FFF;--low:#A4A4AF;--cut:#17171B;--lit:rgba(255,255,255,.9);--up:1px;--red:var(--acc);box-shadow:inset 0 0 0 1.5px var(--rim),inset 0 0 0 2.500px var(--low),0 2px 0 #77777F,0 4px 6px -1px rgba(0,0,0,.5)}
+html:root .tpath li.no .coin{color:#FF8A8D;--rim:#FF7478}
+html:root .tpath li.now .coin{--rim:var(--acc);color:#fff;--lit:rgba(0,0,0,.6);box-shadow:inset 0 0 0 3px var(--acc),0 2px 0 #000,0 4px 6px -1px rgba(0,0,0,.5)}
+/* on the way to a stop's first ten rounds: the rim fills */
+html:root .tpath li.part .coin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#F4F4F6 calc(var(--f)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.500px))}
+/* the stair is one drawing (stairSvg() in pages/trials/path.js) that fills the list; the medallions stand on it. All in --u, one unit of that drawing:
+   the first step begins at 22, a step is 56 wide and rises 26, its tread runs 13 to the left and 24 up. */
+html:root .tpath{container-type:inline-size;position:relative;display:block;aspect-ratio:380/232;--fr2:var(--tile);--hero-acc:var(--acc)}
+html:root .tpath.summit{aspect-ratio:520/346;margin:0 -20px}
+html:root .tpath li{--u:calc(100cqw/380);--c:44;position:absolute;left:calc((22 + var(--i)*56 + 21 - var(--c)/2)*var(--u));bottom:calc((40 + var(--i)*26 + 9)*var(--u));display:block;z-index:1}
+html:root .tpath.summit li{--u:calc(100cqw/520);--c:48}/* Lab: the picture stands smaller against the right edge, the first step begins 20 further in (INSET in stair-art.js) */
+html:not([data-skin="greek"]) .tpath.summit li{--c:45;--u:calc(100cqw/540.8);left:calc((42.8 + var(--i)*56 + 21 - var(--c)/2)*var(--u));bottom:calc((40 + var(--i)*26 + 13.7)*var(--u))}
+html:root .tpath .coin{width:calc(var(--c)*var(--u));height:calc(var(--c)*var(--u))}
+html:root .tpath .coin svg{width:60%;height:60%}
+/* a coin throws a small shadow on its tread */
+html:root .tpath .coin::before{content:"";position:absolute;z-index:-1;left:12%;right:8%;bottom:-9%;height:18%;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(1.500px)}
+/* names: only the stop you are at, over its medallion and ending with it, so it runs back over the lower steps and touches nothing */
+html:root .tpath small{position:absolute;right:0;bottom:calc(100% + 6px);width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:root .tpath li:is(.first,.now,.no) small{width:auto;height:auto;overflow:visible;clip-path:none;font:700 15px/18px var(--f-body,inherit);letter-spacing:0;color:#fff}
+/* the first step's name stands over its medal, where the picture is dark */
+html:root .tpath li.first small{right:auto;left:0;bottom:calc(100% + 11px)}
+/* the steps, drawn in their own light; their fronts sink into the plate */
+html:root .tpath li.stl{inset:0;z-index:0}
+html:root .stair{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+html:root .stair{overflow:hidden}html:root .stair .g0{stop-color:var(--fr2);stop-opacity:0}html:root .stair .g1{stop-color:var(--fr2);stop-opacity:.92}
+/* the reward on the landing, in the warm light that falls from the painting */
+html:root .tpath.summit li.land{left:auto;right:calc(-6*var(--u));bottom:calc(216*var(--u));z-index:2}
+/* Lab: the picture has the medals, cut from the stair's own stone (assets/trials/stair.webp), so a blank stop adds only its picture, carved: dark, with light on its lower edge.
+   A cleared, missed or next one is laid over it. Only the medal an open trial starts at, and its step, are lit in the accent */
+html:root .stfa{flood-color:var(--acc)}html:root .stfl{fill:none;stroke:color-mix(in srgb,var(--acc) 78%,#fff);stroke-width:1.6;stroke-linecap:round}html:not([data-skin="greek"]) .stair .g1{stop-opacity:1}
+html:not([data-skin="greek"]) .tpath.summit .coin{background:none;box-shadow:none;--cut:#33261C;--mark:#33261C}html:not([data-skin="greek"]) .tpath.summit .coin::before{display:none}
+html:not([data-skin="greek"]) .tpath.summit .coin svg{filter:drop-shadow(0 .9px 0 rgba(255,240,216,.75))}
+/* a medal still waiting: a dark rim and a dark picture, so the six skills to come are read at a glance on stone of the same color */
+html:not([data-skin="greek"]) .tpath.summit li:not(.first,.ok,.no,.now) .coin{--cut:#1D120A;--mark:#1D120A;background:radial-gradient(closest-side,rgba(255,238,208,.3) 78%,transparent 79%,transparent 81%,#2E1C0D 84% 94%,transparent 97%)}
+html:not([data-skin="greek"]) .tpath.summit li.first .coin{--cut:#fff;--mark:#fff}html:not([data-skin="greek"]) .tpath.summit li.first .coin svg{filter:drop-shadow(0 1px 0 rgba(60,8,6,.55))}
+html:not([data-skin="greek"]) .tpath.summit li:is(.no,.now) .coin{--coin:linear-gradient(#4C423B,#2C2521);--cut:#fff;--mark:#fff}html:not([data-skin="greek"]) .tpath.summit li.no .coin{--mark:#FF8A8D}html:not([data-skin="greek"]) .tpath.summit li:is(.no,.now) .coin svg{filter:none}
+html:not([data-skin="greek"]) .tpath.summit li:is(.ok,.no,.now) .coin{background:var(--coin)}html:not([data-skin="greek"]) .tpath.summit li.ok .coin{--coin:conic-gradient(from 20deg,#FFF9F0,#C9BFB3 14%,#EFE7DC 30%,#B9AFA4 48%,#F1E9DE 64%,#C4BAAE 80%,#FFF9F0);--cut:#17171B;box-shadow:inset 0 0 0 1.5px #FFF7EA,inset 0 0 0 3px #A3988B}
+html:not([data-skin="greek"]) .tpath.summit li.ok .coin svg{filter:drop-shadow(0 .8px 0 rgba(255,250,240,.9))}
+html:root .tprize{position:relative;display:block;width:calc(180*var(--u));height:calc(151*var(--u));cursor:pointer}html:root .tprize .hart{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible}
+html:root .tprize::before{content:"";position:absolute;left:-14%;right:-8%;bottom:0;height:150%;background:linear-gradient(transparent,rgba(255,205,150,.14) 40%,rgba(255,205,150,.34));clip-path:polygon(30% 0,62% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(90deg,transparent,#000 34% 66%,transparent);mask:linear-gradient(90deg,transparent,#000 34% 66%,transparent);pointer-events:none}
+/* Lab: the light is the wall's own (trial-wall.css), from the fingertips */
+html:not([data-skin="greek"]) .tprize::before{display:none}
+/* the words beside the reward end before it, and the stair moves up under them */
+html:root .trc:has(.summit) .tin{overflow:visible}
+html:root .trc .tsay:has(+.tpath){max-width:calc(66% - 4px);min-height:88px;position:relative;z-index:3}
+/* an open trial says it in two short lines, clear of the temple, so the stair moves up and the next trial shows whole over the tab bar */
+html:root .trc.open .tsay:has(+.tpath){min-height:60px;line-height:1.4;white-space:nowrap}
+html:root .trc .tsay+.tpath.summit{margin-top:calc(min(100vw - 32px,640px)*-.235)}
+html[data-skin]:not(#x) .tpath{--fr2:var(--tile)}
+/* the last attempt, in one line */
+html:root .trc .ltry{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;line-height:20px;color:var(--tile-muted)}
+html:root .trc .ltry .pips{flex:1;margin:0}
+html:root .trc .ltry .pips i{flex:1;width:auto;height:4px;background:rgba(255,255,255,.18)}
+html:root .trc .ltry .pips i.ok{background:var(--tile-ink)}
+html:root .trc .ltry b{color:var(--tile-ink);font-weight:700}
+/* the card after a trial round is light, so its path lies on a dark strip */
+html:root .tsheet .tpath{margin:4px 0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--tile);--tile-ink:#F4F4F6}
+/* Greek: a cleared stop is gold */
+html[data-skin]:not(#x) .tpath{--coin:linear-gradient(#5E7082,#3E4C5A);--rim:#A3B1BF;--low:#2B3642;--cut:#FFF;--mark:#8BE06C}
+html[data-skin]:not(#x) .tpath li.ok .coin{--coin:linear-gradient(#F3D27A,#C8921C);--rim:#FBE7AE;--low:#94680F;--cut:#3A2A05;--red:#3A2A05;--lit:rgba(255,240,200,.8)}
+html[data-skin]:not(#x) .trc .pv{height:73px;padding-bottom:5px}html[data-skin]:not(#x) .trc .pv:not(.tn):has(.tp){height:97px!important}
+html[data-skin]:not(#x):not(#y) .trghost{background:var(--c-edge);color:#D5DEE6;box-shadow:none!important}
+html[data-skin]:not(#x) .trghost b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal}
+/* a very short phone: Start stays clear of the home key */
+@media (max-height:620px){html:not([data-skin="greek"]) .trc .gap{aspect-ratio:670/112}html:root .trc .tin{gap:10px}html:root .trc .tsay{font-size:13px}html:root .trc .tsay:has(+.tpath){min-height:60px;line-height:1.3!important}html:root .trc .tsay+.tpath .tprize{scale:.74;transform-origin:50% 100%}}
+/* before it opens the stair stands under the three lines, the reward beside the last */
+html:root .trc .need+.tpath.summit{margin-top:-26px}html:root .trc .need:has(+.tpath.summit) li:last-child{padding-right:112px}

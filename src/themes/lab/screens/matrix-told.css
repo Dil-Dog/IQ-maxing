@@ -1,0 +1,33 @@
+/* ABOUT THIS FILE
+   Matrix, the three tracks under the rows (pages/games/matrix-rule.js). At rest each is a thin groove in the gutter. After an answer the light runs along them, with a tag
+   under each tile. The first two rows are the proof: steel. The last row is the answer: when you found it, its bed is solid green and its tags are white on it; when the
+   game shows it, they are outlined. Both looks. Listed by matrix-look.css.
+   A tag lies free in its gutter, as far from the edge of its own row as from the row below: it touches no tile.
+   --tg: the gutter. --wh: how high a tag is, its rim included. --wi: one sign in it. --wx: the gap between two tiles.
+*/
+html{--tg:48px}
+.mxtrack{--wh:39px;--wi:37px;--wx:9px;--wt:6.5px;--wc:#3A3A42;--ws:#C3C3CC;--wg:#1FAA69;--wk:#11804B;position:absolute;left:0;right:0;bottom:calc(-1*var(--tg));height:var(--tg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--wx);align-items:start;justify-items:center;pointer-events:none}
+.mxtrack>i{position:absolute;left:0;right:0;top:calc(var(--wt) + var(--wh)/2 - 1px);height:2px;border-radius:1px;background:rgba(255,255,255,.12)}
+.mxtrack.lit{z-index:5}
+.mxtrack.lit>i{left:16.6%;right:16.6%;background:var(--wl,rgba(255,255,255,.42));transform-origin:0 50%}
+.mxtrack>b{position:relative;top:var(--wt);display:flex;align-items:center;justify-content:center;gap:3px;min-width:72px;height:var(--wh);box-sizing:border-box;padding:0 5px;border-radius:9px;background:var(--wc);color:var(--ink-w);box-shadow:inset 0 0 0 2px var(--ws)}
+.mxtrack.three{--wi:32px}.mxtrack.four{--wi:24px}.mxtrack:is(.three,.four)>b{gap:2px;padding:0 4px}
+.mxtrack svg{display:block;width:var(--wi);height:var(--wi);overflow:visible}
+.mxtrack text{font:900 24px var(--f-wide);font-variation-settings:"wdth" 104;fill:currentColor}
+html[data-skin="greek"] .mxtrack{--wt:7px;--wh:38px;--wc:#33404E;--ws:#D9CFBA;--wg:#58B846;--wk:#1D4E14}html[data-theme="dark"]:not([data-skin="greek"]) .mxtrack{--wc:#3A3A42}
+/* the last row */
+.mx.told>.mxtrack:nth-child(12){--ws:var(--wg)}.mx.told:not(.rvl)>.mxtrack:nth-child(12){--wc:#FFF;--ws:#FFF;--ink-w:#0B5A33}.mxtrack{--ink-w:#FFF}.mx.told:not(.rvl)>.mxtrack:nth-child(12) rect{stroke:var(--ink-w)}
+.mxbed{position:absolute;z-index:-1;grid-area:3/1/4/4;inset:-2px -9px calc(-1*var(--tg) - 4px);border-radius:12px;background:linear-gradient(var(--awon2),var(--awon) 14%);opacity:0}.mx.told:not(.rvl)>.mxbed{opacity:1}
+html .stage .mxbox>.mx{position:relative;isolation:isolate}
+.stage>.mxbox.qbox:has(.mxno){z-index:2}
+/* the plates "Answer" and "Wrong count" are read in a second: larger than on other keys */
+@media (min-height:741px){html .stage:has(>.mxbox)>.opts{--ak-pl:27px}html .stage:has(>.mxbox)>.opts .rtag.rtag{font-size:15px;letter-spacing:-.01em}}
+/* what was wrong, with its cross before it, in one line as on the other picture keys: the plate is no higher than "Answer", so the picture of the tile keeps its size */
+html .stage:has(>.mxbox)>.opts .rtag.rtag.mxbad{font-size:clamp(13px,3.6vw,14px);letter-spacing:-.02em;white-space:nowrap}html .stage .opts>button>.rtag.mxbad>svg{width:10px;height:10px;margin-right:4px}
+@media (min-height:621px) and (max-height:740px){html .stage:has(>.mxbox)>.opts>button:has(>.rtag){--rk:.86}}
+/* the wrong tile, on its way to a place it does not fit */
+html[data-scr="game"] .stage .mxbox>.mx .tile.mxno{position:absolute;inset:0;grid-area:3/3/4/4;z-index:6;animation:none!important;box-shadow:0 0 0 4px var(--ak-no),0 9px 10px rgba(0,0,0,.45)!important}
+@media (max-height:740px),(min-width:700px){html{--tg:36px}.mxtrack{--wh:28px;--wi:26px;--wt:5.5px}.mxtrack.three{--wi:26px}.mxtrack.four{--wi:21px}.mxtrack>b{border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--ws)}}
+@media (max-height:740px),(min-width:700px){html[data-skin="greek"] .mxtrack{--wt:6px;--wh:27px}}
+@media (max-height:620px){html[data-skin="greek"] .mxtrack{--wt:6px;--wh:18px}html{--tg:26px}.mxtrack.mxtrack{--wx:5px;--wh:19px;--wi:17px;--wt:5px}.mxtrack>b{border-radius:6px;min-width:36px}}
+@include themes/lab/screens/matrix-case.css

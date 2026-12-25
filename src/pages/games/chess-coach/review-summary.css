@@ -1,0 +1,89 @@
+/* ABOUT THIS FILE
+   Chess Coach review, the summary of a finished game: result, accuracy, game rating, the coach's story, who was better, the moves
+   that changed the game, lessons, and every move counted. Listed by review.css.
+*/
+.cc-sum{gap:24px}
+.cc-sum h3{margin:0;font:900 30px/1 var(--f-wide);font-variation-settings:"wdth" 122;letter-spacing:-.02em;text-transform:uppercase}
+.cc-rev h4{margin:0;font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 122;letter-spacing:-.01em;text-transform:uppercase}
+.rvtop{display:grid;gap:8px;padding-top:8px}
+.rvtop p{margin:0;font-size:15px;line-height:1.35;color:var(--muted)}
+/* you on the left, the bot on the right, what is counted between them */
+.rvscore{display:grid;gap:16px}
+.rvscore .dials,.rvscore .ccgr{display:grid;grid-template-columns:1fr 88px 1fr;align-items:center;text-align:center}
+.rvscore .dials>span,.rvscore .ccgr>span{font-size:13px;color:var(--muted)}
+.rvscore .dials>span{padding-bottom:28px}
+.ccdial{display:grid;justify-items:center;gap:8px}
+.ccdial>span{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.ccdial svg{position:absolute;inset:0;width:100%;height:100%}
+.ccdial circle{fill:none;stroke-width:7}
+.ccdial .trk{stroke:var(--heat0)}
+.ccdial .arc{stroke:var(--muted);animation:ccarc .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+.ccdial.me .arc{stroke:var(--red)}
+@keyframes ccarc{from{stroke-dasharray:0 264}}
+.ccdial b{font:900 38px/1 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.03em;font-feature-settings:"tnum"}
+.ccdial em{font:600 15px/20px var(--f-body);font-style:normal}
+.ccgr0{margin:0;font-size:15px;line-height:20px;text-align:center;color:var(--muted)}
+.ccgr>div{display:grid;gap:4px;justify-items:center}
+.ccgr>span{align-self:start;line-height:24px}
+.ccgr b{font:900 22px/24px var(--f-wide);font-variation-settings:"wdth" 118;letter-spacing:-.02em;font-feature-settings:"tnum"}
+.ccgr small{font-size:13px;line-height:16px;color:var(--muted)}
+/* the coach's story */
+.cc-sum .coachcard{border:0;padding:16px;display:block}
+.cc-sum .coachcard .ccoach-av{float:left;width:44px;height:44px;border-radius:var(--r-in)!important;margin:0 12px 4px 0}
+.cc-sum .coachcard>div{display:flow-root;padding-right:0}
+.cc-sum .coachcard p{margin:0;font-size:15px;line-height:1.45;text-wrap:wrap}
+.cc-sum .coachcard>div>p:first-child::before{content:"";float:right;width:40px;height:20px}
+.cc-sum .coachcard p.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.cc-sum .coachcard p.cut~p{display:none}
+.rvmore{all:unset;cursor:pointer;display:block;position:relative;margin-top:8px;font-weight:600;font-size:15px;line-height:20px;text-decoration:underline;text-underline-offset:3px}
+.rvmore::before{content:"";position:absolute;inset:-12px -16px}
+/* who was better: the line in the middle is even, above it is you */
+.rvwho{display:grid;gap:8px}
+.rvev{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rvev b{font-weight:600;font-size:15px;line-height:20px}
+.rvev small{white-space:nowrap;font-size:13px;color:var(--muted)}
+.rvev>i{display:none}
+.cc-sum .rvev b{font:900 15px/1.2 var(--f-wide);font-variation-settings:"wdth" 122;letter-spacing:-.01em;text-transform:uppercase}
+.ccgraph .plot{position:relative}
+/* whose side is whose */
+.ccgraph .side{position:absolute;left:8px;top:5px;font:600 13px/14px var(--f-body);color:var(--muted);pointer-events:none}.ccgraph .side.them{top:auto;bottom:5px}
+.ccgraph svg{display:block;width:100%;height:88px;border-radius:var(--r-in);background:var(--heat0);cursor:pointer}
+.ccgraph .up{fill:var(--ink)}.ccgraph .dn{fill:color-mix(in srgb,var(--muted) 62%,var(--heat0))}
+.ccgraph .mid{stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke}
+.ccgraph .at{stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
+.ccgraph .plot>i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--panel);pointer-events:none}
+.ccgraph .plot>i.now{background:var(--red);width:12px;height:12px;margin:-6px 0 0 -6px}
+.ccgraph .ax{position:relative;height:16px;margin-top:4px;font:500 13px/16px var(--f-body);color:var(--muted)}
+.ccgraph .ax span{position:absolute;top:0;transform:translateX(-50%)}
+.ccgraph .ax span:first-child{transform:none}.ccgraph .ax span.end{transform:translateX(-100%)}
+/* lists you can tap: one white card, a thin line between rows */
+.rvsec{display:grid;gap:12px}
+.cckeys,.cclesl{background:var(--panel);border-radius:var(--r);padding:0 16px}
+.cckey{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) 16px;gap:4px 12px;align-items:center;padding:14px 0;-webkit-tap-highlight-color:transparent}
+.cckey+.cckey,.rvlr+.rvlr{border-top:1px solid var(--line)!important}
+.cckey .ccm{grid-row:1/3;align-self:start}
+.cckey b{font:700 15px/20px var(--f-body);grid-column:2}
+.cckey b .kw{font:500 13px var(--f-body);font-style:normal;color:var(--muted);margin-left:8px}
+.cckey>span:not(.ccm){font-size:13px;line-height:1.4;color:var(--muted);grid-column:2}
+.cckey i{grid-row:1/3;grid-column:3;display:flex}
+.cckey .arw{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cc-sum .cclesl{display:grid;grid-template-columns:minmax(0,1fr)}
+.rvlr{all:unset;width:100%;box-sizing:border-box;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font:600 15px/1.3 var(--f-body)}
+.rvlr::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 4px 0 12px;flex:none}
+:is(.cckey,.rvlr):focus-visible{outline:2px solid var(--red)!important;outline-offset:2px;border-radius:var(--r-in)}
+/* every move counted: you only read this, so no card */
+.ccrow{display:grid;grid-template-columns:24px 1fr 128px 1fr 24px;gap:12px;align-items:center;min-height:36px;border-top:1px solid var(--line);font-size:15px}
+.ccrow.hd{border:0;min-height:20px;font-size:13px;color:var(--muted)}
+.ccrow.hd span:first-child{white-space:nowrap}.ccrow.hd span:last-child{justify-self:end;white-space:nowrap}
+.ccrow.zero{display:none}
+.ccrow .cnt{font-weight:700;font-variant-numeric:tabular-nums}.ccrow .cnt:last-child{text-align:right}
+.ccrow .lb{display:flex;align-items:center;gap:8px}.ccrow .lb em{font-style:normal}
+.ccrow .bar{height:6px;display:flex}.ccrow .bar.l{justify-content:flex-end}
+.ccrow .bar b{display:block;height:100%;border-radius:3px;background:var(--muted)}.ccrow .bar.l b{background:var(--ink)}
+.ccopen{margin:0;font-size:15px;color:var(--muted)}.ccopen b{color:var(--ink);font-weight:600}
+/* what to do now stays in reach while you read */
+.ccsumgo{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin:0 -16px;padding:12px 16px max(16px,env(safe-area-inset-bottom,0px));background:var(--bg)}
+.ccsumgo .rvk{min-height:56px}
+@media (max-width:359px){.ccrow{gap:8px;grid-template-columns:20px 1fr 120px 1fr 20px}.ccdial>span{width:96px;height:96px}.ccsumgo .rvk.go{font-size:15px;padding:0 8px}}
+@media (min-width:700px){.ccsumgo{margin:0;padding-inline:0}}
+@media (prefers-reduced-motion:reduce){.ccdial .arc,.ccbadge{animation:none}}

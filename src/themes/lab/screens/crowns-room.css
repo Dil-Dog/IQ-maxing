@@ -1,0 +1,25 @@
+/* ABOUT THIS FILE
+   Crowns on a phone: the board comes first. One line of words with Clear, the four rules (crowns-rules.css), and the height that is saved goes into the board,
+   whose cells are square where there is room; the regions wear one set of deep enamel colors. Both looks. Listed by board-fill.css, whose rules it finishes.
+*/
+/* --rd0 to 7: the same eight, a shade deeper, for the solved board. Eight enamels of one family: all of middle lightness (48 to 66 of 100; purple and pink at 51, as teal and orange), so no region is brighter than the board or than a crown; the hues and the small steps in lightness were
+   picked so that every two of them differ also for a color-blind player */
+html:root:root[data-scr="game"] :is(.crowns,.lgrail,.mex){--rg0:#C95D1B;--rg1:#D3962B;--rg2:#7B9A27;--rg3:#197F6D;--rg4:#50A3B8;--rg5:#2F75D8;--rg6:#9B5FC4;--rg7:#CF4A7A;--rd0:#B03D0D;--rd1:#CB7F1E;--rd2:#628618;--rd3:#0C5A48;--rd4:#3D93AB;--rd5:#1551BF;--rd6:#8146AC;--rd7:#B63060}
+html:root:root[data-scr="game"][data-theme="dark"] :is(.crowns,.lgrail,.mex){--rg0:#A84D14;--rg1:#B5832B;--rg2:#678222;--rg3:#146E5E;--rg4:#4B90A2;--rg5:#2765BD;--rg6:#8451A8;--rg7:#AF3F68;--rd0:#87300A;--rd1:#A8701F;--rd2:#4B6613;--rd3:#08473A;--rd4:#3A7F93;--rd5:#114097;--rd6:#693A8D;--rd7:#8E2449}
+@media (max-width:699px) and (min-height:780px){
+/* the words over the case, the strip of rules and the tray: board-scene.css */
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.09)}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns>.slabs{height:100%}
+}
+@media (max-width:699px) and (max-height:779px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns.crowns.crowns{flex:1000 1 0;min-height:0;height:auto;aspect-ratio:auto;grid-auto-rows:minmax(0,1fr);max-height:calc(var(--bw)*1.14)}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>.crowns)>.lgline.lgline{flex:none}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage>.crowns~.lgrail.lgrail.lgrail{flex:1 1 60px}
+}
+/* the words over the rules, as on a tall phone */
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns)>.lgline .cin.cin.cin{display:grid;grid-template:auto auto/minmax(0,1fr);gap:2px;width:100%;padding:6px 0 0}
+html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns)>.lgline .cin.cin.cin>b.b.b,html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns)>.lgline .cin.cin.cin>b{grid-area:1/1;display:block;padding-left:6px;text-align:left;justify-self:start;white-space:nowrap;font-size:22px;line-height:26px;color:#F4F4F6}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns)>.lgline.bad .cin.cin.cin>b{font-size:19px;font-variation-settings:"wdth" 102;letter-spacing:-.015em;color:#FF8E92}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns)>.lgline.good .cin.cin.cin>b{color:#4AD494}html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage:has(>.crowns.crmany)>.lgline.bad .cin.cin.cin>b{font-size:17px}
+}
+@include themes/lab/screens/crowns-rules.css
+@media (max-width:699px) and (min-height:621px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .rules.rules.rules{grid-area:2/1}}
+@include themes/lab/screens/crowns-shelf.css

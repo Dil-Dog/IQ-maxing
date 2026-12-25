@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Added to the real Today screen, 252 wide, before the source pictures of pictures.py are taken (three of today's six played, noon): the same things a little closer together,
+   so the days played, the planet or the temple and the whole Up next tile fit in 252 x 336. Never part of the app.
+*/
+#tabbar,.brx,.hdate{display:none!important}
+html body .h2x .h2sub span{display:none!important}
+html body .h2x .picks.picks{display:block!important;height:auto!important}
+html body .h2x .picks .pk:not(.nx){display:none!important}
+html body .h2x .picks .pk.nx.nx{height:138px!important;width:100%!important;min-height:0!important;position:relative!important;overflow:hidden!important}
+html body .h2x .picks .pk.nx.nx .pst,html body .h2x .picks .pk.nx.nx::after{display:none!important}
+html:root body .h2x.h2x .picks .pk.nx svg.hart.hart{position:absolute!important;left:auto!important;width:176px!important;height:152px!important;right:-24px!important;top:-10px!important;margin:0!important;translate:none!important;scale:1!important;transform:none!important}
+/* Lab */
+html:not([data-skin="greek"]) .h2inst .bigst b{font-size:66px!important}
+html:not([data-skin="greek"]) body .h2x .h2inst .rg.rg{--sz:190px!important;width:190px!important;height:190px!important;right:-63px!important;top:57%!important}
+html:not([data-skin="greek"]) body .h2x .picks .pk.nx b{position:absolute!important;left:16px!important;bottom:16px!important;width:120px!important;white-space:normal!important;font-size:24px!important;line-height:.95!important;font-variation-settings:"wdth" 118!important}
+/* Greek */
+html[data-skin="greek"]:not(#x):not(#y):not(#z) body .h2x.h2x .h2inst.h2inst{height:98px!important;min-height:0!important;background-size:auto,125% auto!important;background-position:0 0,0 92%!important}
+html[data-skin="greek"] body .h2x .pcat i{display:none!important}
+html[data-skin="greek"] body .h2x .picks .pk.nx.nx{height:106px!important}
+html[data-skin="greek"] body .h2x .picks .pk.nx b{font-size:19px!important}
+html[data-skin="greek"] body .h2x.h2x .picks .pk.nx svg.hart.hart{width:100px!important;height:80px!important;right:2px!important;top:1px!important}

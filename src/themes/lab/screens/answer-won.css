@@ -1,0 +1,15 @@
+/* ABOUT THIS FILE
+   Right in Cube Fold, and the thing itself shows it: the whole mat turns green (the cube has landed), its grid only a shimmer;
+   the cube itself stays white, or its red signs could not be read. Only for what you earned; an answer the game shows you leaves it as it was. The greens --awon also color Matrix's last row (matrix-told.css).
+   Both looks. Set by cube-fold.js (.fngot). Listed by answer-keys.css.
+*/
+html{--awon:#0F7A47;--awon2:#0A5230}html[data-theme="dark"]{--awon:#138350}html[data-skin="greek"]{--awon:#2F7A22;--awon2:#1D4E14}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet.fngot{--ml:rgba(70,224,146,.05);--ml5:rgba(110,240,175,.22)}
+html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet.fngot::before{--ml5:#4FE09A;outline-width:2px;outline-color:#4FE09A;box-shadow:inset 0 1.5px 0 #A6E8C6,0 12px 0 #11804B,0 13px 0 #063A21,0 26px 14px -4px rgba(23,23,40,.36)!important}
+html:is([data-theme],:root):not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet.fngot::before{background:var(--mat),radial-gradient(70% 90% at 50% 40%,#1D9A5E,var(--awon))!important}
+/* Greek: a green line laid into the marble round the cube */
+html[data-skin="greek"][data-scr="game"] .qbox .fnet.fngot{position:relative}
+html[data-skin="greek"][data-scr="game"] .qbox .fnet.fngot::before{content:"";position:absolute;inset:8px 2px 2px;border-radius:8px;box-shadow:inset 0 0 0 4px var(--awon)}
+html[data-skin="greek"][data-scr="game"] .qbox .fnet.fngot>svg{position:relative}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .qbox:has(>.fnet) .fngot .fmark{stroke:#3E9B2F}
+/* Odd one out: the wrong sign lies over the others, so its verdict can be read */
+html .stage .wlodd>.vopts.odd>button.no{z-index:6!important}

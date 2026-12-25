@@ -1,0 +1,22 @@
+/* ABOUT THIS FILE
+   The shortest phones (up to 620px high): words and pictures that stood too tight. Crowns' four rules are one line over the board, in line with everything else and with air
+   round it; Symbol Code's lens and cards fill the belt; N-Back's "1 ago" stands in the middle of its plate's edge; what Series says keeps clear of the shackle.
+   Nothing under 12px. Both looks. Listed by play.css.
+*/
+@media (max-width:699px) and (max-height:620px){
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline{display:block!important;height:22px;min-height:0!important;margin:-2px 0 -6px!important;padding:0 8px!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::after{content:none!important}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) #app:has(.stage>.crowns){overflow:clip}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns){margin-bottom:-20px!important}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline>*{display:none!important}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{content:"One crown in each row, column and color. None touch.";display:block;position:static;font:600 clamp(12px,3.74vw,14px)/22px var(--f-body);color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{font-size:clamp(12px,4vw,15px)}
+/* two crowns that clash: the same line says so, right over them, large and with the cross */
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline.lgline.bad::before{content:attr(data-why);padding-left:26px;background:var(--bdg-no) 0 50%/20px no-repeat;font-size:17px!important;font-weight:800;color:var(--bad)}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.cboard{--lz:min(106px,28.2vw);--cvh:96px;--cvf:36px;--gp:3px}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .nbdepth>.nbp>b{margin-top:max(0px,(2 - var(--n))*4.5px)}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:232px!important;margin-inline:auto;translate:0 3px}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-row .hop.tiny{font-size:12px;font-variation-settings:"wdth" 70}
+html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mxbox .mxtrack text{font-size:26px}
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:17.5px!important}
+}

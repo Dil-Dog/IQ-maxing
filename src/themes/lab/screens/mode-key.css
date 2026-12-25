@@ -1,0 +1,33 @@
+/* ABOUT THIS FILE
+   The mode key at the right end of the readout line and the choices it opens (pages/games/mode-key.js). A small white key, 26px high, that answers a tap over 44px.
+   The choices are a tray of keys that lies over the game, so nothing below it moves. Both looks, phones only. Listed by round-chrome.css.
+*/
+.mlab,.mkwrap{display:none}
+@media (max-width:699px){
+/* the switch of the page is for the how-to card of a first play */
+html.lay-d[data-scr="game"]:not(.help):not(#m):not(#n):not(#o) .gwrap:not(:has(.ccs,.cc)) .modes{display:none!important}
+html[data-scr="game"]{--mk-bg:var(--key-bg);--mk-ink:#17171B;--mk-sh:var(--key-sh);--mk-tray:linear-gradient(#34343C,#26262C);--mk-rim:inset 0 1px 0 rgba(255,255,255,.2),0 2px 0 #0B0B0E,0 14px 28px -6px rgba(10,10,20,.5);--mk-on:linear-gradient(#17171B,#1E1E24);--mk-mut:#5C5C68}
+html[data-scr="game"][data-theme="dark"]{--mk-ink:#F4F4F6;--mk-mut:#B9B9C3}
+html[data-scr="game"][data-room]:not([data-skin="greek"]){--mk-bg:linear-gradient(#41414B,#33333C);--mk-sh:inset 0 1px 0 rgba(255,255,255,.24),0 2px 0 #000;--mk-ink:#F4F4F6;--mk-mut:#B9B9C3}
+html[data-skin="greek"][data-scr="game"]{--kd:2px;--mk-bg:linear-gradient(#F6F2E9,#EFE9DC);--mk-sh:inset 0 1px 0 #FFFEFA,0 2px 0 #A89B80;--mk-ink:#1F2A36;--mk-mut:#4A5C6E;--mk-tray:#26272D;--mk-on:#15161A}
+html[data-skin="greek"][data-scr="game"]:is([data-theme="dark"],[data-room]){--mk-bg:linear-gradient(#3A4C60,#304254);--mk-sh:inset 0 1px 0 #4C6177,0 2px 0 #03070C;--mk-ink:#F2EDE2;--mk-mut:#D3CCBE}
+html[data-scr="game"] .gwrap .mlab{position:absolute;right:0;top:51px;z-index:4;display:flex;align-items:center;gap:5px;box-sizing:border-box;height:26px;padding:0 9px 0 12px;border:0;border-radius:8px;background:var(--mk-bg);box-shadow:var(--mk-sh);color:var(--mk-ink);font:700 14px/26px var(--f-body);white-space:nowrap;cursor:pointer;transition:transform .16s}
+html[data-scr="game"] .gwrap .mlab:active,html[data-scr="game"] .gwrap .mlab[aria-expanded="true"]{transform:translateY(2px);box-shadow:var(--key-dn-sh)}
+.mlab::before{content:"";position:absolute;inset:-3px -8px -12px -8px}
+.mlab svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}
+.mlab[aria-expanded="true"] svg{transform:rotate(180deg)}
+html:is(.res,.help) :is(.mlab,.mkwrap){display:none!important}
+/* ---- the choices ---- */
+html[data-scr="game"] .mkwrap{display:block;position:absolute;inset:0;z-index:30}
+.mkshade{all:unset;position:fixed;inset:0;background:rgba(10,10,16,.34)}
+/* the readout line stays lit above the shade */
+html[data-scr="game"] .gwrap:has(.mkwrap) .mlab{z-index:31}
+.mkpick{position:absolute;left:0;right:0;top:91px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:8px 8px 12px;border-radius:12px;background:var(--mk-tray);box-shadow:var(--mk-rim)}
+.mkpick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:center;justify-items:center;gap:3px;height:68px;border-radius:8px;background:var(--mk-bg);box-shadow:var(--mk-sh);color:var(--mk-ink);text-align:center;transition:transform .16s}
+.mkpick button:active{transform:translateY(2px)}
+.mkpick button:focus-visible,.mlab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mkpick b{font:800 17px/22px var(--f-body)}.mkpick small{font:500 13px/17px var(--f-body);color:var(--mk-mut);font-variant-numeric:tabular-nums}
+/* the one you are playing lies pressed in, lit along its foot in the accent */
+.mkpick button[aria-pressed="true"]{background:var(--mk-on);box-shadow:inset 0 2px 4px #000,inset 0 -4px 0 var(--red);color:#F4F4F6;transform:translateY(2px)}.mkpick button[aria-pressed="true"] small{color:#C9C9D1}
+}
+@media (prefers-reduced-motion:reduce){.mlab,.mlab svg,.mkpick button{transition:none!important}}

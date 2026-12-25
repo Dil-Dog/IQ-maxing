@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   The bold look, results: the round that finished today's six, the biggest moment of the day (sixPage() in pages/games/results-day.js).
+   Today's planet, large, filled with the accent (pages/today/dot-planet.js), its six moons on a bright ring, dots flying off as on a new best; SIX OF SIX as wide as the page; today's six scores under it.
+   A part of results.css, which lists it.
+*/
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl{--pl:calc(min(100vw - 8px,430px,38dvh)*var(--rk,1));flex:none;width:100%;height:calc(var(--pl)*.74);margin:auto 0 0;position:relative}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl .rg{--sz:var(--pl);position:absolute;left:50%;top:50%;width:var(--pl);height:var(--pl);margin:calc(var(--pl)/-2);animation:rplanet .7s .1s cubic-bezier(.2,.8,.3,1) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl .burst{position:absolute;left:50%;top:50%;width:calc(var(--pl)*.56);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;fill:var(--red);animation:rsburst .7s 1s cubic-bezier(.15,.8,.3,1) backwards}
+@keyframes rsburst{from{opacity:0;transform:translate(-50%,-50%) scale(.72)}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl canvas{width:100%!important;height:100%!important}
+@keyframes rplanet{from{opacity:0;transform:scale(.86)}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsh{margin:12px 0 0;font-size:calc((min(100vw,472px) - 32px)/6.72);line-height:.8;animation:rsixup .6s .45s var(--ease) backwards}
+@keyframes rsixup{from{clip-path:inset(0 0 100% 0);transform:translateY(60%)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin:14px 0 0;justify-content:center;color:var(--muted);animation:up .5s .7s var(--ease) backwards}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd b{color:var(--ink)}
+@include themes/lab/screens/results-shelf.css
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd>span:not(.upm){display:flex;align-items:center;gap:6px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .olb.olb:empty{height:0}
+/* the way back to Today: nothing is left to do, so it is graphite */
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{display:grid;grid-template-columns:minmax(0,1fr);gap:0;justify-items:center;align-items:center;min-height:56px;margin-top:auto;padding:0;border-radius:var(--r);background:var(--ink-bg);box-shadow:var(--ink-sh)}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix .rtd{all:unset;font:900 17px/56px var(--f-wide);font-variation-settings:"wdth" 118;color:var(--bg)}
+@keyframes rsixin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (max-height:740px){
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .rspl{--pl:calc(min(100vw,33dvh)*var(--rk,1))}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsh{margin-top:4px}html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday>.rsd{margin:8px 0 8px}
+html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix{min-height:48px}
+}
+@media (max-height:740px){html.lay-d[data-scr="game"]:not([data-skin="greek"]) .sixday .rnext.rsix .rtd{line-height:48px}}

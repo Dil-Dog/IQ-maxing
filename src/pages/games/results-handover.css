@@ -1,0 +1,34 @@
+/* ABOUT THIS FILE
+   The finished board on its way into the results dial (results-handover.js): .hoold is the old screen, lying over the results until the board has landed.
+   The results come in a little sooner behind it (.handed), and the score appears when the board gives way. Listed by results-fit.css.
+*/
+.hoold{position:fixed!important;z-index:5;margin:0!important;pointer-events:none;background:none!important}.hoold::before,.hoold::after{content:none!important}.hoold *{animation:none!important}
+/* Echo Grid: the nine squares in their bed go, the case under them stays behind */
+.hoold>.pgrid::before,.hoold .egbed::before{content:none!important}.hoold .egfloor{display:none!important}
+/* what it lay in */
+.hoold>:is(.status,.racebar,.timerbar){visibility:hidden}/* the live line would jump into the header on a low phone */
+.gwrap:has(.hoold) :is(.gmeta,.gmeta *,.mlab){visibility:hidden!important}/* and Best and the mode key would drop under the header for a moment */
+.hoold .hocase{background:none!important;box-shadow:none!important;border-color:transparent!important;overflow:visible!important}.hoold .hocase:is(*,#h)::before,.hoold .hocase:is(*,#h)::after{content:none!important}
+.hoold>:is(.crowns,.trail,.sd,.pairs,.hsheet),.hoold .nbs{will-change:transform,opacity}
+.hoold .nbx .cin,.hoold:has(.nbx)>.rlamps{visibility:hidden}/* N-Back: its name and the row of lamps do not travel with the plates */
+/* Number Hunt: the keys are the lower part of a case; on their own way they get a top edge like the other three */
+.hoold>.hsheet{border-radius:16px;box-shadow:0 -5px 0 #17171B,0 -7px 0 #4A4A55,var(--kc-foot)}html[data-skin="greek"] .hoold>.hsheet{border-radius:8px;box-shadow:0 -4px 0 #1D1C20,0 -11px 0 var(--terra),var(--kc-foot)}
+/* these three lie in a case, which stays behind: they take its frame with them */
+html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h)>:is(.crowns,.trail,.sd){overflow:hidden!important;border-radius:16px!important;box-shadow:0 0 0 5px var(--slab,#26262C)!important}html .hoold:is(*,#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h#h)>.sd{border-radius:16px!important}/* Sudoku's bottom edge lies on its keys: alone it is round too */
+html[data-scr="game"][data-scr="game"] .stage .handed.rpage>.scorewrap{animation:none}
+html[data-scr="game"][data-scr="game"] .stage .handed.rpage .sring .dial{animation:none}
+html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed .rscore>*{animation:hosay .2s .4s ease-out backwards!important}
+html[data-skin="greek"]:not(#x):not(#y) .stage .handed .scorewrap::before{animation:hodial .12s .14s ease-out backwards}/* the laurel, not the sky behind it, waits for the board */
+/* the dial comes up only as the board arrives in its middle, so the board never hangs over its edge (Greek: its laurel; its sky is there from the start); in Lab its ring is drawn only when the board stands in it */
+html:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:hodial .12s .24s ease-out backwards}html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.rpage>.scorewrap{animation:none}@keyframes hodial{from{opacity:0}}
+html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed .sring .arc{animation:var(--arcn,rarc) .42s .34s cubic-bezier(.4,.1,.3,1) backwards}html:not([data-skin="greek"]):is(*,#h#h#h) .stage .handed.isbest .sring .arc{animation:rarc .42s .34s cubic-bezier(.4,.1,.3,1) backwards,rbest .4s .95s ease-out backwards}
+/* Symbol Code: the score comes once the machine is gone (280 ms on its way, 150 to fade) */
+html:not([data-skin="greek"])[data-scr="game"][data-scr="game"] .stage .handed.hocalm .rscore,html[data-skin="greek"]:is(*,#h#h#h#h) .stage .handed.hocalm .rscore>*{animation-delay:.5s!important}
+/* its disc lands on the dial with the same number on it: the score stands there from that moment */
+html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore{animation:hodial .02s .27s backwards!important}html:is(*,#h#h#h#h#h) .stage .handed.hodisc.rpage .rscore>*{animation:none!important}
+/* a new best: the number is dark until the dial fills under it */
+html:not([data-skin="greek"]):is(*,#h#h#h#h#h#h) .stage .handed.hodisc.isbest.rpage .rscore>*{animation:rbestt .4s .95s ease-out backwards!important}
+@keyframes hosay{from{opacity:0;transform:scale(.8)}}
+html .stage .handed.handed.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.27s!important}/* when the board has gone up past it */html .stage .handed.handed.rpage>:is(.rnext,.rkeys){animation-delay:.33s!important}
+/* a low phone sets the game's name small beside the clock and large over the results: the large one comes when the board has left its place, not over the full board */
+@media (max-height:620px){html[data-scr="game"]:is(*,#h#h#h#h) .gmain:has(>.hoold)>.gbar h2{animation:hodial .14s .2s ease-out backwards!important}}

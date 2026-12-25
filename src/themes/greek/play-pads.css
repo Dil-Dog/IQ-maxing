@@ -1,0 +1,36 @@
+/* ABOUT THIS FILE
+   Greek theme: the nine squares of Echo Grid (N-Back has shields: play-shields.css): nine stones of a mosaic floor, each laid with small cut stones, a blue edge and a star
+   (all nine alike, so nothing marks a place). While you watch they lie in the dusk; on your turn they stand higher and their cream and blue come out. Lit, the same stones turn
+   green and the star white, and the light falls on the stones beside it. Drawings: assets/greek/make/mosaic.py. Also the lamps that count a pattern, and the Match key. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]:not(#x){--pad-hi:#A59B89;--pad-lo:#4A4439;--pad-foot:#12100E;--pad-pic:url("data:image/svg+xml,{{svg-url assets/greek/mosaic-rest.svg}}");--pad-up:url("data:image/svg+xml,{{svg-url assets/greek/mosaic-up.svg}}");--pad-lit:url("data:image/svg+xml,{{svg-url assets/greek/mosaic-lit.svg}}");--pad-won:url("data:image/svg+xml,{{svg-url assets/greek/mosaic-won.svg}}")}
+/* a stone at rest: the picture reaches its edges, its top edge catches the light, its side is plain rock */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button{border-radius:7px!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:not(.lit,.bad){background:var(--pad-pic) center/100% 100% no-repeat!important;box-shadow:0 -1.5px 0 var(--pad-hi),0 6px 0 var(--pad-lo),0 7px 0 var(--pad-foot),0 11px 8px -2px rgba(0,0,0,.5)!important}
+/* your turn: it stands higher, in full color. No pale outline: nine rims read as nine marks */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:not(.lit,.bad){--pad-pic:var(--pad-up);--pad-hi:#FFFDF6;--pad-lo:#A3967C;transform:translateY(-2px)}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:not(.lit,.bad){filter:brightness(.84)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid.yours button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 var(--pad-lo),0 3px 0 var(--pad-foot)!important}
+/* lit: the same stones in green, the star white; the light on the stones around it: themes/lab/screens/lamp-light.css */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:not(.bad){background:radial-gradient(circle closest-side,rgba(240,255,232,.75),transparent),var(--pad-lit) center/100% 100% no-repeat!important;box-shadow:0 5px 0 #2F7A22,0 0 0 3px #DDFBCF!important}
+/* wrong: the tile you tapped is red with a cross. In the replay the order is told in cream, with a dark number: green is only for what you earned. A shown square stays a duller cream, so the whole order can be read */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.bad{background:#C33A33!important;color:#fff!important;box-shadow:inset 0 0 0 2px #FFC9C4,0 4px 0 #6E1B17!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button:has(.eno):not(.lit,.bad){background:#D8CCB3!important;color:#1F2A36!important;box-shadow:inset 0 2px 0 #F6EFDF,0 6px 0 #7D735F,0 7px 0 var(--pad-foot)!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage:not(:has(.cc,.les)) .pgrid button.lit:has(.eno){background:#FFFBF0!important;color:#1F2A36!important;box-shadow:0 5px 0 #A3967C,0 0 0 3px #FFF!important}
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage .cue.again~.pgrid{--lrgb:255,240,205}
+/* the number of a shown square: dark on cream */
+html[data-skin="greek"][data-scr="game"] #stage#stage#stage .pgrid.pgrid .eno{color:#1F2A36!important;text-shadow:none!important}
+/* phones: the tiles hang in the dark room every memory game shares (dark-room.css). Wider screens: the same painted slab as the other stages */
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage:not(:has(.cc,.les))>.pgrid{padding:28px 12px 16px!important;gap:10px!important;background:var(--disp-bg)!important;box-shadow:var(--disp-sh)!important;border-radius:var(--r)!important}}
+/* wider screens: the small lamps that count the pattern (phones have beads: play-answers.css) */
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue .cin .lamps i.on{background:#EDBB4C!important;box-shadow:inset 0 2px 0 #FBE3A0,0 3px 0 #7A5A17!important}}
+@media (min-width:700px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .cue.good .cin .lamps i{background:#6CCB4F!important;box-shadow:inset 0 2px 0 #B5EDA0,0 3px 0 #2F7A22!important}}
+/* Match, by night: it is still pale marble, a little darker than by day: the one thing to tap under dark tiles */
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:not(.ok,.no){background:#CFC6B4!important;color:#1F2A36!important;text-shadow:0 1.500px 0 rgba(255,255,255,.4)!important;box-shadow:inset 0 2px 0 #EAE3D4,inset 0 -2px 0 #B5AB96,0 5px 0 #7D735F,0 6px 0 #0A0806!important}
+html[data-skin="greek"][data-scr="game"][data-theme="dark"]:not(#x):not(#y):not(#z):not(#w) .stage #nm#nm:not(.ok,.no):active:not(:disabled){box-shadow:inset 0 2px 0 #A99D86,0 1px 0 #7D735F!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled>b{opacity:1!important}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .stage #nm:disabled::after{background:color-mix(in srgb,currentColor 30%,transparent)!important}
+/* Echo Grid stands a little lower, its foot on the hill */
+@media (max-width:699px) and (min-height:780px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) #stage:has(>.pgrid)>.cue{padding-top:22px!important}}
+/* the small line explains the first round only, but its room is always there: the board never moves between "Watch" and "Your turn" */
+@media (max-width:699px) and (min-height:621px){html[data-skin="greek"]:not([data-x]) #stage#stage#stage#stage:has(>.pgrid)>.cue .cin small{min-height:22px}}

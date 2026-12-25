@@ -17,20 +17,26 @@
       if (held) { G0.moves.pop(); G0.takebacks++; if (G0.clock && G0.moves.length) G0.clock[you] = Math.max(1000, G0.clock[you] - G0.clock.inc); }
       const game = new Chess(); const fens = [game.fen()];
       for (const u of G0.moves) { game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" }); fens.push(game.fen()); }
-      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
+      let sel = null, premove = null, holding = false, last = null, animLast = null, over = false, step = 0, locked = false, hintStage = 0, pre = null, preP = null, lastEval = null, pending = null, arrows = [], drawOffered = -99, resignArm = false, named = [], fell = null, lastTick = Date.now(), clockOn = !!G0.clock, pst = {};
       const flip = you === "b"; window.__ccPlay = G0;
       const params = () => bot.id === "mirror" ? Object.assign(ccRkParams(Math.max(250, G0.botR + (G0.adj || 0))), { style: "" }) : bot;
       stage.innerHTML = `<div class="cc cc-play${G0.ranked ? " rk" : ""}">
-        <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
-        <div class="ccbwrap"><div class="ccevbar" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
-        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><b>You</b></span><span class="nm"><b>You</b><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
-        <div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div></div>
-        <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}</button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}</button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}</button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}</button></div>
-        <div class="ccmoves" id="ccmv"></div>
+        <div class="ccbar them">${avatar(bot, "sm")}<span class="nm"><b>${esc(bot.name)}</b><span class="turn" id="trT"></span><em id="ccbr">${G0.botR}</em></span><span class="capt" id="capT"></span><span class="clk" id="clkT"></span></div>
+        <div class="ccbwrap"><div class="ccevbar ${you}" id="ccev" aria-hidden="true"><i></i></div><div class="board" id="ccb"></div><div class="ccpromo" id="ccpromo" hidden></div></div>
+        <div class="ccbar me"><span class="ccav sm me" aria-hidden="true"><svg viewBox="0 0 45 45">${PSVG[you + "k"]}</svg></span><span class="nm"><b>You</b><span class="turn" id="trM"></span><em>${G0.ranked ? myElo() : "Practice"}</em></span><span class="capt" id="capM"></span><span class="clk" id="clkM"></span></div>
+        <div class="ccpanel"><div class="ccoach">${coachAv}<div class="ctxt"><p id="cctxt"></p><div class="row" id="ccact"></div></div><div class="cclast" id="cclst"></div></div>
+          <div class="ccmoves" id="ccmv"></div></div>
+        <div class="row ccbtns" id="ccbtns"><button class="ccib" data-a="hint" aria-label="Hint" title="Hint">${CC_IC.hint}<span>Hint</span></button><button class="ccib" data-a="back" aria-label="Take back" title="Take back">${CC_IC.back}<span>Undo</span></button><button class="ccib" data-a="draw" aria-label="Offer a draw" title="Offer a draw">${CC_IC.draw}<span>Draw</span></button><button class="ccib" data-a="resign" aria-label="Resign" title="Resign">${CC_IC.resign}<span>Resign</span></button></div>
       </div>`;
       const bd = $("#ccb", stage), txt = $("#cctxt", stage), act = $("#ccact", stage);
-      const say = (h, buttons = "", alert = false) => { txt.innerHTML = h; act.innerHTML = buttons; const co = $(".ccoach", stage); if (co) co.classList.toggle("alert", alert); };
+      const say = (h, buttons = "", alert = false) => { txt.innerHTML = ccNamedWords(h); act.innerHTML = buttons; $("#ccbtns", stage).inert = alert; const co = $(".ccoach", stage); co.classList.toggle("alert", alert); hush(!h && !txt.dataset.quiet); co.classList.toggle("short", txt.textContent.length <= 90); $$(".ccring", bd).forEach(x => x.remove()); ccNamedRings(bd, named = ccNamedIn(txt.textContent), true); }; // the squares he names are ringed on the board while his words stand
+      // his case always stands there. Nothing to say: his helmet goes dim and the last move stands beside it in plain words (last-move-line.js)
+      const hush = on => { const box = $(".ccpanel", stage), was = box.classList.contains("hush"); box.classList.toggle("hush", on); if (was && !on) rise($(".ctxt", box)); lastLine(); };
+      const rise = el => FX.a(el, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" });
+      const lastLine = () => { const s = lastMoveLine(game.history({ verbose: true }), you, bot.name, game.in_check(), fens), el = $("#cclst", stage); if (el._s === s) return; el.innerHTML = el._s = s; rise(el); };
       const hist = () => fens.slice(0, -1);
+      // the newest move on the board, so its two squares stay marked after coming back to a game or taking a move back (no slide)
+      const lastMove = () => animLast = last = game.history({ verbose: true }).pop() || null;
       const save = () => { G0.moves = game.history({ verbose: true }).map(ccUci); const mt = G0.mt || (G0.mt = []); if (mt.length > G0.moves.length) mt.length = G0.moves.length; while (mt.length < G0.moves.length) mt.push(Date.now()); G0.ts = Date.now(); Store.saveLocal(); };
       const turn = () => game.turn();
       const sqEl = s => bd.querySelector(`[data-sq="${s}"]`);
@@ -40,33 +46,39 @@
         // on the bot's turn a selected piece shows its pre-move squares instead
         const targets = !sel ? [] : turn() === you ? game.moves({ square: sel, verbose: true }) : ccPreDests(game, sel).map(to => ({ to }));
         const chk = game.in_check() ? kingSq(turn()) : null;
+        // the king who lost lies down: mated, resigned or out of time (fell: his color)
         let mated = null, mDelay = null;
-        if (chk && game.in_checkmate()) { mated = chk; const fen = game.fen(); if (bd.dataset.mated !== fen) { bd.dataset.mated = fen; bd.dataset.matedAt = Date.now(); } const el = Date.now() - +bd.dataset.matedAt; if (el < 940) mDelay = 240 - el; }
+        if (fell || chk && game.in_checkmate()) { mated = fell ? kingSq(fell) : chk; const fen = game.fen(); if (bd.dataset.mated !== fen) { bd.dataset.mated = fen; bd.dataset.matedAt = Date.now(); } const el = Date.now() - +bd.dataset.matedAt; if (el < 940) mDelay = 240 - el; }
         for (let ri = 0; ri < 8; ri++) for (let fi = 0; fi < 8; fi++) {
           const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi, sq = "abcdefgh"[f] + (8 - r), p = b[r][f];
           const t = targets.find(m => m.to === sq);
-          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : "", premove && (premove.from === sq || premove.to === sq) ? "pre" : ""].join(" ");
+          const cls = ["sq", (r + f) % 2 ? "d" : "l", last && (last.from === sq || last.to === sq) ? "last" : "", sel === sq ? "sel" : "", t ? "tgt" : "", t && p ? "cap" : "", hintStage && pre && pre.best.slice(0, 2) === sq ? "hint" : "", chk === sq ? "chk" : "", holding && arrows[0] && arrows[0].t === sq ? "dngr" : "", premove && (premove.from === sq || premove.to === sq) ? "pre" : ""].join(" ");
           const glyph = p ? `<span class="pc ${p.color}${mated === sq && p.type === "k" ? (mDelay != null ? ` mated anim" style="animation-delay:${mDelay}ms` : " mated") : ""}"><svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[p.color + p.type]}</svg></span>` : "";
           const cf = ri === 7 ? `<span class="coord f">${"abcdefgh"[f]}</span>` : "", cr = fi === 0 ? `<span class="coord r">${8 - r}</span>` : "";
           html += `<div class="${cls}" data-sq="${sq}" role="button" aria-label="${sq}${p ? " " + (p.color === "w" ? "white " : "black ") + CC_PN[p.type] : ""}">${glyph}${cf}${cr}</div>`;
         }
-        bd.innerHTML = html; ccArrows(bd, arrows, flip);
-        if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game); }
-        caps(); moveList(); clocks();
+        bd.innerHTML = html; ccArrows(bd, arrows.length ? arrows : ccCheckArrows(game, turn() !== you), flip); ccNamedRings(bd, named); caps();
+        if (last && last !== animLast) { animLast = last; ccMoveFx(bd, last, ctx, game, last.color === you); }
+        moveList(); lastLine(); clocks(); turnTag();
       }
       function caps() {
         const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, have = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
         for (const row of game.board()) for (const p of row) if (p && p.type !== "k") have[p.color][p.type]++;
-        const lostBy = c => Object.keys(start).flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
+        const lostBy = (c, kinds) => [...kinds].flatMap(t => Array(Math.max(0, start[t] - have[c][t])).fill(t));
         const m = ccMat(game), diff = m.w - m.b;
-        const show = (c, el) => { const taken = lostBy(c === "w" ? "b" : "w"); const d = c === "w" ? diff : -diff; $(el, stage).innerHTML = taken.map(t => `<svg viewBox="0 0 45 45">${PSVG[(c === "w" ? "b" : "w") + t]}</svg>`).join("") + (d > 0 ? `<em>+${d}</em>` : ""); };
+        const show = (c, el) => { // the pieces this player took, in one row, closer together the more they are. None yet: which side this is
+          const o = c === "w" ? "b" : "w", d = c === "w" ? diff : -diff, took = lostBy(o, "qrbnp"), rows = took.length ? [took] : [];
+          $(el, stage).innerHTML = (rows.length ? `<span class="cprows">${rows.map(r => `<span class="cprow">${r.map((t, i) => `<i data-p="${o + t}"${i && r[i - 1] !== t ? ` class="nk"` : ""}><svg viewBox="0 0 45 45">${PSVG[o + t]}</svg></i>`).join("")}</span>`).join("")}</span>` : "") + (d > 0 ? `<em>+${d}</em>` : "") || (clockOn ? "" : `<b class="cpside ${c}">${c === "w" ? "White" : "Black"}<svg viewBox="0 0 45 45" aria-hidden="true">${PSVG[c + "p"]}</svg></b>`);
+        };
         show(you, "#capM"); show(them, "#capT");
       }
       function moveList() {
         const h = game.history(); let s = "";
-        for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${h[i]}${h[i + 1] ? " " + h[i + 1] : ""}</span>`;
-        const el = $("#ccmv", stage); el.innerHTML = s || `<span class="dim">Moves appear here.</span>`; el.scrollLeft = el.scrollWidth;
+        for (let i = 0; i < h.length; i += 2) s += `<span><em>${i / 2 + 1}.</em>${[h[i], h[i + 1]].map((m, k) => m ? `<i${i + k === h.length - 1 ? ` class="now"` : ""}>${m}</i>` : "").join(" ")}</span>`;
+        const el = $("#ccmv", stage); el.innerHTML = s; el.classList.toggle("none", !h.length); lastMoves(el);
       }
+      // whose move it is, said beside that player (with a clock, the running clock says it)
+      function turnTag() { const t = over || clockOn || holding ? "" : turn(); $("#trM", stage).textContent = t === you ? game.in_check() ? "You're in check" : "Your move" : ""; $("#trM", stage).classList.toggle("chk", t === you && game.in_check()); $("#trT", stage).textContent = t === them ? "Thinking" : ""; }
       function clocks() {
         if (!live() || !$("#clkT", stage) || window.__ccPlay !== G0) return;
         if (!clockOn) { $("#clkT", stage).hidden = $("#clkM", stage).hidden = true; return; }
@@ -87,7 +99,7 @@
       }
       if (clockOn) ctx.iv(tick, 100);
       function evbar(scoreYou) { // scoreYou: centipawns from your side
-        const w = ccWin(ccCp(scoreYou)); $("#ccev i", stage).style.height = w + "%";
+        const p = ccWin(ccCp(scoreYou)), w = p + "%", i = $("#ccev i", stage); i.style.height = game.history().length ? w : "50%"; // nobody has moved: even
       }
 
       // ---------- coach: analyse your position in the background ----------
@@ -128,7 +140,7 @@
       bd.onclick = e => {
         if (over) return;
         const el = e.target.closest("[data-sq]"); if (!el) return;
-        if (turn() !== you) { if (!holding) preTap(el.dataset.sq); return; }
+        if (turn() !== you) { if (holding) ccPlayOut(bd, arrows[0].f, arrows[0].t); else preTap(el.dataset.sq); return; }
         if (locked) return;
         const sq = ccCastle(game, sel, el.dataset.sq), p = game.get(sq);
         if (sel) {
@@ -156,7 +168,7 @@
       }
       async function userMove(from, to, pr) {
         const before = game.fen(), m = game.move({ from, to, promotion: pr || "q" }); if (!m) return;
-        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = "";
+        sel = null; last = m; arrows = []; hintStage = 0; fens.push(game.fen()); let praise = ""; say(""); // what he said was about the move before
         if (clockOn && G0.moves.length) G0.clock[you] += G0.clock.inc; save(); draw();
         if (checkEnd()) return;
         locked = true; const my = ++step, moved = () => !live() || over || step !== my; // moved: this move was taken back meanwhile
@@ -177,11 +189,11 @@
                 if (moved()) return;
                 pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
-                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
+                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true); ccPlayOut(bd, arrows[0].f, arrows[0].t);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); lastMove(); save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); save(); draw(); botTurn();
                 };
                 return;
@@ -235,7 +247,7 @@
       // ---------- buttons ----------
       // take one move back, and the bonus seconds it earned with it
       function undo1() { const m = game.undo(); fens.pop(); if (clockOn && m && (m.color === them || game.history().length)) G0.clock[m.color] = Math.max(1000, G0.clock[m.color] - G0.clock.inc); }
-      function disarm() { resignArm = false; const b = $("[data-a=resign]", stage); if (b && b.classList.contains("arm")) { b.classList.remove("arm"); b.innerHTML = CC_IC.resign; b.setAttribute("aria-label", "Resign"); } }
+      function disarm() { resignArm = false; const b = $("[data-a=resign]", stage); if (b && b.classList.contains("arm")) { b.classList.remove("arm"); b.innerHTML = CC_IC.resign + "<span>Resign</span>"; b.setAttribute("aria-label", "Resign"); } }
       $("#ccbtns", stage).onclick = async e => {
         const a = e.target.closest("[data-a]")?.dataset.a; if (!a || over) return;
         if (a !== "resign") disarm();
@@ -252,7 +264,7 @@
           const h = game.history().length; if (!h) return;
           const n = turn() === you ? 2 : 1; if (h < n) return;
           step++; for (let i = 0; i < n; i++) undo1();
-          G0.takebacks++; delete G0.hold; last = null; arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
+          G0.takebacks++; delete G0.hold; lastMove(); arrows = []; premove = null; sel = null; holding = false; pending = false; locked = false; save(); draw(); say("Move taken back."); analyseMine();
         }
         if (a === "draw") {
           if (holding) return; // the coach is waiting for an answer first
@@ -270,9 +282,9 @@
 @include pages/games/chess-coach/play-end.js
       // start
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
-      draw(); evbar(0);
+      lastMove(); draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (game.in_check() ? "" : turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();

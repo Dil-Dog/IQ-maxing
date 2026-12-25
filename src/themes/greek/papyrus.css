@@ -11,6 +11,8 @@ html[data-skin][data-theme="dark"]:not(#x) #sheet .shp::before{background:linear
 html[data-skin]:not(#x) #sheet .grab{visibility:hidden}
 html[data-skin]:not(#x) #sheet .shp{color:#3A2F1E}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{color:#EFE3C2}
+/* by night its keys, switch and signs are cream on brown, not the blue slate of the pages */
+html[data-skin][data-theme="dark"]:not(#x) #sheet .shp{--ink:#F3E9CF;--bg:#2B2316;--panel:#2B2316;--panel2:#4F4430;--line:rgba(255,240,210,.18);--muted:#CDBE9B}
 html[data-skin]:not(#x) #sheet .srow>span{color:#7A6A4C!important}
 html[data-skin][data-theme="dark"]:not(#x) #sheet .srow>span{color:#BFAE8A!important}
 html[data-skin]:not(#x) #sheet .srow small{color:#7A6A4C}
@@ -29,3 +31,7 @@ html[data-skin]:not(#x) #sheet.closing .shp{animation:gkShDown .26s cubic-bezier
 html[data-skin]:not(#x) #sheet.closing .shbg{animation:gkShFade .26s linear forwards!important}
 @keyframes gkShDown{to{transform:translate(-50%,105%)}}
 @keyframes gkShFade{to{opacity:0}}
+/* its two keys are stone, like the keys of the games */
+html[data-skin="greek"]:not(#x):not(#y) .gksheet .btns button{border:0;border-radius:12px;background:#DDD5C5;color:#1F2A36;box-shadow:inset 0 2px 0 #F0EBE0,0 4px 0 #A2967E;margin-bottom:4px}
+html[data-skin="greek"][data-theme="dark"]:not(#x):not(#y) .gksheet .btns button{background:#26374A;color:#F2EDE2;box-shadow:inset 0 2px 0 #3A4E63,0 4px 0 #060C13}
+html[data-skin="greek"]:not(#x):not(#y) .gksheet .btns button.pri{background:#338527;color:#fff;box-shadow:inset 0 2px 0 #5CAF4A,0 4px 0 #225C19}

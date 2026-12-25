@@ -1,0 +1,20 @@
+/* ABOUT THIS FILE
+   Greek theme: the floor under the question in Matrix and Cube Fold: a field of small clay stones in the black panel, in the same clay and with the same
+   bright edge as Rotation's cup, so the three are one family. Matrix: the marble blocks lie on it and the missing one is a black hole in the floor. Cube Fold: the net lies on it.
+   It is quiet on purpose: one color, thin joints, nothing that looks like a shape of the game. Listed by play.css.
+*/
+html[data-skin="greek"][data-scr="game"]{--fl:#95482A;--fl-line:rgba(58,22,8,.2);--fl-rim:#D2743F;--fl-cut:#4A2010;--fl-shade:#592813;
+--fl-bg:linear-gradient(var(--fl-line) 1px,transparent 1px) 50% 0/12px 12px,linear-gradient(90deg,var(--fl-line) 1px,transparent 1px) 50% 0/12px 12px,var(--fl);--fl-sh:0 0 0 1.5px var(--fl-cut),0 0 0 4px var(--fl-rim),inset 0 3px 0 var(--fl-cut)}
+html[data-skin="greek"][data-theme="dark"][data-scr="game"]{--fl:#743620;--fl-line:rgba(28,10,4,.26);--fl-rim:#B9622F;--fl-cut:#33150A;--fl-shade:#40190A}
+/* ---- Matrix ---- */
+/* a rule of two lines stands clear of the board's edge */
+html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t) .stage .mxbox>.say.say>.ans-why{line-height:calc(var(--wyl) - 2.5px);translate:0 -3px}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t) .stage .mxbox>.say.say>.ans-mark{margin-top:-6px}
+html[data-skin="greek"][data-scr="game"] .stage .mxbox>.mx::before{content:"";position:absolute;z-index:-2;inset:-4px -7px -2px;border-radius:7px;background:var(--fl-bg);box-shadow:var(--fl-sh)}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage[class]:has(>.mxbox){--gr-lo:var(--fl-shade)}
+/* the green under a solved row stays inside the floor */
+html[data-skin="greek"][data-scr="game"] .stage .mxbox>.mx>.mxbed{inset:-2px -7px calc(-1*var(--tg) - 2px);border-radius:0 0 7px 7px}
+/* ---- Cube Fold ---- */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w) .stage .qbox>.fnet{border-radius:7px;background:var(--fl-bg)!important;box-shadow:var(--fl-sh)!important}
+/* the green under a cube you folded right fills the floor, inside its edge */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z) .stage .qbox>.fnet.fngot::before{inset:2px 0 0;border-radius:7px}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:not(:has(.cc,.les)) .qbox .fnet>svg:not(.folding){filter:drop-shadow(0 5px 0 var(--fl-shade))}

@@ -1,0 +1,28 @@
+/* ABOUT THIS FILE
+   The mark for your best on the bar under the live line (pages/games/race-bar.js). Both looks, phones only. Listed by live-line.css.
+*/
+.racebar{display:none}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{order:-2;position:relative;display:block;width:100%;height:4px;margin:-16px 0 0;flex:none;z-index:1;pointer-events:none}
+.racebar>div{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.racebar i{display:block;height:100%;border-radius:2px;background:var(--ink);transform:translateX(-100%);transition:transform .2s ease-out,background .2s}
+.racebar.past i{background:var(--good)}
+/* played for time: the bar under it already shows how far you are */
+.racebar.bytime>div{visibility:hidden}
+/* on it the mark, moving at the pace of your best, with a rim in the color of the page so it shows on the filled bar too; your best itself keeps its place on the line above */
+.racebar.bytime u::after{box-shadow:0 0 0 2px var(--bg)}
+/* Trail, Crowns and Sudoku: your time fills towards the mark, gray once it is past your best. Nothing under it */
+.racebar.own i{transition:transform 1s linear,background .2s}.racebar.own.over i{background:var(--muted)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.racebar.own)>.status:not(.gsay)::after{opacity:0}
+/* Mate Finder, Rated: there is nothing to fill, so no bar */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.board)>.status:not(.gsay)::after{display:none}
+html[data-room] .racebar{--line:#3A3A43;--ink:#F4F4F6;--good:#2FBF7A}
+/* the mark: as wide as the bar and moved along it, so it glides */
+.racebar s{position:absolute;inset:-4px 0;overflow:hidden}.racebar u{position:absolute;inset:0 3px 0 0;transition:transform 1s linear}
+.racebar u::after{content:"";position:absolute;left:0;top:0;width:3px;height:12px;border-radius:1.5px;background:var(--ink)}
+.racebar.over u::after{opacity:.45}
+/* points: this bar stands in for the time bar, the clock above says the time */
+html.lay-d[data-scr="game"]:not([data-x]) #stage#stage:has(>.racebar)>.timerbar{display:none}
+}
+@media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not([data-x]) .stage>.racebar{margin-top:-12px}}
+@media (prefers-reduced-motion:reduce){.racebar :is(i,u){transition:none}}

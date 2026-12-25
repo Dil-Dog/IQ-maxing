@@ -1,0 +1,10 @@
+/* ABOUT THIS FILE
+   The stage over a board: a count on the left, a row of what it counts beside it. Echo Grid's lamps: boards-lamps.css. The logic games have no stage
+   but one line over the board: logic-stage.css. Built by makeCue() (pages/games/readouts.js). Listed by play.css after stage.css and racks.css.
+*/
+@media (max-width:699px){
+/* ---- "3 of 6" over what it counts, the row beside it ---- */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught){display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/auto minmax(0,1fr);gap:0 14px;padding:0 16px;align-items:center;justify-items:start;text-align:left}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught) b{grid-area:2/1;font-size:26px;line-height:28px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught)>small{grid-area:3/1;font-size:13px;line-height:18px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue .cin.cin:has(.rules,.caught) .cfoot{grid-area:1/2/5/3;align-self:stretch;align-items:center;justify-content:flex-end;width:100%;min-width:0}
+}

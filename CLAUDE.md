@@ -73,13 +73,50 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `components/sound.js`, `components/game-sounds.js`, `components/ui-sounds.js`, `components/haptics.js`
 - `components/effects.js` (`FX`; `FX.accent()` = the current accent color), `components/motion.js` (`go`, `buildIn`, `countUp`)
 - `components/number-pad.js` (`keypad`), `components/level-strip.js` (`lvStrip`), `components/levels.js` (`LVL`)
-- `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`, `normBlock`)
+- `components/percentiles/` (`NORMS`, `normPct`, `bellSvg`)
 - `components/chess/` (the built-in engine, Stockfish, piece drawings)
 - The bold look (v180), rule: the accent color fills one big thing per screen (what to do now); things you only read get no box.
   `pages/progress/verdicts.js` (`gameReport()`): is a game clearly up, steady or down (last 5 rounds vs up to 20 before);
-  `pages/progress/progress-lab.js` lists the new Progress parts (Greek keeps the older Progress and results);
+  `pages/progress/progress-lab.js` lists the new Progress parts (Greek keeps the older Progress; results are shared since v183);
   `pages/today/tile-score.js` (a Today tile's score line), `pages/games-list/skill-page.js` (one skill's games with trend lines),
   `pages/games/results-page.js` (`resultPage()`, results with your usual range), `themes/greek/list-screens.css` (those lists in Greek)
+- v183 (five review loops on the bold look): `components/manual/` (`manual.js`: the how-to card, with a worked example drawn for every game),
+  `components/tab-bar/scroll-header.js`, `pages/games/readouts.js` (the line above a game: time, points, level, best),
+  `pages/games-list/round-trace.js` (a skill page's round charts), `pages/leaderboard/todays-ranking.js`, `pages/trials/trial-facts.js`,
+  `pages/settings/theme-pictures.js`; Chess Coach: `coach-words.js` (fits the coach's text without changing the board's size),
+  `review-graph.js` (who was better), `lessons/lesson-frame.js` (name, step bar and keys around every lesson step).
+  Dylan's own picks, keep them: the round color dial, the Colosseum, green Greek Today tiles (the bright green), time-of-day Greek skies,
+  green hills on Greek Trials, the coach's old helmet, a Mirror with no face, the chess advantage bar beside the board in both looks, the home key red on Today
+- v183, second round (ten review loops): every skill has its own stage in `themes/lab/screens/` (`dark-room.css` memory, `studio.css` Rotation and Cube Fold,
+  `type-tray.css` words, `machine-body.css` speed, `logic-stage.css` boards; Greek: `play-vase.css`, `play-stages.css`, `play-wax.css`, `play-pads.css`).
+  Shared: `materials.css` and `key-depth.css` (keys and light), `say-strip.css` and `why-line.css` (what the game says after an answer),
+  `answer-shown.css` and `shape-shown.css` (solid green only when earned, a shown answer is outlined), `round-lamps.js` (one lamp a question).
+  Screens: `skill-lanes.js` (Progress rows), `round-trace.js` (skill page lines), `row-art.js` (a row's drawing, filled in after opening), `results-dial.js` and
+  `results-strip.js` (results), `stair-art.js` (Trials), `podium-art.js` and `next-step.js` (Leaderboard), `trail-board.js`, `region-slabs.js` (Crowns),
+  `turned-pieces.js` (solid chess pieces, render tool in `src/assets/chess/make/`).
+  Round three (v183): Series is a padlock (`series-lock.js`, `series-lock.css`, Greek `play-lock.css`), Unscramble a lit sign (`sign.css`, `sign-letters.css`, `sign-letters.js`,
+  Greek `play-architrave.css`), `live-line.js` (the big time and score above every game), `board-case.css` (a board and its tools in one case), Greek `play-crafts.css` and `play-tray.css`,
+  `pawn-art.js` (Leaderboard), the wall and rock stairs of Trials (render scripts in `src/assets/trials/make/`).
+  The things games are made of: Pairs is a cabinet of lockers (`pairs-door.css`, `pairs-motion.css`), Crowns stand on velvet (`crowns-stand.css`, pictures and script in
+  `src/assets/crown/`), Trail has a rope spool (`trail-spool.js`), N-Back a board of light bulbs with the past in layers under it (`nback-block.js`, `nback-block.css`, `nback-room.js` the lamps at the end, Greek `play-shields.css`), Quick Math drums
+  (`math-machine.css`), Echo Grid and Digit Span cases (`echo-case.css`, `digit-case.css`), Symbol Code's belt (`code-belt.css`), Ink's drips (`ink-drip.js`), Mate Finder's banner
+  and move strip (`mate-scene.css`, `mate-moves.js`). `mode-key.js`: the small key above a game that opens its modes; `race-bar.js`: the bar that races your best.
+  `why-line.css` (the reason after an answer; the mistake is marked on the key you pressed), `answer-won.css`, `answer-plate.css`.
+  One chart line for results and skill pages: `traceLine` in `round-trace.js` (up is always better, no dot per round). `hero-art/pictures.js` (`heroPicture`): objects for lists and pages.
+  Greek games stand before a horizon (`play-landscape.css`). `fast_css.py` (called by `build.py`) writes out `:is(...)` lists in the built page only.
+  A name registered with `@property` belongs to the whole page: `build.py` stops when another screen uses it too.
+  **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
+- v183, round four (ten loops, notes in `/mnt/project-files/improved-look-v183/round4/`): `sign-fall.js` (a wrong word tumbles), `quick-math-method.js` (a way to work it out),
+  `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-strap.js` (the group of Odd one out), `sudoku-solved.css` (the solved sheet turns over), `sudoku-wrong.js` (what a wrong number breaks), `sudoku-proof.js` (why a hint is right; the player lays the number), `number-shaped.css` (Number Hunt's keys and gold end), `word-logic/word-end.js` (the stack of links at the end), `digit-stairs.css`, `number-lit.css` (Number Hunt: a panel of lit keys),
+  `sudoku-lock.css` and `sudoku-say.js` (green edge on a finished box; the reason has a place that is always kept free, so no key moves), chess: `board-acts.js`, `last-move-line.js`,
+  `chess-acts.css`, `chess-hush.css`; Greek: `play-wins.css`, `play-one-light.css`, `play-floor.css`. Lesson: put a change beside the old version blind before keeping it; strong screens only get repairs.
+- v183, round five (nine loops, notes in `/mnt/project-files/improved-look-v183/round5/`): the ends are made of the player's own round and stay round the score:
+  `number-hunt-end.js` (25 keys fly into a ring, `number-medal.css`), `sudoku-end.js` (the solved sheet lies down, the time stands on it), `word-logic/word-end.js` then `word-ring.js`,
+  `symbol-code-end.js`, `symbol-code-wheel.js` and `symbol-code-dial.js` (the key becomes a wheel), `nback-room.js` (a lamp for every match, caught or missed) and `nback-ring.js`.
+  Sudoku: `sudoku-ask.js` (a hint asks first), `sudoku-lift.js` (a finished box lifts), `sudoku-notes.js`, `sudoku-count.css` ("3 left" on every number key), `sudoku-show.js` (the bands).
+  N-Back: the bulb itself answers (`nback-answer.css`), a missed match is told once the next light is out (`nback-miss.css`). Odd one out hangs on chains (`word-chain.css`).
+  Shared: `badges.css` (check and cross), low phones `small-line.css`, `small-room.css`, `small-words.css`, `small-fit.css`, results there `results-low.css`.
+  Number Hunt's clock starts when the numbers appear (Dylan, 2026-12-25). Symbol Code keeps its look in play (Dylan, 2026-12-25).
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
 - `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines

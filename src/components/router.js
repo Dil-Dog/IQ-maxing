@@ -5,7 +5,7 @@ const App = {
   current: null, cleanups: [],
   clean() { this.cleanups.forEach(f => { try { f(); } catch (e) {} }); this.cleanups = []; window.IQ_test = null; },
   skip: null,
-  route() { if (this.skip !== null) { const s = this.skip; this.skip = null; if (s === location.hash.slice(1) && ((this.current && this.current.id === s) || (s === "progress" && $(".prog")))) return; } const id = location.hash.slice(1); const g = gameById(id); if (g && (g.id === "mate" || g.id === "coach") && !window.Chess) { const cs = document.getElementById("chessjs"); if (cs && !cs.dataset.wait) { cs.dataset.wait = 1; cs.addEventListener("load", () => { delete cs.dataset.wait; this.route(); }, { once: true }); } if (cs) return; } const H0 = document.documentElement.dataset.scr; if (g && H0 === "games") this.place = { id: this.shown, y: scrollY }; const from = this.current; this.clean(); const sv = id.startsWith("skill-") && catOf(id.slice(6)) ? id : ""; const gv = id === "games" || sv; if (!g) this.backTo = id === "" ? "" : gv ? id : id === "progress" ? "progress" : ""; const H = document.documentElement; H.classList.remove("help", "sheet-open"); H.dataset.scr = g ? "game" : id === "progress" ? "prog" : gv ? "games" : "home"; if (g) this.openGame(g); else if (id === "progress") { this.current = null; renderProgress(); } else { this.current = null; this.render(gv ? (sv || "games") : ""); } this.shown = id; window.scrollTo(0, from && !g && this.place && this.place.id === id ? this.place.y : 0); if (sv) { const c = $(".skchips .on"), r = c && c.parentNode; if (r) r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.offsetWidth) / 2; } if (!g && pendingCat) { const el = document.getElementById("cat-" + pendingCat); pendingCat = null; if (el) el.scrollIntoView(); } Chrome.paint(); },
+  route() { if (this.skip !== null) { const s = this.skip; this.skip = null; if (s === location.hash.slice(1) && ((this.current && this.current.id === s) || (s === "progress" && $(".prog")))) return; } const id = location.hash.slice(1); const g = gameById(id); if (g && (g.id === "mate" || g.id === "coach") && !window.Chess) { const cs = document.getElementById("chessjs"); if (cs && !cs.dataset.wait) { cs.dataset.wait = 1; cs.addEventListener("load", () => { delete cs.dataset.wait; this.route(); }, { once: true }); } if (cs) return; } const H0 = document.documentElement.dataset.scr; if (g && H0 === "games") this.place = { id: this.shown, y: scrollY }; const from = this.current; this.clean(); const sv = id.startsWith("skill-") && catOf(id.slice(6)) ? id : ""; const gv = id === "games" || sv; if (!g) this.backTo = id === "" ? "" : gv ? id : id === "progress" ? "progress" : ""; const H = document.documentElement; H.classList.remove("help", "first", "sheet-open"); H.dataset.scr = g ? "game" : id === "progress" ? "prog" : gv ? "games" : "home"; if (g) this.openGame(g); else if (id === "progress") { this.current = null; renderProgress(); } else { this.current = null; this.render(gv ? (sv || "games") : ""); } this.shown = id; window.scrollTo(0, from && !g && this.place && this.place.id === id ? this.place.y : 0); if (sv) { const c = $(".skchips .on"), r = c && c.parentNode; if (r) r.scrollLeft = c.offsetLeft - r.offsetLeft - (r.clientWidth - c.offsetWidth) / 2; } if (!g && pendingCat) { const el = document.getElementById("cat-" + pendingCat); pendingCat = null; if (el) el.scrollIntoView(); } Chrome.paint(); },
   header() {
     const d = S(); const total = Object.values(d.stats).reduce((a, s) => a + s.plays, 0);
     const cur = this.current ? this.current.cat : null;
@@ -35,8 +35,8 @@ const App = {
     const c = catOf(g.cat);
     const modesH = g.modes ? `<div class="modes" role="group" aria-label="Difficulty">${g.modes.map(m => `<button class="mode" data-m="${m.k}">${m.label}</button>`).join("")}</div>` : "";
     { const di = dayInfo();
-      $("#app").innerHTML = this.header() + `<div class="gwrap"><div class="gmain"><div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2>${gameIco(g.id, "gico gh")}${g.name}</h2><span class="chip">${catIco(c.k)}<span class="gcode">${gcode(g)}</span> ${c.name}</span><button class="ghelp" id="ghelp" aria-label="How to play">?</button><div class="gmeta" id="gmeta"></div></div><div class="stage" id="stage"></div></div><aside class="gside" aria-label="How to play and difficulty">${manual(g)}<p class="howto">${g.how}</p>${modesH}<div class="gmini">${ringGlobe(di.frac, 48)}<div><b>Today ${di.doneN} of ${di.picks.length}</b><br>${di.doneN === di.picks.length ? "All done" : "Next: " + di.next.name}</div></div></aside></div>`;
-      $("#ghelp").onclick = () => { document.documentElement.classList.toggle("help"); aimDemo(); };
+      $("#app").innerHTML = this.header() + `<div class="gwrap"><div class="gmain"><div class="gbar"><button class="back" id="back" aria-label="All games">←</button><h2${g.name.length > 10 ? ' class="glong"' : ""}>${gameIco(g.id, "gico gh")}${g.name}</h2><span class="chip">${catIco(c.k)}<span class="gcode">${gcode(g)}</span> ${c.name}</span><button class="ghelp" id="ghelp" aria-label="How to play">?</button><div class="gmeta" id="gmeta"></div></div><div class="stage" id="stage"></div></div><aside class="gside" aria-label="How to play and difficulty">${manual(g)}<p class="howto">${g.how}</p>${modesH}<div class="gmini">${ringGlobe(di.frac, 48)}<div><b>Today ${di.doneN} of ${di.picks.length}</b><br>${di.doneN === di.picks.length ? "All done" : "Next: " + di.next.name}</div></div></aside></div>`;
+      $("#ghelp").onclick = () => { manualBest(g); document.documentElement.classList.toggle("help"); };
     }
     applyTheme(); enter();
     $("#app").onclick = e => { navClick(e); };
@@ -47,9 +47,11 @@ const App = {
   },
   start(g) {
     const m = modeOf(g); $$(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-    const stage = $("#stage"); stage.innerHTML = ""; stage.classList.remove("out", "stage-in"); void stage.offsetWidth; stage.classList.add("stage-in"); let alive = true; this.cleanups.push(() => alive = false);
+    document.documentElement.toggleAttribute("data-room", g.room ? g.room() : g.cat === "memory"); // the memory games and Unscramble turn the whole screen dark (themes/lab/screens/dark-room.css)
+    document.documentElement.dataset.play = g.id; // the game on screen, then "results": Greek puts a landscape behind some (themes/greek/play-landscape.css)
+    ModeKey.put(); const stage = $("#stage"); stage.innerHTML = ""; stage.classList.remove("out", "stage-in"); void stage.offsetWidth; stage.classList.add("stage-in"); let alive = true; this.cleanups.push(() => alive = false);
     const key = statKey(g.id, m);
-    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">${document.documentElement.dataset.skin === "greek" ? g.statLabel : "Best"} <b>${g.fmt(st.best)}</b></span>` : ""; };
+    const bestChip = () => { const st = S().stats[key]; if (g.id !== "mate") $("#gmeta").innerHTML = st && st.best != null ? `<span class="chip">Best <b>${g.fmt(st.best).replace(/ (moves|pts|correct|digits)$/, "<u> $1</u>")}</b></span>` : ""; };
     bestChip();
     const ctx = {
       mode: m,
@@ -61,22 +63,21 @@ const App = {
       meta: html => { $("#gmeta").innerHTML = html; },
       done: (score, note, extra) => {
         if (!alive) return; this.clean();
-        const r = record(key, score, g.dir); bestChip(); window.__jd = g.id;
+        const r = record(key, score, g.dir); /* the line above keeps the old best: the finished board must not tell what the result says */ window.__jd = g.id;
         const past = S().stats[key].hist.slice(0, -1), prev = past.map(h => h[1]); // past = saved entries, prev = just the scores
-        const show = () => { if (!stage.isConnected) return; stage.classList.remove("out");
-        const burst = r.isBest && !r.first ? `<span class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * 360 / 14}deg"></i>`).join("")}</span>` : "";
-        const lab = document.documentElement.dataset.skin !== "greek", sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";
-        if (lab) stage.innerHTML = resultPage(g, m, score, note, extra, past, r, sig); else stage.innerHTML = `<div class="panel result"><div class="eyebrow">Round complete${sig} · ${g.name}${g.modes ? " · " + g.modes.find(x => x.k === m).label : ""}</div><div class="scorewrap"><svg class="sring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke="var(--track)"/><circle class="arc" cx="60" cy="60" r="54" stroke="var(--red)" transform="rotate(-90 60 60)"/></svg>${burst}<div class="score big" id="scoreN">${g.fmt(score)}</div></div>${note ? `<p style="margin:0;color:var(--muted)">${note}</p>` : ""}${normBlock(g, m, score, extra, past)}${r.isBest && !r.first ? `<span class="badge">New personal best</span>` : r.first ? `<span class="badge">First score logged</span>` : `<p style="margin:0;color:var(--muted)">Personal best: <b class="mono">${g.fmt(r.best)}</b></p>`}${prev.length ? `<p style="margin:0;color:var(--muted);font-size:13px">Last ${Math.min(5, prev.length)}: <span class="mono">${prev.slice(-5).map(g.fmt).join(" · ")}</span></p>` : ""}<div class="olb" data-olb></div><div class="row"><button class="btn pri" id="again">Play again</button><button class="btn" id="home">All games</button></div></div>`;
+        const show = () => { if (!stage.isConnected) return; stage.classList.remove("out"); document.documentElement.removeAttribute("data-room"); document.documentElement.dataset.play = "results";
+        const sig = "​‌​​​‌​​​‌‌​‌​​‌​‌‌​‌‌​​​‌​​​‌​​​‌‌​‌‌‌‌​‌‌​​‌‌‌";
+        stage.innerHTML = resultPage(g, m, score, note, extra, past, r, sig); // both looks
         const nl = stage.querySelector("[data-norms]"); if (nl) nl.onclick = () => { pendingNorms = true; };
         $("#again").onclick = () => this.start(g); { const bk = App.backTo, h = $("#home"); h.textContent = h.classList.contains("pri") ? "Back to Today" : !bk ? "Today" : bk === "progress" ? "Progress" : bk === "games" ? "All games" : catOf(bk.slice(6)).name; h.onclick = e => { if (bk && !h.classList.contains("pri")) location.hash = bk; else go("", e.currentTarget); }; }
-        if (lab) wireResult(stage, g, score); else $("#again").focus({ preventScroll: true });
+        wireResult(stage, g, score);
         Sound.play(r.isBest && !r.first ? "win" : "end");
-        if (!lab) countUp($("#scoreN"), score, g.fmt); if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
+        if (window.Online) Online.result(stage.querySelector("[data-olb]"), key);
         };
-        if (reduced) show(); else { stage.classList.add("out"); setTimeout(show, 300); }
+        if (reduced) show(); else if (!handOver(stage, show)) { stage.classList.add("out"); setTimeout(show, 300); } // a finished board goes into the results (pages/games/results-handover.js)
       },
     };
-    g.mount(stage, ctx);
+    g.mount(stage, ctx); if (g.id !== "coach") LiveLine.watch(stage, raceBar(stage, g, S().stats[key]), liveBest(g, S().stats[key]));
   }
 };
 

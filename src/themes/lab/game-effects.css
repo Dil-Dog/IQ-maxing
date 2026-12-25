@@ -23,16 +23,10 @@
 .opts button{animation:mxin .32s cubic-bezier(.3,1.3,.5,1) backwards}
 .opts button:nth-child(1){animation-delay:.28s}.opts button:nth-child(2){animation-delay:.32s}.opts button:nth-child(3){animation-delay:.36s}.opts button:nth-child(4){animation-delay:.4s}.opts button:nth-child(5){animation-delay:.44s}.opts button:nth-child(6){animation-delay:.48s}
 @keyframes mxin{from{transform:scale(.7);opacity:0}}
-/* series answer reveal */
-.seq span.q.ok{border-style:solid;border-color:var(--good);color:var(--good)}
-.seq span.q.no{border-style:solid;border-color:var(--red);color:var(--red)}
-/* unscramble solved word */
-.tiles span.win{border-bottom-color:var(--good)}
 /* memory grids: lit squares spring up */
 .pgrid button.lit{animation:litpop .28s cubic-bezier(.3,1.5,.5,1)}
 @keyframes litpop{from{transform:scale(.88)}}
 /* number hunt digits snap in, digit span */
-.digit{transform-origin:50% 50%}
 /* phone polish */
 @media (max-width:560px){
   .wrap{padding-block:10px 36px}
@@ -64,4 +58,3 @@
 /* the morph label scales with transform rather than re-laying out its font size */
 .morph span{left:0;top:0;transform-origin:0 0;will-change:transform}
 @media (prefers-reduced-motion:reduce){.sd .c.cmp::after{animation:none}}
-

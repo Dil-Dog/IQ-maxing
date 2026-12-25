@@ -1,0 +1,46 @@
+/* ABOUT THIS FILE
+   The stage: one dark display above a board that says what to do now. A small line, a big value, and a row at its foot (stage-rows.css). It takes the height the board leaves; under 140px everything stands on one line.
+   Built by makeCue() in pages/games/readouts.js. Listed by play.css.
+*/
+.cue{display:none}
+@media (max-width:699px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue{order:-1;flex:1 1 0;min-height:64px;display:block;container-type:size;box-sizing:border-box;border-radius:var(--r);background:var(--tile);color:var(--tile-ink)}
+html.lay-d[data-scr="game"]:not([data-x]):not([data-skin="greek"]) .stage>.cue{background:var(--disp-bg);box-shadow:var(--disp-sh)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin{height:100%;box-sizing:border-box;padding:16px;display:grid;grid-template:20px minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;align-items:center;text-align:center}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin small{grid-row:1;font-size:15px;line-height:20px;color:var(--tile-muted);white-space:nowrap}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{grid-row:2;font-family:var(--f-wide);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(30px,20cqh,42px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(56px,48cqh,120px);line-height:.9;letter-spacing:-.04em}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin :is(small,b):empty{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot{grid-row:3;width:100%;display:flex;justify-content:center;color:var(--tile-ink)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty) .cfoot{grid-row:2/4}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .cin>:is(small,b){color:#4AD494}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.bad .cin>:is(small,b){color:#FF8E92}
+/* ticks: what is done is white, the one you are on is the accent */
+html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks{gap:3px;height:20px;align-items:flex-end}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks[data-n="49"]{gap:2px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i{flex:1 1 0;max-width:12px;height:12px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .15s}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i.on{background:#D9D9DF}html.lay-d[data-scr="game"]:not([data-x]) .stage .ticks i.now{background:var(--red);height:20px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .ticks:not(.marks) i{background:#4AD494;height:12px}
+/* lamps: one for each square of the pattern */
+html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps{gap:8px}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{flex:1 1 0;max-width:72px;height:clamp(16px,14cqh,36px);border-radius:var(--r-in);background:rgba(255,255,255,.07);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.09);transition:background .12s}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.on{background:linear-gradient(#FFF,#D9D9DF);box-shadow:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.now{background:var(--red)}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i.miss{background:none;box-shadow:inset 0 0 0 2px #FF8E92}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue.good .lamps i{background:#4AD494;box-shadow:none}
+/* ---- one line: words on the left, the row on the right ---- */
+@container (max-height:139px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)){display:flex;align-items:center;gap:14px;padding:0 14px;text-align:left}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:not(:has(.rules,.caught)) .cfoot{flex:1 1 0;width:auto;min-width:0;justify-content:flex-end}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b{font-size:22px}html.lay-d[data-scr="game"]:not([data-x]) .stage .cin b.num{font-size:clamp(34px,58cqh,76px);line-height:1}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(>b:empty):not(:has(.rules))>small{display:none}
+html.lay-d[data-scr="game"]:not([data-x]) .stage .cin:has(.lamps)>small{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage .lamps i{height:24px}
+}
+@media (prefers-reduced-motion:reduce){html.lay-d[data-scr="game"]:not([data-x]) .stage .cfoot :is(i,svg){animation:none;transition:none}}
+/* while "?" is open the page scrolls, so the stage keeps a height of its own */
+html.lay-d.help[data-scr="game"]:not([data-x]) .stage>.cue{flex:none;height:150px}
+}
+@media (max-width:699px) and (max-height:620px){
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cue{min-height:56px}
+/* no room for the stage here: the readout line says it, and the board keeps cells big enough to tap */
+html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.cue{display:none}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>:is(.trail,.crowns))>.status .cq{display:inline}
+}
+/* Pairs keeps its tray only where the cards leave room for it */
+@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.status .cq{display:inline}html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.pairs)>.cue{display:none}}

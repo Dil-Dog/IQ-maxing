@@ -1,0 +1,36 @@
+/* ABOUT THIS FILE
+   What happens on Chess Coach's boards, in both looks: a check (the king's square goes solid red, an arrow comes from the piece that gives it), the rings round
+   the squares the coach names (on the board and in his words), a captured piece on its way to the taker's row, and the two kings on the result.
+   The moving is done in pages/games/chess-coach/board-acts.js. A part of chess.css, which lists it.
+*/
+/* ---- check ---- */
+html:not(#m) .cc .board .sq.chk::before{background:linear-gradient(#E8343B,#C4161F)!important;opacity:1!important;box-shadow:inset 0 0 0 2px #FFF,inset 0 0 0 3px rgba(80,0,6,.5)}
+html:not(#m) .cc .board .sq.chk .pc.b svg{filter:drop-shadow(0 0 .7px #FFF) drop-shadow(0 0 .7px #FFF)}
+html:not(#m):not(#n):not(#o) .cc-play .ccbar.me .turn.chk{color:var(--bad);font-weight:700}
+/* ---- mate: only the line it runs over is lit, from the piece that gives it to the king ---- */
+html:not(#m):not(#n) .cc .board .sq.mline::before{content:"";position:absolute;inset:0;opacity:1!important;box-shadow:none;animation:ccline .16s ease-out}html:not(#m):not(#n) .cc .board .sq.mline.won::before{background:linear-gradient(#35B277,#1C945B)!important}html:not(#m):not(#n) .cc .board .sq.mline.lost::before{background:rgba(217,31,39,.42)!important}
+@keyframes ccline{from{opacity:0}}@media (prefers-reduced-motion:reduce){.cc .board .sq.mline::before{animation:none}}
+/* ---- the squares he names: white with a dark rim, so it shows on every square and stays apart from red (the last move) and green (a hint) ---- */
+.ccring{position:absolute;z-index:0;inset:1.5px;border-radius:50%;pointer-events:none;border:3px solid #FFF;box-shadow:0 0 0 1.5px #17171B,inset 0 0 0 1.5px #17171B}
+.ccsq{font-weight:700;white-space:nowrap;border-radius:99px;padding:0 .36em;box-shadow:inset 0 0 0 1.5px currentColor}
+/* a hint has its own frame */
+.sq.hint .ccring{display:none}
+/* ---- a captured piece in the air ---- */
+.cctaken{position:fixed;z-index:60;pointer-events:none;will-change:transform}
+.cctaken .pc::before{display:none!important}.cctaken svg{display:block;width:100%;height:100%;overflow:visible}
+/* ---- the result: the winner's king stands over the other one ---- */
+.cckings{position:absolute;z-index:1;right:12px;top:12px;width:122px;height:104px;pointer-events:none}
+.cckings i{position:absolute;bottom:0;height:100%;aspect-ratio:298/462}.cckings :is(img,svg){position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cckings .up{right:0}.cckings .up.two{right:58px}
+.cckings .down{right:46px;transform:translate(-6%,23%) rotate(-88deg) scale(.82)}
+html[data-skin="greek"] .cckings img,html:not([data-skin="greek"]) .cckings svg{display:none}
+html[data-skin="greek"] .cckings i:is(*,#x) svg{filter:drop-shadow(0 0 1px #E4DCCB) drop-shadow(0 0 1px #E4DCCB)}
+/* graphite on the dark display: a light edge keeps his outline */
+html:not([data-skin="greek"]) .cckings img{filter:drop-shadow(0 0 .8px rgba(255,255,255,.75)) drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+@keyframes cckfall{from{transform:none}30%{transform:rotate(-9deg)}}
+.cckings .down{animation:cckfall .3s cubic-bezier(.5,0,.7,1) .32s backwards}
+html:not([data-x]) .ccover .panel:has(.cckings){position:relative}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 130px)}
+@media (max-height:760px){.cckings{top:10px;right:10px;width:92px;height:78px}.cckings .up.two{right:42px}.cckings .down{right:31px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 100px)}}
+@media (prefers-reduced-motion:reduce){.cckings .down{animation:none}}
+@media (max-height:620px){.cckings{width:70px;height:58px}.cckings .up.two{right:32px}.cckings .down{right:23px}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:calc(100% - 74px)}}
+@media (max-width:340px){.cckings{display:none}html:not([data-x]) .ccover .panel:has(.cckings) :is(.eyebrow,.ccbig,.ccdelta,p){max-width:none}}

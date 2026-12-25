@@ -8,7 +8,6 @@
 .tgl svg{width:16px;height:16px}
 .tgl:active{transform:rotate(30deg)}
 .chips{align-items:center}
-
 /* ===== Lab Instruments, dark: graphite page, light instruments, same red ===== */
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -52,14 +51,13 @@
 [data-theme="dark"] .sd .c.sel{background:var(--ink);color:#111114}
 [data-theme="dark"] .mx{background:linear-gradient(170deg,#24242A,#16161A);box-shadow:0 24px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.05)}
 [data-theme="dark"] .mx .tile{background:#0F0F12}
-[data-theme="dark"] .opts button,[data-theme="dark"] .seq span,[data-theme="dark"] .sch button{box-shadow:0 6px 14px rgba(0,0,0,.3)}
+[data-theme="dark"] .opts button,[data-theme="dark"] .sch button{box-shadow:0 6px 14px rgba(0,0,0,.3)}
 [data-theme="dark"] .opts button:hover,[data-theme="dark"] .sch button:hover,[data-theme="dark"] .inkbtns button:hover{border-color:#5A5A63}
 [data-theme="dark"] .pgrid button,[data-theme="dark"] .pairs .bk{background:linear-gradient(170deg,#2A2A31,#1A1A1F);box-shadow:0 10px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
 [data-theme="dark"] .pgrid button.lit{background:var(--red)}
 [data-theme="dark"] .pgrid button.bad{background:#55555E}
 [data-theme="dark"] .pairs .fr{background:var(--panel2)}
 [data-theme="dark"] .sch button.done{background:#0B0B0D;color:#3A3A42;border-color:#1A1A1F}
-[data-theme="dark"] .tiles span{background:linear-gradient(170deg,#2A2A31,#1A1A1F);box-shadow:0 8px 14px rgba(0,0,0,.45)}
 [data-theme="dark"] .status.good{color:#2FBF7A}
 [data-theme="dark"] .opts button.ok{border-color:#2FBF7A;background:rgba(47,191,122,.12)}
 [data-theme="dark"] .pc.b{color:#16161A;text-shadow:0 0 1px rgba(255,255,255,.6),0 3px 4px rgba(0,0,0,.4)}

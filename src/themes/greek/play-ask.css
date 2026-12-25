@@ -1,0 +1,16 @@
+/* ABOUT THIS FILE
+   Greek theme: the line that says what to do in a game. Alegreya is a small letter, and the frames round it are rich, so it is set two sizes larger and one weight
+   heavier than in Lab: as large as the reason that takes its place after an answer (themes/lab/screens/why-line.css). Listed by play.css.
+*/
+html[data-skin="greek"]{--ask:21px;--askl:24px}
+@media (max-height:740px){html[data-skin="greek"]{--ask:19px;--askl:22px}}
+@media (max-height:620px){html[data-skin="greek"]{--ask:17px;--askl:18px}}
+/* the question strip; Rotation and Ink write theirs with data-ask */
+html[data-skin="greek"][data-scr="game"] #stage#stage .say:not(.ok,.no),html[data-skin="greek"][data-scr="game"] #stage#stage .say:not(.ok,.no)>span:not(:has(>i)),html[data-skin="greek"][data-scr="game"] #stage#stage :is(.rtgt,.inkbox)[data-ask]::before{font-size:var(--ask);line-height:var(--askl);font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+/* a hint is two lines in the same strip */
+html[data-skin="greek"][data-scr="game"] #stage#stage .say:not(.ok,.no)>span:has(>i){font-weight:600}
+@media (min-height:741px){html[data-skin="greek"][data-scr="game"] #stage#stage .say:not(.ok,.no)>span:has(>i){font-size:17px;line-height:20px}}
+/* Series: inside the shackle, where the lowest phones have one short line */
+@media (max-height:660px){html[data-skin="greek"][data-scr="game"] #stage#stage .slk-bow>.say:not(.ok,.no),html[data-skin="greek"][data-scr="game"] #stage#stage .slk-bow>.say:not(.ok,.no)>span:not(:has(>i)){font-size:16px;line-height:17px}}
+/* the second line of the memory games, Trail, Crowns and Mate Finder, under a large word */
+@media (max-width:699px) and (min-height:741px){html[data-skin="greek"][data-scr="game"] #stage#stage#stage#stage :is(.cin small,.gsay:not(.good,.bad)){font-size:18px!important;line-height:22px!important;font-weight:600}}

@@ -2,6 +2,12 @@
    Coach explanations, part 3: why a move is bad, and hints.
 */
 /* ---- why a move is bad. fen = before, u = the move played, R = engine after it ({pv, score} for the opponent), best = {u, pv, score} ---- */
+// does the engine's score (for the opponent, after your move) agree that this exchange loses what it seems to lose? (65 = a pawn)
+function cxLossBacked(fen, R, F) {
+  let mat = 0; const g = new Chess(fen), me = g.turn(); if (!R || R.score == null) return true;
+  for (const row of g.board()) for (const p of row) if (p && p.type !== "k") mat += (p.color === me ? -1 : 1) * CX_V[p.type];
+  return R.score / 65 - mat >= -F.net * 0.6;
+}
 function ccBad(fen, u, R, best, o = {}) {
   const g0 = new Chess(fen), me = g0.turn(), B0 = cxGrid(g0);
   const poss = o.poss || "your", Opp = o.Opp || (me === "w" ? "Black" : "White"), oppPoss = o.oppPoss || "their";
@@ -24,13 +30,19 @@ function ccBad(fen, u, R, best, o = {}) {
     return res(k <= 1 ? `${bs} was checkmate.` : `There was checkmate in ${k} moves, starting with ${bs}.`, "tactic");
   }
   const LM = pv.length ? cxLine(fen, [u].concat(pv), 7, 1) : null; // from your side, your move first
+  const loses = L => cxWins({ net: -L.net, best: L.worst, worst: L.best, took: L.lost, lost: L.took, promo: L.lost.find(x => x.promo) }, poss);
+  const later = w => `, a few moves later ${cxSV(Opp, w.split(" ")[0])} ${w.split(" ").slice(1).join(" ")}.`;
+  // a capture that is taken back at once: say what goes on that square, the way the board shows it, as long as the engine's score agrees. Its line often gives
+  // something back later, so the end of the line said "wins a pawn" while a knight was being taken. A loss that only comes later is said as "a few moves later" (v183)
+  if (LM && m.captured && LM.moves[1] && LM.moves[1].captured && LM.moves[1].to === m.to) {
+    const F = cxLine(fen, [u, pv[0]], 2, 1), now = F.net <= -1 && cxLossBacked(fen, R, F) ? loses(F) : "", w = now || (LM.net <= -1 ? loses(LM) : "");
+    if (w) return res(`Taking on ${m.to} doesn't work. After ${rs}${now || Opp === "You" || !/^wins (a pawn|your \w+( on [a-h][1-8])?)$/.test(w) ? later(w).replace(" a few moves later", "") : later(w)}`, "calc"); // "a few moves later" only where that sentence is recorded
+  }
   if (LM && LM.net <= -1 && LM.moves[1]) {
     const r0 = LM.moves[1], RM = cxMotifs(fen1, pv[0]) || {}, vic = LM.worst;
-    const lostW = cxWins({ net: -LM.net, best: vic, worst: LM.best, took: LM.lost, lost: LM.took, promo: LM.lost.find(x => x.promo) }, poss);
+    const lostW = loses(LM);
     const lineTxt = ""; // no move lists: beginners need one plain sentence
     const vs = vic && vic.sq, vp = vic && vic.p, hit = p => -LM.net >= CX_V[p] - 1;
-    // a capture that doesn't work
-    if (m.captured && r0.captured && r0.to === m.to) return res(`Taking on ${m.to} doesn't work. After ${rs}, ${cxSV(Opp, lostW.split(" ")[0])} ${lostW.split(" ").slice(1).join(" ")}.${lineTxt}`, "calc");
     // the moved piece itself is simply taken
     if (r0.captured && r0.to === m.to && m.piece !== "p" && vs === m.to) {
       const def = cxAttackers(B1, m.to, me).length, cheap = CX_V[r0.piece] < CX_V[m.piece];
@@ -49,7 +61,7 @@ function ccBad(fen, u, R, best, o = {}) {
     if (RM.disc && (RM.disc.p === "k" || vs === RM.disc.sq) && vp !== "p") return res(`${cxSV(Opp, "has")} ${rs}, opening a line for the ${CC_PN[RM.disc.by]} to hit the ${CC_PN[RM.disc.p]}. That ${lostW}.`, "tactic");
     if (LM.lost.some(x => x.promo) && -LM.net >= 3) return res(`It lets ${Opp === "You" ? "your" : Opp + "'s"} pawn run through to become a queen.`, "endgame");
     const first = LM.moves.findIndex((x, j) => j > 0 && x.captured && x.color !== me);
-    if (lostW && first >= 4) return res(`After ${rs}, a few moves later ${cxSV(Opp, lostW.split(" ")[0])} ${lostW.split(" ").slice(1).join(" ")}.`, "calc");
+    if (lostW && first >= 4) return res(`After ${rs}${later(lostW)}`, "calc");
     if (lostW) return res(`After ${rs}, ${cxSV(Opp, lostW.split(" ")[0])} ${lostW.split(" ").slice(1).join(" ")}.${lineTxt}`, "calc");
   }
   // 3. missed a material win

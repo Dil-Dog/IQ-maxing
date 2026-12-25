@@ -10,3 +10,4 @@
 @media (max-width:560px){.pk svg.gico{width:32%;top:7%}}
 @media (max-width:999px) and (max-height:760px){.pk svg.gico{width:28%;top:6%}}
 @media (min-width:1000px){html.lay-d .h2x .pk svg.gico{width:24%;top:12%}}
+@include components/hero-art/hero-art.css
