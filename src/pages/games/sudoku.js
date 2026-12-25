@@ -78,7 +78,7 @@ G({
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
-      const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip under the board speaks only when it has something to say
+      const no = sv && sv !== sol[at], told = flat.size > 8 ? "Solved" : no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip under the board speaks only when it has something to say
       say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); say.textContent = told; fresh = -1;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
@@ -102,7 +102,7 @@ G({
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
       const boxed = fin.includes(units[2]) && boxPrev.size < 9; SFX.p(boxed ? "sudoku.box" : fin.length ? "sudoku.unit" : hint ? "sudoku.hint" : "sudoku.place"); if (justDone.size) SFX.p("sudoku.digit");
       if (!FX.ok()) return; const all = val.every((v, j) => v === sol[j]); if (boxed) closed(sg.children[b0], sg.children[b0 + 20], i);
-      (all ? [[0, 80]] : fin.filter(u => u !== units[2]).map(u => [u[0], u[8]])).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[1]], k));
+      if (!all) fin.filter(u => u !== units[2]).forEach((u, k) => sweep(sg.children[u[0]], sg.children[u[8]], k));
       if (!all) fin.filter(u => u !== units[2]).forEach((u, k) => u.forEach((j, m) => { if (j !== i && !(boxed && units[2].includes(j))) FX.a(sg.children[j], [{ transform: "none" }, { transform: "translateY(-5px)", offset: .4 }, { transform: "none" }], { duration: 260, delay: k * 90 + 30 + m * 36, easing: "ease-out" }); }));
     }
     // a finished box: green runs cell by cell outward from the number you placed last, each cell dips as it is reached (sdsink, --sd: when), then the box settles, the green fades and a green edge stays round it (sudoku-lock.css)
@@ -119,7 +119,7 @@ G({
       FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200 + SD_FLY, fill: "both", easing: "ease-out" });
       ctx.t(() => el.remove(), 1250 + SD_FLY);
     }
-    // a finished row or column (at the end the whole board): a band of light runs over it, from its first cell to its last, and it stays green for a moment
+    // a finished row or column: a band of light runs over it, from its first cell to its last, and it stays green for a moment
     function sweep(a, b, k) {
       const x = a.offsetLeft, y = a.offsetTop, w = b.offsetLeft + b.offsetWidth - x, h = b.offsetTop + b.offsetHeight - y, down = h > w * 2;
       const el = document.createElement("div"); el.className = "sdsweep" + (down ? " down" : ""); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; el.innerHTML = "<s></s><i></i>"; sg.append(el);
@@ -128,7 +128,7 @@ G({
       ctx.t(() => el.remove(), 950 + k * 90);
     }
     function complete() {
-      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 12, FX.tint(FX.GOOD, 0.32), { duration: 620, delay: 0 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
+      if (val.every((v, i) => v === sol[i])) { done = true; const time = end(.5); ctx.t(() => SFX.p("sudoku.solve"), 120); FX.wave($$(".c", sg), sg.children[sel] || sg, 38, FX.tint(FX.GOOD, 0.6), { duration: 520 }); ss.textContent = "Solved!"; ss.className = "status good"; ctx.t(() => ctx.done(time, (mistakes ? `${mistakes} mistake${mistakes === 1 ? "" : "s"}` : "No mistakes") + (hints ? ` · ${hints} hint${hints === 1 ? "" : "s"} (+${hints * 30}s)` : "")), 500); }
     }
     sg.onclick = e => { const el = e.target.closest("[data-i]"); if (el) { sel = +el.dataset.i; SFX.p("sudoku.select"); draw(); } };
     sp.onclick = e => {
