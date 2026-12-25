@@ -5,7 +5,7 @@
 */
 .stage .wlodd>.vopts.odd{--g:22px;--ln:58px;--vbw:70;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 6px}
 .stage .wlodd>.vopts.odd.shut{pointer-events:none}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:48;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button>.k{display:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button::before{content:none}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E9A!important;transition-duration:.03s!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
@@ -15,8 +15,6 @@ html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
 /* the name grows out of the upper edge of the four: it never crosses the reason above it */
 .wlodd .wname{transform-origin:50% 100%}
-/* why it is odd, on its own slab. The slab is drawn a step smaller, so its letters are set a step larger; found, the plate is a deeper green than the slab */
-html[data-scr] .stage .wlodd>.vopts.odd>button>.rtag.okt.okt{font-size:17px}html:not(#x):not(#y) .stage .wlodd>.vopts.odd>button.ok>.rtag.okt.okt{background:var(--ak-ok2)}
 /* a low bar: the word gives way to the plate with the reason */
 @media (max-height:740px),(min-width:700px){html .stage .wlodd>.vopts.odd>button:has(.rtag)>.vw{scale:.8;translate:0 calc(var(--ak-pl)*-.44)}}
 /* a link: the one of the pairs, standing up. Its two pins sit in the bar above and the bar below */
@@ -28,8 +26,8 @@ html[data-scr] .stage .wlodd>.vopts.odd>button>.rtag.okt.okt{font-size:17px}html
 .wlglow{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2FBF7A;opacity:0;pointer-events:none}html[data-skin="greek"] .wlglow{background:#6CBF4E}
 /* the closed strap */
 .wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
-@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:42}}
-@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--g:14px;--ln:38px;--vbw:80;padding-bottom:4px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:34;border-radius:9px!important}.wsl{left:26px}.wsl.r{left:calc(100% - 26px)}}
-@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:18px;--ln:50px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44}}
-/* Cinzel has one width only, and a wide one */
-@media (max-width:699px) and (min-height:741px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:38}}@media (max-width:699px) and (max-height:740px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:33}}@media (max-width:699px) and (max-height:620px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:31}}
+@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
+@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--g:14px;--ln:38px;--vbw:80;padding-bottom:4px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}.wsl{left:26px}.wsl.r{left:calc(100% - 26px)}}
+@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:18px;--ln:50px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
+/* Cinzel has one width only: its sizes lie closer together, so the words change less from question to question */
+@media (max-width:699px) and (min-height:741px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:50;--vbl:44}}

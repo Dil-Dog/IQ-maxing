@@ -3,7 +3,7 @@
 */
 /* ---------- Word Logic (verbal reasoning) ---------- */
 // analogy: "a b c | answer | three distractors | the link, said of both pairs | what each distractor really is, in the same order, for the key you picked | the name of the link, true of both pairs, for the bar between them (at most 19 letters)".
-// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates | only where the sentence cannot say it alone: why the odd one is odd, for its own slab".
+// odd: "four that fit | odd one | what the four share and what the odd one is | the shared thing in a word or two, for their plates | only where the sentence cannot say it alone: why the odd one is odd, for the list at the end".
 // The sentences leave out the last period and take at most two lines on a phone (about 50 letters); a distractor's own reason fits a key: at most 21 letters
 const VB_SRC = {
   analogy: [

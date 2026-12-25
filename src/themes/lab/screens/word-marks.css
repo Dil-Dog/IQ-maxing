@@ -13,7 +13,6 @@ html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--a
 /* after a miss: the sentence comes with the red word, quieter than the question */
 html .stage .ttray>.say.no{animation:wlwhy .2s .06s ease-out backwards}html .stage .ttray>.say.no>.ans-why{font-weight:500}@keyframes wlwhy{from{opacity:0}}
 @keyframes wlgo{from{opacity:0;translate:-8px 0}}
-.wlsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .status .wllv{margin-left:10px;color:var(--wy-ok);font:700 14px/20px var(--f-body);white-space:nowrap}
 html[data-theme="dark"] .status .wllv{color:#4AD494}
 @media (max-height:620px){.wlx{top:3px;right:3px;width:22px;height:22px}.wlx>svg{width:12px;height:12px}}
