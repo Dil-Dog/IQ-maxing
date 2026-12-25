@@ -35,7 +35,7 @@ G({
       drips.forEach((el, k) => FX.a(el, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 260, delay: late[k] || 40 + k * 40, fill: "backwards" }));
       FX.a($(".iall", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 50, delay: Math.max(330, ...late.map(t => t + 270)), fill: "backwards" });
       FX.a(run, [{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 120, delay: Math.max(250, wait - 40, ...late.map(t => t && t + 210)), fill: "backwards" }); if (wait) FX.a($(".ipool", iw), [{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: wait, fill: "backwards" }); shownAt = performance.now(); }
-    // after a miss the key you pressed has a red edge and a cross and the right one a graphite edge and a check (never a whole key in red or green: those are answers here). The marks stand for
+    // after a miss the key you pressed has a red edge and a cross and the right one a thin green outline (never a whole key in red or green: those are answers here). The marks stand for
     // MARKS ms, until the next word stands there whole and no longer, or they would seem to belong to it; the next tap takes them away at once
     const clean = () => $$(".inkno,.inkyes,.gotit", stage).forEach(x => x.classList.remove("inkno", "inkyes", "gotit")); let dry = 0;
     $("#ib", stage).onclick = e => {
