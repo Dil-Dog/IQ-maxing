@@ -5,11 +5,11 @@
    sdEnd(): the last thing it says, how many of the numbers the player found.
    A part of sudoku.js.
 */
-// where the wrong number d in cell at already stands: "5 is in this box and row"
+// where the wrong number d in cell at already stands: "5 is in this box and row". Where it breaks no rule it says so, as the player has looked and found nothing
 function sdWhy(d, at, cells) {
   const box = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), on = f => cells.some(i => f(i) === f(at));
   const w = [on(box) && "box", on(i => Math.floor(i / 9)) && "row", on(i => i % 9) && "column"].filter(Boolean);
-  return !w.length ? `${d} is wrong here` : w.length > 2 ? `${d} is already in this box, row and column` : `${d} is already in this ${w.join(" and ")}`;
+  return !w.length ? `${d} fits the rules, but not this puzzle` : w.length > 2 ? `${d} is already in this box, row and column` : `${d} is already in this ${w.join(" and ")}`;
 }
 function sdNews(val, sol, i) {
   const [r, c, b] = SD_AT(i), done = (k, n) => SD_UNIT(k, n).every(j => val[j] === sol[j]), d = sol[i], boxes = [...Array(9).keys()].filter(n => done(2, n)).length;

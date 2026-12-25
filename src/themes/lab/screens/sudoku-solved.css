@@ -19,3 +19,4 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold
 }
 @keyframes sdturned{0%{transform:perspective(260px);--b:var(--wash);--f:var(--f0);animation-timing-function:ease-in}45%{transform:perspective(260px) rotateX(-90deg);--b:var(--wash);--f:var(--f0)}45.1%{transform:perspective(260px) rotateX(90deg);--b:var(--sol);--f:var(--f1);animation-timing-function:ease-out}100%{transform:none}}
 @keyframes sdstrip{0%{background:var(--paper);color:var(--pen)}}
+@include themes/lab/screens/sudoku-tiny.css
