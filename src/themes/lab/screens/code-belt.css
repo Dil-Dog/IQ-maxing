@@ -2,7 +2,7 @@
    Symbol Code. On top the key (code-key.css): nine plates in a rail. Under it a rounded window in the case, and behind that
    a plain matte belt that runs over a roller at either end.
    The belt reads done, now, next: on the left the card you just did, its digit set on the foot by the press under it (.cram): green when you were right; else the right digit
-   on graphite under a red edge. Under the lens the symbol you are on, large; then the next three, which move up from the right. They are the same cards at the same size, only their number slot is still empty.
+   in a green outline. Under the lens the symbol you are on, large; then the next three, which move up from the right. They are the same cards at the same size, only their number slot is still empty.
    --cb-t: a card, --cb-f, --cb-f2: its empty slot. --nw: the width of every card (--dw: of the one on the left, the same); --cvh, --cvf: a card's height and its foot's; --gp: the room beside the lens. A part of play.css, which lists it. Lab's metal: code-press.css.
 */
 html .cboard{--cb-t:#FFF;--cb-f:#DCDCE3;--cb-f2:#C3C3CE;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(47px,11.95vw);--dw:var(--nw);--gp:min(5px,1.3vw);--cvh:88px;--rl:7px;--belt:#303036;--spot:rgba(255,255,255,.17);
@@ -31,15 +31,17 @@ html .cboard .cs.nx svg{width:86%;max-height:none;stroke-width:4}
 .ctrail::after{content:"";grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);border:1.5px solid var(--spot);border-radius:6px}.ctrail>.cpv{z-index:1}
 .cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);display:grid;grid-template-rows:minmax(0,1fr) var(--cvf,38px);border-radius:6px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
 .cpv.out{opacity:0}
-.cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c:#26262C;--cb-c2:#0E0E11}
+.cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c2:var(--cb-side)}
 .cpv>svg{place-self:center;width:86%;max-height:none;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
 html .cpv>b{position:relative;z-index:1;border-radius:0 0 6px 6px;box-shadow:0 3px 0 var(--cb-c2);display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:29px;line-height:var(--cvf,38px)}
-/* a miss: the right digit, told and not earned: as large as ever, on graphite, and the slip has a red upper edge. What you pressed is red on its own key */
-html .cpv.n>b{box-shadow:inset 0 6px 0 var(--cb-e,#E5343B),0 3px 0 var(--cb-c2);padding-top:5px;box-sizing:border-box}
+/* a miss: the right digit, told and not earned: as large as ever, on the white card in the green outline of a shown answer. What you pressed is red on its own key */
+html .cpv.n>b{background:var(--cb-t);color:#17171B;box-shadow:inset 0 0 0 4px var(--cb-ok),0 3px 0 var(--cb-c2)}
 /* the press: a block of metal that waits under the card, out of sight. The plate with the digit comes up on that head */
 .cram{grid-area:1/1;z-index:0;justify-self:end;margin-right:calc(var(--dw)*.11);align-self:stretch;width:calc(var(--dw)*.78);border-radius:5px 5px 0 0;background:linear-gradient(#17171B,#17171B) 0 0/100% 5px no-repeat,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 1.5px no-repeat,var(--ram);transform:translateY(100%);pointer-events:none}
-/* a wrong key is red at once, for a quarter of a second */
+/* a wrong key is red at once, with a cross in its corner, for a quarter of a second */
 html .stage>.cpad button.flash-bad{transition:none!important}
+html[data-scr="game"] .stage>.cpad button{position:relative}
+html[data-scr="game"]:not(#m):not(#n) .stage>.cpad button.flash-bad::after{content:"";display:block;position:absolute;inset:auto;top:9px;right:10px;width:18px;height:18px;border:0;border-radius:0;box-shadow:none;opacity:1;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px;border-radius:var(--r)}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:320px;min-height:0}
