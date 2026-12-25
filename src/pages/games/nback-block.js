@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    N-Back's object: one thick block of frosted glass. Its top face is the board and shows the square of now; under it lie the layers of the turns before, one for each step you must keep in mind, always blank:
-   every new square presses them one lower. The lowest has the name, "2 ago": it is the one to compare with.
+   every new square presses them one lower. The lowest has the name, "2 ago": it is the one to compare with; the name (.nbago) stands still while the layers move behind it.
    answer(): your square answers at once, in its own place (a check, or a cross and "Now"); the layer of then lights up and its square shines up through the glass into the board. A match: it comes up under your
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
@@ -15,8 +15,8 @@
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
   html(n) {
-    const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}">${k === n ? `<b>${n} ago</b>` : ""}</div>`;
-    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
+    const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}"></div>`;
+    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<b class="nbago">${n} ago</b><div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
   },
   make(box, n, ctx) {
     const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), row = () => $(".rlamps", box.closest(".stage")), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
@@ -33,7 +33,7 @@ const NbObj = {
         [...row().children].forEach(e => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); });
         cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); shine(sq); spill.classList.add("on"); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
-        under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
+        under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }].map(f => k === n ? { ...f, visibility: "visible" } : f), o); });
       },
       missed(k) { const e = row().children[k]; e.classList.add("fresh"); ctx.t(() => e.classList.remove("fresh"), 900);
         const key = $(".row", box.closest(".stage")); key.classList.add("nblost"); ctx.t(() => key.classList.remove("nblost"), 250); },
@@ -58,7 +58,7 @@ const NbObj = {
       },
       // all: the matches of the round, slips: the false alarms. How long it takes, in ms. (The round is saved already: ctx has stopped its clocks)
       end(all, slips) {
-        clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
+        clear(); $(".nbago", box).style.opacity = 0; under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...row().children].forEach((e, i) => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
         const took = nbRoom(front, all, slips);
         // what came in stands after its time, also when the phone stopped the movement half way: nothing of the end hangs on a finished animation
