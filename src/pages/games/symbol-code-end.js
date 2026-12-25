@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Symbol Code: the end of a round. The lens says Time, then the nine signs of the key leave the machine and close into a ring, each over its digit: the key you worked with is the wheel now. Your answers drop into its edge, each at the sign it belongs to,
+   Symbol Code: the end of a round. The lens says Time, then the row of nine signs leaves the machine and wraps round clockwise into a ring, 1 first and 9 last, each over its digit, none across another: the key you worked with is the wheel now. Your answers drop into its edge, each at the sign it belongs to,
    in the order you gave them (green, a wrong one dark red), and the number in the middle counts the right ones. Then the wheel moves up and stays: it is the dial of the results (symbol-code-dial.js; the drawing: symbol-code-wheel.js).
    A tap goes on at once. A round without an answer has no wheel; with reduced motion the results come directly, the wheel already on them.
      codeEnd(stage, tale, key)   tale = [drawing, the digit you gave, right?] for each answer; key = the nine drawings, 1 to 9. Looks: themes/lab/screens/code-end.css. Listed by symbol-code.js.
@@ -7,16 +7,17 @@
 function codeEnd(stage, tale, key) {
   const n = tale.length; if (!n || !FX.ok()) return;
   const wheel = codeWheel(tale, key), box = $(".cboard", stage), pad = $(".cpad", stage), lens = $(".cs", box), s = stage.getBoundingClientRect(), a = box.getBoundingClientRect(), high = pad.getBoundingClientRect().bottom - a.top;
-  const D = Math.min(s.width, high, 420), top = a.top - s.top + Math.min((high - D) / 2, 100), left = (s.width - D) / 2, start = 280, step = 26, fly = 400, there = start + 8 * step + fly, run = Math.min(800, 200 + n * 28), all = there + run + 90;
+  const D = Math.min(s.width, high, 420), top = a.top - s.top + Math.min((high - D) / 2, 100), left = (s.width - D) / 2, start = 280, fly = 400, step = 30, there = start + 8 * step + fly, run = Math.min(800, 200 + n * 28), all = there + run + 90;
   const el = document.createElement("div"); el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
   el.innerHTML = wheel.svg + `<div class="cmid"><b>0</b><span>correct</span></div>`;
   lens.innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); stage.insertBefore(el, box);
-  // the signs fly from their columns in the key; behind them the wheel comes up with its nine empty places, and the machine goes
-  const come = (e, ms, delay, pseudoElement) => FX.a(e, [{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay, fill: "backwards", pseudoElement }), d = el.getBoundingClientRect(), u = 360 / D;
+  // every sign goes its own way round the middle, from its column in the key to its plate: all start together, the further ones take longer, so they stay in their order and land one after another; behind them the wheel comes up with its nine empty places, and the machine goes
+  const come = (e, ms, delay, pseudoElement) => FX.a(e, [{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay, fill: "backwards", pseudoElement }), d = el.getBoundingClientRect(), u = 360 / D, lim = (Math.min(innerWidth / 2, d.width) - 18) * u;
   $$(".ckfly", el).forEach((e, i) => {
-    const q = $$(".kc svg", box)[i].getBoundingClientRect(), t = (i + .5) * 40 * Math.PI / 180, x = 180 + CK.sign * Math.sin(t), y = 180 - CK.sign * Math.cos(t), at = start + i * step;
-    FX.a(e, [{ transform: `translate(${(q.left + q.width / 2 - d.left) * u - x}px,${(q.top + q.height / 2 - d.top) * u - y}px) scale(${Math.min(q.width, q.height) * u * 30 / 29 / CK.size})` }, { transform: "none" }], { duration: fly, delay: at, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards" });
-    come(e, 1, start - 1); come($$("text", el)[i], 160, at + fly - 130);
+    const q = $$(".kc svg", box)[i].getBoundingClientRect(), t = (i + .5) * 40 * Math.PI / 180, ms = fly + i * step, x0 = (q.left + q.width / 2 - d.left) * u - 180, y0 = 180 - (q.top + q.height / 2 - d.top) * u, a0 = Math.atan2(x0, y0), r0 = Math.hypot(x0, y0), k0 = Math.min(q.width, q.height) * u * 30 / 29 / CK.size;
+    const at = p => { const a = a0 + (t - a0) * p, r = Math.min(CK.sign + (r0 - CK.sign) * (1 - p) ** 2, p ? lim / Math.abs(Math.sin(a)) : 1e9); return `translate(${(r * Math.sin(a) - CK.sign * Math.sin(t)).toFixed(1)}px,${(CK.sign * Math.cos(t) - r * Math.cos(a)).toFixed(1)}px) scale(${(k0 + (1 - k0) * p).toFixed(3)})`; };
+    FX.a(e, Array.from({ length: 17 }, (_, k) => { const p = k / 16; return { transform: at(p * p * (3 - 2 * p)) }; }), { duration: ms, delay: start, easing: "linear", fill: "backwards" });
+    come(e, 1, start - 1); come($$("text", el)[i], 160, start + ms - 130);
   });
   const body = { duration: 260, delay: start, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
   FX.a(el, grow, { ...body, pseudoElement: "::before" }); $$(".track,.cksec,.mid", el).forEach(e => FX.a(e, grow, body)); come($(".cmid", el), 200, start + 260);

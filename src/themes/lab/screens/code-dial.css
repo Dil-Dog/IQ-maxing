@@ -18,5 +18,7 @@ html:is(*,#h#h#h#h#h#h#h#h) .stage .cowheel.isbest .rscore :is(b,span){color:#FF
 html:is(*,#h#h#h#h#h#h) .stage .cowheel:has(.cdplain) .rscore b{font-size:calc(var(--ring)*.56/max(2,var(--n)))}
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .cowheel .rscore b{font-size:min(calc(var(--ring)*.27),calc(var(--ring)*.66/var(--n)))}
 html[data-skin="greek"] .cowheel .gkolive{translate:0 calc(var(--ring)*-.065)}/* the olive sprig over the wheel, not on its first tile */
+/* the word over your best has its own room: the score stands a little lower */
+html .cowheel:has(.cdbest):not(:has(.cdplain)) .rscore>*{top:calc(var(--ring)*.03)}
 /* the words come in when the wheel has gone up past them */
 html .stage .handed.handed.cowheel.rpage>:is(.rsay,.rsub,.urng,.rnorm){animation-delay:.36s!important}

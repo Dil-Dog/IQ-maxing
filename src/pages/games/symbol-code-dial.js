@@ -9,8 +9,8 @@
 const CD_FLY = 420;
 function codeSet(dial, el, { best, share }) {
   const page = dial.closest(".rpage"), won = page.matches(".isbest"), svg = $("svg", el), mark = best && share < 1; page.classList.add("cowheel"); el.className = "cdisc cstay" + (won ? " won" : ""); el.removeAttribute("style");
-  svg.insertAdjacentHTML("beforeend", (won ? `<circle class="cdface" cx="180" cy="180" r="109.500"/>` : `<circle class="cdgrv" cx="180" cy="180" r="104"/><circle class="cdarc" cx="180" cy="180" r="104" pathLength="100" style="--sh:${share * 100}"/>`)
-    + (mark ? `<path class="cdmark" d="M180 69V87"/><text class="cdbest" x="180" y="102">best ${best}</text>` : ""));
+  svg.insertAdjacentHTML("beforeend", (won ? `<circle class="cdface" cx="180" cy="180" r="105.500"/>` : `<circle class="cdgrv" cx="180" cy="180" r="100.500"/><circle class="cdarc" cx="180" cy="180" r="100.500" pathLength="100" style="--sh:${share * 100}"/>`)
+    + (mark ? `<path class="cdmark" d="M180 72V82"/><text class="cdbest" x="180" y="97.500">best ${best}</text>` : ""));
   dial.prepend(el); new ResizeObserver(() => el.classList.toggle("cdplain", el.offsetWidth < 225)).observe(el); // too small for digits: only the signs, and the face is larger
 }
 function codeStill(stage, wheel) {
