@@ -1,0 +1,7 @@
+/* ABOUT THIS FILE
+   Sudoku: a wrong number followed one step (pages/games/sudoku-wrong.js). It is shown with the hint's own signs (sudoku-hint.css): bands, crosses and a frame round the box, row or column that has no place left. Only the band
+   of the player's own number is red. Both looks. Listed by sudoku-marks.css.
+*/
+.sd{--ray-no:#FFD3D6;--ray-noe:#C8202B}html[data-theme="dark"] .sd{--ray-no:rgba(214,48,60,.42);--ray-noe:#FF7A82}
+.sdray.sdyours{background:var(--ray-no);box-shadow:inset 0 0 0 2px var(--ray-noe)}
+.sdray.sdnone{background:none;box-shadow:inset 0 0 0 3px var(--ray-ne);border-radius:5px}

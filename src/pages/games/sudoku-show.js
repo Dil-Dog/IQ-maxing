@@ -39,13 +39,13 @@ function sdMove(sg, a, b) {
   el.className = "sdmove"; el.style.cssText = `left:${B.offsetLeft}px;top:${B.offsetTop}px;width:${B.offsetWidth}px;height:${B.offsetHeight}px`; sg.append(el); sg.classList.add("going"); const off = () => { el.remove(); sg.classList.remove("going"); };
   FX.a(el, [{ transform: `translate(${A.offsetLeft - B.offsetLeft}px,${A.offsetTop - B.offsetTop}px)` }, { transform: "none", offset: .8 }, { transform: "none" }], { duration: 420, fill: "both", easing: "cubic-bezier(.4,0,.2,1)" }).finished.then(off, off);
 }
-// a hint's reason. While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
+// a hint's reason, or the harm a wrong number does (it starts when the number has landed). While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
 function sdShow(sg, l) {
-  const p = l.p, move = l.wait, at = j => 160 + p.by.indexOf(j) * (p.one ? 70 : 170);
+  const p = l.p, move = l.wait, at = j => (p.wrong >= 0 ? 520 : 160) + p.by.indexOf(j) * (p.one ? 70 : 170);
   p.by.forEach(j => sg.children[j].style.setProperty("--sh", at(j) - 140 + "ms"));
-  p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
+  p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, a === p.wrong ? "why sdyours" : "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
   p.out.forEach(([j, by]) => sg.children[j].style.setProperty("--sh", at(by) + 170 + "ms"));
-  if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit");
+  if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit"); else if (p.wrong >= 0) sdRay(sg, p.unit[0], p.unit[0], "sdnone");
   return 160 + p.by.length * (p.one ? 70 : 170) + 330;
 }
 function sdTurn(sg, last) {

@@ -15,3 +15,4 @@ html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.go
 @media (max-width:699px) and (min-height:741px){html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s) .stage>.status:has(~.sd):not(.gsay){overflow:visible;position:relative}html.lay-d[data-scr="game"] .stage>.status>html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.going .c.sel{box-shadow:none!important}
 .sdmiss{position:absolute;right:54px;top:-41px;margin:0;font-size:14px;line-height:20px}}
 @media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"] .stage>.status>.sdmiss{position:absolute;left:142px;top:-18px;margin:0;font-size:13px;line-height:18px}}
+@include themes/lab/screens/sudoku-wrong.css
