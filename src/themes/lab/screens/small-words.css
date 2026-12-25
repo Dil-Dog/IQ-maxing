@@ -15,6 +15,9 @@ html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) 
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{top:18px}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.rushbar) .gmeta:not(:has(.chip+.chip)) :is(.chip.chip,.chip.chip b){font-size:12px!important;letter-spacing:-.03em}
 html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail>.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.32fr)!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.trail~.lgrail #th::after{content:"+10 s";font-weight:500;opacity:.8;margin-left:-3px;white-space:nowrap}
+/* Mate Finder: its best stands as high as in every other game, clear of the mode key. Greek Unscramble: the best is light on its dark room */
+html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest.mtbest{top:-23px!important}
+html[data-skin="greek"][data-room][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):not(.bstpast) .gmeta .chip:is(*,#y#y#y#y) :is(b,u),html[data-skin="greek"][data-room][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):not(.bstpast) .gmeta .chip:is(*,#y#y#y#y){color:#B4B4BE!important}
 }
 @media (max-width:699px) and (max-height:620px){
 html:not([data-skin="greek"])[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.sd.sd{--u:calc((100vw - 28px - 2*var(--gx))/9)!important}
