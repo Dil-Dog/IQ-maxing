@@ -167,7 +167,7 @@ G({
       }
       const lineReply = onLine && lineMv && uci === lineMv ? P.s[step * 2 + 1] : null;
       if (!lineReply) onLine = false;
-      step++; locked = true; status("Good. Opponent is replying…", "", mover("replies"), "Good");
+      step++; locked = true; status("Good. Opponent is replying…", "nice", mover("replies"), "Good");
       [sqEl(to), $$(".mtrow>i", stage)[step * 2 - 2]].forEach(e => e && e.classList.add("mtgood")); // right, but not mate yet: its square and its place in the strip are green until the answer comes
       ctx.t(() => {
         let r;
