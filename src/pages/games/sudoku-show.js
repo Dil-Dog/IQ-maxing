@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Sudoku: the ruler. One gesture says what a number does: a band runs from it along its row and column. A right number sends it out once (sdReach); on a mistake a thin red line runs from the number
-   that is already there to yours, along the edge of the squares, so nothing between them turns red (sdClash); a hint rules the squares out with it, each gets a cross, and the number lands in the one that is left (sdShow). Looks: themes/lab/screens/sudoku-hint.css.
+   that is already there to yours, along the edge of the squares, so nothing between them turns red (sdClash); a hint rules the squares out with it, each gets a cross, and the one that is left waits for your number (sdShow). Looks: themes/lab/screens/sudoku-hint.css.
    The end: the solved sheet turns over square by square, outward from the last number (sdTurn, --sd: when; sudoku-solved.css).
    A part of sudoku.js.
 */
@@ -48,6 +48,8 @@ function sdShow(sg, l) {
   if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit");
   return 160 + p.by.length * (p.one ? 70 : 170) + 330;
 }
+// what the Hint key says: a new hint with its price, "Fill in" while a reason stands on the board, "Hint, paid" on the square it was for
+function sdKey(b, k) { const s = $("span", b), t = k === "lay" ? "Fill in" : `Hint<i> ${k === "paid" ? "paid" : "+30 s"}</i>`; if (b.dataset.say !== k) { b.dataset.say = k; s.innerHTML = t; } }
 function sdTurn(sg, last) {
   const [r, c] = SD_AT(last); [...sg.children].forEach((el, j) => { const [y, x] = SD_AT(j); el.style.setProperty("--sd", Math.round(SD_FLY + Math.hypot(y - r, x - c) * 42) + "ms"); });
 }
