@@ -4,9 +4,9 @@
    names: [name, found] for each question. Looks: themes/lab/screens/word-end.css. Listed by word-logic.js.
 */
 function wlWall(stage, names) {
-  const board = $(".qbox", stage), s = stage.getBoundingClientRect(), at = board.getBoundingClientRect(), last = stage.lastElementChild.getBoundingClientRect(), box = document.createElement("div");
+  const board = $(".qbox", stage), s = stage.getBoundingClientRect(), at = board.getBoundingClientRect(), foot = Math.max(at.bottom, $(".vopts", stage).getBoundingClientRect().bottom) /* not the last child: that can be the "+2" still in the air after a quick tap */, box = document.createElement("div");
   box.className = "wlend"; box.setAttribute("aria-hidden", "true"); box.innerHTML = names.map(([n, ok]) => `<div class="${ok ? "won" : ""}"><b>${n}</b>${ok ? QMARK.ok : ""}</div>`).join("");
-  box.style.cssText = `left:${at.left - s.left}px;top:${at.top - s.top}px;width:${at.width}px;height:${Math.min(last.bottom - at.top - 6, 700)}px`;
+  box.style.cssText = `left:${at.left - s.left}px;top:${at.top - s.top}px;width:${at.width}px;height:${Math.min(foot - at.top - 6, 700)}px`;
   [...stage.children].forEach(e => { if (!e.matches(".status,.rlamps")) FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).finished.then(() => e.style.visibility = "hidden", () => {}); });
   stage.append(box);
   const bars = [...box.children], b = bars.map(x => x.firstChild), size = parseFloat(getComputedStyle(b[0]).fontSize), wide = Math.max(...b.map(x => x.offsetWidth)), room = bars[0].clientWidth - 84;

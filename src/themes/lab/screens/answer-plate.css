@@ -2,7 +2,7 @@
    Word Logic: the "Answer" plate on the key you should have picked, what it fails on the wrong one you pressed. It is the reason you read, so it is a size larger than on the picture keys. It lies inside the key along its foot, as on the picture keys (answer-keys.css), and the
    word moves up for it. Both looks. A part of word-plates.css, which lists it.
 */
-html .stage .vopts{--ak-pl:32px}@media (max-height:740px){html .stage .vopts{--ak-pl:27px}}@media (max-height:620px){html .stage .vopts{--ak-pl:20px}}
+html .stage .vopts{--ak-pl:32px}@media (max-height:740px){html .stage .vopts{--ak-pl:27px}}@media (max-height:620px){html .stage .vopts{--ak-pl:22px}}
 html[data-scr] .stage .vopts>button>.rtag.rtag{font-size:clamp(13px,var(--ak-pl) - 13px,16.5px);letter-spacing:-.01em;white-space:nowrap;left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r) var(--r);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
 html:not(#x):not(#y) .stage .vopts>button>.rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
 html:not(#x):not(#y) .stage .vopts>button>.rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}

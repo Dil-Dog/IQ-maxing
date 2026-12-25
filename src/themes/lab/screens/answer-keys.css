@@ -12,9 +12,8 @@ html[data-theme="dark"]{--ak-seat:linear-gradient(#08080A,#1B1B21 80%);--ak-seat
 html[data-skin="greek"]{--ak-seat:rgba(0,0,0,.34);--ak-seat-sh:inset 0 5px 0 rgba(0,0,0,.3),0 1.5px 0 rgba(255,255,255,.16)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts>button.ok,.ropts:not(:has(>.no))>button.ok,.vopts:not(.odd)>button:is(.ok,.rvl)){background:var(--ak-seat)!important;box-shadow:var(--ak-seat-sh)!important;transform:none!important;animation:none!important}
 html[data-scr="game"] .stage :is(.opts>button.ok>svg,.ropts:not(:has(>.no))>button.ok>.spin,.vopts:not(.odd)>button:is(.ok,.rvl)>span){opacity:0}
-html .stage .vopts:not(.odd)>button.ok.ok::after{content:none}
 /* the seat you earned is green, with the check (success.css) in its corner */
-html :is(.opts,.ropts)>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts)>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts)>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}
+html :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
 /* wrong: down and dim */
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts,.ropts,.fopts)>button.no{translate:0 var(--ksink,3px);background:var(--ak-dn,#D9D9E0)!important;box-shadow:inset 0 0 0 3px var(--ak-no),inset 0 7px 7px -3px rgba(23,23,40,.35),0 1px 0 rgba(23,23,40,.35)!important}

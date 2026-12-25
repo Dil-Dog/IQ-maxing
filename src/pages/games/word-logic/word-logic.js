@@ -31,7 +31,7 @@ G({
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
         if (FX.ok()) wlWall(stage, names);
-        ctx.done(pts, `${right} of 12 correct · reached level ${peak}`); return;
+        ctx.done(pts, `${right} of 12 correct${pts > right ? ` · level ${peak} counts ${peak > 2 ? "triple" : "double"}` : ""}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
@@ -64,7 +64,7 @@ G({
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
-      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
+      lamps.set(qi++, ok); // with the key
       turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
     vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
