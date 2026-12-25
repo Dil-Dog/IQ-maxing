@@ -44,6 +44,7 @@ function sdShow(sg, l) {
   const p = l.p, move = l.wait, at = j => (p.wrong >= 0 ? 520 : 160) + p.by.indexOf(j) * (p.one ? 70 : 170);
   p.by.forEach(j => sg.children[j].style.setProperty("--sh", at(j) - 140 + "ms"));
   p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, a === p.wrong ? "why sdyours" : "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
+  (p.areas || []).forEach(a => { const u = SD_UNIT(2, SD_AT(a)[2]), el = sdRay(sg, u[0], u[8], a === p.wrong ? "why sdyours" : "why", a); if (move) FX.a(el, [{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: at(a), fill: "backwards", easing: "ease-out" }); });
   p.out.forEach(([j, by]) => sg.children[j].style.setProperty("--sh", at(by) + 170 + "ms"));
   if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit"); else if (p.wrong >= 0) sdRay(sg, p.unit[0], p.unit[0], "sdnone");
   return 160 + p.by.length * (p.one ? 70 : 170) + 330;
