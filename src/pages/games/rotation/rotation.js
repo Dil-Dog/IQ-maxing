@@ -95,7 +95,7 @@ G({
     // show the answer: the target turns into the right option's angle, with the angle named; a wrong pick is labelled
     function reveal(i, ok) {
       const a = cur.opts[cur.ans].a, d = a > 180 ? a - 360 : a, table = $(".rturn", rg), arc = $(".arc", rg), good = ro.children[cur.ans];
-      const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `${ok ? "Turned" : "It was turned"} ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}`); deg.classList.add("rdeg"); rg.appendChild(deg);
+      const deg = document.createElement("div"); sayVerdict(deg, ok, ok ? "Correct" : "Not quite", `${ok ? "Turned" : "It was turned"} ${Math.abs(d)}°${d === 180 ? "" : d > 0 ? " right" : " left"}${ok ? "" : "."}`); deg.classList.add("rdeg"); rg.appendChild(deg);
       const dur = ok ? 280 : TURN_MS, wait = ok ? 0 : TURN_WAIT;
       $("svg:last-child", table).outerHTML = polySVG(cur.cs, cur.sc * TURN_FIT, d); // lit from above again once it has turned
       table.style.transform = `rotate(${d}deg)`; arc.setAttribute("stroke-dasharray", `${Math.abs(d)} 360`); if (d < 0) arc.setAttribute("transform", "rotate(-90) scale(1 -1)"); arc.classList.add("on"); if (ok) arc.classList.add("won");

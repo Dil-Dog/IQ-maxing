@@ -81,7 +81,7 @@ function makeFold(level) {
     for (let a = 0; a < 3; a++) for (let b = a + 1; b < 3; b++) if (CV.k(byId(ids[a]).n) === CV.k(CV.neg(byId(ids[b]).n))) return { cls: "opp", marks: [ids[a], ids[b]], why: foldOpp(CG_NAME[ids[a]], CG_NAME[ids[b]]) };
     const R2 = CUBE_ROTS.find(Q => AX.every((ax, k) => model.find(f => CV.k(Q(f.n)) === ax).g.id === ids[k]));
     const shows = Q => AX.every(ax => ids.includes(model.find(f => CV.k(Q(f.n)) === ax).g.id));
-    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: "A mirror image of these three sides." };
+    if (!R2) return { cls: "mirror", marks: ids, view: CUBE_ROTS.find(shows), why: "A mirror image of these three sides" };
     const k = AX.findIndex((ax, k) => faceKey(model.find(f => CV.k(R2(f.n)) === ax), R2) !== faceKey(vis[k], R));
     return { cls: "turn", marks: [ids[Math.max(0, k)]], view: R2, why: `The ${CG_NAME[ids[Math.max(0, k)]]} points the wrong way.` };
   }
@@ -120,7 +120,7 @@ G({
     // the three sides of the cube you can see once it is turned by R
     const shownAt = ["0,1,0", "0,0,1", "1,0,0"], shown = (model, R) => model.map((f, k) => shownAt.includes(CV.k(R(f.n))) ? k : -1);
     // a right answer: where its signs ended up, two where they fit, read off the cube itself
-    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); const l = on("0,0,1"); return [`${t} on top, ${l} on the left.`, `${t} on top, ${l} left.`, `${t} on top.`].find(s => s.length <= FOLD_LINE).replace(/^./, c => c.toUpperCase()); };
+    const foldSeen = o => { const on = ax => CG_NAME[o.m.find(f => CV.k(o.R(f.n)) === ax).g.id], t = on("0,1,0"); const l = on("0,0,1"); return [`${t} on top, ${l} on the left`, `${t} on top, ${l} left`, `${t} on top`].find(s => s.length <= FOLD_LINE).replace(/^./, c => c.toUpperCase()); };
     // a wrong answer: mark the faces the reason names, then fold the net into the right cube, turned so you can check them
     function showWhy(c0, o) {
       const at = (o.marks || []).map(id => c0.model.findIndex(f => f.g.id === id));

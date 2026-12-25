@@ -88,7 +88,8 @@ G({
     const fmtR = r => Number.isInteger(r) ? String(r) : String(Math.round(r * 100) / 100);
     // what was done to a number to get the next one
     const step = (a, b, ratio) => a === b ? "=" : ratio && a ? (Math.abs(b) < Math.abs(a) ? "÷" + fmtR(a / b) : "×" + fmtR(b / a)) : (b - a >= 0 ? "+" : "−") + Math.abs(b - a);
-    const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/…$/.test(e) ? "" : ".");
+    // a full stop only after a sentence with a verb ("Add 3 each time."), not after "+3, then −1, in turn"
+    const ruleLine = e => e[0].toUpperCase() + e.slice(1) + (/\b(add|subtract|multiply|divide|halve|double|triple|grows|doubles|triples|are|take)\b/.test(e) && !/…$/.test(e) ? "." : "");
     function showHint() {
       if (locked || hint >= 3) return; hint++; SFX.p("series.hint", hint);
       const H = SHINT[cur.k] || SHINT[0], s = cur.shown;

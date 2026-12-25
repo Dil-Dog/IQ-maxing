@@ -2,7 +2,7 @@
    Matrix: the rule, shown after an answer, on the grid itself. A track lies in the gutter under each row (MX_TRACKS). drawRule() runs a light along
    them, first row, second, third, with a tag under each tile that holds the signs of that tile: its shape, count, color or fill, whichever changes along the row.
    So you see the rule hold three times. mxMiss() plays a wrong tile that does not fit; missName() says what was wrong with it.
-   ruleWords() says the rule in words, two short lines at most (52 letters). Looks: themes/lab/screens/matrix-told.css. Listed by matrix.js.
+   ruleWords() says the rule in words, two short lines at most (52 letters), with a full stop when there is a verb in it. Looks: themes/lab/screens/matrix-told.css. Listed by matrix.js.
 */
 const RULE_SIGN = {
   // each in its own box of 24
@@ -47,7 +47,7 @@ function ruleWords(rule) {
   if (of("latin").length) say.push("each " + and(of("latin")) + " once");
   if (of("prog").length) say.push("count steps by one");
   if (of("alt").length) say.push("filled and hollow in turn");
-  const line = l => l && l[0].toUpperCase() + l.slice(1) + ".", full = line(say.join(", "));
+  const line = l => l && l[0].toUpperCase() + l.slice(1) + (/\b(steps?|changes?|mix)\b/.test(l) ? "." : ""), full = line(say.join(", "));
   if (full.length <= 52) return full;
   // too long for two lines: what stays the same, then only the names of what changes (the tags under the tiles show how)
   const mix = and(["shape", "count", "color", "fill"].filter(a => ["latin", "prog", "alt"].includes(rule[a])));
