@@ -11,7 +11,7 @@ function codeEnd(stage, tale, key) {
   const el = document.createElement("div"); el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
   el.innerHTML = wheel.svg + `<div class="cmid"><b>0</b><span>correct</span></div>`;
   lens.innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); stage.insertBefore(el, box);
-  // every sign goes its own way round the middle, from its column in the key to its plate: all start together, the further ones take longer, so they stay in their order and land one after another; behind them the wheel comes up with its nine empty places, and the machine goes
+  // every sign goes its own way round the middle, from its column in the key to its plate: all start together, the further ones take longer, so they stay in their order and land one after another; the machine goes at once, and only when it is gone the wheel comes up behind them with its nine empty places, so the two are never seen through each other
   const come = (e, ms, delay, pseudoElement) => FX.a(e, [{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay, fill: "backwards", pseudoElement }), d = el.getBoundingClientRect(), u = 360 / D, lim = (Math.min(innerWidth / 2, d.width) - 18) * u;
   $$(".ckfly", el).forEach((e, i) => {
     const q = $$(".kc svg", box)[i].getBoundingClientRect(), t = (i + .5) * 40 * Math.PI / 180, ms = fly + i * step, x0 = (q.left + q.width / 2 - d.left) * u - 180, y0 = 180 - (q.top + q.height / 2 - d.top) * u, a0 = Math.atan2(x0, y0), r0 = Math.hypot(x0, y0), k0 = Math.min(q.width, q.height) * u * 30 / 29 / CK.size;
@@ -19,11 +19,11 @@ function codeEnd(stage, tale, key) {
     FX.a(e, Array.from({ length: 17 }, (_, k) => { const p = k / 16; return { transform: at(p * p * (3 - 2 * p)) }; }), { duration: ms, delay: start, easing: "linear", fill: "backwards" });
     come(e, 1, start - 1); come($$("text", el)[i], 160, start + ms - 130);
   });
-  const body = { duration: 260, delay: start, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
+  const gone = start + 110, body = { duration: 200, delay: gone, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
   FX.a(el, grow, { ...body, pseudoElement: "::before" }); $$(".track,.cksec,.mid", el).forEach(e => FX.a(e, grow, body)); come($(".cmid", el), 200, start + 260);
   $$(".kc svg", box).forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 1, delay: start, fill: "forwards" }));
-  [box, pad].forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 190, delay: start + 30, fill: "forwards" }));
-  setTimeout(() => [box, pad].forEach(e => e.style.visibility = "hidden"), start + 240);
+  [box, pad].forEach(e => FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: gone - start - 10, delay: start, fill: "forwards" }));
+  setTimeout(() => [box, pad].forEach(e => e.style.visibility = "hidden"), gone);
   // the answers drop in
   const num = $(".cmid b", el), pips = $$(".ckp", el); let right = 0, over = false;
   tale.forEach(([, , ok], k) => {

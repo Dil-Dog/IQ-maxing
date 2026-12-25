@@ -46,7 +46,7 @@ G({
     };
     // the symbol you just answered stands on the left with its digit
     // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
-    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
+    const told = want => { const kc = ck.children[want - 1]; kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
     const done = (ok, d, yours) => { tale.push([glyphs[queue[0]], yours || d, ok]); gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`]; };
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
@@ -54,13 +54,14 @@ G({
       if (left <= 0 || d < 1 || d > N) return;
       // the next symbol is never the same one, so the same digit again within 150 ms is a double tap
       const now = performance.now(); if (d === lastD && now - lastAt < 150) return; lastD = d; lastAt = now;
+      $$(".flash-bad,.gotit", cp).forEach(b => b.classList.remove("flash-bad", "gotit")); $$(".told", ck).forEach(k => k.classList.remove("told")); // what the last answer left goes with this tap
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); btn.classList.remove("flash-bad"); FX.yes(btn, 260);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 260);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true); floatPts(cq, "+1", 300);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
         told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
@@ -75,8 +76,9 @@ G({
     cp.onclick = e => { const b = e.target.closest("[data-d]"); if (b) input(+b.dataset.d); };
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
-    // the end of a round without an answer (results-handover.js asks once it is saved): a short beat under the lens before the machine leaves
+    // the end of a round without an answer (results-handover.js asks once it is saved): a short beat under the lens, then the machine is gone before the dial comes
     const box = $(".cboard", stage); box.lookBack = () => { const c = getComputedStyle(box); ["--lz", "--cvh", "--cvf", "--gp"].forEach(v => box.style.setProperty(v, c.getPropertyValue(v))); /* a low phone has its own sizes while playing: the machine keeps them on its way out */ $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
+    box.ownWay = old => { const h = $(".gbar h2"); setTimeout(() => { old.remove(); if (h) h.style.opacity = ""; }, 190); }; // it stands until the dial comes, then it is gone at once
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
