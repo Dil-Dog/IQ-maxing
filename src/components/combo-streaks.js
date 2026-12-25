@@ -18,7 +18,7 @@ function floatPts(from, text) {
     const x = Math.max(...words.map(r => r.right), nb.right) + 8; if (x + f.offsetWidth > stop) { f.remove(); return; }
     f.style.left = x + "px"; f.style.top = nb.top + nb.height / 2 + "px";
     const off = () => f.remove(), at = (x, s) => `translate(${x}px,-50%) scale(${s})`;
-    f.animate([{ transform: at(0, 0.4), opacity: 0 }, { transform: at(0, 1.12), opacity: 1, offset: 0.14 }, { transform: at(0, 1), opacity: 1, offset: 0.26 }, { transform: at(0, 1), opacity: 1, offset: 0.8 }, { transform: at(-14, 0.7), opacity: 0 }], { duration: 700 }).finished.then(off, off);
+    f.animate([{ transform: at(0, 0.4), opacity: 0 }, { transform: at(0, 1.12), opacity: 1, offset: 0.14 }, { transform: at(0, 1), opacity: 1, offset: 0.26 }, { transform: at(0, 1), opacity: 1, offset: 0.8 }, { transform: at(0, 0.7), opacity: 0 }], { duration: 700 }).finished.then(off, off);
   });
 }
 function makeCombo(after) {
