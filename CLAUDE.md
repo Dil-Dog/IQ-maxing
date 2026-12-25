@@ -106,7 +106,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   Greek games stand before a horizon (`play-landscape.css`). `fast_css.py` (called by `build.py`) writes out `:is(...)` lists in the built page only.
   **Never write `[style*=...]` in CSS**: it makes every small style change on a page with drawings about 25 times slower (chess drawings carry `data-f`/`data-s` instead).
 - v183, round four (ten loops, notes in `/mnt/project-files/improved-look-v183/round4/`): `sign-fall.js` (a wrong word tumbles), `quick-math-method.js` (a way to work it out),
-  `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-strap.js` (the group of Odd one out), `digit-stairs.css`, `number-roller.css`,
+  `rotation/odd-squares.js` (which square is mirrored), `word-logic/word-strap.js` (the group of Odd one out), `digit-stairs.css`, `number-lit.css` (Number Hunt: a panel of lit keys),
   `sudoku-lock.css` and `sudoku-say.js` (green edge on a finished box; the reason has a place that is always kept free, so no key moves), chess: `board-acts.js`, `last-move-line.js`,
   `chess-acts.css`, `chess-hush.css`; Greek: `play-wins.css`, `play-one-light.css`, `play-floor.css`. Lesson: put a change beside the old version blind before keeping it; strong screens only get repairs.
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
