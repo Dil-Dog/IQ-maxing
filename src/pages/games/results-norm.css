@@ -4,9 +4,12 @@
 */
 .rnorm .rbell{position:relative;width:88px}
 .rnorm .rbell i{position:absolute;left:0;top:calc(50% + 7px);font:500 12px/1 var(--f-body);color:var(--muted)}
+.rnorm[data-g="schulte"] b{text-wrap:balance}
 html.lay-d[data-scr="game"]:is(*,#h#h) .rnorm.rnorm .rlike.low{display:none}
 /* a low phone has the short name, and it never goes: a percentile without its test would say too much */
 @media (max-height:740px){html.lay-d[data-scr="game"]:is(*,#h#h#h) .rnorm.rnorm .rlike{display:none}html.lay-d[data-scr="game"]:is(*,#h#h#h) .rnorm.rnorm .rlike.low{display:block}}
 /* Greek: the sky behind the laurel stands there from the first moment; only the laurel and the score wait for the board (results-handover.css) */
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g="schulte"])>.scorewrap{animation:none}
 html[data-skin="greek"]:is(*,#h#h#h#h#h) .stage .handed.rpage:has(>.rnorm[data-g="schulte"])>.scorewrap::before{animation:hodial .16s .24s ease-out backwards}
+/* the lowest phones: the headline has already said "a similar test"; its name is behind Sources */
+@media (max-height:620px){html.lay-d[data-scr="game"]:is(*,#h#h#h#h) .rnorm.rnorm .rlike.low{display:none}html[data-scr="game"]:is(*,#h#h#h#h) .rnorm[data-g="schulte"] b{font-size:15px;line-height:1.15}}

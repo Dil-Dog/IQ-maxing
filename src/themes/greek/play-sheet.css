@@ -1,14 +1,14 @@
 /* ABOUT THIS FILE
-   Greek theme: Number Hunt. A wall of a black-glazed vase, framed in red clay under a painted meander, and in it 25 small windows with lamp light behind them: the numbers still to find. A found one flares green
-   and goes out; at the end all of them burn green. Over them the number to find, painted in bright green. Shapes and motion: themes/lab/screens/number-sheet.css and number-lit.css. Listed by play-crafts.css.
+   Greek theme: Number Hunt. A wall of a black-glazed vase, framed in red clay under a painted meander, and in it 25 thick blocks of pale marble: the numbers still to find. A found one turns green and is
+   pushed down into the glaze; at the end all of them come up green. Over them the number to find, painted in bright green. Shapes and motion: themes/lab/screens/number-sheet.css and number-lit.css. Listed by play-crafts.css.
 */
-html[data-skin="greek"] .hsheet{--sh-bg:linear-gradient(#1D1C20,#17161A);--sh-sh:inset 7px 0 0 var(--terra),inset -7px 0 0 var(--terra),inset 0 -7px 0 var(--terra),0 5px 0 #7A3A1C,0 6px 0 #3E1B0B,0 12px 14px -4px rgba(78,60,30,.45);--sh-glass:#242227;--sh-rim:inset 0 0 0 1px #33302F;
---tk-face:radial-gradient(120% 90% at 50% 34%,#FFF6DD 38%,#F6DDA6);--tk-ink:#2A1A10;--tk-glow:inset 0 0 0 1px #FFFBEE,0 0 10px rgba(255,196,96,.4);--tk-ok:radial-gradient(120% 90% at 50% 34%,#48A836,#2A7A1D);--tk-okg:inset 0 0 0 1px rgba(255,255,255,.4),0 0 24px 2px rgba(120,226,92,.7);--tk-end:inset 0 0 0 1px rgba(255,255,255,.3),0 0 10px rgba(120,226,92,.4);padding:8px 16px 17px;border-radius:0 0 8px 8px}
-html[data-skin="greek"][data-theme="dark"] .hsheet{--sh-sh:inset 7px 0 0 var(--terra),inset -7px 0 0 var(--terra),inset 0 -7px 0 var(--terra),0 5px 0 #4A2210,0 6px 0 #0A0402;--tk-face:radial-gradient(120% 90% at 50% 34%,#F3E3BE 38%,#DDBF82);--tk-glow:inset 0 0 0 1px #FBF0D4,0 0 12px rgba(255,186,80,.4)}
-html[data-skin="greek"] .hsheet button{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;letter-spacing:0;border-radius:5px}
-html[data-skin="greek"] .hsheet button.want::before{box-shadow:inset 0 0 0 5px #3F9A30,0 0 16px rgba(120,226,92,.6)}
+html[data-skin="greek"] .hsheet{--kc-face:linear-gradient(#FFFAEC,#F6E9CB);--kc-side:#B29A6B;--kc-hi:#FFF;--kc-ink:#2A1A10;--kc-ok:linear-gradient(#48A836,#338527);--kc-oks:#1D4E14;--kc-case:linear-gradient(#1D1C20,#17161A);--kc-down:#211F23;--kc-rim:inset 0 2px 3px rgba(0,0,0,.6),inset 0 0 0 1px #302C2C;--kc-hole:#0B090A;--kc-foot:inset 7px 0 0 var(--terra),inset -7px 0 0 var(--terra),inset 0 -7px 0 var(--terra),0 5px 0 #7A3A1C,0 6px 0 #3E1B0B,0 12px 14px -4px rgba(78,60,30,.45);padding:4px 15px 17px;border-radius:0 0 8px 8px}
+html[data-skin="greek"][data-theme="dark"] .hsheet{--kc-face:linear-gradient(#EFE0BB,#DCC592);--kc-side:#7F683C;--kc-hi:#FBF0D4;--kc-foot:inset 7px 0 0 var(--terra),inset -7px 0 0 var(--terra),inset 0 -7px 0 var(--terra),0 5px 0 #4A2210,0 6px 0 #0A0402}
+html[data-skin="greek"] .hsheet button{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;letter-spacing:0}
+html[data-skin="greek"] .hsheet button,html[data-skin="greek"] .hsheet button::before{border-radius:5px}
 html[data-skin="greek"] .hcount{--hl-panel:var(--band),linear-gradient(90deg,var(--terra) 7px,#0000 7px calc(100% - 7px),var(--terra) calc(100% - 7px)),linear-gradient(#141317,#1D1C20);--hl-edge:none;--hl-word:#FBF0D8;--hl-now:#8FE46B;--hl-glow:rgba(120,226,92,.45);border-radius:8px 8px 0 0;padding:0 22px}
+html[data-skin="greek"] .hnot{right:18px}
 html[data-skin="greek"] .hcount.all{--hl-now:#FFF6DD;--hl-glow:rgba(255,196,96,.45)}
 html[data-skin="greek"] .hcount>b{font-family:"Cinzel",Georgia,serif;font-variation-settings:normal;font-weight:800;letter-spacing:0;padding-top:.08em}
 @media (max-width:699px) and (min-height:621px){html[data-skin="greek"] .hcount{--hn:clamp(60px,10.4dvh,90px);height:clamp(92px,14.4dvh,126px);padding-top:16px}html[data-skin="greek"] .hcount.all{--hn:clamp(50px,8.6dvh,74px)}}
-@media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .hsheet{padding:6px 14px 14px}}
+@media (max-width:699px) and (max-height:740px){html[data-skin="greek"] .hsheet{padding:2px 14px 14px}}

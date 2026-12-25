@@ -1,7 +1,7 @@
 /* ABOUT THIS FILE
-   Number Hunt: the Schulte table. One black panel of lamps: 25 lit keys, and over them, glowing, the number to find.
-   A found key flares green and goes out, so the panel grows dark and only what is still to find shines; over it the next number stands there at once. A wrong key: it turns red, the
-   big number flickers and "Not 20" stands beside it. The 25th key stays on, green, and from it all lamps come on in one wave (--w: how far a lamp is from it), while the big number runs up
+   Number Hunt: the Schulte table. One black case with 25 thick keys in it, and over them, glowing, the number to find.
+   A found key turns green, goes down and stays down, dark: height tells what is done. Over it the next number stands there at once. A wrong key: it turns red, the
+   big number flickers and "Not 20" stands beside it. The 25th key stays green, and from it all keys come up again in one wave (--w: how far a key is from it), while the big number runs up
    to your time (spin). Looks: number-sheet.css, number-lit.css; Greek: play-sheet.css.
 */
 /* ---------- Number Hunt (Schulte table) ---------- */
@@ -12,8 +12,8 @@ G({
   fmt: s => s.toFixed(1) + "s", statLabel: "Best time",
   mount(stage, ctx) {
     const nums = shuffle([...Array(25).keys()].map(x => x + 1)); let next = 1, start = 0, wrong = 0 /* in a row */, slips = 0 /* in all */;
-    // the number you want, with a place on its right for what a wrong tap says. Under it the lamps: every number is a
-    // key (its light is drawn by CSS from data-n); the button's own text is for screen readers
+    // the number you want, with a place on its right for what a wrong tap says. Under it the deck: every number is a
+    // key (its cap is drawn by CSS from data-n); the button's own text is for screen readers
     stage.innerHTML = `<div class="status" id="hs"></div>
 <div class="hcount"><small>Find</small><b></b><span class="hnot" aria-hidden="true"></span></div>
 <div class="hsheet" id="hg">${nums.map(x => `<button data-n="${x}" ><span>${x}</span></button>`).join("")}</div>`;
@@ -39,7 +39,7 @@ G({
     roll(); say();
     hg.onclick = e => {
       const b = e.target.closest("[data-n]"); if (!b) return; const v = +b.dataset.n; if (v < next) return; // already found: a double tap is not a mistake
-      if (v !== next) { // it stays lit
+      if (v !== next) { // it stays up
         wrong++; slips++; SFX.p("schulte.no"); play(b, "bad", 620);
         not(v);
         const nb = $(`[data-n="${next}"]`, hg); if (nb && wrong >= 3) { wrong = 0; play(nb, "want", 800); FX.ring(nb, "#1FAA69", 1.5, 520); } return;
