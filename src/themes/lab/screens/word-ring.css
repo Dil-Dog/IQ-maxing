@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic's result: the twelve plates of the round as a band round the dial (.wring, made by pages/games/word-logic/word-ring.js). .wrbed = the bed they lie in, .wrk = a place with its word (.won = found: a white key, green outside; else empty and pale),
-   .wr2, .wr3 = a long word. .wrface = a plate of the list on its way. .wrpage = the results with it: the dial lies inside, --wri of its size, the score keeps its size. Both looks. Listed by word-plates.css.
+   .wr2 = a long word, .wrc = a clasp between two found ones, .wrair = the copy whose keys are on their way. .wrpage = the results with it: the dial lies inside, --wri of its size, the score keeps its size. Both looks. Listed by word-plates.css.
 */
 .wring{--wk:#FFF;--wkl:#B4B4C0;--wki:#17171C;--wke:#14834E;--wb:#C6C6D0;--wbr:#A6A6B3;--wbi:#4F4F5B;position:absolute;z-index:2;inset:0;pointer-events:none}
 html[data-theme="dark"] .wring{--wk:#50505C;--wkl:#17171B;--wki:#FFF;--wke:#2FBF7A;--wb:#1C1C22;--wbr:#4A4A55;--wbi:#B4B4C0}
@@ -10,12 +10,16 @@ html[data-skin="greek"] .wring{--wk:#FBF7EC;--wkl:#A99F8A;--wki:#1F2A36;--wke:#3
 .wrf{fill:none}.wrk.won>.wrf{fill:var(--wk);stroke:var(--wk);stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 1.500px 0 var(--wkl))}
 .wrg{fill:none;stroke:var(--wke);stroke-width:4.500;stroke-linecap:round}
 .wring text{font:800 13.500px var(--f-wide);font-variation-settings:"wdth" 78;text-transform:uppercase;text-anchor:middle;fill:var(--wbi)}.wrk.won>text{fill:var(--wki)}
-.wring text.wr2{font-size:13px;font-variation-settings:"wdth" 62}.wring text.wr3{text-transform:none;letter-spacing:-.01em}
+.wring text.wr2{font-size:13px;font-variation-settings:"wdth" 62}
 html[data-skin="greek"] .wring text{font:700 13.500px var(--f-body);font-variation-settings:normal}html[data-skin="greek"] .wring text.wr2{letter-spacing:-.03em;font-size:13px}
-.wring.bare text{display:none}
-.wrface{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#14834E 0 26%,#FFF 26%)}.wrface.low{background:linear-gradient(#FFF 74%,#14834E 74%)}
-html[data-theme="dark"] .wrface{background:linear-gradient(#2FBF7A 0 26%,#50505C 26%)}html[data-theme="dark"] .wrface.low{background:linear-gradient(#50505C 74%,#2FBF7A 74%)}
-html[data-skin="greek"] .wrface{background:linear-gradient(#338527 0 26%,#FBF7EC 26%)}html[data-skin="greek"] .wrface.low{background:linear-gradient(#FBF7EC 74%,#338527 74%)}
+/* a clasp lies at the inner edge, below the words */
+.wrc rect{fill:var(--wc1);stroke:var(--wc2);stroke-width:1}.wrc path{stroke:var(--wc3);stroke-width:1.200;stroke-linecap:round}
+.wring{--wc1:#8E8E9B;--wc2:#4A4A55;--wc3:#F4F4F8}html[data-skin="greek"] .wring{--wc1:#C99B5A;--wc2:#5C3F18;--wc3:#F6DCA8}.isbest .wring.wring{--wc1:#EDBE48;--wc2:#8A5C0C;--wc3:#FFF3BF}
+/* the copy: only its keys, and a missed word has a pale plate on its way */
+.wring.wrair{z-index:9}.wrair :is(.wrbed,.wrrim,.wrc){display:none}.wrair .wrk:not(.won)>.wrf{fill:var(--wb);stroke:var(--wb);stroke-width:5;stroke-linejoin:round}
+/* a low phone: too small for words. Green parts, and an open place where a word was missed */
+.wring.bare:not(.wrair) text,.wring.bare :is(.wrc,.wrg,.wrbed,.wrrim){display:none}
+.wring.bare .wrk.won>.wrf{fill:var(--wke);stroke:var(--wke);filter:none}.wring.bare:not(.wrair) .wrk:not(.won)>.wrf{fill:none;stroke:var(--wbr);stroke-width:2.500}.wrair.bare .wrk.won>text{fill:#FFF}html[data-theme="dark"] .wrair.bare .wrk.won>text{fill:#0C2A1B}
 /* the page round it */
 html:is(*,#h#h#h#h#h) .stage .wrpage .burst{scale:.93}
 html:is(*,#h#h#h#h#h#h) .stage .wrpage.wrpage.rpage>.scorewrap.scorewrap{--wri:.77;--rb:min(300px,35.2dvh);animation:none}
