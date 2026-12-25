@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Sudoku: the ruler. One gesture says what a number does: a band runs from it along its row and column. A right number sends it out once (sdReach); on a mistake a thin red band runs from the number
+   Sudoku: the ruler. One gesture says what a number does: a band runs from it along its row and column. A right number sends it out once (sdReach); on a mistake a grey band runs from the number
    that is already there to yours (sdClash); a hint rules the squares out with it, each gets a cross, and the one that is left waits for your number (sdShow). Looks: themes/lab/screens/sudoku-hint.css.
    The end: the solved sheet turns over square by square, outward from the last number (sdTurn, --sd: when; sudoku-solved.css).
    A part of sudoku.js.
@@ -19,7 +19,7 @@ function sdReach(sg, i) {
     FX.a(el, [{ opacity: 1, transform: t + "0)" }, { opacity: 1, transform: "none", offset: .45 }, { opacity: 0, transform: "none" }], { duration: 560, delay: SD_FLY, fill: "both", easing: "ease-out" }).finished.then(off, off);
   });
 }
-// why a number is wrong: a thin red band from the numbers that are already there to it, through the squares between them, as a hint's bands go. Where they share only the box, the box is the band
+// why a number is wrong: a grey band from the numbers that are already there to it, through the squares between them, as a hint's bands go. Where they share only the box, the box is the band
 function sdClash(sg, i, twins, move) {
   const P = SD_AT(i); twins.forEach(t => {
     const T = SD_AT(t), line = T[0] === P[0] || T[1] === P[1], box = SD_UNIT(2, P[2]), el = line ? sdRay(sg, t, i, "sdhit") : sdRay(sg, box[0], box[8], "sdhit", t);
@@ -42,8 +42,8 @@ function sdShow(sg, l) {
   if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit"); else if (p.wrong >= 0) sdRay(sg, p.unit[0], p.unit[0], "sdnone");
   return 160 + p.by.length * gap + (l.step === 1 ? 130 : 330);
 }
-// what the Hint key says: a new hint with its price, "Fill in" while a reason stands on the board, "Hint, paid" on the square it was for
-function sdKey(b, k) { const s = $("span", b), t = k === "lay" ? "Fill in" : `Hint<i> ${k === "paid" ? "paid" : "+30 s"}</i>`; if (b.dataset.say !== k) { b.dataset.say = k; s.innerHTML = t; } }
+// what the Hint key says: a new hint with its price, "Show" while a hint is still asking or proving (a tap goes to its end), "Fill in" while a reason stands on the board, "Hint, paid" on the square it was for
+function sdKey(b, k) { const s = $("span", b), t = k === "lay" ? "Fill in" : k === "show" ? "Show" : `Hint<i> ${k === "paid" ? "paid" : "+30 s"}</i>`; if (b.dataset.say !== k) { b.dataset.say = k; s.innerHTML = t; } }
 function sdTurn(sg, last, wait = 0) { // wait: until the cards of the numbers before it are down
   const [r, c] = SD_AT(last); [...sg.children].forEach((el, j) => { const [y, x] = SD_AT(j); el.style.setProperty("--sd", Math.round(wait + SD_FLY + Math.hypot(y - r, x - c) * 42) + "ms"); });
 }

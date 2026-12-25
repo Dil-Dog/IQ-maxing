@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Sudoku: how the ruler looks (pages/games/sudoku-show.js): .sdray is a band over a stretch of squares, like a marker on paper, so the digits stay readable: blue for what a number rules. a mistake uses the same band in a thin red wash, .sdray.sdhit.
+   Sudoku: how the ruler looks (pages/games/sudoku-show.js): .sdray is a band over a stretch of squares, like a marker on paper, so the digits stay readable: blue for what a number rules. a mistake uses the same band in grey, .sdray.sdhit (sudoku-wrong.css).
    While a hint teaches (.sd.teach) the digits that rule squares out (.by) stand on black, the ruled-out squares (.out) are crossed, the box, row or column it speaks of is framed, and the rest of the picked
    square's lines is left white. .give: the card a hint lays, white, as you did not earn it. Also the cost on the Hint key and in the strip. Listed by sudoku-lock.css.
 */
