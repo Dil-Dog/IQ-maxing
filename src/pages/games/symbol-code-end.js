@@ -17,6 +17,7 @@ function codeEnd(stage, tale, key) {
     const q = $$(".kc svg", box)[i].getBoundingClientRect(), t = (i + .5) * 40 * Math.PI / 180, ms = fly + i * step, x0 = (q.left + q.width / 2 - d.left) * u - 180, y0 = 180 - (q.top + q.height / 2 - d.top) * u, a0 = Math.atan2(x0, y0), r0 = Math.hypot(x0, y0), k0 = Math.min(q.width, q.height) * u * 30 / 29 / CK.size;
     const at = p => { const a = a0 + (t - a0) * p, r = Math.min(CK.sign + (r0 - CK.sign) * (1 - p) ** 2, p ? lim / Math.abs(Math.sin(a)) : 1e9); return `translate(${(r * Math.sin(a) - CK.sign * Math.sin(t)).toFixed(1)}px,${(CK.sign * Math.cos(t) - r * Math.cos(a)).toFixed(1)}px) scale(${(k0 + (1 - k0) * p).toFixed(3)})`; };
     FX.a(e, Array.from({ length: 17 }, (_, k) => { const p = k / 16; return { transform: at(p * p * (3 - 2 * p)) }; }), { duration: ms, delay: start, easing: "linear", fill: "backwards" });
+    FX.a($("svg", e), [{ stroke: "var(--ink)", offset: 0 }, { stroke: "var(--ink)", offset: .45 }, { stroke: "var(--di)", offset: .8 }, { stroke: "var(--di)", offset: 1 }], { duration: ms, delay: start, easing: "linear" }); // over the empty page a sign has the page's own ink
     come(e, 1, start - 1); come($$("text", el)[i], 160, start + ms - 130);
   });
   const gone = start + 110, body = { duration: 200, delay: gone, easing: "ease-out", fill: "backwards" }, grow = [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }];
