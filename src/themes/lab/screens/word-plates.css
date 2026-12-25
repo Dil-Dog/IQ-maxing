@@ -73,5 +73,6 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2p
 @include themes/lab/screens/word-marks.css
 @include themes/lab/screens/word-name.css
 @include themes/lab/screens/word-strap.css
+@include themes/lab/screens/word-chain.css
 @include themes/lab/screens/word-end.css
 @include themes/lab/screens/word-ring.css

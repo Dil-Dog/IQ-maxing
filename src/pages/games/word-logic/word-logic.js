@@ -1,6 +1,6 @@
 /* ABOUT THIS FILE
    Word Logic: verbal reasoning game. The words are solid caps. Analogies: two pairs, each joined by a steel link; the last link lies open
-   until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are the bars of a linked strap and the keys themselves; the odd one is taken out, the line above says why, the strap closes and the same bar names the four.
+   until your answer drops into its socket; then the plates close up on a bar that names the link (opposites, part and whole). A wrong pick is told what it really is. Odd one out: the five words are enamel plates that hang on chains from a rod, and the keys themselves; the odd one falls out, the line above says why, the four hang on together and the rod becomes the sign with their name.
    Looks: themes/lab/screens/word-plates.css, word-name.css and word-strap.css. The link: word-joins.js; the strap and the name bar: word-strap.js; the pause after an answer: word-turn.js; the reason: word-reason.js; the end: word-end.js.
 */
 @include pages/games/word-logic/word-joins.js

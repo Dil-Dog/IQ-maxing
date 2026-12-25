@@ -1,33 +1,32 @@
 /* ABOUT THIS FILE
-   Word Logic, odd one out: a strap of five equal bars under each other, joined by the same steel links as the pairs of an analogy, two between each bar and the next. The bars are the keys. After the answer (wlStrap() in
-   pages/games/word-logic/word-strap.js) the odd bar lies alone below and the other four are one closed block in a case under the name bar (word-name.css). Bronze and marble in Greek. Listed by word-plates.css.
-   --g: the gap between two bars, where the links show. --ln: how long a link is.
+   Word Logic, odd one out: five enamel plates under each other, white with a black line like an old street sign, that hang on short chains from a rod (word-chain.css) before a lit wall. The plates are the keys. After the answer (wlStrap() in
+   pages/games/word-logic/word-strap.js) the odd plate lies alone below and the other four hang closer together under the sign with their name (word-name.css). Marble with a slate line in Greek. Listed by word-plates.css.
+   --rod: the rod's height, --g: the gap over each plate, where the chain shows, --g2: the same when four are left, --ln: how long a chain is with its two eyes, --pb: the room at the foot. --en-*: the enamel of a plate, -ink its line.
 */
-.stage .wlodd>.vopts.odd{--g:22px;--ln:58px;--vbw:70;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:0 0 6px}
+.stage .wlodd>.vopts.odd{--rod:10px;--g:20px;--g2:14px;--pb:10px;--ln:50px;--vbw:70;position:relative;display:flex;flex-direction:column;gap:var(--g);width:100%;max-width:none;box-sizing:border-box;margin:0;padding:calc(var(--rod) + var(--g)) 0 var(--pb)}
+html .wlodd{--en-bg:linear-gradient(112deg,rgba(255,255,255,0) 58%,rgba(23,23,40,.05) 58.4%),linear-gradient(#FFF,#F1F1F5);--en-line:#17171B;--en-side:#A6A6B2;--en-fall:7px 13px 13px rgba(23,23,40,.3);
+--en-sh:inset 0 0 0 3.5px #FFF,inset 0 0 0 5.5px var(--en-line),0 3px 0 var(--en-side),var(--en-fall);--en-ok:inset 0 0 0 3.5px #1B9157,inset 0 0 0 5.5px rgba(255,255,255,.9),0 3px 0 #0A5230,var(--en-fall)}
+html:not([data-skin="greek"]):not([data-theme="dark"]) .wlodd{--disp-bg:radial-gradient(130% 80% at 22% 0,#F4F4F8,#D3D3DC 55%,#B7B7C3)}
+html[data-theme="dark"]:not([data-skin="greek"]) .wlodd{--disp-bg:radial-gradient(130% 80% at 22% 0,#565663,#3A3A44 55%,#26262C);--en-fall:7px 13px 13px rgba(0,0,0,.5)}
+html[data-skin="greek"] .wlodd{--en-bg:linear-gradient(112deg,rgba(255,255,255,0) 58%,rgba(90,60,20,.06) 58.4%),linear-gradient(#FBF8F0,#EFE8D9);--en-line:#34465A;--en-side:#A99F8A;--en-fall:6px 11px 10px rgba(0,0,0,.55);--en-sh:inset 0 0 0 3.5px #FBF8F0,inset 0 0 0 5.5px var(--en-line),0 3px 0 var(--en-side),var(--en-fall);--en-ok:inset 0 0 0 3.5px #2F7A24,inset 0 0 0 5.5px #E3BE82,0 3px 0 #1D4E14,var(--en-fall)}
 .stage .wlodd>.vopts.odd.shut{pointer-events:none}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--up-bg)!important;box-shadow:var(--up-sh)!important;color:var(--up-ink)!important;opacity:1!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:60;--vbl:48;--vbs:36;position:relative;z-index:1;flex:1 1 0;width:100%;height:auto;min-height:0;box-sizing:border-box;margin:0;padding:0 50px;border:0!important;border-radius:12px!important;background:var(--en-bg)!important;box-shadow:var(--en-sh)!important;color:var(--up-ink)!important;opacity:1!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button>.k{display:none}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button::before{content:none}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 #FFF,0 2px 0 #8E8E9A!important;transition-duration:.03s!important}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--ok-sh)!important;color:#FFF!important}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.no{box-shadow:inset 0 0 0 4px #C4232A,var(--up-sh)!important}
-html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 4px var(--shown),var(--up-sh)!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd:not(.shut)>button:active{transform:translateY(3px)!important;box-shadow:inset 0 0 0 3.5px #FFF,inset 0 0 0 5.5px var(--en-line),0 1px 0 var(--en-side),4px 7px 8px rgba(23,23,40,.3)!important;transition-duration:.03s!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.ok{background:var(--ok-bg)!important;box-shadow:var(--en-ok)!important;color:#FFF!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.no{z-index:1!important;box-shadow:inset 0 0 0 5.5px #C4232A,0 3px 0 #7D1217,var(--en-fall)!important}
+html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.rvl{box-shadow:inset 0 0 0 5.5px var(--shown),0 3px 0 var(--en-side),var(--en-fall)!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button.off{z-index:4!important}
 html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button:is(.ok,.no)::after{top:50%;right:14px;margin:-13px 0 0;width:26px;height:26px;background-size:16px,auto}
-/* the name grows out of the upper edge of the four: it never crosses the reason above it */
-.wlodd .wname{transform-origin:50% 100%}
+/* the name unfolds from the rod: an enamel sign with a white line; the four hang on it */
+.wlodd .wname{z-index:2;left:-2px;right:-2px;transform-origin:50% 0;border-radius:10px;--nm-sh:inset 0 0 0 3.5px #2F2F37,inset 0 0 0 5.5px rgba(255,255,255,.85),0 3px 0 #0A0A0C,var(--en-fall);--nw-sh:var(--en-ok)}html[data-skin="greek"] .wlodd .wname{--nm-sh:inset 0 0 0 3.5px #34465A,inset 0 0 0 5.5px #E3BE82,0 3px 0 #14202C,var(--en-fall)}
+.wlodd .wname>b{font-size:calc(var(--sg)*.54);translate:0 -1px}
 /* a low bar: the word gives way to the plate with the reason */
 @media (max-height:740px),(min-width:700px){html .stage .wlodd>.vopts.odd>button:has(.rtag)>.vw{scale:.8;translate:0 calc(var(--ak-pl)*-.44)}}
-/* a link: the one of the pairs, standing up. Its two pins sit in the bar above and the bar below */
-.wsl{position:absolute;z-index:3;width:var(--ln);height:calc(var(--ln)*.342);margin:calc(var(--ln)*-.171 - 1px) 0 0 calc(var(--ln)*-.5);top:calc((100% - 6px + var(--g))/5*var(--at) - var(--g)/2);left:32px;rotate:90deg;background:var(--wlink) center/100% 100%;filter:drop-shadow(2px 0 1.500px rgba(0,0,0,.4));pointer-events:none}
-.wsl.r{left:calc(100% - 32px)}
-/* its second pin is drawn dark in the picture: it is filled here */
-.wsl::after{content:"";position:absolute;left:76.050%;top:30%;width:13.700%;height:40%;border-radius:50%;background:#F4F4F8}html[data-skin="greek"] .wsl::after{background:#F6DDB0}
 /* the light that runs down the four when you found the odd one */
 .wlglow{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#2FBF7A;opacity:0;pointer-events:none}html[data-skin="greek"] .wlglow{background:#6CBF4E}
-/* the closed strap */
-.wscase{position:absolute;z-index:0;left:-6px;right:-6px;top:4px;border-radius:12px;background:var(--nm-bg);box-shadow:var(--nm-sh)}.won>.wscase{background:var(--nw-bg);box-shadow:var(--nw-sh)}
-@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--g:18px;--ln:48px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
-@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--g:14px;--ln:38px;--vbw:80;padding-bottom:4px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}.wsl{left:26px}.wsl.r{left:calc(100% - 26px)}}
-@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:18px;--ln:50px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
+@media (max-width:699px) and (max-height:740px){.stage .wlodd>.vopts.odd{--rod:8px;--g:16px;--g2:11px;--pb:8px;--ln:42px}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:46;--vbl:40;--vbs:32}}
+@media (max-width:699px) and (max-height:620px){.stage .wlodd>.vopts.odd{--rod:6px;--g:12px;--g2:8px;--pb:6px;--ln:33px;--vbw:80}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:36;--vbl:32;--vbs:28;border-radius:9px!important}}
+@media (min-width:700px){.stage .wlodd>.vopts.odd{--g:17px;--g2:12px;--ln:44px;--vbw:92}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage .plate.wlodd{min-height:min(560px,66dvh)}html:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:44;--vbl:40;--vbs:34}}
 /* Cinzel has one width only: its sizes lie closer together, so the words change less from question to question */
 @media (max-width:699px) and (min-height:741px){html[data-skin="greek"]:is(*,#t#t#t#t#t#t#t#t#t#t)[data-scr="game"] .stage .wlodd>.vopts.odd>button{--vbx:50;--vbl:44}}
