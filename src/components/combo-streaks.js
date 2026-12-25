@@ -1,10 +1,10 @@
 /* ABOUT THIS FILE
    Points for a right answer: "+4" comes up beside the score (Ink also takes one away: "−1", red), in the line above the game, in the same place in every game; and the run counter in the
-   message strip's right corner: five notches, one for each right answer in a row. When they are full a plate comes down over them like a stamp: ×2 pts, then ×3, ×4. Looks: themes/lab/screens/success.css.
+   message strip's right corner: five notches, one for each right answer in a row. When they are full a plate comes down over them like a stamp: ×2 pts, then ×3, ×4. A game whose next question comes at once gives a shorter time (ms), so that "+1" is gone when that question stands. Looks: themes/lab/screens/success.css.
 */
 /* ---------- combo streaks ---------- */
 // "+4" stands right after the words on the line, never over the board: the score beside it rolls to its new number at the same moment
-function floatPts(from, text) {
+function floatPts(from, text, ms = 700) {
   const stage = from && from.closest("#stage"), line = stage && $(".status", stage); if (!line || !FX.ok()) return;
   requestAnimationFrame(() => { // by now the game has written the new score
     if (!line.isConnected || !line.offsetHeight) return;
@@ -18,10 +18,10 @@ function floatPts(from, text) {
     const x = Math.max(...words.map(r => r.right), nb.right) + 8; if (x + f.offsetWidth > stop) { f.remove(); return; }
     f.style.left = x + "px"; f.style.top = nb.top + nb.height / 2 + "px";
     const off = () => f.remove(), at = (x, s) => `translate(${x}px,-50%) scale(${s})`;
-    f.animate([{ transform: at(0, 0.4), opacity: 0 }, { transform: at(0, 1.12), opacity: 1, offset: 0.14 }, { transform: at(0, 1), opacity: 1, offset: 0.26 }, { transform: at(0, 1), opacity: 1, offset: 0.8 }, { transform: at(0, 0.7), opacity: 0 }], { duration: 700 }).finished.then(off, off);
+    f.animate([{ transform: at(0, 0.4), opacity: 0 }, { transform: at(0, 1.12), opacity: 1, offset: 0.14 }, { transform: at(0, 1), opacity: 1, offset: 0.26 }, { transform: at(0, 1), opacity: 1, offset: 0.8 }, { transform: at(0, 0.7), opacity: 0 }], { duration: ms }).finished.then(off, off);
   });
 }
-function makeCombo(after) {
+function makeCombo(after, ms) {
   const box = $(".plate,.rot,.sign-wall", after.parentNode), el = document.createElement("div"); el.className = "combo"; box.appendChild(el);
   el.innerHTML = `<b></b><span aria-hidden="true">${"<i></i>".repeat(5)}</span>`;
   const [eb, es] = el.children; let n = 0, best = 0;
@@ -38,7 +38,7 @@ function makeCombo(after) {
   };
   draw();
   return {
-    hit(anchor, w = 1) { const m0 = mult(); n++; best = Math.max(best, n); const m = m0 * w, up = mult() > m0; if (up) Sound.play("level"); floatPts(anchor, "+" + m); FX.lit($(".rtgt", box) || box); draw(up); return m; },
+    hit(anchor, w = 1) { const m0 = mult(); n++; best = Math.max(best, n); const m = m0 * w, up = mult() > m0; if (up) Sound.play("level"); floatPts(anchor, "+" + m, ms); FX.lit($(".rtgt", box) || box); draw(up); return m; },
     miss() { n = 0; draw(false); },
     get best() { return best; }, get n() { return n; }
   };
