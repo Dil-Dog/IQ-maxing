@@ -10,6 +10,8 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.qbox.mxbox{--say-bg:none;--say-sh:none;--say-cut:none;--q-soft:#E3ECF6;--q-ok:#B9F29F;--lime:#A8EE8A;background:var(--mxb),var(--gr)!important;box-shadow:inset 0 0 0 2px var(--mb),0 4px 0 var(--mb-lo)!important}
 /* a block: a lit edge, a side of its own, its shade on the wall */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .tile:not(.q,.won){background:var(--key-bg)!important;box-shadow:inset 0 2px 0 #FFFEFA,inset 0 -2px 0 #E2D9C7,0 5px 0 var(--kc1),0 6px 0 var(--kc2),0 10px 0 var(--gr-lo)!important}
+/* the wrong tile in the empty place: the red edge, as in Lab */
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox>.mx .tile.mxno.mxno:not(.q,.won){box-shadow:0 0 0 4px var(--ak-no),0 9px 10px rgba(0,0,0,.45)!important}
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .tile:not(.q,.won){box-shadow:inset 0 2px 0 #6B645A,0 5px 0 var(--kc1),0 6px 0 var(--kc2),0 9px 0 var(--gr-lo)!important}
 /* the missing block: its place in the wall, as deep as a block is thick */
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage .mxbox .tile.q{background:var(--gr-deep)!important;border:0!important;box-shadow:inset 0 0 0 2.500px var(--lime),inset 0 9px 0 rgba(4,14,30,.55),0 1px 0 rgba(255,255,255,.3)!important;font-size:44px}
