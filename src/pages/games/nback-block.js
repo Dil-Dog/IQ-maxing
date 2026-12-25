@@ -4,31 +4,32 @@
    answer(): your square answers at once, in its own place (a check, or a cross and "Now"); the layer of then lights up and its square shines up through the glass into the board. A match: it comes up under your
    square, and the rim of the board turns green. No match: it shines in another place, "2 ago", for at most a second (longer than the test shows a square would make remembering easier).
    miss(): the same for a match that was not called, its square outlined in green (only when n-back.js leaves room for it).
-   turn(): the lowest layer leaves the block. If it was the same square and nobody said so, it tears off red, "Missed a match", hangs on the edge for a moment and falls (.nbtorn).
-   end(): the round is over: the layers close to one block, and its nine windows count it: green for each match caught, "Missed", and a red one for each false alarm. land(): when the block goes into the result dial (results-handover.js), the dial's ring of caught, missed and false alarms
-   fills part by part (nback-ring.js).
+   turn(): the lowest layer leaves the block. If it was the same square and nobody said so, its place says "Missed a match" beside the name, without moving and without a red area, so the eye stays with the new square (.nbtorn).
+   end(): the round is over: the layers close, the nine windows become one dark room with a lamp for each match (nback-room.js), never a tally on the nine squares, where a mark means a place. land(): when it goes into the result
+   dial (results-handover.js), the dial's ring of caught, missed and false alarms fills part by part (nback-ring.js). .nbspill: the light of the lamp (or of a match) on the frames round it.
    Looks: themes/lab/screens/nback-block.css. Used by n-back.js.
 */
 @include pages/games/nback-ring.js
+@include pages/games/nback-room.js
 const NbObj = {
   cells: (cls = "") => `<div class="nbg ${cls}">${"<i></i>".repeat(9)}</div>`,
   html(n) {
     const layer = k => `<div class="nbl off${k === n ? " far" : ""}${k > n ? " gone" : ""}" style="--k:${Math.min(k, n)};--nbf:${k >= n ? 1 : 0};--g:${k > n ? 1 : 0}">${k === n ? `<b>${n} ago</b>` : ""}</div>`;
-    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbtorn" hidden><span>Missed a match</span></div><div class="nbp front">${this.cells("live")}</div></div>`;
+    return `<div class="nbdepth" style="--n:${n}">${Array.from({ length: n + 1 }, (_, i) => layer(n + 1 - i)).join("")}<div class="nbtorn" hidden><span>Missed a match</span></div><div class="nbp front"><u class="nbspill"></u>${this.cells("live")}</div></div>`;
   },
   make(box, n, ctx) {
     const front = $(".front", box), cells = $$(".live i", box), under = $$(".nbl", box).reverse(), torn = $(".nbtorn", box), far = under[n - 1], EASE = "cubic-bezier(.35,.05,.2,1)";
     const svg = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`, TICK = svg("M5 12.8l4.6 4.7L19.4 7"), CROSS = svg("M7 7l10 10M17 7L7 17"); let run = 0;
     const at = el => { const t = getComputedStyle(el).transform; return t === "none" ? "none" : t; };
+    const spill = $(".nbspill", box), shine = k => { spill.style.setProperty("--x", (k % 3 + .5) / 3 * 100 + "%"); spill.style.setProperty("--y", (Math.floor(k / 3) + .5) / 3 * 100 + "%"); };
     const clear = () => { run++; box.classList.remove("met", "apart", "asked"); torn.hidden = true; cells.forEach(c => { c.classList.remove("ok", "now", "old", "same"); c.innerHTML = ""; }); };
     return {
       clear,
-      dark() { cells.forEach(c => c.classList.remove("lit")); },
+      dark() { spill.classList.remove("on"); cells.forEach(c => c.classList.remove("lit")); },
       // turn i begins with this square. The layers move under the board: nothing passes over the square
       turn(i, sq, lost) {
-        cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
-        if (lost) { const me = run; torn.hidden = false; FX.a(torn, [{ clipPath: "inset(-3px)" }, { clipPath: "inset(-3px)", offset: .4 }, { clipPath: "inset(-3px -3px -3px 44%)" }], { duration: 420, easing: EASE });
-          const drop = () => { if (me === run) torn.hidden = true; }; ctx.t(() => { if (me !== run) return; FX.ok() ? FX.a(torn, [{ transform: "none", opacity: 1 }, { transform: "translateY(64px) rotate(3deg)", opacity: 0 }], { duration: 300, easing: "ease-in", fill: "none" }).finished.then(drop, drop) : drop(); }, 1500); }
+        cells.forEach((c, k) => c.classList.toggle("lit", k === sq)); shine(sq); spill.classList.add("on"); FX.ring(cells[sq], "var(--nbglow)", 1.35, 600);
+        if (lost) { const me = run; torn.hidden = false; ctx.t(() => { if (me === run) torn.hidden = true; }, 2000); }
         const from = [front, ...under].map(at), o = { duration: 280, easing: EASE };
         under.forEach((p, k) => { p.classList.toggle("off", k >= i); if (k < i && (k < n || i > n)) FX.solo(p, [{ transform: from[k], opacity: 1 }, { transform: from[k + 1], opacity: k === n ? 0 : 1 }], o); });
       },
@@ -39,7 +40,7 @@ const NbObj = {
         const ray = document.createElement("u"); b.prepend(ray); if (!hit) { b.classList.add("old"); ray.innerHTML = `<em>${n} ago</em>`; }
         // from its layer up to the face: small and far away, then whole
         FX.a(ray, [{ transform: `translateY(${up}px) scale(.5)`, opacity: 0 }, { opacity: hit ? .45 : .7, offset: .4 }, { transform: "none", opacity: hit ? .3 : 1 }], { duration: 240, easing: "cubic-bezier(.4,0,.3,1)" });
-        const land = () => { if (me !== run) return; box.classList.add(hit ? "met" : "apart"); if (hit) { ray.remove(); FX.a(a, [{ transform: "scale(.94)" }, { transform: "scale(1.1)", offset: .45 }, { transform: "none" }], { duration: 260 }); } };
+        const land = () => { if (me !== run) return; box.classList.add(hit ? "met" : "apart"); if (hit) { shine(now); ray.remove(); FX.a(a, [{ transform: "scale(.94)" }, { transform: "scale(1.1)", offset: .45 }, { transform: "none" }], { duration: 260 }); } };
         FX.ok() ? ctx.t(land, 220) : land();
         ctx.t(() => { if (me !== run) return; clear(); done(); }, Math.max(0, Math.min(hit ? 900 : 1000, left - 60)));
       },
@@ -53,10 +54,7 @@ const NbObj = {
       end(all, fa) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...$(".rlamps", box.closest(".stage")).children].forEach((e, i) => { const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
-        // and the windows count it: caught first, then missed, then false alarms, in the same order as the ring of the dial. More than nine: the last one says how many more
-        const got = all.filter(m => m.got).length, tally = [...Array(got).fill("ok"), ...Array(all.length - got).fill("tmis"), ...Array(fa).fill("tfa")], more = tally.length - 9, step = 75;
-        tally.slice(0, 9).forEach((c, k) => setTimeout(() => { const e = cells[k]; e.classList.add(c); e.innerHTML = c === "ok" ? TICK : more > 0 && k === 8 ? `<em>${more + 1} more</em>` : c === "tmis" ? "<em>Missed</em>" : `${CROSS}<em>False<br>alarm</em>`; FX.a(e, [{ transform: "scale(.86)" }, { transform: "scale(1.04)", offset: .6 }, { transform: "none" }], { duration: 200 }); }, 200 + k * step));
-        return 1300 + Math.min(9, tally.length) * step;
+        return nbRoom(front, all, fa);
       },
       // dial: the result's ring; when: the block stands in it after so many ms
       land(dial, when) { nbRingIn(dial, when); }
