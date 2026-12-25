@@ -43,3 +43,5 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#
 html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n){--key-bg:linear-gradient(#5C554B,#5C554B);--ks:inset 0 2px 0 #8C8272,inset -2px 0 0 #4A443C,inset 0 -2px 0 #4A443C;--tool-bg:linear-gradient(#3F3931,#3F3931);--ts:inset 0 2px 0 #655C50}
 /* short phones: a smaller question mark and a thinner shade, so the seat holds it whole */
 @media (max-height:740px){html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage.stage .mxbox .tile.q{font-size:28px;line-height:1;box-shadow:inset 0 0 0 2.5px var(--lime),inset 0 5px 0 rgba(4,14,30,.45),0 1px 0 rgba(255,255,255,.3)!important}}
+/* Sudoku: Undo, Hint, Erase and Notes are stone, a step quieter than the marble numbers above them */
+html:not([data-theme="dark"])[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage:has(>.sd):not(:has(.cc,.les,.result)) .pad .tools button.tl:not(.on){--tool-bg:linear-gradient(#CBC1AB,#CBC1AB)}

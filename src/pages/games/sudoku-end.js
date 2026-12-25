@@ -1,5 +1,5 @@
 /* ABOUT THIS FILE
-   Sudoku, from the solved sheet to the result: the sheet tips back and lies down like a field, its numbers still on it, the ones you found in gold. Out of the line above its last three rows rises the dial, a thick round medal that
+   Sudoku, from the solved sheet to the result: the sheet tips back and lies down like a field, its numbers still on it, the ones you found in gold. Out of its middle row rises the dial, a thick round medal that
    throws its shadow over the numbers: a new best is the red disc with a gold rim, an ordinary round is white with the arc up to your best, the mark on top. In Greek a laurel wreath stands round it.
    Listed by sudoku.js; called by results-handover.js (ownWay) when the results are drawn under the old screen. Looks: themes/lab/screens/sudoku-end.css.
      sdKeep(sg)            the 81 numbers of the solved sheet and which are yours
@@ -14,7 +14,7 @@ function sdScene(dial, cells) {
   const el = document.createElement("div"), best = !!dial.closest(".isbest"), own = $(".sring", dial), share = own ? parseFloat(own.style.getPropertyValue("--sh")) : 1, mark = $(".dut", dial);
   el.className = "sdsun" + (best ? " best" : ""); el.setAttribute("aria-hidden", "true");
   el.innerHTML = `<div class="sggrnd"><div class="sgpap">${cells.map((c, i) => `<b class="${[c.own && "own", i % 9 % 3 === 2 && i % 9 < 8 && "r", Math.floor(i / 9) % 3 === 2 && i < 72 && "d"].filter(Boolean).join(" ")}">${c.d}</b>`).join("")}</div><i class="sgshade"></i><i class="sglight"></i><i class="sgwall"></i></div>`
-    + `<div class="sghole"><i class="sglaur"></i><div class="sgmed"><i class="sgface"></i>${best ? "" : `<svg viewBox="0 0 100 100"><circle class="sggrv" cx="50" cy="50" r="41"/><circle class="sgarc" cx="50" cy="50" r="41" pathLength="100" transform="rotate(-90 50 50)" style="--sh:${share * 100}"/>${mark ? `<path class="sgtk" d="M50 5.500V13"/><text class="sgto" x="50" y="23">best ${mark.textContent}</text>` : ""}</svg>`}</div></div>`;
+    + `<div class="sghole"><i class="sglaur"></i><div class="sgmed"><i class="sgface"></i>${best ? "" : `<svg viewBox="0 0 100 100"><circle class="sggrv" cx="50" cy="50" r="41"/><circle class="sgarc" cx="50" cy="50" r="41" pathLength="100" transform="rotate(-90 50 50)" style="--sh:${share * 100}"/>${mark ? `<path class="sgtk" d="M50 5.500V13"/>` : ""}</svg>`}</div></div>`;
   return el;
 }
 // where a number would be too small to read (low phones) it becomes a dot in its color
