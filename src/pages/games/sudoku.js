@@ -54,6 +54,7 @@ G({
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
     sp.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-d="${d}">${d}</button>`).join("") + `<div class="tools"><button class="tl" data-n="1" id="nb">${toolPic("M4 20l1-4L16.5 4.500l3 3L8 19z")}<span>Notes</span></button><button class="tl" data-u="1">${toolPic("M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3")}<span>Undo</span></button><button class="tl" data-h="1">${toolPic("M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9V15h-7v-1.1A6 6 0 0 1 12 3z")}<span>Hint</span></button><button class="tl" data-d="0">${toolPic("M9 5h11v14H9l-6-7zM12 9.500l5 5M17 9.500l-5 5")}<span>Erase</span></button></div><p class="sdsay" aria-live="polite"></p>`; const say = $(".sdsay", sp);
+    let fresh = -1; // the square a number was put into just now
     const hist = [], snap = () => { hist.push({ val: val.slice(), notes: notes.map(s => [...s]), sel }); if (hist.length > 300) hist.shift(); };
     const undo = () => { if (done || !hist.length) return; const h = hist.pop(); h.val.forEach((v, i) => val[i] = v); h.notes.forEach((a, i) => notes[i] = new Set(a)); sel = h.sel; draw(); };
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
@@ -69,7 +70,7 @@ G({
       const clash = sv && sv !== sol[at] ? val.map((v, i) => i).filter(i => i !== at && val[i] === sv && isPeer(i)) : []; // where a wrong number already stands
       sg.innerHTML = val.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
+        const cls = ["c", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
@@ -78,7 +79,7 @@ G({
       const left = val.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
       ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
       const no = sv && sv !== sol[at], told = no ? sdWhy(sv, at, clash) : at >= 0 && at === helped ? `Hint: ${sv} goes here. 30 seconds added` : ""; // the strip under the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); if (told) say.textContent = told;
+      say.classList.toggle("bad", !!no); say.classList.toggle("on", !!told); say.textContent = told; fresh = -1;
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
@@ -89,12 +90,13 @@ G({
       snap();
       if (d && d !== sol[sel] && val[sel] !== d) mistakes++;
       val[sel] = d; notes[sel].clear(); if (d === sol[sel]) clearNotes(sel, d);
-      draw(); sdFx(sel, d); complete();
+      fresh = d ? sel : -1; draw(); sdFx(sel, d); complete();
     }
+    const keyOf = d => $(`[data-d="${d}"]`, sp);
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
-      if (d !== sol[i]) { SFX.p("sudoku.wrong"); FX.shake(cell); $$(".clash", sg).forEach(el => FX.ring(el, "var(--bad)", 1.5, 560)); return; }
-      if (boxPrev.size < 9) FX.pop(cell.classList.contains("flat") ? cell.firstChild : cell, 1.22, 280); if (hint) FX.ring(cell);
+      if (d !== sol[i]) { SFX.p("sudoku.wrong"); sdCard(keyOf(d), cell, d, false); $$(".clash", sg).forEach(el => FX.ring(el, "var(--bad)", 1.5, 560)); return; }
+      sdCard(keyOf(d), cell, d, true); if (hint) FX.ring(cell);
       const r = Math.floor(i / 9), c = i % 9, b0 = Math.floor(r / 3) * 27 + Math.floor(c / 3) * 3;
       const units = [[...Array(9).keys()].map(k => r * 9 + k), [...Array(9).keys()].map(k => k * 9 + c), [...Array(9).keys()].map(k => b0 + Math.floor(k / 3) * 9 + k % 3)];
       const fin = units.filter(u => u.every(j => val[j] === sol[j]));
@@ -109,13 +111,13 @@ G({
       el.style.cssText = `left:${x}px;top:${y}px;width:${b.offsetLeft + b.offsetWidth + 4 - x}px;height:${b.offsetTop + b.offsetHeight + 6 - y}px`;
       const c0 = +a.dataset.i, lr = Math.floor((last - c0) / 9), lc = (last - c0) % 9;
       [...el.children].slice(0, 9).forEach((g, k) => {
-        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55; cell.style.setProperty("--sd", t + "ms");
+        const r = Math.floor(k / 3), c = k % 3, cell = sg.children[c0 + r * 9 + c], t = (Math.abs(r - lr) + Math.abs(c - lc)) * 55 + SD_FLY; cell.style.setProperty("--sd", t + "ms");
         g.style.cssText = `left:${cell.offsetLeft - x}px;top:${cell.offsetTop - y}px;width:${cell.offsetWidth}px;height:${cell.offsetHeight}px`;
         FX.a(g, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .62 }, { opacity: 0 }], { duration: 1150 - t, delay: t, fill: "both", easing: "ease-out" });
       });
       sg.append(el);
-      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200, fill: "both", easing: "ease-out" });
-      ctx.t(() => el.remove(), 1250);
+      FX.a(el.lastChild, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 1000, delay: 200 + SD_FLY, fill: "both", easing: "ease-out" });
+      ctx.t(() => el.remove(), 1250 + SD_FLY);
     }
     // a finished row or column (at the end the whole board): a band of light runs over it, from its first cell to its last, and it stays green for a moment
     function sweep(a, b, k) {
@@ -148,3 +150,4 @@ G({
   }
 });
 @include pages/games/sudoku-say.js
+@include pages/games/sudoku-card.js
