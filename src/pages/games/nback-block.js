@@ -56,7 +56,11 @@ const NbObj = {
       end(all, fa) {
         clear(); under.forEach(p => FX.a(p, [{ transform: at(p) }, { transform: "none" }], { duration: 260, easing: EASE, fill: "forwards" }));
         [...row().children].forEach((e, i) => { e.classList.remove("fresh"); e.getAnimations().forEach(a => a.cancel()); const m = all.find(m => m.i === i), c = m ? m.got ? "ok" : "gap" : e.className === "no" && "no"; c ? e.classList.add("part", c) : e.classList.add("quiet"); });
-        return nbRoom(front, all, fa);
+        const took = nbRoom(front, all, fa);
+        // what came in stands after its time, also when the phone stopped the movement half way: nothing of the end hangs on a finished animation
+        const settle = (ms, from, to) => setTimeout(() => box.getAnimations({ subtree: true }).forEach(a => { const e = a.effect.getComputedTiming().endTime; if (e >= from && e <= to) a.finish(); }), ms);
+        settle(230, 0, 200); settle(820, 400, 800); settle(took - 350, 0, 1e5);
+        return took;
       },
       // dial: the result's ring; when: the block stands in it after so many ms
       land(dial, when) { nbRingIn(dial, when); },
