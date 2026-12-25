@@ -2986,7 +2986,7 @@ const LiveLine = {
     const x = line.getBoundingClientRect();
     if (keyW && c && x.width) { // Mate Finder's line is not this one
       const at = getComputedStyle(line, "::before"), clock = line.dataset.clock ? Math.max(75, parseFloat(at.width) || 0) + 16 : 0;
-      const words = [...line.children].reduce((a, e) => a + (e.offsetWidth ? e.offsetWidth + parseFloat(getComputedStyle(e).marginLeft) : 0), 0);
+      const words = [...line.children].reduce((a, e) => a + (e.offsetWidth && getComputedStyle(e).position !== "absolute" ? e.offsetWidth + parseFloat(getComputedStyle(e).marginLeft) : 0), 0);
       while (n && clock + words + 16 + c.offsetWidth + keyW > x.width) set(--n);
     }
     line.style.setProperty("--rdx", (c && c.offsetWidth ? c.offsetWidth + 10 : 0) + keyW + "px");
@@ -3126,7 +3126,7 @@ G({
     // Puzzle Rush: on a phone the clock is the readout line under the name, and the count and the lives lie in the case under the board (on a low phone beside the clock); on a computer they stand above the board
     $$(".gbar>.rushbar").forEach(x => x.remove()); const bar = $(".rushbar", stage), score = $(".mtscore", stage), clockAt = () => { if (!bar) return; const phone = innerWidth < 700, to = phone ? $(".gbar") : stage, home = phone && innerHeight >= 740 ? cue.rail : bar; if (bar.parentNode !== to) phone ? to.append(bar) : ms.before(bar); if (score.parentNode !== home) home.append(score); }; clockAt();
     const best = () => Math.round(Math.max((S().stats.mate || {}).best || 0, peak)); // never below a rating you held on this visit (only shown, not saved)
-    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span>${tries ? `<span class="chip mtbest">Best ${best()}</span>` : ""}`);
+    const gain = () => Math.round(ch.rating) - Math.round(r0), meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b>${tries ? ` <span class="${gain() > 0 ? "up" : ""}">${gain() < 0 ? "−" : "+"}${Math.abs(gain())}</span>` : ""}</span><span class="chip">Puzzle <b>${tries + (decided ? 0 : 1)}</b></span><span class="chip mtbest">Best ${best()}</span>`);
     const lives = () => { if (rush) { $(".lives", score).innerHTML = [0, 1, 2].map(k => mateLife(k > 2 - rMiss)).join(""); $(".lives", score).setAttribute("aria-label", `${3 - rMiss} of 3 lives left`); }; };
     function choose() {
       if (rush) {
@@ -9142,8 +9142,10 @@ G({
       if (!path.length) { if (num[c] === 1) path = [c]; }
       else if (path.includes(c)) { if (num[c]) path = path.slice(0, path.indexOf(c) + 1); } // tap a number on the line: go back to it
       else moveTo(c);
-      draw();
+      draw(); if (!done && !path.includes(c)) here();
     });
+    // a finger that starts where no line can start: the place it can start from beats once, the 1 or the end of the line
+    const here = () => { const el = cellEls[path.length ? path[path.length - 1] : cellEls.findIndex((_, i) => num[i] === 1)], it = $(".num", el) || el; FX.pop(it, 1.5, 460); FX.ring(el, "#FFF", 1.5, 620); };
     ["touchstart", "touchmove"].forEach(t => tb.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
     tb.addEventListener("contextmenu", e => e.preventDefault()); tb.addEventListener("selectstart", e => e.preventDefault());
     tb.addEventListener("pointermove", e => { if (!drawing) return; const c = cellAt(e); if (c >= 0) moveTo(c); });
@@ -9357,7 +9359,7 @@ G({
     const cb = $("#cb", stage), cs = $("#cs", stage), cue = makeCue(cs, cb), step = crownStep($(".lgline .cin", stage), n); stage.style.cssText += crownCasts(); cue.rail.insertAdjacentHTML("beforeend", `<div class="row">${key}</div>`); // Clear lies in the foot of the case
     const end = runClock(stage, ctx, () => start ? (performance.now() - start) / 1000 : 0);
     cb.innerHTML = regionSlabs(n, reg, g => `var(--rg${rgp[g % 8]})`) + `<svg class="crclash" viewBox="0 0 ${n * 100} ${n * 100}" preserveAspectRatio="none" aria-hidden="true"></svg>` + reg.map((g, i) => { const r = Math.floor(i / n), c = i % n; return `<div class="cell" data-i="${i}" role="button" aria-label="row ${r + 1} column ${c + 1}"></div>`; }).join("");
-    const els = $$(".cell", cb), ring = $(".crclash", cb);
+    const lip = $(".lgline", stage), els = $$(".cell", cb), ring = $(".crclash", cb);
     function draw() {
       const crowns = []; st.forEach((v, i) => v === 2 && crowns.push(i));
       const bad = new Set(), broken = new Set(); const marks = [];
@@ -9371,7 +9373,7 @@ G({
       }
       const rules = [...broken].sort(), why = crownWhy(rules); cb.classList.toggle("crmany", rules.length === 3);
       els.forEach((el, i) => { el.className = "cell" + (st[i] === 1 ? " x" : st[i] === 2 ? " seated" : "") + (bad.has(i) ? " bad" : ""); const h = st[i] === 2 ? CROWN : ""; if (el._h !== h) { el.innerHTML = h; el._h = h; } });
-      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); }
+      const solved = crowns.length === n && !bad.size; if (!solved) { cs.innerHTML = `<span class="cq"><b>${crowns.length} of ${n}</b>${bad.size ? `<span class="cqn">${crownWhy(rules, 1)}</span>` : `<span class="rdk"> crowns placed</span>`}</span>`; cue(bad.size ? broken.size === 3 ? "" : "Tap a crown to take it away" : "Tap once for ×, twice for a crown", bad.size ? why : `${n - crowns.length} to place`, bad.size ? "bad" : ""); lip.dataset.why = why; /* the lowest phones: the line over the board says it (small-fit.css) */ }
       cs.style.setProperty("--qp", crowns.length / n); 
       // the four rules lie right under the board (tall phones) or over it: only a broken one is red, and they turn green together when the board is solved
       step(n - crowns.length);
@@ -9450,7 +9452,7 @@ G({
   mount(stage, ctx) {
     const { puzzle, sol } = SD_CACHE[ctx.mode] || genSudoku(SD_CLUES[ctx.mode]); SD_CACHE[ctx.mode] = null; ctx.t(() => sdPrep(ctx.mode), 1500);
     const val = puzzle.slice(), notes = Array.from({ length: 81 }, () => new Set());
-    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, told = new Set() /* squares a hint has filled */, picked = false /* has the player picked a square yet? */, news = "", done = false;
+    let sel = puzzle.findIndex(v => !v), noteMode = false, mistakes = 0, hints = 0, lesson = null, paid = -1 /* the square whose hint is paid for and not used yet */, told = new Set() /* squares a hint has filled */, picked = false /* has the player picked a square yet? */, news = "", done = false;
     const start = performance.now();
     stage.innerHTML = `<div class="status" id="ss"></div><div class="sd" id="sg"></div><div class="pad" id="sp"></div>`;
     const sg = $("#sg", stage), sp = $("#sp", stage), ss = $("#ss", stage);
@@ -9461,36 +9463,38 @@ G({
     const secs = () => (performance.now() - start) / 1000 + hints * 30; const end = runClock(stage, ctx, secs); // each hint adds 30 seconds
     let fullPrev = new Set(), justDone = new Set(), boxPrev = null; const boxOf = i => Math.floor(i / 27) * 3 + Math.floor(i % 9 / 3), toFill = val.filter(v => !v).length;
     const peers = i => { const r = Math.floor(i / 9), c = i % 9; return j => Math.floor(j / 9) === r || j % 9 === c || (Math.floor(Math.floor(j / 9) / 3) === Math.floor(r / 3) && Math.floor((j % 9) / 3) === Math.floor(c / 3)); };
-    // after a hint the proof stands on the board until the next tap (sudoku-proof.js); while it is being shown (lesson.wait) the number is already counted but not seen yet
+    // after a hint the proof stands on the board until the next tap (sudoku-proof.js), its square still open
     function draw(keep) {
-      if (!keep) lesson = null; const seen = lesson && lesson.wait ? val.map((v, i) => i === lesson.i ? 0 : v) : val, in_ = (k, i) => lesson && lesson.p[k].includes(i);
+      if (!keep) lesson = null; const seen = val, open = lesson && val[lesson.i] !== sol[lesson.i], in_ = (k, i) => show && show.p[k].includes(i);
       const full = new Set(); for (let d = 1; d <= 9; d++) if (seen.filter((v, i) => v === d && sol[i] === d).length === 9) full.add(d);
       justDone = new Set([...full].filter(d => !fullPrev.has(d))); fullPrev = full;
       // a finished 3×3 plate settles into the frame; only one finished by this very move is seen to move
       const flat = new Set([...Array(9).keys()].filter(b => seen.every((v, i) => boxOf(i) !== b || v === sol[i]))), sinks = b => boxPrev && !boxPrev.has(b);
       $$("[data-d]", sp).forEach(b => { b.classList.toggle("full", full.has(+b.dataset.d)); if (+b.dataset.d) { const n = 9 - seen.filter((v, i) => v === +b.dataset.d && v === sol[i]).length; b.dataset.left = n; b.style.setProperty("--left", n); b.setAttribute("aria-label", `${b.dataset.d}, ${n} left`); } });
-      const at = flat.size > 8 ? -1 : lesson && lesson.wait ? lesson.i : sel, isPeer = at >= 0 ? peers(at) : () => false, sv = at >= 0 ? seen[at] : 0; // solved: no cell is picked any more
+      const at = flat.size > 8 ? -1 : sel, isPeer = at >= 0 ? peers(at) : () => false, sv = at >= 0 ? seen[at] : 0; // solved: no cell is picked any more
       const clash = sv && sv !== sol[at] ? seen.map((v, i) => i).filter(i => i !== at && seen[i] === sv && isPeer(i)) : []; // where a wrong number already stands
+      // what the board proves: the reason of a hint, or what goes wrong with a number that breaks no rule (sudoku-wrong.js)
+      const harm = sv && sv !== sol[at] && !clash.length ? sdWrong(seen, sol, at) : null, show = lesson || harm && { p: harm, wait: FX.ok() && fresh === at };
       sg.innerHTML = seen.map((v, i) => {
         const c = i % 9, r = Math.floor(i / 9);
-        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", lesson && lesson.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", lesson && !lesson.wait && i === lesson.i ? "laid" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
+        const cls = ["c", in_("unit", i) ? "un" : "", in_("by", i) ? "by" : "", show && show.p.out.some(o => o[0] === i) ? "out" : "", c === 2 || c === 5 ? "br" : "", r === 2 || r === 5 ? "bb" : "", c % 3 !== 1 && r % 3 !== 1 ? "k" + (r % 3 + c % 3 / 2 + 1) : "", r % 3 === 2 ? "kb" : "", flat.has(boxOf(i)) ? "flat" + (sinks(boxOf(i)) ? " sinks" : "") : "", puzzle[i] ? "given" : v ? "user" : "", flat.size > 8 && !puzzle[i] && !told.has(i) ? "own" : "", i === fresh ? "in" : "", v && v !== sol[i] ? "wrong" : "", flat.size < 9 && v && justDone.has(v) && v === sol[i] ? "cmp" : "", i === at ? "sel" + (v && v === sol[i] ? " set" : "") + (clash.length ? " twin" : "") : (isPeer(i) ? r === Math.floor(at / 9) || c === at % 9 ? "peer rc " : "peer " : "") + (clash.includes(i) ? "clash" : sv && v === sv && sv === sol[at] ? "same" : "")].join(" ");
         const inner = v ? `<b>${v}</b>` : notes[i].size ? `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<span>${notes[i].has(d) ? d : ""}</span>`).join("")}</div>` : "";
         return `<div class="${cls}" data-i="${i}"${flat.size > 8 ? ` style="--bx:${c / 4};--by:${r / 4}"` : flat.has(boxOf(i)) ? ` style="--bx:${c % 3};--by:${r % 3}"` : ""}>${inner}</div>`;
       }).join("");
-      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!lesson); sg.classList.toggle("told", !!lesson && !lesson.wait); // all right: sudoku-solved.css
+      boxPrev = flat; sg.classList.toggle("sdone", flat.size > 8); sg.classList.toggle("teach", !!show); sg.classList.toggle("told", !!show && !show.wait); sdKey($("[data-h]", sp), open ? "lay" : paid >= 0 && paid === sel && val[sel] !== sol[sel] ? "paid" : ""); // all right: sudoku-solved.css
       const nb = $("#nb", sp); nb.classList.toggle("on", noteMode); nb.setAttribute("aria-pressed", noteMode); sg.classList.toggle("noting", noteMode);
       const left = seen.filter((v, i) => v !== sol[i]).length; // a wrong number still has to be found
-      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? ` · ${mistakes} mistake${mistakes === 1 ? "" : "s"}` : ""}`;
-      const no = sv && sv !== sol[at], say1 = flat.size > 8 ? sdEnd(puzzle.filter((v, i) => !v && !told.has(i)).length) : no ? sdWhy(sv, at, clash) : lesson ? lesson.p.say : news; // the strip under the board speaks only when it has something to say
-      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!say1); say.classList.toggle("wordy", say1.length > 36); say.classList.toggle("wordiest", say1.length > 44); say.textContent = say1; if (lesson && flat.size < 9 && !/^E/.test(say1)) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
+      ss.style.setProperty("--qp", 1 - left / toFill); if (!done) ss.innerHTML = `<b>${left} left</b>${mistakes ? `<span class="sdmiss">${mistakes} mistake${mistakes === 1 ? "" : "s"}</span>` : ""}`;
+      const no = sv && sv !== sol[at], say1 = flat.size > 8 ? sdEnd(puzzle.filter((v, i) => !v && !told.has(i)).length) : no ? harm ? harm.say : sdWhy(sv, at, clash) : lesson ? lesson.p.say : news; // the strip under the board speaks only when it has something to say
+      say.classList.toggle("bad", !!no); say.classList.toggle("news", !no && !lesson && !!news && flat.size < 9); say.classList.toggle("on", !!say1); say.classList.toggle("wordy", say1.length > 36); say.classList.toggle("wordiest", say1.length > 44); say.textContent = say1; if (lesson && !lesson.free && flat.size < 9 && !/^E/.test(say1)) say.insertAdjacentHTML("beforeend", "<em>+30 s</em>"); const i_new = fresh; fresh = -1;
       if (clash.length) sdClash(sg, at, clash, i_new === at);
-      if (lesson) lesson.ms = sdShow(sg, lesson);
+      if (show) show.ms = sdShow(sg, show);
     }
     // a right digit removes itself from the pencil marks in its row, column and box
     const clearNotes = (i, d) => { const p = peers(i); notes.forEach((s, j) => p(j) && s.delete(d)); };
     const locked = i => puzzle[i] || told.has(i) && val[i] === sol[i]; // printed, or laid by a hint: it can't be written over
     function input(d) {
-      if (done) return; if (lesson && d === sol[lesson.i] && performance.now() < lesson.over) { if (lesson.wait) lesson.land(); return; } // the number the hint is just laying: it lands, nothing else
+      if (done) return;
       if (sel < 0 || locked(sel)) return;
       if (noteMode && d) { if (val[sel]) return; snap(); SFX.p("sudoku.note"); notes[sel].has(d) ? notes[sel].delete(d) : notes[sel].add(d); draw(); return; }
       if (!d && !val[sel] && !notes[sel].size) return;
@@ -9499,16 +9503,17 @@ G({
       val[sel] = d; notes[sel].clear(); if (d === sol[sel]) { clearNotes(sel, d); news = sdNews(val, sol, sel) || news; }
       fresh = d ? sel : -1; draw(); sdFx(sel, d); complete();
     }
-    // a hint: the number counts at once, the board first shows why it goes there, then it lands. Any tap goes on at once.
-    // at: the picked square; when it has no simple reason the hint goes to one that has. Afterwards, and after undo, the cursor is back where the player had it, if that square is still open
+    // a hint is paid once (30 s). It shows why a number belongs in a square and stops there: the square stays empty and picked, and the player lays the number. A second tap on the key lays it (lay()).
+    // at: the picked square; when it has no simple reason the hint goes to the nearest one that has, and the cursor is seen to go there. Away and back again: the reason is shown once more, free
     function hint(at) {
-      const i = sdEasier(val, sol, at), p = sdProof(val, sol, i); if (i !== at) p.say = "Easier square: " + p.say[0].toLowerCase() + p.say.slice(1).replace(":", ","); snap(); told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); hints++;
-      if (sel < 0 || val[sel]) sel = i;
-      const l = lesson = { i, p, over: 0, wait: FX.ok() && val.some((v, j) => v !== sol[j]) };
-      l.land = () => { if (lesson !== l || !l.wait) return; l.wait = false; draw(true); sdFx(i, sol[i], true); };
-      draw(true); if (!l.wait) { sdFx(i, sol[i], true); complete(); return; }
-      l.over = performance.now() + l.ms + 600; SFX.p("sudoku.select"); ctx.t(l.land, l.ms);
+      if (lesson && val[lesson.i] !== sol[lesson.i]) { lay(lesson.i); return; }
+      const wrong = val[at] && val[at] !== sol[at]; if (wrong) { snap(); val[at] = 0; }
+      const i = sdEasier(val, sol, at), p = sdProof(val, sol, i), far = i !== at ? at : -1; if (far >= 0) p.say = "Easier square: " + (p.one ? `only ${sol[i] === 8 ? "an" : "a"} ${sol[i]} fits here` : p.say[0].toLowerCase() + p.say.slice(1));
+      const free = paid === i; if (!free) hints++; paid = i; if (p.hard) Object.assign(p, sdFewest(val, sol, i)); sel = i; picked = true; noteMode = false; lesson = { i, p, free, wait: FX.ok() };
+      if (p.hard) { lay(i); return; } // nothing to show on the board: the number itself
+      draw(true); if (far >= 0) sdMove(sg, far, i); SFX.p("sudoku.select");
     }
+    function lay(i) { snap(); told.add(i); val[i] = sol[i]; notes[i].clear(); clearNotes(i, sol[i]); news = sdNews(val, sol, i) || news; if (lesson && !lesson.p.hard) lesson = null; draw(true); sdFx(i, sol[i], true); complete(); }
     const keyOf = d => $(`[data-d="${d}"]`, sp);
     function sdFx(i, d, hint) {
       const cell = sg.children[i]; if (!cell) return; if (!d) { SFX.p("sudoku.erase"); return; }
@@ -9600,17 +9605,43 @@ function sdProof(val, sol, i) {
   }
   const by = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(n => n !== d).map(n => [...Array(81).keys()].find(j => val[j] === n && right(j) && sdSees(i, j)));
   if (by.every(j => j !== undefined)) return { say: `Only ${an} fits: all others are taken`, unit: [i], out: [], by, rays: [], one: true };
-  return { say: `No simple reason here: ${d}`, unit: [i], out: [], by: [], rays: [], hard: true };
+  return { say: "", unit: [i], out: [], by: [], rays: [], hard: true };
 }
-// the picked empty square i has no simple reason: another empty one that has, or i itself when there is none on the board
+// where to go on when no square has a simple reason: the unit with the fewest open squares, of those with at least two besides i
+function sdFewest(val, sol, i) {
+  const open = u => u.filter(j => j !== i && val[j] !== sol[j]).length, L = ["row", "column", "box"].flatMap((w, k) => [...Array(9).keys()].map(n => ({ w, n, unit: SD_UNIT(k, n) }))).filter(u => open(u.unit) > 1).sort((a, b) => open(a.unit) - open(b.unit))[0];
+  return L ? { unit: L.unit, say: `No simple reason. Try ${L.w === "box" ? "this box" : L.w + " " + (L.n + 1)}: ${open(L.unit)} left` } : { say: "No simple reason on this board" };
+}
+// the picked empty square i has no simple reason: the nearest empty one that has (of two as near, one that is the only place in its box), or i itself when there is none on the board
 function sdEasier(val, sol, i) {
   if (val[i] || !sdProof(val, sol, i).hard) return i;
-  const j = sdTeach(val, sol, val.map((v, k) => v ? -1 : k).filter(k => k >= 0)); return sdProof(val, sol, j).hard ? i : j;
+  const far = j => Math.hypot(SD_AT(j)[0] - SD_AT(i)[0], SD_AT(j)[1] - SD_AT(i)[1]) + (/box/.test(sdProof(val, sol, j).say) ? 0 : .1);
+  const L = [...Array(81).keys()].filter(j => !val[j] && !sdProof(val, sol, j).hard).sort((a, b) => far(a) - far(b)); return L.length ? L[0] : i;
 }
 // an open square whose reason is easy to see: first one that is the only place in its box
 function sdTeach(val, sol, open) {
   const P = shuffle(open.slice()).map(i => [i, sdProof(val, sol, i)]), best = P.find(([, p]) => !p.hard && p.rays.length && p.say.endsWith("box")) || P.find(([, p]) => !p.hard) || P[0];
   return best[0];
+}
+function sdWrong(val, sol, i) {
+  const d = val[i], an = d === 8 ? "an 8" : "a " + d, right = j => val[j] === sol[j], mine = [i, ...[...Array(81).keys()].filter(j => val[j] === d && right(j))], found = [];
+  [[2, "box"], [0, "row"], [1, "column"]].forEach(([k, word]) => [...Array(9).keys()].forEach(n => {
+    const unit = SD_UNIT(k, n), out = [], by = [], rays = [], areas = []; if (unit.some(j => mine.includes(j))) return;
+    let left = unit.filter(j => !right(j)); const hits = m => left.filter(j => sdSees(m, j));
+    for (const m of [i, ...mine.slice(1).sort((a, b) => hits(b).length - hits(a).length)]) {
+      const h = hits(m); if (!h.length) { if (m === i) return; continue; }
+      if (h.some(j => SD_AT(j)[0] !== SD_AT(m)[0] && SD_AT(j)[1] !== SD_AT(m)[1])) areas.push(m); // it rules these out as they lie in its own box
+      by.push(m); h.forEach(j => out.push([j, m])); left = left.filter(j => !h.includes(j));
+      for (const c of [0, 1]) { const l = h.filter(j => SD_AT(j)[c] === SD_AT(m)[c]); if (l.length) rays.push([m, l.sort((a, b) => Math.abs(b - m) - Math.abs(a - m))[0]]); }
+    }
+    if (!left.length) found.push({ say: `Then this ${word} has no place for ${an}`, unit, out, by, rays, areas, wrong: i });
+  }));
+  if (found.length) return found.sort((a, b) => a.by.length - b.by.length || b.out.length - a.out.length)[0]; // the one with the fewest bands, of those the one with the most crosses
+  for (const j of [...Array(81).keys()].filter(j => !val[j] && sdSees(i, j))) {
+    const by = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => n === d ? i : [...Array(81).keys()].find(m => val[m] === n && right(m) && sdSees(j, m)));
+    if (by.every(m => m !== undefined)) return { say: "Then this square has no number left", unit: [j], out: [[j, i]], by: [i, ...by.filter(m => m !== i)], rays: [], one: true, wrong: i };
+  }
+  return null;
 }
 // a band over the squares a to b of one row, column or box, growing out of square a (or out of from)
 function sdRay(sg, a, b, cls, from = a) {
@@ -9632,23 +9663,33 @@ function sdClash(sg, i, twins, move) {
   const [r, c] = SD_AT(i), P = sg.children[i];
   twins.forEach(t => {
     const [y, x] = SD_AT(t), T = sg.children[t], el = document.createElement("i"), L = Math.min(P.offsetLeft, T.offsetLeft), U = Math.min(P.offsetTop, T.offsetTop), w = P.offsetWidth, h = P.offsetHeight;
-    let q, side;
-    if (y === r) { q = [L + w / 2, U + h - 4, Math.abs(P.offsetLeft - T.offsetLeft), 4]; side = "h"; }
+    let q, side; const near = Math.abs(y - r) + Math.abs(x - c) === 1;
+    if (near) { q = [L, U, w + Math.abs(P.offsetLeft - T.offsetLeft), h + Math.abs(P.offsetTop - T.offsetTop)]; side = "pair"; } // next door: one frame round the two
+    else if (y === r) { q = [L + w / 2, U + h - 4, Math.abs(P.offsetLeft - T.offsetLeft), 4]; side = "h"; }
     else if (x === c) { q = [L + w - 4, U + h / 2, 4, Math.abs(P.offsetTop - T.offsetTop)]; side = "v"; }
     else { q = [L + w - 2, U + h - 2, Math.abs(P.offsetLeft - T.offsetLeft) - w + 4, Math.abs(P.offsetTop - T.offsetTop) - h + 4]; side = (y < r ? "t" : "b") + (x < c ? "r" : "l"); }
     el.className = "sdlink " + side; el.style.cssText = `left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px;transform-origin:${x < c ? "0" : "100%"} ${y < r ? "0" : "100%"}`; sg.append(el);
-    if (move) FX.a(el, [{ transform: side === "h" ? "scaleX(0)" : side === "v" ? "scaleY(0)" : "scale(0)" }, { transform: "none" }], { duration: 260, delay: SD_FLY, fill: "backwards", easing: "cubic-bezier(.3,.1,.3,1)" });
+    if (move) FX.a(el, [{ transform: side === "pair" ? "scale(.9)" : side === "h" ? "scaleX(0)" : side === "v" ? "scaleY(0)" : "scale(0)" }, { transform: "none" }], { duration: 260, delay: SD_FLY, fill: "backwards", easing: "cubic-bezier(.3,.1,.3,1)" });
   });
 }
-// a hint's reason. While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
+// the hint takes an easier square than the picked one: a frame goes from the one to the other, so the eye goes with it
+function sdMove(sg, a, b) {
+  const A = sg.children[a], B = sg.children[b], el = document.createElement("i"); if (!FX.ok()) return;
+  el.className = "sdmove"; el.style.cssText = `left:${B.offsetLeft}px;top:${B.offsetTop}px;width:${B.offsetWidth}px;height:${B.offsetHeight}px`; sg.append(el); sg.classList.add("going"); const off = () => { el.remove(); sg.classList.remove("going"); };
+  FX.a(el, [{ transform: `translate(${A.offsetLeft - B.offsetLeft}px,${A.offsetTop - B.offsetTop}px)` }, { transform: "none", offset: .8 }, { transform: "none" }], { duration: 420, fill: "both", easing: "cubic-bezier(.4,0,.2,1)" }).finished.then(off, off);
+}
+// a hint's reason, or the harm a wrong number does (it starts when the number has landed). While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
 function sdShow(sg, l) {
-  const p = l.p, move = l.wait, at = j => 160 + p.by.indexOf(j) * (p.one ? 70 : 170);
+  const p = l.p, move = l.wait, at = j => (p.wrong >= 0 ? 520 : 160) + p.by.indexOf(j) * (p.one ? 70 : 170);
   p.by.forEach(j => sg.children[j].style.setProperty("--sh", at(j) - 140 + "ms"));
-  p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
+  p.rays.forEach(([a, b]) => { const el = sdRay(sg, a, b, a === p.wrong ? "why sdyours" : "why"); if (move) sdGrow(el, SD_AT(a)[0] === SD_AT(b)[0], 260, at(a)); });
+  (p.areas || []).forEach(a => { const u = SD_UNIT(2, SD_AT(a)[2]), el = sdRay(sg, u[0], u[8], a === p.wrong ? "why sdyours" : "why", a); if (move) FX.a(el, [{ opacity: 0, transform: "scale(.3)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: at(a), fill: "backwards", easing: "ease-out" }); });
   p.out.forEach(([j, by]) => sg.children[j].style.setProperty("--sh", at(by) + 170 + "ms"));
-  if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit");
+  if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit"); else if (p.wrong >= 0) sdRay(sg, p.unit[0], p.unit[0], "sdnone");
   return 160 + p.by.length * (p.one ? 70 : 170) + 330;
 }
+// what the Hint key says: a new hint with its price, "Fill in" while a reason stands on the board, "Hint, paid" on the square it was for
+function sdKey(b, k) { const s = $("span", b), t = k === "lay" ? "Fill in" : `Hint<i> ${k === "paid" ? "paid" : "+30 s"}</i>`; if (b.dataset.say !== k) { b.dataset.say = k; s.innerHTML = t; } }
 function sdTurn(sg, last) {
   const [r, c] = SD_AT(last); [...sg.children].forEach((el, j) => { const [y, x] = SD_AT(j); el.style.setProperty("--sd", Math.round(SD_FLY + Math.hypot(y - r, x - c) * 42) + "ms"); });
 }
@@ -9690,10 +9731,10 @@ function drawRule(xm, { grid, rule }) {
     if (r === 2 && !xm.classList.contains("rvl")) FX.a($(".mxbed", xm), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: at, fill: "backwards" });
   });
 }
-// a wrong tile: it goes to the empty place, does not fit, tips and drops back to its key; the question mark does not come back. then() brings the right one
+// a wrong tile: it goes to the empty place, does not fit, tips and drops back to its key; the place, calm again, still asks. then() brings the right one
 function mxMiss(xm, key, t, then) {
   if (!FX.ok()) return then();
-  const hole = $(".tile.q", xm); hole.style.color = "transparent"; const no = document.createElement("div"); no.className = "tile mxno"; no.innerHTML = key.firstElementChild.outerHTML; xm.append(no);
+  const hole = $(".tile.q", xm); hole.classList.add("mxcalm"); const no = document.createElement("div"); no.className = "tile mxno"; no.innerHTML = key.firstElementChild.outerHTML; xm.append(no);
   const a = key.getBoundingClientRect(), b = hole.getBoundingClientRect(), from = `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`;
   FX.a(no, [{ transform: from, easing: "cubic-bezier(.3,.8,.4,1)" }, { transform: "translateY(-5px)", offset: .34, easing: "ease-in" }, { transform: "translateY(-1px) rotate(-3deg)", offset: .44 }, { transform: "translateY(-7px) rotate(9deg)", offset: .66, easing: "cubic-bezier(.5,0,.8,.6)" }, { transform: from }], { duration: 500, fill: "forwards" });
   FX.a(key.firstElementChild, [{ opacity: 0 }, { opacity: 0 }], { duration: 490 });
@@ -9838,7 +9879,7 @@ G({
       SFX.p(ok ? "matrix.ok" : "matrix.no");
       if (ok) { seat(); floatPts(b, "+1"); } else { const miss = missName(mine, cur.ans); answerTab(b, miss, "bad"); b.lastChild.classList.add("mxbad"); b.lastChild.classList.toggle("mxtwo", miss.startsWith("<u>")); mxMiss(xm, b, ctx.t, seat); }
       if (ok) rollCount(xs, right, "correct"); sayVerdict(xe, ok, ok ? "Correct" : "Not quite", ruleWords(cur.rule));
-      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 260 : 0); // as the tile lands
+      lamps.set(qi++, ok); // with the card
       ctx.t(next, ok ? 2300 : 3700);
     };
     window.IQ_test = { get cur() { return cur; } };
@@ -10507,7 +10548,7 @@ G({
       e.preventDefault(); if (!da.value.replace(/\D/g, "")) { da.focus(); return; } const want = back ? [...cur].reverse().join("") : cur;
       const ok = da.value.replace(/\D/g, "") === want; df.hidden = true;
       const near = [...want].filter((d, k) => d === da.value.replace(/\D/g, "")[k]).length; // how many stand in their place, in the order asked for
-      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : `Not quite: ${near} of ${want.length} in place`, ok ? `Next: ${len + 1} digits` : "");
+      SFX.p(ok ? "span.ok" : "span.no"); sayVerdict(de, ok, ok ? "Correct" : `<em class="noq">Not quite</em>: ${near} of ${want.length} in place`, ok ? `Next: ${len + 1} digits` : "");
       if (ok) { dd.innerHTML = cells(want, () => "y"); $$(".dcells i", dd).forEach((el, k) => turn(el, "w", k * 40)); best = len; len++; lives = 2;
         stage.classList.add("dsup"); ladder("Length", best); // the keys leave, the window grows and the stairs come up in their place; the row swells with it
         FX.a($(".dcells", dd), [{ transform: "scale(.96)" }, { transform: "scale(1.025)", offset: 0.6 }, { transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.7,.3,1)" });
@@ -10594,7 +10635,7 @@ G({
     const kinds = shuffle(SH.flatMap(s => [0, 1, 2].map(c => ({ s, c })))).slice(0, N / 2);
     const deck = shuffle(kinds.flatMap((k, i) => [i, i]));
     const state = deck.map(() => 0); let open = [], moves = 0, found = 0, lock = false, flipBack = null, lockAt = 0;
-    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · ${found} of ${N / 2} pairs`;
+    const count = () => `<b>${moves} move${moves === 1 ? "" : "s"}</b> · <span class="rdr"><strong>${found}</strong> of ${N / 2} pairs</span>`;
     stage.innerHTML = `<div class="status" id="ps">${count()}</div><div class="pairs" id="pg" style="grid-template-columns:repeat(${side},1fr);width:min(92vw,${side * 82}px)"></div>`;
     const pg = $("#pg", stage), ps = $("#ps", stage);
     const face = i => cardFace(kinds[deck[i]].s, kinds[deck[i]].c), cue = makeCue(ps), tell = () => cue(found === N / 2 ? "all found" : "pairs found", `${found} of ${N / 2}`, found === N / 2 ? "good" : ""); tell();
@@ -11669,7 +11710,7 @@ function wlDeal(vo) {
 // oddKey: the one that doesn't belong. badKey: the wrong one you pressed, or null. The last places are set at once, the way there is only motion
 function wlStrap(vo, oddKey, badKey, group) {
   const keys = [...vo.querySelectorAll("button")], links = [...vo.querySelectorAll(".wsl")], four = keys.filter(k => k !== oddKey), h = keys[0].offsetHeight, H = vo.clientHeight, io = keys.indexOf(oddKey);
-  const sg = parseFloat(getComputedStyle(vo).getPropertyValue("--sg")), gap = 7, y0 = sg + 6, end = y0 + 4 * h + 3 * gap, aside = badKey && io < 4, wait = badKey ? aside ? 300 : 190 : 60;
+  const sg = parseFloat(getComputedStyle(vo).getPropertyValue("--sg")), gap = 7, y0 = sg + 6, end = y0 + 4 * h + 3 * gap, aside = badKey && io < 4, wait = badKey ? 200 : 60;
   vo.classList.add("shut"); if (!badKey) vo.classList.add("won");
   // the links at the odd bar let go first; the others fold in behind the bars as these close up
   links.forEach(l => { const near = Math.abs(+l.style.getPropertyValue("--at") - io - .5) < 1; l.style.opacity = 0; FX.a(l, [{ transform: "none", opacity: 1 }, { transform: near ? "scale(1,.5)" : "none", opacity: near ? 0 : 1, offset: .5 }, { transform: "scale(1,.4)", opacity: 0 }], { duration: near ? 140 : 260, delay: aside ? 100 : wait - 60, fill: "backwards" }); });
@@ -11680,7 +11721,7 @@ function wlStrap(vo, oddKey, badKey, group) {
   // your wrong pick: tugged at, but the links hold it
   if (badKey) FX.a(badKey, [0, 6, -5, 4, 0].map(x => ({ translate: `${x}px 0` })), { duration: 280, easing: "ease-out" });
   const y = end + 5 + (H - end - 5 - h) / 2 - oddKey.offsetTop, at = `translateY(${y}px) rotate(-1.5deg) scale(${Math.min(.86, (H - end - 12) / h)})`; oddKey.classList.add("off"); oddKey.style.transform = at;
-  if (aside) FX.a(oddKey, [{ transform: "none", opacity: 1, easing: "cubic-bezier(.4,0,.8,.6)" }, { transform: "translateX(38%) rotate(2deg) scale(.9)", opacity: 0, offset: .3, easing: "steps(1,end)" }, { transform: `translate(24%,${y}px) rotate(1deg) scale(.86)`, opacity: 0, offset: .62, easing: "cubic-bezier(.2,.8,.3,1)" }, { transform: at, opacity: 1 }], { duration: 620, delay: 150, fill: "backwards" });
+  if (aside) FX.a(oddKey /* its opacity is fixed in the styles, so the filter fades it */, [{ transform: "none", filter: "opacity(1)", easing: "cubic-bezier(.4,0,.8,.6)" }, { transform: "scale(.9)", filter: "opacity(0)", offset: .24, easing: "steps(1,end)" }, { transform: `translateY(-12px) ${at}`, filter: "opacity(0)", offset: .7, easing: "cubic-bezier(.3,.7,.4,1)" }, { transform: at, filter: "opacity(1)" }], { duration: 560, delay: 90, easing: "linear", fill: "backwards" });
   else FX.a(oddKey, [{ transform: "none", easing: "cubic-bezier(.3,.6,.4,1)" }, { transform: "translateY(16px) rotate(1.5deg) scale(.88)", offset: .4, easing: "cubic-bezier(.5,0,.7,.6)" }, { transform: `translateY(${y - 8}px) rotate(1deg) scale(.88)`, offset: .8, easing: "ease-out" }, { transform: at }], { duration: 480, delay: badKey ? 160 : 40, fill: "backwards" });
   // a case behind the four, and the name on top of it
   const box = document.createElement("div"); box.className = "wscase"; box.style.height = end + 5 + "px"; vo.append(box); FX.a(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: wait + 200, fill: "backwards" });
@@ -11707,9 +11748,9 @@ function wlGoOn(stage, ctx, sign) {
   };
 }
 function wlWall(stage, names) {
-  const board = $(".qbox", stage), s = stage.getBoundingClientRect(), at = board.getBoundingClientRect(), last = stage.lastElementChild.getBoundingClientRect(), box = document.createElement("div");
+  const board = $(".qbox", stage), s = stage.getBoundingClientRect(), at = board.getBoundingClientRect(), foot = Math.max(at.bottom, $(".vopts", stage).getBoundingClientRect().bottom) /* not the last child: that can be the "+2" still in the air after a quick tap */, box = document.createElement("div");
   box.className = "wlend"; box.setAttribute("aria-hidden", "true"); box.innerHTML = names.map(([n, ok]) => `<div class="${ok ? "won" : ""}"><b>${n}</b>${ok ? QMARK.ok : ""}</div>`).join("");
-  box.style.cssText = `left:${at.left - s.left}px;top:${at.top - s.top}px;width:${at.width}px;height:${Math.min(last.bottom - at.top - 6, 700)}px`;
+  box.style.cssText = `left:${at.left - s.left}px;top:${at.top - s.top}px;width:${at.width}px;height:${Math.min(foot - at.top - 6, 700)}px`;
   [...stage.children].forEach(e => { if (!e.matches(".status,.rlamps")) FX.a(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" }).finished.then(() => e.style.visibility = "hidden", () => {}); });
   stage.append(box);
   const bars = [...box.children], b = bars.map(x => x.firstChild), size = parseFloat(getComputedStyle(b[0]).fontSize), wide = Math.max(...b.map(x => x.offsetWidth)), room = bars[0].clientWidth - 84;
@@ -11742,7 +11783,7 @@ G({
       if (qi >= 12) {
         S().vbSeen = [...used].slice(-120);
         if (FX.ok()) wlWall(stage, names);
-        ctx.done(pts, `${right} of 12 correct · reached level ${peak}`); return;
+        ctx.done(pts, `${right} of 12 correct${pts > right ? ` · level ${peak} counts ${peak > 2 ? "triple" : "double"}` : ""}`); return;
       }
       let pool = bank[tier - 1].filter(x => !used.has(x.id));
       if (!pool.length) { bank[tier - 1].forEach(x => { if (!asked.has(x.id)) used.delete(x.id); }); pool = bank[tier - 1].filter(x => !asked.has(x.id)); if (!pool.length) pool = bank.flat().filter(x => !asked.has(x.id)); }
@@ -11775,7 +11816,7 @@ G({
       }
       vs.innerHTML = `<b>${pts} ${ptsWord(pts)}</b><span class="rdk"> · Question ${qi + 1}/12</span>`; if (ok) rollCount(vs, pts, ptsWord(pts)); if (tier > was) wlLevelUp(vs, tier);
       sayVerdict(ve, ok, ok ? "Correct" : "Not quite", ((odd ? wlReason(cur.why) : cur.why) + ".").replace(/^(.*?\.) (.*)$/, '<span class="wls">$1</span> <span class="wls">$2</span>'));
-      const q0 = qi++; ctx.t(() => lamps.set(q0, ok), FX.ok() ? 220 : 0); // as the cap lands
+      lamps.set(qi++, ok); // with the key
       turn.wait(ok, () => { if (qi < 12) vo.classList.remove("lock"); next(); });
     }
     vo.onclick = e => { const b = e.target.closest("[data-i]"); if (b) answer(+b.dataset.i); };
@@ -11929,7 +11970,7 @@ G({
       rg.innerHTML = turntable(polySVG(cs, sc * TURN_FIT)); rg.firstElementChild.append(runLamps);
       ro.innerHTML = cur.opts.map((o, i) => `<button data-i="${i}" aria-label="option ${i + 1}"><div class="spin" style="transform:rotate(${o.a}deg)">${polySVG(o.cs, polyScale(o.cs), o.a, i)}</div></button>`).join("");
       // the four shapes are as large as their keys allow, all by the same amount, so the size tells nothing
-      const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - 10) / (h * u)); });
+      const key = ro.firstElementChild, box = $(".spin", key).offsetWidth / 120, room = cur.opts.map(o => { const [w, h] = polyHalf(o.cs, o.a), u = polyScale(o.cs) * box; return Math.min((key.clientWidth / 2 - 11) / (w * u), (key.clientHeight / 2 - (rotMost() > 1.5 ? 6 : 10)) / (h * u)); });
       ro.style.setProperty("--rk0", box ? Math.max(1, Math.min(rotMost(), ...room)).toFixed(3) : 1);
       locked = false; SFX.p("rotate.deal");
       FX.a($(".rturn>svg:last-child", rg), [{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
@@ -12313,22 +12354,19 @@ G({
       if (slide) stamp();
       shownAt = performance.now();
     };
-    // the card you answered comes out from behind the lens in 70 ms, the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
+    // the card you answered is in its place, clear of the lens, within 55 ms (the one before it is gone at once, so two never overlap however fast you are), the plate is on it after 120, and the press goes down again. The belt has moved on at once: you can answer
     // the next symbol before any of this is over
     const stamp = () => {
-      const card = $(".cpv:not(.out)", cq), out = $(".cpv.out", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
-      FX.a(card, [{ transform: "translateX(26px) scale(1.12)", easing: "ease-out" }, { transform: "none", offset: .4 }, { transform: "none", offset: .66 }, { transform: "translateY(-4px)", offset: .74, easing: "ease-out" }, { transform: "none" }], opt(180));
+      const card = $(".cpv", cq), ram = $(".cram", cq), rest = getComputedStyle(ram).transform, c = card.getBoundingClientRect(), up = c.bottom - cq.getBoundingClientRect().top - ram.offsetTop, from = ram.offsetHeight - 11 - up, opt = (duration, more) => ({ duration, easing: "linear", fill: "backwards", ...more });
+      FX.a(card, [{ transform: "scale(.9)", opacity: .2, easing: "ease-out" }, { transform: "none", opacity: 1, offset: .3 }, { transform: "none", offset: .66 }, { transform: "translateY(-4px)", offset: .74, easing: "ease-out" }, { transform: "none" }], opt(180));
       FX.a($("b", card), [{ transform: `translateY(${from}px)` }, { transform: `translateY(${from}px)`, offset: .3, easing: "ease-in" }, { transform: "none" }], opt(120));
       FX.a(ram, [{ transform: rest }, { transform: rest, offset: .17, easing: "ease-in" }, { transform: `translateY(${up}px)`, offset: .57 }, { transform: `translateY(${up}px)`, opacity: 1, offset: .66, easing: "ease-in" }, { transform: rest, opacity: 0 }], opt(210));
-      if (out) FX.a(out, [{ transform: "none", opacity: 1 }, { opacity: 1, offset: .7 }, { transform: "translateX(-130%)", opacity: 0 }], opt(90, { easing: "ease-in" }));
       $$(".cs.nx", cq).forEach(q => FX.a(q, [{ transform: `translateX(${q.offsetWidth + 6}px)` }, { transform: "none" }], opt(110, { easing: FX.E })));
       // under the lens: the new symbol comes in from the right with the queue and grows as it passes the rim
       FX.a($(".cs svg", cq), [{ transform: "translateX(58%) scale(.62)" }, { transform: "none" }], opt(100, { easing: FX.E }));
     };
-    // the symbol you just answered stands on the left with its digit; the one before it goes under the roller
-    const done = (ok, d, yours) => gone = [...gone.slice(-1).map(c => c.replace("cpv ", "cpv out ")), `<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
-    // a miss: the column with the right digit is marked in the key, only while the missed card is on its way (the next symbol is never the same one, so it tells nothing about it)
-    const told = want => { const kc = ck.children[want - 1]; $$(".told", ck).forEach(x => x.classList.remove("told")); kc.classList.add("told"); clearTimeout(ck.off); ck.off = setTimeout(() => kc.classList.remove("told"), 300); };
+    // the symbol you just answered stands on the left with its digit
+    const done = (ok, d, yours) => gone = [`<div class="cpv ${ok ? "y" : "n"}">${codeSVG(glyphs[queue[0]])}<b>${ok ? d : `<s>${yours}</s><u>${d}</u>`}</b></div>`];
     const stat = () => cs2.innerHTML = `<b>${ok} correct</b>`;
     const reveal = ms => { if (!hidden) return; ck.classList.remove("hid"); ctx.t(() => { if (hidden) ck.classList.add("hid"); }, ms); };
     function input(d) {
@@ -12338,12 +12376,12 @@ G({
       const want = map.indexOf(queue[0]) + 1, btn = cp.children[d - 1];
       if (d === want) {
         ok++; rts.push(performance.now() - shownAt); got += combo.hit(cq, lvl); SFX.p("coding.ok", { d, n: combo.n });
-        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); FX.yes(btn, 260);
+        const kc = ck.children[d - 1]; kc.classList.remove("flash"); void kc.offsetWidth; kc.classList.add("flash"); btn.classList.remove("flash-bad"); FX.yes(btn, 260);
         done(true, d); queue.shift(); queue.push(newSym()); drawQ(true);
       } else {
-        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
+        bad++; combo.miss(); SFX.p("coding.no"); btn.classList.remove("flash-bad", "gotit"); void btn.offsetWidth; btn.classList.add("flash-bad"); clearTimeout(btn.off); btn.off = setTimeout(() => btn.classList.remove("flash-bad"), 260); reveal(1800);
         // like the paper SDMT, a wrong answer uses up that symbol and the next one comes up
-        told(want); done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
+        done(false, want, d); queue.shift(); queue.push(newSym()); drawQ(true);
       }
       stat();
     }
@@ -12356,6 +12394,8 @@ G({
     cp.onclick = e => { const b = e.target.closest("[data-d]"); if (b) input(+b.dataset.d); };
     ctx.key(e => { if (/^[1-9]$/.test(e.key)) input(+e.key); });
     let t = 0;
+    // the end (results-handover.js asks once the round is saved): a short beat under the lens before the machine leaves
+    const box = $(".cboard", stage); box.lookBack = () => { $(".cs", cq).innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); return 560; };
     ctx.iv(() => {
       left--; t++; roundClock(stage, left, 90);
       if (lvl >= 3 && t % 30 === 0 && left > 0) reshuffle();
@@ -12519,11 +12559,14 @@ function gapOf(g, a, b) {
 }
 // a round under your usual range: "3 short of usual", "12 sec over usual"
 const shortOf = (g, edge, now) => { const d = gapOf(g, edge, now); return d && d + (g.dir === "lo" ? " over usual" : " short of usual"); };
-// too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds. Never about rounds still to come
+// too few rounds for a usual range, and no best: close to the best says how close, else better than last time, else its place among all rounds, else how far it was from the best. Never a count of
+// rounds ("7 rounds played" under "7 points" read as a repeat), never about rounds still to come
 function earlyLine(g, prev, score, best) {
-  const d = Math.abs(best - score), gap = d <= Math.max(1, Math.abs(best) * .1) && gapOf(g, best, score); if (gap) return gap + " from your best";
+  const d = Math.abs(best - score), all = gapOf(g, best, score), gap = d <= Math.max(1, Math.abs(best) * .1) && all; if (gap) return gap + " from your best";
   if (prev.length && betterScore(g.id, score, prev[prev.length - 1], g.dir)) return "Better than last time";
-  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; return place <= Math.ceil(n / 2) ? `${ordinal(place)} best of ${n}` : g.id === "coding" ? `${gapOf(g, best, score)} below your best` /* its score is a bare count too: "5 correct, 5 rounds played" read as a repeat */ : `${n} rounds played`;
+  const n = prev.length + 1, place = prev.filter(v => betterScore(g.id, v, score, g.dir)).length + 1; if (place <= Math.ceil(n / 2)) return `${ordinal(place)} best of ${n}`;
+  if (g.id === "nback") { const k = Math.floor(best) - Math.floor(score); return k > 0 ? `${k} level${k === 1 ? "" : "s"} below your best` : "Level with your best"; }
+  return all ? `${all} ${g.dir === "lo" ? "off" : "below"} your best` : "Below your best";
 }
 // an ordinary round, said by the best true thing about it (one line, two in Greek): it beat most of your last rounds, or every one of the latest few, or the last one; else where it stands: in your usual range.
 // your best then stands on the picture under it (results-strip.js)
@@ -12673,7 +12716,7 @@ function resultPage(g, m, score, note, extra, past, r, sig) {
   const say = place ? place.join(" ") : best ? "New personal best" : up ? `Up to ${up}-back` : r.first ? "First score" : top ? "Matched your best" : early || [ur.short || "Below your usual", "About your usual", "Above your usual"][ur.verdict + 1];
   const toBest = gapOf(g, r.best, score), full = best || top || r.first, share = full && g.id !== "nback" ? 1 : ringShare(g, score, r.best);
   const lab = S().skin !== "greek";
-  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top && up ? "Matched your best" : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : /(from|below) your best$/.test(early) ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
+  const sub = best ? `Your old best was ${say2(old)}` : r.first ? `${UR_NEED} rounds set your usual range` : top && up ? "Matched your best" : top ? often ? ur.n > 1 ? `Reached in ${often} of your last ${ur.n} rounds` : "" : ur.n ? `First time in more than ${ur.n} rounds` : "" : ur.html ? lab && place && toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best` : "" /* the picture has the numbers */ : /(from|below|off|with) your best$/.test(early) ? "" : toBest ? `${toBest} ${g.dir === "lo" ? "off" : "short of"} your best, ${say2(r.best)}` : `Your best is ${say2(r.best)}`;
   const tail = ur.ready || r.first ? "" : more > 1 ? `${more - 1} more round${more === 2 ? " sets" : "s set"} your usual range` : "Your usual range shows next time";
   const di = dayInfo(), mine = di.picks.some(p => p.id === g.id), nx = di.doneN < di.picks.length ? di.next : null, last = !nx && mine && !past.some(e => todayKey(new Date(e[0])) === todayKey());
   if (note && note.startsWith(num + " of ")) note = note.replace(/^[\d.]+ of \d+( correct)?( · )?/, ""); // the ring already says it
@@ -17363,7 +17406,7 @@ html[data-skin="greek"][data-theme="dark"][data-scr="game"]:not(#x):not(#y):not(
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey{gap:0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc{border-radius:0;background:var(--fz);color:var(--fz-ink);--up-ink:var(--fz-ink);box-shadow:inset 0 2px 0 var(--fz-hi)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even){background:color-mix(in srgb,var(--fz) 86%,#000)}
 /* the symbols as heavy as in Lab */
-html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{--ks:80%;stroke-width:4.8}
+html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc svg{stroke-width:4.6}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:first-child{border-radius:7px 0 0 7px}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:last-child{border-radius:0 7px 7px 0}
 html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc b{background:#0C0D10;color:#F6F1E6!important;box-shadow:none}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage>.cboard .ckey .kc:nth-child(even) b{background:#26272C}
 /* ---- Ink: the word drips into a dyer's bowl ---- */
@@ -17475,7 +17518,7 @@ html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-theme="
 /* mist lies in the valley, so the readouts and their thin rail stand on plain air and only the peaks rise over it (Series has its readouts in the sky and needs none); from the case's top down the ground is one wall of plain marble, its capstone just over the case. Series hangs before a lower wall, so its bronze bow stands in the air */
 html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y){--gl-at:calc(105px + env(safe-area-inset-top,0px));--gl-stone:#E6DECE;--gl-wall:linear-gradient(#FFFEFA 3px,#F3ECDF 3px 7px,#B9AD96 7px 9px,transparent 9px) 0 var(--gl-at)/100% 100% no-repeat,repeating-linear-gradient(transparent 0 70px,#D2C7B2 70px 72px) 0 var(--gl-at)/100% 100% no-repeat,linear-gradient(var(--gl-stone),var(--gl-stone)) 0 var(--gl-at)/100% 100% no-repeat}
 html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-theme="dark"]{--gl-stone:#3A352D;--gl-wall:linear-gradient(#8F8778 3px,#6B6457 3px 7px,#1D1A15 7px 9px,transparent 9px) 0 var(--gl-at)/100% 100% no-repeat,repeating-linear-gradient(transparent 0 70px,#2C2822 70px 72px) 0 var(--gl-at)/100% 100% no-repeat,linear-gradient(var(--gl-stone),var(--gl-stone)) 0 var(--gl-at)/100% 100% no-repeat}
-html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-play="series"]{--gl-fog:0;--gl-at:calc(114px + env(safe-area-inset-top,0px) + (100vh - 114px)*.1)}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]) body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,var(--gl-wall),linear-gradient(rgb(var(--gl-mist)/0) 14px,rgb(var(--gl-mist)/var(--gl-fog,.94)) 44px) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20393%2084%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20d%3D%27M0%2052L26%2038%2048%2046%2088%2020%20122%2044%20150%2034%20196%2052%20250%2026%20292%2046%20326%2014%20356%2036%20393%2024V84H0Z%27%20fill%3D%27%23A9C6D8%27/%3E%3Cpath%20d%3D%27M88%2020L102%2030%2092%2032%2084%2028%2076%2028ZM326%2014L340%2025%20330%2027%20322%2022%20316%2023Z%27%20fill%3D%27%23E9F2F5%27/%3E%3Cpath%20d%3D%27M0%2066C36%2050%2084%2048%20132%2060S238%2068%20290%2052%20366%2046%20393%2050V84H0Z%27%20fill%3D%27%23BBDCA2%27/%3E%3Cpath%20d%3D%27M0%2076C48%2062%20108%2064%20170%2074S306%2076%20393%2060V84H0Z%27%20fill%3D%27%238FC470%27/%3E%3Cg%20fill%3D%27%234C8A3D%27%3E%3Cpath%20d%3D%27M176%2074C172%2062%20173%2050%20176%2040%20179%2050%20180%2062%20176%2074ZM185%2076C182%2067%20183%2058%20185%2051%20187%2058%20188%2067%20185%2076ZM246%2076C242%2063%20243%2052%20246%2042%20249%2052%20250%2063%20246%2076Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M196%2074H238V71H196ZM199%2071H203V58H199ZM207%2071H211V58H207ZM215%2071H219V58H215ZM223%2071H227V58H223ZM231%2071H235V58H231ZM196%2058H238V55H196ZM195%2055L217%2046%20239%2055Z%27%20fill%3D%27%23FBF7EC%27/%3E%3Cpath%20d%3D%27M203%2071H204.500V58H203ZM211%2071H212.500V58H211ZM219%2071H220.500V58H219ZM227%2071H228.500V58H227ZM235%2071H236.500V58H235ZM217%2046L239%2055H217ZM196%2058H238V56.800H196Z%27%20fill%3D%27%23D9CDB6%27/%3E%3C/svg%3E%0A") 50% calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(var(--gl-sky)) 0 0/100% calc(var(--gl-at) + 60px) no-repeat,var(--gl-stone)!important}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,var(--gl-wall),linear-gradient(rgb(var(--gl-mist)/0) 14px,rgb(var(--gl-mist)/var(--gl-fog,.94)) 44px) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(transparent,rgba(6,14,34,.62) 62%) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20393%2084%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20d%3D%27M0%2052L26%2038%2048%2046%2088%2020%20122%2044%20150%2034%20196%2052%20250%2026%20292%2046%20326%2014%20356%2036%20393%2024V84H0Z%27%20fill%3D%27%23A9C6D8%27/%3E%3Cpath%20d%3D%27M88%2020L102%2030%2092%2032%2084%2028%2076%2028ZM326%2014L340%2025%20330%2027%20322%2022%20316%2023Z%27%20fill%3D%27%23E9F2F5%27/%3E%3Cpath%20d%3D%27M0%2066C36%2050%2084%2048%20132%2060S238%2068%20290%2052%20366%2046%20393%2050V84H0Z%27%20fill%3D%27%23BBDCA2%27/%3E%3Cpath%20d%3D%27M0%2076C48%2062%20108%2064%20170%2074S306%2076%20393%2060V84H0Z%27%20fill%3D%27%238FC470%27/%3E%3Cg%20fill%3D%27%234C8A3D%27%3E%3Cpath%20d%3D%27M176%2074C172%2062%20173%2050%20176%2040%20179%2050%20180%2062%20176%2074ZM185%2076C182%2067%20183%2058%20185%2051%20187%2058%20188%2067%20185%2076ZM246%2076C242%2063%20243%2052%20246%2042%20249%2052%20250%2063%20246%2076Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M196%2074H238V71H196ZM199%2071H203V58H199ZM207%2071H211V58H207ZM215%2071H219V58H215ZM223%2071H227V58H223ZM231%2071H235V58H231ZM196%2058H238V55H196ZM195%2055L217%2046%20239%2055Z%27%20fill%3D%27%23FBF7EC%27/%3E%3Cpath%20d%3D%27M203%2071H204.500V58H203ZM211%2071H212.500V58H211ZM219%2071H220.500V58H219ZM227%2071H228.500V58H227ZM235%2071H236.500V58H235ZM217%2046L239%2055H217ZM196%2058H238V56.800H196Z%27%20fill%3D%27%23D9CDB6%27/%3E%3C/svg%3E%0A") 50% calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(var(--gl-sky)) 0 0/100% calc(var(--gl-at) + 60px) no-repeat,var(--gl-stone)!important}
+html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-play="series"]{--gl-fog:0;--gl-at:calc(114px + env(safe-area-inset-top,0px) + (100vh - 114px)*.1)}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"]) body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,var(--gl-wall),linear-gradient(rgb(var(--gl-mist)/0) 14px,rgb(var(--gl-mist)/var(--gl-fog,.94)) 44px) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20393%2084%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20d%3D%27M0%2052L26%2038%2048%2046%2088%2020%20122%2044%20150%2034%20196%2052%20250%2026%20292%2046%20326%2014%20356%2036%20393%2024V84H0Z%27%20fill%3D%27%23A9C6D8%27/%3E%3Cpath%20d%3D%27M88%2020L102%2030%2092%2032%2084%2028%2076%2028ZM326%2014L340%2025%20330%2027%20322%2022%20316%2023Z%27%20fill%3D%27%23E9F2F5%27/%3E%3Cpath%20d%3D%27M0%2066C36%2050%2084%2048%20132%2060S238%2068%20290%2052%20366%2046%20393%2050V84H0Z%27%20fill%3D%27%23BBDCA2%27/%3E%3Cpath%20d%3D%27M0%2076C48%2062%20108%2064%20170%2074S306%2076%20393%2060V84H0Z%27%20fill%3D%27%238FC470%27/%3E%3Cg%20fill%3D%27%234C8A3D%27%3E%3Cpath%20d%3D%27M176%2074C172%2062%20173%2050%20176%2040%20179%2050%20180%2062%20176%2074ZM185%2076C182%2067%20183%2058%20185%2051%20187%2058%20188%2067%20185%2076ZM246%2076C242%2063%20243%2052%20246%2042%20249%2052%20250%2063%20246%2076Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M196%2074H238V71H196ZM199%2071H203V58H199ZM207%2071H211V58H207ZM215%2071H219V58H215ZM223%2071H227V58H223ZM231%2071H235V58H231ZM196%2058H238V55H196ZM195%2055L217%2046%20239%2055Z%27%20fill%3D%27%23FBF7EC%27/%3E%3Cpath%20d%3D%27M203%2071H204.500V58H203ZM211%2071H212.500V58H211ZM219%2071H220.500V58H219ZM227%2071H228.500V58H227ZM235%2071H236.500V58H235ZM217%2046L239%2055H217ZM196%2058H238V56.800H196Z%27%20fill%3D%27%23D9CDB6%27/%3E%3C/svg%3E%0A") 50% calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(var(--gl-sky)) 0 0/100% calc(var(--gl-at) + 60px) no-repeat,var(--gl-stone)!important}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"])[data-theme="dark"] body{background:linear-gradient(var(--gl-step)) 50% calc(100% - var(--gl-foot) + 19px)/calc(100% - 12px) 14px no-repeat,var(--gl-wall),linear-gradient(rgb(var(--gl-mist)/0) 14px,rgb(var(--gl-mist)/var(--gl-fog,.94)) 44px) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(transparent,rgba(6,14,34,.62) 62%) 0 calc(var(--gl-at) - 82px)/100% 84px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20393%2084%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Cpath%20d%3D%27M0%2052L26%2038%2048%2046%2088%2020%20122%2044%20150%2034%20196%2052%20250%2026%20292%2046%20326%2014%20356%2036%20393%2024V84H0Z%27%20fill%3D%27%23A9C6D8%27/%3E%3Cpath%20d%3D%27M88%2020L102%2030%2092%2032%2084%2028%2076%2028ZM326%2014L340%2025%20330%2027%20322%2022%20316%2023Z%27%20fill%3D%27%23E9F2F5%27/%3E%3Cpath%20d%3D%27M0%2066C36%2050%2084%2048%20132%2060S238%2068%20290%2052%20366%2046%20393%2050V84H0Z%27%20fill%3D%27%23BBDCA2%27/%3E%3Cpath%20d%3D%27M0%2076C48%2062%20108%2064%20170%2074S306%2076%20393%2060V84H0Z%27%20fill%3D%27%238FC470%27/%3E%3Cg%20fill%3D%27%234C8A3D%27%3E%3Cpath%20d%3D%27M176%2074C172%2062%20173%2050%20176%2040%20179%2050%20180%2062%20176%2074ZM185%2076C182%2067%20183%2058%20185%2051%20187%2058%20188%2067%20185%2076ZM246%2076C242%2063%20243%2052%20246%2042%20249%2052%20250%2063%20246%2076Z%27/%3E%3C/g%3E%3Cpath%20d%3D%27M196%2074H238V71H196ZM199%2071H203V58H199ZM207%2071H211V58H207ZM215%2071H219V58H215ZM223%2071H227V58H223ZM231%2071H235V58H231ZM196%2058H238V55H196ZM195%2055L217%2046%20239%2055Z%27%20fill%3D%27%23FBF7EC%27/%3E%3Cpath%20d%3D%27M203%2071H204.500V58H203ZM211%2071H212.500V58H211ZM219%2071H220.500V58H219ZM227%2071H228.500V58H227ZM235%2071H236.500V58H235ZM217%2046L239%2055H217ZM196%2058H238V56.800H196Z%27%20fill%3D%27%23D9CDB6%27/%3E%3C/svg%3E%0A") 50% calc(var(--gl-at) - 82px)/100% 84px no-repeat,linear-gradient(var(--gl-sky)) 0 0/100% calc(var(--gl-at) + 60px) no-repeat,var(--gl-stone)!important}
 /* the results */
 html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .gwrap{isolation:isolate}html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) body{background:linear-gradient(var(--gl-top),var(--gl-top)) 0 0/100% 90px no-repeat,var(--c-bg)!important}
 html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .rpage .rscore::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;bottom:calc(50% - var(--ring)/2 + 10px);height:calc(var(--ring) + 200px);background:linear-gradient(var(--gl-step)) 0 100%/100% 14px no-repeat,linear-gradient(var(--gl-shade,transparent),var(--gl-shade,transparent)),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20393%2092%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2044L26%2026%2050%2040%2088%2012%20128%2042%20168%2026%20214%2048%20268%2018%20312%2042%20348%2010%20376%2028%20393%2018V92H0Z%27%20fill%3D%27%23B4CFDF%27/%3E%3Cpath%20d%3D%27M0%2062C50%2044%20100%2046%20150%2060S270%2070%20320%2052%20372%2044%20393%2046V92H0Z%27%20fill%3D%27%23C3DDB0%27/%3E%3Cpath%20d%3D%27M0%2078C60%2064%20130%2068%20196%2074S330%2078%20393%2062V92H0Z%27%20fill%3D%27%23A5CB8C%27/%3E%3C/svg%3E") 50% calc(100% - 13px)/100% calc(var(--ring)*.34) no-repeat,linear-gradient(var(--gl-sky2)) 0 100%/100% calc(var(--ring) + 116px) no-repeat,var(--gl-top)}
@@ -17484,7 +17527,7 @@ html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x)
 html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-gktod="dusk"]{--gl-sky2:#B7BFE6,#E3C9DC 46%,#FBDDC0 80%;--gl-top:#B7BFE6}
 html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-gktod="night"]{--gl-sky2:#A4B6DC,#C8D1E8 46%,#E2E3EE 80%;--gl-top:#A4B6DC}
 html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-theme="dark"]{--gl-sky2:#1C2F63,#2A427C 46%,#5C7DBE 80%;--gl-top:#0F1938;--gl-shade:rgba(6,10,20,.55)}html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .rscore span,html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y) .rscore em{color:#2F3B48}html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-theme="dark"] .rscore span,html[data-skin="greek"][data-scr="game"][data-play="results"]:not(.help):not(#x):not(#y)[data-theme="dark"] .rscore em{color:#D5DEE9}
-/* words and rails on the sky */html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]):not([data-theme="dark"]) .gwrap .gmeta:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]):not([data-theme="dark"]) .gwrap .status:where(.stage>.status:not(.gsay)):not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]):not([data-theme="dark"]) .gwrap .rlamps:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"]):not([data-theme="dark"]) .gwrap .racebar:not(.zz):not(.zz){--muted:#3A4654;--line:rgba(31,42,54,.34)}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] .gwrap .gmeta:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] .gwrap .status:where(.stage>.status:not(.gsay)):not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] .gwrap .rlamps:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"])[data-theme="dark"] .gwrap .racebar:not(.zz):not(.zz){--muted:#C3CFDF;--line:rgba(232,240,248,.22)}
+/* words and rails on the sky */html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"]):not([data-theme="dark"]) .gwrap .gmeta:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"]):not([data-theme="dark"]) .gwrap .status:where(.stage>.status:not(.gsay)):not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"]):not([data-theme="dark"]) .gwrap .rlamps:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"]):not([data-theme="dark"]) .gwrap .racebar:not(.zz):not(.zz){--muted:#3A4654;--line:rgba(31,42,54,.34)}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"])[data-theme="dark"] .gwrap .gmeta:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"])[data-theme="dark"] .gwrap .status:where(.stage>.status:not(.gsay)):not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"])[data-theme="dark"] .gwrap .rlamps:not(.zz):not(.zz),html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y):is([data-play="rotate"],[data-play="fold"],[data-play="matrix"],[data-play="math"],[data-play="schulte"],[data-play="stroop"],[data-play="coding"],[data-play="series"],[data-play="verbal"],[data-play="sudoku"])[data-theme="dark"] .gwrap .racebar:not(.zz):not(.zz){--muted:#C3CFDF;--line:rgba(232,240,248,.22)}
 }
 @media (max-width:699px) and (max-height:620px){html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y)[data-play="series"]{--gl-at:calc(135px + env(safe-area-inset-top,0px))}html[data-skin="greek"][data-scr="game"]:not(.help):not(#x):not(#y){--gl-foot:calc(12px + env(safe-area-inset-bottom,0px))}}html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #1F2A36;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #1F2A36}html[data-skin="greek"][data-theme="dark"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t){--ol:0 0 0 1.25px #0A0806;--ol-lo:0 calc(var(--kd) + .5px) 0 1.25px #0A0806}
 /* the keys: cap, side, and the line round both */html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)):nth-child(n),html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)) .kform,html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)) .pad,html[data-skin="greek"][data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t) .stage:not(:has(.cc,.les,.result)) .sch{--key-sh:var(--ks),0 var(--kd) 0 var(--kc1),var(--ol),var(--ol-lo);--tool-sh:var(--ts),0 var(--kd) 0 var(--tc1),var(--ol),var(--ol-lo)}
@@ -19757,6 +19800,8 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage .plate{width:100%;max-width:non
 @keyframes kcur{50%{background-size:0 32px}}
 }
 html{--bdg-no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23D8262D'/%3E%3Cpath d='M6.3 6.3l7.4 7.4M13.7 6.3l-7.4 7.4' stroke='white' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E");--bdg-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%2311804B'/%3E%3Cpath d='M5.6 10.4l3 3 5.800-6.400' fill='none' stroke='white' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* Greek: the same leaf green as every other answer there */
+html[data-skin="greek"]{--bdg-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%232F7A22'/%3E%3Cpath d='M5.6 10.4l3 3 5.800-6.400' fill='none' stroke='white' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}html[data-skin="greek"] #ns:where(#stage #ns.good):not(#zz):not(.zz)::before,html[data-skin="greek"] .sdsay:where(.pad>.sdsay.news):not(#zz):not(#zz)::before{background-color:#2F7A22!important}
 @media (max-width:699px){
 /* a board that can't stretch (it is square) sits in the middle of its space */
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.trail,html.lay-d[data-scr="game"]:not([data-x]) .stage>.crowns,html.lay-d[data-scr="game"]:not([data-x]) .stage>.board,html.lay-d[data-scr="game"]:not([data-x]) .stage>.pgrid,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sch,html.lay-d[data-scr="game"]:not([data-x]) .stage>.sd{--bw:min(100vw - 32px,100dvh - var(--rest) + var(--fold,0px));width:var(--bw)!important;max-width:none;box-sizing:border-box;margin:auto;flex:none}
@@ -19868,7 +19913,9 @@ html.lay-d[data-scr="game"]:not([data-x]) .stage [data-ask]::before{font-size:15
 html:not([data-x]) .stage>.explain{text-wrap:balance}
 /* Quick Math and Ink ask as large as the other games: 18px, and 17 where the phone is low (Greek: play-ask.css) */
 html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox>.say:not(.told,.ok,.no)>span,html[data-scr="game"].lay-d:not([data-skin="greek"]):not([data-x]) .stage>.inkbox[data-ask]::before{font-size:18px;line-height:22px;font-weight:600;letter-spacing:-.01em}
-@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox>.say:not(.told,.ok,.no)>span,html[data-scr="game"].lay-d:not([data-skin="greek"]):not([data-x]) .stage>.inkbox[data-ask]::before{font-size:17px;line-height:20px}}
+/* Quick Math: the task and the way to work it out, which takes its place, are one size */
+html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox.mbox>.say.say>span{font-size:min(22px,(min(100vw,520px) - 52px)/(var(--n,17)*.56));line-height:28px}
+@media (max-height:620px){html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox>.say:not(.told,.ok,.no)>span,html[data-scr="game"].lay-d:not([data-skin="greek"]):not([data-x]) .stage>.inkbox[data-ask]::before{font-size:17px;line-height:20px}html[data-scr="game"]:not([data-skin="greek"]) .stage .mbox.mbox>.say.say>span{font-size:min(20px,(min(100vw,520px) - 52px)/(var(--n,17)*.56));line-height:24px}}
 html{--q:#F4F4F6;--q-soft:#A9A9B2;--q-line:#6E6E78;--q-cell:rgba(255,255,255,.1);--q-cell2:rgba(255,255,255,.2);--q-ok:#4AD494;--q-no:#FF8E92;--q-now:var(--red-hi)}
 /* the box: the message strip on top (say-strip.css), question in the space under it. --px, --py: its padding */
 html .qbox{--px:12px;--py:12px;display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:520px;min-height:220px;box-sizing:border-box;padding:var(--py) var(--px);color:var(--q)}
@@ -20201,6 +20248,8 @@ html:not([data-skin="greek"]) .sign[data-is="skip"] .sign-wall>.say>span{padding
 .sign[data-n="7"] .sign-loose{grid-template-columns:repeat(8,minmax(0,1fr))}
 .sign-loose>button{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-width:0;padding:0;border:0;background:none;font:900 var(--l,100px)/1 var(--f-wide);color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}.sign:is([data-n="5"]) .sign-loose>:nth-child(4),.sign[data-n="7"] .sign-loose>:nth-child(5){grid-column:2/span 2}
 .sign-keys{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.15fr);gap:8px;padding:0 16px 24px}
+/* erase, Hint and Skip are graphite, as every tool elsewhere */
+html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage .sign-keys>.btn:not(.pri):not(#y){--tool-bg:linear-gradient(#62626D,#4B4B56);--tool-sh:inset 0 1.5px 0 rgba(255,255,255,.32),0 3px 0 #2C2C34,0 6px 7px -2px rgba(23,23,40,.3);color:#FFF!important}
 html[data-scr="game"]:not(#m) .stage .sign-keys>.btn{width:auto;min-width:0;height:52px;min-height:44px!important;margin:0;padding:0;font-size:16px}html[data-scr="game"]:not(#m) .stage .sign-keys>.btn.pri{font-size:19px}
 @media (max-width:699px){
 html.lay-d[data-scr="game"] .stage>.sign{flex:1 1 0;min-height:0;width:auto;max-width:none;height:auto;margin:-12px -16px -24px;border-radius:0;overflow:clip visible;background:none}
@@ -20586,7 +20635,7 @@ html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .qbox .vq{gap:0;padding:2p
 }
 @media (min-width:700px){html[data-scr="game"] .stage>.qbox:has(>.veq){min-height:396px}.vq.veq{--lk:1.2;--ly:21px;--wt:28px}.stage>.vopts:not(.odd){--hx:22px;--hy:20px;--hs:15px}html:not(#m) .stage>.vopts:not(.odd)>button{min-height:84px;padding-top:12px!important}}
 @media (prefers-reduced-motion:reduce){.wlk>i::after{transition:none}}
-html .stage .vopts{--ak-pl:32px}@media (max-height:740px){html .stage .vopts{--ak-pl:27px}}@media (max-height:620px){html .stage .vopts{--ak-pl:20px}}
+html .stage .vopts{--ak-pl:32px}@media (max-height:740px){html .stage .vopts{--ak-pl:27px}}@media (max-height:620px){html .stage .vopts{--ak-pl:22px}}
 html[data-scr] .stage .vopts>button>.rtag.rtag{font-size:clamp(13px,var(--ak-pl) - 13px,16.5px);letter-spacing:-.01em;white-space:nowrap;left:0;right:0;bottom:0;width:auto;height:var(--ak-pl);padding:0;border-radius:0 0 var(--r) var(--r);text-align:center;line-height:var(--ak-pl);animation:akup .2s .1s backwards}
 html:not(#x):not(#y) .stage .vopts>button>.rtag.bad.bad{background:var(--ak-no);color:var(--ak-noink)}
 html:not(#x):not(#y) .stage .vopts>button>.rtag.okt.okt{background:var(--ak-ok);color:var(--ak-ink)}
@@ -20601,13 +20650,15 @@ html:not([data-skin="greek"])[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):n
 .wlx>svg{width:15px;height:15px;fill:none;stroke:#FFF!important;stroke-width:4;stroke-linecap:round}
 html[data-scr="game"] .qbox.ttray .vq .w>.rtag.okt{position:absolute;left:4px;right:4px;width:auto;margin:0;padding:0;transform:none;bottom:4px;height:calc(var(--ak-pl) - 4px);border-radius:0 0 8px 8px;background:var(--ak-ok);color:var(--ak-ink);font:700 clamp(13px,var(--ak-pl) - 15px,16px)/calc(var(--ak-pl) - 4px) var(--f-body);letter-spacing:-.01em;text-align:center;text-transform:none;text-shadow:none;animation:akup .2s .1s backwards}
 html .qbox .vq .w:has(>.rtag)>u{translate:0 -2px}@media (max-width:699px) and (max-height:740px){html .qbox .vq .w:has(>.rtag)>u{translate:0 calc(var(--ak-pl)*-.36);scale:.86}}
-html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--ak-pl:27px}}@media (max-height:620px){html .stage .ttray{--ak-pl:20px}}
-.wname::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-6px;border:solid #FFF;border-width:3px 3px 0 0;border-radius:1px;rotate:45deg;opacity:.85;animation:wlgo .25s .5s ease-out backwards}
+html .stage .ttray{--ak-pl:32px}@media (max-height:740px){html .stage .ttray{--ak-pl:27px}}@media (max-height:620px){html .stage .ttray{--ak-pl:22px}}
+.wname::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;margin-top:-6px;border:solid #FFF;border-width:3px 3px 0 0;border-radius:1px;rotate:45deg;opacity:.85;animation:wlgo .25s .8s ease-out backwards}.wname.won::after{content:none} /* only after a miss, where the reason stays long enough to be worth a tap */
+/* after a miss: first the bar and what is wrong on the key, then the sentence, quieter */
+html .stage .ttray>.say.no{animation:wlwhy .25s .85s ease-out backwards}html .stage .ttray>.say.no>.ans-why{font-weight:500}@keyframes wlwhy{from{opacity:0}}
 @keyframes wlgo{from{opacity:0;translate:-8px 0}}
 .status .wllv{margin-left:10px;color:var(--wy-ok);font:700 14px/20px var(--f-body);white-space:nowrap}
 html[data-theme="dark"] .status .wllv{color:#4AD494}
 @media (max-height:620px){.wlx{width:22px;height:22px}.wlx>svg{width:12px;height:12px}}
-@media (prefers-reduced-motion:reduce){.wname::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.wname::after,html .stage .ttray>.say.no{animation:none}}
 html .ttray{--sg:50px;--nm-bg:linear-gradient(#4A4A55,#2A2A31);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.4),0 4px 0 #0A0A0C,0 10px 10px -2px rgba(23,23,40,.4);--nw-bg:linear-gradient(#1F9E61,#0E7143);--nw-sh:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #0A5230,0 10px 10px -2px rgba(23,23,40,.4);--slot-bg:#BDBDC8;--slot-sh:inset 0 3px 4px rgba(23,23,40,.3),0 1px 0 rgba(255,255,255,.7)}
 html[data-theme="dark"] .ttray{--nm-bg:linear-gradient(#26262C,#101013);--nm-sh:inset 0 1.5px 0 rgba(255,255,255,.35),0 0 0 1px #5A5A66,0 4px 0 #000;--slot-bg:#26262C;--slot-sh:inset 0 3px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.14)}
 html[data-skin="greek"] .ttray{--nm-bg:#34465A;--nm-sh:inset 0 0 0 2px #B4884C,0 4px 0 #14202C;--nw-bg:#2F7A24;--nw-sh:inset 0 0 0 2px #E3BE82,0 4px 0 #1D4E14;--slot-bg:rgba(255,255,255,.07);--slot-sh:inset 0 2px 3px rgba(0,0,0,.5)}
@@ -20835,23 +20886,22 @@ html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg:not(.folding){fil
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p):not(#q) .qbox .fnet{padding:2px!important;margin:2px 0 20px}html[data-scr="game"]:not([data-skin="greek"]) .qbox .fnet>svg{padding:0 8px}}
 html .cboard{--cb-t:#FFF;--cb-f:#DCDCE3;--cb-f2:#C3C3CE;--cb-side:#8E8E9A;--cb-ok:#11804B;--cb-no:#B0222A;--nw:min(47px,11.95vw);--dw:var(--nw);--gp:min(5px,1.3vw);--cvh:88px;--rl:7px;--belt:#303036;--spot:rgba(255,255,255,.17);
 --rim:linear-gradient(#F6F6F8,#A9A9B5 55%,#8A8A96);--rim-c:#111114;--ram:linear-gradient(90deg,#8E8E9A,#EDEDF1 36%,#C6C6CF 66%,#7C7C88);--roll:linear-gradient(90deg,#17171B,#5E5E69 38%,#6E6E7A 50%,#4A4A54 66%,#111114);--win:inset 0 4px 5px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.55);gap:14px;align-items:stretch}
-html[data-skin="greek"] .cboard{--ks:76%;--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--kc-n:min(40px,42%);--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
+html[data-skin="greek"] .cboard{--cb-t:#FBF8F1;--cb-f:#E4DAC6;--cb-f2:#CBBFA6;--cb-side:#8F8269;--cb-ok:#2F7A22;--cb-no:#A32C28;--belt:#BFB196;--spot:rgba(70,48,18,.36);--ram:var(--roll);--rim:linear-gradient(#EFD29A,#B98A45 55%,#8A6230);--rim-c:#4A3010;--roll:linear-gradient(90deg,#6B4A1E,#B98A45 34%,#D6AC66 50%,#9A6E31 70%,#5A3D17);--win:inset 0 4px 0 rgba(70,48,18,.34),inset 0 0 0 1.5px rgba(70,48,18,.5)}
 html[data-skin="greek"][data-theme="dark"] .cboard{--belt:#2A231A;--spot:rgba(246,230,200,.2);--win:inset 0 4px 0 rgba(0,0,0,.5),inset 0 0 0 1.5px #14100A}
-html .cboard>.ckey{flex:0 0 var(--kh,45%);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
-html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,var(--kc-n,1fr));align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
-html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:var(--ks,84%);max-width:60px;max-height:92%;overflow:visible;stroke-width:3.5;color:var(--up-ink)}
+html .cboard>.ckey{flex:0 0 var(--kh,104px);width:100%;max-width:none;box-sizing:border-box;gap:0;padding:0;border-radius:var(--r-in);overflow:hidden;background:none!important;box-shadow:none!important}
+html .cboard .ckey .kc{display:grid;grid-template-rows:minmax(0,1fr) var(--kc-n,44px);align-items:stretch;gap:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--up-bg);color:var(--up-ink);box-shadow:none}
+html .cboard .ckey .kc svg{box-sizing:border-box;place-self:center;width:66%;max-width:60px;max-height:none;overflow:visible;stroke-width:3.5;color:var(--up-ink)}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{display:flex;align-items:center;justify-content:center;align-self:stretch;width:100%;margin:0;border:0;padding:0;font-family:var(--f-wide);font-variation-settings:"wdth" 112;font-weight:900;font-size:32px;line-height:1;color:var(--up-ink)!important;background:none}
 html .ckey .kc.flash{animation:none}
 /* no lines between the columns: every other one is a tone darker, from the symbol down to its digit */
 html .cboard .ckey .kc:nth-child(even){--up-bg:var(--kc-even,#E3E3E9)}
-/* after a miss: the column that was right, for 300 ms, in a green outline: shown, not earned, so its digit is not filled */
 html .cboard .ckey .kc{position:relative}html .cboard .ckey .kc:not(:last-child){margin-right:-1px}
-html .cboard .ckey .kc.told::after{z-index:1;content:"";position:absolute;inset:0;border:3px solid var(--told,var(--cb-ok));border-radius:inherit}html[data-skin="greek"] .cboard{--told:#8CDB78}html:not([data-skin="greek"]) .cboard{--told:#1FAA69}
+
 /* Lab: the face plate of the machine. White, set into the dark case; every symbol heavy, with air and a hairline on both sides; under each its digit, white on the case itself */
 html:not([data-skin="greek"]) .cboard>.ckey{border-radius:11px 11px 0 0!important}html:not([data-skin="greek"]) .cboard .ckey .kc.kc{border-radius:0}
 html:not([data-skin="greek"]) .cboard .ckey .kc{background:linear-gradient(#FFF,#F6F6F8 64%);color:#17171B}html:not([data-skin="greek"]) .cboard .ckey .kc:nth-child(even){background:linear-gradient(#F1F1F4,#EBEBEF 64%)}
-html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{width:var(--ks,76%);max-height:none;color:#17171B;stroke-width:4.6}
-html:not([data-skin="greek"]) .cboard .ckey .kc:not(.told,:last-child)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#B9B9C4}
+html[data-scr="game"]:not([data-skin="greek"]) .cboard .ckey .kc svg{color:#17171B;stroke-width:4.6}
+html:not([data-skin="greek"]) .cboard .ckey .kc:not(:last-child)::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:#B9B9C4}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{background:#2C2C33;color:#FFF!important}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc:nth-child(even) b{background:#3E3E48}
 /* ---- the belt ---- */
@@ -20874,32 +20924,35 @@ html .cboard .cs.nx svg{width:86%;max-height:none;stroke-width:4}
 /* the place for the done card is printed on the window, so the left side is not a hole before the first answer */
 .ctrail::after{content:"";grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);border:1.5px solid var(--spot);border-radius:6px}.ctrail>.cpv{z-index:1}
 .cpv{grid-area:1/1;position:relative;box-sizing:border-box;width:var(--dw);height:var(--cvh);display:grid;grid-template-rows:minmax(0,1fr) var(--cvf,38px);border-radius:6px;background:var(--cb-t);color:#17171B;box-shadow:0 3px 0 var(--cb-c2)}
-.cpv.out{opacity:0}
 .cpv.y{--cb-c:var(--cb-ok);--cb-c2:#0A5230}.cpv.n{--cb-c2:var(--cb-side)}
 .cpv>svg{place-self:center;width:86%;max-height:none;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cpv svg .f{fill:currentColor}
 html .cpv>b{position:relative;z-index:1;border-radius:0 0 6px 6px;box-shadow:0 3px 0 var(--cb-c2);display:flex;align-items:center;justify-content:center;gap:2px;background:var(--cb-c);color:#FFF;font-family:var(--f-wide);font-variation-settings:"wdth" 100;font-weight:900;font-size:29px;line-height:var(--cvf,38px)}
 /* a miss: the right digit, told and not earned: as large as ever, in ink on the white card with the thin green outline of a shown answer. For its first third of a second your own digit stands there, struck through in red */
 html .cpv.n>b{background:var(--cb-t);color:#17171B;box-shadow:inset 0 0 0 2.5px var(--cb-ok),0 3px 0 var(--cb-c2)}
 .cpv.n>b>*{text-decoration:none}.cpv.n>b>s{position:absolute;inset:0;border-radius:0 0 6px 6px;text-align:center;color:var(--cb-no);background:linear-gradient(var(--cb-no),var(--cb-no)) 50% 50%/62% 3.5px no-repeat var(--cb-t);box-shadow:inset 0 0 0 2.5px var(--cb-no);opacity:0}
-.cpv.n:not(.out)>b>s{animation:cpvmine .33s steps(1,end)}@keyframes cpvmine{0%,99%{opacity:1}100%{opacity:0}}
+.cpv.n>b>s{animation:cpvmine .33s steps(1,end)}@keyframes cpvmine{0%,99%{opacity:1}100%{opacity:0}}
+/* 0:00: the glass says so, and the belt goes quiet behind it, before the machine leaves for the result */
+.cboard .cs>b.tup{font:800 26px/1 var(--f-wide);font-variation-settings:"wdth" 88;letter-spacing:-.02em;color:#17171B}html[data-skin="greek"] .cboard .cs>b.tup{font-family:"Cinzel",Georgia,serif}.cboard.timeup .cs.nx,.cboard.timeup .cpv{opacity:.35}
 /* the press: a block of metal that waits under the card, out of sight. The plate with the digit comes up on that head */
 .cram{grid-area:1/1;z-index:0;justify-self:end;margin-right:calc(var(--dw)*.11);align-self:stretch;width:calc(var(--dw)*.78);border-radius:5px 5px 0 0;background:linear-gradient(#17171B,#17171B) 0 0/100% 5px no-repeat,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 1.5px no-repeat,var(--ram);transform:translateY(100%);pointer-events:none}
 /* a wrong key is red at once, with a cross in its corner, for a quarter of a second */
-html .stage>.cpad button.flash-bad{transition:none!important}
+html .stage>.cpad button.flash-bad{transition:none!important}html[data-theme="dark"] .stage>.cpad button.flash-bad{--bad:#C4232A}
 html[data-scr="game"] .stage>.cpad button{position:relative}
 html[data-scr="game"]:not(#m):not(#n) .stage>.cpad button.flash-bad::after{content:"";display:block;position:absolute;inset:auto;top:9px;right:10px;width:18px;height:18px;border:0;border-radius:0;box-shadow:none;opacity:1;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%)}
 @media (max-width:699px){
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px;border-radius:var(--r)}
-html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:320px;min-height:0}
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad{width:100%!important;margin:0!important;gap:8px!important;flex:.83 1 0;max-height:390px;min-height:0}
+/* the key and the belt take what they need, the number keys the rest */
+html.lay-d[data-scr="game"]:not([data-x]) .stage>.qbox.cboard{flex-grow:.76}
 html.lay-d[data-scr="game"]:not([data-x]) .stage>.cpad button{min-height:0}
 html.lay-d[data-scr="game"]:not([data-x]) .stage:has(>.cpad)>.explain{display:none}
 }
-@media (max-width:699px) and (min-height:741px){html .cboard{--kh:49%;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
+@media (max-width:699px) and (min-height:741px){html .cboard{--kh:120px;--kc-n:50px;--lz:141px;--cvh:136px;--cvf:50px}html:not([data-skin="greek"]) .cboard{--lz:147px;--cvh:146px;--cvf:54px}html .cpv>b{font-size:34px}html[data-skin="greek"] .cboard.plate.plate.plate.plate{padding-top:26px!important}}
 @media (max-width:699px) and (max-height:740px){
-html .cboard{gap:8px;--kh:49%;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--kh:49%;--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
+html .cboard{gap:8px;--kh:98px;--kc-n:40px;--lz:112px;--cvh:96px;--cvf:36px}html:not([data-skin="greek"]) .cboard{--lz:128px;--cvh:114px;--cvf:42px}html.lay-d[data-scr="game"]:not([data-x]) .stage>.cboard.plate{padding:4px}
 html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .cboard .ckey .kc b{font-size:24px}
 }
-@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--ks:76%}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cboard>.ckey{flex-basis:49%}html .cpv>b{font-size:22px}}
+@media (max-width:699px) and (max-height:620px){html .cboard{gap:8px;--cvh:72px;--cvf:28px;--lz:76px;--kh:86px;--kc-n:35px}html:not([data-skin="greek"]) .cboard{--lz:88px;--cvh:76px;--cvf:28px}html .cpv>b{font-size:22px}}
 html:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4C4C57;--sc-b:#26262C;--sc-hi:#A9A9B5;--sc-side:#0E0E11;--sc-cast:rgba(23,23,40,.34)}
 html[data-theme="dark"]:not([data-skin="greek"]) .stage:has(>.cboard){--sc-a:#4A4A55;--sc-b:#2B2B32;--sc-hi:#8E8E9A;--sc-side:#000;--sc-cast:#000}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m):not(#n):not(#o) .stage:not(:has(.cc,.les)) .cboard{margin-bottom:14px!important;background:linear-gradient(var(--sc-a),var(--sc-b))!important;box-shadow:inset 0 1.5px 0 var(--sc-hi),0 6px 0 var(--sc-side),0 14px 14px -4px var(--sc-cast)!important}
@@ -20916,8 +20969,8 @@ html:not([data-skin="greek"]):not(#x) .stage>.cpad{--k-lip:transparent;--k-side:
 html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad button{padding:0;display:grid;place-items:center}
 /* by night the caps are two steps lighter than the page, with one crisp upper edge */
 html[data-theme="dark"][data-scr="game"]:not([data-skin="greek"]) .stage:not(:has(.cc,.les,.result))>.cpad.cpad{--k-hi:rgba(255,255,255,.5);--k-lip:transparent;--key-edge:transparent;--k-side:#2C2C34;--k-foot:#000;--key-bg:linear-gradient(#5C5C69,#50505C)}
-@media (min-width:700px){html:not([data-skin="greek"]) .cboard>.ckey{min-height:124px}html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}
-@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--ks:66%}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
+@media (min-width:700px){html[data-scr="game"]:not([data-skin="greek"]) .stage>.cpad.cpad{gap:12px 8px}}
+@media (min-width:700px){html .cboard{--nw:46px;--dw:46px;--gp:12px;--cvh:88px;--lz:92px;--kh:112px;--kc-n:46px}html .cboard>.cstrip.cstrip{min-height:112px;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}}
 html:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#24242A,#17171B);--say-bg:none;--say-sh:none}html[data-theme="dark"]:not([data-skin="greek"]) .mxbox{--disp-bg:linear-gradient(#0E0E12,#060608)}
 /* the same 11px between the tiles and the frame on every side */
 html .qbox.mxbox,html[data-scr="game"] .stage>.qbox.mxbox{--px:16px;--py:16px}html .qbox.mxbox>.say{margin-top:calc(var(--sy) - var(--py))}
@@ -20949,6 +21002,8 @@ html[data-theme="dark"] .mxsh{opacity:.5}html[data-theme="dark"] .mxtp{fill:#000
 html[data-skin="greek"] .mxin stop{stop-opacity:0}html[data-skin="greek"] .mxlip{display:none}
 @media (min-width:700px){html[data-scr="game"]:not(#m) .stage>.mxbox{max-width:440px}html[data-scr="game"] .stage .mxbox>.mx{height:min(340px,100dvh - 524px)}}
 @media (max-height:740px){html[data-scr="game"] .stage .mxbox>.mx{--rest:410px}}
+/* after a wrong tile the place is a plain hole again until the right one lands: red there would read as the mistake */
+html[data-scr="game"]:not([data-skin="greek"]) .stage .mxbox .tile.q.mxcalm{color:#B4B4BF;background:linear-gradient(rgba(0,0,0,.62),transparent 46%),#2C2C33;box-shadow:0 0 0 2px #17171B,0 0 0 3.5px #6E6E7A}
 @media (max-height:620px){html .qbox.mxbox{--voice:50px}html[data-scr="game"] .stage .mxbox>.mx{--rest:328px;gap:var(--tg) 5px;padding-top:6px}html[data-scr="game"] .stage .mxbox .tile.q{font-size:26px}}
 html{--tg:48px}
 .mxtrack{--wh:39px;--wi:37px;--wx:9px;--wt:6.5px;--wc:#3A3A42;--ws:#C3C3CC;--wg:#1FAA69;--wk:#11804B;position:absolute;left:0;right:0;bottom:calc(-1*var(--tg));height:var(--tg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--wx);align-items:start;justify-items:center;pointer-events:none}
@@ -21040,8 +21095,7 @@ html[data-skin="greek"]{--ak-ok:#2F7A22;--ak-ok2:#1D4E14;--ak-no:#B8322D}
 html{--ak-seat:linear-gradient(#C6C6CF,#DCDCE2 70%);--ak-seat-sh:inset 0 5px 5px -2px rgba(23,23,40,.38),inset 0 0 0 1px rgba(23,23,40,.1),0 1.5px 0 #FFF}
 html[data-theme="dark"]{--ak-seat:linear-gradient(#08080A,#1B1B21 80%);--ak-seat-sh:inset 0 6px 5px -2px #000,inset 0 0 0 1.5px #3A3A44,0 1.5px 0 rgba(255,255,255,.2)}
 html[data-skin="greek"]{--ak-seat:rgba(0,0,0,.34);--ak-seat-sh:inset 0 5px 0 rgba(0,0,0,.3),0 1.5px 0 rgba(255,255,255,.16)}html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.opts>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage .ok:where(.ropts:not(:has(>.no))>button.ok):not(.zz):not(.zz):not(zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage button:where(.vopts:not(.odd)>button:is(.ok,.rvl)):not(.zz):not(.zz):not(.zz){background:var(--ak-seat)!important;box-shadow:var(--ak-seat-sh)!important;transform:none!important;animation:none!important}html[data-scr="game"] .stage svg:where(.opts>button.ok>svg):not(.zz):not(.zz):not(.zz):not(.zz),html[data-scr="game"] .stage .spin:where(.ropts:not(:has(>.no))>button.ok>.spin):not(.zz):not(.zz):not(.zz):not(zz),html[data-scr="game"] .stage span:where(.vopts:not(.odd)>button:is(.ok,.rvl)>span):not(.zz):not(.zz):not(.zz):not(.zz){opacity:0}
-html .stage .vopts:not(.odd)>button.ok.ok::after{content:none}
-/* the seat you earned is green, with the check (success.css) in its corner */html :is(.opts,.ropts)>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts)>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts)>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
+/* the seat you earned is green, with the check (success.css) in its corner */html :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:linear-gradient(var(--ak-ok2),var(--ak-ok) 22%);--ak-seat-sh:inset 0 3px 4px -1px rgba(0,0,0,.4),0 1.5px 0 var(--ak-hi,#FFF)}html[data-theme="dark"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-hi:rgba(255,255,255,.2)}html[data-skin="greek"] :is(.opts,.ropts,.vopts:not(.odd))>button.ok{--ak-seat:var(--ak-ok);--ak-seat-sh:inset 0 5px 0 var(--ak-ok2)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y) .gwrap .stage .vopts:not(.odd)>button:is(.ok,.rvl)::before{content:none!important}
 /* wrong: down and dim */html[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q):not(#r) .stage :is(.opts,.ropts,.fopts)>button.no{translate:0 var(--ksink,3px);background:var(--ak-dn,#D9D9E0)!important;box-shadow:inset 0 0 0 3px var(--ak-no),inset 0 7px 7px -3px rgba(23,23,40,.35),0 1px 0 rgba(23,23,40,.35)!important}
 html[data-theme="dark"]{--ak-dn:#1F1F25}html[data-skin="greek"]{--ak-dn:#CFC6B4}html[data-skin="greek"][data-theme="dark"]{--ak-dn:#2A2622}html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>:where(svg):not(.zz),html[data-scr="game"] .stage :is(.opts,.ropts,.fopts)>button.no>.spin{opacity:.5}.stage :is(.opts,.ropts,.fopts)>button.no.no::after{background-color:var(--ak-no)}
 .fopts>button.no::before{opacity:.4}
@@ -21643,7 +21697,7 @@ html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v)
 }
 /* Greek, lower phones: one thin rim round lip and board together */
 @media (max-width:699px) and (min-height:621px) and (max-height:779px){html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.crowns)>.lgline{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),0 -2px 0 var(--terra)}html[data-skin="greek"][data-scr="game"]:not(#x):not(#y):not(#z):not(#w):not(#v) .stage:has(>.lgline)>.crowns{box-shadow:-2px 0 0 var(--terra),2px 0 0 var(--terra),-2px 2px 0 var(--terra),2px 2px 0 var(--terra),0 calc(var(--edge) + 1px) 0 1px var(--slab-lo)!important}}
-@media (max-width:699px) and (max-height:779px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline.bad~.status .cq{display:inline}html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.status .cq{display:inline}}
+html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.status .cq{display:inline}
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(#m) .stage:has(>.crowns)>.lgline{display:none}}
 @media (max-width:699px) and (min-height:621px){html .stage:has(>.crowns)>.status .cqn{display:none}}.trail svg path,.trail .cord:not(zz),.trail path:where(.trtip path):not(.zz){fill:none;stroke-linecap:round;stroke-linejoin:round}
 html{--plate:linear-gradient(#34343C,#26262C);--floor:#121216;--deep:#030305;--lip:rgba(255,255,255,.2);--bar:#F6F6F9;--bar-lo:#8A8A97;--seat:rgba(0,0,0,.45);--tc:#474752;--tc-hi:#686876;--tc-lo:#0C0C10}
@@ -21944,7 +21998,7 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p):not(#q) .stage:has(>
 @media (max-width:699px){html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage:has(>.board)>.lgline .cfoot.moves.moves.moves[data-say]{display:none!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail.lgrail{--lh:68px;display:flex;flex-direction:row;align-items:center;justify-content:center;flex:none;min-height:0;gap:8px;padding:18px 8px 22px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail.lgrail::before,html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .cfoot.cfoot{display:none!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .row.row{flex:none;height:var(--lh);min-width:0;display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;margin:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .row.row:empty{display:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .btn.btn{flex:1 1 auto;min-width:0;height:auto;min-height:44px;max-height:none;align-self:stretch;padding:0 6px;font-size:17px!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .btn .ki{width:22px;height:22px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage>.board~.lgrail .row:has(.btn+.btn) .btn.btn{font-size:min(16px,3.95vw)!important;padding:0 7px!important}
 /* ---- the strip ---- */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .lgrail{--strip:#17171C;--strip-hi:rgba(255,255,255,.14);--say:#C9C9D1;--q1:linear-gradient(#EBEBEF,#DCDCE2);--q2:linear-gradient(#A6A5AC,#96959D);--word:#17171B;--dim:#5A5A66}html[data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not([data-skin="greek"]) .stage .lgrail{--strip:#121216;--q1:linear-gradient(#BDBDC4,#AEAEB6);--q2:linear-gradient(#81808A,#74737C);--dim:#33333C}html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .lgrail{--strip:#0C0D10;--say:#E4DCCB;--q1:linear-gradient(#F1EBDD,#F1EBDD);--q2:linear-gradient(#A2B380,#A2B380);--word:#1F2A36;--dim:#5A5140}html[data-skin="greek"][data-theme="dark"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .lgrail{--q1:linear-gradient(#D9D2C3,#D9D2C3);--q2:linear-gradient(#84936A,#84936A);--dim:#4A4233}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies{--won:linear-gradient(#17905A,#0F6E40);--no:linear-gradient(#B3131C,#8E0F17);--ps:36px;box-sizing:border-box;display:flex;align-items:stretch;flex:1 1 0;height:var(--lh);min-width:0;padding:4px;border-radius:8px;background:var(--strip);box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 var(--strip-hi)}html[data-skin="greek"].lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies{--won:linear-gradient(#2B701F,#2B701F);--no:linear-gradient(#A3261D,#A3261D)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow{flex:1 1 0;min-width:0;display:flex;align-items:stretch;gap:2px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--q1);font-style:normal;white-space:nowrap}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .re{background:var(--q2)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i:first-child{border-radius:4px 0 0 4px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i:last-child{border-radius:0 4px 4px 0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i:only-child{border-radius:4px}
 /* one move to find: nothing to choose here, so a flat dark label and no square that looks like a key */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="1"]:not(:has(.in)){background:rgba(0,0,0,.24);box-shadow:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="1"] .mtrow i:not(.in){background:none;box-shadow:none}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies[data-n="1"] .mtrow i.you:not(.in)::before{color:var(--say)!important}
-/* a square that waits: the number of your move, and the accent round the one to play now */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i:not(.in)::before{content:attr(data-w);font:600 15px/20px var(--f-body);color:var(--dim)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .re:not(.in)::before{color:var(--word);font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .now::before{color:var(--word)!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .now{box-shadow:inset 0 0 0 3px var(--red)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg{display:block;flex:none;width:var(--ps);height:var(--ps);margin-top:-2px;overflow:visible}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow b{font:800 17px/20px var(--f-body);color:var(--word);letter-spacing:-.01em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .in>*{animation:mtply .22s cubic-bezier(.3,.9,.4,1)}@keyframes mtply{from{transform:translateY(-10px);opacity:0}}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad) b{color:#FFF}
+/* a square that waits: the number of your move, and the accent round the one to play now (none round the answer's place: there you can only wait) */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow i:not(.in)::before{content:attr(data-w);font:600 15px/20px var(--f-body);color:var(--dim)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .re:not(.in)::before{color:var(--word);font-size:14px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .now::before{color:var(--word)!important}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .now.you{box-shadow:inset 0 0 0 3px var(--red)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow svg{display:block;flex:none;width:var(--ps);height:var(--ps);margin-top:-2px;overflow:visible}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow b{font:800 17px/20px var(--f-body);color:var(--word);letter-spacing:-.01em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .in>*{animation:mtply .22s cubic-bezier(.3,.9,.4,1)}@keyframes mtply{from{transform:translateY(-10px);opacity:0}}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .won{background:var(--won)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad{background:var(--no)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow :is(.won,.bad) b{color:#FFF}
 /* the move that did not work has its cross in the corner, as on the board */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtrow .bad::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#8E0F17}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t) .stage .mtplies .mtrow .long b{font-size:15px;letter-spacing:-.03em}
 /* a mate in three has five places: yours are wide and say 1, 2, 3; the answers are narrow, with a dot in the color that answers */html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i.you{flex:1.44 1 0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i.you:not(.in)::before{content:attr(data-k);font:900 28px/32px var(--f-wide);letter-spacing:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i.re:not(.in)::before{content:"";width:12px;height:12px;border-radius:50%;background:#17171B;box-shadow:0 1px 0 rgba(255,255,255,.35)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .mtrow i[data-w="White"]:not(.in)::before{background:#FFF;box-shadow:0 1px 2px rgba(0,0,0,.45)}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] b{font-size:16px;line-height:20px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .re svg{width:calc(var(--ps)*.78);height:calc(var(--ps)*.78);margin-top:0}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .re b{font-size:14px;letter-spacing:-.03em}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t):not(#u):not(#v) .stage .mtplies[data-n="3"] .re.long b{font-size:13px;letter-spacing:-.06em}
 }
@@ -22066,7 +22120,7 @@ html[data-theme="dark"] .sdsay.bad{background:#5A1D22;color:#FFDADC;box-shadow:i
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"] .stage>.pad:not(.cpad){--say:19px;--say-y:-1px}.sdsay.on{font-size:13px;padding:0 4px;gap:6px}.sdsay.bad::before{width:15px;height:15px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad){--lay:1px;padding-top:21px;padding-bottom:5px}html.lay-d[data-scr="game"]:is(*,#t#t#t#t#t#t#t#t#t#t#t) .stage>.pad:has(>.sdsay):not(.cpad)>button[data-left]{height:max(44px,var(--k) - 8px)!important;min-height:0}html[data-skin="greek"].lay-d .stage>.pad:not(.cpad){--say-y:1px;--say:18px}}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--gx:0px!important;--gy:0px!important;--sheet:#FFF;--rc:#DEDEEA;--bxp:#F0F0F6;--thin:#CFCFDA;--rule:#17171C;--type:#17171D;--mine:#1D46B8;--wash:#D8F2E3;--cur:#FFF}html[data-scr="game"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#2A2A32;--rc:#4B4B59;--bxp:#35353F;--thin:#44444F;--rule:#A6A6B4;--type:#F4F4F8;--mine:#A9C5FF;--wash:#1D4A36;--cur:#111114}html[data-scr="game"][data-skin="greek"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#FBF1D9;--rc:#EBD8AE;--bxp:#F5E7C6;--thin:#DFCDA2;--rule:#4A2110;--type:#1F1A14;--mine:#1C5A86;--wash:#CFE8B4;--cur:#FFF}html[data-scr="game"][data-skin="greek"][data-theme="dark"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd{--sheet:#2B2620;--rc:#4C4335;--bxp:#383127;--thin:#443B2F;--rule:#C98A62;--type:#F7EBD6;--mine:#93CBF0;--wash:#28481C;--cur:#12100D}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c{background:var(--sheet)!important;border:0!important;border-radius:0!important;transform:none!important;font-size:clamp(18px,9.4cqw,41px)!important;box-shadow:inset -1px -1px 0 var(--thin)!important;margin:0!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br{box-shadow:inset -2.5px 0 0 var(--rule),inset 0 -1px 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.bb{box-shadow:inset 0 -2.5px 0 var(--rule),inset -1px 0 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br.bb{box-shadow:inset -2.5px -2.5px 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(9n):not(.bb){box-shadow:inset 0 -1px 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.bb:nth-child(9n){box-shadow:inset 0 -2.5px 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(n+73):not(.br){box-shadow:inset -1px 0 0 var(--thin)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.br:nth-child(n+73){box-shadow:inset -2.5px 0 0 var(--rule)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:nth-child(81){box-shadow:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.peer:not(.flat){background:var(--bxp)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.peer.rc:not(.flat){background:var(--rc)!important}
 /* printed: no tiles, no engraving. Yours in blue, in Greek the blue of the sea: red-brown read as a mistake */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c>b{text-shadow:none!important;top:0!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c:is(.user,.given):not(.same,.clash,.wrong)::before{content:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.given:not(.same,.clash){color:var(--type)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.user:not(.same,.clash,.wrong){color:var(--mine)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c:is(.same,.clash):not(.sel)::before{inset:3px 4px 4px 3px;border-radius:7px;box-shadow:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.clash.clash:not(.sel)::before{background:var(--sheet);box-shadow:inset 0 0 0 3px var(--ray-ne)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.clash.clash:not(.sel){color:var(--type)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.flat:not(.sel){background:var(--wash)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks{animation:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks::after{content:none}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.flat.sinks>b{animation:none!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.flat:not(.sel){box-shadow:inset calc((1 - var(--bx))*3px) calc((1 - var(--by))*3px) 0 var(--lock)!important}
 /* the picked square: a cursor on the paper */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel:not(.wrong){z-index:2;background:var(--cur)!important;border-radius:5px!important;box-shadow:inset 0 0 0 3px var(--c-acc,var(--red)),0 0 0 1px var(--c-acc,var(--red)),0 3px 7px rgba(16,16,32,.35)!important;outline:0}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.noting:not(.sdone) .c.sel:not(.wrong){box-shadow:0 3px 7px rgba(16,16,32,.35)!important;outline:3px dashed var(--c-acc,var(--red));outline-offset:-3px}
-/* a card that doesn't belong there stands on the sheet */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.wrong{z-index:5!important;color:#FFF!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:7px;background:linear-gradient(#D02A34,#A9121B);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #6E0A10,0 9px 10px rgba(10,10,20,.45);transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong>b{transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::after{content:"";position:absolute;z-index:1;inset:auto;right:-7px;top:-11px;width:17px;height:17px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#B3131C 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#B3131C 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#FFF;box-shadow:0 0 0 1.5px #B3131C;transform:none;animation:none;opacity:1}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong:nth-child(9n)::after{right:-1px}
+/* a card that doesn't belong there stands on the sheet */html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.wrong{z-index:5!important;color:#FFF!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:7px;background:linear-gradient(#D02A34,#A9121B);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 4px 0 #6E0A10,0 9px 10px rgba(10,10,20,.45);transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong>b{transform:translateY(-4px)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong::after{content:"";position:absolute;z-index:1;inset:auto;right:-7px;top:-11px;width:17px;height:17px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,linear-gradient(-45deg,transparent 43%,#FFF 43% 57%,transparent 57%) 50%/11px 11px no-repeat,#B3131C;box-shadow:0 0 0 1.5px #FFF;transform:none;animation:none;opacity:1}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.wrong:nth-child(9n)::after{right:-1px}
 @media (prefers-reduced-motion:no-preference){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong::before{animation:sdhop .3s .13s ease-out backwards}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong>b{animation:sdhop .3s .13s ease-out backwards}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd .c.in.wrong::after{animation:sdcross .16s .13s backwards}}
 @keyframes sdhop{0%{opacity:0;transform:none}1%{opacity:1;transform:none}45%{transform:translateY(-15px)}75%{transform:translateY(-3px)}}
 @keyframes sdcross{0%{opacity:0;transform:scale(.3)}}
@@ -22124,7 +22178,18 @@ html[data-skin="greek"] .sd,html[data-skin="greek"] .pad{--sol:#2F7D22;--sol-ln:
 @media (max-width:699px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:17px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:15px;letter-spacing:-.02em}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordiest{font-size:14px}
 }
 @media (max-width:699px) and (max-height:740px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:16px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:14px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordiest{font-size:13px}}
-@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:15px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:13px}}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.sdsay{font-size:15px}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.pad>.sdsay.wordy{font-size:13px}}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.sel.set{box-shadow:inset 0 0 0 3px var(--type),0 3px 7px rgba(16,16,32,.35)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.wrong.twin::before{box-shadow:inset 0 0 0 2.5px #A9121B,inset 0 0 0 4.5px #FFF,0 4px 0 #6E0A10,0 9px 10px rgba(10,10,20,.45)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd:not(.sdone) .c.wrong:nth-child(-n+9)::after{top:-4px}
+.sdlink.pair{border:4px solid;border-radius:9px;z-index:4}
+.sdmove{position:absolute;z-index:6;box-sizing:border-box;pointer-events:none;border:3px solid var(--c-acc,var(--red));border-radius:5px;box-shadow:0 3px 7px rgba(16,16,32,.35)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.going .c.sel{box-shadow:none!important}
+.sdmiss{margin-left:12px;font-weight:600;white-space:nowrap}
+@media (max-width:699px){html.lay-d[data-scr="game"] .stage>.status>html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.going .c.sel{box-shadow:none!important}
+.sdmiss{font-size:15px;color:var(--ink)}}
+@media (max-width:699px) and (min-height:741px){html.lay-d[data-scr="game"]:is(*,#s#s#s#s#s) .stage>.status:has(~.sd):not(.gsay){overflow:visible;position:relative}html.lay-d[data-scr="game"] .stage>.status>html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.going .c.sel{box-shadow:none!important}
+.sdmiss{position:absolute;right:54px;top:-41px;margin:0;font-size:14px;line-height:20px}}
+@media (max-width:699px) and (max-height:740px){html.lay-d[data-scr="game"] .stage>.status>.sdmiss{position:absolute;left:142px;top:-18px;margin:0;font-size:13px;line-height:18px}}
+.sd{--ray-no:#FFD3D6;--ray-noe:#C8202B}html[data-theme="dark"] .sd{--ray-no:rgba(214,48,60,.42);--ray-noe:#FF7A82}
+.sdray.sdyours{background:var(--ray-no);box-shadow:inset 0 0 0 2px var(--ray-noe)}
+.sdray.sdnone{background:none;box-shadow:inset 0 0 0 3px var(--ray-ne);border-radius:5px}
 @media (max-width:699px){
 .stage>.pad{--lay:3px;--st-a:#E4E4EA;--st-b:#565662;--st-bed:rgba(0,0,0,.34)}
 html[data-theme="dark"] .stage>.pad{--st-a:#7C7C88;--st-b:#121216;--st-bed:#000}
@@ -22384,6 +22449,8 @@ html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.
 .status>.cq:has(b) b{display:inline!important}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o) .stage>.status .rdn{margin-right:1px}
 html.lay-d[data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay) .rdr{font-size:15px!important;font-weight:600;color:var(--muted)}
+/* Pairs: how many you have found is as much a number as Trail's cells */
+html[data-scr="game"] .stage:has(>.pairs)>.status .rdr strong{font-weight:900;color:#FFF}
 /* Greek: its figures are narrower, so the clock keeps less room, and its small letters are a size up */
 html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .stage>.status:not(.gsay)[data-clock]::before{min-width:47px!important}html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) .rdr:where(.stage>.status:not(.gsay) .rdr):not(.zz):not(.zz):not(.zz),html.lay-d[data-skin="greek"][data-scr="game"]:not(#m):not(#n):not(#o):not(#p) :where(.stage>.status:not(.gsay) b):not(.zz):not(.zz):not(.zz):not(.zz){font-size:16px!important}
 /* Mate Finder: your rating is its live number, and what this round did to it */
@@ -22436,6 +22503,8 @@ html .stage:has(.ans-why>u) .kform .kpad{opacity:var(--pad-off)}
 /* a second, quiet line: what you typed */
 .ans-why>small{display:block;font:500 14px/18px var(--f-body);letter-spacing:0;opacity:.8}
 /* the question itself keeps the left edge, so the reason takes its place exactly */html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say{align-items:flex-start;text-align:left}html[data-scr="game"]:not(#m):not(#n):not(#o) .stage :is(.qbox,.rtgt) .say.say:is(.ok,.no){align-items:center}html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage .say:where(.qbox:has(>.fnet)>.say.say):not(.zz):not(.zz):not(.zz),html[data-scr="game"]:not(#m):not(#n):not(#o):not([data-skin="greek"]) .stage .rdeg:where(.rtgt .rdeg.say.say):not(.zz):not(.zz):not(.zz){padding-left:0}
+/* a verdict of two words is error red, a count beside it stays in the line's own ink (Digit Span, Unscramble: both on a dark ground) */
+.ans-why .noq,html[data-scr="game"] .sign-wall>.say.no>.ans-why{font-style:normal;color:var(--noq,#FF6469)!important}html[data-skin="greek"]{--noq:#FF9A98}html[data-skin="greek"]:not([data-theme="dark"]) .sign{--noq:#A8241E}
 /* Series: in the shackle, in the middle */html[data-scr="game"]:not(#m):not(#n):not(#o) .stage .slk-bow>.say.say:is(.ok,.no){justify-content:center;gap:8px;left:calc(var(--slx) + var(--slw) + 8px);right:calc(var(--slx) + var(--slw) + 6px)}
 html .slk-bow>.say.no>.ans-why{text-align:center}
 html .slk-bow{--wy:20px;--wyl:22px;--wym:24px}
@@ -22685,7 +22754,9 @@ html[data-skin="greek"]:not(.help,#z#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.status:not(.gsay){padding-left:54px!important;padding-right:calc(var(--rdx,0px) + 54px)!important;pointer-events:none}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.racebar,html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.timerbar,html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rlamps{margin-top:-16px!important}
 /* N-Back has its row of lamps for a line */
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.nbx)>.rlamps{margin:2px 54px 10px!important}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest{display:none!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:not(:has(.chip+.chip)){display:none!important}
+/* Mate Finder: rating on the line, best at the end of the name's line as everywhere */
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){overflow:visible!important;right:54px!important;width:auto!important;max-width:none!important}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta .mtbest.mtbest{position:absolute;right:0;top:-20px;margin:0!important;line-height:18px;white-space:nowrap}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gmeta:has(.chip+.chip){left:54px!important;top:20px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mlab{right:54px;top:15px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mkpick{top:58px}
@@ -22699,11 +22770,10 @@ html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.c
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives i{width:14px;height:17px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .gbar .mtscore .lives .x::after{width:12px;height:12px;background-size:7px 7px,7px 7px,auto}
 }
-/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. A broken rule takes the name's place */
+/* the shortest phones have no line over Trail's and Crowns' boards: what it says stands on the name's line. What clashes in Crowns stands in the line over the board (small-fit.css) */
 @media (max-width:699px) and (max-height:620px){html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status{overflow:visible!important;flex-wrap:nowrap!important}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>:is(.trail,.crowns))>.status .cqn{position:absolute;top:-18px;margin:0;font-size:14px;line-height:18px;color:var(--ink)}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.trail)>.status .cqn{left:114px}html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status .cqn{left:140px}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.status>.cq .cqn{left:54px;color:var(--bad)}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)):has(.crowns):has(.status>.cq .cqn) .gbar h2{visibility:hidden}
+.stage:has(>.crowns)>.status>.cq .cqn{display:none}
 }
 @media (max-width:699px) and (max-height:740px){
 /* Series: larger numbers and roller; the bow keeps what the question needs */
@@ -22714,7 +22784,7 @@ html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.c
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--prest:112px!important;--leg:14px!important}
 /* number keys */
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform .kpad button{height:48px!important}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:48px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:56px!important}
 /* Mate Finder: the move strip and what to do, both larger */
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board~.lgrail.lgrail{--lh:66px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.board)>.lgline{max-height:96px}
@@ -22726,13 +22796,13 @@ html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.c
 html.lay-d[data-skin="greek"][data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.slock .kpad button{height:47px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs),html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.pairs button:nth-child(17)){--prest:110px!important;--leg:0px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.mbox)>.kform .kpad button{height:44px!important}
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:44px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(.dig) .kpad button{height:54px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.board~.lgrail.lgrail{--lh:48px}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)).gwrap:has(.stage>.board){--fold:86px}
 }
 @media (max-width:699px) and (max-height:740px){
 /* Rotation, Cube Fold: a larger dial, a larger net on the bare page */
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:98px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:108px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:24px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:106px!important}
 html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage .qbox>.fnet{margin:0!important;padding:4px 0!important}
@@ -22766,7 +22836,7 @@ html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#
 html.lay-d[data-skin="greek"][data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage::after{display:none!important}
 }
 @media (max-width:699px) and (max-height:620px){
-html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:87px!important}
+html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .ropts button{height:97px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.rot .rtgt{padding-bottom:18px!important}
 html.lay-d[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.fopts button{height:86px!important}
 html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#z) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.lgrail{padding-top:9px!important}
@@ -22781,7 +22851,8 @@ html.lay-d:not([data-skin="greek"])[data-scr="game"]:not(.help,#z#z#z#z#z#z#z#z#
 }
 @media (min-width:700px){.status .cqn.hinted.hinted{display:none}}#stage:has(>.pgrid)>.cue:is(.good,.bad) .cin>b::before{content:"";display:inline-block;width:.92em;height:.92em;margin-right:.3em;vertical-align:-.13em;background:var(--bdg-no) 50%/contain no-repeat}
 #stage:has(>.pgrid)>.cue.good .cin>b::before{background-image:var(--bdg-ok)}
-@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline{display:block!important;height:22px;min-height:0!important;margin:-2px 0 -6px!important;padding:0 8px!important;background:none!important;border:0!important;box-shadow:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::after{content:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) #app:has(.stage>.crowns){overflow:clip}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns){margin-bottom:-20px!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline>*{display:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{content:"One crown in each row, column and color. None touch.";display:block;position:static;font:600 clamp(12px,3.74vw,14px)/22px var(--f-body);color:var(--ink);white-space:nowrap;letter-spacing:-.01em}html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{font-size:clamp(12px,4vw,15px)}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.cboard{--lz:min(106px,28.2vw);--cvh:96px;--cvf:36px;--gp:3px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .nbdepth>.nbp>b{margin-top:max(0px,(2 - var(--n))*4.5px)}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:216px!important;margin-inline:auto;translate:0 3px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-row .hop.tiny{font-size:12px;font-variation-settings:"wdth" 70}html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mxbox .mxtrack text{font-size:26px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:15.5px!important}
+@media (max-width:699px) and (max-height:620px){html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline{display:block!important;height:22px;min-height:0!important;margin:-2px 0 -6px!important;padding:0 8px!important;background:none!important;border:0!important;box-shadow:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::after{content:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) #app:has(.stage>.crowns){overflow:clip}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns){margin-bottom:-20px!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline>*{display:none!important}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{content:"One crown in each row, column and color. None touch.";display:block;position:static;font:600 clamp(12px,3.74vw,14px)/22px var(--f-body);color:var(--ink);white-space:nowrap;letter-spacing:-.01em}html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline::before{font-size:clamp(12px,4vw,15px)}
+/* two crowns that clash: the same line says so, right over them, large and with the cross */html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage:has(>.crowns)>.lgline.lgline.bad::before{content:attr(data-why);padding-left:26px;background:var(--bdg-no) 0 50%/20px no-repeat;font-size:17px!important;font-weight:800;color:var(--bad)}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .stage>.cboard{--lz:min(106px,28.2vw);--cvh:96px;--cvf:36px;--gp:3px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .nbdepth>.nbp>b{margin-top:max(0px,(2 - var(--n))*4.5px)}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-bow>.say{max-width:216px!important;margin-inline:auto;translate:0 3px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .slk-row .hop.tiny{font-size:12px;font-variation-settings:"wdth" 70}html[data-skin="greek"][data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .mxbox .mxtrack text{font-size:26px}html[data-scr="game"]:is(*,#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z#z):not(.help) .gwrap:not(:has(.cc,.ccs,.les,.panel.result)) .vopts.odd>button>.rtag.okt.okt{font-size:15.5px!important}
 }
 /* ---- lobby ---- */
 html:not([data-skin="greek"]) .cstabs{margin:0;padding:0}
