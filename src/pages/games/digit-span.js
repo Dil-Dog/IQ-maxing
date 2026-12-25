@@ -56,7 +56,7 @@ G({
       let extra = 0;
       if (!ok) { const you = da.value.replace(/\D/g, ""), n = Math.max(want.length, you.length), st = FX.ok() ? 110 : 0;
         const miss = k => you[k] !== want[k];
-        const top = () => $(".dcells i", dd).getBoundingClientRect().top, was = top(); stage.classList.add("dstold"); ladder(lives > 0 ? `One more try at ${len}` : best ? `Longest: ${best} digits` : `${len} digits, both tries missed`);
+        const top = () => $(".dcells i", dd).getBoundingClientRect().top, was = top(); stage.classList.add("dstold"); ladder(lives > 0 ? `One more try at ${len}` : best ? `Longest: ${best} digits` : "Both tries missed");
         dd.innerHTML = cells(want.padEnd(n), k => miss(k) ? "y" : "f", k => `<b class="sptag${miss(k) ? " n" : ""}" style="--at:${k * st + 230}ms">${you[k] || "–"}</b>`); $(".dcells", dd).classList.add("sptold");
         const f = $$(".dcells i", dd); FX.a($(".dcells", dd), [{ translate: `0 ${was - top()}px` }, { translate: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.2,1)" }); // the row glides to its place in the larger window
         f[0].insertAdjacentHTML("beforeend", "<small>It was</small>"); f[0].insertAdjacentHTML("beforeend", '<small class="u">You typed</small>'); FX.a($("small.u", dd), [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 200, fill: "backwards" });
