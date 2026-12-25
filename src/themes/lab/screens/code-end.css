@@ -9,10 +9,12 @@ html[data-skin="greek"][data-theme="dark"] .cdisc{--dt:#1A120A;--dp:#EFE6D2;--dm
 .cdisc .track{fill:var(--dt)}.cdisc .mid{fill:var(--dm);stroke:var(--dl);stroke-width:1.5}
 .cdisc :is(.y,.n,.mid){transform-origin:180px 180px}.cdisc .cp{fill:var(--dp)}
 .cdisc .cf{fill:var(--dy)}.cdisc .n .cf{fill:var(--dp);stroke:var(--dy);stroke-width:2.4}
+/* a mistake: red on its outer edge */
+.cdisc .cx{fill:#D3252D}
 .cdisc g svg{overflow:visible;fill:none;stroke:var(--di);stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}.cdisc g svg .f{fill:var(--di)}
 .cdisc text{text-anchor:middle;fill:#FFF;font-family:var(--f-wide);font-weight:900;font-variation-settings:"wdth" 100}.cdisc .n text{fill:var(--di)}
 .cmid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(var(--cd)*4px);color:var(--dn)}
-.cmid b{font:900 calc(var(--cd)*92px)/.9 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cmid.two b{font-size:calc(var(--cd)*66px)}.cmid span{font:500 15px/1.1 var(--f-body);opacity:.8}
+.cmid b{font:900 calc(var(--cd)*92px)/.9 var(--f-wide);font-variation-settings:"wdth" 112;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cmid span{font:500 15px/1.1 var(--f-body);opacity:.8}
 html[data-skin="greek"] .cdisc :is(text,.cmid b){font-family:"Cinzel",Georgia,serif;letter-spacing:0}
 /* Greek: the tray under the keys goes with them */
 html[data-skin="greek"] .stage:has(>.cdisc)::after{opacity:0!important}

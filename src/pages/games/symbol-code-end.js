@@ -1,24 +1,28 @@
 /* ABOUT THIS FILE
    Symbol Code: the end of a round. The lens says Time, then it leaves the machine, grows, and becomes a cipher disc: one after another every answer of the round clicks into its rim, clockwise from the top, the sign outside and its
-   digit inside: on green when you were right, in a green outline when it was told to you. The number in the middle counts the right ones. A long round fills two rings. Then the disc moves up and is the results dial: same middle, same
+   digit inside: on green when you were right; a wrong one has a red edge and the digit it should have been in a green outline. The number in the middle counts the right ones. The answers fill just as much of the rim as the
+   red ring of the dial will show, this score's share of your best, and the rest stays dark: a full rim is a new best. Only with many mistakes they reach a little further, so the signs can still be read. Then the disc moves up and is the results dial: same middle, same
    number (dialSize and meet, called by results-handover.js, which flies ".cend"). A tap goes on at once. A round without an answer has no disc; with reduced motion the results come directly.
      codeEnd(stage, tale)   tale = [drawing, digit, right?] for each answer. Looks: themes/lab/screens/code-end.css. Listed by symbol-code.js.
 */
-const CE_ONE = [[168, 116]], CE_TWO = [[168, 128], [125, 87]]; // the rings, outside and inside edge, on a disc of 360
+const CE_RIM = [168, 116]; // the rim, outside and inside edge, on a disc of 360
+const CE_STEP = .09; // no answer gets less of the rim than this (radians: a sign of 12 pixels), but for a best so high that even its own round would not fit
 function codeEnd(stage, tale) {
   const n = tale.length; if (!n || !FX.ok()) return;
   const box = $(".cboard", stage), pad = $(".cpad", stage), lens = $(".cs", box), s = stage.getBoundingClientRect(), a = box.getBoundingClientRect(), l = lens.getBoundingClientRect(), high = pad.getBoundingClientRect().bottom - a.top;
   const D = Math.min(s.width, high, 420), top = a.top - s.top + Math.min((high - D) / 2, 100), left = (s.width - D) / 2, start = 300, grow = 300, run = Math.min(900, 220 + n * 30);
-  const rings = n > 30 ? CE_TWO : CE_ONE, first = n > 30 ? Math.ceil(n * .57) : n;
+  // the share of your best before this round: what the ring of the dial fills (ringShare() in results-page.js)
+  const had = S().stats[statKey("coding", "")], best = had && had.best > 0 ? had.best : 0, all360 = 2 * Math.PI, share = best ? Math.min(1, tale.filter(a => a[2]).length / best) : 1;
+  const [r, q] = CE_RIM, m = q + (r - q) * .45, step = Math.min(all360, Math.max(share * all360, n * Math.min(CE_STEP, best ? .8 * all360 / best : CE_STEP))) / n;
   const pt = (r, t) => (180 + r * Math.sin(t)).toFixed(2) + " " + (180 - r * Math.cos(t)).toFixed(2);
-  const band = (r, q, t, u) => `M${pt(r, t)}A${r} ${r} 0 0 1 ${pt(r, u)}L${pt(q, u)}A${q} ${q} 0 0 0 ${pt(q, t)}Z`;
+  const band = (r, q, t, u) => `M${pt(r, t)}A${r} ${r} 0 ${+(u - t > Math.PI)} 1 ${pt(r, u)}L${pt(q, u)}A${q} ${q} 0 ${+(u - t > Math.PI)} 0 ${pt(q, t)}Z`;
   const cell = ([g, d, ok], k) => {
-    const two = k >= first, [r, q] = rings[two ? 1 : 0], m = q + (r - q) * .45, i = two ? k - first : k, step = 2 * Math.PI / Math.max(12, two ? n - first : first), t = i * step - step / 2, gap = .9 / r, in2 = ok ? gap : gap * 2, turn = (i * step * 180 / Math.PI).toFixed(2);
+    const t = k * step, gap = .9 / r, in2 = ok ? gap : gap * 2, turn = ((k + .5) * step * 180 / Math.PI).toFixed(2);
     const z = Math.min((r - m) * .86, r * step * .8), f = Math.min((m - q) * .82, m * step * .78); // the sign's and the digit's size
-    return `<g class="${ok ? "y" : "n"}"><path class="cp" d="${band(r, m, t + gap, t + step - gap)}"/><path class="cf" d="${band(m, q + (ok ? 0 : 1.2), t + in2, t + step - in2)}"/><g transform="rotate(${turn} 180 180)"><svg x="${180 - z / 2}" y="${180 - (r + m) / 2 - z / 2}" width="${z}" height="${z}" viewBox="5 5 30 30">${CODE_GL[g]}</svg><text x="180" y="${180 - (m + q) / 2}" font-size="${f.toFixed(1)}" dy=".36em">${d}</text></g></g>`;
+    return `<g class="${ok ? "y" : "n"}"><path class="cp" d="${band(r, m, t + gap, t + step - gap)}"/><path class="cf" d="${band(m, q + (ok ? 0 : 1.2), t + in2, t + step - in2)}"/>${ok ? "" : `<path class="cx" d="${band(r, r - 6, t + gap, t + step - gap)}"/>`}<g transform="rotate(${turn} 180 180)"><svg x="${180 - z / 2}" y="${180 - (r + m) / 2 - z / 2}" width="${z}" height="${z}" viewBox="5 5 30 30">${CODE_GL[g]}</svg><text x="180" y="${180 - (m + q) / 2}" font-size="${f.toFixed(1)}" dy=".36em">${d}</text></g></g>`;
   };
-  const el = document.createElement("div"), inner = rings[rings.length - 1][1] - 3; el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
-  el.innerHTML = `<svg viewBox="0 0 360 360"><circle class="track" cx="180" cy="180" r="170"/>${tale.map(cell).join("")}<circle class="mid" cx="180" cy="180" r="${inner}"/></svg><div class="cmid${rings.length > 1 ? " two" : ""}"><b>0</b><span>correct</span></div>`;
+  const el = document.createElement("div"), inner = q - 3; el.className = "cend cdisc"; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${left}px;top:${top}px;width:${D}px;height:${D}px;--cd:${D / 360}`;
+  el.innerHTML = `<svg viewBox="0 0 360 360"><circle class="track" cx="180" cy="180" r="170"/>${tale.map(cell).join("")}<circle class="mid" cx="180" cy="180" r="${inner}"/></svg><div class="cmid"><b>0</b><span>correct</span></div>`;
   lens.innerHTML = `<b class="tup">Time</b>`; box.classList.add("timeup"); stage.insertBefore(el, box);
   // out of the machine
   FX.a(el, [{ transform: `translate(${l.left + l.width / 2 - s.left - left - D / 2}px,${l.top + l.height / 2 - s.top - top - D / 2}px) scale(${l.width / D})` }, { transform: "none" }], { duration: grow, delay: start, easing: "cubic-bezier(.3,.1,.2,1)", fill: "backwards" });
@@ -36,7 +40,6 @@ function codeEnd(stage, tale) {
   el.dialSize = dial => dial.offsetWidth * (S().skin === "greek" ? .74 : 1);
   // on the way its number takes the size and the place of the score on the dial
   el.meet = (dial, fly) => {
-    if (inner < 100) FX.a(mid, [{ transform: "none" }, { transform: `scale(${122 / inner})` }], fly); // two rings: the middle closes over the inner one, or the larger number would stand on it
     const q = $("#scoreN", dial), f = getComputedStyle(q), k = el.dialSize(dial) / D, c = el.getBoundingClientRect(), d = dial.getBoundingClientRect(), r = q.getBoundingClientRect(), at = (o, x, w) => o[x] + o[w] / 2;
     num.textContent = q.textContent; num.style.cssText = `font-weight:${f.fontWeight};font-stretch:${f.fontStretch};font-kerning:${f.fontKerning};font-variation-settings:${f.fontVariationSettings};letter-spacing:${parseFloat(f.letterSpacing) / parseFloat(f.fontSize) || 0}em`;
     const m = num.getBoundingClientRect(), dx = (at(r, "left", "width") - at(d, "left", "width")) / k - at(m, "left", "width") + at(c, "left", "width"), dy = (at(r, "top", "height") - at(d, "top", "height")) / k - at(m, "top", "height") + at(c, "top", "height");

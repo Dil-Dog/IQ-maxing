@@ -50,6 +50,12 @@ function handOver(stage, show) {
   setTimeout(go, stay); board.goOn = go; // goOn: Symbol Code's end calls it for a tap
   return true;
 }
+// a low phone has the game's name small above the live line, and large on the results: the small one stays until the board is gone, so the header doesn't move above it
+function oldName() {
+  const h = $(".gbar h2"), q = h && h.getBoundingClientRect(); if (!h || innerHeight > 740 || innerWidth > 699) return null;
+  const c = getComputedStyle(h), e = document.createElement("b"); e.textContent = h.lastChild.textContent;
+  e.style.cssText = `position:fixed;left:${q.left}px;top:${q.top}px;white-space:nowrap;color:${c.color};font:${c.fontWeight} ${c.fontSize}/${c.lineHeight} ${c.fontFamily};font-variation-settings:${c.fontVariationSettings};letter-spacing:${c.letterSpacing};text-transform:${c.textTransform}`; return e;
+}
 // the score, standing above the board; as the board leaves for the dial it goes, and comes back in the dial when the board is gone. foot = where it stands
 function scoreOver(old, num, foot, last) {
   const come = num.parentNode.getAnimations({ subtree: true }).filter(a => a.animationName === "hosay" && a.effect.target.contains(num)).map(a => { const t = a.currentTime; a.finish(); return () => { a.play(); a.currentTime = t; }; }); // the dial brings it in: measured at rest
