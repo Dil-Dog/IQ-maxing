@@ -14,8 +14,8 @@ html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.k1{border-top-left
 /* the picked cell: a raised key, pale in the accent, with a strong ring, ready to be written in. Its row, column and plate are a shade darker */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .c.peer:not(.flat){background:var(--peer)}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd .c.sel.sel:not(.wrong){z-index:2;background:var(--pick);border-radius:6px;box-shadow:inset 0 0 0 2px var(--red),0 0 0 2px var(--red),0 3px 0 2px var(--pick-side),0 5px 7px 2px rgba(23,23,40,.36)}
-/* the caret, while the cell is empty (both looks) */
-.sd .c.sel:not(.wrong):empty::before{content:"";width:3px;height:52%;border-radius:1.5px;background:var(--sdcar,var(--red));animation:sdcar 1.1s steps(1) infinite}@keyframes sdcar{55%{opacity:0}}@media (prefers-reduced-motion:reduce){.sd .c.sel:empty::before{animation:none!important}}
+/* the caret, while the cell is empty (Lab only: in Greek it looked like a 1) */
+html:not([data-skin="greek"]) .sd .c.sel:not(.wrong):empty::before{content:"";width:3px;height:52%;border-radius:1.5px;background:var(--sdcar,var(--red));animation:sdcar 1.1s steps(1) infinite}@keyframes sdcar{55%{opacity:0}}@media (prefers-reduced-motion:reduce){.sd .c.sel:empty::before{animation:none!important}}
 /* while Notes is on the ring is dashed: what you tap is penciled in */
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .stage>.sd.noting .c.sel.sel:not(.wrong){box-shadow:0 3px 0 1px var(--pick-side),0 5px 7px 1px rgba(23,23,40,.4);outline:2.5px dashed var(--red);outline-offset:-2px}
 html[data-scr="game"]:not([data-skin="greek"]):not(#m) .sd .notes{inset:2px 3px 3px 2px;font-size:clamp(8px,2.9cqw,14px);font-weight:600;color:color-mix(in srgb,var(--pen) 78%,var(--ink))}

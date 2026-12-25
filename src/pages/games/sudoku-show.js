@@ -1,6 +1,7 @@
 /* ABOUT THIS FILE
-   Sudoku: the ruler. One gesture says what a number does: a band runs from it along its row and column. A right number sends it out once (sdReach); on a mistake a red one runs from the number
-   that is already there to yours (sdClash); a hint rules the squares out with it, each gets a cross, and the number lands in the one that is left (sdShow). Looks: themes/lab/screens/sudoku-hint.css.
+   Sudoku: the ruler. One gesture says what a number does: a band runs from it along its row and column. A right number sends it out once (sdReach); on a mistake a thin red line runs from the number
+   that is already there to yours, along the edge of the squares, so nothing between them turns red (sdClash); a hint rules the squares out with it, each gets a cross, and the number lands in the one that is left (sdShow). Looks: themes/lab/screens/sudoku-hint.css.
+   The end: the solved sheet turns over square by square, outward from the last number (sdTurn, --sd: when; sudoku-solved.css).
    A part of sudoku.js.
 */
 // a band over the squares a to b of one row, column or box, growing out of square a (or out of from)
@@ -18,11 +19,18 @@ function sdReach(sg, i) {
     FX.a(el, [{ opacity: 1, transform: t + "0)" }, { opacity: 1, transform: "none", offset: .45 }, { opacity: 0, transform: "none" }], { duration: 560, delay: SD_FLY, fill: "both", easing: "ease-out" }).finished.then(off, off);
   });
 }
-// why a number is wrong: from its twins to it
+// why a number is wrong: a line from its twins to it. In one row it runs under the squares, in one column beside them; in the box it takes the grid lines between the two
 function sdClash(sg, i, twins, move) {
-  const [r, c, b] = SD_AT(i); let box = false;
-  twins.forEach(t => { const [y, x] = SD_AT(t); if (y === r || x === c) { const el = sdRay(sg, t, i, "no", t); if (move) sdGrow(el, y === r, 260, SD_FLY); } else box = true; });
-  if (box) { const k = Math.floor(b / 3) * 27 + b % 3 * 3, el = sdRay(sg, k, k + 20, "no nobox", i); if (move) FX.a(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: SD_FLY, fill: "backwards" }); }
+  const [r, c] = SD_AT(i), P = sg.children[i];
+  twins.forEach(t => {
+    const [y, x] = SD_AT(t), T = sg.children[t], el = document.createElement("i"), L = Math.min(P.offsetLeft, T.offsetLeft), U = Math.min(P.offsetTop, T.offsetTop), w = P.offsetWidth, h = P.offsetHeight;
+    let q, side;
+    if (y === r) { q = [L + w / 2, U + h - 4, Math.abs(P.offsetLeft - T.offsetLeft), 4]; side = "h"; }
+    else if (x === c) { q = [L + w - 4, U + h / 2, 4, Math.abs(P.offsetTop - T.offsetTop)]; side = "v"; }
+    else { q = [L + w - 2, U + h - 2, Math.abs(P.offsetLeft - T.offsetLeft) - w + 4, Math.abs(P.offsetTop - T.offsetTop) - h + 4]; side = (y < r ? "t" : "b") + (x < c ? "r" : "l"); }
+    el.className = "sdlink " + side; el.style.cssText = `left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px;transform-origin:${x < c ? "0" : "100%"} ${y < r ? "0" : "100%"}`; sg.append(el);
+    if (move) FX.a(el, [{ transform: side === "h" ? "scaleX(0)" : side === "v" ? "scaleY(0)" : "scale(0)" }, { transform: "none" }], { duration: 260, delay: SD_FLY, fill: "backwards", easing: "cubic-bezier(.3,.1,.3,1)" });
+  });
 }
 // a hint's reason. While l.wait it runs, afterwards it stands. Gives back how long it takes, in ms
 function sdShow(sg, l) {
@@ -32,4 +40,7 @@ function sdShow(sg, l) {
   p.out.forEach(([j, by]) => sg.children[j].style.setProperty("--sh", at(by) + 170 + "ms"));
   if (!p.one && p.unit.length > 1) sdRay(sg, p.unit[0], p.unit[8], "unit");
   return 160 + p.by.length * (p.one ? 70 : 170) + 330;
+}
+function sdTurn(sg, last) {
+  const [r, c] = SD_AT(last); [...sg.children].forEach((el, j) => { const [y, x] = SD_AT(j); el.style.setProperty("--sd", Math.round(SD_FLY + Math.hypot(y - r, x - c) * 42) + "ms"); });
 }

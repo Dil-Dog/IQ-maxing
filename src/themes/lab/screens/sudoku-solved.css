@@ -1,0 +1,21 @@
+/* ABOUT THIS FILE
+   Sudoku solved: every square turns over once, outward from the last number (sdTurn() in pages/games/sudoku-show.js, --sd: when), and shows its back: solid green. The printed numbers are white, the ones you found
+   yourself gold (.own), so the board shows your work, also on its way into the results (.hoold), where it stands still. The strip under it turns green last. Both looks. Listed by sudoku-lock.css.
+   --b and --f are a square's paper and ink: they can move, the plain properties are fixed by the sheet's strong rules. --f0 and --f1: its ink before and after it turned.
+*/
+@property --b{syntax:"<color>";inherits:false;initial-value:transparent}
+@property --f{syntax:"<color>";inherits:false;initial-value:transparent}
+.sd,.pad{--sol:#13814E;--sol-ln:#0D643B;--sol-ink:#FFF;--sol-own:#FFDC7A}
+html[data-theme="dark"] .sd,html[data-theme="dark"] .pad{--sol:#15794B;--sol-ln:#0C5534}
+html[data-skin="greek"] .sd,html[data-skin="greek"] .pad{--sol:#2F7D22;--sol-ln:#1F5F15;--sol-ink:#FFFBEC;--sol-own:#FFE08A}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone{background:linear-gradient(var(--sol-ln),var(--sol-ln)) content-box,var(--slab)!important}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.c{--b:var(--sol);--f1:var(--sol-ink);--f:var(--f1);--f0:var(--type);background:var(--b)!important;border-color:var(--sol-ln)!important;color:var(--f)!important}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.user{--f0:var(--mine)}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.own{--f1:var(--sol-own)}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.br.br{box-shadow:inset -2px 0 0 var(--sol-ln)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.bb.bb{box-shadow:inset 0 -2px 0 var(--sol-ln)!important}html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone.sdone .c.br.bb{box-shadow:inset -2px -2px 0 var(--sol-ln)!important}
+@media (max-width:699px){html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage>.sd.sdone+.pad>.sdsay.sdsay{background:var(--sol);color:#FFF;border-top-color:var(--sol-ln);font-weight:700}}
+@media (prefers-reduced-motion:no-preference){
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold)>.sd.sdone.sdone .c.c{animation:sdturned .32s var(--sd,0s) linear backwards!important}
+html[data-scr="game"]:is(*,#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s#s) .stage:not(.hoold)>.sd.sdone+.pad>.sdsay.sdsay{animation:sdstrip .3s .5s backwards}
+}
+@keyframes sdturned{0%{transform:perspective(260px);--b:var(--wash);--f:var(--f0);animation-timing-function:ease-in}45%{transform:perspective(260px) rotateX(-90deg);--b:var(--wash);--f:var(--f0)}45.1%{transform:perspective(260px) rotateX(90deg);--b:var(--sol);--f:var(--f1);animation-timing-function:ease-out}100%{transform:none}}
+@keyframes sdstrip{0%{background:var(--paper);color:var(--pen)}}
