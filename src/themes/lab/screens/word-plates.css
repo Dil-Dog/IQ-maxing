@@ -30,6 +30,7 @@ html[data-scr="game"]:not(#m) .stage>.qbox:has(>.veq .w.q.rvl){z-index:8}/* over
 /* ---- the link: across the gap between the two caps, a pin in each. --lk: its size, --lg: the gap, --ly: its pins from the top of the caps, --wt: where the room for the word begins, --wp: the least room beside a word ---- */
 .vq.veq{--lk:1.6;--lg:10px;--ly:29px;--wt:40px;--wp:8px}
 .vq .vp{position:relative}
+html[data-skin="greek"] .vq.veq{--wp:13px}/* its letters have one width: KITTEN stood against the edge */
 .wlk{position:absolute;z-index:3;left:50%;margin-left:calc(-25px*var(--lk));top:var(--ly);width:0;height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.vq .w{grid-area:1/1}.vq .w:last-child{grid-area:1/2}
 .wlk>i{position:absolute;left:-13px;top:-13px;width:76px;height:26px;background:var(--wlink) center/100% 100%;transform-origin:13px 13px;transform:scale(var(--lk))}
 /* its right pin */
