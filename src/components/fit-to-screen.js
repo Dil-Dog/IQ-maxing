@@ -47,7 +47,7 @@
       // Chess Coach puts an eval bar beside the board: the board may only use the room that is left (v131)
       const room = board && board.closest(".ccbwrap") ? board.parentElement.clientWidth - (board.parentElement.querySelector(".ccevbar")?.offsetWidth ? 15 : 0) : maxW;
       for (let pass = 0; pass < 3; pass++) {
-        let over = bottomOf(stage) - limit; if (Math.abs(over) < 4) break;
+        let over = bottomOf(stage) - limit; if (over <= 0 && over > -4) break; // v179: even 1 pixel too tall lets the page scroll
         if (over > 0) {
           // too tall: plate first, then the pad, then the board
           if (plate) { const h = plate.offsetHeight, nh = Math.max(56, h - over); if (nh < h - 1) { squash(plate, nh); over -= h - nh; } }

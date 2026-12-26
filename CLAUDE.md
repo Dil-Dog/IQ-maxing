@@ -34,6 +34,7 @@ src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
 boot.js               (in src/) starts the app
 voice/                the Chess Coach's recorded voice (audio files + index). Made by the recording tool, never by hand.
+tools/                things used to make the app, not part of it (voice-recording/: records the coach's lines on a computer with an NVIDIA card)
 hm/                   the chess bots' human move network (hm-one-*.json); the other files, one per rating band, are for old app versions.
 index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
 dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
@@ -82,10 +83,14 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `pages/games/results-page.js` (`resultPage()`, results with your usual range), `themes/greek/list-screens.css` (those lists in Greek)
 - `data/reminder.js` (`Reminder`): evening reminder (played yesterday, not yet today) (Web Push, Home Screen app only, on by default: asks after the first finished round); the server side is
   `/mnt/project-files/app-src/cloud/push.js` in the Cloudflare Worker, and `home-app/sw-push.js` shows it on the phone
-- `pages/games/chess-coach/lessons/`: chess lessons in 9 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
+- `pages/games/chess-coach/lessons/`: 200 chess lessons in 11 categories, each with Learn, Try, Test and Play it out (`lesson-play.js`), a Beginner/Intermediate/Advanced path (`lesson-levels.js`) and spaced review of failed tests (`lesson-path.js`); the game review links mistakes to lessons (`review-lessons.js`, quiet positional ones via `positional-lessons.js`), and Progress shows a lessons card (`pages/progress/lessons-card.js`) (course outline, teaching boards, opening lines
   with a coach note on every move in `lesson-openings-*.js`, Lichess puzzles by theme or by opening);
-  the scripts that pick the puzzles and check every teaching board with Stockfish are in
-  `/mnt/project-files/app-src/lessons/`
+  v181: `lesson-course.js` is the outline (one row per lesson), `lesson-data.js` lists every file with boards, lines and puzzles
+  (add new ones there, not in app.html), `lesson-drills.js` has the Play it out drills. A row's `upto` = how many moves into the
+  game its opening puzzles may come from (12 if left out). When a pawn promotes, `lesPromo` in `lesson-board.js` asks which piece.
+  **After adding or changing lessons** (all in `/mnt/project-files/swarm-voice/lessons-200/`): check boards, lines and puzzles with
+  `check.py`, prove with `rec-test/` that no real game loses its recommended lesson, open every part with `screens/`, and make the
+  recording list again
 - `pages/games/chess-coach/bot-face.js` (`ccBotFace(bot)`): a drawn face for every chess bot, seeded by its id;
   `bot-face-looks.js` nudges it by first name and hand-picks the named bots. Show bots with `avatar(b, cls)` in `setup.js`
 - `components/voice/` (`Voice`, `VoicePlayer`, `vSpoken`, `vSay`): the Chess Coach talks. It watches the coach's text
@@ -94,7 +99,12 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   never joined (Dylan). Spoken game comments leave the move out (`voice-say.js`: "Black has a knight move,
   attacking..."); the move stays in the text and on the board. Settings > Coach voice and the speaker key turn it off.
   **After changing coach text, re-record**: tools in `/mnt/project-files/app-src/voice/` (README there, Breeze in
-  `breeze/`). A line with no recording of its own stays silent.
+  `breeze/`). A line with no recording of its own stays silent. v179: a sentence is first looked up word for word
+  (lessons keep their squares), then in its game form (`vSay`). `v179/make-list.js` there writes out every sentence the
+  coach can say; new wording in a game comment needs its shape added to `v179/shapes.js`, and `coverage.js` checks it
+- `components/voice/voice-habits.js` (`vHabits`, `vNever`, v184): what the coach leaves unsaid so he doesn't get tiresome (routine good moves,
+  lines just said, rules heard twice); the text stays on screen. `pages/games/chess-coach/coach-variety.js` (`ccVary("Hold on.")`): other wordings
+  for lines heard in every game. Every wording needs a recording: remake the list with `v179/make-list.js`
 - `pages/games/chess-coach/play-end.js` (v178): how a coach or ranked game ends (mate, draws, time out against a lone king)
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in
@@ -107,6 +117,7 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   thinks per move is `bot-think-time.js` (`ccRkPace`; v167 longer on hard positions, `CC_THINK`, tools and README in
   `/mnt/project-files/app-src/think-time/`). The fitting and rating tools
   are in `/mnt/project-files/app-src/cal3/` (README there)
+- `pages/games/chess-coach/explain-quiet.js` (v179): why a move is bad when nothing is lost (king safety, blocked pieces, pawns), from the board itself
 - `pages/games/chess-coach/game-rating.js` (`ccGameRatings`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating, which moves were chosen (`game-rating-net.js`, the bots' one network) and who won (v176) (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
 - `pages/games/results-fit.js` (+ `.css`): results screens shrink step by step until they fit one phone screen (v170, no-scroll rule)

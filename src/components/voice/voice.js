@@ -7,9 +7,10 @@
 */
 const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
-  SEL: "#cctxt, #lest, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p",
+  SEL: "#cctxt, #lest, #ccds, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p:not([data-told]):not(.gksay)",
   // what each box last said. Keyed by the box's place, not the element, because screens often redraw the same words.
-  last: new Map(), cur: null, t: 0,
+  PLACE: { cctxt: "play", lest: "lesson", rv: "review" }, // any other box is a "card" (voice-habits.js)
+  last: new Map(), cur: null, t: 0, tap: 0,
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
     S().voiceOff = !on; Store.commit();
@@ -30,20 +31,24 @@ const Voice = {
       const slot = el.id || (el.closest(".rv") ? "rv" : "card"), txt = el.textContent.replace(/\s+/g, " ").trim();
       here.add(slot);
       if (this.last.get(slot) === txt) return;
-      this.last.set(slot, txt); said = [el, txt];
+      this.last.set(slot, txt); if (txt || !said) said = [el, txt]; // a box that was just emptied never hides another one's new words
     });
-    [...this.last.keys()].forEach(k => { if (!here.has(k)) this.last.delete(k); });
+    [...this.last.keys()].forEach(k => { if (!here.has(k)) { this.last.delete(k); if (k !== "rv" || !document.querySelector(".cc-step")) vReset(this.PLACE[k] || "card"); } });
     if (!said) return;
     const [el, txt] = said; this.cur = el;
     if (!txt) { VoicePlayer.stop(); return; }
     if (!this.on()) return;
-    // lesson cards wait for the coach to finish; games and reviews follow the board at once
-    if (el.id === "lest") VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    // lesson lines that come by themselves wait for the coach to finish; your taps, games and reviews cut in at once
+    const place = this.PLACE[el.id || (el.closest(".rv") ? "rv" : "")] || "card";
+    const tapped = Date.now() - this.tap < 4000; this.tap = 0;
+    if (el.id === "lest" && !tapped) VoicePlayer.after(txt, place); else VoicePlayer.speak(txt, place);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
     document.addEventListener("click", e => { const b = e.target.closest("[data-voice-tgl]"); if (b) { e.preventDefault(); e.stopPropagation(); const on = !this.on(); if (on && !Sound.on()) { S().muted = false; Sound.paint(); } this.set(on); } }, true); // while the app is muted, the key turns the sound back on too
+    // the first new lesson line after your tap cuts in (the answer to your move may take the coach a moment); later ones wait their turn
+    document.addEventListener("click", () => { this.tap = Date.now(); }, true);
     // sound turned off anywhere (Settings, the header key): stop talking at once
     document.addEventListener("click", () => setTimeout(() => { if (!Sound.on() && VoicePlayer.nodes.length) VoicePlayer.stop(); document.querySelectorAll("[data-voice-tgl]").forEach(b => { if (b.getAttribute("aria-pressed") !== String(this.on())) this.paintBtn(b); }); }, 0));
     // wake the audio engine on a tap, so the line that follows the tap can be heard (phones only allow sound after a tap)

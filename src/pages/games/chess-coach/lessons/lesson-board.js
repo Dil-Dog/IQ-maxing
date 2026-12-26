@@ -18,10 +18,19 @@
     // play a list of moves one after another; resolves when done (or the screen changed)
     function lesRun(B, moves, gap = 850, first = 450) {
       return new Promise(res => {
+        if (B.promo) B.promo.remove(); // "Show me" pressed while the picker is open
         let i = 0; const tk = B.tk = {};
         const step = () => { if (!live() || B.tk !== tk) return res(false); if (i >= moves.length) return res(true); lesPlay(B, moves[i++]); ctx.t(step, gap); };
         ctx.t(step, first);
       });
+    }
+    // a pawn reached the last row: ask which piece it becomes, then go(piece). A tap beside the pieces takes the move back.
+    // It covers the board, so the board needs no lock and "Show me" still works.
+    function lesPromo(B, go) {
+      const pp = B.promo = document.createElement("div"); pp.className = "ccpromo";
+      pp.innerHTML = ["q", "r", "b", "n"].map(t => `<button data-pr="${t}" aria-label="${CC_PN[t]}"><svg viewBox="0 0 45 45">${PSVG[B.you + t]}</svg></button>`).join("");
+      pp.onclick = e => { const b = e.target.closest("[data-pr]"); pp.remove(); if (b) go(b.dataset.pr); else { B.sel = null; lesDraw(B); } };
+      B.bd.parentElement.appendChild(pp);
     }
     // taps and drags: select one of your pieces, then a square. Calls B.onMove(move) after the move is made.
     function lesInput(B) {
@@ -32,7 +41,7 @@
         const sq = ccCastle(B.game, B.sel, el.dataset.sq), p = B.game.get(sq);
         if (B.sel) {
           const mv = B.game.moves({ square: B.sel, verbose: true }).find(m => m.to === sq);
-          if (mv) { const m = lesPlay(B, ccUci(mv).slice(0, 4) + (mv.flags.includes("p") ? "q" : "")); if (m) B.onMove(m); return; }
+          if (mv) { const go = pr => { const m = lesPlay(B, mv.from + mv.to + pr); if (m) B.onMove(m); }; mv.promotion ? lesPromo(B, go) : go(""); return; }
         }
         B.sel = p && p.color === B.you && p.color === B.game.turn() ? (B.sel === sq ? null : sq) : null; lesDraw(B);
         if (B.sel) SFX.p("mate.select");
@@ -52,8 +61,10 @@
     function lesWhyBad(fenBefore, u, S, want) {
       if (!S || !S.b) return "";
       const g = new Chess(fenBefore); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
-      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.";
-      const best = want && want.length ? { u: want[0], pv: want, score: lesLineScore(fenBefore, want), sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
+      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until you give checkmate.";
+      // a line that ends in mate counts as mate; any other line gets the engine's own score, so a harmless move isn't called a disaster
+      const line = want && want.length ? lesLineScore(fenBefore, want) : 0;
+      const best = want && want.length ? { u: want[0], pv: want, score: ccMate(line) || !S.a ? line : S.a.score, sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
       try { return ccBad(fenBefore, u, { pv: S.b.pv || [], score: S.b.score }, best, {}).t || ""; } catch (e) { return ""; }
     }
     // a score for a known winning line: mate if it ends in mate, else clearly winning

@@ -110,10 +110,12 @@
       async function nudge() {
         if (!G0.watch) return;
         const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
-        if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
+        const mate1 = ccMate(r.score) && r.score > 0, nth = game.history().length;
+        // only when your chances are really good now, and not on every move of a messy game
+        if (lastEval != null && ccWin(ccCp(r.score)) >= 55 && (mate1 || nth <= G0.nudgeAt || nth - (G0.nudgeAt ?? -99) >= 8) && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
           const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
-          G0.nudged = r.fen;
-          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. Something good is there for you. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
+          G0.nudged = r.fen; G0.nudgeAt = nth;
+          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. ${ccVary("Something good is there for you.")} Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
             : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `You can force checkmate. Start with the checks.`)
             : ch.k === "fork" ? cxPick(f, [`${B}'s last move lets one of your pieces attack two things at once.`, `There's a double attack here. Look for a square where one piece attacks two things.`])
             : ch.k === "pin" ? `${B}'s pieces are lined up. One of them can be trapped in front of a bigger one.`
@@ -165,6 +167,7 @@
           if (moved()) return;
           const u = ccUci(m); lastEval = null;
           if (p0 && p0.fen === before && u !== p0.best) {
+            G0.mating = false;
             pending = true;
             let r2 = null; try { r2 = await Eng.run({ op: "think", an: true, fen: game.fen(), hist: hist(), ms: 450, depth: 12 }, 1); } catch (e) {}
             if (moved()) return;
@@ -177,11 +180,11 @@
                 if (moved()) return;
                 pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
-                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
+                say(`<b>${ccVary("Hold on.")}</b> ${why}${G0.saves < 3 ? " " + ccVary("Want to take it back?") : ""}`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`${ccVary("Good call.")} ${/was winning|was checkmate|There was checkmate|misses a chance/.test(why) ? "Look again." : ccVary("Find something safer.")}`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); save(); draw(); botTurn();
                 };
                 return;
@@ -190,7 +193,9 @@
           } else if (p0 && p0.fen === before) {
             lastEval = p0.score;
             const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
-            if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
+            // praise is for moves that were hard to see: a plain take-back gets none, and a long mate only its first move and the last
+            const found = G0.nudged === before, first = mt && !G0.mating; G0.mating = mt;
+            if (found || first || !mt && L.net >= 3) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); if (found || !/^It takes back/.test(gd)) praise = `${ccVary("You found it.")} ${gd}`; }
           }
         }
         say(praise); botTurn();
@@ -272,7 +277,7 @@
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : ccVary("Good luck."); })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();

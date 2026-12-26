@@ -10,13 +10,22 @@
     const lesDone = id => !!(C.les && C.les[id] && C.les[id].p);
     const lesPassed = () => CC_LES.filter(l => lesDone(l.id)).length;
     // the coach's pick: a lesson about what your own games keep getting wrong, else the next one in the course
-    const CC_LES_FOCUS = { hang: ["hanging", "trapped"], tactic: ["fork", "pin", "skewer", "discovered"], king: ["backrank", "defense"], opening: ["opening", "castle"], endgame: ["kpawn", "opposition", "rook"], calc: ["mate2", "zwischen", "mate3"] };
-    // then the next lesson on your level's path, then the levels below it, then anything left
+    // for each habit, the lessons that work on it, from basic to harder (an id that isn't in the course is passed over)
+    const CC_LES_FOCUS = {
+      hang: ["safe", "hanging", "value", "attacktwice", "takeback", "bait", "trapped"],
+      tactic: ["fork", "pin", "cct", "knightforks", "queenforks", "skewer", "pawnforks", "discovered", "removedef", "breakpin", "deflect", "overload", "backrankwins", "decoy", "double", "zwischen", "sac"],
+      king: ["backrank", "castle", "queenhelp", "defense", "backrankwins", "perpetual", "prevent", "counterattack", "crosscheck"],
+      opening: ["opening", "center", "castle", "queenearly", "scholar", "f7", "traps", "centerking"],
+      endgame: ["queenmate", "rookmate", "kpawn", "activeking", "opposition", "passed", "rook", "rookpawn", "connected", "outsidepasser", "pawnrace", "breakthrough", "queen", "lucena", "minor", "rookvpawns", "queenvpawn", "zugzwang", "oppbishops", "triangulation"],
+      calc: ["cct", "mate2", "removedef", "bait", "worstpiece", "overload", "zwischen", "quiet", "mate3"],
+    };
+    // (one at your own level first, never one above it), then the next lesson on your level's path, then the levels below it, then anything left
     function lesNext() {
-      const f = focus(), want = f && (CC_LES_FOCUS[f.k] || []).find(id => !lesDone(id));
+      const me = ccLesLvFor(myElo()), f = focus(), left = f ? (CC_LES_FOCUS[f.k] || []).filter(id => ccLes(id) && !lesDone(id) && ccLesLvOf(id).top <= me.top) : [];
+      const want = left.find(id => ccLesLvOf(id) === me) || left[0];
       if (want) return { l: ccLes(want), why: f };
-      const me = ccLesLvFor(myElo()), order = [me].concat(CC_LES_LVS.filter(v => v !== me && v.top < me.top).reverse(), CC_LES_LVS);
-      for (const v of order) { const l = CC_LES.find(x => !lesDone(x.id) && ccLesLvOf(x.id) === v); if (l) return { l, lv: v }; }
+      const order = [me].concat(CC_LES_LVS.filter(v => v !== me && v.top < me.top).reverse(), CC_LES_LVS);
+      for (const v of order) { const id = CC_LES_PATH[v.k].find(x => !lesDone(x)); if (id) return { l: ccLes(id), lv: v }; }
       return null;
     }
     const lesMark = id => {
@@ -78,11 +87,11 @@
         <div class="lesparts">
           ${part("learn", "Learn", O ? `${O.lines.length} lines, every move explained` : `${(CC_LES_STEPS[id] || []).length} boards with the coach`, r.s ? "Done" : "")}
           ${part("try", "Try", O ? "Play the lines from memory" : "3 real puzzles, with help", r.t ? "Done" : "")}
-          ${part("test", "Test", O ? `5 real puzzles from the first 12 moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
-          ${part("play", "Play it out", O ? "10 more moves against a bot from the end of a line" : CC_LES_DRILL[id] ? "Give checkmate against a bot" : "Find the idea, then win it against a bot", r.w ? `Won ${r.w}` : "")}
+          ${part("test", "Test", O ? `5 real puzzles from the first ${O.upto || 12} moves, near ${lvl}` : `5 real puzzles near ${lvl}, no help`, r.p ? `Passed ${r.b}/5` : r.n ? `Best ${r.b || 0}/5` : "")}
+          ${part("play", "Play it out", O ? "10 more moves against a bot from the end of a line" : CC_LES_DRILL[id] ? { keep: "Keep your win against a bot", even: "Hold the draw against a bot" }[CC_LES_DRILL[id].g] || "Give checkmate against a bot" : "Find the idea, then win it against a bot", r.w ? `Won ${r.w}` : "")}
         </div>
         ${csKey("go", startK === "learn" ? "Start learning" : startK === "try" ? "Try it" : startK === "play" ? "Play it out" : r.p ? "Retake the test" : "Take the test").replace('data-a="go"', `data-go="${startK}"`)}
-        <p class="rknote">${O ? "Test puzzles are real positions from the first 12 moves of Lichess games that began with this opening, so they test the opening itself." : `Try, Test and Play it out use real positions from the Lichess puzzle database, ${l.u === "middle" ? "picked because their solution uses this lesson's idea" : "tagged with this lesson's theme"}.`} Lessons don't change your rating.</p></div>`;
+        <p class="rknote">${O ? "Test puzzles come from real Lichess games with this opening." : "The puzzles are real positions from Lichess games."} Lessons don't change your rating.</p></div>`;
       stage.onclick = e => {
         if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesUnit(l.u); return; }
         const g = e.target.closest("[data-go]")?.dataset.go; if (!g) return; SFX.p("mate.select");

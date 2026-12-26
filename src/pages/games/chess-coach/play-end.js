@@ -17,6 +17,8 @@
       }
       function finish(res, why) {
         if (over) return; over = true; locked = true; draw();
+        // the coach's last word, in the bubble and out loud (the result card doesn't stop it)
+        say(res === "win" ? `${why === "Checkmate" ? "Checkmate." : "You won."} ${ccVary("Well played.")}` : res === "draw" ? `${why === "Stalemate" ? "Stalemate, so it's a draw." : "It's a draw."} ${ccVary("Let's see what we can learn from it.")}` : `${why === "Checkmate" ? "That's checkmate. " : ""}${ccVary("Good game.")} ${ccVary("Let's see what we can learn from it.")}`);
         if (G0.ranked) {
           const rec = finishR(G0, bot, game, res, why, you);
           if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");

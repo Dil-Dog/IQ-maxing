@@ -20,7 +20,7 @@
       const intro = () => {
         lesMeta(); window.scrollTo(0, 0);
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles${test ? ` · about ${set[2] ? set[2].r : lvl}` : ""}</span><p>${test ? `${CC_LES_OPEN[id] ? "Five real puzzles from the first 12 moves of games with this opening." : "Five real puzzles near your level."} No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, a little easier than your level. Each one uses the idea from this lesson. Miss and I'll point you the right way.`}</p></div></div>
+          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${n} puzzles${test ? ` · about ${set[2] ? set[2].r : lvl}` : ""}</span><p>${test ? `${CC_LES_OPEN[id] ? `Five real puzzles from the first ${CC_LES_OPEN[id].upto || 12} moves of games with this opening.` : "Five real puzzles near your level."} No hints this time, and one try each. Get 4 right to pass.` : `Three real puzzles from games, easiest first. Each one uses the idea from this lesson. Miss and I'll point you the right way.`}</p></div></div>
           <button class="btnC ccgo" data-q="go"><span>${test ? "Start the test" : "Start"}</span><i>→</i></button></div>`;
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); return; } if (e.target.closest("[data-q=go]")) { SFX.p("mate.select"); puzzle(0); } };
       };
@@ -30,7 +30,7 @@
         window.scrollTo(0, 0);
         const game = new Chess(p.f), you = game.turn() === "w" ? "b" : "w", side = you === "w" ? "White" : "Black";
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, mode)}
-          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${k + 1} of ${n} · Rated ${p.r}</span><p id="lest">Your opponent moves first. Then find the best move for ${side}.</p></div></div>
+          <div class="ccard coachcard">${coachAv}<div><span class="eyebrow">${test ? "Test" : "Try"} · ${k + 1} of ${n} · Rated ${p.r}</span><p id="lest">Your opponent moves first.</p></div></div>
           <div class="ccbwrap"><div class="board" id="ccb"></div></div><p class="status" id="less"></p>
           <div class="lesnav">${dots(k)}<div class="row" id="lesb"></div></div></div>`;
         const txt = $("#lest", stage), st = $("#less", stage), btns = $("#lesb", stage);
@@ -45,7 +45,7 @@
         const show = async (why, keep) => {
           over = true; B.lock = true; btns.innerHTML = ""; st.className = "status"; st.textContent = why || "";
           if (!keep) { const f = game.fen(), g = lesWhyGood(f, p.m.slice(at)); txt.textContent = `${ccSan(f, p.m[at])}. ${g}`.trim(); }
-          await lesRun(B, p.m.slice(at), 800, 300); if (!live()) return; at = p.m.length; end(false);
+          await lesRun(B, p.m.slice(at), 800, 300); if (!live()) return; if (l.end) txt.textContent = l.end; at = p.m.length; end(false);
         };
         B.onMove = async m => {
           if (over) return;
@@ -53,8 +53,8 @@
           if (ccUci(m) === p.m[at] || (at === p.m.length - 1 && game.in_checkmate())) {
             // right: the coach says what the move does
             const why = lesWhyGood(f0, [ccUci(m)].concat(p.m.slice(at + 1)));
-            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${why} ${k === n - 1 ? "That's the last one." : "On to the next."}`.trim(); return end(!test || !miss); }
-            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || "Keep going.";
+            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${l.end || why} ${k === n - 1 ? ccVary("That's the last one.") : "On to the next."}`.trim(); return end(!test || !miss); }
+            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || ccVary("Keep going.");
             await lesRun(B, [p.m[at]], 0, 450); at++; if (!live()) return; B.lock = false; return;
           }
           // wrong (or a different good move): ask the engine, then the coach says what it allows or misses
@@ -64,7 +64,8 @@
             st.className = "status"; st.textContent = "Good, but there's something stronger"; txt.textContent = "That move is fine, but this puzzle has a sharper answer. Look again.";
             ctx.t(() => { if (over) return; game.undo(); B.last = null; lesDraw(B); B.lock = false; }, 900); return;
           }
-          const why = lesWhyBad(f0, ccUci(m), S, p.m.slice(at));
+          let why = lesWhyBad(f0, ccUci(m), S, p.m.slice(at));
+          if (!test && why.includes(ccSan(f0, p.m[at]))) why = ""; // in Try the hints come first, so don't name the answer
           SFX.p("mate.wrong"); miss++;
           if (test) {
             const ans = ccSan(f0, p.m[at]), g = lesWhyGood(f0, p.m.slice(at));
@@ -80,14 +81,14 @@
         btns.onclick = e => { const q = e.target.closest("[data-q]")?.dataset.q; if (q === "show" && !B.lock) { SFX.p("mate.select"); show("Here's how it goes"); } if (q === "next") { SFX.p("mate.select"); puzzle(k + 1); } };
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); } };
         lesDraw(B);
-        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; txt.textContent = test ? `${o} ${side} to move. One try.` : `${o} ${side} to move. ${l.look}`; });
+        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; const ask = ccVary(`Find the best move for ${side}.`); txt.textContent = `${o} ${ask} ${test ? "One try." : l.look}`; });
       }
       function finish() {
         const r = lesRec(id), right = marks.filter(Boolean).length;
         if (!test) { r.t = 1; Store.commit(); lesQuiz(id, "test"); return; }
         const pass = right >= 4, first = pass && !r.p;
         r.n = (r.n || 0) + 1; r.b = Math.max(r.b || 0, right); if (pass) r.p = 1; lesSched(id, pass); Store.commit(); lesMeta();
-        const nx = CC_LES[CC_LES.findIndex(x => x.id === id) + 1];
+        const nx = lesAfter(id); // the next lesson on this level's path
         const L = 2 * Math.PI * 44, f = right / 5;
         stage.innerHTML = `<div class="cc les lesq">${lesTop(l, null, "test")}
           <div class="ccard lesres"><span class="eyebrow">Test · ${esc(l.n)}</span>
