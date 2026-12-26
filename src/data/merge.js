@@ -32,6 +32,11 @@ function mergeCoach(a, b, aNewer) {
       if (x && y) ["s", "t", "p", "n", "b", "w"].forEach(f => { if (x[f] != null || y[f] != null) z[f] = Math.max(+x[f] || 0, +y[f] || 0); }); out.les[k] = z; }); }
   return out;
 }
+// Mate Finder: w's rating counts, and the puzzles seen on either device stay seen (v185; pv 2 = the list is about today's puzzles)
+function mergeChess(w, o) {
+  const list = c => c && c.pv === 2 && c.seen || [], mine = new Set(list(w)), rest = list(o).filter(i => !mine.has(i));
+  return rest.length ? Object.assign({}, w, { pv: 2, seen: rest.concat(list(w)).slice(-MATE_KEEP) }) : w;
+}
 // recheck (v178): two devices can write to the cloud at the same moment, and the later one wipes the earlier one's round. So every single
 // round this device still has is compared with the cloud's list, also the ones it had already sent
 function mergeProgress(local, cloud, since, recheck) {
@@ -64,7 +69,7 @@ function mergeProgress(local, cloud, since, recheck) {
   });
   out.days = [...new Set((base.days || []).concat(back, ep(L) !== ep(C) ? [] : (add.days || []).filter(d => d >= todayKey(new Date(from)))))].sort();
   if (ep(L) !== ep(C)) { out.updated = Math.max(L.updated || 0, C.updated || 0); return out; }
-  if (ahead > 0 || (!ahead && newer.mate)) out.chess = add.chess;
+  out.chess = ahead > 0 || (!ahead && newer.mate) ? mergeChess(add.chess, base.chess) : mergeChess(base.chess, add.chess);
   if (newer.nback) out.levels = add.levels;
   out.coach = mergeCoach(add.coach, base.coach, addWins || !!newer.coach);
   const a = add.trials || {}, b = base.trials || {}, t = Object.assign({}, b, addWins ? a : {});

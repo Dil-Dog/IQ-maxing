@@ -120,6 +120,9 @@ without meaning to change the app: it proves the page came out byte-for-byte the
 - `pages/games/chess-coach/explain-quiet.js` (v179): why a move is bad when nothing is lost (king safety, blocked pieces, pawns), from the board itself
 - `pages/games/chess-coach/game-rating.js` (`ccGameRatings`): the review's "Game rating" for you and the bot, from per-move losses vs
   Lichess rapid players by rating, which moves were chosen (`game-rating-net.js`, the bots' one network) and who won (v176) (`game-rating-model.js`, written by `/mnt/project-files/app-src/game-rating/write_js.py`)
+- `pages/games/mate-finder/mate-picker.js` (v185): the next Mate Finder puzzle (`matePick`), never one from `chess.seen`, which Rated and Rush share.
+  14,675 Lichess puzzles in `puzzles.js`, `puzzles-more.js`, `puzzles-extra.js`; add new ones after these only (saves store places in the list).
+  Tools: `/mnt/project-files/app-src/mate-v185/`
 - `pages/games/results-fit.js` (+ `.css`): results screens shrink step by step until they fit one phone screen (v170, no-scroll rule)
 - `pages/games/first-play.js`: a game's how-to card with a Start key on its first play (localStorage `iqmax.howto`);
   `pages/settings/reset-row.js`: Settings > Data > Erase all progress, with a confirm card (v169)
