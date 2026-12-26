@@ -34,6 +34,7 @@ src/assets/           pictures and fonts (fonts/, greek/, sisyphus/, trials/)
 src/home-app/         extras only for the Home Screen app (offline worker, update bar)
 boot.js               (in src/) starts the app
 voice/                the Chess Coach's recorded voice (audio files + index). Made by the recording tool, never by hand.
+tools/                things used to make the app, not part of it (voice-recording/: records the coach's lines on a computer with an NVIDIA card)
 hm/                   the chess bots' human move network (hm-one-*.json); the other files, one per rating band, are for old app versions.
 index.html, sw.js     BUILT files for the Home Screen app. Never edit by hand.
 dist/iq-maxing.html   BUILT page for the Claude artifact. Never edit by hand (not committed).
