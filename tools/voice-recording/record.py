@@ -25,8 +25,20 @@ def move(x, d):
     return x
 enc = model.text_encoder; model.text_encoder = None; model.to(GPU); model.text_encoder = enc.float()  # most laptop processors are slow at bfloat16
 enc_s = [0.0, 0.0]  # start of this pass, total seconds in the text encoder
-def before(m, a, k): enc_s[0] = time.time(); return move(a, CPU), move(dict(k), CPU)
-def after(m, a, o): enc_s[1] += time.time() - enc_s[0]; return move(o, GPU)
+rows = [None]
+def before(m, a, k):  # every line carries the same reference text: read each different text once
+    enc_s[0] = time.time(); k = move(dict(k), CPU); ids = k["input_ids"]
+    keys = [tuple(r) for r in torch.cat([ids, k["attention_mask"]], 1).tolist()]
+    first = {}; [first.setdefault(t, i) for i, t in enumerate(keys)]
+    keep = list(first.values()); place = {i: n for n, i in enumerate(keep)}; rows[0] = torch.tensor([place[first[t]] for t in keys])
+    for n in ("input_ids", "attention_mask", "position_ids"): k[n] = k[n][keep]
+    return a, k
+def pick(x):
+    if torch.is_tensor(x): return x[rows[0]]
+    return tuple(pick(y) for y in x) if isinstance(x, (tuple, list)) else x
+def after(m, a, o):
+    for n, v in list(o.items()): o[n] = pick(v)
+    enc_s[1] += time.time() - enc_s[0]; return move(o, GPU)
 enc.register_forward_pre_hook(before, with_kwargs=True); enc.register_forward_hook(after)
 type(model).device = property(lambda s: GPU)
 audio_tok = Qwen3TTSTokenizer.from_pretrained(os.path.join(W, "audio_tokenizer"), device_map="cuda:0")
