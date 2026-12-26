@@ -5,7 +5,7 @@
 Object.assign(CC_LES_STEPS, {
   hanging: [
     { f: "4k3/8/2n5/8/8/8/8/2R1K3 w - - 0 1", t: "A piece is hanging when it's attacked and nothing defends it. The rook attacks the knight on c6, and no black piece guards it.", a: "c1c6", m: "c1c6",
-      t2: "So White simply takes it. Free material is the easiest win in chess, and it's missed all the time." },
+      t2: "So White simply takes it. A free piece is the easiest win in chess, and it's missed all the time." },
     { f: "4k3/3p4/2n5/8/8/8/8/2R1K3 w - - 0 1", t: "Now the d7 pawn guards the knight. If you take it, Black takes back, and you've given a rook for a knight. That's a bad deal.", a: "c1c6", h: "d7",
       t2: "Before you capture, count. Who attacks, who defends, and what is each piece worth? A rook is worth about five pawns, a knight or bishop three." },
     { f: "r3k2r/ppp2ppp/8/4b3/8/2N2N2/PPP2PPP/R3K2R w KQkq - 0 1", t: "Your turn. One black piece is hanging. Take it.", y: "f3e5",
@@ -36,7 +36,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "Re8+ checks the king. It must leave the e-file, and then Rxe1 wins the queen." },
   ],
   discovered: [
-    { f: "3q4/6k1/8/8/3N4/8/8/3RK3 w - - 0 1", t: "In a discovered attack, one piece moves out of the way and unmasks the piece behind it. Here the knight blocks the rook's line to the queen.", a: "d1d8", m: "d4f5", a2: "d1d8 f5g7",
+    { f: "3q4/6k1/8/8/3N4/8/8/3RK3 w - - 0 1", t: "In a discovered attack, one piece steps aside and the piece behind it attacks. Here the knight blocks the rook's line to the queen.", a: "d1d8", m: "d4f5", a2: "d1d8 f5g7",
       t2: "Nf5+ checks the king and opens the rook's line at the same time. Black must answer the check, so the queen falls." },
     { f: "1n1q2k1/5ppp/8/8/8/3B4/5PPP/3Q2K1 w - - 0 1", t: "Your turn. Your bishop stands between the two queens. Move it with check.", y: "d3h7",
       t2: "Bxh7+! The king has to deal with the check, and your queen takes the queen on d8." },

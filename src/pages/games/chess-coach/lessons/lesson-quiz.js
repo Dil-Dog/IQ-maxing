@@ -53,8 +53,8 @@
           if (ccUci(m) === p.m[at] || (at === p.m.length - 1 && game.in_checkmate())) {
             // right: the coach says what the move does
             const why = lesWhyGood(f0, [ccUci(m)].concat(p.m.slice(at + 1)));
-            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${l.end || why} ${k === n - 1 ? "That's the last one." : "On to the next."}`.trim(); return end(!test || !miss); }
-            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || "Keep going.";
+            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${l.end || why} ${k === n - 1 ? ccVary("That's the last one.") : "On to the next."}`.trim(); return end(!test || !miss); }
+            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || ccVary("Keep going.");
             await lesRun(B, [p.m[at]], 0, 450); at++; if (!live()) return; B.lock = false; return;
           }
           // wrong (or a different good move): ask the engine, then the coach says what it allows or misses
@@ -81,7 +81,7 @@
         btns.onclick = e => { const q = e.target.closest("[data-q]")?.dataset.q; if (q === "show" && !B.lock) { SFX.p("mate.select"); show("Here's how it goes"); } if (q === "next") { SFX.p("mate.select"); puzzle(k + 1); } };
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); } };
         lesDraw(B);
-        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; txt.textContent = test ? `${o} Find the best move for ${side}. One try.` : `${o} Find the best move for ${side}. ${l.look}`; });
+        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; const ask = ccVary(`Find the best move for ${side}.`); txt.textContent = `${o} ${ask} ${test ? "One try." : l.look}`; });
       }
       function finish() {
         const r = lesRec(id), right = marks.filter(Boolean).length;

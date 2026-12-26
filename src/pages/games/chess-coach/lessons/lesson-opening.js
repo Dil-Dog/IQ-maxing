@@ -89,7 +89,7 @@
         const S = await lesSame(f0, B.game); if (!live()) return;
         // a small slip in the opening is only "not this line"; a real mistake gets the coach's reason
         const drop = S.a && S.b ? ccWin(ccCp(S.a.score)) - ccWin(ccCp(-S.b.score)) : 0;
-        const why = S.ok || drop < 12 ? "That's playable, but it isn't the move in this line." : lesWhyBad(f0, u, S) || "That's not the move in this line.";
+        const why = S.ok || drop < 12 ? ccVary("That's playable, but it isn't the move in this line.") : lesWhyBad(f0, u, S) || ccVary("That's not the move in this line.");
         SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not this line's move";
         say(`${esc(why)} ${miss === 1 ? `Hint: ${/^O-O/.test(ln.m[k][0]) ? "Get your king to safety." : esc(ln.m[k][1])}` : "Here's the arrow."}`);
         ctx.t(() => { if (!live()) return; B.game.undo(); B.last = null; B.hl = [ln.u[k].slice(0, 2)]; B.arrows = miss >= 2 ? lesArrows(ln.u[k]) : []; lesDraw(B); B.lock = false; }, 700);

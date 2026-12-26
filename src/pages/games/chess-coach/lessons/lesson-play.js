@@ -18,7 +18,7 @@
         const li = open[Math.floor(Math.random() * open.length)], ln = lesOpLine(O, li), g = new Chess();
         ln.u.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }));
         fen0 = g.fen(); you = O.side; lineN = ln.n; goal = "even"; N = 10;
-        intro = `You're at the end of the line. Play 10 more moves against the bot. Pass if you haven't fallen behind by then.`;
+        intro = `You're at the end of the line. Play 10 more moves against the bot. You pass if you haven't fallen behind by then.`;
       } else if (D0) {
         fen0 = D0.f; you = "w"; goal = D0.g || "mate"; N = D0.n; intro = D0.t;
       } else {
@@ -56,7 +56,7 @@
       const settled = () => {
         const g = B.game; if (!g.game_over()) return false;
         if (g.in_checkmate()) { g.turn() === you ? end(false, "You got checkmated. Look at every check your opponent has before you move.") : end(true, k <= 1 && answer ? "Checkmate. You found it straight away." : "Checkmate. Well played."); return true; }
-        end(goal === "even", g.in_stalemate() ? (goal === "even" ? "Stalemate, a draw. You held your own." : "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.") : goal === "even" ? "It's a draw. You held your own." : "It's a draw, so the win slipped away.");
+        end(goal === "even", g.in_stalemate() ? (goal === "even" ? "Stalemate, a draw. You held your own." : "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until you give checkmate.") : goal === "even" ? "It's a draw. You held your own." : "It's a draw, so the win slipped away.");
         return true;
       };
       // after your 10 moves (or N for mates): ask the engine at full strength how it stands
@@ -65,7 +65,7 @@
         const a = await think(B.game.fen(), true); if (!live() || over) return;
         const mine = a ? (B.game.turn() === you ? a.score : -a.score) : 0, w = ccWin(ccCp(mine));
         if (goal === "mate") return end(false, `${N} moves are up and there's no checkmate yet. ${D0 ? D0.late || "Push the king to the edge first, then bring your own king up close." : "Look for checks first, and keep the enemy king boxed in."}`);
-        if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you cash in an idea.") : end(false, w >= 55 ? "You're still better, but too much of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
+        if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you make an idea count.") : end(false, w >= 55 ? "You're still better, but too much of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
         if (D0) return w >= 35 ? end(true, "You held the draw. That's half a point saved.") : end(false, "You're losing again. Look for checks the king can't get away from.");
         return w >= 35 ? end(true, w >= 60 ? "You came out of the opening ahead. Nicely played." : "You came out of the opening fine. It's still anyone's game.") : end(false, "You fell behind in these 10 moves. Look back at the lesson's plan: develop, castle, and don't leave pieces loose.");
       };
@@ -76,7 +76,7 @@
         const u = res && res.best || (B.game.moves({ verbose: true })[0] || {}).from; if (!u) return settled();
         // the coach speaks up when your last move gave a lot away
         const chk = same && same.a && same.b ? { ...first, a: same.a, b: same.b } : prev && res ? { fen: prev.fen, u: prev.u, a: prev.res, b: res } : null;
-        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} Keep going.`); } }
+        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} ${ccVary("Keep going.")}`); } }
         await new Promise(go => ctx.t(go, 350)); if (!live() || over) return;
         lesPlay(B, u); if (settled()) return;
         prev = res && res.pv && res.pv[1] ? { fen: B.game.fen(), res: { best: res.pv[1], pv: res.pv.slice(1), score: -res.score } } : null;

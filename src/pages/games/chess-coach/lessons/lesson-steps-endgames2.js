@@ -36,14 +36,14 @@ Object.assign(CC_LES_STEPS, {
     { f: "R7/8/8/8/5p2/4k3/8/K7 w - - 0 1", t: "Your turn. Your king is too far away this time, so your rook must get behind the pawn. A check first saves you a move.", h: "f4", y: "a8e8 e3d3 e8f8", t2: "The check pushed Black's king away from its pawn. Now your rook is behind it, and the pawn can't be saved." },
   ],
   activeking: [
-    { f: "6k1/pp3ppp/4n3/8/8/4N3/PP3PPP/6K1 w - - 0 1", t: "Early in the game your king hides. Once the queens and most pieces are gone, there's little left to give mate, so bring it out.", m: "g1f1 g8f8 f1e2 f8e7 e2d3 e7d6", t2: "Both kings walked straight to the center. From there a king can guard its own pawns and attack the other side's." },
+    { f: "6k1/pp3ppp/4n3/8/8/4N3/PP3PPP/6K1 w - - 0 1", t: "Early in the game your king hides. Once the queens and most pieces are gone, there's little left that can mate it, so bring it out.", m: "g1f1 g8f8 f1e2 f8e7 e2d3 e7d6", t2: "Both kings walked straight to the center. From there a king can guard its own pawns and attack the other side's." },
     { f: "6k1/1p3ppp/p1p5/P7/3K4/8/5PPP/6N1 w - - 0 1", t: "A king is great at eating pawns. Black's king is still at home, so White's walks right in.", a: "d4c5 c5b6 b6b7", m: "d4c5 g8f8 c5b6 f8e7 b6b7 c6c5 b7a6", t2: "It took two pawns, and Black's king came too late. Now no black pawn can stop White's a-pawn." },
     { f: "n7/8/1K6/2P5/8/8/5k2/8 w - - 0 1", t: "Your turn. Black has only a knight left, and it's in the corner. Use your king to trap it.", h: "a8", y: "b6b7", t2: "Kb7. The knight can only go to c7 or b6, and you can take it on either one. With it gone, your pawn runs home." },
   ],
   zugzwang: [
     { f: "8/8/8/2Kp4/3Pk3/8/8/8 b - - 0 1", t: "You can't skip a move in chess. Black's king guards the pawn on d5 and would love to stay, but it's Black's move.", a: "e4d5", m: "e4e3 c5d5", t2: "The king had to leave, so the pawn fell. That's zugzwang, a German word for being forced to move when every move hurts." },
     { f: "8/3k4/3Pp3/2K1B2n/8/8/8/8 b - - 0 1", t: "It happens to pieces too. The bishop covers every square the knight could go to, and Black's king has to watch the pawn.", h: "f4 g3 f6 g7", m: "d7d8 c5c6 d8e8 d6d7 e8e7 c6c7", t2: "Black's king had to give way, and now the pawn becomes a queen. Moving the knight would only have lost it." },
-    { f: "8/8/3k4/p3pK2/4P3/8/P7/8 w - - 0 1", t: "Your turn. Black's king has to guard e5, but Black still has a spare move with the a-pawn. Take it away.", h: "a5 e5", y: "a2a4", t2: "a4 blocks the pawn for good. Now Black has only king moves, and every one of them gives up e5." },
+    { f: "8/8/3k4/p3pK2/4P3/8/P7/8 w - - 0 1", t: "Your turn. Black's king has to guard e5, but Black still has a spare move with the a-pawn. Take that spare move away.", h: "a5 e5", y: "a2a4", t2: "a4 blocks the pawn for good. Now Black has only king moves, and every one of them gives up e5." },
   ],
   breakthrough: [
     { f: "6k1/1p6/1P6/P7/8/8/8/6K1 w - - 0 1", t: "One black pawn holds back two white ones. White gives one away to clear the road for the other.", a: "a5a6", m: "a5a6 b7a6 b6b7", t2: "The black pawn had to leave the b-file, and nothing can stop the b-pawn now. That's a breakthrough." },

@@ -6,7 +6,7 @@ Object.assign(CC_LES_STEPS, {
   backrank: [
     { f: "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The king is tucked behind three pawns that never moved. That looks safe, until a rook arrives.", h: "f7 g7 h7", m: "e1e8",
       t2: "Re8 is mate. The rook covers the back rank, and the king's own pawns block every other square. This is the back-rank mate, and it ends thousands of games." },
-    { f: "6k1/5pp1/7p/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The cure is an escape square, often called luft. With the pawn on h6, the king has h7.", h: "h7", m: "e1e8 g8h7",
+    { f: "6k1/5pp1/7p/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The cure is an escape square for the king, often called luft. With the pawn on h6, the king has h7.", h: "h7", m: "e1e8 g8h7",
       t2: "Now Re8+ is only a check and the king walks to h7. Make luft before your back rank becomes a problem." },
     { f: "r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1", t: "Your turn. Black's rook is the only guard of the back rank. Break through.", y: "e2e8 a8e8 e1e8",
       t2: "Re8+ forced Rxe8, and your second rook took back with mate. Two attackers beat one defender." },
@@ -46,7 +46,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "Qxc6+ forced bxc6, and then Ba6 was Boden's mate." },
   ],
   bishops: [
-    { f: "7k/7p/8/8/2B5/8/8/2B3K1 w - - 0 1", t: "Two bishops side by side on the diagonals sweep the king off the board. One covers g8 already.", a: "c4g8", m: "c1b2",
+    { f: "7k/7p/8/8/2B5/8/8/2B3K1 w - - 0 1", t: "Two bishops on neighboring diagonals can trap a king. One covers g8 already.", a: "c4g8", m: "c1b2",
       t2: "Bb2 is mate. One bishop checks on the long diagonal, the other covers g8, and the king's own pawn blocks h7." },
     { f: "k7/p7/8/8/5B2/8/8/5BK1 w - - 0 1", t: "Your turn. One bishop covers b8. Bring the other one to the long diagonal.", y: "f1g2",
       t2: "Bg2 is mate." },
@@ -69,6 +69,6 @@ Object.assign(CC_LES_STEPS, {
     { f: "8/8/7k/R7/8/8/8/1R4K1 w - - 0 1", t: "Long mates are built from forcing moves. Watch the rooks climb.", m: "b1b6 h6g7 a5a7 g7f8 b6b8",
       t2: "Each time, one rook checked and the other stopped the king from coming forward. The third check, Rb8, was mate." },
     { f: "r5k1/5ppp/8/8/8/1Q6/6PP/5RK1 w - - 0 1", t: "Your turn. Mate in three. Look at checks first, then captures, then threats. Forcing moves leave few replies, so you can see far ahead.", y: "b3f7 g8h8 f7f8 a8f8 f1f8",
-      t2: "Qxf7+ sent the king to the corner. Qf8+ gave up the queen to drag the rook over, and Rxf8 was mate. In the Try and Test, every puzzle is a forced mate in three." },
+      t2: "Qxf7+ sent the king to the corner. Qf8+ gave up the queen to drag the rook over, and Rxf8 was mate. Every puzzle in Try and Test is a forced mate in three." },
   ],
 });

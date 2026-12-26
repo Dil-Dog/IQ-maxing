@@ -101,6 +101,9 @@ without meaning to change the app: it proves the page came out byte-for-byte the
   `breeze/`). A line with no recording of its own stays silent. v179: a sentence is first looked up word for word
   (lessons keep their squares), then in its game form (`vSay`). `v179/make-list.js` there writes out every sentence the
   coach can say; new wording in a game comment needs its shape added to `v179/shapes.js`, and `coverage.js` checks it
+- `components/voice/voice-habits.js` (`vHabits`, `vNever`, v184): what the coach leaves unsaid so he doesn't get tiresome (routine good moves,
+  lines just said, rules heard twice); the text stays on screen. `pages/games/chess-coach/coach-variety.js` (`ccVary("Hold on.")`): other wordings
+  for lines heard in every game. Every wording needs a recording: remake the list with `v179/make-list.js`
 - `pages/games/chess-coach/play-end.js` (v178): how a coach or ranked game ends (mate, draws, time out against a lone king)
 - Chess bots play like people: `pages/games/chess-coach/human-net/` (v173: one network of our own for every
   rating 400-2400, `hm/hm-one-*.json`, run in a background worker by `hm-one.js` and mixed with the engine's deep look in

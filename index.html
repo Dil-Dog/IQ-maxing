@@ -4006,7 +4006,7 @@ const CC_LES = [
   { id: "backrankwins", u: "tactics", n: "Back-rank threats", d: "The threat of mate on the last row wins pieces.", look: "The enemy king is stuck on its back row. What can't they take, because it would allow mate there?" },
   { id: "promotetactics", u: "tactics", n: "Promotion tactics", d: "Force a pawn through to become a queen.", look: "Which check, capture or sacrifice gets your pawn through?" },
   { id: "underpromote", u: "tactics", n: "Underpromotion", d: "Sometimes a knight or a rook is better than a queen.", look: "When your pawn promotes, would another piece do more than a queen? Think knight first." },
-  { id: "greekgift", u: "tactics", n: "The Greek gift", d: "Give a bishop on h7 to drag the king out.", look: "Can your bishop take the pawn beside the castled king with check? Count who joins next: the knight or the queen." },
+  { id: "greekgift", u: "tactics", n: "The Greek gift", d: "Give a bishop on h7 to drag the king out.", look: "Can your bishop take the pawn beside the castled king with check? Then see whether your knight and queen can join in." },
   { id: "exchangesac", u: "tactics", n: "Rook takes the guard", d: "Give a rook for the knight or bishop that holds everything together.", look: "Which knight or bishop holds their position together? See what falls if your rook takes it." },
   { id: "cct", u: "tactics", n: "Checks, captures, threats", d: "Three things to look at before every move.", look: "Go in order. Look at every check, then every capture, then every threat." },
   { id: "trade", u: "middle", n: "Trading when you're ahead", d: "Ahead in pieces? Swap pieces and keep your pawns.", look: "Which trade leaves you with an easy win?" },
@@ -4051,17 +4051,17 @@ const CC_LES = [
   { id: "dovetail", u: "mates", n: "Dovetail mate", d: "The queen checks up close and the king's own pieces block it in.", look: "Can your queen check from right next to the king, with backup?" },
   { id: "mate2", u: "mates", n: "Mate in two", d: "A check or a threat, then the finish.", look: "Start with checks. Which one leaves the fewest replies?" },
   { id: "mate3", u: "mates", n: "Mate in three", d: "Keep checking and threatening until the king runs out of squares.", look: "Checks first, then captures, then threats." },
-  { id: "epaulette", u: "mates", n: "Epaulette mate", d: "The king's own pieces stand on both sides of it, and the queen mates from the front.", look: "Aim for a king with its own pieces on both sides, and your queen two squares in front of it." },
-  { id: "damiano", u: "mates", n: "Damiano's mate", d: "A pawn on g6 lets the queen mate on h7.", look: "Aim for your queen on the edge of the board next to the king, guarded by your pawn." },
-  { id: "greco", u: "mates", n: "Greco's mate", d: "A bishop holds the king in the corner while a rook or queen mates on the edge file.", look: "Aim for a check along the edge file, while your bishop covers the square beside the king." },
-  { id: "lolli", u: "mates", n: "Lolli's mate", d: "A pawn on f6 lets the queen mate on g7.", look: "Which of your pawns is close to the king? Aim for your queen next to the king, guarded by that pawn." },
-  { id: "swallowtail", u: "mates", n: "Swallow's tail mate", d: "The queen checks from right in front, and the king's own pieces block behind.", look: "Aim for your queen right in front of the king, with its own pieces on the two squares diagonally behind it." },
+  { id: "epaulette", u: "mates", n: "Epaulette mate", d: "The king's own pieces stand on both sides of it, and the queen mates from the front.", look: "Look for a king with its own pieces on both sides, then bring your queen two squares in front of it." },
+  { id: "damiano", u: "mates", n: "Damiano's mate", d: "A pawn on g6 lets the queen mate on h7.", look: "Try to get your queen to the edge of the board next to the king, guarded by your pawn." },
+  { id: "greco", u: "mates", n: "Greco's mate", d: "A bishop holds the king in the corner while a rook or queen mates on the edge file.", look: "Can you check along the edge file while your bishop covers the square beside the king?" },
+  { id: "lolli", u: "mates", n: "Lolli's mate", d: "A pawn on f6 lets the queen mate on g7.", look: "Which of your pawns is close to the king? Try to get your queen next to the king, guarded by that pawn." },
+  { id: "swallowtail", u: "mates", n: "Swallow's tail mate", d: "The queen checks from right in front, and the king's own pieces block behind.", look: "Try to get your queen right in front of the king, while its own pieces fill the two squares diagonally behind it." },
   { id: "morphymate", u: "mates", n: "Morphy's mate", d: "A rook covers the g-file and a bishop mates in the corner.", look: "Aim for a bishop check in the corner, with your rook covering the file beside the king." },
   { id: "vukovic", u: "mates", n: "Vukovic's mate", d: "A rook mates up close while a knight covers both sides of the king.", look: "Aim for your rook right in front of a king on the edge, with your knight just behind the rook." },
-  { id: "queenknight", u: "mates", n: "Queen and knight mate", d: "The knight guards the square and the queen lands on it.", look: "Aim for your queen right next to the king, guarded by your knight." },
+  { id: "queenknight", u: "mates", n: "Queen and knight mate", d: "The knight guards the square and the queen lands on it.", look: "Which square next to the king could your knight guard for your queen?" },
   { id: "blindswine", u: "mates", n: "Two rooks on the seventh", d: "Two rooks on the enemy's second row give mate.", look: "Get both rooks on the row where the enemy pawns start. One checks next to the king, and the other guards it." },
-  { id: "killbox", u: "mates", n: "Kill box mate", d: "Queen and rook shut the king in a small box.", look: "Aim for your rook right next to the king, with your queen guarding it from a diagonal." },
-  { id: "cornermate", u: "mates", n: "Corner mate", d: "A knight mates a king locked in the corner.", look: "Aim for a knight check in the corner, with your rook or queen covering the file beside the king." },
+  { id: "killbox", u: "mates", n: "Kill box mate", d: "Queen and rook shut the king in a small box.", look: "Put your rook right next to the king, with your queen guarding it from a diagonal." },
+  { id: "cornermate", u: "mates", n: "Corner mate", d: "A knight mates a king locked in the corner.", look: "Try a knight check in the corner, with your rook or queen covering the file beside the king." },
   { id: "queenmate", u: "endgames", n: "Mate with the queen", d: "King and queen against a lone king.", look: "Is the king on the edge yet? Then let your own king help the queen give mate." },
   { id: "rookmate", u: "endgames", n: "Mate with the rook", d: "King and rook against a lone king.", look: "Is the king on the edge, with your king close in front of it? Then check with the rook." },
   { id: "kpawn", u: "endgames", n: "King and pawn", d: "The king becomes a fighter in the endgame.", look: "Count the moves: who gets there first?" },
@@ -4495,7 +4495,7 @@ Object.assign(CC_LES_STEPS, {
 Object.assign(CC_LES_STEPS, {
   hanging: [
     { f: "4k3/8/2n5/8/8/8/8/2R1K3 w - - 0 1", t: "A piece is hanging when it's attacked and nothing defends it. The rook attacks the knight on c6, and no black piece guards it.", a: "c1c6", m: "c1c6",
-      t2: "So White simply takes it. Free material is the easiest win in chess, and it's missed all the time." },
+      t2: "So White simply takes it. A free piece is the easiest win in chess, and it's missed all the time." },
     { f: "4k3/3p4/2n5/8/8/8/8/2R1K3 w - - 0 1", t: "Now the d7 pawn guards the knight. If you take it, Black takes back, and you've given a rook for a knight. That's a bad deal.", a: "c1c6", h: "d7",
       t2: "Before you capture, count. Who attacks, who defends, and what is each piece worth? A rook is worth about five pawns, a knight or bishop three." },
     { f: "r3k2r/ppp2ppp/8/4b3/8/2N2N2/PPP2PPP/R3K2R w KQkq - 0 1", t: "Your turn. One black piece is hanging. Take it.", y: "f3e5",
@@ -4526,7 +4526,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "Re8+ checks the king. It must leave the e-file, and then Rxe1 wins the queen." },
   ],
   discovered: [
-    { f: "3q4/6k1/8/8/3N4/8/8/3RK3 w - - 0 1", t: "In a discovered attack, one piece moves out of the way and unmasks the piece behind it. Here the knight blocks the rook's line to the queen.", a: "d1d8", m: "d4f5", a2: "d1d8 f5g7",
+    { f: "3q4/6k1/8/8/3N4/8/8/3RK3 w - - 0 1", t: "In a discovered attack, one piece steps aside and the piece behind it attacks. Here the knight blocks the rook's line to the queen.", a: "d1d8", m: "d4f5", a2: "d1d8 f5g7",
       t2: "Nf5+ checks the king and opens the rook's line at the same time. Black must answer the check, so the queen falls." },
     { f: "1n1q2k1/5ppp/8/8/8/3B4/5PPP/3Q2K1 w - - 0 1", t: "Your turn. Your bishop stands between the two queens. Move it with check.", y: "d3h7",
       t2: "Bxh7+! The king has to deal with the check, and your queen takes the queen on d8." },
@@ -4582,7 +4582,7 @@ Object.assign(CC_LES_STEPS, {
   backrank: [
     { f: "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The king is tucked behind three pawns that never moved. That looks safe, until a rook arrives.", h: "f7 g7 h7", m: "e1e8",
       t2: "Re8 is mate. The rook covers the back rank, and the king's own pawns block every other square. This is the back-rank mate, and it ends thousands of games." },
-    { f: "6k1/5pp1/7p/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The cure is an escape square, often called luft. With the pawn on h6, the king has h7.", h: "h7", m: "e1e8 g8h7",
+    { f: "6k1/5pp1/7p/8/8/8/5PPP/4R1K1 w - - 0 1", t: "The cure is an escape square for the king, often called luft. With the pawn on h6, the king has h7.", h: "h7", m: "e1e8 g8h7",
       t2: "Now Re8+ is only a check and the king walks to h7. Make luft before your back rank becomes a problem." },
     { f: "r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1", t: "Your turn. Black's rook is the only guard of the back rank. Break through.", y: "e2e8 a8e8 e1e8",
       t2: "Re8+ forced Rxe8, and your second rook took back with mate. Two attackers beat one defender." },
@@ -4622,7 +4622,7 @@ Object.assign(CC_LES_STEPS, {
       t2: "Qxc6+ forced bxc6, and then Ba6 was Boden's mate." },
   ],
   bishops: [
-    { f: "7k/7p/8/8/2B5/8/8/2B3K1 w - - 0 1", t: "Two bishops side by side on the diagonals sweep the king off the board. One covers g8 already.", a: "c4g8", m: "c1b2",
+    { f: "7k/7p/8/8/2B5/8/8/2B3K1 w - - 0 1", t: "Two bishops on neighboring diagonals can trap a king. One covers g8 already.", a: "c4g8", m: "c1b2",
       t2: "Bb2 is mate. One bishop checks on the long diagonal, the other covers g8, and the king's own pawn blocks h7." },
     { f: "k7/p7/8/8/5B2/8/8/5BK1 w - - 0 1", t: "Your turn. One bishop covers b8. Bring the other one to the long diagonal.", y: "f1g2",
       t2: "Bg2 is mate." },
@@ -4645,7 +4645,7 @@ Object.assign(CC_LES_STEPS, {
     { f: "8/8/7k/R7/8/8/8/1R4K1 w - - 0 1", t: "Long mates are built from forcing moves. Watch the rooks climb.", m: "b1b6 h6g7 a5a7 g7f8 b6b8",
       t2: "Each time, one rook checked and the other stopped the king from coming forward. The third check, Rb8, was mate." },
     { f: "r5k1/5ppp/8/8/8/1Q6/6PP/5RK1 w - - 0 1", t: "Your turn. Mate in three. Look at checks first, then captures, then threats. Forcing moves leave few replies, so you can see far ahead.", y: "b3f7 g8h8 f7f8 a8f8 f1f8",
-      t2: "Qxf7+ sent the king to the corner. Qf8+ gave up the queen to drag the rook over, and Rxf8 was mate. In the Try and Test, every puzzle is a forced mate in three." },
+      t2: "Qxf7+ sent the king to the corner. Qf8+ gave up the queen to drag the rook over, and Rxf8 was mate. Every puzzle in Try and Test is a forced mate in three." },
   ],
 });
 Object.assign(CC_LES_STEPS, {
@@ -4659,7 +4659,7 @@ Object.assign(CC_LES_STEPS, {
   ],
   opposition: [
     { f: "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1", t: "Kings can never stand next to each other. When they face each other with one square between, the side to move must give way. Here Black is to move.", m: "e8f8 e6d7 f8f7 e5e6",
-      t2: "Black had to step aside, White's king took d7, and the pawn walks in. Making your opponent move in that face-off is called having the opposition." },
+      t2: "Black had to step aside, White's king took d7, and the pawn walks in. When your opponent has to move in that face-off, you have the opposition." },
     { f: "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1", t: "Now the kings are one row further back, and White is to move. White has to give way, so the black king holds the draw. With Black to move, White would win.", h: "e7 e5" },
     { f: "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1", t: "Your turn. The kings face off and it's your move, but you have a spare pawn move. Use it.", y: "e2e3",
       t2: "Now it's Black who has to move, and the black king must give way." },
@@ -4693,7 +4693,7 @@ Object.assign(CC_LES_STEPS, {
   minor: [
     { f: "8/8/3k4/6b1/8/2N5/4P3/6K1 w - - 0 1", t: "Knights shine in close fights because they fork. Your turn: find the fork.", y: "c3e4",
       t2: "The knight checks the king and attacks the bishop at the same time." },
-    { f: "4k3/8/8/2p1p3/2P1P3/8/3B4/4K3 w - - 0 1", t: "A bishop is 'bad' when its own pawns sit on its color. This bishop moves on dark squares and the white pawns are on light ones, so it's a good bishop.", h: "c5 e5",
+    { f: "4k3/8/8/2p1p3/2P1P3/8/3B4/4K3 w - - 0 1", t: "A bishop is called bad when its own pawns sit on its color. This bishop moves on dark squares and the white pawns are on light ones, so it's a good bishop.", h: "c5 e5",
       t2: "Put your pawns on the opposite color to your bishop, and it can attack the enemy pawns." },
   ],
   kingattack: [
@@ -5120,7 +5120,7 @@ Object.assign(CC_LES_STEPS, {
   isolani: [
     { f: "r1bq1rk1/1p2bppp/p1n1pn2/8/3P4/2NBBN2/PP3PPP/R2QR1K1 w - - 0 1", t: "White has a pawn on d4 and no pawn on the c-file or the e-file. A lone center pawn like this can be a strength. It guards c5 and e5, two fine squares for a knight.", a: "d4c5 d4e5", m: "f3e5",
       t2: "With many pieces on the board, White has space and open lines. The side with the lone pawn should attack." },
-    { f: "r2q1rk1/pp2bppp/1n2pn2/8/3P4/2N2N2/PP2QPPP/R1B2RK1 b - - 0 1", t: "The other side wants to stop that pawn. The square right in front of it is perfect for a knight, because no white pawn can chase it away.", h: "d5", m: "b6d5",
+    { f: "r2q1rk1/pp2bppp/1n2pn2/8/3P4/2N2N2/PP2QPPP/R1B2RK1 b - - 0 1", t: "Black wants to stop that pawn. The square right in front of it is perfect for a knight, because no white pawn can chase it away.", h: "d5", m: "b6d5",
       t2: "The pawn is blocked. Now Black would like to trade pieces, because then the lone pawn gets harder to guard." },
     { f: "3r2k1/pp1q1pp1/4p2p/3r4/3P4/P2Q4/1P1R1PPP/3R2K1 b - - 0 1", t: "Many pieces are gone, and the lone pawn is stuck. Black hits it once more, with a pawn.", a: "e6e5", m: "e6e5 d3f3 d5d4",
       t2: "The pawn couldn't take on e5, because White's queen stood behind it on the d-file. So Black won it. Block it, trade pieces, then win it." },
@@ -5263,14 +5263,14 @@ Object.assign(CC_LES_STEPS, {
     { f: "R7/8/8/8/5p2/4k3/8/K7 w - - 0 1", t: "Your turn. Your king is too far away this time, so your rook must get behind the pawn. A check first saves you a move.", h: "f4", y: "a8e8 e3d3 e8f8", t2: "The check pushed Black's king away from its pawn. Now your rook is behind it, and the pawn can't be saved." },
   ],
   activeking: [
-    { f: "6k1/pp3ppp/4n3/8/8/4N3/PP3PPP/6K1 w - - 0 1", t: "Early in the game your king hides. Once the queens and most pieces are gone, there's little left to give mate, so bring it out.", m: "g1f1 g8f8 f1e2 f8e7 e2d3 e7d6", t2: "Both kings walked straight to the center. From there a king can guard its own pawns and attack the other side's." },
+    { f: "6k1/pp3ppp/4n3/8/8/4N3/PP3PPP/6K1 w - - 0 1", t: "Early in the game your king hides. Once the queens and most pieces are gone, there's little left that can mate it, so bring it out.", m: "g1f1 g8f8 f1e2 f8e7 e2d3 e7d6", t2: "Both kings walked straight to the center. From there a king can guard its own pawns and attack the other side's." },
     { f: "6k1/1p3ppp/p1p5/P7/3K4/8/5PPP/6N1 w - - 0 1", t: "A king is great at eating pawns. Black's king is still at home, so White's walks right in.", a: "d4c5 c5b6 b6b7", m: "d4c5 g8f8 c5b6 f8e7 b6b7 c6c5 b7a6", t2: "It took two pawns, and Black's king came too late. Now no black pawn can stop White's a-pawn." },
     { f: "n7/8/1K6/2P5/8/8/5k2/8 w - - 0 1", t: "Your turn. Black has only a knight left, and it's in the corner. Use your king to trap it.", h: "a8", y: "b6b7", t2: "Kb7. The knight can only go to c7 or b6, and you can take it on either one. With it gone, your pawn runs home." },
   ],
   zugzwang: [
     { f: "8/8/8/2Kp4/3Pk3/8/8/8 b - - 0 1", t: "You can't skip a move in chess. Black's king guards the pawn on d5 and would love to stay, but it's Black's move.", a: "e4d5", m: "e4e3 c5d5", t2: "The king had to leave, so the pawn fell. That's zugzwang, a German word for being forced to move when every move hurts." },
     { f: "8/3k4/3Pp3/2K1B2n/8/8/8/8 b - - 0 1", t: "It happens to pieces too. The bishop covers every square the knight could go to, and Black's king has to watch the pawn.", h: "f4 g3 f6 g7", m: "d7d8 c5c6 d8e8 d6d7 e8e7 c6c7", t2: "Black's king had to give way, and now the pawn becomes a queen. Moving the knight would only have lost it." },
-    { f: "8/8/3k4/p3pK2/4P3/8/P7/8 w - - 0 1", t: "Your turn. Black's king has to guard e5, but Black still has a spare move with the a-pawn. Take it away.", h: "a5 e5", y: "a2a4", t2: "a4 blocks the pawn for good. Now Black has only king moves, and every one of them gives up e5." },
+    { f: "8/8/3k4/p3pK2/4P3/8/P7/8 w - - 0 1", t: "Your turn. Black's king has to guard e5, but Black still has a spare move with the a-pawn. Take that spare move away.", h: "a5 e5", y: "a2a4", t2: "a4 blocks the pawn for good. Now Black has only king moves, and every one of them gives up e5." },
   ],
   breakthrough: [
     { f: "6k1/1p6/1P6/P7/8/8/8/6K1 w - - 0 1", t: "One black pawn holds back two white ones. White gives one away to clear the road for the other.", a: "a5a6", m: "a5a6 b7a6 b6b7", t2: "The black pawn had to leave the b-file, and nothing can stop the b-pawn now. That's a breakthrough." },
@@ -5524,9 +5524,9 @@ Object.assign(CC_LES_OPEN, {
       ["Nc6", "Black defends e5 and develops at the same time."],
       ["Bc4", "The Italian bishop. It aims at f7, the weakest square in Black's camp, guarded only by the king."],
       ["Bc5", "Black mirrors you and aims at f2."],
-      ["c3", "Prepares d4 to build a big pawn center, and gives the bishop a home on c2 later."],
+      ["c3", "This gets ready for d4 and a big center, and gives the bishop a home on c2 later."],
       ["Nf6", "Black develops and hits your e4 pawn."],
-      ["d3", "The calm way: protect e4 and keep the tension. Slow and solid, like most top players today."],
+      ["d3", "The calm way. Protect e4 and build up slowly, as many top players do."],
       ["d6", "Black supports e5 and opens the light bishop."],
       ["O-O", "King to safety before anything happens in the center."],
       ["O-O", "Next you'll often play Re1, Nbd2 and slowly push in the center."],
@@ -5565,7 +5565,7 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "Center pawn."], ["e5", "Black answers in the center."],
       ["Nf3", "Attack e5."], ["Nc6", "The knight defends it."],
       ["Bb5", "The Spanish bishop. It attacks the defender of e5, so the pressure on Black's center lasts all game."],
-      ["a6", "Black asks the bishop what it wants."],
+      ["a6", "Black makes your bishop choose: trade or step back."],
       ["Ba4", "Keep the pressure on the knight. Taking on c6 now wins nothing, because Nxe5 can be met by Qd4."],
       ["Nf6", "Black develops and hits e4."],
       ["O-O", "If Nxe4, Re1 gets the pawn back."],
@@ -5574,7 +5574,7 @@ Object.assign(CC_LES_OPEN, {
       ["b5", "Black drives the bishop away for good."],
       ["Bb3", "The bishop lands on the a2-g8 diagonal, still aiming at f7."],
       ["d6", "Black secures e5."],
-      ["c3", "Prepares d4 and gives the bishop a home on c2 later."],
+      ["c3", "This gets ready for d4, and gives the bishop a home on c2 later."],
       ["O-O", ""],
       ["h3", "A useful small move: no Bg4 pinning your knight. Next comes d4."],
     ] },
@@ -5601,7 +5601,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "Attack e5."], ["Nc6", "Black guards it."],
       ["d4", "The Scotch. Break open the center right away."],
       ["exd4", "Black takes. It's the best reply."],
-      ["Nxd4", "Take back with the knight. You now have a pawn on e4 against none on Black's side of the center."],
+      ["Nxd4", "Take back with the knight. Your pawn on e4 gives you more room."],
       ["Bc5", "Black attacks your knight and develops."],
       ["Be3", "Defend the knight and develop."],
       ["Qf6", "Black adds pressure on d4 and eyes f2."],
@@ -5782,23 +5782,23 @@ Object.assign(CC_LES_OPEN, {
     { n: "Open Sicilian", m: [
       ["e4", "White takes the center."],
       ["c5", "The Sicilian. You fight for d4 from the side and keep the game unbalanced. It's a favorite of strong players."],
-      ["Nf3", "White develops and prepares d4."],
+      ["Nf3", "That prepares d4."],
       ["d6", "Guard e5 and open your light bishop."],
       ["d4", "White opens the center."],
       ["cxd4", "Trade your side pawn for White's center pawn. That's the Sicilian deal."],
       ["Nxd4", "White takes back."],
-      ["Nf6", "Develop with a hit on e4."],
+      ["Nf6", "Go after e4 with your knight."],
       ["Nc3", "White defends."],
       ["a6", "The Najdorf. Keep White's pieces off b5 and get ready for e5 or b5."],
       ["Be3", "White develops."],
       ["e5", "Kick the knight and grab central space."],
       ["Nb3", "The knight retreats."],
-      ["Be6", "Develop and control d5, the key square in this structure."],
+      ["Be6", "Control d5, the key square here."],
     ] },
     { n: "Against 2.c3", m: [
       ["e4", "White takes the center."], ["c5", "The Sicilian."],
       ["c3", "The Alapin. White wants to build a big center with d4."],
-      ["Nf6", "Hit e4 right away."],
+      ["Nf6", "Go straight after the e4 pawn."],
       ["e5", "White chases your knight."],
       ["Nd5", "The knight finds a great central square."],
       ["d4", "White pushes on."],
@@ -5811,9 +5811,9 @@ Object.assign(CC_LES_OPEN, {
     { n: "Against an early Bc4", m: [
       ["e4", "White takes the center."], ["c5", "The Sicilian."],
       ["Bc4", "White aims at f7."], ["e6", "Shut the bishop's line to f7 and get ready for d5."],
-      ["Nc3", "White develops and guards d5."], ["Nc6", "Develop."],
+      ["Nc3", "That guards d5."], ["Nc6", "Develop."],
       ["Nf3", "White develops."], ["Nf6", "Develop. Now you're ready to push d5."],
-      ["d3", "White guards e4."], ["d5", "Hit the bishop and e4 together."],
+      ["d3", "That guards e4."], ["d5", "Hit the bishop and e4 together."],
       ["exd5", "White takes."], ["exd5", "Take back. The bishop has to move again."],
       ["Bb3", "The bishop steps back."],
       ["Be7", "Develop and get ready to castle. You have more space in the center."],
@@ -5830,7 +5830,7 @@ Object.assign(CC_LES_OPEN, {
       ["e5", "White pushes past and kicks the knight."],
       ["Nfd7", "Retreat, and get ready to hit White's chain with c5."],
       ["f4", "White supports e5 with another pawn."],
-      ["c5", "Hit d4, the base of White's chain."],
+      ["c5", "Strike at d4, the base of White's chain."],
       ["Nf3", "White defends d4."],
       ["Nc6", "Add pressure on d4."],
       ["Be3", "White defends again."],
@@ -5842,9 +5842,9 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["e6", "The French."],
       ["d4", "White takes more center."], ["d5", "Challenge e4."],
       ["e5", "The Advance. White grabs space."],
-      ["c5", "Hit the base of White's chain right away."],
+      ["c5", "Strike the base of White's chain at once."],
       ["c3", "White props up d4."],
-      ["Nc6", "Pressure d4."],
+      ["Nc6", "Keep the pressure on d4."],
       ["Nf3", "White defends it."],
       ["Qb6", "A third attacker on d4, and the queen also eyes b2."],
       ["a3", "White prepares b4 to gain space."],
@@ -5870,15 +5870,15 @@ Object.assign(CC_LES_OPEN, {
       ["Nc3", "White defends e4."],
       ["dxe4", "Take."],
       ["Nxe4", "White takes back."],
-      ["Bf5", "Develop the bishop outside your pawn chain and hit the knight."],
+      ["Bf5", "Get your bishop out before your pawns shut it in, and attack the knight."],
       ["Ng3", "The knight hits the bishop back."],
       ["Bg6", "Keep the bishop on its good diagonal."],
       ["h4", "White threatens h5 to trap the bishop."],
-      ["h6", "Make room: if h5, the bishop goes to h7."],
+      ["h6", "Make room: if the pawn comes to h5, your bishop has h7."],
       ["Nf3", "White develops."],
       ["Nd7", "Develop, and stop Ne5."],
       ["h5", "White gains space."],
-      ["Bh7", "Safe on h7. Your position is solid, with no weaknesses."],
+      ["Bh7", "Your bishop is safe here, and your position has no weaknesses."],
     ] },
     { n: "Advance Variation", m: [
       ["e4", "White takes the center."], ["c6", "The Caro-Kann."],
@@ -5888,7 +5888,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."],
       ["e6", "Now open the dark bishop."],
       ["Be2", "White develops."],
-      ["c5", "Hit d4, the base of White's chain."],
+      ["c5", "Now attack d4, the base of White's chain."],
       ["O-O", ""],
       ["Nc6", "Pressure on d4. Next, bring out your kingside pieces and castle."],
     ] },
@@ -5897,8 +5897,8 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White takes more center."], ["d5", "Challenge e4."],
       ["exd5", "The Exchange. White trades pawns right away."],
       ["cxd5", "Take back. You keep a pawn in the center."],
-      ["Bd3", "White develops and stops your bishop from going to f5."], ["Nc6", "Develop and hit d4."],
-      ["c3", "White guards d4."], ["Nf6", "Develop."],
+      ["Bd3", "That stops your bishop from going to f5."], ["Nc6", "Bring the knight out against d4."],
+      ["c3", "That guards d4."], ["Nf6", "Develop."],
       ["Bf4", "White develops."], ["Bg4", "Your bishop comes out before e6."],
       ["Qb3", "White hits b7."], ["Qd7", "Guard b7 with the queen."],
       ["Nd2", "White develops."], ["e6", "Solid. Next you play Bd6 and castle."],
@@ -5910,7 +5910,7 @@ Object.assign(CC_LES_OPEN, {
       ["d5", "The Scandinavian. Challenge e4 on move one."],
       ["exd5", "White takes."],
       ["Qxd5", "Take back with the queen."],
-      ["Nc3", "White develops with a hit on your queen."],
+      ["Nc3", "That attacks your queen."],
       ["Qa5", "Out of the way. Once White plays d4, your queen pins the knight."],
       ["d4", "White takes the center."],
       ["Nf6", "Develop."],
@@ -5930,7 +5930,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."],
       ["Bg4", "Pin the knight."],
       ["Be2", "White breaks the pin."],
-      ["e6", "Open your other bishop."],
+      ["e6", "Let your other bishop out."],
       ["O-O", ""],
       ["Nc6", "Develop. Your plan: Be7, castle, and pressure on d4."],
     ] },
@@ -5944,7 +5944,7 @@ Object.assign(CC_LES_OPEN, {
       ["Ng5", "White doubles up on f7."],
       ["d5", "Block the bishop's line. This is the only good defense."],
       ["exd5", "White takes."],
-      ["Na5", "Hit the bishop. Never Nxd5 here: Nxf7 starts the Fried Liver attack on your king."],
+      ["Na5", "Go after the bishop. Never take on d5 here: then the knight takes f7 and the Fried Liver attack begins."],
       ["Bb5+", "White saves the bishop with a check."],
       ["c6", "Block and give up a pawn for fast development."],
       ["dxc6", "White takes."],
@@ -6142,9 +6142,9 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."],
       ["d6", "The Pirc. Let White build a center, then hit it later."],
       ["d4", "White takes more of the center."],
-      ["Nf6", "Develop and hit e4."],
-      ["Nc3", "White guards e4."],
-      ["g6", "Bishop to g7 next."],
+      ["Nf6", "Bring the knight out against e4."],
+      ["Nc3", "That guards e4."],
+      ["g6", "Get g7 ready for your bishop."],
       ["Nf3", "White develops."],
       ["Bg7", "Your bishop aims at the center from far away."],
       ["Be2", "White develops."],
@@ -6188,7 +6188,7 @@ Object.assign(CC_LES_OPEN, {
       ["d6", "Hold e5."],
       ["Nc3", "White develops."],
       ["Nc6", "Pile up on d4."],
-      ["Be3", "White guards d4."],
+      ["Be3", "That supports d4."],
       ["e5", "Hit the center."],
       ["d5", "White pushes past and kicks your knight."],
       ["Nce7", "The knight steps back. Next you push f5 and hit White's center."],
@@ -6201,13 +6201,13 @@ Object.assign(CC_LES_OPEN, {
       ["e5", "White chases the knight."],
       ["Nd5", "The knight finds a central square."],
       ["d4", "White builds a center."],
-      ["d6", "Hit the e5 pawn right away."],
+      ["d6", "Challenge the e5 pawn at once."],
       ["Nf3", "White guards e5."],
       ["Bg4", "Pin the knight that guards e5."],
       ["Be2", "White breaks the pin."],
       ["e6", "Open your other bishop and guard d5."],
       ["O-O", ""],
-      ["Be7", "Develop and get ready to castle."],
+      ["Be7", "Bring the bishop out, then you can castle."],
       ["c4", "White kicks the knight."],
       ["Nb6", "The knight steps back and still eyes c4."],
     ] },
@@ -6217,13 +6217,13 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "White chases it again."],
       ["Nb6", "Step back."],
       ["d4", "White has a big pawn center."],
-      ["d6", "Hit it."],
+      ["d6", "Now challenge that center."],
       ["exd6", "White trades."],
       ["exd6", "Take back. Your pieces get open lines."],
       ["Nc3", "White develops."],
       ["Be7", "Develop."],
       ["Bd3", "White develops."],
-      ["Nc6", "Pressure on d4."],
+      ["Nc6", "Put pressure on d4."],
     ] },
   ] },
   petroff: { side: "b", tags: ["Russian_Game", "Petrovs_Defense"], lines: [
@@ -6237,10 +6237,10 @@ Object.assign(CC_LES_OPEN, {
       ["Nxe4", "Now take the pawn back. Material is level."],
       ["d4", "White takes the center."],
       ["d5", "Hold your knight on e4."],
-      ["Bd3", "White develops and hits the knight."],
+      ["Bd3", "That attacks the knight."],
       ["Nc6", "Develop."],
       ["O-O", ""],
-      ["Be7", "Develop and get ready to castle. Very solid."],
+      ["Be7", "A very solid way to get ready to castle."],
     ] },
     { n: "Against 3.d4", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
@@ -6254,7 +6254,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nxd7", "White trades."],
       ["Bxd7", "Take back. The game is level."],
       ["O-O", ""],
-      ["Bd6", "Develop and get ready to castle."],
+      ["Bd6", "Bring the bishop out, then you can castle."],
     ] },
   ] },
   philidor: { side: "b", tags: ["Philidor_Defense"], lines: [
@@ -6265,8 +6265,8 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White hits e5 again."],
       ["exd4", "Trade it off."],
       ["Nxd4", "White takes back."],
-      ["Nf6", "Develop with a hit on e4."],
-      ["Nc3", "White guards e4."],
+      ["Nf6", "Go after e4 with your knight."],
+      ["Nc3", "This looks after e4."],
       ["Be7", "Develop."],
       ["Be2", "White develops."],
       ["O-O", ""],
@@ -6277,11 +6277,11 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["Nf3", "White hits e5."], ["d6", "The Philidor."],
       ["d4", "White hits e5 again."],
-      ["Nf6", "Develop and hit e4."],
-      ["Nc3", "White guards e4."],
+      ["Nf6", "Bring the knight out against e4."],
+      ["Nc3", "Now e4 is protected."],
       ["Nbd7", "Guard e5 with the knight too. You keep your pawn there."],
       ["Bc4", "White aims at f7."],
-      ["Be7", "Develop and get ready to castle."],
+      ["Be7", "Get one more piece out, so your king can castle."],
       ["O-O", ""],
       ["O-O", "Your f7 pawn is safe now."],
     ] },
@@ -6289,13 +6289,13 @@ Object.assign(CC_LES_OPEN, {
   berlin: { side: "b", tags: ["Ruy_Lopez_Berlin_Defense"], lines: [
     { n: "Berlin Wall", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
-      ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
+      ["Nf3", "White hits e5."], ["Nc6", "Protect the pawn."],
       ["Bb5", "The Ruy Lopez. White hits your knight."],
       ["Nf6", "The Berlin. Hit e4 back."],
       ["O-O", "White lets e4 go for now."],
       ["Nxe4", "Take the pawn."],
       ["d4", "White opens the center."],
-      ["Nd6", "Hit the bishop."],
+      ["Nd6", "Chase the bishop."],
       ["Bxc6", "White trades."],
       ["dxc6", "Take back and open the d-file for your queen."],
       ["dxe5", "White kicks your knight."],
@@ -6320,7 +6320,7 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["c5", "The Sicilian."],
       ["Nf3", "White develops."], ["d6", "Guard e5."],
       ["d4", "White opens the center."], ["cxd4", "Trade."],
-      ["Nxd4", "White takes back."], ["Nf6", "Hit e4."],
+      ["Nxd4", "White takes back."], ["Nf6", "The knight takes aim at e4."],
       ["Nc3", "White guards it."],
       ["g6", "The Dragon. Your bishop on g7 will breathe fire down the long diagonal."],
       ["Be3", "White develops."],
@@ -6328,7 +6328,7 @@ Object.assign(CC_LES_OPEN, {
       ["f3", "White stops Ng4 and gets ready to attack with g4 and h4."],
       ["O-O", "A race begins: White attacks your king, you attack theirs."],
       ["Qd2", "White lines up the queen and bishop."],
-      ["Nc6", "Develop and hit d4."],
+      ["Nc6", "Bring the knight out against d4."],
       ["Bc4", "White aims at f7."],
       ["Bd7", "Develop. Your rook comes to c8 to attack down the c-file."],
     ] },
@@ -6343,7 +6343,7 @@ Object.assign(CC_LES_OPEN, {
       ["O-O", ""],
       ["O-O", ""],
       ["Be3", "White develops."],
-      ["Nc6", "Develop and hit d4."],
+      ["Nc6", "Bring the knight out against d4."],
       ["Nb3", "The knight steps back."],
       ["Be6", "Develop. Next, push your a-pawn to chase the knight."],
     ] },
@@ -6351,7 +6351,7 @@ Object.assign(CC_LES_OPEN, {
   vsscotch: { side: "b", tags: ["Scotch_Game"], lines: [
     { n: "Classical", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
-      ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
+      ["Nf3", "White hits e5."], ["Nc6", "Defend e5."],
       ["d4", "The Scotch. White opens the center right away."],
       ["exd4", "Take it."],
       ["Nxd4", "White takes back."],
@@ -6359,7 +6359,7 @@ Object.assign(CC_LES_OPEN, {
       ["Be3", "White guards the knight."],
       ["Qf6", "Pile up on d4 again."],
       ["c3", "White guards d4 once more."],
-      ["Nge7", "Develop. Your queen is on f6, so the knight goes to e7."],
+      ["Nge7", "Your queen is on f6, so the knight goes to e7."],
       ["Bc4", "White develops."],
       ["O-O", "Next d6 or Ne5."],
     ] },
@@ -6368,7 +6368,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
       ["d4", "The Scotch."], ["exd4", "Take it."],
       ["Nxd4", "White takes back."],
-      ["Nf6", "Hit e4."],
+      ["Nf6", "Now attack e4."],
       ["Nxc6", "White trades."],
       ["bxc6", "Take back toward the center."],
       ["e5", "White kicks your knight."],
@@ -6380,7 +6380,7 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
       ["d4", "The Scotch."], ["exd4", "Take it."],
-      ["Bc4", "The Scotch Gambit. White leaves the pawn and aims at f7."], ["Nf6", "Develop and hit e4."],
+      ["Bc4", "The Scotch Gambit. White leaves the pawn and aims at f7."], ["Nf6", "Bring a knight out to attack e4."],
       ["e5", "White kicks your knight."],
       ["d5", "Hit the bishop instead of moving the knight. Remember this one."],
       ["Bb5", "The bishop steps away and pins your knight."],
@@ -6398,14 +6398,14 @@ Object.assign(CC_LES_OPEN, {
       ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit. White offers a pawn."],
       ["e6", "Declined. Your d5 pawn stays strong with e6 behind it."],
-      ["Nc3", "White adds pressure on d5."],
+      ["Nc3", "That attacks d5 too."],
       ["Nf6", "Defend d5 again."],
       ["Bg5", "White pins your knight."],
       ["Be7", "Break the pin."],
       ["e3", "White opens the bishop."],
       ["O-O", ""],
       ["Nf3", "White develops."],
-      ["h6", "Ask the bishop to decide."],
+      ["h6", "Make the bishop decide."],
       ["Bh4", "The bishop steps back and keeps looking at your knight."],
       ["b6", "Plan Bb7 to free your light bishop, the one piece that's hard to develop in this opening."],
     ] },
@@ -6430,12 +6430,12 @@ Object.assign(CC_LES_OPEN, {
       ["c6", "The Slav. Defend d5 and keep the light bishop free."],
       ["Nf3", "White develops."],
       ["Nf6", "Develop."],
-      ["Nc3", "White adds pressure on d5."],
+      ["Nc3", "Now d5 is under more pressure."],
       ["dxc4", "Now take the pawn. White has to spend time getting it back."],
       ["a4", "White stops b5, which would hold on to the pawn."],
-      ["Bf5", "Develop the bishop outside the pawn chain."],
+      ["Bf5", "Get your bishop out before your pawns shut it in."],
       ["e3", "White opens the bishop to take on c4."],
-      ["e6", "Open your other bishop."],
+      ["e6", "Free your other bishop."],
       ["Bxc4", "White gets the pawn back."],
       ["Bb4", "Develop with a pin. Next you castle with a comfortable game."],
     ] },
@@ -6457,7 +6457,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."], ["Nf6", "Develop."],
       ["e3", "White guards c4, but shuts in its own dark bishop."],
       ["Bf5", "Your light bishop gets out before e6."], ["Nc3", "White develops."],
-      ["e6", "Open your other bishop."], ["Nh4", "White goes after your bishop."],
+      ["e6", "Make way for your other bishop."], ["Nh4", "White goes after your bishop."],
       ["Bg6", "Step back and let White take."], ["Nxg6", "White takes the bishop."],
       ["hxg6", "Take back toward the center. Your rook now looks down the h-file."],
     ] },
@@ -6465,7 +6465,7 @@ Object.assign(CC_LES_OPEN, {
   kingsindian: { side: "b", tags: ["Kings_Indian_Defense"], lines: [
     { n: "Classical", m: [
       ["d4", "White takes the center."],
-      ["Nf6", "Develop and watch e4."],
+      ["Nf6", "Your knight watches e4."],
       ["c4", "White takes more space."],
       ["g6", "The King's Indian. Your bishop goes to g7 first, then you strike the center."],
       ["Nc3", "White develops."],
@@ -6477,9 +6477,9 @@ Object.assign(CC_LES_OPEN, {
       ["Be2", "White develops."],
       ["e5", "Now strike the center."],
       ["O-O", ""],
-      ["Nc6", "Pressure d4."],
+      ["Nc6", "Keep the pressure on d4."],
       ["d5", "White closes the center."],
-      ["Ne7", "Reroute the knight. Next, move your f6 knight out of the way and push f5 to attack White's king."],
+      ["Ne7", "Give the c6 knight a new route. Next, move your f6 knight and push f5 to attack White's king."],
     ] },
     { n: "Against g3", m: [
       ["d4", "White takes the center."], ["Nf6", "Develop."],
@@ -6519,7 +6519,7 @@ Object.assign(CC_LES_OPEN, {
       ["a3", "White asks your bishop to trade or step back."],
       ["Bxc3+", "Take. You give up a bishop for a knight but gain time."],
       ["Qxc3", "White takes back."],
-      ["b6", "Get ready for Bb7, to control e4."],
+      ["b6", "Make room for Bb7, to control e4."],
       ["Nf3", "White develops."],
       ["Bb7", "Your bishop watches e4. Easy development and a solid game."],
     ] },
@@ -6528,9 +6528,9 @@ Object.assign(CC_LES_OPEN, {
     { n: "Hit b2 with Qb6", m: [
       ["d4", "White takes the center."], ["d5", "Answer."],
       ["Bf4", "The London."],
-      ["c5", "Hit the center right away, before White's setup is done."],
+      ["c5", "Challenge the center before White's setup is done."],
       ["e3", "White starts a pyramid: pawns on c3, d4 and e3."],
-      ["Nc6", "Pressure d4."],
+      ["Nc6", "Keep the pressure on d4."],
       ["c3", "White props up d4."],
       ["Qb6", "The London's weak spot: the bishop left b2 alone."],
       ["Qb3", "White offers a queen trade."],
@@ -6546,7 +6546,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nc6", "Pressure d4."],
       ["Nf3", "White develops."],
       ["Bg4", "Pin the knight before e6 closes your bishop in."],
-      ["c3", "White guards d4."],
+      ["c3", "Now d4 has support."],
       ["e6", "Open the dark bishop."],
       ["Nbd2", "White develops."],
       ["Bd6", "Offer to trade off the London bishop. Without it, White's setup loses its bite."],
@@ -6556,18 +6556,18 @@ Object.assign(CC_LES_OPEN, {
 Object.assign(CC_LES_OPEN, {
   grunfeld: { side: "b", tags: ["Grunfeld_Defense"], lines: [
     { n: "Exchange line", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
-      ["c4", "White grabs space."], ["g6", "Bishop to g7 next."],
+      ["d4", "White takes the center."], ["Nf6", "First, keep an eye on e4."],
+      ["c4", "White grabs space."], ["g6", "Make a home for your bishop on g7."],
       ["Nc3", "White wants e4."],
       ["d5", "The Grunfeld. Hit the center right now."],
       ["cxd5", "White trades."],
       ["Nxd5", "Take back."],
-      ["e4", "White chases your knight and builds a big center."],
+      ["e4", "Your knight is chased, and White gets a big center."],
       ["Nxc3", "Trade knights."],
       ["bxc3", "White takes back. The center is big, but it's a target."],
       ["Bg7", "Your bishop aims straight at c3 and d4."],
-      ["Nf3", "White guards d4."],
-      ["c5", "Hit d4 again."],
+      ["Nf3", "That guards d4."],
+      ["c5", "Strike at d4 again."],
       ["Be2", "White develops."],
       ["O-O", "Next Nc6 and Bg4 pile up on d4."],
     ] },
@@ -6587,10 +6587,10 @@ Object.assign(CC_LES_OPEN, {
     { n: "Classical", m: [
       ["d4", "White takes the center."],
       ["f5", "The Dutch. Stop e4 with a pawn and get ready to attack on the kingside."],
-      ["g3", "Bishop to g2 next."],
-      ["Nf6", "Develop and hold e4."],
+      ["g3", "A home for the bishop on g2."],
+      ["Nf6", "The knight holds e4."],
       ["Bg2", "White's bishop on the long diagonal."],
-      ["e6", "Open your dark bishop."],
+      ["e6", "Make way for the dark bishop."],
       ["Nf3", "White develops."],
       ["Be7", "Develop."],
       ["O-O", ""],
@@ -6602,10 +6602,10 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White takes the center."], ["f5", "The Dutch."],
       ["c4", "White grabs space."],
       ["Nf6", "Develop."],
-      ["g3", "Bishop to g2 next."],
-      ["e6", "Open your bishop."],
+      ["g3", "Their bishop is going to g2."],
+      ["e6", "Make way for your bishop."],
       ["Bg2", "The long diagonal."],
-      ["d5", "The Stonewall. Pawns on c6, d5, e6, f5 make a wall. e4 is yours."],
+      ["d5", "The Stonewall. With c6 next, your pawns make a wall, and e4 is yours."],
       ["Nf3", "White develops."],
       ["c6", "Finish the wall."],
       ["O-O", ""],
@@ -6614,11 +6614,11 @@ Object.assign(CC_LES_OPEN, {
   ] },
   benoni: { side: "b", tags: ["Benoni_Defense"], lines: [
     { n: "Modern Benoni", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
+      ["d4", "White takes the center."], ["Nf6", "Cover e4."],
       ["c4", "White grabs space."],
       ["c5", "The Benoni. Hit d4 from the side."],
       ["d5", "White pushes past."],
-      ["e6", "Hit the d5 pawn."],
+      ["e6", "Now challenge the d5 pawn."],
       ["Nc3", "White guards d5."],
       ["exd5", "Trade."],
       ["cxd5", "White takes back. Now White has an extra pawn in the center, and you have one on the queenside."],
@@ -6645,7 +6645,7 @@ Object.assign(CC_LES_OPEN, {
   ] },
   benko: { side: "b", tags: ["Benko_Gambit", "Benko_Gambit_Accepted", "Benko_Gambit_Declined"], lines: [
     { n: "Accepted", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
+      ["d4", "White takes the center."], ["Nf6", "First, keep an eye on e4."],
       ["c4", "White grabs space."], ["c5", "Hit d4."],
       ["d5", "White pushes past."],
       ["b5", "The Benko Gambit. Give a pawn to open the a-file and the b-file for your rooks."],
@@ -6657,7 +6657,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bxa6", "Take back. Your rooks will love the open files."],
       ["Nf3", "White develops."],
       ["d6", "Hold the center."],
-      ["g3", "White will put the bishop on g2."],
+      ["g3", "Their bishop is headed for g2."],
       ["Bg7", "Your bishop will press on White's queenside when the f6 knight moves. That's your pay for the pawn."],
     ] },
     { n: "White gives it back", m: [
@@ -6673,8 +6673,8 @@ Object.assign(CC_LES_OPEN, {
   ] },
   queensindian: { side: "b", tags: ["Queens_Indian_Defense"], lines: [
     { n: "Against g3", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
-      ["c4", "White grabs space."], ["e6", "Open your dark bishop."],
+      ["d4", "White takes the center."], ["Nf6", "Hold back e4."],
+      ["c4", "White grabs space."], ["e6", "Let your dark bishop out."],
       ["Nf3", "White develops."],
       ["b6", "The Queen's Indian. Your bishop goes to the long diagonal to control e4."],
       ["g3", "White's bishop will fight for the same diagonal."],
@@ -6710,7 +6710,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."],
       ["Nf6", "Develop."],
       ["e3", "White gets ready to take back on c4."],
-      ["e6", "Open your bishop."],
+      ["e6", "Let your bishop out."],
       ["Bxc4", "White wins the pawn back."],
       ["c5", "Hit d4. Now the center is level."],
       ["O-O", ""],
@@ -6736,7 +6736,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bxc4", "White wins the pawn back."], ["exd4", "Trade pawns."],
       ["exd4", "White takes back. No other white pawn can guard d4 now, so it's a target."],
       ["Nf6", "Develop."], ["Nf3", "White develops."],
-      ["Be7", "Get ready to castle."], ["O-O", ""],
+      ["Be7", "Clear the way to castle."], ["O-O", ""],
       ["O-O", "Next, Nbd7 and Nb6 hit the bishop."],
     ] },
   ] },
@@ -6747,8 +6747,8 @@ Object.assign(CC_LES_OPEN, {
       ["Nc3", "White develops."],
       ["Nf6", "Develop."],
       ["Nf3", "White hits e5."],
-      ["Nc6", "Guard it."],
-      ["g3", "Bishop to g2 next."],
+      ["Nc6", "The knight looks after e5."],
+      ["g3", "The bishop is headed for g2."],
       ["d5", "Grab the center while you can."],
       ["cxd5", "White trades."],
       ["Nxd5", "Take back."],
@@ -6759,7 +6759,7 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "The English."], ["e5", "Take the center."],
       ["Nc3", "White develops."], ["Nf6", "Develop."],
       ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
-      ["e3", "White opens the bishop."], ["Bb4", "Develop. You can trade this bishop for the c3 knight."],
+      ["e3", "White opens the bishop."], ["Bb4", "You can trade this bishop for the c3 knight."],
       ["Qc2", "White guards c3 so its pawns won't be doubled."], ["O-O", ""],
       ["a3", "White asks your bishop to trade or step back."], ["Bxc3", "Trade it for the knight."],
       ["Qxc3", "White takes back and hits e5 again."],
@@ -6783,7 +6783,7 @@ Object.assign(CC_LES_OPEN, {
     ] },
     { n: "Against g3", m: [
       ["Nf3", "The Reti."], ["d5", "Take the center."],
-      ["g3", "Bishop to g2 next."],
+      ["g3", "The bishop is headed for g2."],
       ["Nf6", "Develop."],
       ["Bg2", "The long diagonal."],
       ["c6", "Close the long diagonal and back up d5."],
@@ -6807,7 +6807,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bb3", "Step back. The bishop still presses on d5."], ["Bd6", "Black guards e5."],
       ["exd5", "Take, to open the e-file for your rook."], ["Nxd5", "Black takes back."], ["O-O", ""], ["O-O", ""],
       ["Re1", "The rook joins the attack on e5."], ["Bg4", "Black pins your f3 knight to the queen."],
-      ["h3", "Ask the bishop to choose. Next comes Nbd2, and you keep pressing on e5."],
+      ["h3", "Make the bishop choose: trade or step back. Next comes Nbd2, and you keep pressing on e5."],
     ] },
     { n: "Black plays Bc5", m: [
       ["e4", "Center pawn."], ["e5", "Black answers."], ["Bc4", "Aim at f7."], ["Bc5", "Black mirrors you and aims at f2."],
@@ -6876,9 +6876,9 @@ Object.assign(CC_LES_OPEN, {
       ["Nxe4", "Black takes a pawn."], ["d5", "Kick the knight that guards e5."], ["Ne7", "The knight steps back."],
       ["Nxe5", "Win the pawn back."], ["Ng6", "Black challenges your strong knight."],
       ["Qd4", "Guard your knight and attack the one on e4."], ["Qf6", "Black hits your knight again."],
-      ["Qxe4", "Take the knight. Black will take yours."], ["Qxe5", "A knight each, and now the queens meet."],
+      ["Qxe4", "Take the knight. Black will take yours."], ["Qxe5", "You've each lost a knight, and now the queens face each other."],
       ["Qxe5+", "Trade queens."],
-      ["Nxe5", "Material is even. Your d5 pawn gives you more space. Bring out your bishops, play Nd2 and castle long."],
+      ["Nxe5", "Both sides have the same pieces. Your d5 pawn gives you more space. Bring out your bishops, play Nd2 and castle long."],
     ] },
     { n: "Black takes on d4", m: [
       ["e4", "Take the center."], ["e5", "Black does the same."], ["Nf3", "Attack e5."], ["Nc6", "Black guards it."],
@@ -6886,7 +6886,7 @@ Object.assign(CC_LES_OPEN, {
       ["exd4", "Black takes the other pawn."], ["e5", "Push and attack the knight."],
       ["Nd5", "The knight finds a strong central square."], ["cxd4", "Take back. You have pawns on d4 and e5."],
       ["d6", "Black attacks the front pawn."], ["Bb5", "Pin the c6 knight to the king."],
-      ["a6", "Black asks the bishop what it wants."], ["Bxc6+", "Trade, to damage Black's pawns."],
+      ["a6", "Black makes your bishop choose: trade or step back."], ["Bxc6+", "Trade, to damage Black's pawns."],
       ["bxc6", "Black takes back."],
       ["O-O", "Your king is safe. Black's c-pawns are doubled, so aim at them down the c-file. In return Black has the two bishops."],
     ] },
@@ -6962,7 +6962,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nxd4", "Take back."], ["Nc6", "Black develops and hits your knight."],
       ["Nc3", "Develop. Your queen already guards d4."], ["Qc7", "Black watches e5."],
       ["Be3", "Develop and guard d4 again."], ["a6", "Black keeps your pieces off b5."],
-      ["Qd2", "Clear the back rank to castle long."], ["Nf6", "Black develops and hits your e4 pawn."],
+      ["Qd2", "Make room to castle long."], ["Nf6", "Black develops and hits your e4 pawn."],
       ["O-O-O", "Your king is safe, and the rook comes to the d-file at once."],
       ["Bb4", "Black pins the knight that guards e4."],
       ["f3", "Guard e4 with a pawn, so it stays safe. The same plan works here: push g4 and go for the king."],
@@ -7021,7 +7021,7 @@ Object.assign(CC_LES_OPEN, {
       ["Qxd5", "Black takes back. Your pawn is on c3, so no knight can chase the queen from there."],
       ["d4", "Take your share of the center."], ["Nf6", "Black develops."], ["Nf3", "Develop and guard d4."],
       ["Bg4", "Black pins the knight."], ["Be2", "Break the pin and get ready to castle."],
-      ["e6", "Black opens the dark bishop."], ["h3", "Ask the bishop to choose."],
+      ["e6", "Black opens the dark bishop."], ["h3", "Make the bishop choose: trade or step back."],
       ["Bh5", "It keeps its eye on your knight."], ["O-O", ""], ["Nc6", "Black adds pressure on d4."],
       ["Be3", "Guard d4 once more. Next, c4 pushes the queen away and gains space."],
     ] },
@@ -7105,7 +7105,7 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "Take the center."], ["c6", "The Caro-Kann. Black prepares d5."], ["d4", "Take the rest of the center."],
       ["d5", "Black attacks e4."], ["e5", "The Advance. You gain space on the kingside."],
       ["Bf5", "The bishop comes out before e6 can lock it in."], ["Nf3", "Develop."], ["e6", "Black makes d5 solid."],
-      ["Be2", "A modest square, but your king will be safe soon."], ["Nd7", "Black develops."], ["O-O", ""],
+      ["Be2", "A quiet square for the bishop, and now you can castle."], ["Nd7", "Black develops."], ["O-O", ""],
       ["Ne7", "Black develops the other knight."], ["Nbd2", "Develop. This knight is going to b3."],
       ["h6", "Black gives the bishop a way back to h7."],
       ["Nb3", "The knight watches c5, the square where Black wants to hit your center. You have more space, so gain more with a4 and take your time."],
@@ -7150,8 +7150,8 @@ Object.assign(CC_LES_OPEN, {
       ["Nc3", "Develop and chase her."], ["Qd6", "The queen stays in the middle and looks down the d-file."],
       ["d4", "Take the center."], ["Nf6", "Black develops."], ["Nf3", "Develop."],
       ["a6", "Black keeps your knight off b5, where it would hit the queen."], ["Be3", "Develop and make d4 solid."],
-      ["Bg4", "Black pins your knight. Now you can gain time on the bishop too."], ["h3", "Ask the bishop to choose."],
-      ["Bh5", "It keeps the pin."], ["g4", "Break the pin with a pawn."], ["Bg6", "The bishop steps back."],
+      ["Bg4", "Black pins your knight. Now you can gain time on the bishop too."], ["h3", "Make the bishop choose: trade or step back."],
+      ["Bh5", "Your knight stays pinned."], ["g4", "Break the pin with a pawn."], ["Bg6", "The bishop steps back."],
       ["Ne5", "The knight takes a strong square in the middle. Next, play Bg2 and keep pushing with h4."],
     ] },
     { n: "Black plays Nf6 first", m: [
@@ -7265,7 +7265,7 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "Queen's pawn."], ["Nf6", "Black waits to choose a setup."],
       ["Bg5", "The Trompowsky."], ["e6", "Black opens the dark bishop and lets you pin the knight."],
       ["e4", "Take the whole center. If the pinned knight takes on e4, you win the queen."],
-      ["h6", "Black asks the bishop to decide."],
+      ["h6", "Black makes your bishop choose: trade or step back."],
       ["Bxf6", "Trade, and keep the big center."], ["Qxf6", "Black takes back."],
       ["Nf3", "Develop and guard d4."], ["d6", "Black covers e5."],
       ["Nc3", "Develop and guard e4."], ["Nd7", "Black develops."],
@@ -7327,7 +7327,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nbd2", "One more piece behind the e4 push."], ["e5", "Black takes the center."],
       ["e4", "Your push comes anyway, and it hits d5."], ["dxe4", "Black trades."],
       ["dxe4", "Take back."], ["Be7", "Black gets ready to castle."],
-      ["h3", "Ask the bishop to trade or step back. Next, a4 and Nc4 put pressure on e5."],
+      ["h3", "Make the bishop choose: trade or step back. Next, a4 and Nc4 put pressure on e5."],
     ] },
     { n: "Against the Sicilian", m: [
       ["e4", "You can start with this pawn too and still reach the same setup."], ["c5", "The Sicilian."],
@@ -7380,7 +7380,7 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "Queen's pawn."], ["Nf6", "Black waits to choose a setup."],
       ["c4", "Take more space."], ["g6", "Black plans to put a bishop on g7."],
       ["Nc3", "Get ready for e4."], ["Bg7", "The King's Indian. Black lets you build a center and plans to hit it."],
-      ["e4", "Take it all. Three pawns side by side."], ["d6", "Black stops e5."],
+      ["e4", "Fill the center. Three pawns side by side."], ["d6", "Black stops e5."],
       ["Nf3", "Develop and guard d4."], ["O-O", ""],
       ["Be2", "Simple development, ready to castle."], ["e5", "Black strikes at d4."],
       ["O-O", "King first. If Black takes on d4, your knight takes back."], ["Nc6", "Black adds pressure on d4."],
@@ -7417,15 +7417,15 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["c5", "The Sicilian. Fight for d4 from the side."],
       ["Nf3", "White gets ready for d4."], ["d6", "Guard e5 and open your light bishop."],
       ["d4", "White opens the center."], ["cxd4", "Trade a side pawn for a center pawn."],
-      ["Nxd4", "White takes back."], ["Nf6", "Develop and hit e4."],
-      ["Nc3", "White guards e4."],
+      ["Nxd4", "White takes back."], ["Nf6", "The knight comes out and attacks e4."],
+      ["Nc3", "Now e4 is protected."],
       ["a6", "The Najdorf. No white piece can settle on b5, and you can play b5 yourself later."],
       ["Be2", "White develops quietly and wants to castle."],
       ["e5", "Chase the knight and take space. That's safe because the knight can't jump to b5."],
       ["Nb3", "The knight steps back."],
-      ["Be7", "Develop and get ready to castle."],
+      ["Be7", "Bring the bishop out and clear the way to castle."],
       ["O-O", ""], ["O-O", ""],
-      ["Be3", "White develops and aims at your queenside."],
+      ["Be3", "That bishop aims at your queenside."],
       ["Be6", "Now d5 is well guarded. Your plan is Nbd7, a rook on c8, and pressure down the c-file."],
     ] },
     { n: "The sharp Bg5", m: [
@@ -7464,8 +7464,8 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["c5", "The Sicilian. Fight for d4 from the side."],
       ["Nf3", "White gets ready for d4."], ["Nc6", "This time the knight comes first. It watches d4 and e5."],
       ["d4", "White opens the center."], ["cxd4", "Trade a side pawn for a center pawn."],
-      ["Nxd4", "White takes back."], ["Nf6", "Develop and hit e4."],
-      ["Nc3", "White guards e4."],
+      ["Nxd4", "White takes back."], ["Nf6", "Bring a knight out to attack e4."],
+      ["Nc3", "Now e4 is protected."],
       ["e5", "The Sveshnikov. You chase the knight. The price is a weak square on d5."],
       ["Ndb5", "White aims at d6, where a check would hurt."],
       ["d6", "Cover that square."],
@@ -7507,12 +7507,12 @@ Object.assign(CC_LES_OPEN, {
   accdragon: { side: "b", tags: ["Sicilian_Defense_Accelerated_Dragon", "Sicilian_Defense_Maroczy_Bind"], lines: [
     { n: "Push d5 in one go", m: [
       ["e4", "White takes the center."], ["c5", "The Sicilian. Fight for d4 from the side."],
-      ["Nf3", "White gets ready for d4."], ["Nc6", "Watch d4 and e5."],
+      ["Nf3", "White gets ready for d4."], ["Nc6", "The knight keeps an eye on d4 and e5."],
       ["d4", "White opens the center."], ["cxd4", "Trade a side pawn for a center pawn."],
       ["Nxd4", "White takes back."],
       ["g6", "The Accelerated Dragon. You skip d6 for now, so the d-pawn may go two squares later."],
       ["Nc3", "White develops."], ["Bg7", "The dragon bishop looks at d4."],
-      ["Be3", "White guards the knight."], ["Nf6", "Develop and hit e4."],
+      ["Be3", "White guards the knight."], ["Nf6", "Bring a knight out to attack e4."],
       ["Be2", "White plays quietly."], ["O-O", ""],
       ["O-O", ""],
       ["d5", "The point of this move order. A normal Dragon needs two moves to get here."],
@@ -7526,8 +7526,8 @@ Object.assign(CC_LES_OPEN, {
       ["Nxd4", "White takes back."], ["g6", "The Accelerated Dragon."],
       ["c4", "The Maroczy Bind. Two pawns hold d5, so you can't push there soon."],
       ["Bg7", "The bishop looks straight at the d4 knight."],
-      ["Be3", "White guards it."], ["Nf6", "Develop and hit e4."],
-      ["Nc3", "White guards e4."], ["O-O", ""],
+      ["Be3", "White guards it."], ["Nf6", "The knight comes out and attacks e4."],
+      ["Nc3", "This looks after e4."], ["O-O", ""],
       ["Be2", "White gets ready to castle."], ["d6", "Open your light bishop."],
       ["O-O", ""],
       ["Bd7", "White has more space, so swap a pair of knights on d4. Later push a5 or b5 to loosen the clamp."],
@@ -7549,10 +7549,10 @@ Object.assign(CC_LES_OPEN, {
   marshall: { side: "b", upto: 23, tags: ["Ruy_Lopez_Marshall_Attack"], lines: [
     { n: "The Marshall Attack", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
-      ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
-      ["Bb5", "The Ruy Lopez. White hits your knight."], ["a6", "Ask the bishop to choose."],
-      ["Ba4", "It keeps an eye on the knight."], ["Nf6", "Develop and hit e4."],
-      ["O-O", ""], ["Be7", "Get ready to castle."],
+      ["Nf3", "White hits e5."], ["Nc6", "Guard the pawn."],
+      ["Bb5", "The Ruy Lopez. White hits your knight."], ["a6", "Make the bishop decide."],
+      ["Ba4", "It keeps an eye on the knight."], ["Nf6", "Bring the knight out against e4."],
+      ["O-O", ""], ["Be7", "Clear the way to castle."],
       ["Re1", "White guards e4, so e5 is in danger now."], ["b5", "Chase the bishop."],
       ["Bb3", "It aims at f7."], ["O-O", "Castle before you play d6. You have a surprise ready."],
       ["c3", "White prepares d4."],
@@ -7598,7 +7598,7 @@ Object.assign(CC_LES_OPEN, {
   vsitalian: { side: "b", tags: ["Italian_Game_Giuoco_Piano", "Italian_Game_Classical_Variation"], lines: [
     { n: "White opens the center", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
-      ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
+      ["Nf3", "White hits e5."], ["Nc6", "Guard the pawn."],
       ["Bc4", "The Italian. White aims at f7."],
       ["Bc5", "Match the bishop. Yours aims at f2."],
       ["c3", "White wants a big center with d4."],
@@ -7642,12 +7642,12 @@ Object.assign(CC_LES_OPEN, {
   vsruylopez: { side: "b", tags: ["Ruy_Lopez_Morphy_Defense", "Ruy_Lopez_Exchange_Variation", "Ruy_Lopez_Closed"], lines: [
     { n: "The closed main line", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
-      ["Nf3", "White hits e5."], ["Nc6", "Guard it."],
+      ["Nf3", "White hits e5."], ["Nc6", "The knight looks after e5."],
       ["Bb5", "The Ruy Lopez. White hits your knight."],
       ["a6", "Ask the bishop to choose: take or step back."],
       ["Ba4", "It steps back and still looks at your knight."],
-      ["Nf6", "Develop and hit e4."],
-      ["O-O", ""], ["Be7", "Get ready to castle."],
+      ["Nf6", "The knight comes out and attacks e4."],
+      ["O-O", ""], ["Be7", "Clear the way to castle."],
       ["Re1", "White guards e4. Now taking on c6 and then on e5 is a real threat."],
       ["b5", "Chase the bishop, so your knight is safe."],
       ["Bb3", "The bishop aims at f7."],
@@ -7688,13 +7688,13 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["f4", "The King's Gambit. White offers a pawn to open the f-file."],
       ["exf4", "Take it. White's king has lost a bit of cover."],
-      ["Nf3", "White develops and stops your queen from giving check on h4."],
+      ["Nf3", "That stops your queen from giving check on h4."],
       ["d5", "Hit the center at once. Don't cling to the extra pawn. Use the time to bring pieces out."],
       ["exd5", "White takes."],
-      ["Nf6", "Develop and hit the d5 pawn."],
+      ["Nf6", "Bring the knight out against the d5 pawn."],
       ["Bc4", "White guards it and looks at f7."],
       ["Nxd5", "Win it back. This knight also guards your pawn on f4."],
-      ["O-O", ""], ["Be7", "Get ready to castle."],
+      ["O-O", ""], ["Be7", "Clear the way to castle."],
       ["d4", "White takes the center and hits f4."],
       ["O-O", "Your king is safe. Next bring out your other knight and your light bishop. White's king has less cover than yours."],
     ] },
@@ -7703,7 +7703,7 @@ Object.assign(CC_LES_OPEN, {
       ["f4", "The King's Gambit."], ["exf4", "Take it."],
       ["Bc4", "White aims at f7 and lets your queen check on h4."],
       ["Nf6", "No need to chase the king. Develop and hit e4."],
-      ["Nc3", "White guards e4."],
+      ["Nc3", "That guards e4."],
       ["c6", "Get ready for d5, which will hit the bishop."],
       ["Bb3", "White moves the bishop before you hit it."],
       ["d5", "Push anyway and open the center."],
@@ -7717,7 +7717,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bc5", "Say no and stop White from castling. If White takes e5, Qh4+ is already very strong."],
       ["Nf3", "White stops that check."], ["d6", "Hold e5."],
       ["Nc3", "White develops."], ["Nf6", "Develop."],
-      ["Bc4", "White aims at f7."], ["Nc6", "Develop and guard e5 again."],
+      ["Bc4", "White aims at f7."], ["Nc6", "Give e5 another guard."],
       ["d3", "White opens a way for the other bishop."],
       ["Bg4", "Pin the knight. Next, Nd4 piles up on it while White's king is still in the middle."],
     ] },
@@ -7726,13 +7726,13 @@ Object.assign(CC_LES_OPEN, {
     { n: "The f4 push", m: [
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["Nc3", "The Vienna. White keeps the f-pawn free to move."],
-      ["Nf6", "Develop and get ready for d5."],
+      ["Nf6", "The knight comes out with d5 in mind."],
       ["f4", "White hits e5. Don't take, because e5 would chase your knight all the way home."],
       ["d5", "Hit back in the center. This is the move to remember."],
       ["fxe5", "White takes and hits your knight."],
       ["Nxe4", "The knight jumps into the middle. If White takes it, you take back and stand well."],
-      ["Nf3", "White develops and guards e5."],
-      ["Be7", "Get ready to castle."],
+      ["Nf3", "That guards e5."],
+      ["Be7", "Get your king ready to leave the middle."],
       ["d4", "White builds a center."], ["O-O", ""],
       ["Bd3", "White hits your knight."],
       ["f5", "Guard it with a pawn and open your rook's file."],
@@ -7743,11 +7743,11 @@ Object.assign(CC_LES_OPEN, {
       ["e4", "White takes the center."], ["e5", "Do the same."],
       ["Nc3", "The Vienna."], ["Nf6", "Develop."],
       ["Bc4", "White aims at f7 and makes d5 harder for you."],
-      ["Nc6", "Develop and guard e5."],
-      ["d3", "White guards e4."],
+      ["Nc6", "That guards e5."],
+      ["d3", "This looks after e4."],
       ["Bb4", "Pin the knight. Now d5 is a real idea again."],
       ["Bg5", "White pins your knight too."],
-      ["h6", "Ask the bishop to choose."],
+      ["h6", "Make the bishop choose: trade or step back."],
       ["Bxf6", "White takes."],
       ["Bxc3+", "Take in between, with check. You damage White's pawns first."],
       ["bxc3", "White takes back."],
@@ -7765,7 +7765,7 @@ Object.assign(CC_LES_OPEN, {
       ["Bd6", "Guard e5 and get ready to castle."],
       ["Nf3", "White develops."], ["O-O", ""],
       ["O-O", ""],
-      ["Nd7", "Guard e5 once more. White's bishop looks at b7, so play Rb8 and b6 next."],
+      ["Nd7", "Guard e5 once more. White's bishop could soon look at b7, so play Rb8 and b6 next."],
     ] },
   ] },
 });
@@ -7775,7 +7775,7 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White takes the center."], ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit."], ["c6", "Guard d5 with a pawn."],
       ["Nf3", "White develops."], ["Nf6", "Develop."],
-      ["Nc3", "White adds pressure on d5."], ["e6", "The Semi-Slav. Two pawns now hold d5, and your dark bishop can come out."],
+      ["Nc3", "Another piece aims at d5."], ["e6", "The Semi-Slav. Two pawns now hold d5, and your dark bishop can come out."],
       ["e3", "White opens the light bishop."], ["Nbd7", "Develop, and wait to take on c4."],
       ["Bd3", "White moves the bishop, and that's your signal."], ["dxc4", "Now take. The bishop has to move a second time."],
       ["Bxc4", "White takes back."], ["b5", "Hit the bishop and gain space."],
@@ -7787,9 +7787,9 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "The Queen's Gambit."], ["c6", "Guard d5 with a pawn."],
       ["Nf3", "White develops."], ["Nf6", "Develop."],
       ["Nc3", "White adds pressure on d5."], ["e6", "The Semi-Slav."],
-      ["Bg5", "White pins your knight."], ["h6", "Ask the bishop to decide."],
+      ["Bg5", "White pins your knight."], ["h6", "Make the bishop choose: trade or step back."],
       ["Bxf6", "White trades."], ["Qxf6", "Take back. You have the two bishops now."],
-      ["e3", "White opens the light bishop."], ["Nd7", "Develop. This knight helps you push e5 or c5 later."],
+      ["e3", "White opens the light bishop."], ["Nd7", "This knight will help you push e5 or c5."],
       ["Bd3", "White develops."], ["dxc4", "Now take. The bishop has to move a second time."],
       ["Bxc4", "White takes back."], ["g6", "Make room for the bishop on g7. Next, castle, then push e5 or c5 to open lines for your bishops."],
     ] },
@@ -7799,7 +7799,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."], ["Nf6", "Develop."],
       ["Nc3", "White adds pressure on d5."], ["e6", "The Semi-Slav."],
       ["e3", "White opens the light bishop."], ["Nbd7", "Develop, and wait to take on c4."],
-      ["Qc2", "White waits too, and gets behind the e4 push."], ["Bd6", "Develop and get ready to castle."],
+      ["Qc2", "White waits too, and gets behind the e4 push."], ["Bd6", "Get one more piece out, so your king can castle."],
       ["Bd3", "White's bishop finally moves."], ["O-O", "King to safety first."],
       ["O-O", ""], ["dxc4", "Now take. The bishop has to move a second time."],
       ["Bxc4", "White takes back."], ["b5", "Hit the bishop and gain space. Next, Bb7 and a6, then push c5."],
@@ -7809,11 +7809,11 @@ Object.assign(CC_LES_OPEN, {
     { n: "Main line", m: [
       ["d4", "White takes the center."], ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit."], ["e6", "Guard d5."],
-      ["Nc3", "White adds pressure on d5."], ["c5", "The Tarrasch. Hit d4 right away, before you develop."],
+      ["Nc3", "That attacks d5 too."], ["c5", "The Tarrasch. Hit d4 right away, before you develop."],
       ["cxd5", "White trades."], ["exd5", "Take back. Now your light bishop is free too."],
-      ["Nf3", "White develops."], ["Nc6", "Develop and hit d4 again."],
+      ["Nf3", "White develops."], ["Nc6", "Bring the knight out to attack d4 again."],
       ["g3", "White will put the bishop on g2, aiming at d5."], ["Nf6", "Guard d5."],
-      ["Bg2", "White's bishop on the long diagonal."], ["Be7", "Get ready to castle."],
+      ["Bg2", "White's bishop on the long diagonal."], ["Be7", "Clear the way to castle."],
       ["O-O", ""], ["O-O", ""],
       ["dxc5", "White takes, and your d-pawn stands alone. You need to be active now."],
       ["Bxc5", "Take back. You get open lines for your lone pawn. Next, push d4 and chase White's knight."],
@@ -7823,9 +7823,9 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "The Queen's Gambit."], ["e6", "Guard d5."],
       ["Nc3", "White adds pressure on d5."], ["c5", "The Tarrasch."],
       ["e3", "The quiet way. White guards d4."], ["Nf6", "Develop."],
-      ["Nf3", "White develops."], ["Nc6", "Develop and hit d4 again."],
+      ["Nf3", "White develops."], ["Nc6", "Bring the knight out to attack d4 again."],
       ["cxd5", "White trades."], ["exd5", "Take back. Now your light bishop is free too."],
-      ["Bb5", "White pins your knight."], ["Bd6", "Develop and get ready to castle."],
+      ["Bb5", "White pins your knight."], ["Bd6", "Bring the bishop out and clear the way to castle."],
       ["dxc5", "White gives you a lone d-pawn."], ["Bxc5", "Take back with an active bishop."],
       ["O-O", ""], ["O-O", "Next, Bg4 pins White's knight. Quick, active pieces make up for the lone pawn."],
     ] },
@@ -7835,7 +7835,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nc3", "White adds pressure on d5."], ["c5", "The Tarrasch."],
       ["cxd5", "White trades."], ["exd5", "Take back."],
       ["dxc5", "White grabs a pawn. You get quick play for it."], ["d4", "Push past and chase the knight."],
-      ["Na4", "The knight guards c5, but it's stuck at the edge."], ["b5", "Hit it again."],
+      ["Na4", "The knight guards c5, but it's stuck at the edge."], ["b5", "Attack the knight again."],
       ["cxb6", "White takes your b-pawn in passing."], ["axb6", "Take back. Now your rook on a8 attacks the knight."],
       ["e3", "White hits your d4 pawn."], ["Bd7", "A second attacker on the knight. Now White has to save it."],
       ["b3", "White guards the knight with a pawn."], ["Nf6", "Develop. You're a pawn down, but White's knight is out of play. Next, b5 chases it again."],
@@ -7843,12 +7843,12 @@ Object.assign(CC_LES_OPEN, {
   ] },
   bogo: { side: "b", tags: ["Bogo-Indian_Defense"], lines: [
     { n: "White blocks with the bishop", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
-      ["c4", "White grabs space."], ["e6", "Open your dark bishop."],
+      ["d4", "White takes the center."], ["Nf6", "The knight watches e4."],
+      ["c4", "White grabs space."], ["e6", "Give your dark bishop a way out."],
       ["Nf3", "White develops the kingside knight first, so there is no knight on c3 to pin."],
       ["Bb4+", "The Bogo-Indian. Come out with check and get ready to castle."],
       ["Bd2", "White blocks and offers a trade."], ["Qe7", "Guard the bishop and get ready for e5 later."],
-      ["g3", "White will put the bishop on g2."], ["Nc6", "Develop and get behind the e5 push."],
+      ["g3", "Their bishop is headed for g2."], ["Nc6", "Develop and get behind the e5 push."],
       ["Bg2", "White's bishop on the long diagonal."], ["Bxd2+", "Trade now. Your pawns are going to dark squares, so you won't miss this bishop."],
       ["Nbxd2", "White takes back."], ["d6", "Prepare e5."],
       ["O-O", ""], ["O-O", ""],
@@ -7860,7 +7860,7 @@ Object.assign(CC_LES_OPEN, {
       ["Nf3", "White develops."], ["Bb4+", "The Bogo-Indian."],
       ["Nbd2", "White blocks with the knight and plans to chase your bishop."], ["O-O", "Your bishop isn't in danger yet."],
       ["a3", "White asks your bishop to trade or step back."], ["Bxd2+", "Trade it for the knight."],
-      ["Bxd2", "White has the two bishops, and you have quick, easy development."], ["b6", "Get ready for Bb7, to control e4."],
+      ["Bxd2", "White has the two bishops, and you have quick, easy development."], ["b6", "Your bishop will go to b7 and watch e4."],
       ["Bg5", "White pins your knight."], ["Bb7", "The bishop controls e4."],
       ["e3", "White opens the light bishop."], ["d6", "Cover e5."],
       ["Be2", "White gets ready to castle."], ["Nbd7", "Develop. Next, h6 asks the bishop to decide, and c5 can hit the center."],
@@ -7870,7 +7870,7 @@ Object.assign(CC_LES_OPEN, {
       ["c4", "White grabs space."], ["e6", "Open your dark bishop."],
       ["Nf3", "White develops."], ["Bb4+", "The Bogo-Indian."],
       ["Nc3", "White lets you pin the knight after all. Now you're in a Nimzo-Indian."], ["O-O", ""],
-      ["e3", "White opens the light bishop."], ["b6", "Get ready for Bb7, to control e4."],
+      ["e3", "White opens the light bishop."], ["b6", "Next the bishop can watch e4 from b7."],
       ["Bd3", "White develops."], ["Bb7", "The bishop controls e4."],
       ["O-O", ""], ["Bxc3", "Trade to damage White's pawns."],
       ["bxc3", "White takes back and has two pawns on the c-file."], ["d6", "Cover e5. Next, Nbd7 and c5, to keep the doubled pawns where they are."],
@@ -7878,7 +7878,7 @@ Object.assign(CC_LES_OPEN, {
   ] },
   oldindian: { side: "b", tags: ["Old_Indian_Defense"], lines: [
     { n: "Main line", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
+      ["d4", "White takes the center."], ["Nf6", "The knight watches e4."],
       ["c4", "White grabs space."], ["d6", "Prepare e5."],
       ["Nc3", "White wants e4."], ["e5", "The Old Indian. Take your share of the center right away."],
       ["Nf3", "White hits e5."], ["Nbd7", "Guard e5 again."],
@@ -7894,7 +7894,7 @@ Object.assign(CC_LES_OPEN, {
       ["dxe5", "White trades."], ["dxe5", "Take back."],
       ["Qxd8+", "White trades queens, so you can't castle."], ["Kxd8", "Take back. With the queens gone, your king is safe enough in the middle."],
       ["Nf3", "White hits e5."], ["Nfd7", "Guard e5, and free the f-pawn to help."],
-      ["g3", "White will put the bishop on g2."], ["c6", "Cover b5 and d5, and make a home for your king on c7."],
+      ["g3", "Their bishop is headed for g2."], ["c6", "Cover b5 and d5, and make a home for your king on c7."],
       ["Bg2", "White's bishop on the long diagonal."], ["f6", "Now e5 is rock solid."],
       ["O-O", ""], ["Kc7", "A good home for the king. Next, Na6 heads for c5. The game is equal."],
     ] },
@@ -7902,20 +7902,20 @@ Object.assign(CC_LES_OPEN, {
       ["d4", "White takes the center."], ["Nf6", "Stop e4."],
       ["c4", "White grabs space."], ["d6", "Prepare e5."],
       ["Nc3", "White wants e4."], ["e5", "The Old Indian."],
-      ["d5", "White pushes past, and the c5 square is free for your knight."], ["Be7", "Get ready to castle."],
+      ["d5", "White pushes past, and the c5 square is free for your knight."], ["Be7", "Get your king ready to leave the middle."],
       ["e4", "White builds a big center."], ["O-O", ""],
       ["Nf3", "White develops."], ["Na6", "This knight is going to c5."],
       ["Be2", "White gets ready to castle."], ["Nc5", "A great square. The knight hits e4."],
-      ["Qc2", "White guards e4."], ["a5", "Stop White from chasing your knight with b4. Next, Bg4 brings your last bishop out."],
+      ["Qc2", "That guards e4."], ["a5", "Stop White from chasing your knight with b4. Next, Bg4 brings your last bishop out."],
     ] },
   ] },
   budapest: { side: "b", tags: ["Indian_Defense_Budapest_Defense"], lines: [
     { n: "White guards the pawn with Bf4", m: [
-      ["d4", "White takes the center."], ["Nf6", "Stop e4."],
+      ["d4", "White takes the center."], ["Nf6", "Hold back e4."],
       ["c4", "White grabs space."], ["e5", "The Budapest Gambit. Offer a pawn that you'll soon win back."],
       ["dxe5", "White takes."], ["Ng4", "Go after the e5 pawn."],
       ["Bf4", "White guards it."], ["Nc6", "A second attacker on e5."],
-      ["Nf3", "A second guard."], ["Bb4+", "Check. You develop, and White has to block."],
+      ["Nf3", "And White adds a second guard."], ["Bb4+", "Check. You develop, and White has to block."],
       ["Nbd2", "White blocks."], ["Qe7", "A third attacker on e5."],
       ["e3", "White lets the pawn go and gets ready to castle."], ["Ngxe5", "Win the pawn back."],
       ["Nxe5", "White trades."], ["Nxe5", "Take back with the other knight."],
@@ -7946,27 +7946,27 @@ Object.assign(CC_LES_OPEN, {
     { n: "White plays Nc3", m: [
       ["d4", "White takes the center."], ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit."], ["Nc6", "The Chigorin. Develop a piece and hit d4, instead of guarding d5 with a pawn."],
-      ["Nc3", "White adds pressure on d5."], ["dxc4", "Take. If White pushes d5, your knight jumps to e5 and guards the c4 pawn."],
-      ["Nf3", "White guards d4."], ["Nf6", "Develop."],
+      ["Nc3", "Now d5 is under more pressure."], ["dxc4", "Take. If White pushes d5, your knight jumps to e5 and guards the c4 pawn."],
+      ["Nf3", "That supports d4."], ["Nf6", "Develop."],
       ["e4", "White builds a big center."], ["Bg4", "Pin the knight that guards d4."],
-      ["Be3", "White guards d4 again."], ["e6", "Open your dark bishop."],
+      ["Be3", "White guards d4 again."], ["e6", "Let your dark bishop out."],
       ["Bxc4", "White wins the pawn back."], ["Bb4", "Pin the other knight and put pressure on e4."],
-      ["Qc2", "White guards e4."], ["O-O", "White has the big center, but all your knights and bishops are out. Next, take on c3 to damage White's pawns, then Na5 hits the bishop."],
+      ["Qc2", "This looks after e4."], ["O-O", "White has the big center, but all your knights and bishops are out. Next, take on c3 to damage White's pawns, then Na5 hits the bishop."],
     ] },
     { n: "White plays Nf3", m: [
       ["d4", "White takes the center."], ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit."], ["Nc6", "The Chigorin."],
-      ["Nf3", "White guards d4."], ["Bg4", "Attack that guard. If White takes on d5, take the knight first, then take back with your queen."],
+      ["Nf3", "Now d4 has support."], ["Bg4", "Attack that guard. If White takes on d5, take the knight first, then take back with your queen."],
       ["e3", "White makes d4 solid, but now the knight is pinned to the queen."], ["e6", "Guard d5 and open your dark bishop."],
-      ["Nc3", "White adds pressure on d5."], ["Bb4", "Pin this knight too."],
-      ["Qb3", "White attacks your bishop. Your knight guards it."], ["Nge7", "Develop and guard d5 again."],
+      ["Nc3", "Another piece aims at d5."], ["Bb4", "Pin this knight too."],
+      ["Qb3", "White attacks your bishop. Your knight guards it."], ["Nge7", "One more guard for d5."],
       ["Bd2", "White breaks the pin."], ["O-O", "Every knight and bishop is out. Now you can take on f3 or c4 when it suits you."],
     ] },
     { n: "White takes on d5", m: [
       ["d4", "White takes the center."], ["d5", "Answer in the center."],
       ["c4", "The Queen's Gambit."], ["Nc6", "The Chigorin."],
       ["cxd5", "White trades."], ["Qxd5", "Take back. Your queen hits d4 too."],
-      ["e3", "White guards d4."], ["e5", "Strike at once, before White is ready."],
+      ["e3", "That guards d4."], ["e5", "Strike at once, before White is ready."],
       ["Nc3", "White attacks your queen."], ["Bb4", "Pin the knight, so your queen can stay."],
       ["Bd2", "White breaks the pin, so the queen is really attacked now."], ["Bxc3", "Trade off the knight that attacks your queen."],
       ["Bxc3", "White takes back."], ["exd4", "Open the center while White's king is still there."],
@@ -7987,6 +7987,29 @@ function ccMiniBoard(fen, label) {
     }
   });
   return `<span class="ccmini" role="img" aria-label="${label || "Chess position"}">${html}</span>`;
+}
+const CC_VARY = {
+  "Hold on.": ["One moment.", "Wait a moment.", "Careful."],
+  "Want to take it back?": ["Would you like to take it back?", "Shall we take that back?"],
+  "Good luck.": ["Enjoy the game.", "Play well."],
+  "Well played.": ["Nicely done.", "You played that well."],
+  "Good game.": ["A good game."],
+  "Let's see what we can learn from it.": ["Let's go through it together.", "Let's look at how it went."],
+  "Good call.": ["Good idea.", "Sensible."],
+  "Find something safer.": ["Look for a safer move.", "See if there's something safer."],
+  "You found it.": ["That's the one.", "Well spotted.", "Exactly right.", "Nicely seen.", "You saw it."],
+  "Something good is there for you.": ["You have a chance here.", "There's something good for you here."],
+  "That's the last one.": ["That was the last one.", "And that's all of them."],
+  "Keep going.": ["Carry on."],
+  "That's not the move in this line.": ["This line goes another way."],
+  "That's playable, but it isn't the move in this line.": ["A fair move, but this line goes another way."],
+  "Find the best move for White.": ["Look for White's best move.", "What's the best move for White?"],
+  "Find the best move for Black.": ["Look for Black's best move.", "What's the best move for Black?"],
+};
+const ccVaried = new Map();
+function ccVary(s) {
+  const all = [s, ...(CC_VARY[s] || [])]; if (all.length < 2) return s;
+  const last = ccVaried.get(s), x = pick(all.filter(y => y !== last)); ccVaried.set(s, x); return x;
 }
 G({
   id: "coach", name: "Chess Coach", cat: "logic", dir: "hi",
@@ -8282,10 +8305,12 @@ G({
       async function nudge() {
         if (!G0.watch) return;
         const r = await preP; if (!r || !live() || over || r.fen !== game.fen()) return;
-        if (lastEval != null && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
+        const mate1 = ccMate(r.score) && r.score > 0, nth = game.history().length;
+        // only when your chances are really good now, and not on every move of a messy game
+        if (lastEval != null && ccWin(ccCp(r.score)) >= 55 && (mate1 || nth <= G0.nudgeAt || nth - (G0.nudgeAt ?? -99) >= 8) && ccWin(ccCp(r.score)) - ccWin(ccCp(lastEval)) >= 22 && !ccMate(-r.score)) {
           const ch0 = ccChance(r.fen, r, ccLastCap(game)), ch = ch0 && ch0.k === "back" ? null : ch0, B = esc(bot.name), f = r.fen;
-          G0.nudged = r.fen;
-          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. Something good is there for you. Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
+          G0.nudged = r.fen; G0.nudgeAt = nth;
+          say(!ch ? cxPick(f, [`${B}'s last move was a mistake. ${ccVary("Something good is there for you.")} Look at checks, captures and threats.`, `That was a slip by ${B}. Take your time and find the punishment.`])
             : ch.k === "mate" ? (ch.n <= 1 ? `${B} just allowed checkmate in one. Look at every check.` : `You can force checkmate. Start with the checks.`)
             : ch.k === "fork" ? cxPick(f, [`${B}'s last move lets one of your pieces attack two things at once.`, `There's a double attack here. Look for a square where one piece attacks two things.`])
             : ch.k === "pin" ? `${B}'s pieces are lined up. One of them can be trapped in front of a bigger one.`
@@ -8337,6 +8362,7 @@ G({
           if (moved()) return;
           const u = ccUci(m); lastEval = null;
           if (p0 && p0.fen === before && u !== p0.best) {
+            G0.mating = false;
             pending = true;
             let r2 = null; try { r2 = await Eng.run({ op: "think", an: true, fen: game.fen(), hist: hist(), ms: 450, depth: 12 }, 1); } catch (e) {}
             if (moved()) return;
@@ -8349,11 +8375,11 @@ G({
                 if (moved()) return;
                 pending = true; holding = true; G0.saves = (G0.saves || 0) + 1; G0.hold = true; Store.saveLocal();
                 arrows = [{ f: r2.pv[0].slice(0, 2), t: r2.pv[0].slice(2, 4), c: "var(--bad)" }]; draw();
-                say(`<b>Hold on.</b> ${why} Want to take it back?`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
+                say(`<b>${ccVary("Hold on.")}</b> ${why}${G0.saves < 3 ? " " + ccVary("Want to take it back?") : ""}`, `<button class="btn pri" data-c="undo">Take it back</button><button class="btn" data-c="keep">Play it anyway</button>`, true);
                 act.onclick = e => {
                   const c = e.target.closest("[data-c]")?.dataset.c; if (!c) return;
                   pending = false; holding = false; delete G0.hold; lastTick = Date.now(); arrows = [];
-                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`Good call. Find something safer.`); pre = p0; preP = Promise.resolve(p0); return; }
+                  if (c === "undo") { G0.takebacks = (G0.takebacks || 0) + 1; premove = null; undo1(); last = null; save(); locked = false; draw(); say(`${ccVary("Good call.")} ${/was winning|was checkmate|There was checkmate|misses a chance/.test(why) ? "Look again." : ccVary("Find something safer.")}`); pre = p0; preP = Promise.resolve(p0); return; }
                   say(""); save(); draw(); botTurn();
                 };
                 return;
@@ -8362,7 +8388,9 @@ G({
           } else if (p0 && p0.fen === before) {
             lastEval = p0.score;
             const L = cxLine(before, p0.pv && p0.pv[0] === u ? p0.pv : [u], 6), mt = ccMate(p0.score) && p0.score > 0;
-            if (G0.nudged === before || L.net >= 3 || mt) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); praise = `${cxPick(before, ["You found it.", "That's the one.", "Well spotted.", "Exactly right."])} ${gd}`; }
+            // praise is for moves that were hard to see: a plain take-back gets none, and a long mate only its first move and the last
+            const found = G0.nudged === before, first = mt && !G0.mating; G0.mating = mt;
+            if (found || first || !mt && L.net >= 3) { const gd = ccGood(before, u, p0.pv, p0.score, { prev: ccLastCap(game, 1) }); if (found || !/^It takes back/.test(gd)) praise = `${ccVary("You found it.")} ${gd}`; }
           }
         }
         say(praise); botTurn();
@@ -8456,7 +8484,7 @@ G({
       function finish(res, why) {
         if (over) return; over = true; locked = true; draw();
         // the coach's last word, in the bubble and out loud (the result card doesn't stop it)
-        say(res === "win" ? `${why === "Checkmate" ? "Checkmate." : "You won."} Well played.` : res === "draw" ? `${why === "Stalemate" ? "Stalemate, so it's a draw." : "It's a draw."} Let's go through it together.` : `${why === "Checkmate" ? "That's checkmate. " : ""}Good game. Let's see what we can learn from it.`);
+        say(res === "win" ? `${why === "Checkmate" ? "Checkmate." : "You won."} ${ccVary("Well played.")}` : res === "draw" ? `${why === "Stalemate" ? "Stalemate, so it's a draw." : "It's a draw."} ${ccVary("Let's see what we can learn from it.")}` : `${why === "Checkmate" ? "That's checkmate. " : ""}${ccVary("Good game.")} ${ccVary("Let's see what we can learn from it.")}`);
         if (G0.ranked) {
           const rec = finishR(G0, bot, game, res, why, you);
           if (!game.in_checkmate()) SFX.p(res === "win" ? "mate.mate" : "mate.wrong"); else if (res !== "win") ctx.t(() => SFX.p("mate.wrong"), 700); if (res === "win") Sound.play("win");
@@ -8487,7 +8515,7 @@ G({
       if (G0.ranked && G0.ts && G0.moves.length && turn() === you && G0.clock) { G0.clock[you] -= Math.max(0, Date.now() - G0.ts); G0.ts = Date.now(); }
       draw(); evbar(0);
       if (resignNow) { finish("loss", "You resigned"); return; }
-      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : "Good luck."; })()}` : `You're Black. ${esc(bot.name)} moves first.`);
+      say(held ? "Welcome back. I took back your last move, it was a mistake. Your move." : G0.moves.length ? (turn() === you ? "Welcome back. Your move." : "Welcome back.") : you === "w" ? `You're White against ${esc(bot.name)}. ${(() => { const f = focus(); return f ? tipFor(f.k) : ccVary("Good luck."); })()}` : `You're Black. ${esc(bot.name)} moves first.`);
       if (G0.ranked) say(G0.moves.length ? "Ranked game resumed. Your clock kept running while you were away." : `Ranked, 10 minutes, against ${esc(bot.name)}. No takebacks or hints. I'll watch quietly and review it with you after.`);
       if (params().hm != null) hmPreload();
       if (turn() === you) analyseMine(); else botTurn();
@@ -8870,7 +8898,7 @@ G({
     function lesWhyBad(fenBefore, u, S, want) {
       if (!S || !S.b) return "";
       const g = new Chess(fenBefore); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
-      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.";
+      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until you give checkmate.";
       // a line that ends in mate counts as mate; any other line gets the engine's own score, so a harmless move isn't called a disaster
       const line = want && want.length ? lesLineScore(fenBefore, want) : 0;
       const best = want && want.length ? { u: want[0], pv: want, score: ccMate(line) || !S.a ? line : S.a.score, sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;
@@ -8919,7 +8947,7 @@ G({
             // a different mate than the lesson's is right too, but the lesson's words are about its own move
             const other = ccUci(m) !== line[k] && !also ? lesWhyGood(fen0, [ccUci(m)]) : "";
             k++; if (k >= line.length) return done(other);
-            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; if (off) { off = false; say("Keep going."); }
+            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; if (off) { off = false; say(ccVary("Keep going.")); }
             await lesRun(B, [line[k]], 0, 500); k++; B.lock = false; if (!live()) return;
             if (k >= line.length) return done(); return;
           }
@@ -8995,8 +9023,8 @@ G({
           if (ccUci(m) === p.m[at] || (at === p.m.length - 1 && game.in_checkmate())) {
             // right: the coach says what the move does
             const why = lesWhyGood(f0, [ccUci(m)].concat(p.m.slice(at + 1)));
-            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${l.end || why} ${k === n - 1 ? "That's the last one." : "On to the next."}`.trim(); return end(!test || !miss); }
-            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || "Keep going.";
+            at++; if (at >= p.m.length) { SFX.p("mate.mate"); st.className = "status good"; st.textContent = miss ? "Solved" : "Correct"; txt.textContent = `${l.end || why} ${k === n - 1 ? ccVary("That's the last one.") : "On to the next."}`.trim(); return end(!test || !miss); }
+            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; txt.textContent = why || ccVary("Keep going.");
             await lesRun(B, [p.m[at]], 0, 450); at++; if (!live()) return; B.lock = false; return;
           }
           // wrong (or a different good move): ask the engine, then the coach says what it allows or misses
@@ -9023,7 +9051,7 @@ G({
         btns.onclick = e => { const q = e.target.closest("[data-q]")?.dataset.q; if (q === "show" && !B.lock) { SFX.p("mate.select"); show("Here's how it goes"); } if (q === "next") { SFX.p("mate.select"); puzzle(k + 1); } };
         stage.onclick = e => { if (e.target.closest("[data-l=list]")) { SFX.p("mate.select"); lesHome(id); } };
         lesDraw(B);
-        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; txt.textContent = test ? `${o} Find the best move for ${side}. One try.` : `${o} Find the best move for ${side}. ${l.look}`; });
+        lesRun(B, [p.m[0]], 0, 700).then(ok => { if (!ok) return; B.lock = false; const o = `Your opponent played ${B.last ? B.last.san : "first"}.`; const ask = ccVary(`Find the best move for ${side}.`); txt.textContent = `${o} ${ask} ${test ? "One try." : l.look}`; });
       }
       function finish() {
         const r = lesRec(id), right = marks.filter(Boolean).length;
@@ -9134,7 +9162,7 @@ G({
         const S = await lesSame(f0, B.game); if (!live()) return;
         // a small slip in the opening is only "not this line"; a real mistake gets the coach's reason
         const drop = S.a && S.b ? ccWin(ccCp(S.a.score)) - ccWin(ccCp(-S.b.score)) : 0;
-        const why = S.ok || drop < 12 ? "That's playable, but it isn't the move in this line." : lesWhyBad(f0, u, S) || "That's not the move in this line.";
+        const why = S.ok || drop < 12 ? ccVary("That's playable, but it isn't the move in this line.") : lesWhyBad(f0, u, S) || ccVary("That's not the move in this line.");
         SFX.p("mate.wrong"); st.className = "status bad"; st.textContent = "Not this line's move";
         say(`${esc(why)} ${miss === 1 ? `Hint: ${/^O-O/.test(ln.m[k][0]) ? "Get your king to safety." : esc(ln.m[k][1])}` : "Here's the arrow."}`);
         ctx.t(() => { if (!live()) return; B.game.undo(); B.last = null; B.hl = [ln.u[k].slice(0, 2)]; B.arrows = miss >= 2 ? lesArrows(ln.u[k]) : []; lesDraw(B); B.lock = false; }, 700);
@@ -9180,7 +9208,7 @@ G({
         const li = open[Math.floor(Math.random() * open.length)], ln = lesOpLine(O, li), g = new Chess();
         ln.u.forEach(u => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }));
         fen0 = g.fen(); you = O.side; lineN = ln.n; goal = "even"; N = 10;
-        intro = `You're at the end of the line. Play 10 more moves against the bot. Pass if you haven't fallen behind by then.`;
+        intro = `You're at the end of the line. Play 10 more moves against the bot. You pass if you haven't fallen behind by then.`;
       } else if (D0) {
         fen0 = D0.f; you = "w"; goal = D0.g || "mate"; N = D0.n; intro = D0.t;
       } else {
@@ -9218,7 +9246,7 @@ G({
       const settled = () => {
         const g = B.game; if (!g.game_over()) return false;
         if (g.in_checkmate()) { g.turn() === you ? end(false, "You got checkmated. Look at every check your opponent has before you move.") : end(true, k <= 1 && answer ? "Checkmate. You found it straight away." : "Checkmate. Well played."); return true; }
-        end(goal === "even", g.in_stalemate() ? (goal === "even" ? "Stalemate, a draw. You held your own." : "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.") : goal === "even" ? "It's a draw. You held your own." : "It's a draw, so the win slipped away.");
+        end(goal === "even", g.in_stalemate() ? (goal === "even" ? "Stalemate, a draw. You held your own." : "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until you give checkmate.") : goal === "even" ? "It's a draw. You held your own." : "It's a draw, so the win slipped away.");
         return true;
       };
       // after your 10 moves (or N for mates): ask the engine at full strength how it stands
@@ -9227,7 +9255,7 @@ G({
         const a = await think(B.game.fen(), true); if (!live() || over) return;
         const mine = a ? (B.game.turn() === you ? a.score : -a.score) : 0, w = ccWin(ccCp(mine));
         if (goal === "mate") return end(false, `${N} moves are up and there's no checkmate yet. ${D0 ? D0.late || "Push the king to the edge first, then bring your own king up close." : "Look for checks first, and keep the enemy king boxed in."}`);
-        if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you cash in an idea.") : end(false, w >= 55 ? "You're still better, but too much of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
+        if (goal === "keep") { const bar = Math.max(55, Math.min(75, (await base) - 12)); if (!live() || over) return; return w >= bar ? end(true, "You kept your advantage for 10 moves. That's how you make an idea count.") : end(false, w >= 55 ? "You're still better, but too much of your advantage slipped away. Once you're ahead, trade pieces and keep everything guarded." : "Your advantage slipped away. Once you're ahead, slow down: guard your pieces and look at every check and capture they have."); }
         if (D0) return w >= 35 ? end(true, "You held the draw. That's half a point saved.") : end(false, "You're losing again. Look for checks the king can't get away from.");
         return w >= 35 ? end(true, w >= 60 ? "You came out of the opening ahead. Nicely played." : "You came out of the opening fine. It's still anyone's game.") : end(false, "You fell behind in these 10 moves. Look back at the lesson's plan: develop, castle, and don't leave pieces loose.");
       };
@@ -9238,7 +9266,7 @@ G({
         const u = res && res.best || (B.game.moves({ verbose: true })[0] || {}).from; if (!u) return settled();
         // the coach speaks up when your last move gave a lot away
         const chk = same && same.a && same.b ? { ...first, a: same.a, b: same.b } : prev && res ? { fen: prev.fen, u: prev.u, a: prev.res, b: res } : null;
-        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} Keep going.`); } }
+        if (chk) { const was = ccWin(ccCp(chk.a.score)), now = ccWin(ccCp(-chk.b.score)); if (was - now >= 20) { const why = lesWhyBad(chk.fen, chk.u, chk); say(`${why || "That move gave a lot away."} ${ccVary("Keep going.")}`); } }
         await new Promise(go => ctx.t(go, 350)); if (!live() || over) return;
         lesPlay(B, u); if (settled()) return;
         prev = res && res.pv && res.pv[1] ? { fen: B.game.fen(), res: { best: res.pv[1], pv: res.pv.slice(1), score: -res.score } } : null;
@@ -9807,8 +9835,10 @@ function cxLine(fen, pv, plies = 6, shown = 0) {
   const end = moves[moves.length - 1]; if (end && end.captured) cxSwap(g, end.to).ms.forEach(m => { const x = g.move({ from: m.from, to: m.to, promotion: m.promotion }); if (x) add(x); });
   const v = a => a.reduce((s, x) => s + (x.promo ? CX_V[x.promo] - 1 : CX_V[x.p]), 0);
   // cancel even trades, so "wins" names what is left over
-  const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = rest.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest.splice(j, 1); }
-  const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = rest2.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest2.splice(j, 1); }
+  // of two alike, the later one is cancelled: the first to fall is the one the arrow shows
+  const twin = (a, x) => a.map(y => CX_V[y.p] === CX_V[x.p]).lastIndexOf(true);
+  const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = twin(rest, x); if (j >= 0) rest.splice(j, 1); }
+  const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = twin(rest2, x); if (j >= 0) rest2.splice(j, 1); }
   const net = v(took) - v(lost), best = rest.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0], worst = rest2.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
   return { net, took, lost, moves, best, worst, rest, rest2, promo: took.find(x => x.promo), mateEnd: g.in_checkmate() ? g : null };
 }
@@ -17137,6 +17167,104 @@ function vPlan(words, has, maxLen = 14) {
 }
 if (typeof module !== "undefined" && typeof vSay === "undefined") { const vs = require("./voice-say.js"); global.vSay = vs.vSay; global.vNames = vs.vNames; global.V_MV = vs.V_MV; }
 if (typeof module !== "undefined") module.exports = { vSpoken, vWritten, vSentences, vKey, vNum, vPlan, vHash };
+const V_EMPTY = /^(It trades evenly|It takes back(, so the trade is even)?|That takes a few moves|It starts a chain of moves|The idea is .* next|It gets ready (for|to) .*|It's a check that keeps the pressure on|It keeps a winning position|It gets taken|It can be won|One try|On to the next|Your opponent moves first|A known opening move|The best move|Excellent|One of the best moves|A good move, but there was a slightly stronger one|Move taken back)\.$/;
+// notes in the opening lessons that only name the move just said ("They play e5. Black answers.")
+const V_NOTE = /^((White|Black) (answers|answers in kind|develops|does the same|takes|takes it|takes back|takes again|too|trades|blocks|matches it|guards it|takes (more of )?the center|takes more (space|center)|grabs space|opens the (center|bishop)|waits to choose a setup)|Develop|Take|Take it|Take back|Trade|Trade it off|Answer|Do the same|Step back|It steps back|The (bishop|knight|queen) (steps back|retreats)|(The |Your )?long diagonal|Center pawn|Central square|A good square|Your pyramid|White's bishop( comes out)?|The (gambit|London bishop|Torre bishop|Vienna knight))\.$/;
+const vNever = s => V_EMPTY.test(s) || V_NOTE.test(s);
+// said twice in all, then only shown
+const V_EVER = /^(Three real puzzles|Each one uses|Miss and I'll|Five real puzzles|No hints this time|Get four right|A real position from|Use what you learned|I'll explain each move|No takebacks or hints|I'll watch quietly|This is a ranked game)/;
+// what a routine good move does for your position: also said twice, then only shown
+const V_TEACH = /^(It castles|The king is safe and|It takes a share of|It brings the (knight|bishop) into|It puts the rook|It aims the rook|It brings the king|With few pieces left|It trades pieces|Trades help the side)/;
+// a sentence that only announces the next one
+const V_LEAD = /^(Better was |The best reply is |The punishing move was |The answer was )/;
+// a sentence that ends the bubble, so it is not the reason a lead-in was waiting for
+const V_CLOSE = /^(Want to take it back|Would you like to take|Shall we take|That's the last one|That was the last one|And that's all|Keep going|Carry on|Hint)/;
+// what is worth hearing about a routine good move: something was won, a real threat, or mate
+const V_EVENT = /^(It (wins|takes the \w+ for free|promotes|pins|steps out of the way|gets a pawn|leads to checkmate)|It attacks the .* (at once)\.|When it moves, the|The \w+ can't move without|.*[Cc]heckmate)/;
+const V_ROUTINE = /^(A known opening move|The best move\.|Excellent\.|A good move, but)/;
+// other wordings for the review, where the text on screen is the saved analysis
+const V_ALT = [
+  [/^Better was .*\.$/, ["There was a better move.", "There was something stronger.", "There was a stronger move."]],
+  [/^The best reply is .*\.$/, ["Here is the best reply."]],
+  [/^The punishing move was .*\.$/, ["There was a way to punish the mistake."]],
+  [/^Great move\.$/, ["A fine move.", "That was a great move."]],
+  [/^It's the only good move here\.$/, ["No other move was good enough here."]],
+  [/ just made a mistake, and this move doesn't punish it\.$/, ["The move before was a mistake, and this one lets it go."]],
+  [/^You took control and kept it\.$/, ["You got ahead and stayed there."]],
+  [/^Your opponent got on top and stayed there\.$/, ["Your opponent took the lead and kept it."]],
+];
+const vMem = { play: new Map(), review: new Map(), lesson: new Map(), card: new Map(), app: new Set(), alt: new Map(), missAt: -9, near: [], n: 0 };
+function vReset(place) { if (vMem[place]) vMem[place].clear(); if (place === "review") { vMem.missAt = -9; vMem.near = []; } }
+// how often a sentence was said on this device, for the ones said twice in all (localStorage "iqmax.said")
+function vEver(s, add) {
+  const k = vHash(vKey(s.replace(/\b(within|first) \w+(?: \w+)? moves/, ""))); let m = {}; try { m = JSON.parse(localStorage.getItem("iqmax.said")) || {}; } catch (e) {}
+  if (add) { m[k] = (m[k] || 0) + 1; try { localStorage.setItem("iqmax.said", JSON.stringify(m)); } catch (e) {} }
+  return m[k] || 0;
+}
+// another wording for s, never the one used last time; only wordings that have a recording
+function vAlt(s, has) {
+  const i = V_ALT.findIndex(a => a[0].test(s)); if (i < 0) return s;
+  const all = [s, ...V_ALT[i][1]].filter(x => !has || has(x)), last = vMem.alt.get(i);
+  if (!all.length) return s;
+  const from = all.length > 1 ? all.filter(x => (x === s ? "own" : x) !== last) : all, x = from[Math.floor(Math.random() * from.length)];
+  vMem.alt.set(i, x === s ? "own" : x); return x;
+}
+// lead-in sentences go when nothing worth saying follows them; a slip whose reply is already explained keeps only the better move
+function vTrim(list) {
+  const parts = [[]]; for (const s of list) { if (V_LEAD.test(s)) parts.push([s]); else if (V_CLOSE.test(s)) parts.push(Object.assign([s], { close: 1 })); else if (!vNever(s)) parts[parts.length - 1].push(s); }
+  const full = parts.filter((p, i) => !i || p.close || p.length > 1), first = full[0], better = full.find(p => /^(Better was|The punishing move was) /.test(p[0]));
+  if (better) { // the better move says it: no "A small slip" or "It misses a chance" as well
+    full[0] = first.filter(s => !/^(A small slip|It misses a chance to win something)\.$/.test(s));
+    const same = p => p.slice(1).join() === better.slice(1).join();
+    return full.filter(p => !(/^The best reply is /.test(p[0]) && (/^A small slip/.test(list[0]) || /^The punishing/.test(better[0]) || same(p)))).flat();
+  }
+  return full.flat();
+}
+function vHabits(list, place, has) {
+  const mem = vMem[place]; if (!mem || !list.length) return list;
+  const count = s => mem.get(s) || 0, out = []; vMem.n++;
+  if (place === "play" && /^(You're (White|Black)|Welcome back|This is a ranked)/.test(list[0])) vReset("play");
+  // an opening lesson: "They play e5. Black answers. Your move."
+  if (place === "lesson" && /^(You|They) (play|castle)\b/.test(list[0])) {
+    const all = list.filter(s => s !== "Your move."), k = all.join(" "), again = count(k); mem.set(k, again + 1);
+    if (again) return all.length < list.length ? [all[0]] : []; // heard before: in Try only the other side's move is still said
+    return all.filter((s, i) => !i || !vNever(s));
+  }
+  if (place === "review" && V_ROUTINE.test(list[0])) {
+    if (/^A good move, but/.test(list[0])) return []; // what follows is about the other move
+    // each opening name once; then only what happened on the board
+    const win = (s, i) => V_EVENT.test(s) || /^It attacks the \w+\.$/.test(s) && /^(When it moves|The \w+ can't move)/.test(list[i + 1] || "");
+    list = list.filter((s, i) => /^A known opening move: /.test(s) ? !count(s) : V_TEACH.test(s) && vEver(s) < 2 || win(s, i) && !(/checkmate (next|in)|leads to/.test(s) && [...mem.keys()].some(x => /checkmate (next|in)|leads to/.test(x))));
+    list.forEach(s => V_TEACH.test(s) && vEver(s, 1));
+  } else list = vTrim(list);
+  // "After the best reply, you win the rook. That capture doesn't work." and, in the summary, "you punished it. It takes the queen": the second one is about another move
+  list = list.filter((s, i) => !(i && (s === "That capture doesn't work." && /^After the best reply/.test(list[i - 1]) || place === "card" && /you punished it\.$/.test(list[i - 1]) && /^It /.test(s))));
+  if (place === "review") {
+    if (list.length === 1 && /^A small slip/.test(list[0])) return []; // the mark on the move says that much
+    // the same words as a move or two ago: once is enough
+    const near = vMem.near, k = list.join(" "); vMem.near = [k, ...near].slice(0, 4); if (near.includes(k) && !/^(That's it|That isn't|Find something|Best was)/.test(k)) return []; // answers to a retry are always said
+  }
+  for (const s of list) {
+    if (vNever(s)) continue;
+    if (V_EVER.test(s) && vEver(s) >= 2) continue;
+    if (place === "play") {
+      if (/^(Look at checks, captures and threats|It leads to checkmate|Checkmate next move)/.test(s) && [...mem.keys()].some(x => x.slice(0, 12) === s.slice(0, 12))) continue; // once a game
+      if (/^You're (White against|Black)|moves first\.$/.test(s)) { const k = list.join(" ").replace(/(Black\.|against [^.]*\.).*?( \S+ moves first\.|$).*/, "$1$2") + s; if (vMem.app.has(k)) continue; vMem.app.add(k); } // the same opponent again
+    }
+    if (place === "review" && / just made a mistake, and this move doesn't/.test(s)) { const row = vMem.n - vMem.missAt < 4; vMem.missAt = vMem.n; if (row) continue; } // both sides missing it in a row
+    if (place === "lesson") {
+      if (s === "Your turn." && count(s)) continue;
+      if (/^Checkmate next move/.test(s)) mem.set("mate", 1); else if (s === "It's checkmate." && mem.get("mate")) { mem.delete("mate"); continue; } // just announced
+      const side = /best move for (White|Black)|(White|Black)'s best move/.exec(s);
+      if (side) { const now = side[1] || side[2]; if (mem.get("side") === now) continue; mem.set("side", now); }
+      else if (count(s) >= 2 && !/^(You |You're |Your advantage|Checkmate\.|Stalemate|It's a draw|That's|Not |Keep |Carry )/.test(s)) continue;
+    }
+    mem.set(s, count(s) + 1); if (V_EVER.test(s)) vEver(s, 1);
+    out.push(place === "review" || place === "card" && /^(You took|Your opponent got)/.test(s) ? vAlt(s, has) : s);
+  }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = { vHabits, vNever, vReset, V_ALT };
 const VOICE_INDEX = "voice/index-ca31c374df.json", VOICE_NAME = "veteran";
 const VoicePlayer = {
   idx: null, fmt: null, bufs: new Map(), gen: 0, nodes: [], keep: 0, endAt: 0,
@@ -17178,21 +17306,24 @@ const VoicePlayer = {
   },
   busy() { const ac = Sound.ac; return !!(this.nodes.length && ac && ac.currentTime < this.endAt); },
   // after(text): say it once the current words are finished (a lesson card's second line shouldn't cut off its first)
-  after(text) {
+  after(text, place) {
     const ac = Sound.ac; clearTimeout(this.wait); const g = this.gen;
-    if (this.loading === g) { this.wait = setTimeout(() => { if (g === this.gen) this.after(text); }, 300); return; }
-    if (!this.busy() || !ac) return this.speak(text);
-    this.wait = setTimeout(() => { if (g === this.gen) this.speak(text); }, (this.endAt - ac.currentTime) * 1000 + 350);
+    if (this.loading === g) { this.wait = setTimeout(() => { if (g === this.gen) this.after(text, place); }, 300); return; }
+    if (!this.busy() || !ac) return this.speak(text, place);
+    this.wait = setTimeout(() => { if (g === this.gen) this.speak(text, place); }, (this.endAt - ac.currentTime) * 1000 + 350);
   },
-  async speak(text) {
+  async speak(text, place) {
     this.stop();
     const g = this.gen, ac = Sound.ctx(); if (!ac) return;
     this.loading = g; // still fetching or scheduling: a line that should wait knows to wait
-    try { await this.play(ac, g, text); } finally { if (this.loading === g) this.loading = 0; }
+    try { await this.play(ac, g, text, place); } finally { if (this.loading === g) this.loading = 0; }
   },
-  async play(ac, g, text) {
+  async play(ac, g, text, place) {
     let I; try { I = await this.index(); } catch (e) { return; }
-    const plan = vSentences(text, s => I.w[vHash(vKey(s))] != null).map(s => this.clips(I, s)).filter(c => c && c.length);
+    // stepping through a review quickly: wait a moment, so half words aren't heard on every move
+    if (place === "review") { await new Promise(r => setTimeout(r, 300)); if (g !== this.gen) return; }
+    const has = s => I.w[vHash(vKey(s))] != null, all = vSentences(text, has);
+    const plan = (place ? vHabits(all, place, has) : all).map(s => this.clips(I, s)).filter(c => c && c.length);
     if (!plan.length || g !== this.gen) return;
     // keep the audio engine awake while talking (it naps after a few quiet seconds)
     this.keep = setInterval(() => { if (this.busy()) Sound.ctx(); }, 2000);
@@ -17217,6 +17348,7 @@ const Voice = {
   // the boxes the coach talks in: game bubble, lesson card, review move card, review summary
   SEL: "#cctxt, #lest, #ccds, .ccoach.rv .ctxt > p:not(.hd):not(.ln):not(.dim), .coachcard .ctxt p, .coachcard > div > p:not([data-told]):not(.gksay)",
   // what each box last said. Keyed by the box's place, not the element, because screens often redraw the same words.
+  PLACE: { cctxt: "play", lest: "lesson", rv: "review" }, // any other box is a "card" (voice-habits.js)
   last: new Map(), cur: null, t: 0, tap: 0,
   on() { return !S().voiceOff && Sound.on(); },
   set(on) {
@@ -17240,14 +17372,15 @@ const Voice = {
       if (this.last.get(slot) === txt) return;
       this.last.set(slot, txt); if (txt || !said) said = [el, txt]; // a box that was just emptied never hides another one's new words
     });
-    [...this.last.keys()].forEach(k => { if (!here.has(k)) this.last.delete(k); });
+    [...this.last.keys()].forEach(k => { if (!here.has(k)) { this.last.delete(k); if (k !== "rv" || !document.querySelector(".cc-step")) vReset(this.PLACE[k] || "card"); } });
     if (!said) return;
     const [el, txt] = said; this.cur = el;
     if (!txt) { VoicePlayer.stop(); return; }
     if (!this.on()) return;
     // lesson lines that come by themselves wait for the coach to finish; your taps, games and reviews cut in at once
+    const place = this.PLACE[el.id || (el.closest(".rv") ? "rv" : "")] || "card";
     const tapped = Date.now() - this.tap < 4000; this.tap = 0;
-    if (el.id === "lest" && !tapped) VoicePlayer.after(txt); else VoicePlayer.speak(txt);
+    if (el.id === "lest" && !tapped) VoicePlayer.after(txt, place); else VoicePlayer.speak(txt, place);
   },
   init() {
     new MutationObserver(() => { if (!this.t) this.t = setTimeout(() => this.check(), 80); })

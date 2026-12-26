@@ -61,7 +61,7 @@
     function lesWhyBad(fenBefore, u, S, want) {
       if (!S || !S.b) return "";
       const g = new Chess(fenBefore); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" });
-      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until the mate.";
+      if (g.in_stalemate()) return "Stalemate! The king had no legal move but wasn't in check, so it's only a draw. Always leave the king a square until you give checkmate.";
       // a line that ends in mate counts as mate; any other line gets the engine's own score, so a harmless move isn't called a disaster
       const line = want && want.length ? lesLineScore(fenBefore, want) : 0;
       const best = want && want.length ? { u: want[0], pv: want, score: ccMate(line) || !S.a ? line : S.a.score, sure: 1 } : S.a ? { u: S.a.best, pv: S.a.pv, score: S.a.score } : null;

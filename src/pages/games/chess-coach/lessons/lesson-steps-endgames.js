@@ -13,7 +13,7 @@ Object.assign(CC_LES_STEPS, {
   ],
   opposition: [
     { f: "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1", t: "Kings can never stand next to each other. When they face each other with one square between, the side to move must give way. Here Black is to move.", m: "e8f8 e6d7 f8f7 e5e6",
-      t2: "Black had to step aside, White's king took d7, and the pawn walks in. Making your opponent move in that face-off is called having the opposition." },
+      t2: "Black had to step aside, White's king took d7, and the pawn walks in. When your opponent has to move in that face-off, you have the opposition." },
     { f: "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1", t: "Now the kings are one row further back, and White is to move. White has to give way, so the black king holds the draw. With Black to move, White would win.", h: "e7 e5" },
     { f: "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1", t: "Your turn. The kings face off and it's your move, but you have a spare pawn move. Use it.", y: "e2e3",
       t2: "Now it's Black who has to move, and the black king must give way." },
@@ -47,7 +47,7 @@ Object.assign(CC_LES_STEPS, {
   minor: [
     { f: "8/8/3k4/6b1/8/2N5/4P3/6K1 w - - 0 1", t: "Knights shine in close fights because they fork. Your turn: find the fork.", y: "c3e4",
       t2: "The knight checks the king and attacks the bishop at the same time." },
-    { f: "4k3/8/8/2p1p3/2P1P3/8/3B4/4K3 w - - 0 1", t: "A bishop is 'bad' when its own pawns sit on its color. This bishop moves on dark squares and the white pawns are on light ones, so it's a good bishop.", h: "c5 e5",
+    { f: "4k3/8/8/2p1p3/2P1P3/8/3B4/4K3 w - - 0 1", t: "A bishop is called bad when its own pawns sit on its color. This bishop moves on dark squares and the white pawns are on light ones, so it's a good bishop.", h: "c5 e5",
       t2: "Put your pawns on the opposite color to your bishop, and it can attack the enemy pawns." },
   ],
   kingattack: [

@@ -37,7 +37,7 @@
             // a different mate than the lesson's is right too, but the lesson's words are about its own move
             const other = ccUci(m) !== line[k] && !also ? lesWhyGood(fen0, [ccUci(m)]) : "";
             k++; if (k >= line.length) return done(other);
-            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; if (off) { off = false; say("Keep going."); }
+            B.lock = true; st.className = "status good"; st.textContent = "Good, keep going"; if (off) { off = false; say(ccVary("Keep going.")); }
             await lesRun(B, [line[k]], 0, 500); k++; B.lock = false; if (!live()) return;
             if (k >= line.length) return done(); return;
           }

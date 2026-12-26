@@ -102,8 +102,10 @@ function cxLine(fen, pv, plies = 6, shown = 0) {
   const end = moves[moves.length - 1]; if (end && end.captured) cxSwap(g, end.to).ms.forEach(m => { const x = g.move({ from: m.from, to: m.to, promotion: m.promotion }); if (x) add(x); });
   const v = a => a.reduce((s, x) => s + (x.promo ? CX_V[x.promo] - 1 : CX_V[x.p]), 0);
   // cancel even trades, so "wins" names what is left over
-  const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = rest.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest.splice(j, 1); }
-  const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = rest2.findIndex(y => CX_V[y.p] === CX_V[x.p]); if (j >= 0) rest2.splice(j, 1); }
+  // of two alike, the later one is cancelled: the first to fall is the one the arrow shows
+  const twin = (a, x) => a.map(y => CX_V[y.p] === CX_V[x.p]).lastIndexOf(true);
+  const rest = took.filter(x => !x.promo).slice(); for (const x of lost) { if (x.promo) continue; const j = twin(rest, x); if (j >= 0) rest.splice(j, 1); }
+  const rest2 = lost.filter(x => !x.promo).slice(); for (const x of took) { if (x.promo) continue; const j = twin(rest2, x); if (j >= 0) rest2.splice(j, 1); }
   const net = v(took) - v(lost), best = rest.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0], worst = rest2.sort((a, b) => CX_V[b.p] - CX_V[a.p])[0];
   return { net, took, lost, moves, best, worst, rest, rest2, promo: took.find(x => x.promo), mateEnd: g.in_checkmate() ? g : null };
 }

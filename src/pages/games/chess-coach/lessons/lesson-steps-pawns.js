@@ -14,7 +14,7 @@ Object.assign(CC_LES_STEPS, {
   isolani: [
     { f: "r1bq1rk1/1p2bppp/p1n1pn2/8/3P4/2NBBN2/PP3PPP/R2QR1K1 w - - 0 1", t: "White has a pawn on d4 and no pawn on the c-file or the e-file. A lone center pawn like this can be a strength. It guards c5 and e5, two fine squares for a knight.", a: "d4c5 d4e5", m: "f3e5",
       t2: "With many pieces on the board, White has space and open lines. The side with the lone pawn should attack." },
-    { f: "r2q1rk1/pp2bppp/1n2pn2/8/3P4/2N2N2/PP2QPPP/R1B2RK1 b - - 0 1", t: "The other side wants to stop that pawn. The square right in front of it is perfect for a knight, because no white pawn can chase it away.", h: "d5", m: "b6d5",
+    { f: "r2q1rk1/pp2bppp/1n2pn2/8/3P4/2N2N2/PP2QPPP/R1B2RK1 b - - 0 1", t: "Black wants to stop that pawn. The square right in front of it is perfect for a knight, because no white pawn can chase it away.", h: "d5", m: "b6d5",
       t2: "The pawn is blocked. Now Black would like to trade pieces, because then the lone pawn gets harder to guard." },
     { f: "3r2k1/pp1q1pp1/4p2p/3r4/3P4/P2Q4/1P1R1PPP/3R2K1 b - - 0 1", t: "Many pieces are gone, and the lone pawn is stuck. Black hits it once more, with a pawn.", a: "e6e5", m: "e6e5 d3f3 d5d4",
       t2: "The pawn couldn't take on e5, because White's queen stood behind it on the d-file. So Black won it. Block it, trade pieces, then win it." },

@@ -9,7 +9,8 @@
      kept: an older index with pieces still works.)
    - Lesson lines are recorded word for word; a sentence without such a recording is said in its game form (voice-say.js).
    - Plays through Sound's audio engine, so it mixes with music, follows the volume and stays quiet on silent.
-   VoicePlayer.speak(text) says it, after stopping anything already being said. VoicePlayer.after(text) waits for the
+   VoicePlayer.speak(text, place) says it, after stopping anything already being said. With a place
+   (voice-habits.js) the coach leaves out what he has just said or what tells the ear nothing. VoicePlayer.after(text) waits for the
    current words to finish first. VoicePlayer.stop() stops.
 */
 const VoicePlayer = {
@@ -52,21 +53,24 @@ const VoicePlayer = {
   },
   busy() { const ac = Sound.ac; return !!(this.nodes.length && ac && ac.currentTime < this.endAt); },
   // after(text): say it once the current words are finished (a lesson card's second line shouldn't cut off its first)
-  after(text) {
+  after(text, place) {
     const ac = Sound.ac; clearTimeout(this.wait); const g = this.gen;
-    if (this.loading === g) { this.wait = setTimeout(() => { if (g === this.gen) this.after(text); }, 300); return; }
-    if (!this.busy() || !ac) return this.speak(text);
-    this.wait = setTimeout(() => { if (g === this.gen) this.speak(text); }, (this.endAt - ac.currentTime) * 1000 + 350);
+    if (this.loading === g) { this.wait = setTimeout(() => { if (g === this.gen) this.after(text, place); }, 300); return; }
+    if (!this.busy() || !ac) return this.speak(text, place);
+    this.wait = setTimeout(() => { if (g === this.gen) this.speak(text, place); }, (this.endAt - ac.currentTime) * 1000 + 350);
   },
-  async speak(text) {
+  async speak(text, place) {
     this.stop();
     const g = this.gen, ac = Sound.ctx(); if (!ac) return;
     this.loading = g; // still fetching or scheduling: a line that should wait knows to wait
-    try { await this.play(ac, g, text); } finally { if (this.loading === g) this.loading = 0; }
+    try { await this.play(ac, g, text, place); } finally { if (this.loading === g) this.loading = 0; }
   },
-  async play(ac, g, text) {
+  async play(ac, g, text, place) {
     let I; try { I = await this.index(); } catch (e) { return; }
-    const plan = vSentences(text, s => I.w[vHash(vKey(s))] != null).map(s => this.clips(I, s)).filter(c => c && c.length);
+    // stepping through a review quickly: wait a moment, so half words aren't heard on every move
+    if (place === "review") { await new Promise(r => setTimeout(r, 300)); if (g !== this.gen) return; }
+    const has = s => I.w[vHash(vKey(s))] != null, all = vSentences(text, has);
+    const plan = (place ? vHabits(all, place, has) : all).map(s => this.clips(I, s)).filter(c => c && c.length);
     if (!plan.length || g !== this.gen) return;
     // keep the audio engine awake while talking (it naps after a few quiet seconds)
     this.keep = setInterval(() => { if (this.busy()) Sound.ctx(); }, 2000);
