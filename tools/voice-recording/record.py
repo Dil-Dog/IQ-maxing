@@ -15,16 +15,19 @@ D = json.load(open(LIST, encoding="utf8")); REF = str(pathlib.Path(LIST).resolve
 tok = AutoTokenizer.from_pretrained(W, fix_mistral_regex=False)
 model = BreezeForConditionalGeneration.from_pretrained(W, dtype=torch.bfloat16, attn_implementation="eager").eval()
 GPU, CPU = torch.device("cuda:0"), torch.device("cpu")
+torch.cuda.set_per_process_memory_fraction(0.93)  # smaller batches instead of spilling into slow shared memory
 def move(x, d):
-    if torch.is_tensor(x): return x.to(d)
+    if torch.is_tensor(x): return x.to(d, torch.bfloat16) if d == GPU and x.is_floating_point() else x.to(d)
     if isinstance(x, tuple) and not hasattr(x, "_fields"): return tuple(move(y, d) for y in x)
     if isinstance(x, list): return [move(y, d) for y in x]
     if hasattr(x, "items"):
         for k, v in list(x.items()): x[k] = move(v, d)
     return x
-enc = model.text_encoder; model.text_encoder = None; model.to(GPU); model.text_encoder = enc
-enc.register_forward_pre_hook(lambda m, a, k: (move(a, CPU), move(dict(k), CPU)), with_kwargs=True)
-enc.register_forward_hook(lambda m, a, o: move(o, GPU))
+enc = model.text_encoder; model.text_encoder = None; model.to(GPU); model.text_encoder = enc.float()  # most laptop processors are slow at bfloat16
+enc_s = [0.0, 0.0]  # start of this pass, total seconds in the text encoder
+def before(m, a, k): enc_s[0] = time.time(); return move(a, CPU), move(dict(k), CPU)
+def after(m, a, o): enc_s[1] += time.time() - enc_s[0]; return move(o, GPU)
+enc.register_forward_pre_hook(before, with_kwargs=True); enc.register_forward_hook(after)
 type(model).device = property(lambda s: GPU)
 audio_tok = Qwen3TTSTokenizer.from_pretrained(os.path.join(W, "audio_tokenizer"), device_map="cuda:0")
 update_generation_config_for_breeze(model)
@@ -46,4 +49,4 @@ while i < len(todo):
         a = a.float().cpu().numpy().reshape(-1) if torch.is_tensor(a) else np.asarray(a, np.float32).reshape(-1)
         sf.write(f"{OUT}/{x[0]}.tmp.wav", a, sr); os.replace(f"{OUT}/{x[0]}.tmp.wav", f"{OUT}/{x[0]}.wav"); sec += len(a) / sr
     i += len(part); done += len(part); el = time.time() - t0
-    print(f"{done}/{len(todo)}  {el/60:.1f} min  {sec/el:.1f}x real time  about {el/done*(len(todo)-done)/60:.0f} min left", flush=True)
+    print(f"{done}/{len(todo)}  {el/60:.1f} min  {sec/el:.1f}x real time  about {el/done*(len(todo)-done)/60:.0f} min left  (text encoder {enc_s[1]/60:.1f} min)", flush=True)
