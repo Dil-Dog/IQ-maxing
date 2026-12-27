@@ -13,30 +13,22 @@ G({
     const ch = S().chess, rush = ctx.mode === "rush";
     if (ch.pv !== 2) { ch.seen = []; ch.pv = 2; } // puzzle set changed to Lichess puzzles
     let animLast = null, P, game, sel = null, step = 0, failed = false, hinted = false, decided = false, last = null, flip = false, locked = false, hintSq = null, onLine = true;
-    let rSolved = 0, rMiss = 0, rLeft = 180, rSeen = new Set(), over = false;
+    let rSolved = 0, rMiss = 0, rLeft = 180, over = false;
     stage.innerHTML = (rush ? `<div class="timerbar"><i id="rt" style="width:100%"></i></div><div class="rushbar"><span id="rs">0 solved</span><span class="lives" id="rl"></span></div>` : "") + `<div class="status" id="ms"></div><div class="board" id="bd"></div><div class="row" id="mb"></div>`;
     const bd = $("#bd", stage), ms = $("#ms", stage), mb = $("#mb", stage);
     const meta = () => rush ? ctx.meta(`<span class="chip">Best rush <b>${(S().stats["mate.rush"] || {}).best ?? "–"}</b></span>`) : ctx.meta(`<span class="chip">Rating <b>${Math.round(ch.rating)}</b></span><span class="chip" title="${NORMS.mate.note}">≈ <b>${ordinal(normPct(NORMS.mate, ch.rating))}</b> pct</span><span class="chip">Solved <b>${ch.solved || 0}</b></span>`);
     const lives = () => { if (rush) $("#rl", stage).innerHTML = [0, 1, 2].map(k => `<i class="${k < rMiss ? "x" : ""}"></i>`).join(""); };
     function choose() {
-      if (rush) {
-        const target = 800 + rSolved * 70;
-        const pool = PUZZLES.map((p, i) => i).filter(i => !rSeen.has(i)).sort((a, b) => Math.abs(PUZZLES[a].r - target) - Math.abs(PUZZLES[b].r - target));
-        const i = pick(pool.slice(0, 5)); rSeen.add(i); return i;
-      }
+      if (rush) return matePick(800 + rSolved * 70, ch.seen);
       const R = ch.rating, W = R < 1050 ? [65, 35, 0] : R < 1250 ? [40, 50, 10] : R < 1450 ? [20, 55, 25] : R < 1650 ? [10, 45, 45] : [8, 32, 60];
       const x = Math.random() * 100; let len = x < W[0] ? 1 : x < W[0] + W[1] ? 2 : 3;
       if (len === 1 && (ch.run1 || 0) >= 2) len = 2; // never more than two mate-in-1s in a row
       ch.run1 = len === 1 ? (ch.run1 || 0) + 1 : 0;
-      const ofLen = i => PUZZLES[i].n === len;
-      let pool = PUZZLES.map((p, i) => i).filter(i => ofLen(i) && !ch.seen.includes(i));
-      if (pool.length < 5) { ch.seen = ch.seen.filter(i => !ofLen(i)); pool = PUZZLES.map((p, i) => i).filter(ofLen); }
-      pool.sort((a, b) => Math.abs(PUZZLES[a].r - R) - Math.abs(PUZZLES[b].r - R));
-      return pick(pool.slice(0, 6));
+      return matePick(R, ch.seen, p => p.n === len);
     }
     const sideTxt = () => `${game.turn() === "w" ? "White" : "Black"} to move. Mate in ${P.n}.`;
     function load(idx) {
-      P = PUZZLES[idx]; P.idx = idx; game = new Chess(P.f); flip = game.turn() === "b";
+      P = PUZZLES[idx]; ch.seen = mateSaw(ch.seen, idx); Store.saveLocal(); game = new Chess(P.f); flip = game.turn() === "b";
       sel = null; step = 0; failed = false; hinted = false; decided = false; last = null; locked = false; hintSq = null; onLine = true;
       status(sideTxt());
       buttons(rush ? [] : ["hint"]); draw(); meta(); lives();
@@ -61,7 +53,6 @@ G({
       const exp = 1 / (1 + Math.pow(10, (P.r - ch.rating) / 400));
       ch.rating = Math.max(400, ch.rating + 32 * (score - exp));
       if (win) ch.solved = (ch.solved || 0) + 1;
-      if (!ch.seen.includes(P.idx)) ch.seen.push(P.idx);
       record("mate", Math.round(ch.rating), "hi"); meta();
     }
     function draw() {
