@@ -9,6 +9,9 @@ function seriesRivals(s) {
   if (same(d1)) out.push(L + d1[0]);
   if (same(d2)) out.push(L + d1[d1.length - 1] + d2[0]);
   if (same(d3)) out.push(L + d1[d1.length - 1] + d2[d2.length - 1] + d3[0]);
+  // each one all the earlier ones added (0, 3, 3, 6, 12), or plain doubling from a later number on
+  if (s.slice(2).every((x, i) => x === s.slice(0, i + 2).reduce((a, b) => a + b, 0))) out.push(s.reduce((a, b) => a + b, 0));
+  if (L && L === 2 * s[s.length - 2] && s[s.length - 2] === 2 * s[s.length - 3]) out.push(2 * L);
   if (s.every(x => x) && s.slice(1).every((x, i) => x % s[i] === 0) && same(s.slice(1).map((x, i) => x / s[i]))) out.push(L * (s[1] / s[0]));
   if (s.slice(2).every((x, i) => x === s[i] + s[i + 1])) out.push(L + s[s.length - 2]);
   // two gaps taking turns (+2, +4, +2...), gaps multiplied by the same amount, gaps that each add up the two before (v178)
@@ -17,10 +20,19 @@ function seriesRivals(s) {
   if (d1.length >= 3 && d1.every((x, i) => i < 2 || x === d1[i - 1] + d1[i - 2])) out.push(L + d1[d1.length - 1] + d1[d1.length - 2]);
   // every number the same multiple of the one two places before (3, 4, 6, 8, 12) (v178)
   const m2 = s[2] / s[0]; if (s.length >= 5 && m2 > 1 && Number.isFinite(m2) && s.slice(2).every((x, i) => x === s[i] * m2)) out.push(s[s.length - 2] * m2);
+  // gaps repeating in threes: +2, +2, +4, then +2 again (5, 7, 9, 13, 15 gives 17)
+  if (d1.length === 4 && d1[3] === d1[0]) out.push(L + d1[1]);
   // two sequences taking turns, both adding a fixed amount
   const odd = s.filter((_, i) => i % 2), even = s.filter((_, i) => !(i % 2)), turn = s.length % 2 ? odd : even;
   if (even.length >= 3 && same(df(even)) && (odd.length < 3 || same(df(odd)))) out.push(2 * turn[turn.length - 1] - turn[turn.length - 2]);
   const r = s.slice(1).map((x, i) => x / s[i]); if (s.every(x => x > 0) && same(df(r)) && Number.isInteger(r[0]) && df(r)[0] === 1) out.push(L * (r[r.length - 1] + 1));
+  // two steps at once: times something and then plus something, double and then a growing amount, the last two added and then something (v186)
+  const m = d1[1] / d1[0]; if (d1[0] && Number.isInteger(m) && s.slice(1).every((x, i) => x === s[i] * m + s[1] - s[0] * m)) out.push(L * m + s[1] - s[0] * m);
+  const e2 = s.slice(1).map((x, i) => x - 2 * s[i]); if (e2.length >= 3 && same(df(e2))) out.push(2 * L + 2 * e2[e2.length - 1] - e2[e2.length - 2]);
+  const f2 = s.slice(2).map((x, i) => x - s[i] - s[i + 1]); if (f2.length >= 3 && same(f2)) out.push(L + s[s.length - 2] + f2[0]);
+  // adding and multiplying in turn, whichever comes first
+  if (s.length >= 5) for (const o of [0, 1]) if (d1[o] === d1[o + 2] && r[1 - o] === r[3 - o] && Number.isInteger(r[1 - o])) out.push((s.length - 1) % 2 === o ? L + d1[o] : L * r[1 - o]);
+  if (s.slice(2).every((x, i) => x === s[i] * s[i + 1])) out.push(L * s[s.length - 2]);
   return out;
 }
 function makeSeries(round, mode) {

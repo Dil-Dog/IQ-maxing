@@ -105,6 +105,8 @@ G({
       return true;
     }
     function play(from, to) {
+      // what follows this move is dropped if the player has started this puzzle again or opened another one meanwhile
+      const g = game, later = (f, ms) => ctx.t(() => { if (game === g) f(); }, ms);
       const remaining = P.n - step, lineMv = onLine ? P.s[step * 2] : null;
       let promo = "q";
       if (lineMv && lineMv.slice(0, 4) === from + to && lineMv[4]) promo = lineMv[4];
@@ -122,7 +124,7 @@ G({
         if (rush) { rMiss++; lives(); status(game.in_check() ? "Check, but not mate." : "Not the winning move.", "bad"); ctx.t(() => { if (rMiss >= 3) endRush("Three mistakes"); else load(choose()); }, 650); return; }
         if (!decided) { failed = true; decide(false); }
         status(game.in_check() ? "Check, but not mate. Not quite." : "Not the winning move.", "bad");
-        ctx.t(() => { game.undo(); last = null; draw(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
+        later(() => { game.undo(); last = null; draw(); locked = false; buttons(["retry", "sol", "next"]); }, 700);
         return;
       }
       if (game.in_checkmate()) {
@@ -135,7 +137,7 @@ G({
       const lineReply = onLine && lineMv && uci === lineMv ? P.s[step * 2 + 1] : null;
       if (!lineReply) onLine = false;
       step++; locked = true; status("Good. Opponent is replying…");
-      ctx.t(() => {
+      later(() => {
         let r;
         if (lineReply) r = game.moves({ verbose: true }).find(x => x.from + x.to + (x.promotion || "") === lineReply);
         if (!r) { const reps = game.moves({ verbose: true }); r = reps.find(x => { game.move(x); const m1 = isMate1(); game.undo(); return !m1; }) || pick(reps); }
